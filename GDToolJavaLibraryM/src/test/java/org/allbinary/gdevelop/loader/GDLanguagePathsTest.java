@@ -94,6 +94,47 @@ public class GDLanguagePathsTest extends TestCase {
         assertSame(NullUtil.getInstance().NULL_OBJECT, this.gdLanguageFactory.get("Smalltalk"));
     }
 
+    public void testPlannedLanguageLookup() {
+        assertSame(this.gdLanguageFactory.OBJECTIVE_C, this.gdLanguageFactory.get("Objective-C"));
+        assertSame(this.gdLanguageFactory.OBJECTIVE_C, this.gdLanguageFactory.get("objc"));
+        assertSame(this.gdLanguageFactory.OBJECTIVE_C, this.gdLanguageFactory.get("m"));
+        assertSame(this.gdLanguageFactory.SWIFT, this.gdLanguageFactory.get("Swift"));
+        assertSame(this.gdLanguageFactory.ASM, this.gdLanguageFactory.get("ASM"));
+        assertSame(this.gdLanguageFactory.ASM, this.gdLanguageFactory.get("assembly"));
+        assertSame(this.gdLanguageFactory.NIM, this.gdLanguageFactory.get("Nim"));
+        assertSame(this.gdLanguageFactory.VALA, this.gdLanguageFactory.get("Vala"));
+        assertSame(this.gdLanguageFactory.LISP, this.gdLanguageFactory.get("Lisp"));
+        assertSame(this.gdLanguageFactory.RACKET, this.gdLanguageFactory.get("rkt"));
+        assertSame(this.gdLanguageFactory.SCHEME, this.gdLanguageFactory.get("Scheme"));
+        assertSame(this.gdLanguageFactory.ACTIONSCRIPT, this.gdLanguageFactory.get("ActionScript"));
+        assertSame(this.gdLanguageFactory.ACTIONSCRIPT, this.gdLanguageFactory.get("as"));
+        assertSame(this.gdLanguageFactory.OBERON_PLUS, this.gdLanguageFactory.get("Oberon+"));
+        assertSame(this.gdLanguageFactory.OBERON_PLUS, this.gdLanguageFactory.get("obx"));
+        assertSame(this.gdLanguageFactory.SCALA, this.gdLanguageFactory.get("Scala"));
+        assertSame(this.gdLanguageFactory.GROOVY, this.gdLanguageFactory.get("Groovy"));
+        assertSame(this.gdLanguageFactory.JULIA, this.gdLanguageFactory.get("jl"));
+        assertSame(this.gdLanguageFactory.TCL, this.gdLanguageFactory.get("Tcl"));
+        assertSame(this.gdLanguageFactory.WREN, this.gdLanguageFactory.get("Wren"));
+        assertSame(this.gdLanguageFactory.JANET, this.gdLanguageFactory.get("Janet"));
+        assertSame(this.gdLanguageFactory.GRAIN, this.gdLanguageFactory.get("Grain"));
+        assertSame(this.gdLanguageFactory.ELM, this.gdLanguageFactory.get("Elm"));
+        assertSame(this.gdLanguageFactory.ELM, this.gdLanguageFactory.get("42"));
+        assertEquals("..\\GDGameBaseJavaLibrarySwiftM\\src\\main\\java\\org\\allbinary\\game\\GDGameMIDlet.swift",
+            this.create(this.gdLanguageFactory.SWIFT).getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\GDGameMIDlet.java"));
+    }
+
+    public void testNoDuplicateLanguageKeys() {
+        final GDLanguage[] languageArray = this.gdLanguageFactory.LANGUAGE_ARRAY;
+        final int size = languageArray.length;
+        for (int index = 0; index < size; index++) {
+            final GDLanguage language = languageArray[index];
+            assertSame(language.name, language, this.gdLanguageFactory.get(language.name));
+            if (!language.isJava()) {
+                assertSame(language.shortName, language, this.gdLanguageFactory.get(language.shortName));
+            }
+        }
+    }
+
     public void testSelectionFromArgs() throws Exception {
         final GDLanguageSelection selection = GDLanguageSelection.getInstance();
         assertSame(this.gdLanguageFactory.TYPESCRIPT, selection.getFromArgs(new String[] {"-language=TypeScript"}));

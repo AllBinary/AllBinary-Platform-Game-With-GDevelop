@@ -60,11 +60,31 @@ public class GDLanguageFactory {
     public final GDLanguage FORTRAN = new GDLanguage(this.commonDataFileStrings.FORTRAN, this.commonDataFileStrings.F90_SHORT_NAME, this.commonDataFileStrings._F90, new String[] {this.commonDataFileStrings.F}, new String[] {this.commonDataFileStrings._F});
     public final GDLanguage DART = new GDLanguage(this.commonDataFileStrings.DART, this.commonDataFileStrings.DART_SHORT_NAME, this.commonDataFileStrings._DART, NO_ALIASES);
     public final GDLanguage ELIXIR = new GDLanguage(this.commonDataFileStrings.ELIXIR, this.commonDataFileStrings.EX_SHORT_NAME, this.commonDataFileStrings._EX, new String[] {this.commonDataFileStrings.EXS}, new String[] {this.commonDataFileStrings._EXS});
+    public final GDLanguage OBJECTIVE_C = new GDLanguage(this.commonDataFileStrings.OBJECTIVE_C, this.commonDataFileStrings.OBJC_SHORT_NAME, this.commonDataFileStrings._M, new String[] {this.commonDataFileStrings.OBJC, this.commonDataFileStrings.OBJECTIVE_C_ALIAS}, new String[] {this.commonDataFileStrings._H});
+    public final GDLanguage SWIFT = new GDLanguage(this.commonDataFileStrings.SWIFT, this.commonDataFileStrings.SWIFT_SHORT_NAME, this.commonDataFileStrings._SWIFT, NO_ALIASES);
+    public final GDLanguage ASM = new GDLanguage(this.commonDataFileStrings.ASM, this.commonDataFileStrings.ASM_SHORT_NAME, this.commonDataFileStrings._ASM, new String[] {this.commonDataFileStrings.ASSEMBLY, this.commonDataFileStrings.S}, new String[] {this.commonDataFileStrings._S});
+    public final GDLanguage NIM = new GDLanguage(this.commonDataFileStrings.NIM, this.commonDataFileStrings.NIM_SHORT_NAME, this.commonDataFileStrings._NIM, NO_ALIASES);
+    public final GDLanguage VALA = new GDLanguage(this.commonDataFileStrings.VALA, this.commonDataFileStrings.VALA_SHORT_NAME, this.commonDataFileStrings._VALA, NO_ALIASES);
+    public final GDLanguage LISP = new GDLanguage(this.commonDataFileStrings.LISP, this.commonDataFileStrings.LISP_SHORT_NAME, this.commonDataFileStrings._LISP, new String[] {this.commonDataFileStrings.COMMON_LISP});
+    public final GDLanguage RACKET = new GDLanguage(this.commonDataFileStrings.RACKET, this.commonDataFileStrings.RKT_SHORT_NAME, this.commonDataFileStrings._RKT, NO_ALIASES);
+    public final GDLanguage SCHEME = new GDLanguage(this.commonDataFileStrings.SCHEME, this.commonDataFileStrings.SCM_SHORT_NAME, this.commonDataFileStrings._SCM, NO_ALIASES);
+    public final GDLanguage ACTIONSCRIPT = new GDLanguage(this.commonDataFileStrings.ACTIONSCRIPT, this.commonDataFileStrings.AS_SHORT_NAME, this.commonDataFileStrings._AS, NO_ALIASES);
+    public final GDLanguage OBERON_PLUS = new GDLanguage(this.commonDataFileStrings.OBERON_PLUS, this.commonDataFileStrings.OBX_SHORT_NAME, this.commonDataFileStrings._OBX, new String[] {this.commonDataFileStrings.OBERON, this.commonDataFileStrings.OBERON_PLUS_ALIAS});
+    public final GDLanguage SCALA = new GDLanguage(this.commonDataFileStrings.SCALA, this.commonDataFileStrings.SCALA_SHORT_NAME, this.commonDataFileStrings._SCALA, NO_ALIASES);
+    public final GDLanguage GROOVY = new GDLanguage(this.commonDataFileStrings.GROOVY, this.commonDataFileStrings.GROOVY_SHORT_NAME, this.commonDataFileStrings._GROOVY, NO_ALIASES);
+    public final GDLanguage JULIA = new GDLanguage(this.commonDataFileStrings.JULIA, this.commonDataFileStrings.JL_SHORT_NAME, this.commonDataFileStrings._JL, NO_ALIASES);
+    public final GDLanguage TCL = new GDLanguage(this.commonDataFileStrings.TCL, this.commonDataFileStrings.TCL_SHORT_NAME, this.commonDataFileStrings._TCL, NO_ALIASES);
+    public final GDLanguage WREN = new GDLanguage(this.commonDataFileStrings.WREN, this.commonDataFileStrings.WREN_SHORT_NAME, this.commonDataFileStrings._WREN, NO_ALIASES);
+    public final GDLanguage JANET = new GDLanguage(this.commonDataFileStrings.JANET, this.commonDataFileStrings.JANET_SHORT_NAME, this.commonDataFileStrings._JANET, NO_ALIASES);
+    public final GDLanguage GRAIN = new GDLanguage(this.commonDataFileStrings.GRAIN, this.commonDataFileStrings.GR_SHORT_NAME, this.commonDataFileStrings._GR, NO_ALIASES);
+    public final GDLanguage ELM = new GDLanguage(this.commonDataFileStrings.ELM, this.commonDataFileStrings.ELM_SHORT_NAME, this.commonDataFileStrings._ELM, NO_ALIASES);
 
     public final GDLanguage[] LANGUAGE_ARRAY = {
         JAVA, KOTLIN, TYPESCRIPT, JAVASCRIPT, CPP, PYTHON, GO, CSHARP, ADA, RUST,
         LUA, C, ZIG, RUBY, PERL, OBJECT_PASCAL, OCAML, HASKELL, HAXE, ERLANG,
-        COBOL, FORTRAN, DART, ELIXIR,
+        COBOL, FORTRAN, DART, ELIXIR, OBJECTIVE_C, SWIFT, ASM, NIM, VALA, LISP,
+        RACKET, SCHEME, ACTIONSCRIPT, OBERON_PLUS, SCALA, GROOVY, JULIA, TCL, WREN, JANET,
+        GRAIN, ELM,
     };
 
     /**
