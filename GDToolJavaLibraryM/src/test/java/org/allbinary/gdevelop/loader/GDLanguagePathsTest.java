@@ -53,6 +53,18 @@ public class GDLanguagePathsTest extends TestCase {
             gdPaths.getLanguagePath("..\\platformx\\android\\GDGameAndroidApplicationNoLicensingKtGradle\\app\\src\\main\\AndroidManifest.xml"));
     }
 
+    public void testCSharpUsesExistingModuleDirectory() {
+        final GDPaths gdPaths = new GDPaths("..\\", "generated\\", "..\\", "Resources\\", "Resources\\",
+            "2d\\res\\raw\\", "3d\\res\\raw\\", this.gdLanguageFactory.CSHARP);
+        final String source = "generated\\GDGameBaseJavaLibraryM\\src\\main\\java\\GDGameMIDlet.java";
+        final String output = "generated\\GDGameBaseJavaLibraryCSharpM\\src\\main\\java\\GDGameMIDlet.cs";
+        assertEquals(output, gdPaths.getLanguagePath(source));
+        assertEquals(output, gdPaths.getLanguagePath(output));
+        assertEquals("GDLayoutCs.xsl", gdPaths.getXslPath("GDLayout.xsl"));
+        assertTrue(gdPaths.getLanguagePath(gdPaths.ROTATION_ANIMATION_FILE_PATH).startsWith(
+            "generated\\GDGameGeneratedJavaLibraryCSharpM\\"));
+    }
+
     public void testOtherLanguageOutputPaths() {
         assertEquals("..\\GDGameBaseJavaLibraryTsM\\src\\main\\java\\org\\allbinary\\game\\GDGameMIDlet.ts",
             this.create(this.gdLanguageFactory.TYPESCRIPT).getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\GDGameMIDlet.java"));

@@ -56,7 +56,10 @@ public class GDToAllBinaryGenerationTool
 
     private final BasicArrayList duplicateCheckList = new BasicArrayListD();
 
-    private final GDNameGenerator[] gdNameFileGeneratorArray = {
+    // The desktop C# target uses only 2D resources. Android generators resolve
+    // their templates during construction, before process() is called.
+    private final boolean desktopOnly = this.gdPaths.language == GDLanguageFactory.getInstance().CSHARP;
+    private final GDNameGenerator[] gdNameFileGeneratorArray = this.desktopOnly ? new GDNameGenerator[0] : new GDNameGenerator[] {
         new GDToAndroidManifestGenerator(),
         new GDToAndroidManifestGradleGenerator(),
         new GDToAndroidManifestKtGradleGenerator(),
@@ -77,15 +80,15 @@ public class GDToAllBinaryGenerationTool
         new GDToThreedAndroidBuildGradleGenerator(),
     };
     
-    private final GDToAndroidRClassGenerator androidRClassGenerator = new GDToAndroidRClassGenerator();
-    private final GDToThreedAndroidRClassGenerator threedAndroidRClassGenerator = new GDToThreedAndroidRClassGenerator();
+    private final GDToAndroidRClassGenerator androidRClassGenerator = this.desktopOnly ? null : new GDToAndroidRClassGenerator();
+    private final GDToThreedAndroidRClassGenerator threedAndroidRClassGenerator = this.desktopOnly ? null : new GDToThreedAndroidRClassGenerator();
     private final GDToAllBinaryResourcesGenerator allBinaryResourcesGenerator = new GDToAllBinaryResourcesGenerator();
-    private final GDToAndroidResourcesGradleGenerator allBinaryAndroidResourcesGenerator = new GDToAndroidResourcesGradleGenerator();
-    private final GDToThreedAndroidResourcesGradleGenerator allBinaryThreedAndroidResourcesGenerator = new GDToThreedAndroidResourcesGradleGenerator();
+    private final GDToAndroidResourcesGradleGenerator allBinaryAndroidResourcesGenerator = this.desktopOnly ? null : new GDToAndroidResourcesGradleGenerator();
+    private final GDToThreedAndroidResourcesGradleGenerator allBinaryThreedAndroidResourcesGenerator = this.desktopOnly ? null : new GDToThreedAndroidResourcesGradleGenerator();
     private final GDToAllBinarySoundsGenerator soundsGenerator = new GDToAllBinarySoundsGenerator();
-    private final GDToAllBinaryEarlyResourceInitializationGenerator earlyResourceInitializationGenerator = new GDToAllBinaryEarlyResourceInitializationGenerator();
-    private final GDToThreedAllBinaryEarlyResourceInitializationGenerator threedEarlyResourceInitializationGenerator = new GDToThreedAllBinaryEarlyResourceInitializationGenerator();
-    private final GDToThreedAllBinarySceneAndroidResourcesGradleGenerator threedSceneEarlyResourceInitializationGenerator = new GDToThreedAllBinarySceneAndroidResourcesGradleGenerator();
+    private final GDToAllBinaryEarlyResourceInitializationGenerator earlyResourceInitializationGenerator = this.desktopOnly ? null : new GDToAllBinaryEarlyResourceInitializationGenerator();
+    private final GDToThreedAllBinaryEarlyResourceInitializationGenerator threedEarlyResourceInitializationGenerator = this.desktopOnly ? null : new GDToThreedAllBinaryEarlyResourceInitializationGenerator();
+    private final GDToThreedAllBinarySceneAndroidResourcesGradleGenerator threedSceneEarlyResourceInitializationGenerator = this.desktopOnly ? null : new GDToThreedAllBinarySceneAndroidResourcesGradleGenerator();
     private final GDToAllBinaryRotationGenerator allBinaryRotationGenerator = new GDToAllBinaryRotationGenerator();
 
     private final GDToAllBinaryGlobalGenerator midletGenerator = new GDToAllBinaryGlobalGenerator();
@@ -95,10 +98,10 @@ public class GDToAllBinaryGenerationTool
     private final GDLayoutsToAllBinaryGenerator runnableGenerator = new GDLayoutsToAllBinaryGenerator(
             this.gdData.GD_BASE_LAYOUT_RUNNABLE,
             "GDGameBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\midlet\\GDGame", "CanvasRunnable.java");
-    private final GDLayoutsToAllBinaryGenerator levelBuilderThreedGenerator = new GDLayoutsToAllBinaryGenerator(
+    private final GDLayoutsToAllBinaryGenerator levelBuilderThreedGenerator = this.desktopOnly ? null : new GDLayoutsToAllBinaryGenerator(
             this.gdData.GD_THREED_LEVEL_BUILDER,
             "GDGameThreedBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\level\\GDGame", "LevelBuilder.java");
-    private final GDLayoutsToAllBinaryGenerator runnableThreedGenerator = new GDLayoutsToAllBinaryGenerator(
+    private final GDLayoutsToAllBinaryGenerator runnableThreedGenerator = this.desktopOnly ? null : new GDLayoutsToAllBinaryGenerator(
             this.gdData.GD_THREED_LAYOUT_RUNNABLE,
             "GDGameThreedBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\midlet\\GDGame", "CanvasRunnable.java");
     //private final GDLayoutsToAllBinaryGenerator startRunnableGenerator = new GDLayoutsToAllBinaryGenerator(
@@ -200,24 +203,30 @@ public class GDToAllBinaryGenerationTool
         stringMaker.delete(0, stringMaker.length());
         this.logUtil.putF(stringMaker.append(this.gdPaths.TWOD_RESOURCES_PATH).append(" Total 2d Resource Files: ").appendint(twoDFileList.size()).toString(), this, this.commonStrings.PROCESS);
 
-        final BasicArrayList threedDFileList = fileListFetcher.getFiles(this.gdPaths.THREED_RESOURCES_PATH);
-        stringMaker.delete(0, stringMaker.length());
-        this.logUtil.putF(stringMaker.append(this.gdPaths.THREED_RESOURCES_PATH).append("Total 3d Resource Files: ").appendint(threedDFileList.size()).toString(), this, this.commonStrings.PROCESS);
-        
-        this.androidRClassGenerator.process();
-        this.threedAndroidRClassGenerator.process(threedDFileList);
-        this.allBinaryAndroidResourcesGenerator.process();
-        this.allBinaryThreedAndroidResourcesGenerator.process(threedDFileList);
-        this.soundsGenerator.process();
-        this.earlyResourceInitializationGenerator.process(this.soundsGenerator);
-        this.threedEarlyResourceInitializationGenerator.process(this.soundsGenerator);
-        this.threedSceneEarlyResourceInitializationGenerator.process(threedDFileList);
+        if (this.desktopOnly) {
+            this.soundsGenerator.process();
+        } else {
+            final BasicArrayList threedDFileList = fileListFetcher.getFiles(this.gdPaths.THREED_RESOURCES_PATH);
+            stringMaker.delete(0, stringMaker.length());
+            this.logUtil.putF(stringMaker.append(this.gdPaths.THREED_RESOURCES_PATH).append("Total 3d Resource Files: ").appendint(threedDFileList.size()).toString(), this, this.commonStrings.PROCESS);
+
+            this.androidRClassGenerator.process();
+            this.threedAndroidRClassGenerator.process(threedDFileList);
+            this.allBinaryAndroidResourcesGenerator.process();
+            this.allBinaryThreedAndroidResourcesGenerator.process(threedDFileList);
+            this.soundsGenerator.process();
+            this.earlyResourceInitializationGenerator.process(this.soundsGenerator);
+            this.threedEarlyResourceInitializationGenerator.process(this.soundsGenerator);
+            this.threedSceneEarlyResourceInitializationGenerator.process(threedDFileList);
+        }
         this.midletGenerator.process();
         this.allBinaryResourcesGenerator.process(twoDFileList);
         this.levelBuilderGenerator.process();
         this.runnableGenerator.process();
-        this.levelBuilderThreedGenerator.process();
-        this.runnableThreedGenerator.process();
+        if (!this.desktopOnly) {
+            this.levelBuilderThreedGenerator.process();
+            this.runnableThreedGenerator.process();
+        }
 
         final int size = this.layoutList.size();
         for (int index = 0; index < size; index++)
@@ -286,8 +295,10 @@ public class GDToAllBinaryGenerationTool
             this.gdNameFileGeneratorArray[index].process(gdProject);
         }
         
-        this.allBinaryAndroidResourcesGenerator.process(gdProject);
-        this.allBinaryThreedAndroidResourcesGenerator.process(gdProject);
+        if (!this.desktopOnly) {
+            this.allBinaryAndroidResourcesGenerator.process(gdProject);
+            this.allBinaryThreedAndroidResourcesGenerator.process(gdProject);
+        }
         
         //final BasicArrayList objectList = gdProject.objectList;
         //int size = objectList.size();
@@ -334,11 +345,15 @@ public class GDToAllBinaryGenerationTool
             {
                 this.duplicateCheckList.add(fileAsString);
 
-                this.androidRClassGenerator.processResource(fileAsString);
-                this.threedAndroidRClassGenerator.processResource(fileAsString);
+                if (!this.desktopOnly) {
+                    this.androidRClassGenerator.processResource(fileAsString);
+                    this.threedAndroidRClassGenerator.processResource(fileAsString);
+                }
                 this.allBinaryResourcesGenerator.processResource(fileAsString, resourceString);
-                this.allBinaryAndroidResourcesGenerator.processResource(fileAsString, resourceString);
-                this.allBinaryThreedAndroidResourcesGenerator.processResource(fileAsString, resourceString);
+                if (!this.desktopOnly) {
+                    this.allBinaryAndroidResourcesGenerator.processResource(fileAsString, resourceString);
+                    this.allBinaryThreedAndroidResourcesGenerator.processResource(fileAsString, resourceString);
+                }
             }
 
             //if(resource.kind == resourceFactory.AUDIO) {
@@ -352,19 +367,21 @@ public class GDToAllBinaryGenerationTool
         this.midletGenerator.loadLayout(layout, index, size);
         this.levelBuilderGenerator.loadLayout(layout, index, size);
         this.runnableGenerator.loadLayout(layout, index, size);
-        this.levelBuilderThreedGenerator.loadLayout(layout, index, size);
-        this.runnableThreedGenerator.loadLayout(layout, index, size);
 
         final GDToAllBinaryCanvasGenerator canvasGenerator = new GDToAllBinaryCanvasGenerator(
                 this.gdData.GD_BASE_CANVAS,
                 "GDGameBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\");
-        final GDToAllBinaryCanvasGenerator threedCanvasGenerator = new GDToAllBinaryCanvasGenerator(
-                this.gdData.GD_THREED_CANVAS,
-                "GDGameThreedBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\");
         canvasGenerator.loadLayout(layout, index, size);
-        threedCanvasGenerator.loadLayout(layout, index, size);
         this.layoutList.add(canvasGenerator);
-        this.layoutList.add(threedCanvasGenerator);
+        if (!this.desktopOnly) {
+            this.levelBuilderThreedGenerator.loadLayout(layout, index, size);
+            this.runnableThreedGenerator.loadLayout(layout, index, size);
+            final GDToAllBinaryCanvasGenerator threedCanvasGenerator = new GDToAllBinaryCanvasGenerator(
+                    this.gdData.GD_THREED_CANVAS,
+                    "GDGameThreedBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\");
+            threedCanvasGenerator.loadLayout(layout, index, size);
+            this.layoutList.add(threedCanvasGenerator);
+        }
 
         this.loadEvents(layout.eventList);
     }
@@ -466,8 +483,10 @@ public class GDToAllBinaryGenerationTool
             {
                 this.duplicateCheckList.add(param);
 
-                this.androidRClassGenerator.processExpressionParam(param);
-                this.threedAndroidRClassGenerator.processExpressionParam(param);
+                if (!this.desktopOnly) {
+                    this.androidRClassGenerator.processExpressionParam(param);
+                    this.threedAndroidRClassGenerator.processExpressionParam(param);
+                }
                 this.soundsGenerator.processExpressionParam(param, resourceString);
             }
 

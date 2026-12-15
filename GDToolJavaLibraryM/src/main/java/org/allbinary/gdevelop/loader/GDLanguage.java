@@ -16,8 +16,8 @@ package org.allbinary.gdevelop.loader;
 /**
  * A target language for generation.
  * 
- * shortName is appended to xsl file names (fileKt.xsl) and inserted into module directory names
- * (GDGameGeneratedJavaLibraryKtM). Java has an empty shortName.
+ * shortName is appended to XSL file names. moduleSuffix identifies the generated module directory.
+ * Java uses empty values for both.
  *
  * @author User
  */
@@ -25,6 +25,7 @@ public class GDLanguage {
 
     public final String name;
     public final String shortName;
+    public final String moduleSuffix;
     public final String extension;
     public final String[] aliasArray;
     /**
@@ -37,8 +38,14 @@ public class GDLanguage {
     }
 
     public GDLanguage(final String name, final String shortName, final String extension, final String[] aliasArray, final String[] additionalExtensionArray) {
+        this(name, shortName, extension, aliasArray, additionalExtensionArray, shortName);
+    }
+
+    public GDLanguage(final String name, final String shortName, final String extension, final String[] aliasArray,
+        final String[] additionalExtensionArray, final String moduleSuffix) {
         this.name = name;
         this.shortName = shortName;
+        this.moduleSuffix = moduleSuffix;
         this.extension = extension;
         this.aliasArray = aliasArray;
 

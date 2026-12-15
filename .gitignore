@@ -98,3 +98,10 @@ GD*Sounds.*
 
 
 non_gwt_javascript.js
+
+# C# support classes with tracked Java counterparts
+!/GDGameBaseJavaLibraryCSharpM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.cs
+!/GDGameBaseJavaLibraryCSharpM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.cs
+!/GDGameJavaLibraryCSharpM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.cs
+!/platform/j2*/GDGameJ2*JavaLibraryCSharpM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.cs
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryCSharpM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.cs

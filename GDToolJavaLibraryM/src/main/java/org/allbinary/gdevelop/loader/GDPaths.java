@@ -140,7 +140,7 @@ public class GDPaths {
         this.THREED_RESOURCES_PATH = this.PROJECT_PATH + assetsDirectory + threedPath;
         this.ASSETS_PATH = this.PROJECT_PATH + assetsDirectory + "assets\\";
 
-        this.ROTATION_ANIMATION_FILE_PATH = this.ROOT_PATH + "GDGameGeneratedJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\animation\\GDRotationAnimation.txt";
+        this.ROTATION_ANIMATION_FILE_PATH = this.GEN_PATH + "GDGameGeneratedJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\animation\\GDRotationAnimation.txt";
     }
 
     /**
@@ -276,11 +276,11 @@ public class GDPaths {
             final String suffix = this.MODULE_SUFFIX_ARRAY[index];
             if (segment.endsWith(suffix)) {
                 final String base = segment.substring(0, segment.length() - suffix.length());
-                if (base.endsWith(this.language.shortName)) {
+                if (base.endsWith(this.language.moduleSuffix)) {
                     //Already a language module such as GDGameAndroidApplicationNoLicensingKtGradle
                     return segment;
                 }
-                return new StringBuilder().append(base).append(this.language.shortName).append(suffix).toString();
+                return new StringBuilder().append(base).append(this.language.moduleSuffix).append(suffix).toString();
             }
         }
         return segment;

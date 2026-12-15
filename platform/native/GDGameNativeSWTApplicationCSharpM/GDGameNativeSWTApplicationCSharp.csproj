@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath Condition="'$(DesktopGameOutputPath)' != ''">$(DesktopGameOutputPath)</OutputPath>
+    <StartupObject>org.microemu.app.NativeBareMain</StartupObject>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GameLauncher>$(GDGamesRoot)platform\j2se\GDGameJ2SEWithSWTCSharpM\</GameLauncher>
+    <JavaSwtApplication>$(GDGamesRoot)platformx\j2se\GDGameJ2SEWithSWTApplicationM\</JavaSwtApplication>
+    <GameResources Condition="'$(GameResources)' == ''">$(JavaSwtApplication)src\main\resources\</GameResources>
+    <SharedGameResources Condition="'$(SharedGameResources)' == ''">$(JavaSwtApplication)target\resources\</SharedGameResources>
+    <MicroEmulatorSkin>$(AllBinaryDesktopCheckoutRoot)AllBinary-Platform-Integration\embedded\j2me\microemulator\custom\MicroemulatorSkinJavaLibraryM\src\main\resources\</MicroEmulatorSkin>
+    <SwtNativeDirectory Condition="'$(SwtNativeDirectory)' == ''">$(GDGamesRoot)platformx\j2se\GDGameJ2SEWithSWTFastBuildApplicationM\</SwtNativeDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(GDGameSourceDirectory)platform\j2se\GDGameJ2SEWithSWTCSharpM\src\main\java\org\microemu\app\NativeBareMain.cs" Link="NativeBareMain.cs" />
+    <ProjectReference Include="$(GameLauncher)GDGameJ2SEWithSWTCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(MicroEmulatorDesktopRoot)microemulator\microemu-avian-javaseCSharp\microemu-avian-javaseCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(MicroEmulatorDesktopRoot)microemulator\microemu-javase-swtCSharp\microemu-javase-swtCSharp.csproj"
+                      GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(MicroEmulatorDesktopRoot)TempMIDPJavaLibraryCSharpM\TempMIDPJavaLibraryCSharp.csproj"
+                      GlobalPropertiesToRemove="OutputPath" Aliases="TempMIDP" />
+    <Content Include="$(SharedGameResources)**\*" Exclude="$(GameResources)**\*"
+             Condition="Exists('$(SharedGameResources)')"
+             Link="%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(GameResources)**\*;$(MicroEmulatorSkin)**\*"
+             Link="%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(SwtNativeDirectory)swt-win32-4430.dll;$(SwtNativeDirectory)swt-gdip-win32-4430.dll"
+             Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckGDevelopDesktopInputs" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(GDGameSourceDirectory)GDGameGeneratedJavaLibraryCSharpM\src\main\java\org\allbinary\game\canvas\GDGameGlobals.cs')"
+           Text="Generate the GDevelop C# sources first or set GDGameSourceRoot to a complete generated GDGamesP source tree." />
+    <Error Condition="!Exists('$(SwtNativeDirectory)swt-win32-4430.dll') Or !Exists('$(SwtNativeDirectory)swt-gdip-win32-4430.dll')"
+           Text="Set SwtNativeDirectory to the directory containing the 64-bit SWT 4430 Windows and GDI+ DLLs." />
+  </Target>
+</Project>
+

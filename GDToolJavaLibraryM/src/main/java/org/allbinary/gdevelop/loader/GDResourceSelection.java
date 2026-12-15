@@ -133,7 +133,7 @@ public class GDResourceSelection {
         if(!this.hasRead) {
             this.hasRead = true;
             final AbFileSystem fileUtil = AbFileSystem.getInstance();
-            final String fileAsString = fileUtil.readAsString(this.gdPaths.ROTATION_ANIMATION_FILE_PATH);
+            final String fileAsString = fileUtil.readAsString(this.gdPaths.getLanguagePath(this.gdPaths.ROTATION_ANIMATION_FILE_PATH));
             if (fileAsString.indexOf(this.FOUND) >= 0) {
 
                 this.hasRotationImages = true;

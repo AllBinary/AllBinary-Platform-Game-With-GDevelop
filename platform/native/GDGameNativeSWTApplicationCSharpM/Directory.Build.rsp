@@ -1,0 +1,2 @@
+-p:CustomBeforeDirectoryBuildProps="%MSBuildThisFileDirectory%DesktopBuild.props"
+-p:CustomAfterMicrosoftCommonTargets="%MSBuildThisFileDirectory%DesktopMicroEmulator.targets"

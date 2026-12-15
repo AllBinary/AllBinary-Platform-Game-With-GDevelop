@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <AllBinaryDesktopCheckoutRoot Condition="'$(AllBinaryDesktopCheckoutRoot)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', '..', '..'))</AllBinaryDesktopCheckoutRoot>
+    <GDGamesRoot Condition="'$(GDGamesRoot)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', '..'))</GDGamesRoot>
+    <GDGameSourceRoot Condition="'$(GDGameSourceRoot)' == ''">$(GDGamesRoot)</GDGameSourceRoot>
+    <GDGameSourceDirectory>$([MSBuild]::NormalizeDirectory('$(GDGameSourceRoot)'))</GDGameSourceDirectory>
+    <AllBinaryDesktopBuildDirectory Condition="'$(AllBinaryDesktopBuildDirectory)' == ''">$(MSBuildThisFileDirectory)target\desktop-dotnet\</AllBinaryDesktopBuildDirectory>
+    <BaseIntermediateOutputPath>$([MSBuild]::NormalizeDirectory('$(AllBinaryDesktopBuildDirectory)', '$(MSBuildProjectName)', 'obj'))</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+    <OutputPath Condition="'$(OutputPath)' == ''">$([MSBuild]::NormalizeDirectory('$(AllBinaryDesktopBuildDirectory)', '$(MSBuildProjectName)', 'bin', '$(Configuration)'))</OutputPath>
+    <AllBinaryRuntimeSourcePath Condition="'$(AllBinaryRuntimeSourcePath)' == ''">$(AllBinaryDesktopCheckoutRoot)workcsharp\j2me\J2SEForCSharpLibraryCSharpM\src\main\java</AllBinaryRuntimeSourcePath>
+    <AllBinaryJsInteropSourcePath Condition="'$(AllBinaryJsInteropSourcePath)' == ''">$(AllBinaryDesktopCheckoutRoot)workingcsharp\replace_these_stub_projects\allbinary_src\J2MEJsInteropCompatibilityJavaLibraryCSharpM\src\main\java</AllBinaryJsInteropSourcePath>
+    <MicroEmulatorDesktopRoot>$(AllBinaryDesktopCheckoutRoot)AllBinary-Platform-Integrationcsharp\embedded\j2me\microemulator\3.0.0\</MicroEmulatorDesktopRoot>
+  </PropertyGroup>
+</Project>
+

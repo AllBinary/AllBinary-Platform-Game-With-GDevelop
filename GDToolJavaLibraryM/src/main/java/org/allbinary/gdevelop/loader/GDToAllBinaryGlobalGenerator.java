@@ -87,25 +87,35 @@ public class GDToAllBinaryGlobalGenerator
         };
 
         final String[] outputArray = {
-            this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + "GDGameBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\GDGameMIDlet.java"),
-            this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + "GDGameThreedBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\GDGameMIDlet.java"),
-            this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + "GDGameGeneratedJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\GDGameCommandFactory.java"),
-            this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + "GDGameThreedBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\graphics\\threed\\min3d\\GDGameThreedLevelBuilderFactory.java"),
-            this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + "GDGameWavSoundsJavaLibraryM\\src\\main\\java\\org\\allbinary\\media\\audio\\GDGameSounds.java"),
-            this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + "platform\\html\\GDGameHTMLPlaynJavaLibraryM\\src\\main\\java\\org\\allbinary\\logic\\system\\PlatformAssetManager.java"),
-            this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + "GDGameGeneratedJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\layer\\GDCustomGameLayerFactory.java"),
-            this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + "GDGameGeneratedJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\layer\\GDCustomGameLayer.java"),
-            this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + "GDGameGeneratedJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\layer\\special\\GDCustomCollidableBehavior.java"),
-            this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + "GDGameGeneratedJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\layer\\special\\GDCustomMaskCollidableBehavior.java"),
-            this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + "GDGamePreBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\GDGameSoftwareInfo.java"),
-            this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + "GDGameThreedPreBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\GDGameSoftwareInfo.java"),
-            this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + "GDGameThreedPreBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\GDGameThreedAnimationResources.java"),
+            "GDGameBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\GDGameMIDlet.java",
+            "GDGameThreedBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\GDGameMIDlet.java",
+            "GDGameGeneratedJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\GDGameCommandFactory.java",
+            "GDGameThreedBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\graphics\\threed\\min3d\\GDGameThreedLevelBuilderFactory.java",
+            "GDGameWavSoundsJavaLibraryM\\src\\main\\java\\org\\allbinary\\media\\audio\\GDGameSounds.java",
+            "platform\\html\\GDGameHTMLPlaynJavaLibraryM\\src\\main\\java\\org\\allbinary\\logic\\system\\PlatformAssetManager.java",
+            "GDGameGeneratedJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\layer\\GDCustomGameLayerFactory.java",
+            "GDGameGeneratedJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\layer\\GDCustomGameLayer.java",
+            "GDGameGeneratedJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\layer\\special\\GDCustomCollidableBehavior.java",
+            "GDGameGeneratedJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\layer\\special\\GDCustomMaskCollidableBehavior.java",
+            "GDGamePreBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\GDGameSoftwareInfo.java",
+            "GDGameThreedPreBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\GDGameSoftwareInfo.java",
+            "GDGameThreedPreBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\GDGameThreedAnimationResources.java",
         };
         
+        final boolean desktopOnly = this.gdPaths.language == GDLanguageFactory.getInstance().CSHARP;
         final int size2 = xslPathInputArray.length;
         for (int index2 = 0; index2 < size2; index2++)
         {
-            final String xslFileAsString = this.gdData.getAsString(xslPathInputArray[index2], sharedBytes);
+            final String xslPath = xslPathInputArray[index2];
+            if (desktopOnly && (xslPath.equals(this.gdData.GD_THREED_GAME_MIDLET)
+                    || xslPath.equals(this.gdData.GD_THREED_LEVEL_BUILDER_FACTORY)
+                    || xslPath.equals(this.gdData.GD_PLATFORM_ASSET_MANAGER)
+                    || xslPath.equals(this.gdData.GD_THREED_PREBASE_GAME_SOFTWARE_INFO)
+                    || xslPath.equals(this.gdData.GD_THREED_ANIMATION_RESOURCES))) {
+                continue;
+            }
+            final String outputPath = this.gdPaths.getOutputPath(this.gdPaths.GEN_PATH + outputArray[index2]);
+            final String xslFileAsString = this.gdData.getAsString(xslPath, sharedBytes);
 
             final String newFileAsString = xslFileAsString;
             final String updatedXslDocumentStr = newFileAsString;
@@ -115,14 +125,14 @@ public class GDToAllBinaryGlobalGenerator
 
             //logUtil.put(xmlDocumentStr, this, commonStrings.PROCESS);
             //this.bufferedWriterUtil.overwrite(MIDLET_XML, xmlDocumentStr);
-            String result = this.gdXslTemplates.translate(xslPathInputArray[index2], updatedXslDocumentStr, xmlDocumentStr);
+            String result = this.gdXslTemplates.translate(xslPath, updatedXslDocumentStr, xmlDocumentStr);
 
             final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
             result = replaceLT.all(result);
 
             this.stringMaker.delete(0, this.stringMaker.length());
-            this.logUtil.putF(this.stringMaker.append(this.gdToolStrings.FILENAME).append(outputArray[index2]).toString(), this, this.commonStrings.PROCESS);
-            this.bufferedWriterUtil.overwrite(outputArray[index2], result);
+            this.logUtil.putF(this.stringMaker.append(this.gdToolStrings.FILENAME).append(outputPath).toString(), this, this.commonStrings.PROCESS);
+            this.bufferedWriterUtil.overwrite(outputPath, result);
         }
         
         this.stringMaker.delete(0, this.stringMaker.length());

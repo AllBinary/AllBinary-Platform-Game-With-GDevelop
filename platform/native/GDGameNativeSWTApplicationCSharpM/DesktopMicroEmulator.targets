@@ -1,0 +1,120 @@
+<Project>
+  <ItemGroup>
+    <_LegacyMidpReference Include="@(ProjectReference->WithMetadataValue('Filename', 'microemu-midp-for-polyglotCSharp'));@(ProjectReference->WithMetadataValue('Filename', 'microemu-midpCSharp'))" />
+    <_LegacyCldcReference Include="@(ProjectReference->WithMetadataValue('Filename', 'microemu-cldc-for-polyglotCSharp'));@(ProjectReference->WithMetadataValue('Filename', 'microemu-cldcCSharp'))" />
+    <ProjectReference Remove="@(_LegacyMidpReference);@(_LegacyCldcReference)" />
+    <ProjectReference Include="$(MicroEmulatorDesktopRoot)microemulator\microemu-midpCSharp\microemu-midpCSharp.csproj"
+                      Condition="'@(_LegacyMidpReference)' != ''"
+                      GlobalPropertiesToRemove="OutputPath" />
+    <!-- CLDC provides its own null connector in the desktop runtime. -->
+    <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'microemu-javase-nullCSharp'))"
+                      Condition="'$(MSBuildProjectName)' == 'microemu-cldcCSharp'" />
+    <ProjectReference Include="$(MicroEmulatorDesktopRoot)microemulator\microemu-cldcCSharp\microemu-cldcCSharp.csproj"
+                      Condition="'@(_LegacyCldcReference)' != ''"
+                      GlobalPropertiesToRemove="OutputPath" />
+    <!-- The desktop MIDP assembly supplies the OpenGL types used by this factory. -->
+    <ProjectReference Update="@(ProjectReference->WithMetadataValue('Filename', 'OpenGLESBaseJavaLibraryCSharp'))" Aliases="OpenGLESBase" Condition="'$(MSBuildProjectName)' == 'J2SEForJ2MEJavaLibraryCSharp'" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'microemu-midpCSharp' Or '$(MSBuildProjectName)' == 'GDGameJ2SEWithSWTCSharp' Or '$(MSBuildProjectName)' == 'GDGameNativeSWTApplicationCSharp'">
+    <DefineConstants>$(DefineConstants);ALLBINARY_DESKTOP_MIDP</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'GDGameJ2SEWithSWTCSharp'">
+    <ProjectReference Include="$(MicroEmulatorDesktopRoot)microemulator\microemu-javase-swtCSharp\microemu-javase-swtCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'microemu-midpCSharp'">
+    <!-- Reuse the MMAPI sources so MIDP and JSR-135 share the desktop assembly's types. -->
+    <Compile Include="$(AllBinaryDesktopCheckoutRoot)working_thirdpartycsharp\embedded\j2me\microemulator\2_0_4\microemu-midpCSharp\src\main\java\javax\microedition\media\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <_NullForm Include="@(ProjectReference->WithMetadataValue('Filename', 'NullCustomUIJavaLibraryCSharp'))" />
+    <_NullFormPre Include="@(ProjectReference->WithMetadataValue('Filename', 'NullCustomUIPreJavaLibraryCSharp'))" />
+    <ProjectReference Remove="@(_NullForm);@(_NullFormPre)" />
+    <ProjectReference Include="$(MicroEmulatorDesktopRoot)..\custom\MicroEmulatorCustomUIJavaLibraryCSharpM\MicroEmulatorCustomUIJavaLibraryCSharp.csproj" Condition="'@(_NullForm)' != ''" GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(MicroEmulatorDesktopRoot)..\custom\MicroEmulatorCustomUIPreJavaLibraryCSharpM\MicroEmulatorCustomUIPreJavaLibraryCSharp.csproj" Condition="'@(_NullFormPre)' != ''" GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'FormJavaLibraryCSharp'))" Condition="'$(MSBuildProjectName)' == 'MicroEmulatorCustomUIJavaLibraryCSharp'" />
+  </ItemGroup>
+  <!-- Desktop dependencies already share one MIDP assembly, so linked copies of
+       AllBinary font and paint classes would create a second CLR type identity. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'MicroEmulatorCustomUIPreJavaLibraryCSharp'">
+    <Compile Remove="..\..\..\..\..\..\workingcsharp\j2me\AllBinaryJ2MELibraryCSharpM\src\main\java\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'MicroEmulatorCustomUIJavaLibraryCSharp'">
+    <ProjectReference Update="@(ProjectReference->WithMetadataValue('Filename', 'AllBinaryJ2MELibraryCSharp'))" Aliases="global,MicroEmulatorCustomUIPreJavaLibraryCSharp" />
+    <Compile Remove="..\..\..\..\..\..\workingcsharp\j2me\J2SEForJ2MEJavaLibraryCSharpM\src\main\java\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <_DesktopResource Include="@(ProjectReference->WithMetadataValue('Filename', 'PCResourceLibraryCSharp'))" />
+    <ProjectReference Remove="@(_DesktopResource)" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\j2me\ResourceLibraryCSharpM\ResourceLibraryCSharp.csproj" Condition="'@(_DesktopResource)' != ''" GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
+  <ItemGroup>
+    <_AwtImage Include="@(ProjectReference->WithMetadataValue('Filename', 'ImageJ2SEJavaLibraryCSharp'))" />
+    <_SwtImage Include="@(ProjectReference->WithMetadataValue('Filename', 'ImageSwtJ2SEJavaLibraryCSharp'))" />
+    <ProjectReference Remove="@(_AwtImage)" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\j2me\media\graphics\animation\image\ImageSwtJ2SEJavaLibraryCSharpM\ImageSwtJ2SEJavaLibraryCSharp.csproj"
+                      Condition="'@(_AwtImage)' != '' And '@(_SwtImage)' == '' And '$(MSBuildProjectName)' != 'ImageSwtJ2SEJavaLibraryCSharp'"
+                      GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Update="@(ProjectReference->WithMetadataValue('Filename', 'OpenGLESBaseJavaLibraryCSharp'))"
+                      Aliases="OpenGLESBase"
+                      Condition="'$(MSBuildProjectName)' == 'SWTToJ2MELibraryCSharp' Or '$(MSBuildProjectName)' == 'OpenGLESJavaLibraryCSharp'" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'DungeonGeneratorJavaLibraryCSharp'">
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\j2me\J2SEForJ2MEJavaLibraryCSharpM\J2SEForJ2MEJavaLibraryCSharp.csproj"
+                      GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\j2me\lib\BaseMathLibraryCSharpM\BaseMathLibraryCSharp.csproj"
+                      GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
+  <ItemGroup>
+    <_FullOpenGLES Include="@(ProjectReference->WithMetadataValue('Filename', 'OpenGLESJavaLibraryCSharp'))" />
+    <_NullOpenGLES Include="@(ProjectReference->WithMetadataValue('Filename', 'OpenGLNoneOtherJavaLibraryCSharp'))" />
+    <ProjectReference Remove="@(_FullOpenGLES)" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\graphics\opengl\OpenGLNoneOtherJavaLibraryCSharpM\OpenGLNoneOtherJavaLibraryCSharp.csproj"
+                      Condition="'@(_FullOpenGLES)' != '' And '@(_NullOpenGLES)' == '' And '$(MSBuildProjectName)' != 'OpenGLNoneOtherJavaLibraryCSharp'"
+                      GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Update="@(ProjectReference->WithMetadataValue('Filename', 'microemu-midpCSharp'))"
+                      Aliases="global,DesktopMIDP" Condition="'$(MSBuildProjectName)' == 'AdvancedRTSGameJavaLibraryCSharp'" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'GDFormJavaLibraryCSharp'">
+    <ProjectReference Include="$(GDGamesRoot)GDGameJavaLibraryCSharpM\GDGameJavaLibraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\j2me\input\MotionGestureJavaLibraryCSharpM\MotionGestureJavaLibraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\j2me\input\MotionGestureBaseJavaLibraryCSharpM\MotionGestureBaseJavaLibraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'ImageSwtJ2SEJavaLibraryCSharp'">
+    <ProjectReference Update="@(ProjectReference->WithMetadataValue('Filename', 'OpenGLNoneOtherJavaLibraryCSharp'))" Aliases="global,OpenGLNoneOtherJavaLibraryCSharp" />
+    <ProjectReference Update="@(ProjectReference->WithMetadataValue('Filename', 'OpenGLESNullImageJavaLibraryCSharp'))" Aliases="global,OpenGLESJavaLibraryCSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <_MobileLog Include="@(ProjectReference->WithMetadataValue('Filename', 'LogJ2MEJavaLibraryCSharp'))" />
+    <_DesktopLog Include="@(ProjectReference->WithMetadataValue('Filename', 'LogJ2SEJavaLibraryCSharp'))" />
+    <ProjectReference Remove="@(_MobileLog)" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\allbinary_src\LogJ2SEJavaLibraryCSharpM\LogJ2SEJavaLibraryCSharp.csproj"
+                      Condition="'@(_MobileLog)' != '' And '@(_DesktopLog)' == '' And '$(MSBuildProjectName)' != 'LogJ2SEJavaLibraryCSharp'" GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'GDFormJavaLibraryCSharp'">
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\j2me\input\platform\pc\GameInputSwtJavaLibraryCSharpM\GameInputSwtJavaLibraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\j2me\input\platform\pc\GameInputPCMotionJavaLibraryCSharpM\GameInputPCMotionJavaLibraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\j2me\logging\LoggingJ2MEAllCSharpM\LoggingJ2MEAllCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'NoGyroSensorJavaLibraryCSharp'">
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\j2me\input\MotionGestureBaseJavaLibraryCSharpM\MotionGestureBaseJavaLibraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+    <Compile Remove="src\main\java\org\allbinary\input\motion\**\*.cs;src\main\java\org\allbinary\game\input\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'GDFormJavaLibraryCSharp'">
+    <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'GameInputNoPersistanceLibraryCSharp'))" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\j2me\games\GameInputPersistanceLibraryCSharpM\GameInputPersistanceLibraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'ImageCacheLazyJ2MEJavaLibraryCSharp'">
+    <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'GameResourceNoneJavaLibraryCSharp'));@(ProjectReference->WithMetadataValue('Filename', 'LazyGameResourceNoneJavaLibraryCSharp'))" />
+    <ProjectReference Include="$(GDGamesRoot)resource\GDGameResourceJavaLibraryCSharpM\GDGameResourceJavaLibraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'GameSoundsJavaLibraryCSharp' Or '$(MSBuildProjectName)' == 'GDGameBaseJavaLibraryCSharp'">
+    <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'NotDeviceSpecificNoMediaMIDP1LibraryCSharp'))" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\j2me\media\sound\J2SEMediaMIDPMinimalJavaLibraryCSharpM\J2SEMediaMIDPMinimalJavaLibraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'AllBinaryJ2MELibraryCSharp'">
+    <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'NoSystemJavaLibraryCSharp'))" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\allbinary_src\hardware\PersonalComputerSystemJavaLibraryCSharpM\PersonalComputerSystemJavaLibraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
+  <Import Project="$(AllBinaryDesktopCheckoutRoot)workcsharp\j2me\GDGameDesktopCompatibilityCSharpM\DesktopCompatibility.targets" />
+</Project>

@@ -90,11 +90,14 @@ public class GDToAllBinarySoundsGenerator
 
     public void process() throws Exception {
 
-        final File file = new File(this.gdPaths.ROOT_PATH);
-        ResourceUtil.getInstance().setLoadingPaths(
-            file.getAbsolutePath() + this.gdPaths.SOUND_RESOURCES_ROOT_PATH + "sounds\\release\\wav\\",
-            //"G:\\mnt\\bc\\mydev\\GDGamesP\\Resources\\sounds\\release\\wav\\", 
-            ".wav");
+        final String soundDirectory;
+        if (this.gdPaths.language == GDLanguageFactory.getInstance().CSHARP) {
+            // SOUND_RESOURCES_ROOT_PATH is already relative to the tool or absolute.
+            soundDirectory = new File(this.gdPaths.SOUND_RESOURCES_ROOT_PATH, "sounds\\release\\wav").getCanonicalPath() + File.separator;
+        } else {
+            soundDirectory = new File(this.gdPaths.ROOT_PATH).getAbsolutePath() + this.gdPaths.SOUND_RESOURCES_ROOT_PATH + "sounds\\release\\wav\\";
+        }
+        ResourceUtil.getInstance().setLoadingPaths(soundDirectory, ".wav");
         Features.getInstance().add(GameFeatureFactory.getInstance().SOUND);
 
 

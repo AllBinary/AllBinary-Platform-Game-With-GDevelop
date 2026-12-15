@@ -56,7 +56,10 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
     private final String BUILTIN_GDNODE_START_WITH_PATH = this.GENERATED_START_WITH_ROOT_PATH + "\\node\\builtin\\GD";
     private final String ACTION_GDNODE_START_WITH_PATH = this.GENERATED_START_WITH_ROOT_PATH + "\\node\\action\\GD";
 
-    private final String PACKAGE = "package org.allbinary.game.canvas.node.";
+    private static boolean hasNodeDeclaration(final String result) {
+        return result.contains("package org.allbinary.game.canvas.node.")
+            || result.contains("namespace org.allbinary.game.canvas.node.");
+    }
     private final String BUILT_IN = "BuiltIn";
     private final String END2 = "GDNodes.java";
 
@@ -960,7 +963,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                     //String fileName = stringMaker.append(START[index2]).append(layoutIndex).append(MIDDLE[index2]).append(indexAsString.substring(indexAsString.length() - 2, indexAsString.length() - 1)).append(END[index2]).toString();
                     String fileName = this.gdPaths.getOutputPath(stringMaker.append(BUILT_IN_START[index2]).appendint(layoutIndex).append(BUILT_IN_MIDDLE[index2]).appendint(fileIndex).append(BUILT_IN_END[index2]).toString());
 
-                    if (result.indexOf(this.PACKAGE) < 0) {
+                    if (!hasNodeDeclaration(result)) {
                         stringMaker.delete(0, stringMaker.length());
                         this.logUtil.putF(stringMaker.append(this.NO_GDNODE).append(this.gdToolStrings.FILENAME).append(fileName).toString(), this, this.commonStrings.PROCESS);
                         continue;
@@ -1076,7 +1079,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                     stringMaker.delete(0, stringMaker.length());
                     String fileName = this.gdPaths.getOutputPath(stringMaker.append(ACTION_GDNODES_START[index2]).appendint(layoutIndex).append(ACTION_GDNODES_MIDDLE[index2]).appendint(fileIndex).append(ACTION_GDNODES_END[index2]).toString());
 
-                    if (result.indexOf(this.PACKAGE) < 0) {
+                    if (!hasNodeDeclaration(result)) {
                         stringMaker.delete(0, stringMaker.length());
                         this.logUtil.putF(stringMaker.append(this.NO_GDNODE).append(this.gdToolStrings.FILENAME).append(fileName).toString(), this, this.commonStrings.PROCESS);
                         continue;
