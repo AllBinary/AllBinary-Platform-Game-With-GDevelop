@@ -139,3 +139,13 @@ non_gwt_javascript.js
 !/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/layer/**/GDCustom*Dart.xsl
 !/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsDart.xsl
 !/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesDart.xsl
+
+# Scala support counterparts and direct templates
+!/GDGameBaseJavaLibraryScalaM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.scala
+!/GDGameBaseJavaLibraryScalaM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.scala
+!/GDGameJavaLibraryScalaM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.scala
+!/platform/j2*/GDGameJ2*JavaLibraryScalaM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.scala
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryScalaM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.scala
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/layer/**/GDCustom*Scala.xsl
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsScala.xsl
+!/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesScala.xsl

@@ -75,6 +75,16 @@ public class GDLanguagePathsTest extends TestCase {
             paths.getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\GDGameMIDlet.java"));
     }
 
+    public void testScalaDesktopPaths() {
+        final GDLanguage language = this.gdLanguageFactory.SCALA;
+        assertSame(language, this.gdLanguageFactory.get("Scala"));
+        final GDPaths paths = this.create(language);
+        assertTrue(paths.isDesktopOnly());
+        assertEquals("GDLayoutScala.xsl", paths.getXslPath("GDLayout.xsl"));
+        assertEquals("..\\GDGameBaseJavaLibraryScalaM\\src\\GDGameMIDlet.scala",
+            paths.getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\GDGameMIDlet.java"));
+    }
+
     public void testAngelScriptAndActionScriptUseDistinctModules() {
         final GDLanguage language = this.gdLanguageFactory.ANGELSCRIPT;
         assertSame(language, this.gdLanguageFactory.get("AngelScript"));
