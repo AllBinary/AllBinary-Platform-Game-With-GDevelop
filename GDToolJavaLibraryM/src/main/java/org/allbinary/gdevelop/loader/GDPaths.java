@@ -262,7 +262,7 @@ public class GDPaths {
 
     public boolean isDesktopOnly() {
         final GDLanguageFactory factory = GDLanguageFactory.getInstance();
-        return this.language == factory.CSHARP || this.language == factory.C || this.language == factory.ANGELSCRIPT || this.language == factory.DART || this.language == factory.SCALA || this.language == factory.D;
+        return this.language == factory.CSHARP || this.language == factory.C || this.language == factory.ANGELSCRIPT || this.language == factory.DART || this.language == factory.SCALA || this.language == factory.D || this.language == factory.JULIA;
     }
 
     public void writeGeneratedFile(final String path, final String result) throws Exception {

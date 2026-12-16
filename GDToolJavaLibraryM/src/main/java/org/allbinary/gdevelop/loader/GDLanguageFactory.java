@@ -72,7 +72,7 @@ public class GDLanguageFactory {
     public final GDLanguage OBERON_PLUS = new GDLanguage(this.commonDataFileStrings.OBERON_PLUS, this.commonDataFileStrings.OBX_SHORT_NAME, this.commonDataFileStrings._OBX, new String[] {this.commonDataFileStrings.OBERON, this.commonDataFileStrings.OBERON_PLUS_ALIAS});
     public final GDLanguage SCALA = new GDLanguage(this.commonDataFileStrings.SCALA, this.commonDataFileStrings.SCALA_SHORT_NAME, this.commonDataFileStrings._SCALA, NO_ALIASES);
     public final GDLanguage GROOVY = new GDLanguage(this.commonDataFileStrings.GROOVY, this.commonDataFileStrings.GROOVY_SHORT_NAME, this.commonDataFileStrings._GROOVY, NO_ALIASES);
-    public final GDLanguage JULIA = new GDLanguage(this.commonDataFileStrings.JULIA, this.commonDataFileStrings.JL_SHORT_NAME, this.commonDataFileStrings._JL, NO_ALIASES);
+    public final GDLanguage JULIA = new GDLanguage(this.commonDataFileStrings.JULIA, "Julia", this.commonDataFileStrings._JL, new String[] {this.commonDataFileStrings.JL_SHORT_NAME});
     public final GDLanguage TCL = new GDLanguage(this.commonDataFileStrings.TCL, this.commonDataFileStrings.TCL_SHORT_NAME, this.commonDataFileStrings._TCL, NO_ALIASES);
     public final GDLanguage WREN = new GDLanguage(this.commonDataFileStrings.WREN, this.commonDataFileStrings.WREN_SHORT_NAME, this.commonDataFileStrings._WREN, NO_ALIASES);
     public final GDLanguage JANET = new GDLanguage(this.commonDataFileStrings.JANET, this.commonDataFileStrings.JANET_SHORT_NAME, this.commonDataFileStrings._JANET, NO_ALIASES);

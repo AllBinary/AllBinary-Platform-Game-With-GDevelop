@@ -159,3 +159,13 @@ non_gwt_javascript.js
 !/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/layer/**/GDCustom*D.xsl
 !/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsD.xsl
 !/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesD.xsl
+
+# Julia support counterparts and direct templates
+!/GDGameBaseJavaLibraryJuliaM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.jl
+!/GDGameBaseJavaLibraryJuliaM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.jl
+!/GDGameJavaLibraryJuliaM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.jl
+!/platform/j2*/GDGameJ2*JavaLibraryJuliaM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.jl
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryJuliaM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.jl
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/layer/**/GDCustom*Julia.xsl
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsJulia.xsl
+!/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesJulia.xsl
