@@ -117,3 +117,15 @@ non_gwt_javascript.js
 !/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/layer/**/GDCustom*C.xsl
 !/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsC.xsl
 !/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesC.xsl
+
+# AngelScript support classes with tracked Java counterparts
+!/GDGameBaseJavaLibraryAngelScriptM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.as
+!/GDGameBaseJavaLibraryAngelScriptM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.as
+!/GDGameJavaLibraryAngelScriptM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.as
+!/platform/j2*/GDGameJ2*JavaLibraryAngelScriptM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.as
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryAngelScriptM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.as
+
+# Keep direct AngelScript templates visible beside generated game files.
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/layer/**/GDCustom*AngelScript.xsl
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsAngelScript.xsl
+!/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesAngelScript.xsl

@@ -514,9 +514,8 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
         if (index2 == 0) {
             this.logUtil.putF(this.RESULT + result, this, this.commonStrings.PROCESS);
             stringMaker.delete(0, stringMaker.length());
-            String formattedXml = XmlDocumentHelper.getInstance().format(stringMaker.append(this.GAME_START).append(result).append(this.GAME_END).toString());
-            final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
-            formattedXml = replaceLT.all(formattedXml);
+            final String formattedXml = XmlDocumentHelper.getInstance().format(stringMaker.append(this.GAME_START).append(result).append(this.GAME_END).toString());
+            // Keep XML entities intact. The source-code branch below decodes operators.
             gdPaths.writeGeneratedFile(fileName, formattedXml);
         } else {
             final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
@@ -814,9 +813,8 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                     stringMaker.delete(0, stringMaker.length());
                     this.logUtil.putF(stringMaker.append(this.RESULT).append(result).toString(), this, this.commonStrings.PROCESS);
                     stringMaker.delete(0, stringMaker.length());
-                    String formattedXml = XmlDocumentHelper.getInstance().format(stringMaker.append(this.GAME_START).append(result).append(this.GAME_END).toString());
-                    final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
-                    formattedXml = replaceLT.all(formattedXml);
+                    final String formattedXml = XmlDocumentHelper.getInstance().format(stringMaker.append(this.GAME_START).append(result).append(this.GAME_END).toString());
+                    // Keep XML entities intact. The source-code branch below decodes operators.
                     gdPaths.writeGeneratedFile(fileName, formattedXml);
                 } else {
                     final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);

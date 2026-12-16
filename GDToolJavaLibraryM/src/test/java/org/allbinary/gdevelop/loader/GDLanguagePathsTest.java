@@ -65,6 +65,17 @@ public class GDLanguagePathsTest extends TestCase {
             "generated\\GDGameGeneratedJavaLibraryCSharpM\\"));
     }
 
+    public void testAngelScriptAndActionScriptUseDistinctModules() {
+        final GDLanguage language = this.gdLanguageFactory.ANGELSCRIPT;
+        assertSame(language, this.gdLanguageFactory.get("AngelScript"));
+        assertSame(this.gdLanguageFactory.ACTIONSCRIPT, this.gdLanguageFactory.get(".as"));
+        final GDPaths paths = this.create(language);
+        assertTrue(paths.isDesktopOnly());
+        assertEquals("GDLayoutAngelScript.xsl", paths.getXslPath("GDLayout.xsl"));
+        assertEquals("..\\GDGameBaseJavaLibraryAngelScriptM\\src\\GDGameMIDlet.as",
+            paths.getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\GDGameMIDlet.java"));
+    }
+
     public void testC23Paths() {
         final GDPaths paths = this.create(this.gdLanguageFactory.C);
         assertTrue(paths.isDesktopOnly());

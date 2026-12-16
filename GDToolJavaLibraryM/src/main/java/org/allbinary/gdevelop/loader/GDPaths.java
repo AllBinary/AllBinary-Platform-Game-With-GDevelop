@@ -262,7 +262,7 @@ public class GDPaths {
 
     public boolean isDesktopOnly() {
         final GDLanguageFactory factory = GDLanguageFactory.getInstance();
-        return this.language == factory.CSHARP || this.language == factory.C;
+        return this.language == factory.CSHARP || this.language == factory.C || this.language == factory.ANGELSCRIPT;
     }
 
     public void writeGeneratedFile(final String path, final String result) throws Exception {

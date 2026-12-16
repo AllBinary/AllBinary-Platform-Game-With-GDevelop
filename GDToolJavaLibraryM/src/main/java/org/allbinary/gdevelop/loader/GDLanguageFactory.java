@@ -79,12 +79,14 @@ public class GDLanguageFactory {
     public final GDLanguage GRAIN = new GDLanguage(this.commonDataFileStrings.GRAIN, this.commonDataFileStrings.GR_SHORT_NAME, this.commonDataFileStrings._GR, NO_ALIASES);
     public final GDLanguage ELM = new GDLanguage(this.commonDataFileStrings.ELM, this.commonDataFileStrings.ELM_SHORT_NAME, this.commonDataFileStrings._ELM, NO_ALIASES);
 
+    public final GDLanguage ANGELSCRIPT = new GDLanguage("angelscript", "AngelScript", this.commonDataFileStrings._AS, NO_ALIASES);
+
     public final GDLanguage[] LANGUAGE_ARRAY = {
         JAVA, KOTLIN, TYPESCRIPT, JAVASCRIPT, CPP, PYTHON, GO, CSHARP, ADA, RUST,
         LUA, C, ZIG, RUBY, PERL, OBJECT_PASCAL, OCAML, HASKELL, HAXE, ERLANG,
         COBOL, FORTRAN, DART, ELIXIR, OBJECTIVE_C, SWIFT, ASM, NIM, VALA, LISP,
         RACKET, SCHEME, ACTIONSCRIPT, OBERON_PLUS, SCALA, GROOVY, JULIA, TCL, WREN, JANET,
-        GRAIN, ELM,
+        GRAIN, ELM, ANGELSCRIPT,
     };
 
     /**
