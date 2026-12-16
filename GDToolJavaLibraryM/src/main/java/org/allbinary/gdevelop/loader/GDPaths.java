@@ -14,6 +14,7 @@
 package org.allbinary.gdevelop.loader;
 
 import java.io.File;
+import org.allbinary.logic.io.BufferedWriterUtil;
 
 import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -255,6 +256,33 @@ public class GDPaths {
         }
 
         return result;
+    }
+
+    static final String C_SOURCE_MARKER = "//@@ABSOURCE@@";
+
+    public boolean isDesktopOnly() {
+        final GDLanguageFactory factory = GDLanguageFactory.getInstance();
+        return this.language == factory.CSHARP || this.language == factory.C;
+    }
+
+    public void writeGeneratedFile(final String path, final String result) throws Exception {
+        final BufferedWriterUtil writer = BufferedWriterUtil.getInstance();
+        if (this.language != GDLanguageFactory.getInstance().C || !path.endsWith(this.outputExtensionArray[0])) {
+            writer.overwrite(path, result);
+            return;
+        }
+        final int split = result.indexOf(C_SOURCE_MARKER);
+        if (split < 0 || split != result.lastIndexOf(C_SOURCE_MARKER)) {
+            throw new IllegalArgumentException("Expected one C header/source separator for " + path);
+        }
+        final String header = result.substring(0, split).trim();
+        final String source = result.substring(split + C_SOURCE_MARKER.length()).trim();
+        if (header.isEmpty() || source.isEmpty()) {
+            throw new IllegalArgumentException("Empty C header or implementation for " + path);
+        }
+        final String base = path.substring(0, path.length() - this.outputExtensionArray[0].length());
+        writer.overwrite(base + this.outputExtensionArray[1], header + "\n");
+        writer.overwrite(path, source + "\n");
     }
 
     private boolean isModuleSegment(final String segment) {

@@ -58,7 +58,7 @@ public class GDToAllBinaryGenerationTool
 
     // The desktop C# target uses only 2D resources. Android generators resolve
     // their templates during construction, before process() is called.
-    private final boolean desktopOnly = this.gdPaths.language == GDLanguageFactory.getInstance().CSHARP;
+    private final boolean desktopOnly = this.gdPaths.isDesktopOnly();
     private final GDNameGenerator[] gdNameFileGeneratorArray = this.desktopOnly ? new GDNameGenerator[0] : new GDNameGenerator[] {
         new GDToAndroidManifestGenerator(),
         new GDToAndroidManifestGradleGenerator(),

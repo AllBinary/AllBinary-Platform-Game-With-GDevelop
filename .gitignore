@@ -105,3 +105,15 @@ non_gwt_javascript.js
 !/GDGameJavaLibraryCSharpM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.cs
 !/platform/j2*/GDGameJ2*JavaLibraryCSharpM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.cs
 !/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryCSharpM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.cs
+
+# C23 support pairs with tracked Java counterparts
+!/GDGameBaseJavaLibraryC23M/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.[ch]
+!/GDGameBaseJavaLibraryC23M/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.[ch]
+!/GDGameJavaLibraryC23M/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.[ch]
+!/platform/j2*/GDGameJ2*JavaLibraryC23M/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.[ch]
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryC23M/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.[ch]
+
+# C23 generator templates share prefixes with generated game classes.
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/layer/**/GDCustom*C.xsl
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsC.xsl
+!/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesC.xsl

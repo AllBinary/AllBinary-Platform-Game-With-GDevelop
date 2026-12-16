@@ -1,0 +1,655 @@
+#ifndef ORG_ALLBINARY_GAME_CANVAS_GDGAMESTARTCANVAS_H
+#define ORG_ALLBINARY_GAME_CANVAS_GDGAMESTARTCANVAS_H
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.canvas
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include "allbinary_java.h"
+typedef struct GD0SpecialAnimation GD0SpecialAnimation;
+typedef struct GDGameGameCanvas GDGameGameCanvas;
+typedef struct GDGameSoftwareInfo GDGameSoftwareInfo;
+typedef struct GDGameMenuPaintable GDGameMenuPaintable;
+typedef struct CommandListener CommandListener;
+typedef struct NullCommandListener NullCommandListener;
+typedef struct GDGameStaticInitializerFactory GDGameStaticInitializerFactory;
+typedef struct GDGameLayerManager GDGameLayerManager;
+typedef struct PreLogUtil PreLogUtil;
+typedef struct GameInfo GameInfo;
+typedef struct GameMode GameMode;
+typedef struct GameTypeFactory GameTypeFactory;
+typedef struct PlayerTypesFactory PlayerTypesFactory;
+typedef struct GameSpeed GameSpeed;
+typedef struct DemoCanvas DemoCanvas;
+typedef struct GameCanvasRunnableInterface GameCanvasRunnableInterface;
+typedef struct AllBinaryGameLayerManager AllBinaryGameLayerManager;
+typedef struct ColorFillPaintableFactory ColorFillPaintableFactory;
+typedef struct BasicHighScoresFactory BasicHighScoresFactory;
+typedef struct BasicColorFactory BasicColorFactory;
+typedef struct FormPaintable FormPaintable;
+typedef struct NullInitUpdatePaintable NullInitUpdatePaintable;
+typedef struct NullPaintable NullPaintable;
+typedef struct AbeClientInformationInterface AbeClientInformationInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#include "org/allbinary/game/displayable/canvas/DemoCanvas.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
+
+typedef struct GDGameStartCanvas GDGameStartCanvas;
+struct GDGameStartCanvas {
+    DemoCanvas base;
+    int32_t WAIT;
+};
+
+
+GDGameStartCanvas* GDGameStartCanvas_new(AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener);
+
+void GDGameStartCanvas_init(GDGameStartCanvas* this, AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener);
+
+void GDGameStartCanvas_initPostPaint(GDGameStartCanvas* this);
+
+int32_t GDGameStartCanvas_getNextRandom(GDGameStartCanvas* this);
+
+AllBinaryGameLayerManager* GDGameStartCanvas_createGameLayerManager(GDGameStartCanvas* this, int32_t randomValue);
+
+GameCanvasRunnableInterface* GDGameStartCanvas_createRunnable(GDGameStartCanvas* this, int32_t randomValue);
+#define GDGameStartCanvas_new2 GDGameStartCanvas_new
+#define GDGameStartCanvas_init2 GDGameStartCanvas_init
+#ifndef GDGameStartCanvas_onEvent
+#define GDGameStartCanvas_onEvent DemoCanvas_onEvent
+#endif
+#ifndef GDGameStartCanvas_onDisplayChangeEvent
+#define GDGameStartCanvas_onDisplayChangeEvent DemoCanvas_onDisplayChangeEvent
+#endif
+#ifndef GDGameStartCanvas_getCustomCommands
+#define GDGameStartCanvas_getCustomCommands DemoCanvas_getCustomCommands
+#endif
+#ifndef GDGameStartCanvas_initCommands
+#define GDGameStartCanvas_initCommands DemoCanvas_initCommands
+#endif
+#ifndef GDGameStartCanvas_mediaInit
+#define GDGameStartCanvas_mediaInit DemoCanvas_mediaInit
+#endif
+#ifndef GDGameStartCanvas_itemStateChanged
+#define GDGameStartCanvas_itemStateChanged DemoCanvas_itemStateChanged
+#endif
+#ifndef GDGameStartCanvas_initMenu
+#define GDGameStartCanvas_initMenu DemoCanvas_initMenu
+#endif
+#ifndef GDGameStartCanvas_open
+#define GDGameStartCanvas_open DemoCanvas_open
+#endif
+#ifndef GDGameStartCanvas_close
+#define GDGameStartCanvas_close DemoCanvas_close
+#endif
+#ifndef GDGameStartCanvas_getSourceId
+#define GDGameStartCanvas_getSourceId DemoCanvas_getSourceId
+#endif
+#ifndef GDGameStartCanvas_keyPressed
+#define GDGameStartCanvas_keyPressed DemoCanvas_keyPressed
+#endif
+#ifndef GDGameStartCanvas_keyReleased
+#define GDGameStartCanvas_keyReleased DemoCanvas_keyReleased
+#endif
+#ifndef GDGameStartCanvas_keyRepeated
+#define GDGameStartCanvas_keyRepeated DemoCanvas_keyRepeated
+#endif
+#ifndef GDGameStartCanvas_keyPressedByDevice
+#define GDGameStartCanvas_keyPressedByDevice DemoCanvas_keyPressedByDevice
+#endif
+#ifndef GDGameStartCanvas_keyReleasedByDevice
+#define GDGameStartCanvas_keyReleasedByDevice DemoCanvas_keyReleasedByDevice
+#endif
+#ifndef GDGameStartCanvas_keyRepeatedByDevice
+#define GDGameStartCanvas_keyRepeatedByDevice DemoCanvas_keyRepeatedByDevice
+#endif
+#ifndef GDGameStartCanvas_addGameKeyEvent
+#define GDGameStartCanvas_addGameKeyEvent DemoCanvas_addGameKeyEvent
+#endif
+#ifndef GDGameStartCanvas_removeGameKeyEvent
+#define GDGameStartCanvas_removeGameKeyEvent DemoCanvas_removeGameKeyEvent
+#endif
+#ifndef GDGameStartCanvas_pause
+#define GDGameStartCanvas_pause DemoCanvas_pause
+#endif
+#ifndef GDGameStartCanvas_unPause
+#define GDGameStartCanvas_unPause DemoCanvas_unPause
+#endif
+#ifndef GDGameStartCanvas_isPausable
+#define GDGameStartCanvas_isPausable DemoCanvas_isPausable
+#endif
+#ifndef GDGameStartCanvas_isGameOver
+#define GDGameStartCanvas_isGameOver DemoCanvas_isGameOver
+#endif
+#ifndef GDGameStartCanvas_setLoadStateHashtable
+#define GDGameStartCanvas_setLoadStateHashtable DemoCanvas_setLoadStateHashtable
+#endif
+#ifndef GDGameStartCanvas_getLoadStateHashtable
+#define GDGameStartCanvas_getLoadStateHashtable DemoCanvas_getLoadStateHashtable
+#endif
+#ifndef GDGameStartCanvas_getCurrentStateHashtable
+#define GDGameStartCanvas_getCurrentStateHashtable DemoCanvas_getCurrentStateHashtable
+#endif
+#ifndef GDGameStartCanvas_setHighScoreSubmitted
+#define GDGameStartCanvas_setHighScoreSubmitted DemoCanvas_setHighScoreSubmitted
+#endif
+#ifndef GDGameStartCanvas_paint
+#define GDGameStartCanvas_paint DemoCanvas_paint
+#endif
+#ifndef GDGameStartCanvas_paintThreed
+#define GDGameStartCanvas_paintThreed DemoCanvas_paintThreed
+#endif
+#ifndef GDGameStartCanvas_processGameOver
+#define GDGameStartCanvas_processGameOver DemoCanvas_processGameOver
+#endif
+#ifndef GDGameStartCanvas_demoStateChange
+#define GDGameStartCanvas_demoStateChange DemoCanvas_demoStateChange
+#endif
+#ifndef GDGameStartCanvas_updateDemoState
+#define GDGameStartCanvas_updateDemoState DemoCanvas_updateDemoState
+#endif
+#ifndef GDGameStartCanvas_create
+#define GDGameStartCanvas_create DemoCanvas_create
+#endif
+#ifndef GDGameStartCanvas_start
+#define GDGameStartCanvas_start DemoCanvas_start
+#endif
+#ifndef GDGameStartCanvas_preDemoProcess
+#define GDGameStartCanvas_preDemoProcess DemoCanvas_preDemoProcess
+#endif
+#ifndef GDGameStartCanvas_process
+#define GDGameStartCanvas_process DemoCanvas_process
+#endif
+#ifndef GDGameStartCanvas_startDemoGame
+#define GDGameStartCanvas_startDemoGame DemoCanvas_startDemoGame
+#endif
+#ifndef GDGameStartCanvas_stopGameDemo
+#define GDGameStartCanvas_stopGameDemo DemoCanvas_stopGameDemo
+#endif
+#ifndef GDGameStartCanvas_showGamePaintable
+#define GDGameStartCanvas_showGamePaintable DemoCanvas_showGamePaintable
+#endif
+#ifndef GDGameStartCanvas_isReadyForStateChange
+#define GDGameStartCanvas_isReadyForStateChange DemoCanvas_isReadyForStateChange
+#endif
+#ifndef GDGameStartCanvas_processGame
+#define GDGameStartCanvas_processGame DemoCanvas_processGame
+#endif
+#ifndef GDGameStartCanvas_run
+#define GDGameStartCanvas_run DemoCanvas_run
+#endif
+#ifndef GDGameStartCanvas_runCanvasLoop
+#define GDGameStartCanvas_runCanvasLoop DemoCanvas_runCanvasLoop
+#endif
+#ifndef GDGameStartCanvas_run3
+#define GDGameStartCanvas_run3 DemoCanvas_run3
+#endif
+#ifndef GDGameStartCanvas_setRunning
+#define GDGameStartCanvas_setRunning DemoCanvas_setRunning
+#endif
+#ifndef GDGameStartCanvas_end
+#define GDGameStartCanvas_end DemoCanvas_end
+#endif
+#ifndef GDGameStartCanvas_setGameState
+#define GDGameStartCanvas_setGameState DemoCanvas_setGameState
+#endif
+#ifndef GDGameStartCanvas_getGameState
+#define GDGameStartCanvas_getGameState DemoCanvas_getGameState
+#endif
+#ifndef GDGameStartCanvas_getGameCanvasRunnableInterface
+#define GDGameStartCanvas_getGameCanvasRunnableInterface DemoCanvas_getGameCanvasRunnableInterface
+#endif
+#ifndef GDGameStartCanvas_isDemoLoading
+#define GDGameStartCanvas_isDemoLoading DemoCanvas_isDemoLoading
+#endif
+#ifndef GDGameStartCanvas_getState
+#define GDGameStartCanvas_getState DemoCanvas_getState
+#endif
+#ifndef GDGameStartCanvas_setState
+#define GDGameStartCanvas_setState DemoCanvas_setState
+#endif
+#ifndef GDGameStartCanvas_isHighScoreSubmitted
+#define GDGameStartCanvas_isHighScoreSubmitted DemoCanvas_isHighScoreSubmitted
+#endif
+#ifndef GDGameStartCanvas_getRealHighScoresPaintable
+#define GDGameStartCanvas_getRealHighScoresPaintable DemoCanvas_getRealHighScoresPaintable
+#endif
+#ifndef GDGameStartCanvas_setSpecialAnimationInterface
+#define GDGameStartCanvas_setSpecialAnimationInterface DemoCanvas_setSpecialAnimationInterface
+#endif
+#ifndef GDGameStartCanvas_getSpecialAnimationInterface
+#define GDGameStartCanvas_getSpecialAnimationInterface DemoCanvas_getSpecialAnimationInterface
+#endif
+#ifndef GDGameStartCanvas_setPaintableInterface
+#define GDGameStartCanvas_setPaintableInterface DemoCanvas_setPaintableInterface
+#endif
+#ifndef GDGameStartCanvas_getPaintableInterface
+#define GDGameStartCanvas_getPaintableInterface DemoCanvas_getPaintableInterface
+#endif
+#ifndef GDGameStartCanvas_setDefaultPaintableInterface
+#define GDGameStartCanvas_setDefaultPaintableInterface DemoCanvas_setDefaultPaintableInterface
+#endif
+#ifndef GDGameStartCanvas_getDefaultPaintableInterface
+#define GDGameStartCanvas_getDefaultPaintableInterface DemoCanvas_getDefaultPaintableInterface
+#endif
+#ifndef GDGameStartCanvas_getHighScoresFactoryInterface
+#define GDGameStartCanvas_getHighScoresFactoryInterface DemoCanvas_getHighScoresFactoryInterface
+#endif
+#ifndef GDGameStartCanvas_setMenuInputProcessor
+#define GDGameStartCanvas_setMenuInputProcessor DemoCanvas_setMenuInputProcessor
+#endif
+#ifndef GDGameStartCanvas_getMenuInputProcessor
+#define GDGameStartCanvas_getMenuInputProcessor DemoCanvas_getMenuInputProcessor
+#endif
+#ifndef GDGameStartCanvas_getMenuForm
+#define GDGameStartCanvas_getMenuForm DemoCanvas_getMenuForm
+#endif
+#ifndef GDGameStartCanvas_setMenuForm
+#define GDGameStartCanvas_setMenuForm DemoCanvas_setMenuForm
+#endif
+#ifndef GDGameStartCanvas_isInitialized
+#define GDGameStartCanvas_isInitialized DemoCanvas_isInitialized
+#endif
+#ifndef GDGameStartCanvas_getOverlayPaintable
+#define GDGameStartCanvas_getOverlayPaintable DemoCanvas_getOverlayPaintable
+#endif
+#ifndef GDGameStartCanvas_setBasicGameDemoPaintable
+#define GDGameStartCanvas_setBasicGameDemoPaintable DemoCanvas_setBasicGameDemoPaintable
+#endif
+#ifndef GDGameStartCanvas_getBasicGameDemoPaintable
+#define GDGameStartCanvas_getBasicGameDemoPaintable DemoCanvas_getBasicGameDemoPaintable
+#endif
+#ifndef GDGameStartCanvas_setTempWait
+#define GDGameStartCanvas_setTempWait DemoCanvas_setTempWait
+#endif
+#ifndef GDGameStartCanvas_getTempWait
+#define GDGameStartCanvas_getTempWait DemoCanvas_getTempWait
+#endif
+#ifndef GDGameStartCanvas_isSingleThread
+#define GDGameStartCanvas_isSingleThread DemoCanvas_isSingleThread
+#endif
+#ifndef GDGameStartCanvas_isRunningInAnotherThread
+#define GDGameStartCanvas_isRunningInAnotherThread DemoCanvas_isRunningInAnotherThread
+#endif
+#ifndef GDGameStartCanvas_getGameInitializationInterfaceFactoryInterface
+#define GDGameStartCanvas_getGameInitializationInterfaceFactoryInterface DemoCanvas_getGameInitializationInterfaceFactoryInterface
+#endif
+#ifndef GDGameStartCanvas_getType
+#define GDGameStartCanvas_getType DemoCanvas_getType
+#endif
+#ifndef GDGameStartCanvas_getTitle
+#define GDGameStartCanvas_getTitle DemoCanvas_getTitle
+#endif
+#ifndef GDGameStartCanvas_isPaused
+#define GDGameStartCanvas_isPaused DemoCanvas_isPaused
+#endif
+#ifndef GDGameStartCanvas_initCommands
+#define GDGameStartCanvas_initCommands RunnableCanvas_initCommands
+#endif
+#ifndef GDGameStartCanvas_isMainCanvas
+#define GDGameStartCanvas_isMainCanvas RunnableCanvas_isMainCanvas
+#endif
+#ifndef GDGameStartCanvas_setThread
+#define GDGameStartCanvas_setThread RunnableCanvas_setThread
+#endif
+#ifndef GDGameStartCanvas_setRunning
+#define GDGameStartCanvas_setRunning RunnableCanvas_setRunning
+#endif
+#ifndef GDGameStartCanvas_isRunning
+#define GDGameStartCanvas_isRunning RunnableCanvas_isRunning
+#endif
+#ifndef GDGameStartCanvas_getLoopTimeHelperP
+#define GDGameStartCanvas_getLoopTimeHelperP RunnableCanvas_getLoopTimeHelperP
+#endif
+#ifndef GDGameStartCanvas_setWait
+#define GDGameStartCanvas_setWait RunnableCanvas_setWait
+#endif
+#ifndef GDGameStartCanvas_getWait
+#define GDGameStartCanvas_getWait RunnableCanvas_getWait
+#endif
+#ifndef GDGameStartCanvas_setCurrentThread
+#define GDGameStartCanvas_setCurrentThread RunnableCanvas_setCurrentThread
+#endif
+#ifndef GDGameStartCanvas_setCurrentThreadFake
+#define GDGameStartCanvas_setCurrentThreadFake RunnableCanvas_setCurrentThreadFake
+#endif
+#ifndef GDGameStartCanvas_showNotify
+#define GDGameStartCanvas_showNotify RunnableCanvas_showNotify
+#endif
+#ifndef GDGameStartCanvas_stopWaiting
+#define GDGameStartCanvas_stopWaiting RunnableCanvas_stopWaiting
+#endif
+#ifndef GDGameStartCanvas_waitOnNotify
+#define GDGameStartCanvas_waitOnNotify RunnableCanvas_waitOnNotify
+#endif
+#ifndef GDGameStartCanvas_processSleep
+#define GDGameStartCanvas_processSleep RunnableCanvas_processSleep
+#endif
+#ifndef GDGameStartCanvas_isPausable
+#define GDGameStartCanvas_isPausable RunnableCanvas_isPausable
+#endif
+#ifndef GDGameStartCanvas_processGameSleep
+#define GDGameStartCanvas_processGameSleep RunnableCanvas_processGameSleep
+#endif
+#ifndef GDGameStartCanvas_processLoopSleep
+#define GDGameStartCanvas_processLoopSleep RunnableCanvas_processLoopSleep
+#endif
+#ifndef GDGameStartCanvas_isSingleThread
+#define GDGameStartCanvas_isSingleThread RunnableCanvas_isSingleThread
+#endif
+#ifndef GDGameStartCanvas_run
+#define GDGameStartCanvas_run RunnableCanvas_run
+#endif
+#ifndef GDGameStartCanvas_end2
+#define GDGameStartCanvas_end2 RunnableCanvas_end2
+#endif
+#ifndef GDGameStartCanvas_getType
+#define GDGameStartCanvas_getType RunnableCanvas_getType
+#endif
+#ifndef GDGameStartCanvas_getWidth
+#define GDGameStartCanvas_getWidth MyCanvas_getWidth
+#endif
+#ifndef GDGameStartCanvas_getHeight
+#define GDGameStartCanvas_getHeight MyCanvas_getHeight
+#endif
+#ifndef GDGameStartCanvas_setFullScreenMode
+#define GDGameStartCanvas_setFullScreenMode MyCanvas_setFullScreenMode
+#endif
+#ifndef GDGameStartCanvas_sizeChanged
+#define GDGameStartCanvas_sizeChanged MyCanvas_sizeChanged
+#endif
+#ifndef GDGameStartCanvas_getCommandStack
+#define GDGameStartCanvas_getCommandStack MyCanvas_getCommandStack
+#endif
+#ifndef GDGameStartCanvas_isCommand
+#define GDGameStartCanvas_isCommand MyCanvas_isCommand
+#endif
+#ifndef GDGameStartCanvas_addCommand
+#define GDGameStartCanvas_addCommand MyCanvas_addCommand
+#endif
+#ifndef GDGameStartCanvas_removeCommand
+#define GDGameStartCanvas_removeCommand MyCanvas_removeCommand
+#endif
+#ifndef GDGameStartCanvas_removeAllCommands
+#define GDGameStartCanvas_removeAllCommands MyCanvas_removeAllCommands
+#endif
+#ifndef GDGameStartCanvas_setCommandListener
+#define GDGameStartCanvas_setCommandListener MyCanvas_setCommandListener
+#endif
+#ifndef GDGameStartCanvas_getCustomCommandListener
+#define GDGameStartCanvas_getCustomCommandListener MyCanvas_getCustomCommandListener
+#endif
+#ifndef GDGameStartCanvas_isPaused
+#define GDGameStartCanvas_isPaused MyCanvas_isPaused
+#endif
+#ifndef GDGameStartCanvas_removePauseCommand
+#define GDGameStartCanvas_removePauseCommand MyCanvas_removePauseCommand
+#endif
+#ifndef GDGameStartCanvas_pause
+#define GDGameStartCanvas_pause MyCanvas_pause
+#endif
+#ifndef GDGameStartCanvas_unPause
+#define GDGameStartCanvas_unPause MyCanvas_unPause
+#endif
+#ifndef GDGameStartCanvas_process
+#define GDGameStartCanvas_process MyCanvas_process
+#endif
+#ifndef GDGameStartCanvas_paint
+#define GDGameStartCanvas_paint MyCanvas_paint
+#endif
+#ifndef GDGameStartCanvas_draw
+#define GDGameStartCanvas_draw MyCanvas_draw
+#endif
+#ifndef GDGameStartCanvas_hasChild
+#define GDGameStartCanvas_hasChild MyCanvas_hasChild
+#endif
+#ifndef GDGameStartCanvas_destroy
+#define GDGameStartCanvas_destroy MyCanvas_destroy
+#endif
+#ifndef GDGameStartCanvas_setPaused
+#define GDGameStartCanvas_setPaused MyCanvas_setPaused
+#endif
+#ifndef GDGameStartCanvas_keyPressedByDevice
+#define GDGameStartCanvas_keyPressedByDevice MyCanvas_keyPressedByDevice
+#endif
+#ifndef GDGameStartCanvas_keyRepeatedByDevice
+#define GDGameStartCanvas_keyRepeatedByDevice MyCanvas_keyRepeatedByDevice
+#endif
+#ifndef GDGameStartCanvas_keyReleasedByDevice
+#define GDGameStartCanvas_keyReleasedByDevice MyCanvas_keyReleasedByDevice
+#endif
+#ifndef GDGameStartCanvas_pointerDragged
+#define GDGameStartCanvas_pointerDragged MyCanvas_pointerDragged
+#endif
+#ifndef GDGameStartCanvas_pointerPressed
+#define GDGameStartCanvas_pointerPressed MyCanvas_pointerPressed
+#endif
+#ifndef GDGameStartCanvas_pointerReleased
+#define GDGameStartCanvas_pointerReleased MyCanvas_pointerReleased
+#endif
+#ifndef GDGameStartCanvas_nextSong
+#define GDGameStartCanvas_nextSong MyCanvas_nextSong
+#endif
+#ifndef GDGameStartCanvas_getGameAction
+#define GDGameStartCanvas_getGameAction Canvas_getGameAction
+#endif
+#ifndef GDGameStartCanvas_getKeyCode
+#define GDGameStartCanvas_getKeyCode Canvas_getKeyCode
+#endif
+#ifndef GDGameStartCanvas_getKeyName
+#define GDGameStartCanvas_getKeyName Canvas_getKeyName
+#endif
+#ifndef GDGameStartCanvas_hasPointerEvents
+#define GDGameStartCanvas_hasPointerEvents Canvas_hasPointerEvents
+#endif
+#ifndef GDGameStartCanvas_hasPointerMotionEvents
+#define GDGameStartCanvas_hasPointerMotionEvents Canvas_hasPointerMotionEvents
+#endif
+#ifndef GDGameStartCanvas_hasRepeatEvents
+#define GDGameStartCanvas_hasRepeatEvents Canvas_hasRepeatEvents
+#endif
+#ifndef GDGameStartCanvas_hideNotify
+#define GDGameStartCanvas_hideNotify Canvas_hideNotify
+#endif
+#ifndef GDGameStartCanvas_isDoubleBuffered
+#define GDGameStartCanvas_isDoubleBuffered Canvas_isDoubleBuffered
+#endif
+#ifndef GDGameStartCanvas_keyPressed
+#define GDGameStartCanvas_keyPressed Canvas_keyPressed
+#endif
+#ifndef GDGameStartCanvas_keyRepeated
+#define GDGameStartCanvas_keyRepeated Canvas_keyRepeated
+#endif
+#ifndef GDGameStartCanvas_keyReleased
+#define GDGameStartCanvas_keyReleased Canvas_keyReleased
+#endif
+#ifndef GDGameStartCanvas_paint
+#define GDGameStartCanvas_paint Canvas_paint
+#endif
+#ifndef GDGameStartCanvas_pointerPressed
+#define GDGameStartCanvas_pointerPressed Canvas_pointerPressed
+#endif
+#ifndef GDGameStartCanvas_pointerReleased
+#define GDGameStartCanvas_pointerReleased Canvas_pointerReleased
+#endif
+#ifndef GDGameStartCanvas_pointerDragged
+#define GDGameStartCanvas_pointerDragged Canvas_pointerDragged
+#endif
+#ifndef GDGameStartCanvas_repaint
+#define GDGameStartCanvas_repaint Canvas_repaint
+#endif
+#ifndef GDGameStartCanvas_repaint
+#define GDGameStartCanvas_repaint Canvas_repaint
+#endif
+#ifndef GDGameStartCanvas_serviceRepaints
+#define GDGameStartCanvas_serviceRepaints Canvas_serviceRepaints
+#endif
+#ifndef GDGameStartCanvas_waitOnNotify
+#define GDGameStartCanvas_waitOnNotify Canvas_waitOnNotify
+#endif
+#ifndef GDGameStartCanvas_setFullScreenMode
+#define GDGameStartCanvas_setFullScreenMode Canvas_setFullScreenMode
+#endif
+#ifndef GDGameStartCanvas_sizeChanged
+#define GDGameStartCanvas_sizeChanged Canvas_sizeChanged
+#endif
+#ifndef GDGameStartCanvas_showNotify
+#define GDGameStartCanvas_showNotify Canvas_showNotify
+#endif
+#ifndef GDGameStartCanvas_getTypeAsInt
+#define GDGameStartCanvas_getTypeAsInt Canvas_getTypeAsInt
+#endif
+#ifndef GDGameStartCanvas_setUI
+#define GDGameStartCanvas_setUI Displayable_setUI
+#endif
+#ifndef GDGameStartCanvas_addCommand
+#define GDGameStartCanvas_addCommand Displayable_addCommand
+#endif
+#ifndef GDGameStartCanvas_removeCommand
+#define GDGameStartCanvas_removeCommand Displayable_removeCommand
+#endif
+#ifndef GDGameStartCanvas_getWidth
+#define GDGameStartCanvas_getWidth Displayable_getWidth
+#endif
+#ifndef GDGameStartCanvas_getHeight
+#define GDGameStartCanvas_getHeight Displayable_getHeight
+#endif
+#ifndef GDGameStartCanvas_isShown
+#define GDGameStartCanvas_isShown Displayable_isShown
+#endif
+#ifndef GDGameStartCanvas_getTicker
+#define GDGameStartCanvas_getTicker Displayable_getTicker
+#endif
+#ifndef GDGameStartCanvas_setTicker
+#define GDGameStartCanvas_setTicker Displayable_setTicker
+#endif
+#ifndef GDGameStartCanvas_getTitle
+#define GDGameStartCanvas_getTitle Displayable_getTitle
+#endif
+#ifndef GDGameStartCanvas_setTitle
+#define GDGameStartCanvas_setTitle Displayable_setTitle
+#endif
+#ifndef GDGameStartCanvas_setCommandListener
+#define GDGameStartCanvas_setCommandListener Displayable_setCommandListener
+#endif
+#ifndef GDGameStartCanvas_getCommandListener
+#define GDGameStartCanvas_getCommandListener Displayable_getCommandListener
+#endif
+#ifndef GDGameStartCanvas_getCommands
+#define GDGameStartCanvas_getCommands Displayable_getCommands
+#endif
+#ifndef GDGameStartCanvas_hideNotify
+#define GDGameStartCanvas_hideNotify Displayable_hideNotify
+#endif
+#ifndef GDGameStartCanvas_hideNotify
+#define GDGameStartCanvas_hideNotify Displayable_hideNotify
+#endif
+#ifndef GDGameStartCanvas_keyPressed
+#define GDGameStartCanvas_keyPressed Displayable_keyPressed
+#endif
+#ifndef GDGameStartCanvas_keyRepeated
+#define GDGameStartCanvas_keyRepeated Displayable_keyRepeated
+#endif
+#ifndef GDGameStartCanvas_keyReleased
+#define GDGameStartCanvas_keyReleased Displayable_keyReleased
+#endif
+#ifndef GDGameStartCanvas_pointerPressed
+#define GDGameStartCanvas_pointerPressed Displayable_pointerPressed
+#endif
+#ifndef GDGameStartCanvas_pointerReleased
+#define GDGameStartCanvas_pointerReleased Displayable_pointerReleased
+#endif
+#ifndef GDGameStartCanvas_pointerDragged
+#define GDGameStartCanvas_pointerDragged Displayable_pointerDragged
+#endif
+#ifndef GDGameStartCanvas_draw
+#define GDGameStartCanvas_draw Displayable_draw
+#endif
+#ifndef GDGameStartCanvas_drawThreedGL
+#define GDGameStartCanvas_drawThreedGL Displayable_drawThreedGL
+#endif
+#ifndef GDGameStartCanvas_paintThreed
+#define GDGameStartCanvas_paintThreed Displayable_paintThreed
+#endif
+#ifndef GDGameStartCanvas_onDraw
+#define GDGameStartCanvas_onDraw Displayable_onDraw
+#endif
+#ifndef GDGameStartCanvas_paint
+#define GDGameStartCanvas_paint Displayable_paint
+#endif
+#ifndef GDGameStartCanvas_repaint
+#define GDGameStartCanvas_repaint Displayable_repaint
+#endif
+#ifndef GDGameStartCanvas_repaint
+#define GDGameStartCanvas_repaint Displayable_repaint
+#endif
+#ifndef GDGameStartCanvas_sizeChanged
+#define GDGameStartCanvas_sizeChanged Displayable_sizeChanged
+#endif
+#ifndef GDGameStartCanvas_sizeChanged
+#define GDGameStartCanvas_sizeChanged Displayable_sizeChanged
+#endif
+#ifndef GDGameStartCanvas_showNotify
+#define GDGameStartCanvas_showNotify Displayable_showNotify
+#endif
+#ifndef GDGameStartCanvas_showNotify
+#define GDGameStartCanvas_showNotify Displayable_showNotify
+#endif
+#ifndef GDGameStartCanvas_updateWidthAndHeight
+#define GDGameStartCanvas_updateWidthAndHeight Displayable_updateWidthAndHeight
+#endif
+#ifndef GDGameStartCanvas_setFullScreenMode
+#define GDGameStartCanvas_setFullScreenMode Displayable_setFullScreenMode
+#endif
+#ifndef GDGameStartCanvas_isFullScreenMode
+#define GDGameStartCanvas_isFullScreenMode Displayable_isFullScreenMode
+#endif
+#ifndef GDGameStartCanvas_translate
+#define GDGameStartCanvas_translate Displayable_translate
+#endif
+#ifndef GDGameStartCanvas_getTypeAsInt
+#define GDGameStartCanvas_getTypeAsInt Displayable_getTypeAsInt
+#endif
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void GDGameStartCanvas_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void GDGameStartCanvas_register(void);
+
+
+#endif // ORG_ALLBINARY_GAME_CANVAS_GDGAMESTARTCANVAS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_CANVAS_GDGAMESTARTCANVAS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_CANVAS_GDGAMESTARTCANVAS_H_AFTER_STRUCT
+
+#include "org/allbinary/game/displayable/canvas/DemoCanvas.h"
+
+
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
+#include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#endif
+
+#endif // ORG_ALLBINARY_GAME_CANVAS_GDGAMESTARTCANVAS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

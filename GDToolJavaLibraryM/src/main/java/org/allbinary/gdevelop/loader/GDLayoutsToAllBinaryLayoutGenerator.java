@@ -7,7 +7,6 @@ package org.allbinary.gdevelop.loader;
 
 import org.allbinary.data.tree.dom.document.DomDocumentHelper;
 import org.allbinary.data.tree.dom.document.XmlDocumentHelper;
-import org.allbinary.logic.io.BufferedWriterUtil;
 import org.allbinary.logic.io.StreamUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.string.StringMaker;
@@ -40,7 +39,6 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
     private final SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
     //private final StreamUtil streamUtil = StreamUtil.getInstance();
 
-    private final BufferedWriterUtil bufferedWriterUtil = BufferedWriterUtil.getInstance();
     private final GDXslTemplates gdXslTemplates = GDXslTemplates.getInstance();
     private final GDPaths gdPaths = GDPaths.getInstance();
     private final GDData gdData = GDData.getInstance();
@@ -57,7 +55,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
     private final String ACTION_GDNODE_START_WITH_PATH = this.GENERATED_START_WITH_ROOT_PATH + "\\node\\action\\GD";
 
     private static boolean hasNodeDeclaration(final String result) {
-        return result.contains("package org.allbinary.game.canvas.node.")
+        return result.contains(GDPaths.C_SOURCE_MARKER) || result.contains("package org.allbinary.game.canvas.node.")
             || result.contains("namespace org.allbinary.game.canvas.node.");
     }
     private final String BUILT_IN = "BuiltIn";
@@ -469,7 +467,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
             gameXmlAsString,
             gameXmlAsString,};
 
-        final int xslTotal0 = GLOBALS_XSL_PATH_INPUT_ARRAY.length;
+        final int xslTotal0 = this.gdPaths.isDesktopOnly() ? java.util.Arrays.asList(GLOBALS_XSL_PATH_INPUT_ARRAY).indexOf(this.gdData.GD_GLOBAL_GAME_THREED_LEVEL_LOADER) : GLOBALS_XSL_PATH_INPUT_ARRAY.length;
         final String[] xslDocumentAsString0 = new String[xslTotal0];
         for (int index = 0; index < xslTotal0; index++) {
             xslDocumentAsString0[index] = this.gdData.getAsString(GLOBALS_XSL_PATH_INPUT_ARRAY[index], sharedBytes);
@@ -519,11 +517,11 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
             String formattedXml = XmlDocumentHelper.getInstance().format(stringMaker.append(this.GAME_START).append(result).append(this.GAME_END).toString());
             final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
             formattedXml = replaceLT.all(formattedXml);
-            this.bufferedWriterUtil.overwrite(fileName, formattedXml);
+            gdPaths.writeGeneratedFile(fileName, formattedXml);
         } else {
             final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
             result = replaceLT.all(result);
-            this.bufferedWriterUtil.overwrite(fileName, result);
+            gdPaths.writeGeneratedFile(fileName, result);
         }
 
         stringMaker.delete(0, stringMaker.length());
@@ -588,7 +586,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
 
                     final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
                     result = replaceLT.all(result);
-                    this.bufferedWriterUtil.overwrite(fileName, result);
+                    gdPaths.writeGeneratedFile(fileName, result);
 
                 stringMaker.delete(0, stringMaker.length());
                 this.logUtil.putF(stringMaker.appendint(index).append(this.commonSeps.COMMA).appendint(index2).append(CommonLabels.getInstance().ELAPSED).appendlong(timeDelayHelper.getElapsedTNT()).toString(), this, this.commonStrings.PROCESS);
@@ -665,7 +663,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
 
                     final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
                     result = replaceLT.all(result);
-                    this.bufferedWriterUtil.overwrite(fileName, result);
+                    gdPaths.writeGeneratedFile(fileName, result);
 
                 stringMaker.delete(0, stringMaker.length());
                 this.logUtil.putF(stringMaker.appendint(index).append(this.commonSeps.COMMA).appendint(index2).append(CommonLabels.getInstance().ELAPSED).appendlong(timeDelayHelper.getElapsedTNT()).toString(), this, this.commonStrings.PROCESS);
@@ -737,7 +735,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
 
                     final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
                     result = replaceLT.all(result);
-                    this.bufferedWriterUtil.overwrite(fileName, result);
+                    gdPaths.writeGeneratedFile(fileName, result);
 
                 stringMaker.delete(0, stringMaker.length());
                 this.logUtil.putF(stringMaker.appendint(index).append(this.commonSeps.COMMA).appendint(index2).append(CommonLabels.getInstance().ELAPSED).appendlong(timeDelayHelper.getElapsedTNT()).toString(), this, this.commonStrings.PROCESS);
@@ -777,12 +775,12 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
             layoutGameXmlAsString,
             gameXmlAsString,};
 
-        final int xslTotal = LAYOUT_XSL_PATH_INPUT_ARRAY.length;
+        final int xslTotal = this.gdPaths.isDesktopOnly() ? java.util.Arrays.asList(LAYOUT_XSL_PATH_INPUT_ARRAY).indexOf(this.gdData.GD_GAME_PLAYN_RESOURCES) : LAYOUT_XSL_PATH_INPUT_ARRAY.length;
         final String[] xslDocumentAsString = new String[xslTotal];
         for (int index = 0; index < xslTotal; index++) {
             xslDocumentAsString[index] = this.gdData.getAsString(LAYOUT_XSL_PATH_INPUT_ARRAY[index], sharedBytes);
         }
-        this.gdXslTemplates.compile(LAYOUT_XSL_PATH_INPUT_ARRAY, xslDocumentAsString);
+        this.gdXslTemplates.compile(java.util.Arrays.copyOf(LAYOUT_XSL_PATH_INPUT_ARRAY, xslTotal), xslDocumentAsString);
 
         String indexAsString;
         for (int index = startIndex; index < size; index++) {
@@ -819,11 +817,11 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                     String formattedXml = XmlDocumentHelper.getInstance().format(stringMaker.append(this.GAME_START).append(result).append(this.GAME_END).toString());
                     final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
                     formattedXml = replaceLT.all(formattedXml);
-                    this.bufferedWriterUtil.overwrite(fileName, formattedXml);
+                    gdPaths.writeGeneratedFile(fileName, formattedXml);
                 } else {
                     final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
                     result = replaceLT.all(result);
-                    this.bufferedWriterUtil.overwrite(fileName, result);
+                    gdPaths.writeGeneratedFile(fileName, result);
                 }
 
                 stringMaker.delete(0, stringMaker.length());
@@ -976,7 +974,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                     stringMaker.delete(0, stringMaker.length());
                     this.logUtil.putF(stringMaker.append(this.gdToolStrings.FILENAME).append(fileName).toString(), this, this.commonStrings.PROCESS);
 
-                    this.bufferedWriterUtil.overwrite(fileName, result);
+                    gdPaths.writeGeneratedFile(fileName, result);
 
                     stringMaker.delete(0, stringMaker.length());
                     this.logUtil.putF(stringMaker.appendint(fileIndex).append(this.commonSeps.COMMA).appendint(index2).append(CommonLabels.getInstance().ELAPSED).appendlong(timeDelayHelper.getElapsedTNT()).toString(), this, this.commonStrings.PROCESS);
@@ -1092,7 +1090,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                     stringMaker.delete(0, stringMaker.length());
                     this.logUtil.putF(stringMaker.append(this.gdToolStrings.FILENAME).append(fileName).toString(), this, this.commonStrings.PROCESS);
 
-                    this.bufferedWriterUtil.overwrite(fileName, result);
+                    gdPaths.writeGeneratedFile(fileName, result);
 
                     stringMaker.delete(0, stringMaker.length());
                     this.logUtil.putF(stringMaker.appendint(fileIndex).append(this.commonSeps.COMMA).appendint(index2).append(CommonLabels.getInstance().ELAPSED).appendlong(timeDelayHelper.getElapsedTNT()).toString(), this, this.commonStrings.PROCESS);
@@ -1106,6 +1104,20 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
         }
     }
 
+    private boolean isDesktopResource(final String path) {
+        return path.equals(this.gdData.GD_LAZY_J2SE_GLOBAL_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY)
+            || path.equals(this.gdData.GD_LAZY_J2SE_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY)
+            || path.equals(this.gdData.GD_LAZY_J2SE_TOUCH_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY)
+            || path.equals(this.gdData.GD_GLOBAL_RESOURCES)
+            || path.equals(this.gdData.GD_GLOBAL_IMAGE_RESOURCES)
+            || path.equals(this.gdData.GD_LAYOUT_RESOURCES)
+            || path.equals(this.gdData.GD_LAYOUT_IMAGE_RESOURCES)
+            || path.equals(this.gdData.GD_LAYOUT_TOUCH_IMAGE_RESOURCES)
+            || path.equals(this.gdData.GD_GAME_MUSIC_FACTORY)
+            || path.equals(this.gdData.GD_GAME_SOUNDS_FACTORY)
+            || path.equals(this.gdData.GD_LAYOUT_UTIL);
+    }
+
     private void generateResourcesLoadersSetup(final int startIndex, final int size, final String gameXmlAsString, final StringMaker stringMaker)
         throws Exception {
 
@@ -1116,9 +1128,13 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
         final int xslTotal2 = RESOURCE_LOADER_OUTPUT_FILE_PATH_ARRAY.length;
         final String[] xslDocumentAsString2 = new String[xslTotal2];
         for (int index = 0; index < xslTotal2; index++) {
-            xslDocumentAsString2[index] = this.gdData.getAsString(RESOURCE_LOADER_XSL_PATH_INPUT_ARRAY[index], sharedBytes);
+            if (!this.gdPaths.isDesktopOnly() || this.isDesktopResource(RESOURCE_LOADER_XSL_PATH_INPUT_ARRAY[index])) {
+                xslDocumentAsString2[index] = this.gdData.getAsString(RESOURCE_LOADER_XSL_PATH_INPUT_ARRAY[index], sharedBytes);
+            }
         }
-        this.gdXslTemplates.compile(RESOURCE_LOADER_XSL_PATH_INPUT_ARRAY, xslDocumentAsString2);
+        if (!this.gdPaths.isDesktopOnly()) {
+            this.gdXslTemplates.compile(RESOURCE_LOADER_XSL_PATH_INPUT_ARRAY, xslDocumentAsString2);
+        }
 
         //TWB - need to update to allow loading for every layout.
         String indexAsString;
@@ -1128,6 +1144,9 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
             indexAsString = Integer.toString(index);
 
             for (int index2 = 0; index2 < xslTotal2; index2++) {
+                if (xslDocumentAsString2[index2] == null) {
+                    continue;
+                }
 
                 //logUtil.put("xsl2 index: " + index2, this, commonStrings.PROCESS);
                 String result = this.gdXslTemplates.translate(RESOURCE_LOADER_XSL_PATH_INPUT_ARRAY[index2], xslDocumentAsString2[index2],
@@ -1146,7 +1165,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                 stringMaker.delete(0, stringMaker.length());
                 this.logUtil.putF(stringMaker.append(this.gdToolStrings.FILENAME).append(outputFilePath).toString(), this, this.commonStrings.PROCESS);
 
-                this.bufferedWriterUtil.overwrite(outputFilePath, result);
+                gdPaths.writeGeneratedFile(outputFilePath, result);
 
                 //logUtil.put(RESULT + result, this, commonStrings.PROCESS);
                 stringMaker.delete(0, stringMaker.length());

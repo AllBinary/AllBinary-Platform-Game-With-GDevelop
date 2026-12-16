@@ -8,7 +8,6 @@ package org.allbinary.gdevelop.loader;
 
 import java.io.FileInputStream;
 
-import org.allbinary.logic.io.BufferedWriterUtil;
 import org.allbinary.logic.io.StreamUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.string.StringMaker;
@@ -33,7 +32,6 @@ public class GDToAllBinaryResourcesGenerator
 
     private final CommonStrings commonStrings = CommonStrings.getInstance();
     private final CommonSeps commonSeps = CommonSeps.getInstance();
-    private final BufferedWriterUtil bufferedWriterUtil = BufferedWriterUtil.getInstance();
     private final GDPaths gdPaths = GDPaths.getInstance();
     private final GDToolStrings gdToolStrings = GDToolStrings.getInstance();
     private final GDResources gdResources = GDResources.getInstance();
@@ -271,7 +269,7 @@ public class GDToAllBinaryResourcesGenerator
         stringMaker.delete(0, stringMaker.length());
         this.logUtil.putF(stringMaker.append(this.gdToolStrings.FILENAME).append(RESOURCE).toString(), this, this.commonStrings.PROCESS);
 
-        this.bufferedWriterUtil.overwrite(RESOURCE, newFileAsString);
+        gdPaths.writeGeneratedFile(RESOURCE, newFileAsString);
 
         stringMaker.delete(0, stringMaker.length());
         this.logUtil.putF(stringMaker.append(CommonLabels.getInstance().ELAPSED).appendlong(this.timeDelayHelper.getElapsedTNT()).toString(), this, this.commonStrings.PROCESS);
@@ -304,7 +302,7 @@ public class GDToAllBinaryResourcesGenerator
         stringMaker.delete(0, stringMaker.length());
         this.logUtil.putF(this.gdToolStrings.FILENAME + LAZY_RESOURCE, this, this.commonStrings.PROCESS);
 
-        this.bufferedWriterUtil.overwrite(LAZY_RESOURCE, newFileAsString);
+        gdPaths.writeGeneratedFile(LAZY_RESOURCE, newFileAsString);
 
         stringMaker.delete(0, stringMaker.length());
         this.logUtil.putF(stringMaker.append(CommonLabels.getInstance().ELAPSED).appendlong(this.timeDelayHelper.getElapsedTNT()).toString(), this, this.commonStrings.PROCESS);

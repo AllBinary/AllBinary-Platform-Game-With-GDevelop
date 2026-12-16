@@ -13,7 +13,6 @@ import org.allbinary.data.CamelCaseUtil;
 import org.allbinary.data.resource.ResourceUtil;
 import org.allbinary.game.configuration.feature.Features;
 import org.allbinary.game.configuration.feature.GameFeatureFactory;
-import org.allbinary.logic.io.BufferedWriterUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -31,7 +30,6 @@ public class GDToAllBinarySoundsGenerator
 
     private final CommonStrings commonStrings = CommonStrings.getInstance();
     private final CamelCaseUtil camelCaseUtil = CamelCaseUtil.getInstance();
-    private final BufferedWriterUtil bufferedWriterUtil = BufferedWriterUtil.getInstance();
     private final GDPaths gdPaths = GDPaths.getInstance();
     private final GDToolStrings gdToolStrings = GDToolStrings.getInstance();
     private final GDResources gdResources = GDResources.getInstance();
@@ -91,7 +89,7 @@ public class GDToAllBinarySoundsGenerator
     public void process() throws Exception {
 
         final String soundDirectory;
-        if (this.gdPaths.language == GDLanguageFactory.getInstance().CSHARP) {
+        if (this.gdPaths.isDesktopOnly()) {
             // SOUND_RESOURCES_ROOT_PATH is already relative to the tool or absolute.
             soundDirectory = new File(this.gdPaths.SOUND_RESOURCES_ROOT_PATH, "sounds\\release\\wav").getCanonicalPath() + File.separator;
         } else {
@@ -139,7 +137,7 @@ public class GDToAllBinarySoundsGenerator
                         
             this.logUtil.putF(this.gdToolStrings.FILENAME + fileName2, this, this.commonStrings.PROCESS);
             
-            this.bufferedWriterUtil.overwrite(fileName2, newFileAsString);
+            gdPaths.writeGeneratedFile(fileName2, newFileAsString);
         }
                 
     }

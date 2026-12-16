@@ -65,6 +65,15 @@ public class GDLanguagePathsTest extends TestCase {
             "generated\\GDGameGeneratedJavaLibraryCSharpM\\"));
     }
 
+    public void testC23Paths() {
+        final GDPaths paths = this.create(this.gdLanguageFactory.C);
+        assertTrue(paths.isDesktopOnly());
+        assertEquals("GDLayoutC.xsl", paths.getXslPath("GDLayout.xsl"));
+        assertEquals("..\\GDGameBaseJavaLibraryC23M\\src\\GDGameMIDlet.c",
+            paths.getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\GDGameMIDlet.java"));
+        assertEquals(".h", paths.outputExtensionArray[1]);
+    }
+
     public void testOtherLanguageOutputPaths() {
         assertEquals("..\\GDGameBaseJavaLibraryTsM\\src\\main\\java\\org\\allbinary\\game\\GDGameMIDlet.ts",
             this.create(this.gdLanguageFactory.TYPESCRIPT).getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\GDGameMIDlet.java"));

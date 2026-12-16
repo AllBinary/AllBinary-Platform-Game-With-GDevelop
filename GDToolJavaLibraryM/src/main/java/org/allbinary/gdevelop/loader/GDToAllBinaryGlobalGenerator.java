@@ -7,7 +7,6 @@ package org.allbinary.gdevelop.loader;
 
 import org.allbinary.data.CamelCaseUtil;
 import org.allbinary.gdevelop.json.GDLayout;
-import org.allbinary.logic.io.BufferedWriterUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.regex.replace.Replace;
@@ -28,7 +27,6 @@ public class GDToAllBinaryGlobalGenerator
     private final CommonStrings commonStrings = CommonStrings.getInstance();
     private final GDXslTemplates gdXslTemplates = GDXslTemplates.getInstance();
     private final CamelCaseUtil camelCaseUtil = CamelCaseUtil.getInstance();
-    private final BufferedWriterUtil bufferedWriterUtil = BufferedWriterUtil.getInstance();
     private final GDPaths gdPaths = GDPaths.getInstance();
     private final GDData gdData = GDData.getInstance();
     private final GDToolStrings gdToolStrings = GDToolStrings.getInstance();
@@ -102,7 +100,7 @@ public class GDToAllBinaryGlobalGenerator
             "GDGameThreedPreBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\GDGameThreedAnimationResources.java",
         };
         
-        final boolean desktopOnly = this.gdPaths.language == GDLanguageFactory.getInstance().CSHARP;
+        final boolean desktopOnly = this.gdPaths.isDesktopOnly();
         final int size2 = xslPathInputArray.length;
         for (int index2 = 0; index2 < size2; index2++)
         {
@@ -132,7 +130,7 @@ public class GDToAllBinaryGlobalGenerator
 
             this.stringMaker.delete(0, this.stringMaker.length());
             this.logUtil.putF(this.stringMaker.append(this.gdToolStrings.FILENAME).append(outputPath).toString(), this, this.commonStrings.PROCESS);
-            this.bufferedWriterUtil.overwrite(outputPath, result);
+            gdPaths.writeGeneratedFile(outputPath, result);
         }
         
         this.stringMaker.delete(0, this.stringMaker.length());

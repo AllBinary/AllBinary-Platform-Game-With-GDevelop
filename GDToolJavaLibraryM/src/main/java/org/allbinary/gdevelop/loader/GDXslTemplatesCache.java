@@ -105,7 +105,18 @@ public class GDXslTemplatesCache
         }
 
         final TransformerFactory transformerFactory = TransformerFactory.newInstance();
-        transformerFactory.setURIResolver(new BasicUriResolver());
+        final BasicUriResolver resolver = new BasicUriResolver();
+        transformerFactory.setURIResolver((href, base) -> {
+            // Nested desktop templates also import shared roots relative to GDToolJavaLibraryM.
+            if (base != null && base.startsWith("file:") && href.startsWith("../GDGame")) {
+                final File parent = new File(java.net.URI.create(base)).getParentFile();
+                final File shared = new File(href);
+                if (!new File(parent, href).isFile() && shared.isFile()) {
+                    return new StreamSource(shared);
+                }
+            }
+            return resolver.resolve(href, base);
+        });
         final Templates templates = transformerFactory.newTemplates(new StreamSource(new StringBufferInputStream(xslDocumentAsString)));
 
         if (file != null) {

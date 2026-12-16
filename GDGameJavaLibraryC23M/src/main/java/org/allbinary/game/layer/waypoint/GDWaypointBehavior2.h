@@ -1,0 +1,307 @@
+#ifndef ORG_ALLBINARY_GAME_LAYER_WAYPOINT_GDWAYPOINTBEHAVIOR2_H
+#define ORG_ALLBINARY_GAME_LAYER_WAYPOINT_GDWAYPOINTBEHAVIOR2_H
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include "allbinary_java.h"
+typedef struct GDWaypointBehavior GDWaypointBehavior;
+typedef struct WaypointBase WaypointBase;
+typedef struct AllBinaryTiledLayer AllBinaryTiledLayer;
+typedef struct PathFindingLayerInterface PathFindingLayerInterface;
+typedef struct SteeringVisitor SteeringVisitor;
+typedef struct WaypointPathRunnable WaypointPathRunnable;
+typedef struct WaypointPathRunnableBase WaypointPathRunnableBase;
+typedef struct CollidableDestroyableDamageableLayer CollidableDestroyableDamageableLayer;
+typedef struct UnitWaypointStrings UnitWaypointStrings;
+typedef struct TrackingEventHandler TrackingEventHandler;
+typedef struct GPoint GPoint;
+typedef struct BasicColorFactory BasicColorFactory;
+typedef struct AllBinaryLayer AllBinaryLayer;
+typedef struct AllBinaryLayerManager AllBinaryLayerManager;
+typedef struct NullUtil NullUtil;
+typedef struct LogUtil LogUtil;
+typedef struct CommonSeps CommonSeps;
+typedef struct CommonStrings CommonStrings;
+typedef struct StringMaker StringMaker;
+typedef struct LayerDistanceUtil LayerDistanceUtil;
+typedef struct BasicGeographicMap BasicGeographicMap;
+typedef struct GeographicMapCellPosition GeographicMapCellPosition;
+typedef struct GeographicMapCompositeInterface GeographicMapCompositeInterface;
+typedef struct SimpleGeographicMapCellPositionFactory SimpleGeographicMapCellPositionFactory;
+typedef struct PathFindingThreadPool PathFindingThreadPool;
+typedef struct ThreadPool ThreadPool;
+typedef struct TimeDelayHelper TimeDelayHelper;
+typedef struct BasicArrayList BasicArrayList;
+typedef struct BasicArrayListD BasicArrayListD;
+typedef struct BasicArrayListUtil BasicArrayListUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#include "java/lang/Integer.h"
+#include "java/lang/Boolean.h"
+#include "org/allbinary/game/layer/waypoint/GDWaypointBehavior.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
+
+typedef struct BuildingSteeringVisitor BuildingSteeringVisitor;
+typedef struct GDWaypointBehavior2 GDWaypointBehavior2;
+struct GDWaypointBehavior2 {
+    GDWaypointBehavior base;
+    UnitWaypointStrings* unitWaypointStrings;
+    LayerDistanceUtil* layerDistanceUtil;
+    ThreadPool* pathFindingThreadPool;
+    bool targetWithoutSensors;
+    int32_t sensorRange;
+    int32_t closeRange;
+    TimeDelayHelper* progressTimeDelayHelper;
+    GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPositionP;
+    GeographicMapCellPosition* afterNextUnvisitedPathGeographicMapCellPosition;
+    BasicArrayList* wanderPathsList;
+    WaypointPathRunnableBase* waypointPathRunnable;
+    bool waitingOnTargetPath;
+    bool waitingOnWaypointPath;
+    CollidableDestroyableDamageableLayer* targetWithoutCachedPathLayerInterface;
+    BuildingSteeringVisitor* buildingSteeringVisitor;
+};
+
+
+GDWaypointBehavior2* GDWaypointBehavior2_new(PathFindingLayerInterface* ownerAdvancedRTSGameLayer, CollidableDestroyableDamageableLayer* fakeWaypoint);
+
+void GDWaypointBehavior2_init(GDWaypointBehavior2* this, PathFindingLayerInterface* ownerAdvancedRTSGameLayer, CollidableDestroyableDamageableLayer* fakeWaypoint);
+
+void GDWaypointBehavior2_initRange(GDWaypointBehavior2* this, int32_t weaponRange);
+
+bool GDWaypointBehavior2_isRunning(GDWaypointBehavior2* this);
+
+void GDWaypointBehavior2_processTick(GDWaypointBehavior2* this, AllBinaryLayerManager* allBinaryLayerManager);
+
+
+
+
+void GDWaypointBehavior2_updatePathOnTargetMove(GDWaypointBehavior2* this, const char* reason);
+
+void GDWaypointBehavior2_setTarget(GDWaypointBehavior2* this, PathFindingLayerInterface* layerInterface);
+
+void GDWaypointBehavior2_setTargetWithDistance(GDWaypointBehavior2* this, PathFindingLayerInterface* layerInterface, int32_t anotherTargetDistance);
+
+
+void GDWaypointBehavior2_setGeographicMapCellHistoryPath(GDWaypointBehavior2* this, BasicArrayList* geographicMapCellPositionBasicArrayList);
+
+
+
+
+
+
+
+
+
+
+void GDWaypointBehavior2_clearTarget(GDWaypointBehavior2* this);
+
+bool GDWaypointBehavior2_isWaypointListEmptyOrOnlyTargets(GDWaypointBehavior2* this);
+
+
+bool GDWaypointBehavior2_isInSensorRange(GDWaypointBehavior2* this, CollidableDestroyableDamageableLayer* layerInterface, int32_t targetDistance);
+
+const char* GDWaypointBehavior2_getCurrentTargetingStateString(GDWaypointBehavior2* this);
+
+void GDWaypointBehavior2_addWaypointFromUser(GDWaypointBehavior2* this, PathFindingLayerInterface* advancedRTSGameLayer);
+
+void GDWaypointBehavior2_addBuildingChase(GDWaypointBehavior2* this, AllBinaryLayer* allbinaryLayer, GeographicMapCellPosition* cellPosition);
+
+
+GeographicMapCellPosition* GDWaypointBehavior2_getNextUnvisitedPathGeographicMapCellPosition(GDWaypointBehavior2* this);
+
+void GDWaypointBehavior2_setNextUnvisitedPathGeographicMapCellPosition(GDWaypointBehavior2* this, GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPosition);
+#define GDWaypointBehavior2_new2 GDWaypointBehavior2_new
+#define GDWaypointBehavior2_init2 GDWaypointBehavior2_init
+#ifndef GDWaypointBehavior2_onEvent
+#define GDWaypointBehavior2_onEvent GDWaypointBehavior_onEvent
+#endif
+#ifndef GDWaypointBehavior2_onWaypointEvent
+#define GDWaypointBehavior2_onWaypointEvent GDWaypointBehavior_onWaypointEvent
+#endif
+#ifndef GDWaypointBehavior2_addWaypointFromBuilding
+#define GDWaypointBehavior2_addWaypointFromBuilding GDWaypointBehavior_addWaypointFromBuilding
+#endif
+#ifndef GDWaypointBehavior2_insertWaypoint
+#define GDWaypointBehavior2_insertWaypoint GDWaypointBehavior_insertWaypoint
+#endif
+#ifndef GDWaypointBehavior2_move
+#define GDWaypointBehavior2_move GDWaypointBehavior_move
+#endif
+#ifndef GDWaypointBehavior2_setRandomGeographicMapCellHistory
+#define GDWaypointBehavior2_setRandomGeographicMapCellHistory GDWaypointBehavior_setRandomGeographicMapCellHistory
+#endif
+#ifndef GDWaypointBehavior2_canInsertWaypoint
+#define GDWaypointBehavior2_canInsertWaypoint GDWaypointBehavior_canInsertWaypoint
+#endif
+#ifndef GDWaypointBehavior2_moveAwayFromBuilding
+#define GDWaypointBehavior2_moveAwayFromBuilding GDWaypointBehavior_moveAwayFromBuilding
+#endif
+#ifndef GDWaypointBehavior2_needToMove
+#define GDWaypointBehavior2_needToMove GDWaypointBehavior_needToMove
+#endif
+#ifndef GDWaypointBehavior2_getMovementLogicAsString
+#define GDWaypointBehavior2_getMovementLogicAsString GDWaypointBehavior_getMovementLogicAsString
+#endif
+#ifndef GDWaypointBehavior2_isMovingFromStopped
+#define GDWaypointBehavior2_isMovingFromStopped GDWaypointBehavior_isMovingFromStopped
+#endif
+#ifndef GDWaypointBehavior2_setMovingFromStopped
+#define GDWaypointBehavior2_setMovingFromStopped GDWaypointBehavior_setMovingFromStopped
+#endif
+#ifndef GDWaypointBehavior2_setWaypointPathsList
+#define GDWaypointBehavior2_setWaypointPathsList GDWaypointBehavior_setWaypointPathsList
+#endif
+#ifndef GDWaypointBehavior2_getWaypointPathsList
+#define GDWaypointBehavior2_getWaypointPathsList GDWaypointBehavior_getWaypointPathsList
+#endif
+#ifndef GDWaypointBehavior2_isMoving
+#define GDWaypointBehavior2_isMoving GDWaypointBehavior_isMoving
+#endif
+#ifndef GDWaypointBehavior2_setMoving
+#define GDWaypointBehavior2_setMoving GDWaypointBehavior_setMoving
+#endif
+#ifndef GDWaypointBehavior2_isTrackingWaypoint
+#define GDWaypointBehavior2_isTrackingWaypoint GDWaypointBehavior_isTrackingWaypoint
+#endif
+#ifndef GDWaypointBehavior2_getPossibleTargetList
+#define GDWaypointBehavior2_getPossibleTargetList GDWaypointBehavior_getPossibleTargetList
+#endif
+#ifndef GDWaypointBehavior2_setLastPathGeographicMapCellPosition
+#define GDWaypointBehavior2_setLastPathGeographicMapCellPosition GDWaypointBehavior_setLastPathGeographicMapCellPosition
+#endif
+#ifndef GDWaypointBehavior2_getLastPathGeographicMapCellPosition
+#define GDWaypointBehavior2_getLastPathGeographicMapCellPosition GDWaypointBehavior_getLastPathGeographicMapCellPosition
+#endif
+#ifndef GDWaypointBehavior2_setCurrentPathGeographicMapCellPosition
+#define GDWaypointBehavior2_setCurrentPathGeographicMapCellPosition GDWaypointBehavior_setCurrentPathGeographicMapCellPosition
+#endif
+#ifndef GDWaypointBehavior2_getCurrentPathGeographicMapCellPosition
+#define GDWaypointBehavior2_getCurrentPathGeographicMapCellPosition GDWaypointBehavior_getCurrentPathGeographicMapCellPosition
+#endif
+#ifndef GDWaypointBehavior2_setSensorAction
+#define GDWaypointBehavior2_setSensorAction GDWaypointBehavior_setSensorAction
+#endif
+#ifndef GDWaypointBehavior2_getSensorAction
+#define GDWaypointBehavior2_getSensorAction GDWaypointBehavior_getSensorAction
+#endif
+#ifndef GDWaypointBehavior2_getTargetList
+#define GDWaypointBehavior2_getTargetList GDWaypointBehavior_getTargetList
+#endif
+#ifndef GDWaypointBehavior2_setCurrentTargetLayerInterface
+#define GDWaypointBehavior2_setCurrentTargetLayerInterface GDWaypointBehavior_setCurrentTargetLayerInterface
+#endif
+#ifndef GDWaypointBehavior2_getCurrentTargetLayerInterface
+#define GDWaypointBehavior2_getCurrentTargetLayerInterface GDWaypointBehavior_getCurrentTargetLayerInterface
+#endif
+#ifndef GDWaypointBehavior2_setCurrentTargetDistance
+#define GDWaypointBehavior2_setCurrentTargetDistance GDWaypointBehavior_setCurrentTargetDistance
+#endif
+#ifndef GDWaypointBehavior2_getCurrentTargetDistance
+#define GDWaypointBehavior2_getCurrentTargetDistance GDWaypointBehavior_getCurrentTargetDistance
+#endif
+#ifndef GDWaypointBehavior2_getCompleteTimeDelayHelper
+#define GDWaypointBehavior2_getCompleteTimeDelayHelper GDWaypointBehavior_getCompleteTimeDelayHelper
+#endif
+#ifndef GDWaypointBehavior2_getCurrentGeographicMapCellHistory
+#define GDWaypointBehavior2_getCurrentGeographicMapCellHistory GDWaypointBehavior_getCurrentGeographicMapCellHistory
+#endif
+#ifndef GDWaypointBehavior2_setTrackingWaypoint
+#define GDWaypointBehavior2_setTrackingWaypoint GDWaypointBehavior_setTrackingWaypoint
+#endif
+#ifndef GDWaypointBehavior2_getName
+#define GDWaypointBehavior2_getName WaypointBehaviorBase_getName
+#endif
+#ifndef GDWaypointBehavior2_getOwnedWaypointList
+#define GDWaypointBehavior2_getOwnedWaypointList WaypointBehaviorBase_getOwnedWaypointList
+#endif
+#ifndef GDWaypointBehavior2_getWaypoint
+#define GDWaypointBehavior2_getWaypoint WaypointBehaviorBase_getWaypoint
+#endif
+#ifndef GDWaypointBehavior2_setWaypoint
+#define GDWaypointBehavior2_setWaypoint WaypointBehaviorBase_setWaypoint
+#endif
+#ifndef GDWaypointBehavior2_getSteeringVisitorList
+#define GDWaypointBehavior2_getSteeringVisitorList WaypointBehaviorBase_getSteeringVisitorList
+#endif
+#ifndef GDWaypointBehavior2_getMovementLogicAsString
+#define GDWaypointBehavior2_getMovementLogicAsString WaypointBehaviorBase_getMovementLogicAsString
+#endif
+#ifndef GDWaypointBehavior2_getCurrentTargetLayerInterface
+#define GDWaypointBehavior2_getCurrentTargetLayerInterface WaypointBehaviorBase_getCurrentTargetLayerInterface
+#endif
+#ifndef GDWaypointBehavior2_isTrackingWaypoint
+#define GDWaypointBehavior2_isTrackingWaypoint WaypointBehaviorBase_isTrackingWaypoint
+#endif
+#ifndef GDWaypointBehavior2_getCurrentPathGeographicMapCellPosition
+#define GDWaypointBehavior2_getCurrentPathGeographicMapCellPosition WaypointBehaviorBase_getCurrentPathGeographicMapCellPosition
+#endif
+#ifndef GDWaypointBehavior2_getCurrentGeographicMapCellHistory
+#define GDWaypointBehavior2_getCurrentGeographicMapCellHistory WaypointBehaviorBase_getCurrentGeographicMapCellHistory
+#endif
+#ifndef GDWaypointBehavior2_isWaypointOverridesAttacking
+#define GDWaypointBehavior2_isWaypointOverridesAttacking WaypointBehaviorBase_isWaypointOverridesAttacking
+#endif
+#ifndef GDWaypointBehavior2_needToMove
+#define GDWaypointBehavior2_needToMove WaypointBehaviorBase_needToMove
+#endif
+#ifndef GDWaypointBehavior2_setWaypointPathsList
+#define GDWaypointBehavior2_setWaypointPathsList WaypointBehaviorBase_setWaypointPathsList
+#endif
+#ifndef GDWaypointBehavior2_getWaypointPathsList
+#define GDWaypointBehavior2_getWaypointPathsList WaypointBehaviorBase_getWaypointPathsList
+#endif
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void GDWaypointBehavior2_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void GDWaypointBehavior2_register(void);
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_GDWAYPOINTBEHAVIOR2_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_WAYPOINT_GDWAYPOINTBEHAVIOR2_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_WAYPOINT_GDWAYPOINTBEHAVIOR2_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+#include "java/lang/Boolean.h"
+#include "org/allbinary/game/layer/waypoint/GDWaypointBehavior.h"
+
+#if __has_include("org/allbinary/game/layer/WaypointPathRunnableBase.h")
+#include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
+#include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/UnitWaypointStrings.h")
+#include "org/allbinary/game/layer/unit/UnitWaypointStrings.h"
+#endif
+#if __has_include("org/allbinary/math/LayerDistanceUtil.h")
+#include "org/allbinary/math/LayerDistanceUtil.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_GDWAYPOINTBEHAVIOR2_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

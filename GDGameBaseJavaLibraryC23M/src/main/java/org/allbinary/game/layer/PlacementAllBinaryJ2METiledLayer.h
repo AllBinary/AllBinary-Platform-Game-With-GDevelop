@@ -1,0 +1,203 @@
+#ifndef ORG_ALLBINARY_GAME_LAYER_PLACEMENTALLBINARYJ2METILEDLAYER_H
+#define ORG_ALLBINARY_GAME_LAYER_PLACEMENTALLBINARYJ2METILEDLAYER_H
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include "allbinary_java.h"
+typedef struct AllBinaryJ2METiledLayer AllBinaryJ2METiledLayer;
+typedef struct Graphics Graphics;
+typedef struct TiledLayer TiledLayer;
+typedef struct BasicColorFactory BasicColorFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#include "java/lang/Integer.h"
+#include "org/allbinary/game/layer/AllBinaryJ2METiledLayer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
+
+typedef struct PlacementAllBinaryJ2METiledLayer PlacementAllBinaryJ2METiledLayer;
+struct PlacementAllBinaryJ2METiledLayer {
+    AllBinaryJ2METiledLayer base;
+    int32_t* colorArray;
+};
+
+
+PlacementAllBinaryJ2METiledLayer* PlacementAllBinaryJ2METiledLayer_new(int32_t dataId, TiledLayer* tiledLayer, int32_t** i_Map2DArray, int32_t debugColor);
+
+void PlacementAllBinaryJ2METiledLayer_init(PlacementAllBinaryJ2METiledLayer* this, int32_t dataId, TiledLayer* tiledLayer, int32_t** i_Map2DArray, int32_t debugColor);
+
+void PlacementAllBinaryJ2METiledLayer_setPosition(PlacementAllBinaryJ2METiledLayer* this, int32_t x, int32_t y, int32_t z);
+
+void PlacementAllBinaryJ2METiledLayer_paint(PlacementAllBinaryJ2METiledLayer* this, Graphics* graphics);
+
+void PlacementAllBinaryJ2METiledLayer_paintPlacementDebug(PlacementAllBinaryJ2METiledLayer* this, Graphics* graphics);
+#define PlacementAllBinaryJ2METiledLayer_new4 PlacementAllBinaryJ2METiledLayer_new
+#define PlacementAllBinaryJ2METiledLayer_init4 PlacementAllBinaryJ2METiledLayer_init
+#ifndef PlacementAllBinaryJ2METiledLayer_paintDebug
+#define PlacementAllBinaryJ2METiledLayer_paintDebug AllBinaryJ2METiledLayer_paintDebug
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_moveDXY
+#define PlacementAllBinaryJ2METiledLayer_moveDXY AllBinaryJ2METiledLayer_moveDXY
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getTiledLayer
+#define PlacementAllBinaryJ2METiledLayer_getTiledLayer AllBinaryJ2METiledLayer_getTiledLayer
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getCellWidth
+#define PlacementAllBinaryJ2METiledLayer_getCellWidth AllBinaryJ2METiledLayer_getCellWidth
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getCellHeight
+#define PlacementAllBinaryJ2METiledLayer_getCellHeight AllBinaryJ2METiledLayer_getCellHeight
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getCell
+#define PlacementAllBinaryJ2METiledLayer_getCell AllBinaryJ2METiledLayer_getCell
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getColumns
+#define PlacementAllBinaryJ2METiledLayer_getColumns AllBinaryJ2METiledLayer_getColumns
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getRows
+#define PlacementAllBinaryJ2METiledLayer_getRows AllBinaryJ2METiledLayer_getRows
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_setCell
+#define PlacementAllBinaryJ2METiledLayer_setCell AllBinaryJ2METiledLayer_setCell
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getAnimatedTile
+#define PlacementAllBinaryJ2METiledLayer_getAnimatedTile AllBinaryJ2METiledLayer_getAnimatedTile
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_setCells
+#define PlacementAllBinaryJ2METiledLayer_setCells AllBinaryTiledLayer_setCells
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_updateCells
+#define PlacementAllBinaryJ2METiledLayer_updateCells AllBinaryTiledLayer_updateCells
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getName
+#define PlacementAllBinaryJ2METiledLayer_getName AllBinaryTiledLayer_getName
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_paintThreed
+#define PlacementAllBinaryJ2METiledLayer_paintThreed AllBinaryTiledLayer_paintThreed
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getX2
+#define PlacementAllBinaryJ2METiledLayer_getX2 AllBinaryTiledLayer_getX2
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getY2
+#define PlacementAllBinaryJ2METiledLayer_getY2 AllBinaryTiledLayer_getY2
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getZ2
+#define PlacementAllBinaryJ2METiledLayer_getZ2 AllBinaryTiledLayer_getZ2
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getCellWidth
+#define PlacementAllBinaryJ2METiledLayer_getCellWidth AllBinaryTiledLayer_getCellWidth
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getCellHeight
+#define PlacementAllBinaryJ2METiledLayer_getCellHeight AllBinaryTiledLayer_getCellHeight
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getCell
+#define PlacementAllBinaryJ2METiledLayer_getCell AllBinaryTiledLayer_getCell
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getColumns
+#define PlacementAllBinaryJ2METiledLayer_getColumns AllBinaryTiledLayer_getColumns
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getRows
+#define PlacementAllBinaryJ2METiledLayer_getRows AllBinaryTiledLayer_getRows
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_setCell
+#define PlacementAllBinaryJ2METiledLayer_setCell AllBinaryTiledLayer_setCell
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getHalfWidth
+#define PlacementAllBinaryJ2METiledLayer_getHalfWidth AllBinaryTiledLayer_getHalfWidth
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getHalfHeight
+#define PlacementAllBinaryJ2METiledLayer_getHalfHeight AllBinaryTiledLayer_getHalfHeight
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getDataId
+#define PlacementAllBinaryJ2METiledLayer_getDataId AllBinaryTiledLayer_getDataId
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getHalfCellWidth
+#define PlacementAllBinaryJ2METiledLayer_getHalfCellWidth AllBinaryTiledLayer_getHalfCellWidth
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getHalfCellHeight
+#define PlacementAllBinaryJ2METiledLayer_getHalfCellHeight AllBinaryTiledLayer_getHalfCellHeight
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_isOnTileLayer
+#define PlacementAllBinaryJ2METiledLayer_isOnTileLayer AllBinaryTiledLayer_isOnTileLayer
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getAnimatedTile
+#define PlacementAllBinaryJ2METiledLayer_getAnimatedTile AllBinaryTiledLayer_getAnimatedTile
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_moveDXY
+#define PlacementAllBinaryJ2METiledLayer_moveDXY Layer_moveDXY
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_moveDXYZ
+#define PlacementAllBinaryJ2METiledLayer_moveDXYZ Layer_moveDXYZ
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getXP
+#define PlacementAllBinaryJ2METiledLayer_getXP Layer_getXP
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getYP
+#define PlacementAllBinaryJ2METiledLayer_getYP Layer_getYP
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getZP
+#define PlacementAllBinaryJ2METiledLayer_getZP Layer_getZP
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getWidth
+#define PlacementAllBinaryJ2METiledLayer_getWidth Layer_getWidth
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getHeight
+#define PlacementAllBinaryJ2METiledLayer_getHeight Layer_getHeight
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_getDepth
+#define PlacementAllBinaryJ2METiledLayer_getDepth Layer_getDepth
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_setVisible
+#define PlacementAllBinaryJ2METiledLayer_setVisible Layer_setVisible
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_isVisible
+#define PlacementAllBinaryJ2METiledLayer_isVisible Layer_isVisible
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_setLayerWidth
+#define PlacementAllBinaryJ2METiledLayer_setLayerWidth Layer_setLayerWidth
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_setLayerHeight
+#define PlacementAllBinaryJ2METiledLayer_setLayerHeight Layer_setLayerHeight
+#endif
+#ifndef PlacementAllBinaryJ2METiledLayer_toStringAppend
+#define PlacementAllBinaryJ2METiledLayer_toStringAppend Layer_toStringAppend
+#endif
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void PlacementAllBinaryJ2METiledLayer_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void PlacementAllBinaryJ2METiledLayer_register(void);
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_PLACEMENTALLBINARYJ2METILEDLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_PLACEMENTALLBINARYJ2METILEDLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_PLACEMENTALLBINARYJ2METILEDLAYER_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+#include "org/allbinary/game/layer/AllBinaryJ2METiledLayer.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_PLACEMENTALLBINARYJ2METILEDLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

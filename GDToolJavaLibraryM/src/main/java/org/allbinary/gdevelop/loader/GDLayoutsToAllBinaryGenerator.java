@@ -7,7 +7,6 @@ package org.allbinary.gdevelop.loader;
 
 import org.allbinary.data.CamelCaseUtil;
 import org.allbinary.gdevelop.json.GDLayout;
-import org.allbinary.logic.io.BufferedWriterUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.string.regex.replace.Replace;
@@ -27,7 +26,6 @@ public class GDLayoutsToAllBinaryGenerator
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private final CommonStrings commonStrings = CommonStrings.getInstance();
-    private final BufferedWriterUtil bufferedWriterUtil = BufferedWriterUtil.getInstance();
     private final CamelCaseUtil camelCaseUtil = CamelCaseUtil.getInstance();
     private final GDToolStrings gdToolStrings = GDToolStrings.getInstance();
     private final GDData gdData = GDData.getInstance();
@@ -100,7 +98,7 @@ public class GDLayoutsToAllBinaryGenerator
 
                 this.logUtil.putF(this.gdToolStrings.FILENAME + fileName, this, this.commonStrings.PROCESS);
 
-                this.bufferedWriterUtil.overwrite(fileName, result);
+                gdPaths.writeGeneratedFile(fileName, result);
 
                 this.logUtil.putF(RESULT + result, this, this.commonStrings.PROCESS);
             }

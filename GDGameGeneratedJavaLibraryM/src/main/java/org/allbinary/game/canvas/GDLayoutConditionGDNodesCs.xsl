@@ -174,12 +174,21 @@ public class </xsl:text><xsl:value-of select="$name" /> : SpecialAnimation
                 </xsl:when>
                 <xsl:when test="$type = 'SourisSurObjet'">
             var list = this.globals.<xsl:value-of select="$target" />GDGameLayerList;
+            // SWT reports client pixels. Object bounds use the scaled scene dimensions.
             var point = motion.getCurrentPoint();
+            var display = org.allbinary.graphics.displayable.DisplayInfoSingleton.getInstance();
+            int[] full = display.getFull();
+            int sceneWidth = this.gdUtil.SceneWindowWidth();
+            int sceneHeight = this.gdUtil.SceneWindowHeight();
+            int x = point.getX();
+            int y = point.getY();
+            if (full[display.WIDTH] &gt; 0 &amp;&amp; sceneWidth &gt; 0) x = (int) ((long) x * sceneWidth / full[display.WIDTH]);
+            if (full[display.HEIGHT] &gt; 0 &amp;&amp; sceneHeight &gt; 0) y = (int) ((long) y * sceneHeight / full[display.HEIGHT]);
             for (int i = 0; i &lt; list.size(); i++)
             {
                 var layer = (GDGameLayer) list.get(i);
                 if (RectangleCollisionUtil.getInstance().isInside(layer.getXP(), layer.getYP() - 2,
-                    layer.getX2(), layer.getY2() + 2, point.getX(), point.getY())
+                    layer.getX2(), layer.getY2() + 2, x, y)
                     &amp;&amp; last == TouchMotionGestureFactory.getInstance().PRESSED) return this.process();
             }
             this.processReleased();

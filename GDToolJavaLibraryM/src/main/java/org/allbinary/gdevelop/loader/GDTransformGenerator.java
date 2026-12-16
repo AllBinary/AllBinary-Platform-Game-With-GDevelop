@@ -78,7 +78,7 @@ public class GDTransformGenerator extends GDNameGenerator {
 
         this.logUtil.putF(this.gdToolStrings.FILENAME + outputFile, this, this.commonStrings.PROCESS);
         
-        this.bufferedWriterUtil.overwrite(outputFile, result);
+        gdPaths.writeGeneratedFile(outputFile, result);
         
     }
 
