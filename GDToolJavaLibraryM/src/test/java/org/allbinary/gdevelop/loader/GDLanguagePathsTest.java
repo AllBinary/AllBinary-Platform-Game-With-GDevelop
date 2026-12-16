@@ -65,6 +65,16 @@ public class GDLanguagePathsTest extends TestCase {
             "generated\\GDGameGeneratedJavaLibraryCSharpM\\"));
     }
 
+    public void testDartDesktopPaths() {
+        final GDLanguage language = this.gdLanguageFactory.DART;
+        assertSame(language, this.gdLanguageFactory.get("Dart"));
+        final GDPaths paths = this.create(language);
+        assertTrue(paths.isDesktopOnly());
+        assertEquals("GDLayoutDart.xsl", paths.getXslPath("GDLayout.xsl"));
+        assertEquals("..\\GDGameBaseJavaLibraryDartM\\src\\GDGameMIDlet.dart",
+            paths.getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\GDGameMIDlet.java"));
+    }
+
     public void testAngelScriptAndActionScriptUseDistinctModules() {
         final GDLanguage language = this.gdLanguageFactory.ANGELSCRIPT;
         assertSame(language, this.gdLanguageFactory.get("AngelScript"));

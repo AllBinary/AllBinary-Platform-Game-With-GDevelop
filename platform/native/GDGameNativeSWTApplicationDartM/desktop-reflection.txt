@@ -1,0 +1,9 @@
+GDGameDesktopMIDlet
+org.microemu.device.swt.SwtDevice
+org.eclipse.swt.internal.image.WinBMPFileFormat
+org.eclipse.swt.internal.image.GIFFileFormat
+org.eclipse.swt.internal.image.WinICOFileFormat
+org.eclipse.swt.internal.image.JPEGFileFormat
+org.eclipse.swt.internal.image.PNGFileFormat
+org.eclipse.swt.internal.image.TIFFFileFormat
+org.eclipse.swt.internal.image.OS2BMPFileFormat

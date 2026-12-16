@@ -1,0 +1,272 @@
+# Ordered GDGamesP game and desktop platform providers
+GDGamesP/platform/j2se/GDGameJ2SEWithSWTDartM/src/main/java
+GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryDartM/src/main/java
+GDGamesP/platform/j2se/GDGamePCClientInfoJavaLibraryDartM/src/main/java
+GDGamesP/GDGameBaseJavaLibraryDartM/src/main/java
+GDGamesP/GDGamePreBaseJavaLibraryDartM/src/main/java
+GDGamesP/GDGameGeneratedJavaLibraryDartM/src/main/java
+GDGamesP/GDGameJavaLibraryDartM/src/main/java
+GDGamesP/GDGameTouchJavaLibraryDartM/src/main/java
+GDGamesP/GDGameWavSoundsJavaLibraryDartM/src/main/java
+GDGamesP/resource/GDGameLazyJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryDartM/src/main/java
+GDGamesP/resource/GDGameOpenGLESImageAnimationInterfaceResourceFactoryJavaLibraryDartM/src/main/java
+GDGamesP/resource/GDGameResourceJavaLibraryDartM/src/main/java
+xml AllBinary-Platform-Integrationjavaparserxml/embedded/j2me/microemulator/custom/GDFormJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/animation/image/AllBinaryJ2SEImageAnimationRotationJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/ImageCacheLazyJ2MEJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/ProgressLazyJ2MEJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/sound/MusicJ2MEJavaLibraryM/src/main/java
+xml AllBinary-Platform-Integrationjavaparserxml/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javase-swt/src/main/java/org/microemu/device/swt/PostLoadSwtPlatformImage.xml
+workingdart/j2me/SWTToJ2MELibraryDartM/src/main/java/org/allbinary/graphics/displayable/screen/FullScreenPaintableFactory.dart
+workingdart/j2me/SWTToJ2MELibraryDartM/src/main/java/org/allbinary/game/paint/FullScreenPaintable.dart
+workingdart/j2me/media/graphics/FormBaseJavaLibraryDartM/src/main/java/org/allbinary/game/displayable/canvas/MenuListener.dart
+workingdart/j2me/media/graphics/layer/AllBinaryLayerJavaLibraryDartM/src/main/java/org/allbinary/layer/LayerManager.dart
+workingdart/j2me/media/graphics/layer/AllBinaryLayerJavaLibraryDartM/src/main/java/org/allbinary/layer/Layer.dart
+AllBinary-Platform-Integrationdart/graphics/swt/org.eclipse.swt.win32.win32.x86_64-4.4.2_allbinaryDart/src/main/java/org/eclipse/swt/graphics/Resource.dart
+AllBinary-Platform-Integrationdart/embedded/j2me/microemulator/3.0.0/microemulator/microemu-midpDart/src/main/java/javax/microedition/lcdui/Font.dart
+workingdart/j2me/GroupLibraryDartM/src/main/java/org/allbinary/game/identification/Group.dart
+workingdart/j2me/AllBinaryJ2MELibraryDartM/src/main/java/org/allbinary/graphics/Rectangle.dart
+AllBinary-Platform-Integrationdart/embedded/j2me/microemulator/3.0.0/microemulator/microemu-cldcDart/src/main/java/javax/microedition/io/Connection.dart
+workingdart/j2me/media/MediaDataDartM/src/main/java/org/allbinary/audio/AudioContentTypeData.dart
+workdart/j2me/J2SEForDartLibraryDartM/src/main/java
+AllBinary-Platform-Integrationdart/graphics/swt/org.eclipse.swt.win32.win32.x86_64-4.4.2_allbinaryDart/src/main/java
+workingdart/j2me/media/sound/J2SEMediaMIDPMinimalJavaLibraryDartM/src/main/java
+workingdart/j2me/J2SEForJ2MEJavaLibraryDartM/src/main/java/org/allbinary/TsUtil.dart
+workingdart/allbinary_src/J2SEExceptionLibraryDartM/src/main/java/org/allbinary/logic/java/exception/ExceptionUtil.dart
+workingdart/j2me/J2SEForJ2MEJavaLibraryDartM/src/main/java/org/allbinary/J2MEUtil.dart
+workingdart/graphics/opengl/OpenGLESBaseJavaLibraryDartM/src/main/java/org/allbinary/device/OpenGLESGraphics.dart
+workingdart/j2me/games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryDartM/src/main/java/org/allbinary/game/configuration/feature/MultiPlayerGameFeatureFactory.dart
+workingdart/j2me/input/NoGyroSensorJavaLibraryDartM/src/main/java/org/allbinary/input/gyro/AllBinaryOrientationSensor.dart
+workingdart/allbinary_src/hardware/PersonalComputerSystemJavaLibraryDartM/src/main/java/org/allbinary/logic/system/os/OperatingSystemFactory.dart
+workingdart/j2me/statistics/ApplicationStatisticsJ2SELibraryDartM/src/main/java/org/allbinary/system/Memory.dart
+AllBinary-Platform-Integrationdart/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javase-swtDart/src/main/java
+workingdart/allbinary_src/LogDartM/src/main/java
+workingdart/j2me/CommonJavaLibraryDartM/src/main/java
+workingdart/replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryDartM/src/main/java
+workingdart/j2me/J2MEExceptionLibraryDartM/src/main/java
+workingdart/j2me/J2MEWindowingJavaLibraryDartM/src/main/java
+workingdart/graphics/opengl/OpenGLNoneOtherJavaLibraryDartM/src/main/java
+workingdart/j2me/J2MEColorJavaLibraryDartM/src/main/java
+workingdart/j2me/J2MEUtilJavaLibraryDartM/src/main/java
+workingdart/j2me/lib/BaseMathLibraryDartM/src/main/java
+workingdart/j2me/EventJ2MELibraryDartM/src/main/java
+workingdart/allbinary_src/cache/BaseCacheJavaLibraryDartM/src/main/java
+workingdart/j2me/games/PreGameJ2MEJavaLibraryDartM/src/main/java
+workingdart/j2me/games/ScreenCaptureJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/logic/BasePreloaderJ2MEJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/allbinary_src_designpatterns_srcDartM/src/main/java
+workingdart/j2me/time/TimeJavaLibraryDartM/src/main/java
+workingdart/j2me/AllBinaryJ2MELibraryDartM/src/main/java
+workingdart/j2me/NullJ2MELibraryDartM/src/main/java
+workingdart/allbinary_src/licensing/ClientInfoBaseJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/hardware/BaseHardwareJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/hardware/BaseSystemJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/hardware/BaseOperatingSystemJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/ThreadLibraryDartM/src/main/java
+workingdart/j2me/lib/BasicMathLibraryDartM/src/main/java
+workingdart/j2me/media/sound/SoundJ2MELibraryDartM/src/main/java
+workingdart/j2me/media/sound/NoPlayerJavaLibraryDartM/src/main/java
+workingdart/j2me/media/sound/BasicPlayerJavaLibraryDartM/src/main/java
+workingdart/j2me/lib/TrigBaseLibraryDartM/src/main/java
+workingdart/j2me/statistics/ApplicationStatisticsJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/geography/map/GraphBaseJavaLibraryDartM/src/main/java
+workingdart/j2me/DebugJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/ImageCacheBaseJ2MEJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/hardware/NoSystemJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/hardware/NoHardwareJavaLibraryDartM/src/main/java
+workingdart/j2me/games/GameConfigurationJavaLibraryDartM/src/main/java
+workingdart/graphics/opengl/SWTWithoutJOGLJavaLibraryDartM/src/main/java
+workingdart/j2me/games/SWTJavaLibraryDartM/src/main/java
+AllBinary-Platform-Integrationdart/embedded/j2me/microemulator/3.0.0/microemulator/microemu-avian-javaseDart/src/main/java
+workingdart/allbinary_src/J2SEExceptionLibraryDartM/src/main/java
+AllBinary-Platform-Integrationdart/embedded/j2me/microemulator/3.0.0/microemulator/microemu-midpDart/src/main/java
+AllBinary-Platform-Integrationdart/embedded/j2me/microemulator/3.0.0/microemulator/microemu-cldcDart/src/main/java
+AllBinary-Platform-Integrationdart/embedded/j2me/microemulator/3.0.0/microemulator/microemu-injectedDart/src/main/java
+workingdart/j2me/TempBaseJavaLibraryDartM/src/main/java
+workingdart/graphics/opengl/OpenGLNoneJavaLibraryDartM/src/main/java
+workingdart/j2me/J2SEForJ2MEJavaLibraryDartM/src/main/java
+workingdart/j2me/J2MEForJ2MEJavaLibraryDartM/src/main/java
+workingdart/j2me/statistics/ApplicationStatisticsJ2MELibraryDartM/src/main/java
+workingdart/replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryDartM/src/main/java
+workingdart/j2me/games/GameConfigurationJ2MEJavaLibraryDartM/src/main/java
+AllBinary-Platform-Integrationdart/j2me/PolyglotOnlyJavaLibraryDartM/src/main/java
+AllBinary-Platform-Integrationdart/embedded/j2me/microemulator/3.0.0/TempMIDPJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/ThreadJ2MELibraryDartM/src/main/java
+workingdart/j2me/TempJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/logic/data/file/FileJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/LogJ2SEJavaLibraryDartM/src/main/java
+workingdart/graphics/opengl/OpenGLESBaseJavaLibraryDartM/src/main/java
+AllBinary-Platform-Integrationdart/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javase/microemu-javase-nullDart/src/main/java
+workingdart/j2me/input/platform/me/TouchJ2MENoneJavaLibraryDartM/src/main/java
+working_thirdpartydart/embedded/j2me/microemulator/2_0_4/microemu-extensions/microemu-jsr-135Dart/src/main/java
+workingdart/replace_these_stub_projects/communication/YourXmlRpcJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/security/SimpleCryptLibraryDartM/src/main/java
+workingdart/allbinary_src/TokenizerJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/security/BasicSecurityJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/data/BaseDataJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/logic/BasePreloaderFileJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/logic/data/file/FileJ2SEJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/licensing/ClientInfoLicensingJavaLibraryDartM/src/main/java
+workingdart/store/ThirdPartyStoreJavaLibraryDartM/src/main/java
+workingdart/j2me/input/TouchScreenJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/FormJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/FormValidationJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/geography/map/LayerPlacementLibraryDartM/src/main/java
+workingdart/j2me/lib/VectorThreeDimensionalLibraryDartM/src/main/java
+workingdart/j2me/input/platform/pc/GameInputPCBaseJavaLibraryDartM/src/main/java
+workingdart/store/NoThirdPartyStoreJavaLibraryDartM/src/main/java
+workingdart/replace_these_stub_projects/security/YourSecurityJavaLibraryDartM/src/main/java
+working_thirdpartydart/embedded/j2me/microemulator/2_0_4/microemu-cldcDart/src/main/java
+workingdart/j2me/business/advertisement/AllBinaryAdvertisementClientJavaLibraryDartM/src/main/java
+workingdart/j2me/input/MotionGestureBaseJavaLibraryDartM/src/main/java
+workingdart/j2me/input/TouchButtonJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/FormBaseJavaLibraryDartM/src/main/java
+workingdart/physics/MovementJavaLibraryDartM/src/main/java
+workingdart/j2me/games/TickableJavaLibraryDartM/src/main/java
+workingdart/j2me/games/weapon/WeaponPropertiesJavaLibraryDartM/src/main/java
+workingdart/j2me/games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryDartM/src/main/java
+workingdart/j2me/games/PartsJavaLibraryDartM/src/main/java
+workingdart/j2me/games/PickupGameJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/animation/RotationAnimationJavaLibraryDartM/src/main/java
+workingdart/j2me/media/MediaDataDartM/src/main/java
+workingdart/j2me/games/GameResourceJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/animation/AnimationResourceJavaLibraryDartM/src/main/java
+workingdart/j2me/games/GameSoundsJavaLibraryDartM/src/main/java
+workingdart/j2me/input/AllBinarySensorJavaLibraryDartM/src/main/java
+workingdart/game/behavior/ArtificialIntelligenceLibraryDartM/src/main/java
+workingdart/j2me/games/GameScoresBaseJavaLibraryDartM/src/main/java
+workingdart/j2me/input/AllBinaryGyroSensorJavaLibraryDartM/src/main/java
+workingdart/j2me/games/GameInputPersistanceLibraryDartM/src/main/java
+workingdart/j2me/media/sound/NotDeviceSpecificNoMediaMIDP1LibraryDartM/src/main/java
+workingdart/j2me/input/TouchButtonBaseJavaLibraryDartM/src/main/java
+workingdart/j2me/input/NoSensorJavaLibraryDartM/src/main/java
+workingdart/j2me/input/platform/pc/GameInputPCJavaLibraryDartM/src/main/java
+workingdart/j2me/games/licensing/GameLicensingOnlyDemoJavaLibraryDartM/src/main/java
+workingdart/j2me/games/GameNotificationJavaLibraryDartM/src/main/java
+workingdart/j2me/games/GameScoresBaseJ2MELibraryDartM/src/main/java
+workingdart/j2me/ScreenCaptureNoneJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/FormJMEJavaLibraryDartM/src/main/java
+workingdart/j2me/games/licensing/GameLicensingNullJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/logic/BasePreloaderJavaLibraryDartM/src/main/java
+workingdart/j2me/business/advertisement/AdvertisementClientNoneJavaLibraryDartM/src/main/java
+workingdart/j2me/input/platform/pc/GameInputPCMotionJavaLibraryDartM/src/main/java
+workingdart/j2me/games/GameConfigurationFormJavaLibraryDartM/src/main/java
+workingdart/j2me/games/DropJavaLibraryDartM/src/main/java
+workingdart/j2me/games/GameIntermissionLibraryDartM/src/main/java
+workingdart/j2me/games/WeaponLayerJavaLibraryDartM/src/main/java
+workingdart/j2me/games/DamageGameJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/layer/CollisionLayerJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/animation/GameAnimationJavaLibraryDartM/src/main/java
+workingdart/j2me/GroupLibraryDartM/src/main/java
+workingdart/j2me/games/CollisionLibraryDartM/src/main/java
+workingdart/j2me/games/GameInputLibraryDartM/src/main/java
+workingdart/physics/VelocityLibraryDartM/src/main/java
+workingdart/j2me/lib/TrigJ2MELibraryDartM/src/main/java
+workingdart/j2me/media/graphics/animation/AnimationLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/layer/AllBinaryLayerJavaLibraryDartM/src/main/java
+workingdart/j2me/games/GameJ2MELibraryDartM/src/main/java
+workingdart/j2me/logging/LoggingJ2MEAllDartM/src/main/java
+workingdart/allbinary_src/hardware/PersonalComputerSystemJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/logging/LogConfigTypeGameClientJavaLibraryDartM/src/main/java
+workingdart/graphics/opengl/OpenGLESNullImageJavaLibraryDartM/src/main/java
+workingdart/j2me/FullScreenJavaLibraryDartM/src/main/java
+workingdart/j2me/input/TouchButtonMappingJavaLibraryDartM/src/main/java
+workingdart/j2me/input/TouchButtonResourceAnimationJavaLibraryDartM/src/main/java
+workingdart/j2me/games/GameScoresLocalJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/animation/vector/VectorAnimationJ2MEJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryDartM/src/main/java
+workingdart/j2me/games/CombatGameJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/animation/NoTransitionAnimationJavaLibraryDartM/src/main/java
+workingdart/j2me/ResourceLibraryDartM/src/main/java
+AllBinary-Platform-Integrationdart/embedded/j2me/microemulator/custom/MicroEmulatorCustomUIJavaLibraryDartM/src/main/java
+workingdart/j2me/games/licensing/NoGameLicensingJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibraryDartM/src/main/java
+workingdart/j2me/input/platform/me/TouchScreenJ2MEJavaLibraryDartM/src/main/java
+workingdart/j2me/input/MotionGestureJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/hardware/PersonalComputerOperatingSystemsJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/logging/BasicLogConfigTypeJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/animation/image/ImageJ2MEJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/animation/sprite/AllBinarySpriteAnimationJavaLibraryDartM/src/main/java
+workingdart/j2me/input/TouchButtonResourceOpenGLESAnimationJavaLibraryDartM/src/main/java
+workingdart/graphics/opengl/OpenGLESJavaLibraryDartM/src/main/java
+workingdart/j2me/statistics/ApplicationStatisticsJ2SELibraryDartM/src/main/java
+workingdart/allbinary_src/content/ContentNoneJavaLibraryDartM/src/main/java
+workingdart/j2me/media/motion/NoVibrateJavaLibraryDartM/src/main/java
+workingdart/j2me/games/licensing/PartnerJ2MEJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/animation/TransitionAnimationJavaLibraryDartM/src/main/java
+workingdart/j2me/input/platform/me/GameInputMEKeyOnlyJavaLibraryDartM/src/main/java
+AllBinary-Platform-Integrationdart/embedded/j2me/microemulator/custom/MicroEmulatorCustomUIPreJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/animation/image/AllBinaryImageAnimationJavaLibraryDartM/src/main/java
+workingdart/j2me/games/LifeJavaLibraryDartM/src/main/java
+workingdart/j2me/games/CommonHeadsUpDisplayLibraryDartM/src/main/java
+workingdart/j2me/games/CommonHeadsUpDisplayCombatGameLibraryDartM/src/main/java
+workingdart/j2me/games/CommonPickupJavaLibraryDartM/src/main/java
+workingdart/game/behavior/AIBasicGameLibraryDartM/src/main/java
+workingdart/j2me/games/BasicWeaponPartsJavaLibraryDartM/src/main/java
+workingdart/j2me/games/weapon/WeaponMineJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/animation/vector/VectorAnimationJavaLibraryDartM/src/main/java
+workingdart/j2me/input/platform/me/TouchScreenJ2MENoneJavaLibraryDartM/src/main/java
+workingdart/j2me/games/licensing/GameLicensingBaseJavaLibraryDartM/src/main/java
+workingdart/j2me/input/platform/me/GameInputMEJavaLibraryDartM/src/main/java
+workingdart/j2me/games/weapon/SoundsBasicWeaponsJavaLibraryDartM/src/main/java
+workingdart/j2me/games/LifeOrDeathDataJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/ImageCacheOpenGLESJavaLibraryDartM/src/main/java
+workingdart/graphics/opengl/Min3dForNullJavaLibraryDartM/src/main/java
+workingdart/graphics/opengl/OpenGLESFileConfigurationJavaLibraryDartM/src/main/java
+AllBinary-Platform-Integrationdart/embedded/j2me/microemulator/custom/MicroEmulatorCustomJavaLibraryDartM/src/main/java
+workingdart/j2me/media/motion/AllBinaryVibrationJavaLibraryDartM/src/main/java
+workingdart/j2me/games/PickupLayerJavaLibraryDartM/src/main/java
+workingdart/game/behavior/AIRotationGameLibraryDartM/src/main/java
+workingdart/game/behavior/AICombatGameJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/animation/vector/VectorAnimationBaseJavaLibraryDartM/src/main/java
+workingdart/graphics/opengl/OpenGLJ2MENoneJavaLibraryDartM/src/main/java
+AllBinary-Platform-Integrationdart/graphics/opengl/min3d/Min3dBaseJavaLibraryDartM/src/main/java
+workingdart/j2me/input/TrackingEventJavaLibraryDartM/src/main/java
+workingdart/j2me/media/graphics/VectorJavaLibraryDartM/src/main/java
+workingdart/j2me/PCResourceLibraryDartM/src/main/java
+workingdart/allbinary_src/LogNoPlatformJavaLibraryDartM/src/main/java
+workingdart/j2me/input/NoGyroSensorJavaLibraryDartM/src/main/java
+workingdart/j2me/input/NoTouchButtonJavaLibraryDartM/src/main/java
+workingdart/allbinary_src/LogJ2MEJavaLibraryDartM/src/main/java
+workingdart/j2me/logging/LoggingJ2MEExceptionDartM/src/main/java
+workingdart/j2me/FullScreenNoneJavaLibraryDartM/src/main/java
+working_thirdpartydart/embedded/j2me/microemulator/2_0_4/microemu-midpDart/src/main/java/javax/microedition/media/Control.dart
+working_thirdpartydart/embedded/j2me/microemulator/2_0_4/microemu-midpDart/src/main/java/javax/microedition/media/Controllable.dart
+working_thirdpartydart/embedded/j2me/microemulator/2_0_4/microemu-midpDart/src/main/java/javax/microedition/media/Manager.dart
+working_thirdpartydart/embedded/j2me/microemulator/2_0_4/microemu-midpDart/src/main/java/javax/microedition/media/MediaException.dart
+working_thirdpartydart/embedded/j2me/microemulator/2_0_4/microemu-midpDart/src/main/java/javax/microedition/media/NullPlayer.dart
+working_thirdpartydart/embedded/j2me/microemulator/2_0_4/microemu-midpDart/src/main/java/javax/microedition/media/Player.dart
+working_thirdpartydart/embedded/j2me/microemulator/2_0_4/microemu-midpDart/src/main/java/javax/microedition/media/PlayerListener.dart
+xml workingjavaparserxml/graphics/opengl/OpenGLNoneOther2JavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/geography/map/TerrainEventJavaLibraryM/src/main/java
+xml workingjavaparserxml/physics/FrictionJavaLibraryM/src/main/java
+xml workingjavaparserxml/game/behavior/AITerrainPatrolJavaLibraryM/src/main/java
+xml workingjavaparserxml/game/behavior/AITrackingPatrolJavaLibraryM/src/main/java
+xml workingjavaparserxml/game/behavior/AIScrollerTwoDimensionalJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/geography/map/BasicPlatformGeographicMapJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/geography/map/GeographicMapLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/GraphicsBasicImageJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/input/platform/pc/GameInputSwtJavaLibraryM/src/main/java
+xml AllBinary-Platform-Integrationjavaparserxml/graphics/layer/TiledJSONJavaLibraryM/src/main/java
+xml workingjavaparserxml/allbinary_src/cache/AllBinaryCacheLibraryM/src/main/java
+xml workingjavaparserxml/j2me/games/arcade/platformer/TopViewGameBehaviorJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/games/MapSelectionGameJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/games/PreGameSelectionJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/games/strategy/rts/AdvancedRTSGameJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/games/strategy/rts/AdvancedRTSGameSoundsJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/games/strategy/rts/RTSGameJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/games/strategy/rts/RTSGameSoundsJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/games/strategy/rts/RTSTouchJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/animation/image/AllBinaryImageAnimationRotationJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/geography/GeographicPathFinderPriorityQueueJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/geography/GeographicPathFindingLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/geography/map/BasicTopViewGeographicMapJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/geography/map/RaceTrackGeographicMapLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/geography/PathFindingNodeCostJavaLibraryM/src/main/java
+xml workingjavaparserxml/j2me/media/graphics/geography/PathFindingNodeCostPerformantJavaLibraryM/src/main/java
+xml working_thirdpartyjavaparserxml/graphics/map/dungeon/DungeonGeneratorJavaLibraryM/src/main/java
+xml working_thirdpartyjavaparserxml/graphics/map/TileMapGeneratorJavaLibraryM/src/main/java
+AllBinary-Platform-Integrationdart/data/json/j2me-jsonDart/src
+xml AllBinary-Platform-Integrationjavaparserxml/embedded/j2me/microemulator/custom/MicroEmulatorCustomGameJavaLibraryM/src/main/java
+AllBinary-Platform-Integrationdart/communication/XmlRpc/XmlRpcJavaLibraryDartM/src/main/java/org/apache/xmlrpc/Base64.dart
