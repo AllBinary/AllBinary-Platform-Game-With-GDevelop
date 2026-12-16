@@ -230,10 +230,18 @@ public class </xsl:text><xsl:value-of select="$name" /> : SpecialAnimation
             <xsl:otherwise><xsl:message terminate="yes">Unknown condition operator <xsl:value-of select="parameters[2]" />.</xsl:message></xsl:otherwise>
         </xsl:choose>
         <xsl:text> </xsl:text>
-        <xsl:variable name="expr">
+        <!-- The condition class has no local tick helper. Normalize loader-qualified and raw timestamps. -->
+        <xsl:variable name="rawTime">
             <xsl:call-template name="string-replace-all">
                 <xsl:with-param name="text" select="parameters[3]" />
                 <xsl:with-param name="find" select="'Time(&quot;timestamp&quot;)'" />
+                <xsl:with-param name="replacementText" select="'gameTickTimeDelayHelper.startTime'" />
+            </xsl:call-template>
+        </xsl:variable>
+        <xsl:variable name="expr">
+            <xsl:call-template name="string-replace-all">
+                <xsl:with-param name="text" select="string($rawTime)" />
+                <xsl:with-param name="find" select="'gameTickTimeDelayHelper.startTime'" />
                 <xsl:with-param name="replacementText" select="'GameTickTimeDelayHelperFactory.getInstance().startTime'" />
             </xsl:call-template>
         </xsl:variable>

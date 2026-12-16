@@ -289,7 +289,7 @@ public class </xsl:text><xsl:value-of select="$className" /><xsl:text>
         </xsl:choose>
         <xsl:value-of select="$name" /><xsl:text> </xsl:text><xsl:value-of select="$assignment" /><xsl:text> </xsl:text>
         <xsl:choose>
-            <xsl:when test="$expression = 'Time(&quot;timestamp&quot;)' or $expression = 'this.gdUtil.Time(&quot;timestamp&quot;)'">
+            <xsl:when test="$expression = 'Time(&quot;timestamp&quot;)' or $expression = 'this.gdUtil.Time(&quot;timestamp&quot;)' or $expression = 'gameTickTimeDelayHelper.startTime'">
                 <xsl:text>this.gameTickTimeDelayHelper.startTime</xsl:text>
             </xsl:when>
             <xsl:when test="$type = 'ModVarGlobalTxt' and starts-with($expression, '&quot;') and substring($expression, string-length($expression)) = '&quot;'">

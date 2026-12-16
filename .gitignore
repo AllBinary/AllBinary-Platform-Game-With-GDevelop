@@ -169,3 +169,8 @@ non_gwt_javascript.js
 !/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/layer/**/GDCustom*Julia.xsl
 !/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsJulia.xsl
 !/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesJulia.xsl
+
+# Keep direct C# templates visible beside generated game files.
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/layer/**/GDCustom*Cs.xsl
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsCs.xsl
+!/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesCs.xsl
