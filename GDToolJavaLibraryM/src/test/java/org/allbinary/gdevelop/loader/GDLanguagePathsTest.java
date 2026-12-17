@@ -65,6 +65,28 @@ public class GDLanguagePathsTest extends TestCase {
             "generated\\GDGameGeneratedJavaLibraryCSharpM\\"));
     }
 
+    public void testAdditionalDesktopLanguages() {
+        checkDesktopLanguage(this.gdLanguageFactory.ERLANG, "Erl", ".erl");
+        checkDesktopLanguage(this.gdLanguageFactory.FSHARP, "FSharp", ".fs");
+        checkDesktopLanguage(this.gdLanguageFactory.GDSCRIPT, "GDScript", ".gd");
+        checkDesktopLanguage(this.gdLanguageFactory.ODIN, "Odin", ".odin");
+        checkDesktopLanguage(this.gdLanguageFactory.LUA, "Lua", ".lua");
+        checkDesktopLanguage(this.gdLanguageFactory.LUAU, "Luau", ".luau");
+        checkDesktopLanguage(this.gdLanguageFactory.WREN, "Wren", ".wren");
+        assertSame(this.gdLanguageFactory.FSHARP, this.gdLanguageFactory.get("F#"));
+        assertSame(this.gdLanguageFactory.ERLANG, this.gdLanguageFactory.get("Erlang"));
+    }
+
+    private void checkDesktopLanguage(final GDLanguage language, final String suffix, final String extension) {
+        assertSame(language, this.gdLanguageFactory.get(suffix));
+        assertSame(language, this.gdLanguageFactory.get(extension));
+        final GDPaths paths = this.create(language);
+        assertTrue(paths.isDesktopOnly());
+        assertEquals("GDLayout" + suffix + ".xsl", paths.getXslPath("GDLayout.xsl"));
+        assertEquals("..\\GDGameBaseJavaLibrary" + suffix + "M\\src\\GDGameMIDlet" + extension,
+            paths.getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\GDGameMIDlet.java"));
+    }
+
     public void testDartDesktopPaths() {
         final GDLanguage language = this.gdLanguageFactory.DART;
         assertSame(language, this.gdLanguageFactory.get("Dart"));

@@ -1,0 +1,110 @@
+--!nonstrict
+local JR = require(("../../../../allbinary_java"))
+local require, math, io, collectgarbage, string = JR.require, JR.math, JR.io, JR.collectgarbage, JR.string
+-- 
+-- GDevelop to AllBinary Core 
+-- Copyright 2021 Travis Berthelot (travisberthelot@allbinary.com). All rights 
+-- reserved. This project is released under the MIT License.  
+-- Generated Code Do Not Modify
+-- package org.allbinary.gdevelop.json
+
+local GDIde = {}
+JR.loaded["org.allbinary.gdevelop.json.GDIde"] = GDIde
+
+require("java.lang.String")
+local java_lazy, java_real = JR.java_lazy, JR.java_real
+
+local String = JR.java_lazy("java.lang.String")
+local StringUtil = java_lazy("org.allbinary.logic.string.StringUtil")
+local JSONArray = java_lazy("org.json.JSONArray")
+local JSONException = java_lazy("org.json.JSONException")
+local JSONObject = java_lazy("org.json.JSONObject")
+local GDProjectStrings = java_lazy("org.allbinary.gdevelop.json.GDProjectStrings")
+
+local function java_idiv(a, b)
+    local q = a / b
+    if q < 0 then return math.ceil(q) end
+    return math.floor(q)
+end
+
+local function java_div(a, b)
+    if math.type(a) == "integer" and math.type(b) == "integer" then
+        local q = a // b
+        if q < 0 and q * b ~= a then q = q + 1 end
+        return q
+    end
+    return a / b
+end
+
+local function java_int(value)
+    -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
+    if type(value) == "string" then
+        local ok, code = pcall(utf8.codepoint, value)
+        if ok and code ~= nil then return code end
+        return string.byte(value) or 0
+    end
+    if value < 0 then return math.tointeger(math.ceil(value)) end
+    return math.tointeger(math.floor(value))
+end
+
+-- class table GDIde is declared before the requires
+GDIde.__index = GDIde
+GDIde.className = "GDIde"
+GDIde.javaClassName = "org.allbinary.gdevelop.json.GDIde"
+
+function GDIde:_init_fields()
+    if self.major == nil then self.major = 0 end
+    if self.minor == nil then self.minor = 0 end
+    if self.build == nil then self.build = 0 end
+    if self.revision == nil then self.revision = 0 end
+    self.author = StringUtil.getInstance().EMPTY_STRING
+    self.packageName = StringUtil.getInstance().EMPTY_STRING
+    self.orientation = StringUtil.getInstance().EMPTY_STRING
+    if self.folderProject == nil then self.folderProject = false end
+    self.latestCompilationDirectory = StringUtil.getInstance().EMPTY_STRING
+    self.platformSpecificAssets = JSONObject.NULL_JSONOBJECT
+    self.loadingScreen = JSONObject.NULL_JSONOBJECT
+    self.extensionProperties = JSONArray.NULL_JSONARRAY
+    self.currentPlatformName = StringUtil.getInstance().EMPTY_STRING
+    self.platforms = JSONArray.NULL_JSONARRAY
+    self.objectsGroups = JSONArray.NULL_JSONARRAY
+    self.externalEvents = JSONArray.NULL_JSONARRAY
+    self.eventsFunctionsExtensions = JSONArray.NULL_JSONARRAY
+end
+
+function GDIde._jinit(self)
+    GDIde._init_fields(self)
+    return self
+end
+
+function GDIde.new()
+    return GDIde._jinit(setmetatable({}, GDIde))
+end
+
+
+-- throws JSONException
+function GDIde:load(gameAsConfiguration)
+        local gdProjectStrings = GDProjectStrings.getInstance()
+        local versionJSONObject = gameAsConfiguration:getJSONObject(gdProjectStrings.GD_VERSION)
+        self.major = versionJSONObject:getInt(gdProjectStrings.MAJOR)
+        self.minor = versionJSONObject:getInt(gdProjectStrings.MINOR)
+        self.build = versionJSONObject:getInt(gdProjectStrings.BUILD)
+        self.revision = versionJSONObject:getInt(gdProjectStrings.REVISION)
+        local propertiesJSONObject = gameAsConfiguration:getJSONObject(gdProjectStrings.PROPERTIES)
+        self.author = propertiesJSONObject:getString(gdProjectStrings.AUTHOR)
+        self.packageName = propertiesJSONObject:getString(gdProjectStrings.PACKAGE_NAME)
+        self.orientation = propertiesJSONObject:getString(gdProjectStrings.ORIENTATION)
+        self.folderProject = propertiesJSONObject:getBoolean(gdProjectStrings.FOLDER_PROJECT)
+        self.latestCompilationDirectory = propertiesJSONObject:getString(gdProjectStrings.LATEST_COMPILATION_DIRECTORY)
+        self.platformSpecificAssets = propertiesJSONObject:getJSONObject(gdProjectStrings.PLATFORM_SPECIFIC_ASSETS)
+        self.loadingScreen = propertiesJSONObject:getJSONObject(gdProjectStrings.LOADING_SCREEN)
+        self.extensionProperties = propertiesJSONObject:getJSONArray(gdProjectStrings.EXTENSION_PROPERTIES)
+        self.currentPlatformName = propertiesJSONObject:getString(gdProjectStrings.CURRENT_PLATFORM)
+        self.platforms = propertiesJSONObject:getJSONArray(gdProjectStrings.PLATFORMS)
+        self.objectsGroups = gameAsConfiguration:getJSONArray(gdProjectStrings.OBJECT_GROUPS)
+        self.externalEvents = gameAsConfiguration:getJSONArray(gdProjectStrings.EXTERNAL_EVENTS)
+        self.eventsFunctionsExtensions = gameAsConfiguration:getJSONArray(gdProjectStrings.EVENTS_FUNCTIONS_EXTENSIONS)
+end
+
+return GDIde
+

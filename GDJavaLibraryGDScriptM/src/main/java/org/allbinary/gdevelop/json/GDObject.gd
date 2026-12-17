@@ -1,0 +1,74 @@
+# Generated Code Do Not Modify
+# package org.allbinary.gdevelop.json
+class_name GDObject
+extends JObject
+
+const jinterfaces_GDObject = " "
+const jclassname_GDObject = "org.allbinary.gdevelop.json.GDObject"
+var jsonObject = null
+var type = null
+var name = null
+var tags = null
+var variableList = null
+var effectsList = null
+var behaviorContentList = null
+
+func jfields_GDObject():
+    self.variableList = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.effectsList = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.behaviorContentList = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    return self
+
+func jinit_GDObject_2(type, jsonObject):
+    super.jinit_JObject_0()
+    self.jfields_GDObject()
+    self.jsonObject = jsonObject
+    var gdProjectStrings = GDProjectStrings.getInstance_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.type = type
+    self.name = jsonObject.getString_1(gdProjectStrings.NAME)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    if jsonObject.has_1(gdProjectStrings.TAGS):
+        self.tags = jsonObject.getString_1(gdProjectStrings.TAGS)
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    else:
+        self.tags = StringUtil.getInstance_0().EMPTY_STRING
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    var variableJSONArray = jsonObject.getJSONArray_1(gdProjectStrings.VARIABLES)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    var size = variableJSONArray.length_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    if true:
+        var index = 0
+        while (index < size):
+            self.variableList.add_1(GDVariable.new().jinit_GDVariable_1(variableJSONArray.getJSONObject_1(index)))
+            if JThrowable.any_pending and JThrowable.pending != null: return self
+            index = J.jint(index + 1)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    if jsonObject.has_1(gdProjectStrings.EFFECTS):
+        var effectsJSONArray = jsonObject.getJSONArray_1(gdProjectStrings.EFFECTS)
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+        size = effectsJSONArray.length_0()
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+        if true:
+            var index = 0
+            while (index < size):
+                self.effectsList.add_1(GDEffect.new().jinit_GDEffect_1(effectsJSONArray.getJSONObject_1(index)))
+                if JThrowable.any_pending and JThrowable.pending != null: return self
+                index = J.jint(index + 1)
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    var behaviorsJSONArray = jsonObject.getJSONArray_1(gdProjectStrings.BEHAVIORS)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    size = behaviorsJSONArray.length_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    if true:
+        var index = 0
+        while (index < size):
+            self.behaviorContentList.add_1(GDBehavior.new().jinit_GDBehavior_1(behaviorsJSONArray.getJSONObject_1(index)))
+            if JThrowable.any_pending and JThrowable.pending != null: return self
+            index = J.jint(index + 1)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    return self
+

@@ -83,12 +83,17 @@ public class GDLanguageFactory {
 
     public final GDLanguage D = new GDLanguage("d", "D", ".d", new String[] {"dlang", "D Lang"});
 
+    public final GDLanguage FSHARP = new GDLanguage("fsharp", "FSharp", ".fs", new String[] {"F#"});
+    public final GDLanguage GDSCRIPT = new GDLanguage("gdscript", "GDScript", ".gd", NO_ALIASES);
+    public final GDLanguage ODIN = new GDLanguage("odin", "Odin", ".odin", NO_ALIASES);
+    public final GDLanguage LUAU = new GDLanguage("luau", "Luau", ".luau", NO_ALIASES);
+
     public final GDLanguage[] LANGUAGE_ARRAY = {
         JAVA, KOTLIN, TYPESCRIPT, JAVASCRIPT, CPP, PYTHON, GO, CSHARP, ADA, RUST,
         LUA, C, ZIG, RUBY, PERL, OBJECT_PASCAL, OCAML, HASKELL, HAXE, ERLANG,
         COBOL, FORTRAN, DART, ELIXIR, OBJECTIVE_C, SWIFT, ASM, NIM, VALA, LISP,
         RACKET, SCHEME, ACTIONSCRIPT, OBERON_PLUS, SCALA, GROOVY, JULIA, TCL, WREN, JANET,
-        GRAIN, ELM, ANGELSCRIPT, D,
+        GRAIN, ELM, ANGELSCRIPT, D, FSHARP, GDSCRIPT, ODIN, LUAU,
     };
 
     /**

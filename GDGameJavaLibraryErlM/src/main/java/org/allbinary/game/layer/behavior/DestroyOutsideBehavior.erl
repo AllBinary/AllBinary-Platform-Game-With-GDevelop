@@ -1,0 +1,84 @@
+%
+% AllBinary Open License Version 1
+% Copyright (c) 2011 AllBinary
+% 
+% By agreeing to this license you and any business entity you represent are
+% legally bound to the AllBinary Open License Version 1 legal agreement.
+% 
+% You may obtain the AllBinary Open License Version 1 legal agreement from
+% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+% 
+% Created By: Travis Berthelot
+%  
+% Generated Code Do Not Modify
+% package org.allbinary.game.layer.behavior
+% import javax.microedition.lcdui.Graphics
+% import org.allbinary.game.layer.GDGameLayer
+% import org.allbinary.game.layout.GDObject
+% import org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton
+% import org.allbinary.util.BasicArrayList
+
+-module('DestroyOutsideBehavior').
+-allbinary_package('org.allbinary.game.layer.behavior').
+-compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GDBehavior']).
+
+'$handle_undefined_function'(Function, Arguments) ->
+    apply('GDBehavior', Function, Arguments).
+
+init_fields(This) ->
+    erlang:put({This, 'gameTickDisplayInfoSingleton_pDestroyOutsideBehavior'}, 'GameTickDisplayInfoSingleton':getInstance()),
+    ok.
+
+new() ->
+    allbinary_java:class_init(?MODULE),
+    This = make_ref(),
+    erlang:put({This, '$class'}, ?MODULE),
+    '$init'(This),
+    This.
+
+'$init'(This) ->
+    'GDBehavior':'$init'(This),
+    init_fields(This).
+
+
+process(This, GameLayerList, Index, Graphics) when is_integer(Index) ->
+        try
+        GameLayer = (erlang:get({GameLayerList, '$class'})):get(GameLayerList, Index),
+        GdObject = erlang:get({GameLayer, gdObject}),
+        case (GdObject =:= undefined) of
+            true ->
+            throw({'$return', false});
+            false -> ok
+        end,
+        case (erlang:get({GdObject, xP}) > ((erlang:get({This, '$class'})):'SceneWindowWidth'(This) + (erlang:get({GdObject, '$class'})):'Width'(GdObject, Graphics))) of
+            true ->
+            throw({'$return', true});
+            false -> ok
+        end,
+        case (erlang:get({GdObject, yP}) > ((erlang:get({This, '$class'})):'SceneWindowHeight'(This) + (erlang:get({GdObject, '$class'})):'Width'(GdObject, Graphics))) of
+            true ->
+            throw({'$return', true});
+            false -> ok
+        end,
+        case (erlang:get({GdObject, yP}) < (-(erlang:get({GdObject, '$class'})):'Width'(GdObject, Graphics))) of
+            true ->
+            throw({'$return', true});
+            false -> ok
+        end,
+        case (erlang:get({GdObject, xP}) < (-(erlang:get({GdObject, '$class'})):'Height'(GdObject, Graphics))) of
+            true ->
+            throw({'$return', true});
+            false -> ok
+        end,
+        false
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+process(This, Argument1, Argument2, Argument3) ->
+    'GDBehavior':process(This, Argument1, Argument2, Argument3).
+
+'SceneWindowWidth'(This) ->
+        (fun(Target_N66388) -> (erlang:get({Target_N66388, '$class'})):getLastWidth(Target_N66388) end)(erlang:get({This, 'gameTickDisplayInfoSingleton_pDestroyOutsideBehavior'})).
+
+'SceneWindowHeight'(This) ->
+        (fun(Target_N66437) -> (erlang:get({Target_N66437, '$class'})):getLastHeight(Target_N66437) end)(erlang:get({This, 'gameTickDisplayInfoSingleton_pDestroyOutsideBehavior'})).
+
