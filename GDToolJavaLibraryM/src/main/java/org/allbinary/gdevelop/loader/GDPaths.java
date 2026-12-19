@@ -255,6 +255,17 @@ public class GDPaths {
             result = new StringBuilder().append(result.substring(0, result.length() - this.JAVA_EXTENSION.length())).append(this.language.extension).toString();
         }
 
+        // Wren's converter uses a 64-character class limit. The source basename
+        // must match the class name used by the generated import statements.
+        if (this.language == GDLanguageFactory.getInstance().WREN && result.endsWith(".wren")) {
+            final int startName = Math.max(result.lastIndexOf('/'), result.lastIndexOf('\\')) + 1;
+            final String name = result.substring(startName, result.length() - 5);
+            if (name.length() > 64) {
+                final String hash = name.contains("_Anon_") ? "x" + Integer.toHexString(name.hashCode() & 0x7fffffff) : "";
+                result = result.substring(0, startName) + name.substring(0, 40) + name.length() + hash
+                    + name.substring(name.length() - 10) + ".wren";
+            }
+        }
         return result;
     }
 

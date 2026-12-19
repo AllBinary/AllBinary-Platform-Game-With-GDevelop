@@ -319,7 +319,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
         l_</xsl:text><xsl:value-of select="$name11"/><xsl:text>CustomTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name11"/><xsl:text>AnimationInterfaceFactoryInterfaceArray(this), 0);
         if jexc != 0 { return 0; }
         jsetf_basicColor(l_</xsl:text><xsl:value-of select="$name11"/><xsl:text>CustomTextAnimationFactory, l_basicColor);
-        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name11"/><xsl:text>LayerInfo(this), ji((jd2f(jd(jf(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name11"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
+        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name11"/><xsl:text>LayerInfo(this), jr_d2i((jd2f(jd(f64(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name11"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
         if jexc != 0 { return 0; }
         jm_setHeight_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name11"/><xsl:text>LayerInfo(this), ji((jm_getHeight_0(l_</xsl:text><xsl:value-of select="$name11"/><xsl:text>CustomTextAnimationFactory))));
         if jexc != 0 { return 0; }
@@ -346,7 +346,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
         l_</xsl:text><xsl:value-of select="$name12"/><xsl:text>CustomTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name12"/><xsl:text>AnimationInterfaceFactoryInterfaceArray(this), 0);
         if jexc != 0 { return 0; }
         jsetf_basicColor(l_</xsl:text><xsl:value-of select="$name12"/><xsl:text>CustomTextAnimationFactory, l_basicColor);
-        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name12"/><xsl:text>LayerInfo(this), ji((jd2f(jd(jf(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name12"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
+        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name12"/><xsl:text>LayerInfo(this), jr_d2i((jd2f(jd(f64(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name12"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
         if jexc != 0 { return 0; }
         jm_setHeight_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name12"/><xsl:text>LayerInfo(this), ji((jm_getHeight_0(l_</xsl:text><xsl:value-of select="$name12"/><xsl:text>CustomTextAnimationFactory))));
         if jexc != 0 { return 0; }
@@ -405,7 +405,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
         l_</xsl:text><xsl:value-of select="$name15"/><xsl:text>CustomTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name15"/><xsl:text>AnimationInterfaceFactoryInterfaceArray(this), 0);
         if jexc != 0 { return 0; }
         jsetf_basicColor(l_</xsl:text><xsl:value-of select="$name15"/><xsl:text>CustomTextAnimationFactory, l_basicColor);
-        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name15"/><xsl:text>LayerInfo(this), ji((jd2f(jd(jf(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name15"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
+        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name15"/><xsl:text>LayerInfo(this), jr_d2i((jd2f(jd(f64(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name15"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
         if jexc != 0 { return 0; }
         jm_setHeight_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name15"/><xsl:text>LayerInfo(this), ji((jm_getHeight_0(l_</xsl:text><xsl:value-of select="$name15"/><xsl:text>CustomTextAnimationFactory))));
         if jexc != 0 { return 0; }
@@ -432,7 +432,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
         l_</xsl:text><xsl:value-of select="$name16"/><xsl:text>CustomTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name16"/><xsl:text>AnimationInterfaceFactoryInterfaceArray(this), 0);
         if jexc != 0 { return 0; }
         jsetf_basicColor(l_</xsl:text><xsl:value-of select="$name16"/><xsl:text>CustomTextAnimationFactory, l_basicColor);
-        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name16"/><xsl:text>LayerInfo(this), ji((jd2f(jd(jf(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name16"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
+        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name16"/><xsl:text>LayerInfo(this), jr_d2i((jd2f(jd(f64(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name16"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
         if jexc != 0 { return 0; }
         jm_setHeight_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name16"/><xsl:text>LayerInfo(this), ji((jm_getHeight_0(l_</xsl:text><xsl:value-of select="$name16"/><xsl:text>CustomTextAnimationFactory))));
         if jexc != 0 { return 0; }
@@ -498,7 +498,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
     l_scaleY: i64 = p_scaleY;
                 l_customTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_1__uget_animationInterfaceFactoryInterfaceArray(this), 0);
                 if jexc != 0 { return 0; }
-                jsetf_width(l_gdObject, ji((jd2f(jd(jf(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_1__uget_c_</xsl:text><xsl:value-of select="$name11"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_1__uget_c_scale(this)))))));
+                jsetf_width(l_gdObject, jr_d2i((jd2f(jd(f64(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_1__uget_c_</xsl:text><xsl:value-of select="$name11"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_1__uget_c_scale(this)))))));
                 if jexc != 0 { return 0; }
                 jsetf_height(l_gdObject, ji((jm_getHeight_0(l_customTextAnimationFactory))));
                 if jexc != 0 { return 0; }
@@ -534,7 +534,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
     l_scaleY: i64 = p_scaleY;
                 l_customTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_2__uget_animationInterfaceFactoryInterfaceArray(this), 0);
                 if jexc != 0 { return 0; }
-                jsetf_width(l_gdObject, ji((jd2f(jd(jf(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_2__uget_c_</xsl:text><xsl:value-of select="$name12"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_2__uget_c_scale(this)))))));
+                jsetf_width(l_gdObject, jr_d2i((jd2f(jd(f64(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_2__uget_c_</xsl:text><xsl:value-of select="$name12"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_2__uget_c_scale(this)))))));
                 if jexc != 0 { return 0; }
                 jsetf_height(l_gdObject, ji((jm_getHeight_0(l_customTextAnimationFactory))));
                 if jexc != 0 { return 0; }
@@ -570,7 +570,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
     l_scaleY: i64 = p_scaleY;
                 l_customTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_3__uget_animationInterfaceFactoryInterfaceArray(this), 0);
                 if jexc != 0 { return 0; }
-                jsetf_width(l_gdObject, ji((jd2f(jd(jf(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_3__uget_c_</xsl:text><xsl:value-of select="$name15"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_3__uget_c_scale(this)))))));
+                jsetf_width(l_gdObject, jr_d2i((jd2f(jd(f64(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_3__uget_c_</xsl:text><xsl:value-of select="$name15"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_3__uget_c_scale(this)))))));
                 if jexc != 0 { return 0; }
                 jsetf_height(l_gdObject, ji((jm_getHeight_0(l_customTextAnimationFactory))));
                 if jexc != 0 { return 0; }
@@ -606,7 +606,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
     l_scaleY: i64 = p_scaleY;
                 l_customTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_4__uget_animationInterfaceFactoryInterfaceArray(this), 0);
                 if jexc != 0 { return 0; }
-                jsetf_width(l_gdObject, ji((jd2f(jd(jf(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_4__uget_c_</xsl:text><xsl:value-of select="$name16"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_4__uget_c_scale(this)))))));
+                jsetf_width(l_gdObject, jr_d2i((jd2f(jd(f64(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_4__uget_c_</xsl:text><xsl:value-of select="$name16"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_4__uget_c_scale(this)))))));
                 if jexc != 0 { return 0; }
                 jsetf_height(l_gdObject, ji((jm_getHeight_0(l_customTextAnimationFactory))));
                 if jexc != 0 { return 0; }
@@ -779,7 +779,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
         l_</xsl:text><xsl:value-of select="$name3"/><xsl:text>CustomTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name3"/><xsl:text>AnimationInterfaceFactoryInterfaceArray(this), 0);
         if jexc != 0 { return 0; }
         jsetf_basicColor(l_</xsl:text><xsl:value-of select="$name3"/><xsl:text>CustomTextAnimationFactory, l_basicColor);
-        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name3"/><xsl:text>LayerInfo(this), ji((jd2f(jd(jf(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name3"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
+        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name3"/><xsl:text>LayerInfo(this), jr_d2i((jd2f(jd(f64(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name3"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
         if jexc != 0 { return 0; }
         jm_setHeight_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name3"/><xsl:text>LayerInfo(this), ji((jm_getHeight_0(l_</xsl:text><xsl:value-of select="$name3"/><xsl:text>CustomTextAnimationFactory))));
         if jexc != 0 { return 0; }
@@ -806,7 +806,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
         l_</xsl:text><xsl:value-of select="$name4"/><xsl:text>CustomTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name4"/><xsl:text>AnimationInterfaceFactoryInterfaceArray(this), 0);
         if jexc != 0 { return 0; }
         jsetf_basicColor(l_</xsl:text><xsl:value-of select="$name4"/><xsl:text>CustomTextAnimationFactory, l_basicColor);
-        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name4"/><xsl:text>LayerInfo(this), ji((jd2f(jd(jf(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name4"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
+        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name4"/><xsl:text>LayerInfo(this), jr_d2i((jd2f(jd(f64(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name4"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
         if jexc != 0 { return 0; }
         jm_setHeight_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name4"/><xsl:text>LayerInfo(this), ji((jm_getHeight_0(l_</xsl:text><xsl:value-of select="$name4"/><xsl:text>CustomTextAnimationFactory))));
         if jexc != 0 { return 0; }
@@ -833,7 +833,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
         l_</xsl:text><xsl:value-of select="$name5"/><xsl:text>CustomTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name5"/><xsl:text>AnimationInterfaceFactoryInterfaceArray(this), 0);
         if jexc != 0 { return 0; }
         jsetf_basicColor(l_</xsl:text><xsl:value-of select="$name5"/><xsl:text>CustomTextAnimationFactory, l_basicColor);
-        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name5"/><xsl:text>LayerInfo(this), ji((jd2f(jd(jf(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name5"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
+        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name5"/><xsl:text>LayerInfo(this), jr_d2i((jd2f(jd(f64(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name5"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
         if jexc != 0 { return 0; }
         jm_setHeight_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name5"/><xsl:text>LayerInfo(this), ji((jm_getHeight_0(l_</xsl:text><xsl:value-of select="$name5"/><xsl:text>CustomTextAnimationFactory))));
         if jexc != 0 { return 0; }
@@ -860,7 +860,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
         l_</xsl:text><xsl:value-of select="$name6"/><xsl:text>CustomTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name6"/><xsl:text>AnimationInterfaceFactoryInterfaceArray(this), 0);
         if jexc != 0 { return 0; }
         jsetf_basicColor(l_</xsl:text><xsl:value-of select="$name6"/><xsl:text>CustomTextAnimationFactory, l_basicColor);
-        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name6"/><xsl:text>LayerInfo(this), ji((jd2f(jd(jf(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name6"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
+        jm_setWidth_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name6"/><xsl:text>LayerInfo(this), jr_d2i((jd2f(jd(f64(jm_getWidth_0(l_</xsl:text><xsl:value-of select="$name6"/><xsl:text>CustomTextAnimationFactory)) / jf(l_scale))))));
         if jexc != 0 { return 0; }
         jm_setHeight_1(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources__uget_</xsl:text><xsl:value-of select="$name6"/><xsl:text>LayerInfo(this), ji((jm_getHeight_0(l_</xsl:text><xsl:value-of select="$name6"/><xsl:text>CustomTextAnimationFactory))));
         if jexc != 0 { return 0; }
@@ -904,7 +904,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
     l_scaleY: i64 = p_scaleY;
                 l_customTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_1__uget_animationInterfaceFactoryInterfaceArray(this), 0);
                 if jexc != 0 { return 0; }
-                jsetf_width(l_gdObject, ji((jd2f(jd(jf(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_1__uget_c_</xsl:text><xsl:value-of select="$name3"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_1__uget_c_scale(this)))))));
+                jsetf_width(l_gdObject, jr_d2i((jd2f(jd(f64(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_1__uget_c_</xsl:text><xsl:value-of select="$name3"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_1__uget_c_scale(this)))))));
                 if jexc != 0 { return 0; }
                 jsetf_height(l_gdObject, ji((jm_getHeight_0(l_customTextAnimationFactory))));
                 if jexc != 0 { return 0; }
@@ -940,7 +940,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
     l_scaleY: i64 = p_scaleY;
                 l_customTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_2__uget_animationInterfaceFactoryInterfaceArray(this), 0);
                 if jexc != 0 { return 0; }
-                jsetf_width(l_gdObject, ji((jd2f(jd(jf(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_2__uget_c_</xsl:text><xsl:value-of select="$name4"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_2__uget_c_scale(this)))))));
+                jsetf_width(l_gdObject, jr_d2i((jd2f(jd(f64(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_2__uget_c_</xsl:text><xsl:value-of select="$name4"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_2__uget_c_scale(this)))))));
                 if jexc != 0 { return 0; }
                 jsetf_height(l_gdObject, ji((jm_getHeight_0(l_customTextAnimationFactory))));
                 if jexc != 0 { return 0; }
@@ -976,7 +976,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
     l_scaleY: i64 = p_scaleY;
                 l_customTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_3__uget_animationInterfaceFactoryInterfaceArray(this), 0);
                 if jexc != 0 { return 0; }
-                jsetf_width(l_gdObject, ji((jd2f(jd(jf(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_3__uget_c_</xsl:text><xsl:value-of select="$name5"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_3__uget_c_scale(this)))))));
+                jsetf_width(l_gdObject, jr_d2i((jd2f(jd(f64(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_3__uget_c_</xsl:text><xsl:value-of select="$name5"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_3__uget_c_scale(this)))))));
                 if jexc != 0 { return 0; }
                 jsetf_height(l_gdObject, ji((jm_getHeight_0(l_customTextAnimationFactory))));
                 if jexc != 0 { return 0; }
@@ -1012,7 +1012,7 @@ GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResource
     l_scaleY: i64 = p_scaleY;
                 l_customTextAnimationFactory: i64 = jr_aget(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_4__uget_animationInterfaceFactoryInterfaceArray(this), 0);
                 if jexc != 0 { return 0; }
-                jsetf_width(l_gdObject, ji((jd2f(jd(jf(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_4__uget_c_</xsl:text><xsl:value-of select="$name6"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_4__uget_c_scale(this)))))));
+                jsetf_width(l_gdObject, jr_d2i((jd2f(jd(f64(jm_getWidth_0(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_4__uget_c_</xsl:text><xsl:value-of select="$name6"/><xsl:text>CustomTextAnimationFactory(this))) / jf(GD</xsl:text><xsl:value-of select="$index"/><xsl:text>SpecialAnimationGDResources_4__uget_c_scale(this)))))));
                 if jexc != 0 { return 0; }
                 jsetf_height(l_gdObject, ji((jm_getHeight_0(l_customTextAnimationFactory))));
                 if jexc != 0 { return 0; }

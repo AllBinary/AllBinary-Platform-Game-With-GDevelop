@@ -18,6 +18,7 @@
 module GDGameLayer (module GDGameLayer, module MultiPlayerGameLayer) where
 
 import MultiPlayerGameLayer hiding (new_, init_, newRecord_, initFields_, header_, base, staticInit_, staticInitBody_, staticInitDone_, instanceInit_, registerInterface_, fromHeader_, instance_, new_1, new_2, new_3, new_4, new_5, new_6, new_7, new_8, new_9, init_1, init_2, init_3, init_4, init_5, init_6, init_7, init_8, init_9, new_10, new_11, new_12, new_13, new_14, new_15, init_10, init_11, init_12, init_13, init_14, init_15, new_16, new_17, new_18, new_19, new_20, init_16, init_17, init_18, init_19, init_20, hasCollisionMask, hasCollisionMask_super, hasCollisionMask_impl, setGDObject, setGDObject_super, setGDObject_impl, set, set_super, set_impl, getVelocityProperties, getVelocityProperties_super, getVelocityProperties_impl, setRotation, setRotation_super, setRotation_impl, getInitIndexedAnimationInterfaceArray, getInitIndexedAnimationInterfaceArray_super, getInitIndexedAnimationInterfaceArray_impl, setIndexedAnimationInterfaceArray, setIndexedAnimationInterfaceArray_super, setIndexedAnimationInterfaceArray_impl, getIndexedAnimationInterfaceArray, getIndexedAnimationInterfaceArray_super, getIndexedAnimationInterfaceArray_impl, getIndexedAnimationInterface, getIndexedAnimationInterface_super, getIndexedAnimationInterface_impl, getCombatBaseBehavior, getCombatBaseBehavior_super, getCombatBaseBehavior_impl, damage, damage_super, damage_impl, getDamage, getDamage_super, getDamage_impl, isDestroyed, isDestroyed_super, isDestroyed_impl, setDestroyed, setDestroyed_super, setDestroyed_impl, move, move_super, move_impl, isMovingX, isMovingX_super, isMovingX_impl, isMovingY, isMovingY_super, isMovingY_impl, setPosition, setPosition_super, setPosition_impl, addForceUsingPolarCoordinates, addForceUsingPolarCoordinates_super, addForceUsingPolarCoordinates_impl, stopForce, stopForce_super, stopForce_impl, addForce, addForce_super, addForce_impl, updatePosition, updatePosition_super, updatePosition_impl, updateSize, updateSize_super, updateSize_impl, process, process_super, process_impl, updateGDObject, updateGDObject_super, updateGDObject_impl, resetAnimation, resetAnimation_super, resetAnimation_impl, animate, animate_super, animate_impl, updateRotation, updateRotation_super, updateRotation_impl, setScalable, setScalable_super, setScalable_impl, isDestination, isDestination_super, isDestination_impl, animationFrameCount, animationFrameCount_super, animationFrameCount_impl, paint, paint_super, paint_impl, paintThreed, paintThreed_super, paintThreed_impl, paintPoints, paintPoints_super, paintPoints_impl, paintAngle, paintAngle_super, paintAngle_impl, paintDebug, paintDebug_super, paintDebug_impl, setBasicColor, setBasicColor_super, setBasicColor_impl, setBackgroundBasicColor, setBackgroundBasicColor_super, setBackgroundBasicColor_impl, setText_overload1, setText_overload1_super, setText_overload1_impl, setText, setText_overload2, setText_overload2_super, setText_overload2_impl, setText, onMeasure, onMeasure_super, onMeasure_impl, text, text_super, text_impl, getDimensionalBehavior, getDimensionalBehavior_super, getDimensionalBehavior_impl, setValue, setValue_super, setValue_impl, value, value_super, value_impl, toStringAppend, toStringAppend_super, toStringAppend_impl, toString, toString_super, toString_impl, stringUtil, frameUtil, hACK_ANIMATION_NAME, scaleFactorFactory, sCALE_FACTOR, sCALE_FACTOR2, quarterWidth, quarterHeight, combatBaseBehaviorP, initIndexedAnimationInterfaceArrayP, indexedAnimationInterfaceArrayP, resetAnimationBehavior, velocityInterface, realX, realY, dimensionalBehavior, gameLayerList, gameLayerDestroyedList, behaviorList, rectangleArrayOfArrays, linkedGDGameLayerList, gdObject, primitiveDrawing, scalableProcessor, moveProcessor, processor, velocityBehavior, textChangeListener)
+import qualified GDLayerDebug
 import AllBinaryJava
 import qualified JavaFieldOf
 import Data.IORef
@@ -372,7 +373,7 @@ init_16 this primitiveDrawing gameLayerList gameLayerDestroyedList behaviorList 
         Control.Monad.void (GDAnimationBehaviorBase.add animationBehavior this)
         dimensionalBehavior <- newIORef =<< jpure (javaNull)
         if (((jlength (jget (this).initIndexedAnimationInterfaceArrayP)) > 0) && (jio (IndexedAnimation.isThreed ((jindex ((jget (this).initIndexedAnimationInterfaceArrayP)) (0)))))) then do
-            assignedValue <- (fmap (\value_ -> javaCast value_ :: GDTwodBehavior.GDTwodBehavior) (GDThreedBehavior.new_2 animationBehavior (javaCast (jget (this).initIndexedAnimationInterfaceArrayP) :: JavaArray (RotationAnimation.RotationAnimation))))
+            assignedValue <- (fmap (\value_ -> javaCast value_ :: GDTwodBehavior.GDTwodBehavior) (GDThreedBehavior.new_2 animationBehavior (jarrayFromList [javaCast (jindex (jget (this).initIndexedAnimationInterfaceArrayP) i) | i <- [0 .. jlength (jget (this).initIndexedAnimationInterfaceArrayP) - 1]])))
             jset dimensionalBehavior (assignedValue)
         else do
             assignedValue <- (GDTwodBehavior.new_1 animationBehavior)
@@ -832,7 +833,16 @@ paint_impl this graphics = do
             y <- (ViewPositionBase.getY viewPosition)
             Control.Monad.void (IndexedAnimation.paintXY ((jindex ((jget (this).indexedAnimationInterfaceArrayP)) ((jget ((jget (this).gdObject)).animation)))) graphics x y)
             Control.Monad.void (Animation.paintXY ((jget (this).primitiveDrawing)) graphics x y)
-            Control.Monad.void (GDGameLayer.paintDebug this graphics)
+            maskPresent <- GDGameLayer.hasCollisionMask this
+            if not maskPresent then GDGameLayer.paintDebug this graphics else do
+                w <- MultiPlayerGameLayer.getWidth this
+                h <- MultiPlayerGameLayer.getHeight this
+                obj <- readIORef this.gdObject
+                animation <- readIORef obj.animation
+                frame <- GDGameLayer.getIndexedAnimationInterface this >>= IndexedAnimation.getFrame
+                masks <- readIORef this.rectangleArrayOfArrays
+                let mask = jindex (jindex masks animation) frame
+                GDLayerDebug.draw graphics x y w h mask (GDGameLayer.paintDebug this graphics)
         pure ()
 
 

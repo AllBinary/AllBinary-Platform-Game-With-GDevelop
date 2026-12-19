@@ -163,6 +163,7 @@ import qualified HighScores -- org.allbinary.game.score.HighScores
 import qualified GameInputProcessor -- org.allbinary.game.input.GameInputProcessor
 import qualified InputFactory -- org.allbinary.game.input.InputFactory
 import qualified GameKeyEvent -- org.allbinary.game.input.event.GameKeyEvent
+import qualified GDLayerBounds
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
 import qualified GDCustomGameLayer -- org.allbinary.game.layer.GDCustomGameLayer
 import qualified GDGameLayerFactory -- org.allbinary.game.layer.GDGameLayerFactory
@@ -1704,6 +1705,8 @@ anonymousGD0SpecialAnimationConditionGDNodes18_process (this :: GD0SpecialAnimat
                 javaCatchReturn $ do
                     Control.Monad.void (GDNode.processStats_super anonymous_)
                     result &lt;- newIORef =&lt;&lt; jpure (False :: Bool)
+                    skipPairs &lt;- GDLayerBounds.separate (jget ((jget globals)).enemyGDGameLayerListOfList) (jget ((jget globals)).baseGDGameLayerList)
+                    when skipPairs (javaReturn (False :: Bool))
                     enemySize2 &lt;- (BasicArrayList.size ((jget ((jget globals)).enemyGDGameLayerListOfList)))
                     forM_ [0 .. enemySize2 - 1] $ \enemyIndex2 -&gt; javaIteration (pure ()) $ do
                         gdGameLayerList2 &lt;- jpure (((javaCast (jio (BasicArrayList.get ((jget ((jget globals)).enemyGDGameLayerListOfList)) enemyIndex2)) :: BasicArrayList.BasicArrayList)))
@@ -1739,6 +1742,8 @@ anonymousGD0SpecialAnimationConditionGDNodes18_processIndex (this :: GD0SpecialA
                 javaCatchReturn $ do
                     Control.Monad.void (GDNode.processStats_super anonymous_)
                     result &lt;- newIORef =&lt;&lt; jpure (False :: Bool)
+                    skipPairs &lt;- GDLayerBounds.separate (jget ((jget globals)).enemyGDGameLayerListOfList) (jget ((jget globals)).baseGDGameLayerList)
+                    when skipPairs (javaReturn (False :: Bool))
                     enemySize2 &lt;- (BasicArrayList.size ((jget ((jget globals)).enemyGDGameLayerListOfList)))
                     forM_ [0 .. enemySize2 - 1] $ \enemyIndex2 -&gt; javaIteration (pure ()) $ do
                         gdGameLayerList2 &lt;- jpure (((javaCast (jio (BasicArrayList.get ((jget ((jget globals)).enemyGDGameLayerListOfList)) enemyIndex2)) :: BasicArrayList.BasicArrayList)))
@@ -3370,6 +3375,8 @@ anonymousGD0SpecialAnimationConditionGDNodes48_process (this :: GD0SpecialAnimat
                     result &lt;- newIORef =&lt;&lt; jpure (False :: Bool)
                     gdGameLayerList2 &lt;- jpure ((jget ((jget globals)).bulletGDGameLayerList))
                     gdGameLayerList &lt;- jpure ((jget ((jget globals)).baseGDGameLayerList))
+                    disjoint &lt;- GDLayerBounds.separateLists gdGameLayerList2 gdGameLayerList
+                    when disjoint (javaReturn (False :: Bool))
                     index2 &lt;- newIORef =&lt;&lt; jpure (0 :: Int)
                     fix $ \loop -&gt; pure () &gt;&gt;= \() -&gt; readIORef index2 &gt;&gt;= \javaGuardValue_ -&gt; when (javaGuardValue_ &lt; (jio (BasicArrayList.size gdGameLayerList2))) $ javaIteration (loop) $ do
                         initialSize2 &lt;- (BasicArrayList.size gdGameLayerList2)
@@ -3403,6 +3410,8 @@ anonymousGD0SpecialAnimationConditionGDNodes48_processIndex (this :: GD0SpecialA
                     result &lt;- newIORef =&lt;&lt; jpure (False :: Bool)
                     gdGameLayerList2 &lt;- jpure ((jget ((jget globals)).bulletGDGameLayerList))
                     gdGameLayerList &lt;- jpure ((jget ((jget globals)).baseGDGameLayerList))
+                    disjoint &lt;- GDLayerBounds.separateLists gdGameLayerList2 gdGameLayerList
+                    when disjoint (javaReturn (False :: Bool))
                     gameLayer2 &lt;- jpure ((javaCast (jio (BasicArrayList.get gdGameLayerList2 index3)) :: GDGameLayer.GDGameLayer))
                     index &lt;- newIORef =&lt;&lt; jpure (0 :: Int)
                     fix $ \loop -&gt; pure () &gt;&gt;= \() -&gt; readIORef index &gt;&gt;= \javaGuardValue_ -&gt; when (javaGuardValue_ &lt; (jio (BasicArrayList.size gdGameLayerList))) $ javaIteration (loop) $ do
@@ -3589,6 +3598,8 @@ anonymousGD0SpecialAnimationConditionGDNodes51_process (this :: GD0SpecialAnimat
                     result &lt;- newIORef =&lt;&lt; jpure (False :: Bool)
                     gdGameLayerList2 &lt;- jpure ((jget ((jget globals)).bombGDGameLayerList))
                     gdGameLayerList &lt;- jpure ((jget ((jget globals)).baseGDGameLayerList))
+                    disjoint &lt;- GDLayerBounds.separateLists gdGameLayerList2 gdGameLayerList
+                    when disjoint (javaReturn (False :: Bool))
                     index2 &lt;- newIORef =&lt;&lt; jpure (0 :: Int)
                     fix $ \loop -&gt; pure () &gt;&gt;= \() -&gt; readIORef index2 &gt;&gt;= \javaGuardValue_ -&gt; when (javaGuardValue_ &lt; (jio (BasicArrayList.size gdGameLayerList2))) $ javaIteration (loop) $ do
                         initialSize2 &lt;- (BasicArrayList.size gdGameLayerList2)
@@ -3622,6 +3633,8 @@ anonymousGD0SpecialAnimationConditionGDNodes51_processIndex (this :: GD0SpecialA
                     result &lt;- newIORef =&lt;&lt; jpure (False :: Bool)
                     gdGameLayerList2 &lt;- jpure ((jget ((jget globals)).bombGDGameLayerList))
                     gdGameLayerList &lt;- jpure ((jget ((jget globals)).baseGDGameLayerList))
+                    disjoint &lt;- GDLayerBounds.separateLists gdGameLayerList2 gdGameLayerList
+                    when disjoint (javaReturn (False :: Bool))
                     gameLayer2 &lt;- jpure ((javaCast (jio (BasicArrayList.get gdGameLayerList2 index3)) :: GDGameLayer.GDGameLayer))
                     index &lt;- newIORef =&lt;&lt; jpure (0 :: Int)
                     fix $ \loop -&gt; pure () &gt;&gt;= \() -&gt; readIORef index &gt;&gt;= \javaGuardValue_ -&gt; when (javaGuardValue_ &lt; (jio (BasicArrayList.size gdGameLayerList))) $ javaIteration (loop) $ do

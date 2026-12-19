@@ -269,3 +269,25 @@ non_gwt_javascript.js
 !/platform/native/GDGameNativeSWTApplicationJanetM/src/main/
 !/platform/native/GDGameNativeSWTApplicationJanetM/src/main/**
 /GDGameGeneratedJavaLibraryHsM/src/main/java/org/allbinary/game/canvas/**/*.hs
+!/platform/native/GDGameNativeSWTApplicationWrenM/src/
+!/platform/native/GDGameNativeSWTApplicationWrenM/src/main/
+!/platform/native/GDGameNativeSWTApplicationWrenM/src/main/**
+!/platform/native/GDGameNativeSWTApplicationWrenM/desktop-sources.txt
+!/platform/native/GDGameNativeSWTApplicationErlM/src/
+!/platform/native/GDGameNativeSWTApplicationErlM/src/main/
+!/platform/native/GDGameNativeSWTApplicationErlM/src/main/**
+!/platform/native/GDGameNativeSWTApplicationErlM/desktop-sources.txt
+!/platform/native/GDGameNativeSWTApplicationLuaM/src/
+!/platform/native/GDGameNativeSWTApplicationLuaM/src/main/
+!/platform/native/GDGameNativeSWTApplicationLuaM/src/main/**
+!/platform/native/GDGameNativeSWTApplicationLuauM/src/
+!/platform/native/GDGameNativeSWTApplicationLuauM/src/main/
+!/platform/native/GDGameNativeSWTApplicationLuauM/src/main/**
+!/platform/native/GDGameNativeSWTApplicationOdinM/desktop-sources.txt
+!/platform/native/GDGameNativeSWTApplicationFSharpM/src/
+!/platform/native/GDGameNativeSWTApplicationFSharpM/src/main/
+!/platform/native/GDGameNativeSWTApplicationFSharpM/src/main/**
+
+# Direct Wren output uses the shortened converter class names.
+/resource/GDGameLazyJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryWrenM/src/main/java/org/allbinary/animation/image/GD[0-9]*Game*ResourcesImageBasedAn*aceFactory.wren
+/resource/GDGameLazyJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryWrenM/src/main/java/org/allbinary/animation/image/GDGameGlobalGameResourcesImageBasedAn*aceFactory.wren

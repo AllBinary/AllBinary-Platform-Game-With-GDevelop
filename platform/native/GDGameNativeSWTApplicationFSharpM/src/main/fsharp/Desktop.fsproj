@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>GDGameSWT</AssemblyName>
+    <NuGetAudit>false</NuGetAudit>
+    <RestoreSources>$(MSBuildSDKsPath)/../FSharp/library-packs</RestoreSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Desktop.fs" />
+    <Reference Include="../probe/bin/Release/net8.0/*.dll" />
+  <Reference Include="deps/*.dll" /></ItemGroup>
+</Project>

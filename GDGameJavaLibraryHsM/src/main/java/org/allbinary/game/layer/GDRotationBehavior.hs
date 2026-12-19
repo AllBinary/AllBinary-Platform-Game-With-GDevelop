@@ -147,7 +147,7 @@ setAnimationArray_super object_ a1 = (setAnimationArray_impl (javaCast object_ :
 
 setAnimationArray_impl :: GDRotationBehavior -> JavaArray (IndexedAnimation.IndexedAnimation) -> IO (())
 setAnimationArray_impl this rotationAnimationInterfaceArray = do
-        jset (this).rotationAnimationInterfaceArrayP ((javaCast rotationAnimationInterfaceArray :: JavaArray (RotationAnimation.RotationAnimation)))
+        jset (this).rotationAnimationInterfaceArrayP ((jarrayFromList [javaCast (jindex rotationAnimationInterfaceArray i) | i <- [0 .. jlength rotationAnimationInterfaceArray - 1]]))
         pure ()
 
 

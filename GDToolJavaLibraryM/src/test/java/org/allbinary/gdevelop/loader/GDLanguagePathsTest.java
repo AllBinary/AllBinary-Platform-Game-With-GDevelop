@@ -65,6 +65,12 @@ public class GDLanguagePathsTest extends TestCase {
             "generated\\GDGameGeneratedJavaLibraryCSharpM\\"));
     }
 
+    public void testWrenLongOutputName() {
+        final GDPaths paths = create(this.gdLanguageFactory.WREN);
+        assertTrue(paths.getLanguagePath("GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.java")
+            .endsWith("GD0GameGameResourcesImageBasedAnimationI71aceFactory.wren"));
+    }
+
     public void testErlangOwnedModules() throws Exception {
         final GDPaths paths = create(this.gdLanguageFactory.ERLANG);
         final java.nio.file.Path folder = java.nio.file.Files.createTempDirectory("gd-erl-modules");

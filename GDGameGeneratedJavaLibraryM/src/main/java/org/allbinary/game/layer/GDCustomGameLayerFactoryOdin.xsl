@@ -112,7 +112,7 @@ GDCustomGameLayerFactory__m_init_3 :: proc(this: i64, p_gdObject: i64, p_scaleX:
     l_scaleY: i64 = p_scaleY;
         jm_updateScale_2(l_gdObject, l_scaleX, l_scaleY);
         if jexc != 0 { return 0; }
-        l_rectangle: i64 = Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), ji((jd2f(jd(jf(jm_getWidth_0(GDCustomGameLayerFactory__uget_layerInfo(this))) * jf(l_scaleX))))), ji((jd2f(jd(jf(jm_getHeight_0(GDCustomGameLayerFactory__uget_layerInfo(this))) * jf(l_scaleY))))));
+        l_rectangle: i64 = Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jr_d2i((jd2f(jd(f64(jm_getWidth_0(GDCustomGameLayerFactory__uget_layerInfo(this))) * jf(l_scaleX))))), jr_d2i((jd2f(jd(f64(jm_getHeight_0(GDCustomGameLayerFactory__uget_layerInfo(this))) * jf(l_scaleY))))));
         if jexc != 0 { return 0; }
         { return l_rectangle; }
     return 0;

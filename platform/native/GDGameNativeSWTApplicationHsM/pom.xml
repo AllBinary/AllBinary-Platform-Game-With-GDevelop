@@ -19,6 +19,8 @@
         <swt.native>${game.checkout}/platformx/j2se/GDGameJ2SEWithSWTFastBuildApplicationM</swt.native>
         <game.wavs>${java.swt}/src/main/resources/wav</game.wavs>
         <desktop.manifest>${project.basedir}/desktop-sources.txt</desktop.manifest>
+        <!-- For the large optimized SWT module use -Dhaskell.compiler.heap=6200m. -->
+        <haskell.compiler.heap>3500m</haskell.compiler.heap>
         <haskell.optimization>-O1</haskell.optimization>
     </properties>
     <build>
@@ -62,7 +64,7 @@
                 </execution>
                 <execution><id>link-haskell-game</id><phase>package</phase><goals><goal>exec</goal></goals>
                     <configuration><executable>${project.build.directory}/build-application.exe</executable><arguments>
-                        <argument>--application</argument><argument>${ghc}</argument><argument>${project.build.directory}/haskell</argument><argument>${mydev}</argument><argument>${desktop.manifest}</argument><argument>${project.basedir}/src/main/haskell/Main.hs</argument><argument>${app}/GDGame.exe</argument><argument>${haskell.optimization}</argument><argument>-lz</argument><argument>-lwinmm</argument><argument>-lgdi32</argument><argument>-lgdiplus</argument><argument>-lmsimg32</argument><argument>-with-rtsopts=-A64m</argument><argument>-threaded</argument><argument>-optl-mwindows</argument><argument>-fkeep-going</argument><argument>-rtsopts</argument>
+                        <argument>--RTS</argument><argument>--application</argument><argument>${ghc}</argument><argument>${project.build.directory}/haskell</argument><argument>${mydev}</argument><argument>${desktop.manifest}</argument><argument>${project.basedir}/src/main/haskell/Main.hs</argument><argument>${app}/GDGame.exe</argument><argument>${haskell.optimization}</argument><argument>-lz</argument><argument>-lwinmm</argument><argument>+RTS</argument><argument>-M${haskell.compiler.heap}</argument><argument>-RTS</argument><argument>-lgdi32</argument><argument>-lgdiplus</argument><argument>-lmsimg32</argument><argument>-with-rtsopts=-A64m</argument><argument>-threaded</argument><argument>-optl-mwindows</argument><argument>-fkeep-going</argument><argument>-rtsopts</argument>
                     </arguments></configuration>
                 </execution>
                 <execution><id>run-swt-application</id><goals><goal>exec</goal></goals>
