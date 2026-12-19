@@ -264,11 +264,50 @@ public class GDPaths {
         final GDLanguageFactory factory = GDLanguageFactory.getInstance();
         return this.language == factory.CSHARP || this.language == factory.C || this.language == factory.ANGELSCRIPT || this.language == factory.DART || this.language == factory.SCALA || this.language == factory.D || this.language == factory.JULIA
             || this.language == factory.ERLANG || this.language == factory.FSHARP || this.language == factory.GDSCRIPT
-            || this.language == factory.ODIN || this.language == factory.LUA || this.language == factory.LUAU || this.language == factory.WREN;
+            || this.language == factory.ODIN || this.language == factory.LUA || this.language == factory.LUAU || this.language == factory.WREN
+            || this.language == factory.ZIG || this.language == factory.HASKELL || this.language == factory.JANET;
+    }
+
+    // Haskell emits sibling modules. Erlang places nested modules under the owner.
+    private static void writeModules(final String path, final String result, final BufferedWriterUtil writer, final boolean erlang) throws Exception {
+        final File primary = new File(path);
+        final String suffix = erlang ? ".erl" : ".hs";
+        final String owner = erlang ? primary.getName().substring(0, primary.getName().length() - suffix.length()) + "/" : "";
+        final String validName = erlang ? "[A-Z][A-Za-z0-9_]*(/[A-Z][A-Za-z0-9_]*)*" : "[A-Z][A-Za-z0-9_']*";
+        final String[] parts = result.split(erlang ? "\\r?\\n% GD_MODULE " : "\\r?\\n-- GD_MODULE ", -1);
+        final java.util.Map<String, String> files = new java.util.LinkedHashMap<String, String>();
+        files.put(primary.getName(), parts[0]);
+        for (int i = 1; i < parts.length; i++) {
+            final int end = parts[i].indexOf('\n');
+            if (end < 1) {
+                throw new IllegalArgumentException("Missing module body in " + path);
+            }
+            final String name = parts[i].substring(0, end).trim();
+            final String body = parts[i].substring(end + 1);
+            if (!name.matches(validName) || body.trim().isEmpty() || files.containsKey(owner + name + suffix)) {
+                throw new IllegalArgumentException("Invalid or repeated module " + name + " in " + path);
+            }
+            files.put(owner + name + suffix, body);
+        }
+        for (final java.util.Map.Entry<String, String> entry : files.entrySet()) {
+            final File target = new File(primary.getParentFile(), entry.getKey());
+            if (erlang) {
+                java.nio.file.Files.createDirectories(target.getParentFile().toPath());
+            }
+            writer.overwrite(target.getPath(), entry.getValue());
+        }
     }
 
     public void writeGeneratedFile(final String path, final String result) throws Exception {
         final BufferedWriterUtil writer = BufferedWriterUtil.getInstance();
+        if (this.language == GDLanguageFactory.getInstance().HASKELL && path.endsWith(".hs") && result.contains("\n-- GD_MODULE ")) {
+            writeModules(path, result, writer, false);
+            return;
+        }
+        if (this.language == GDLanguageFactory.getInstance().ERLANG && path.endsWith(".erl") && result.contains("\n% GD_MODULE ")) {
+            writeModules(path, result, writer, true);
+            return;
+        }
         if (this.language != GDLanguageFactory.getInstance().C || !path.endsWith(this.outputExtensionArray[0])) {
             writer.overwrite(path, result);
             return;

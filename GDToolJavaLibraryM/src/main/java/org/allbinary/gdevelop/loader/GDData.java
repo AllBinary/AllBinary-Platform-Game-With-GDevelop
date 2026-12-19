@@ -18,8 +18,6 @@ import java.io.FileInputStream;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.io.StreamUtil;
 import org.allbinary.string.CommonStrings;
-import org.allbinary.util.BasicArrayList;
-import org.allbinary.util.BasicArrayListD;
 
 /**
  *
@@ -157,25 +155,21 @@ public class GDData {
     public final String GD_THREED_ANDROID_MANIFEST = this.gdPaths.getXslPath(this.gdPaths.ROOT_PATH + "platformx\\android\\GDGameThreedAndroidApplicationM\\src\\main\\AndroidManifest.xsl");
     public final String GD_THREED_ANDROID_GRADLE_MANIFEST = this.gdPaths.getXslPath(this.gdPaths.ROOT_PATH + "platformx\\android\\GDGameThreedAndroidApplicationNoLicensingGradle\\app\\src\\main\\AndroidManifest.xsl");
 
-    private final BasicArrayList xslPathList = new BasicArrayListD();
-    private final BasicArrayList xslDataList = new BasicArrayListD();
+    // Layout workers share this cache. Publish each path and its stylesheet together.
+    private final java.util.concurrent.ConcurrentMap<String, String> stylesheets =
+        new java.util.concurrent.ConcurrentHashMap<String, String>();
 
     public String getAsString(final String xslPath, final SharedBytes sharedBytes) throws Exception {
-
-        final int index = this.xslPathList.indexOf(xslPath);
-
-        if (index == -1) {
-            this.logUtil.putF(xslPath, this, this.commonStrings.PROCESS);
-            final FileInputStream fileInputStream = new FileInputStream(xslPath);
-            sharedBytes.outputStream.reset();
-            final String xslAsString = new String(this.streamUtil.getByteArray(fileInputStream, sharedBytes.outputStream, sharedBytes.byteArray));
-            this.xslPathList.add(xslPath);
-            this.xslDataList.add(xslAsString);
-            return xslAsString;
-        } else {
-            return (String) this.xslDataList.get(index);
+        final String cached = this.stylesheets.get(xslPath);
+        if (cached != null) {
+            return cached;
         }
-
+        this.logUtil.putF(xslPath, this, this.commonStrings.PROCESS);
+        try (FileInputStream input = new FileInputStream(xslPath)) {
+            sharedBytes.outputStream.reset();
+            final String text = new String(this.streamUtil.getByteArray(input, sharedBytes.outputStream, sharedBytes.byteArray));
+            final String existing = this.stylesheets.putIfAbsent(xslPath, text);
+            return existing == null ? text : existing;
+        }
     }
-
 }

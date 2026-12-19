@@ -1,3 +1,4 @@
+workluau/j2me/GDGameDesktopCompatibilityLuauM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEWithSWTLuauM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryLuauM/src/main/java
 GDGamesP/platform/j2se/GDGamePCClientInfoJavaLibraryLuauM/src/main/java
@@ -10,11 +11,6 @@ GDGamesP/GDGameWavSoundsJavaLibraryLuauM/src/main/java
 GDGamesP/resource/GDGameLazyJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryLuauM/src/main/java
 GDGamesP/resource/GDGameOpenGLESImageAnimationInterfaceResourceFactoryJavaLibraryLuauM/src/main/java
 GDGamesP/resource/GDGameResourceJavaLibraryLuauM/src/main/java
-AllBinary-Platform-Integrationluau/embedded/j2me/microemulator/custom/GDFormJavaLibraryLuauM/src/main/java
-workingluau/j2me/media/graphics/animation/image/AllBinaryJ2SEImageAnimationRotationJavaLibraryLuauM/src/main/java
-workingluau/j2me/media/graphics/ImageCacheLazyJ2MEJavaLibraryLuauM/src/main/java
-workingluau/j2me/ProgressLazyJ2MEJavaLibraryLuauM/src/main/java
-workingluau/j2me/media/sound/MusicJ2MEJavaLibraryLuauM/src/main/java
 AllBinary-Platform-Integrationluau/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javase-swtLuau/src/main/java/org/microemu/device/swt/PostLoadSwtPlatformImage.luau
 AllBinary-Platform-Integrationluau/graphics/layer/TiledJSONJavaLibraryLuauM/src/main/java
 workingluau/allbinary_src/cache/AllBinaryCacheLibraryLuauM/src/main/java
@@ -33,8 +29,6 @@ workingluau/j2me/media/graphics/geography/map/BasicTopViewGeographicMapJavaLibra
 workingluau/j2me/media/graphics/geography/map/RaceTrackGeographicMapLibraryLuauM/src/main/java
 workingluau/j2me/media/graphics/geography/PathFindingNodeCostJavaLibraryLuauM/src/main/java
 workingluau/j2me/media/graphics/geography/PathFindingNodeCostPerformantJavaLibraryLuauM/src/main/java
-working_thirdpartyluau/graphics/map/dungeon/DungeonGeneratorJavaLibraryLuauM/src/main/java
-working_thirdpartyluau/graphics/map/TileMapGeneratorJavaLibraryLuauM/src/main/java
 AllBinary-Platform-Integrationluau/data/json/j2me-jsonLuau/src
 AllBinary-Platform-Integrationluau/embedded/j2me/microemulator/custom/MicroEmulatorCustomGameJavaLibraryLuauM/src/main/java
 workingluau/j2me/media/graphics/FormBaseJavaLibraryLuauM/src/main/java/org/allbinary/game/displayable/canvas/MenuListener.luau
@@ -255,7 +249,6 @@ workingluau/j2me/logging/LoggingJ2MEExceptionLuauM/src/main/java
 workingluau/j2me/FullScreenNoneJavaLibraryLuauM/src/main/java
 workingluau/graphics/opengl/OpenGLNoneOther2JavaLibraryLuauM/src/main/java
 AllBinary-Platform-Integrationluau/communication/XmlRpc/XmlRpcJavaLibraryLuauM/src/main/java
-workluau/j2me/games/arcade/platformer/PlatformerGameBehaviorJavaLibraryLuauM/src/main/java
 workingluau/j2me/media/graphics/geography/map/TerrainEventJavaLibraryLuauM/src/main/java
 workingluau/physics/FrictionJavaLibraryLuauM/src/main/java
 workingluau/game/behavior/AITerrainPatrolJavaLibraryLuauM/src/main/java
@@ -265,5 +258,4 @@ workingluau/j2me/media/graphics/geography/map/BasicPlatformGeographicMapJavaLibr
 workingluau/j2me/media/graphics/geography/map/GeographicMapLibraryLuauM/src/main/java
 workingluau/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryLuauM/src/main/java
 workingluau/j2me/media/graphics/GraphicsBasicImageJavaLibraryLuauM/src/main/java
-workluau/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryLuauM/src/main/java
 workingluau/j2me/input/platform/pc/GameInputSwtJavaLibraryLuauM/src/main/java

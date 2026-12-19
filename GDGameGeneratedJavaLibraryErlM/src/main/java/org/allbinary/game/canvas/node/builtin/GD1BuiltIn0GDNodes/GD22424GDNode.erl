@@ -1,0 +1,119 @@
+% Generated Code Do Not Modify
+% package org.allbinary.game.canvas.node.builtin.GD1BuiltIn0GDNodes
+% import javax.microedition.lcdui.Graphics
+% import javax.microedition.lcdui.MidpImage
+% import org.json.me.JSONArray
+% import org.json.me.JSONObject
+% import org.allbinary.canvas.GameGlobalsFactory
+% import org.allbinary.game.canvas.GDGameGlobals
+% import org.allbinary.game.canvas.GD1LayoutUtil
+% import org.allbinary.game.canvas.GD1GDObjectsFactory
+% import org.allbinary.game.canvas.GD1SpecialAnimationGlobals
+% import org.allbinary.game.canvas.GD1SpecialAnimationImageResources
+% import org.allbinary.game.canvas.GDExtensionGDNodes
+% import org.allbinary.game.configuration.persistance.GDStructure
+% import org.allbinary.game.layer.GDGameLayer
+% import org.allbinary.game.layer.CollidableCompositeLayer
+% import org.allbinary.game.layout.GDNode
+% import org.allbinary.game.layout.GDObject
+% import org.allbinary.game.layout.GDStrings
+% import org.allbinary.game.layout.GDObjectStrings
+% import org.allbinary.game.rand.MyRandomFactory
+% import org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton
+% import org.allbinary.input.motion.gesture.MotionGestureInput
+% import org.allbinary.input.motion.gesture.observer.MotionGestureEvent
+% import org.allbinary.logic.math.SmallIntegerSingletonFactory
+% import org.allbinary.string.CommonStrings
+% import org.allbinary.string.CommonSeps
+% import org.allbinary.logic.communication.log.LogUtil
+% import org.allbinary.logic.io.file.FileSystem
+% import org.allbinary.logic.string.StringUtil
+% import org.allbinary.logic.string.StringMaker
+% import org.allbinary.util.BasicArrayList
+% import org.allbinary.util.BasicArrayListD
+% import org.allbinary.logic.NullUtil
+% import org.allbinary.time.TimeDelayHelper
+% import org.allbinary.util.ArrayUtil
+% import org.allbinary.game.layout.GDUtil
+% import org.allbinary.game.canvas.node.builtin.GD1BuiltIn0GDNodes
+
+-module('GD22424GDNode').
+-allbinary_package('org.allbinary.game.canvas.node.builtin.GD1BuiltIn0GDNodes').
+-compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GDNode']).
+
+'$handle_undefined_function'(Function, Arguments) ->
+    apply('GDNode', Function, Arguments).
+
+init_fields(This) ->
+    allbinary_java:init_field(This, jouter, undefined),
+    erlang:put({This, 'nullUtil_pGD22424GDNode'}, 'NullUtil':getInstance()),
+    erlang:put({This, 'gdUtil_pGD22424GDNode'}, 'GDUtil':getInstance()),
+    erlang:put({This, 'gameGlobals_pGD22424GDNode'}, 'GDGameGlobals':getInstance()),
+    erlang:put({This, 'gdExtensionGDNodes_pGD22424GDNode'}, 'GDExtensionGDNodes':getInstance()),
+    erlang:put({This, 'globals_pGD22424GDNode'}, 'GD1SpecialAnimationGlobals':getInstance()),
+    erlang:put({This, 'EVENT_AS_STRING_22424_pGD22424GDNode'}, "Event - nodeId=N87960 - 22424 position=4 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="),
+    ok.
+
+
+new(Jouter) ->
+    allbinary_java:class_init(?MODULE),
+    This = make_ref(),
+    erlang:put({This, '$class'}, ?MODULE),
+    '$init'(This, Jouter),
+    This.
+
+'$init'(This, Jouter) ->
+        'GDNode':'$init'(This, 22424),
+        init_fields(This),
+        erlang:put({This, jouter}, Jouter).
+
+% throws Exception
+process(This) ->
+        'GDNode':processStats(This),
+        true.
+
+% throws Exception
+processIndex(This, Index3) when is_integer(Index3) ->
+        'GDNode':processStats(This),
+        true;
+processIndex(This, Argument1) ->
+    'GDNode':processIndex(This, Argument1).
+
+% throws Exception
+processMotion(This, MotionGestureEvent, LastMotionGestureInput) ->
+        'GDNode':processMotionStats(This, MotionGestureEvent),
+        case (fun(Target_N67224) -> (erlang:get({Target_N67224, '$class'})):processMotion(Target_N67224, MotionGestureEvent, LastMotionGestureInput) end)(array:get(erlang:get({erlang:get({This, 'gameGlobals_pGD22424GDNode'}), 'NODE_22429'}), erlang:get({erlang:get({This, 'gameGlobals_pGD22424GDNode'}), nodeArray}))) of
+            true ->
+            (fun(Target_N67301) -> (erlang:get({Target_N67301, '$class'})):processMotion(Target_N67301, MotionGestureEvent, LastMotionGestureInput) end)(array:get(erlang:get({erlang:get({This, 'gameGlobals_pGD22424GDNode'}), 'NODE_22440'}), erlang:get({erlang:get({This, 'gameGlobals_pGD22424GDNode'}), nodeArray})));
+            false -> ok
+        end,
+        true.
+
+% throws Exception
+processGD(This, GameLayerArray) when (is_tuple(GameLayerArray) orelse GameLayerArray =:= undefined) ->
+        erlang:put({local, ?MODULE, 'N67481', gameLayerArray}, GameLayerArray),
+        begin erlang:erase({'$out_array', 'processGDStats', 1, 1}), erlang:put({'$out_array_taking', 'processGDStats', 1, 1}, true), OutArrayCall_N67492 = 'GDNode':processGDStats(This, erlang:get({local, ?MODULE, 'N67481', gameLayerArray})), erlang:erase({'$out_array_taking', 'processGDStats', 1, 1}), case erlang:erase({'$out_array', 'processGDStats', 1, 1}) of undefined -> ok; OutArray_N67504 -> erlang:put({local, ?MODULE, 'N67481', gameLayerArray}, OutArray_N67504), erlang:put({'$out_array', 'processGD', 1, 1}, OutArray_N67504) end, OutArrayCall_N67492 end,
+        case begin erlang:erase({'$out_array', 'processGD', 1, 1}), erlang:put({'$out_array_taking', 'processGD', 1, 1}, true), OutArrayCall_N67518 = (fun(Target_N67518) -> (erlang:get({Target_N67518, '$class'})):processGD(Target_N67518, erlang:get({local, ?MODULE, 'N67481', gameLayerArray})) end)(array:get(erlang:get({erlang:get({This, 'gameGlobals_pGD22424GDNode'}), 'NODE_22429'}), erlang:get({erlang:get({This, 'gameGlobals_pGD22424GDNode'}), nodeArray}))), erlang:erase({'$out_array_taking', 'processGD', 1, 1}), case erlang:erase({'$out_array', 'processGD', 1, 1}) of undefined -> ok; OutArray_N67569 -> erlang:put({local, ?MODULE, 'N67481', gameLayerArray}, OutArray_N67569), erlang:put({'$out_array', 'processGD', 1, 1}, OutArray_N67569) end, OutArrayCall_N67518 end of
+            true ->
+            begin erlang:erase({'$out_array', 'processGD', 1, 1}), erlang:put({'$out_array_taking', 'processGD', 1, 1}, true), OutArrayCall_N67587 = (fun(Target_N67587) -> (erlang:get({Target_N67587, '$class'})):processGD(Target_N67587, erlang:get({local, ?MODULE, 'N67481', gameLayerArray})) end)(array:get(erlang:get({erlang:get({This, 'gameGlobals_pGD22424GDNode'}), 'NODE_22440'}), erlang:get({erlang:get({This, 'gameGlobals_pGD22424GDNode'}), nodeArray}))), erlang:erase({'$out_array_taking', 'processGD', 1, 1}), case erlang:erase({'$out_array', 'processGD', 1, 1}) of undefined -> ok; OutArray_N67638 -> erlang:put({local, ?MODULE, 'N67481', gameLayerArray}, OutArray_N67638), erlang:put({'$out_array', 'processGD', 1, 1}, OutArray_N67638) end, OutArrayCall_N67587 end;
+            false -> ok
+        end,
+        true;
+processGD(This, Argument1) ->
+    'GDNode':processGD(This, Argument1).
+
+% throws Exception
+processReleased(This) ->
+        try
+        'GDNode':processReleasedStats(This),
+        case (fun(Target_N67766) -> (erlang:get({Target_N67766, '$class'})):processReleased(Target_N67766) end)(array:get(erlang:get({erlang:get({This, 'gameGlobals_pGD22424GDNode'}), 'NODE_22429'}), erlang:get({erlang:get({This, 'gameGlobals_pGD22424GDNode'}), nodeArray}))) of
+            true ->
+            (fun(Target_N67824) -> (erlang:get({Target_N67824, '$class'})):processReleased(Target_N67824) end)(array:get(erlang:get({erlang:get({This, 'gameGlobals_pGD22424GDNode'}), 'NODE_22440'}), erlang:get({erlang:get({This, 'gameGlobals_pGD22424GDNode'}), nodeArray}))),
+            throw({'$return', true});
+            false -> ok
+        end,
+        false
+        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
+

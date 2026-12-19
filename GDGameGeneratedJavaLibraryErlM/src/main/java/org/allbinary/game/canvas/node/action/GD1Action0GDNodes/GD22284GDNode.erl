@@ -1,0 +1,217 @@
+%objectsGroupsAsString=,
+% Generated Code Do Not Modify
+% package org.allbinary.game.canvas.node.action.GD1Action0GDNodes
+% import javax.microedition.lcdui.MidpCanvas
+% import javax.microedition.lcdui.Graphics
+% import javax.microedition.lcdui.MidpImage
+% import org.json.me.JSONArray
+% import org.json.me.JSONObject
+% import org.json.me.JSONTokener
+% import org.allbinary.TsUtil
+% import org.allbinary.AndroidUtil
+% import org.allbinary.J2MEUtil
+% import org.allbinary.game.layout.GDConfig
+% import org.allbinary.animation.AnimationBehavior
+% import org.allbinary.animation.special.SpecialAnimation
+% import org.allbinary.canvas.GameGlobalsFactory
+% import org.allbinary.game.canvas.ABToGBUtil
+% import org.allbinary.game.canvas.GDExtensionGDNodes
+% import org.allbinary.game.canvas.GD1LayoutUtil
+% import org.allbinary.game.canvas.GD1GDObjectsFactory
+% import org.allbinary.game.canvas.GD1SpecialAnimationGDResources
+% import org.allbinary.game.canvas.GD1SpecialAnimationGlobals
+% import org.allbinary.game.canvas.GD1SpecialAnimationImageResources
+% import org.allbinary.game.canvas.GDGameGlobals
+% import org.allbinary.game.canvas.GDGameSoftwareInfo
+% import org.allbinary.game.canvas.GDGlobalsGDObjectsFactory
+% import org.allbinary.game.canvas.GDGlobalsGDResources
+% import org.allbinary.game.commands.GameCommandsFactory
+% import org.allbinary.game.GDGameCommandFactory
+% import org.allbinary.game.GameInfo
+% import org.allbinary.game.configuration.persistance.GDStructure
+% import org.allbinary.game.configuration.persistance.JSONPersistance
+% import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas
+% import org.allbinary.game.input.GameInputProcessor
+% import org.allbinary.game.input.InputFactory
+% import org.allbinary.game.input.event.GameKeyEvent
+% import org.allbinary.game.layer.GDGameLayer
+% import org.allbinary.game.layout.GDNode
+% import org.allbinary.game.layer.special.TempGameLayerUtil
+% import org.allbinary.game.layout.GDObject
+% import org.allbinary.game.layer.AllBinaryGameLayerManager
+% import org.allbinary.game.layout.GDObjectFactory
+% import org.allbinary.game.layer.GDGameLayerFactory
+% import org.allbinary.game.layer.identification.GroupLayerManagerListener
+% import org.allbinary.game.layer.special.GDConditionWithGroupActions
+% import org.allbinary.game.layer.GDPrimitiveDrawing
+% import org.allbinary.game.layer.GDRectOnlyPrimitiveDrawing
+% import org.allbinary.game.layer.GDPrimitiveDrawingLinesOnly
+% import org.allbinary.game.layer.GDPrimitiveDrawingLinesOnlyAnimationFactory
+% import org.allbinary.game.layer.GDPrimitiveDrawingAnimationFactory
+% import org.allbinary.game.layer.GDRectOnlyPrimitiveDrawingAnimationFactory
+% import org.allbinary.game.physics.velocity.DragVelocityBehavior
+% import org.allbinary.game.physics.velocity.NoDragVelocityBehavior
+% import org.allbinary.game.rand.MyRandomFactory
+% import org.allbinary.game.score.BasicHighScoresFactory
+% import org.allbinary.game.score.HighScore
+% import org.allbinary.game.score.HighScoreNamePersistanceSingleton
+% import org.allbinary.game.score.HighScores
+% import org.allbinary.game.score.HighScoresHelperBase
+% import org.allbinary.game.score.HighScoresResultsListener
+% import org.allbinary.game.score.displayable.HighScoreUtil
+% import org.allbinary.graphics.PointFactory
+% import org.allbinary.graphics.GameRectangle
+% import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
+% import org.allbinary.graphics.color.BasicColor
+% import org.allbinary.graphics.color.SmallBasicColorCacheFactory
+% import org.allbinary.graphics.color.BasicColorUtil
+% import org.allbinary.graphics.displayable.MyCanvas
+% import org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton
+% import org.allbinary.graphics.displayable.command.MyCommandsFactory
+% import org.allbinary.input.event.VirtualKeyboardEventHandler
+% import org.allbinary.input.motion.gesture.MotionGestureInput
+% import org.allbinary.input.motion.gesture.observer.MotionGestureEvent
+% import org.allbinary.layer.AllBinaryLayerManager
+% import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.string.StringMaker
+% import org.allbinary.string.CommonSeps
+% import org.allbinary.logic.string.StringUtil
+% import org.allbinary.logic.communication.log.LogUtil
+% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
+% import org.allbinary.media.audio.Sound
+% import org.allbinary.math.NoDecimalTrigTable
+% import org.allbinary.string.CommonPhoneStrings
+% import org.allbinary.time.GameTickTimeDelayHelper
+% import org.allbinary.time.GameTickTimeDelayHelperFactory
+% import org.allbinary.time.TimeDelayHelper
+% import org.allbinary.logic.NullUtil
+% import org.allbinary.util.ArrayUtil
+% import org.allbinary.util.BasicArrayList
+% import org.allbinary.util.BasicArrayListD
+% import org.allbinary.media.audio.PlayerComposite
+% import org.allbinary.thread.SecondaryThreadPool
+% import org.allbinary.game.layer.behavior.GDBehaviorUtil
+% import org.allbinary.game.layer.behavior.PathFindingBehavior
+% import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
+% import org.allbinary.thread.PathFindingThreadPool
+% import org.allbinary.logic.io.file.FileSystem
+% import org.allbinary.logic.math.SmallIntegerSingletonFactory
+% import org.allbinary.game.layout.GDStrings
+% import org.allbinary.game.layout.GDUtil
+% import org.allbinary.game.canvas.node.action.GD1Action0GDNodes
+% import org.allbinary.game.canvas.GD1GDObjectsFactory.Title
+
+-module('GD22284GDNode').
+-allbinary_package('org.allbinary.game.canvas.node.action.GD1Action0GDNodes').
+-compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GDNode']).
+
+'$handle_undefined_function'(Function, Arguments) ->
+    apply('GDNode', Function, Arguments).
+
+init_fields(This) ->
+    allbinary_java:init_field(This, jouter, undefined),
+    erlang:put({This, 'nullUtil_pGD22284GDNode'}, 'NullUtil':getInstance()),
+    erlang:put({This, 'arrayUtil_pGD22284GDNode'}, 'ArrayUtil':getInstance()),
+    erlang:put({This, 'stringUtil_pGD22284GDNode'}, 'StringUtil':getInstance()),
+    erlang:put({This, 'tsUtil_pGD22284GDNode'}, 'TsUtil':getInstance()),
+    erlang:put({This, 'basicColorUtil_pGD22284GDNode'}, 'BasicColorUtil':getInstance()),
+    erlang:put({This, 'virtualKeyboardEventHandler_pGD22284GDNode'}, 'VirtualKeyboardEventHandler':getInstance()),
+    erlang:put({This, 'smallBasicColorCacheFactory_pGD22284GDNode'}, 'SmallBasicColorCacheFactory':getInstance()),
+    erlang:put({This, 'gameTickTimeDelayHelper_pGD22284GDNode'}, 'GameTickTimeDelayHelperFactory':getInstance()),
+    erlang:put({This, 'gameGlobalsFactory_pGD22284GDNode'}, 'GameGlobalsFactory':getInstance()),
+    erlang:put({This, 'gdStrings_pGD22284GDNode'}, 'GDStrings':getInstance()),
+    erlang:put({This, 'gdBehaviorUtil_pGD22284GDNode'}, 'GDBehaviorUtil':getInstance()),
+    erlang:put({This, 'abeClientInformation_pGD22284GDNode'}, erlang:get(allbinary_java:static_key('GDGameSoftwareInfo', 'TEMP_HACK_CLIENT_INFORMATION'))),
+    erlang:put({This, 'gdUtil_pGD22284GDNode'}, 'GDUtil':getInstance()),
+    erlang:put({This, 'gameGlobals_pGD22284GDNode'}, 'GDGameGlobals':getInstance()),
+    erlang:put({This, 'gdExtensionGDNodes_pGD22284GDNode'}, 'GDExtensionGDNodes':getInstance()),
+    erlang:put({This, 'globalResources_pGD22284GDNode'}, 'GDGlobalsGDResources':getInstance()),
+    erlang:put({This, 'gdGlobalsObjectsFactory_pGD22284GDNode'}, 'GDGlobalsGDObjectsFactory':getInstance()),
+    erlang:put({This, 'globals_pGD22284GDNode'}, 'GD1SpecialAnimationGlobals':getInstance()),
+    erlang:put({This, 'gdObjectsFactory_pGD22284GDNode'}, 'GD1GDObjectsFactory':getInstance()),
+    erlang:put({This, 'imageResources_pGD22284GDNode'}, 'GD1SpecialAnimationImageResources':getInstance()),
+    erlang:put({This, 'resources_pGD22284GDNode'}, 'GD1SpecialAnimationGDResources':getInstance()),
+    erlang:put({This, 'scale_pGD22284GDNode'}, erlang:get({'GD1LayoutUtil':getInstance(), scale})),
+    erlang:put({This, 'ACTION_AS_STRING_22284_pGD22284GDNode'}, "B: Action nodeId=N87820 - 22284 type=SetX parameters=Title,=,(this.gdUtil.SceneWindowWidth() / 2) - (Title.Width(null) / 2),"),
+    ok.
+
+
+new(Jouter) ->
+    allbinary_java:class_init(?MODULE),
+    This = make_ref(),
+    erlang:put({This, '$class'}, ?MODULE),
+    '$init'(This, Jouter),
+    This.
+
+'$init'(This, Jouter) ->
+        'GDNode':'$init'(This, 22284),
+        init_fields(This),
+        erlang:put({This, jouter}, Jouter).
+
+process(This) ->
+        LocalsDepth = case erlang:get({'$locals_depth', ?MODULE, 'N69749'}) of undefined -> 0; LocalsDepthValue -> LocalsDepthValue end,
+        erlang:put({'$locals_depth', ?MODULE, 'N69749'}, LocalsDepth + 1),
+        LocalsSaved = case LocalsDepth of 0 -> []; _ -> [{LocalsKey, erlang:get(LocalsKey)} || LocalsKey <- [{local, ?MODULE, 'N69749', 'TitleGDGameLayer'}, {local, ?MODULE, 'N69749', 'Title'}]] end,
+        try
+        Result = true,
+        try
+            GameLayerArray = erlang:get({erlang:get({This, 'gameGlobals_pGD22284GDNode'}), tempGameLayerArray}),
+            TitleGDGameLayerList = erlang:get({erlang:get({This, 'globals_pGD22284GDNode'}), 'TitleGDGameLayerList'}),
+            Size2 = (erlang:get({TitleGDGameLayerList, '$class'})):size(TitleGDGameLayerList),
+            erlang:put({local, ?MODULE, 'N69749', 'TitleGDGameLayer'}, undefined),
+            erlang:put({local, ?MODULE, 'N69749', 'Title'}, undefined),
+            lists:foreach(fun(Index2) ->
+                erlang:put({local, ?MODULE, 'N69749', 'TitleGDGameLayer'}, (erlang:get({TitleGDGameLayerList, '$class'})):get(TitleGDGameLayerList, Index2)),
+                erlang:put({local, ?MODULE, 'N69749', 'Title'}, erlang:get({erlang:get({local, ?MODULE, 'N69749', 'TitleGDGameLayer'}), gdObject})),
+                (fun(Target_N70147) -> (erlang:get({Target_N70147, '$class'})):setX(Target_N70147, ((allbinary_java:divide((fun(Target_N70175) -> (erlang:get({Target_N70175, '$class'})):'SceneWindowWidth'(Target_N70175) end)(erlang:get({This, 'gdUtil_pGD22284GDNode'})), 2)) - (allbinary_java:divide((fun(Target_N70207) -> (erlang:get({Target_N70207, '$class'})):'Width'(Target_N70207, undefined) end)(erlang:get({local, ?MODULE, 'N69749', 'Title'})), 2)))) end)(erlang:get({local, ?MODULE, 'N69749', 'Title'})),
+                (fun(Target_N70246) -> (erlang:get({Target_N70246, '$class'})):updatePosition(Target_N70246) end)(erlang:get({local, ?MODULE, 'N69749', 'TitleGDGameLayer'}))
+            end, allbinary_java:seq(0, Size2 - 1))
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            (fun(Target_N70344) -> (erlang:get({Target_N70344, '$class'})):put(Target_N70344, allbinary_java:string_concat([erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION_LABEL'}), erlang:get({This, 'ACTION_AS_STRING_22284_pGD22284GDNode'})]), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
+        end,
+        Result
+        after
+            erlang:put({'$locals_depth', ?MODULE, 'N69749'}, LocalsDepth),
+            lists:foreach(fun({LocalsKey, LocalsValue}) -> erlang:put(LocalsKey, LocalsValue) end, LocalsSaved)
+        end.
+
+% throws Exception
+processMotion(This, MotionGestureEvent, LastMotionGestureInput) ->
+        'GDNode':processMotionStats(This, MotionGestureEvent),
+        (erlang:get({This, '$class'})):process(This).
+
+% throws Exception
+processGD(This, GameLayerArray) when (is_tuple(GameLayerArray) orelse GameLayerArray =:= undefined) ->
+        try
+        try
+            TitleGDGameLayerList = erlang:get({erlang:get({This, 'globals_pGD22284GDNode'}), 'TitleGDGameLayerList'}),
+            case ((erlang:get({TitleGDGameLayerList, '$class'})):size(TitleGDGameLayerList) =:= 0) of
+                true ->
+                throw({'$return', false});
+                false -> ok
+            end,
+            TitleGDGameLayer = (erlang:get({TitleGDGameLayerList, '$class'})):get(TitleGDGameLayerList, 0),
+            Title = erlang:get({TitleGDGameLayer, gdObject}),
+            (erlang:get({Title, '$class'})):setX(Title, ((allbinary_java:divide((fun(Target_N70942) -> (erlang:get({Target_N70942, '$class'})):'SceneWindowWidth'(Target_N70942) end)(erlang:get({This, 'gdUtil_pGD22284GDNode'})), 2)) - (allbinary_java:divide((erlang:get({Title, '$class'})):'Width'(Title, undefined), 2)))),
+            (erlang:get({TitleGDGameLayer, '$class'})):updatePosition(TitleGDGameLayer)
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            (fun(Target_N71045) -> (erlang:get({Target_N71045, '$class'})):put(Target_N71045, allbinary_java:string_concat([erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION_LABEL'}), erlang:get({This, 'ACTION_AS_STRING_22284_pGD22284GDNode'})]), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
+        end,
+        true
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+processGD(This, Argument1) ->
+    'GDNode':processGD(This, Argument1).
+
+processGDGameLayer(This, GameLayer, X, Y) when is_integer(X), is_integer(Y) ->
+        GdObject = erlang:get({GameLayer, gdObject}),
+        (erlang:get({This, '$class'})):processGDObject(This, GdObject, X, Y);
+processGDGameLayer(This, Argument1, Argument2, Argument3) ->
+    'GDNode':processGDGameLayer(This, Argument1, Argument2, Argument3).
+
+processGDObject(This, GdObject, X, Y) when is_integer(X), is_integer(Y) ->
+        (erlang:get({GdObject, '$class'})):setX(GdObject, X);
+processGDObject(This, Argument1, Argument2, Argument3) ->
+    'GDNode':processGDObject(This, Argument1, Argument2, Argument3).
+
+

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+<xsl:output method="text"/>
+<xsl:param name="GD_CURRENT_INDEX" select="0"/>
+<xsl:variable name="index" select="number($GD_CURRENT_INDEX)"/>
+<xsl:variable name="scene" select="/game/layouts[position() = $index + 1]"/>
+<xsl:variable name="nodes" select="//externalEvents | //externalLayouts | //events | //conditions | //subInstructions | //whileConditions | //actions | //actions/parameters"/>
+<xsl:template name="part0"><xsl:text>--!nonstrict
+local JR = require(("../../../../allbinary_java"))
+local require, math, io, collectgarbage, string = JR.require, JR.math, JR.io, JR.collectgarbage, JR.string
+-- Generated Code Do Not Modify
+-- package org.allbinary.game.canvas
+
+local GDExtensionGDNodes = {}
+JR.loaded["org.allbinary.game.canvas.GDExtensionGDNodes"] = GDExtensionGDNodes
+
+require("java.lang.String")
+local java_lazy, java_real = JR.java_lazy, JR.java_real
+
+local Math = JR.java_lazy("java.lang.Math")
+local Exception = JR.java_lazy("java.lang.Exception")
+local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
+local JSONArray = java_lazy("org.json.me.JSONArray")
+local JSONObject = java_lazy("org.json.me.JSONObject")
+local AndroidUtil = java_lazy("org.allbinary.AndroidUtil")
+local J2MEUtil = java_lazy("org.allbinary.J2MEUtil")
+local GDConfig = java_lazy("org.allbinary.game.layout.GDConfig")
+local GDUtil = java_lazy("org.allbinary.game.layout.GDUtil")
+local AnimationBehavior = java_lazy("org.allbinary.animation.AnimationBehavior")
+local SpecialAnimation = require("org.allbinary.animation.special.SpecialAnimation")
+local JSONPersistance = java_lazy("org.allbinary.game.configuration.persistance.JSONPersistance")
+local GameTickDisplayInfoSingleton = java_lazy("org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton")
+local AllBinaryGameLayerManager = java_lazy("org.allbinary.game.layer.AllBinaryGameLayerManager")
+local GDGameLayer = java_lazy("org.allbinary.game.layer.GDGameLayer")
+local GDNode = java_lazy("org.allbinary.game.layout.GDNode")
+local GDObject = java_lazy("org.allbinary.game.layout.GDObject")
+local BaseGDNodeStats = java_lazy("org.allbinary.game.layout.BaseGDNodeStats")
+local GDNodeStatsFactory = java_lazy("org.allbinary.game.layout.GDNodeStatsFactory")
+local TempGameLayerUtil = java_lazy("org.allbinary.game.layer.special.TempGameLayerUtil")
+local MyRandomFactory = java_lazy("org.allbinary.game.rand.MyRandomFactory")
+local MotionGestureInput = java_lazy("org.allbinary.input.motion.gesture.MotionGestureInput")
+local MotionGestureEvent = java_lazy("org.allbinary.input.motion.gesture.observer.MotionGestureEvent")
+local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")
+local CommonSeps = java_lazy("org.allbinary.string.CommonSeps")
+local StringUtil = java_lazy("org.allbinary.logic.string.StringUtil")
+local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
+local NullUtil = java_lazy("org.allbinary.logic.NullUtil")
+local ArrayUtil = java_lazy("org.allbinary.util.ArrayUtil")
+local GDGameGlobals = java_lazy("org.allbinary.game.canvas.GDGameGlobals")
+
+-- Sub interfaces: the interface tables a class implements (java_interfaces) and the interfaces they extend
+local function java_is_interface(interface, name, depth)
+    interface = java_real(interface)
+    if type(interface) ~= "table" or depth &gt; 32 then return false end
+    if rawget(interface, "className") == name then return true end
+    local interfaces = rawget(interface, "java_interfaces")
+    if interfaces ~= nil then
+        for _, each in pairs(interfaces()) do if java_is_interface(each, name, depth + 1) then return true end end
+    end
+    local parent = getmetatable(interface)
+    return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
+end
+
+local function java_class_matches(class, name)
+    while type(class) == "table" do
+        class = java_real(class)
+        if rawget(class, "className") == name then return true end
+        local implements = rawget(class, "java_implements")
+        if implements ~= nil and string.find(implements, " " .. name .. " ", 1, true) then return true end
+        local interfaces = rawget(class, "java_interfaces")
+        if interfaces ~= nil then
+            for _, each in pairs(interfaces()) do if java_is_interface(each, name, 0) then return true end end
+        end
+        local parent = getmetatable(class)
+        if parent ~= nil then class = parent.__index
+        else
+            local index = rawget(class, "__index")
+            if index ~= class then class = index else class = nil end
+        end
+    end
+    return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
+end
+
+local function java_super_init(base, self, ...)
+    local proxy = getmetatable(base)
+    if type(proxy) == "table" and rawget(proxy, "__jmodule") then base = require(proxy.__jmodule) end
+    local init = rawget(base, "_jinit")
+    if init ~= nil then return init(self, ...) end
+    if base.new ~= nil then
+        local object = base.new(...)
+        if type(object) == "table" then
+            for key, value in pairs(object) do if rawget(self, key) == nil then self[key] = value end end
+        end
+    end
+end
+
+local function java_overload(class, name, count, test, signature)
+    local parent = getmetatable(class)
+    local base = parent and parent.__index
+    if type(base) ~= "table" or base == class then return end
+    local override = rawget(class, name)
+    local mangled = name .. "_j" .. count
+    local signatureKey = mangled .. "__jsignature"
+    -- an inherited overload with the same count and other parameter types (Control.drawBackground(hDC, rect, pixel, tx, ty)
+    -- and Canvas.drawBackground(gc, x, y, width, height)) is called when the arguments do not match the override.
+    -- The inherited method is found at the first call (the base class can still be loading at definition time) and kept:
+    -- false when there is none or it has the same Java parameter types (an override, not an overload), then no type test
+    local resolved = nil
+    local function resolve()
+        local inherited = base[mangled]
+        if inherited == nil then local plain = base[name] if plain ~= nil and plain ~= base[name .. "__jdispatcher"] then inherited = plain end end
+        if inherited == nil or inherited == override then return false end
+        if signature ~= nil then
+            local current = base
+            while type(current) == "table" do
+                if rawget(current, mangled) ~= nil then
+                    if rawget(current, signatureKey) == signature then return false end
+                    break
+                end
+                local up = getmetatable(current)
+                up = up and up.__index
+                if up == current then up = nil end
+                current = up
+            end
+        end
+        return inherited
+    end
+    local typed = function(self, ...)
+        if resolved == nil then resolved = resolve() end
+        if resolved == false or test == nil or test(...) then return override(self, ...) end
+        return resolved(self, ...)
+    end
+    class[mangled] = typed
+    if signature ~= nil then class[signatureKey] = signature end
+    -- the inherited method is looked up at the call: the base class can still be loading (require cycle)
+    local dispatcher = function(self, ...)
+        if select("#", ...) == count then return typed(self, ...) end
+        local inherited = base[name]
+        if inherited == nil then return override(self, ...) end
+        return inherited(self, ...)
+    end
+    class[name] = dispatcher
+    class[name .. "__jdispatcher"] = dispatcher
+end
+
+local function java_idiv(a, b)
+    local q = a / b
+    if q &lt; 0 then return math.ceil(q) end
+    return math.floor(q)
+end
+
+local function java_div(a, b)
+    if math.type(a) == "integer" and math.type(b) == "integer" then
+        local q = a // b
+        if q &lt; 0 and q * b ~= a then q = q + 1 end
+        return q
+    end
+    return a / b
+end
+
+local function java_int(value)
+    -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
+    if type(value) == "string" then
+        local ok, code = pcall(utf8.codepoint, value)
+        if ok and code ~= nil then return code end
+        return string.byte(value) or 0
+    end
+    if value &lt; 0 then return math.tointeger(math.ceil(value)) end
+    return math.tointeger(math.floor(value))
+end
+
+--Current exclusion list (Used by RPG) - TextInputVirtualKeyboard, TouchScreen, PanelSpriteSlider, MirrorFillBarExtension, SpriteMultitouchJoystick'
+-- class table GDExtensionGDNodes is declared before the requires
+GDExtensionGDNodes.__index = GDExtensionGDNodes
+GDExtensionGDNodes.className = "GDExtensionGDNodes"
+GDExtensionGDNodes.javaClassName = "org.allbinary.game.canvas.GDExtensionGDNodes"
+setmetatable(GDExtensionGDNodes, {__index = SpecialAnimation})
+
+function GDExtensionGDNodes:_init_fields()
+    self.stringUtil_pGDExtensionGDNodes = StringUtil.getInstance()
+    self.nullUtil_pGDExtensionGDNodes = NullUtil.getInstance()
+    self.arrayUtil_pGDExtensionGDNodes = ArrayUtil.getInstance()
+    self.gdUtil_pGDExtensionGDNodes = GDUtil.getInstance()
+    self.gameGlobals_pGDExtensionGDNodes = GDGameGlobals.getInstance()
+    self.gdNodeStatsFactory_pGDExtensionGDNodes = GDNodeStatsFactory.getInstance()
+end
+
+
+function GDExtensionGDNodes.getInstance()
+        return GDExtensionGDNodes.instance_f
+end
+
+
+function GDExtensionGDNodes._jinit(self)
+    java_super_init(SpecialAnimation, self, AnimationBehavior.getInstance())
+    GDExtensionGDNodes._init_fields(self)
+        -- super(...) made self above
+        local try_ok, try_error, try_value = pcall(function()
+            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
+            self.logUtil:putF(self.commonStrings.END, self, self.commonStrings.CONSTRUCTOR)
+        end)
+        if not try_ok then
+            local e = try_error
+            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
+        end
+    return self
+end
+
+function GDExtensionGDNodes.new(...)
+    local self = setmetatable({}, GDExtensionGDNodes)
+    GDExtensionGDNodes._jinit(self, ...)
+    return self
+end
+
+
+function GDExtensionGDNodes:mod(value, mod)
+        return math.fmod(value, mod)
+end
+java_overload(GDExtensionGDNodes, "mod", 2, function(java_a1, java_a2) return true and type(java_a1) == "number" and type(java_a2) == "number" end, "INT:,INT:")
+
+
+function GDExtensionGDNodes:round_j1_1(value)
+        return value
+end
+
+
+function GDExtensionGDNodes:round_j1_2(value)
+        return value
+end
+
+
+function GDExtensionGDNodes:round_j1_3(value)
+        return (math.floor(value + 0.5) + 0.0)
+end
+function GDExtensionGDNodes:round(...)
+    local count = select("#", ...)
+    if count == 1 then return self:round_j1(...) end
+    local parent = getmetatable(GDExtensionGDNodes).__index
+    if parent.round then return parent.round(self, ...) end
+    error("No method round takes " .. count .. " arguments")
+end
+GDExtensionGDNodes.round__jdispatcher = GDExtensionGDNodes.round
+function GDExtensionGDNodes:round_j1(...)
+    local java_a1 = ...
+    if true and math.type(java_a1) == "integer" then return GDExtensionGDNodes.round_j1_1(self, ...) end
+    if true and math.type(java_a1) == "integer" then return GDExtensionGDNodes.round_j1_2(self, ...) end
+    return GDExtensionGDNodes.round_j1_3(self, ...)
+end
+
+
+function GDExtensionGDNodes:GetArgumentAsNumber(value)
+        return value
+end
+java_overload(GDExtensionGDNodes, "GetArgumentAsNumber", 1, function(java_a1) return true and type(java_a1) == "number" end, "INT:")
+
+GDExtensionGDNodes.instance_f = GDExtensionGDNodes.new()
+
+return GDExtensionGDNodes
+
+</xsl:text></xsl:template>
+<xsl:template match="/game">
+<xsl:call-template name="part0"/></xsl:template></xsl:stylesheet>

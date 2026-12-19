@@ -65,6 +65,38 @@ public class GDLanguagePathsTest extends TestCase {
             "generated\\GDGameGeneratedJavaLibraryCSharpM\\"));
     }
 
+    public void testErlangOwnedModules() throws Exception {
+        final GDPaths paths = create(this.gdLanguageFactory.ERLANG);
+        final java.nio.file.Path folder = java.nio.file.Files.createTempDirectory("gd-erl-modules");
+        final java.nio.file.Path main = folder.resolve("Owner.erl");
+        paths.writeGeneratedFile(main.toString(), "owner\n% GD_MODULE Inner\ninner\n% GD_MODULE Inner/Child\nchild");
+        assertEquals("child", new String(java.nio.file.Files.readAllBytes(folder.resolve("Owner/Inner/Child.erl"))).trim());
+        assertEquals("inner", new String(java.nio.file.Files.readAllBytes(folder.resolve("Owner/Inner.erl"))).trim());
+        try {
+            paths.writeGeneratedFile(main.toString(), "new\n% GD_MODULE Inner/../../Escape\nbad");
+            fail("Unexpected path traversal");
+        } catch (IllegalArgumentException expected) {
+            assertEquals("owner", new String(java.nio.file.Files.readAllBytes(main)).trim());
+        }
+    }
+
+    public void testHaskellNestedModuleFiles() throws Exception {
+        final GDPaths paths = create(this.gdLanguageFactory.HASKELL);
+        final java.nio.file.Path folder = java.nio.file.Files.createTempDirectory("gd-hs-modules");
+        final java.nio.file.Path main = folder.resolve("Main.hs");
+        paths.writeGeneratedFile(main.toString(), "module Main where\r\n-- GD_MODULE Child_1\r\nmodule Child_1 where");
+        assertEquals("module Main where", new String(java.nio.file.Files.readAllBytes(main)).trim());
+        assertEquals("module Child_1 where", new String(java.nio.file.Files.readAllBytes(folder.resolve("Child_1.hs"))).trim());
+        for (String bad : new String[] {"../Escape", "Main", "missing/sub", "child"}) {
+            try {
+                paths.writeGeneratedFile(main.toString(), "changed\n-- GD_MODULE " + bad + "\ncontent");
+                fail(bad);
+            } catch (IllegalArgumentException expected) {
+                assertEquals("module Main where", new String(java.nio.file.Files.readAllBytes(main)).trim());
+            }
+        }
+    }
+
     public void testAdditionalDesktopLanguages() {
         checkDesktopLanguage(this.gdLanguageFactory.ERLANG, "Erl", ".erl");
         checkDesktopLanguage(this.gdLanguageFactory.FSHARP, "FSharp", ".fs");
@@ -73,6 +105,10 @@ public class GDLanguagePathsTest extends TestCase {
         checkDesktopLanguage(this.gdLanguageFactory.LUA, "Lua", ".lua");
         checkDesktopLanguage(this.gdLanguageFactory.LUAU, "Luau", ".luau");
         checkDesktopLanguage(this.gdLanguageFactory.WREN, "Wren", ".wren");
+        checkDesktopLanguage(this.gdLanguageFactory.ZIG, "Zig", ".zig");
+        checkDesktopLanguage(this.gdLanguageFactory.HASKELL, "Hs", ".hs");
+        checkDesktopLanguage(this.gdLanguageFactory.JANET, "Janet", ".janet");
+        assertSame(this.gdLanguageFactory.HASKELL, this.gdLanguageFactory.get("Haskell"));
         assertSame(this.gdLanguageFactory.FSHARP, this.gdLanguageFactory.get("F#"));
         assertSame(this.gdLanguageFactory.ERLANG, this.gdLanguageFactory.get("Erlang"));
     }

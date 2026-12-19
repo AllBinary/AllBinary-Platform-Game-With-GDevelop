@@ -1,0 +1,788 @@
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
+{-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--   
+-- Generated Code Do Not Modify
+-- package org.allbinary.game.layout
+module GDObject where
+
+import AllBinaryJava
+import qualified JavaFieldOf
+import Data.IORef
+import Data.Bits
+import Data.Char hiding (GeneralCategory (..))
+import Data.Int
+import Data.Word
+import Data.List hiding (List)
+import Data.Function (fix)
+import Control.Monad
+import Control.Exception
+import Control.Concurrent (threadDelay)
+import Numeric (showHex)
+import System.IO
+import System.IO.Unsafe (unsafePerformIO)
+import qualified GHC.Float
+import qualified GDInitialVariables -- same package or java.lang
+import qualified BaseOffsetBehavior -- same package or java.lang
+import qualified OffsetBehavior -- same package or java.lang
+import qualified GDConfig -- same package or java.lang
+import qualified GDObjectStrings -- same package or java.lang
+import qualified Layer -- same package or java.lang
+import qualified Graphics -- javax.microedition.lcdui.Graphics
+import qualified AndroidUtil -- org.allbinary.AndroidUtil
+import qualified Features -- org.allbinary.game.configuration.feature.Features
+import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
+import qualified GDBehavior -- org.allbinary.game.layer.behavior.GDBehavior
+import qualified GDBehaviorUtil -- org.allbinary.game.layer.behavior.GDBehaviorUtil
+import qualified GPoint -- org.allbinary.graphics.GPoint
+import qualified GraphicsStrings -- org.allbinary.graphics.GraphicsStrings
+import qualified BasicColor -- org.allbinary.graphics.color.BasicColor
+import qualified BasicColorFactory -- org.allbinary.graphics.color.BasicColorFactory
+import qualified OpenGLFeatureFactory -- org.allbinary.graphics.opengles.OpenGLFeatureFactory
+import qualified CommonSeps -- org.allbinary.string.CommonSeps
+import qualified LogUtil -- org.allbinary.logic.communication.log.LogUtil
+import qualified StringMaker -- org.allbinary.logic.string.StringMaker
+import qualified StringUtil -- org.allbinary.logic.string.StringUtil
+import qualified NoDecimalTrigTable -- org.allbinary.math.NoDecimalTrigTable
+import qualified PositionStrings -- org.allbinary.math.PositionStrings
+import qualified CommonLabels -- org.allbinary.string.CommonLabels
+
+default (Int, Int64, Double)
+
+data GDObject = GDObject
+    { header_ :: JavaHeader
+    , logUtil :: IORef (LogUtil.LogUtil)
+    , noDecimalTrigTable :: IORef (NoDecimalTrigTable.NoDecimalTrigTable)
+    , initialVariables :: IORef (GDInitialVariables.GDInitialVariables)
+    , name :: IORef (String)
+    , type_ :: IORef (String)
+    , behaviorArray :: IORef (JavaArray (GDBehavior.GDBehavior))
+    , isBehaviorEnabledArray :: IORef (JavaArray (Bool))
+    , hasBehaviorArray :: IORef (JavaArray (Bool))
+    , offsetBehavior :: IORef (BaseOffsetBehavior.BaseOffsetBehavior)
+    , xP :: IORef (Int)
+    , yP :: IORef (Int)
+    , zOrder :: IORef (Int)
+    , rotationP :: IORef (Float)
+    , rotationZP :: IORef (Float)
+    , angleP :: IORef (Int16)
+    , movement_angle :: IORef (Int)
+    , scaleX :: IORef (Float)
+    , scaleY :: IORef (Float)
+    , initScaleX :: IORef (Float)
+    , initScaleY :: IORef (Float)
+    , customScale :: IORef (Float)
+    , animation :: IORef (Int)
+    , timeScale :: IORef (Float)
+    , opacity :: IORef (Float)
+    , basicColor :: IORef (BasicColor.BasicColor)
+    , widthAtInitialScale :: IORef (Int)
+    , heightAtInitialScale :: IORef (Int)
+    , width :: IORef (Int)
+    , height :: IORef (Int)
+    , halfWidth :: IORef (Int)
+    , halfHeight :: IORef (Int)
+    , updateSinceSetAngle :: IORef (Bool)
+    , forceAngle :: IORef (Int)
+    , offsetX :: IORef (Float)
+    , offsetY :: IORef (Float)
+    }
+
+instance JavaNull GDObject where
+    javaNull = javaNullRecord "GDObject"
+
+instance JavaEquals GDObject where
+    javaEquals object object2 = object.header_ == object2.header_
+
+instance Eq GDObject where
+    (==) = jrecordEquals
+
+instance JavaObjectClass GDObject where
+    jisNull = jrecordIsNull
+    jheaderMaybe object = if jrecordIsNull object then Nothing else Just object.header_
+    javaClassName _ = "org.allbinary.game.layout.GDObject"
+
+instance (a ~ (LogUtil.LogUtil)) => JavaFieldOf.JFieldOf "logUtil" GDObject a where
+    jfieldOf object = object.logUtil
+
+instance (a ~ (NoDecimalTrigTable.NoDecimalTrigTable)) => JavaFieldOf.JFieldOf "noDecimalTrigTable" GDObject a where
+    jfieldOf object = object.noDecimalTrigTable
+
+instance (a ~ (GDInitialVariables.GDInitialVariables)) => JavaFieldOf.JFieldOf "initialVariables" GDObject a where
+    jfieldOf object = object.initialVariables
+
+instance (a ~ (String)) => JavaFieldOf.JFieldOf "name" GDObject a where
+    jfieldOf object = object.name
+
+instance (a ~ (String)) => JavaFieldOf.JFieldOf "type_" GDObject a where
+    jfieldOf object = object.type_
+
+instance (a ~ (JavaArray (GDBehavior.GDBehavior))) => JavaFieldOf.JFieldOf "behaviorArray" GDObject a where
+    jfieldOf object = object.behaviorArray
+
+instance (a ~ (JavaArray (Bool))) => JavaFieldOf.JFieldOf "isBehaviorEnabledArray" GDObject a where
+    jfieldOf object = object.isBehaviorEnabledArray
+
+instance (a ~ (JavaArray (Bool))) => JavaFieldOf.JFieldOf "hasBehaviorArray" GDObject a where
+    jfieldOf object = object.hasBehaviorArray
+
+instance (a ~ (BaseOffsetBehavior.BaseOffsetBehavior)) => JavaFieldOf.JFieldOf "offsetBehavior" GDObject a where
+    jfieldOf object = object.offsetBehavior
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "xP" GDObject a where
+    jfieldOf object = object.xP
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "yP" GDObject a where
+    jfieldOf object = object.yP
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "zOrder" GDObject a where
+    jfieldOf object = object.zOrder
+
+instance (a ~ (Float)) => JavaFieldOf.JFieldOf "rotationP" GDObject a where
+    jfieldOf object = object.rotationP
+
+instance (a ~ (Float)) => JavaFieldOf.JFieldOf "rotationZP" GDObject a where
+    jfieldOf object = object.rotationZP
+
+instance (a ~ (Int16)) => JavaFieldOf.JFieldOf "angleP" GDObject a where
+    jfieldOf object = object.angleP
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "movement_angle" GDObject a where
+    jfieldOf object = object.movement_angle
+
+instance (a ~ (Float)) => JavaFieldOf.JFieldOf "scaleX" GDObject a where
+    jfieldOf object = object.scaleX
+
+instance (a ~ (Float)) => JavaFieldOf.JFieldOf "scaleY" GDObject a where
+    jfieldOf object = object.scaleY
+
+instance (a ~ (Float)) => JavaFieldOf.JFieldOf "initScaleX" GDObject a where
+    jfieldOf object = object.initScaleX
+
+instance (a ~ (Float)) => JavaFieldOf.JFieldOf "initScaleY" GDObject a where
+    jfieldOf object = object.initScaleY
+
+instance (a ~ (Float)) => JavaFieldOf.JFieldOf "customScale" GDObject a where
+    jfieldOf object = object.customScale
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "animation" GDObject a where
+    jfieldOf object = object.animation
+
+instance (a ~ (Float)) => JavaFieldOf.JFieldOf "timeScale" GDObject a where
+    jfieldOf object = object.timeScale
+
+instance (a ~ (Float)) => JavaFieldOf.JFieldOf "opacity" GDObject a where
+    jfieldOf object = object.opacity
+
+instance (a ~ (BasicColor.BasicColor)) => JavaFieldOf.JFieldOf "basicColor" GDObject a where
+    jfieldOf object = object.basicColor
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "widthAtInitialScale" GDObject a where
+    jfieldOf object = object.widthAtInitialScale
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "heightAtInitialScale" GDObject a where
+    jfieldOf object = object.heightAtInitialScale
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "width" GDObject a where
+    jfieldOf object = object.width
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "height" GDObject a where
+    jfieldOf object = object.height
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "halfWidth" GDObject a where
+    jfieldOf object = object.halfWidth
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "halfHeight" GDObject a where
+    jfieldOf object = object.halfHeight
+
+instance (a ~ (Bool)) => JavaFieldOf.JFieldOf "updateSinceSetAngle" GDObject a where
+    jfieldOf object = object.updateSinceSetAngle
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "forceAngle" GDObject a where
+    jfieldOf object = object.forceAngle
+
+instance (a ~ (Float)) => JavaFieldOf.JFieldOf "offsetX" GDObject a where
+    jfieldOf object = object.offsetX
+
+instance (a ~ (Float)) => JavaFieldOf.JFieldOf "offsetY" GDObject a where
+    jfieldOf object = object.offsetY
+
+newRecord_ :: IO GDObject
+newRecord_ = do
+    header_ <- newJavaHeader
+    logUtil <- newIORef javaNull
+    noDecimalTrigTable <- newIORef javaNull
+    initialVariables <- newIORef javaNull
+    name <- newIORef ""
+    type_ <- newIORef ""
+    behaviorArray <- newIORef javaNull
+    isBehaviorEnabledArray <- newIORef javaNull
+    hasBehaviorArray <- newIORef javaNull
+    offsetBehavior <- newIORef javaNull
+    xP <- newIORef 0
+    yP <- newIORef 0
+    zOrder <- newIORef 0
+    rotationP <- newIORef 0.0
+    rotationZP <- newIORef 0.0
+    angleP <- newIORef 0
+    movement_angle <- newIORef 0
+    scaleX <- newIORef 0.0
+    scaleY <- newIORef 0.0
+    initScaleX <- newIORef 0.0
+    initScaleY <- newIORef 0.0
+    customScale <- newIORef 0.0
+    animation <- newIORef 0
+    timeScale <- newIORef 0.0
+    opacity <- newIORef 0.0
+    basicColor <- newIORef javaNull
+    widthAtInitialScale <- newIORef 0
+    heightAtInitialScale <- newIORef 0
+    width <- newIORef 0
+    height <- newIORef 0
+    halfWidth <- newIORef 0
+    halfHeight <- newIORef 0
+    updateSinceSetAngle <- newIORef False
+    forceAngle <- newIORef 0
+    offsetX <- newIORef 0.0
+    offsetY <- newIORef 0.0
+    let this = GDObject header_ logUtil noDecimalTrigTable initialVariables name type_ behaviorArray isBehaviorEnabledArray hasBehaviorArray offsetBehavior xP yP zOrder rotationP rotationZP angleP movement_angle scaleX scaleY initScaleX initScaleY customScale animation timeScale opacity basicColor widthAtInitialScale heightAtInitialScale width height halfWidth halfHeight updateSinceSetAngle forceAngle offsetX offsetY
+    jregisterLevel header_ this
+    jregisterMethod header_ "set" (\() -> set_impl this)
+    jregisterMethod header_ "updateScale" (\() -> updateScale_impl this)
+    jregisterMethod header_ "updateSize" (\() -> updateSize_impl this)
+    jregisterMethod header_ "forceAngle" (\() -> forceAngle_Method_impl this)
+    jregisterMethod header_ "getAnimationFromIndex" (\() -> getAnimationFromIndex_impl this)
+    jregisterMethod header_ "getAnimation" (\() -> getAnimation_impl this)
+    jregisterMethod header_ "setAnimation" (\() -> setAnimation_impl this)
+    jregisterMethod header_ "width" (\() -> width_Method_impl this)
+    jregisterMethod header_ "height" (\() -> height_Method_impl this)
+    jregisterMethod header_ "setX_overload1" (\() -> setX_overload1_impl this)
+    jregisterMethod header_ "setX_overload2" (\() -> setX_overload2_impl this)
+    jregisterMethod header_ "setY_overload1" (\() -> setY_overload1_impl this)
+    jregisterMethod header_ "setY_overload2" (\() -> setY_overload2_impl this)
+    jregisterMethod header_ "x" (\() -> x_impl this)
+    jregisterMethod header_ "y" (\() -> y_impl this)
+    jregisterMethod header_ "x2" (\() -> x2_impl this)
+    jregisterMethod header_ "y2" (\() -> y2_impl this)
+    jregisterMethod header_ "pointX" (\() -> pointX_impl this)
+    jregisterMethod header_ "pointY" (\() -> pointY_impl this)
+    jregisterMethod header_ "setAngle" (\() -> setAngle_j1_impl this)
+    jregisterMethod header_ "setAngle_2" (\() -> setAngle_j2_impl this)
+    jregisterMethod header_ "angle" (\() -> angle_j1_impl this)
+    jregisterMethod header_ "angle_0" (\() -> angle_j0_impl this)
+    jregisterMethod header_ "variable_overload1" (\() -> variable_overload1_impl this)
+    jregisterMethod header_ "variable_overload2" (\() -> variable_overload2_impl this)
+    jregisterMethod header_ "variableChildCount_overload1" (\() -> variableChildCount_overload1_impl this)
+    jregisterMethod header_ "variableChildCount_overload2" (\() -> variableChildCount_overload2_impl this)
+    jregisterMethod header_ "objectName" (\() -> objectName_impl this)
+    jregisterMethod header_ "reset" (\() -> reset_impl this)
+    jregisterMethod header_ "getBehavior" (\() -> getBehavior_impl this)
+    jregisterMethod header_ "toShortString" (\() -> toShortString_impl this)
+    jregisterMethod header_ "toString" (\() -> toString_impl this)
+    pure this
+
+initFields_ :: GDObject -> IO ()
+initFields_ this = do
+    jset this.logUtil =<< (LogUtil.getInstance)
+    jset this.noDecimalTrigTable =<< (NoDecimalTrigTable.getInstance)
+    jset this.initialVariables =<< (GDInitialVariables.getInstance)
+    jset this.behaviorArray ((jnewArray ((jget ((jio (GDBehaviorUtil.getInstance_j0))).mAX)) javaNull))
+    jset this.isBehaviorEnabledArray ((jnewArray (10) False :: JavaArray (Bool)))
+    jset this.hasBehaviorArray ((jnewArray (10) False :: JavaArray (Bool)))
+    jset this.scaleX (1.0)
+    jset this.scaleY (1.0)
+    jset this.initScaleX (1.0)
+    jset this.initScaleY (1.0)
+    jset this.customScale (1.0)
+    jset this.timeScale (1.0)
+    jset this.opacity (255.0)
+    jset this.basicColor ((jget ((jio (BasicColorFactory.getInstance))).nULL_COLOR))
+    jset this.forceAngle (0)
+    jset this.offsetX =<< (GDConfig.getInverseScale ((jio (GDConfig.getInstance))))
+    jset this.offsetY (1.00)
+    pure ()
+
+new_4 :: Int -> Int -> String -> String -> IO GDObject
+new_4 width height name type_ = do
+    this <- newRecord_
+    init_4 this width height name type_
+    pure this
+
+init_4 :: GDObject -> Int -> Int -> String -> String -> IO ()
+init_4 this width height name type_ = do
+        initFields_ this
+        jset (this).name (name)
+        jset (this).type_ (type_)
+        Control.Monad.void (GDObject.updateSize this width height)
+        features <- (Features.getInstance)
+        openGLFeatureFactory <- (OpenGLFeatureFactory.getInstance)
+        (Features.isFeature features (javaCast (jget (openGLFeatureFactory).oPENGL_2D_AND_3D))) >>= \javaGuardValue_ -> if (javaGuardValue_ || (jio (Features.isFeature features (javaCast (jget (openGLFeatureFactory).oPENGL_3D))))) then do
+            assignedValue <- (BaseOffsetBehavior.getInstance)
+            jset (this).offsetBehavior (assignedValue)
+        else do
+            assignedValue <- (fmap (\value_ -> javaCast value_ :: BaseOffsetBehavior.BaseOffsetBehavior) (OffsetBehavior.getInstance))
+            jset (this).offsetBehavior (assignedValue)
+        pure ()
+
+
+set :: (JavaObjectClass this_) => this_ -> String -> Int -> Int -> Int -> IO (())
+set object_ a1 a2 a3 a4 = jmethod object_ "set" (\() -> (set_impl (javaCast object_ :: GDObject))) () a1 a2 a3 a4
+
+set_super :: (JavaObjectClass this_) => this_ -> String -> Int -> Int -> Int -> IO (())
+set_super object_ a1 a2 a3 a4 = (set_impl (javaCast object_ :: GDObject)) a1 a2 a3 a4
+
+set_impl :: GDObject -> String -> Int -> Int -> Int -> IO (())
+set_impl this unknown x y zOrder = do
+        jset (this).xP (x)
+        jset (this).yP (y)
+        jset (this).zOrder (zOrder)
+        pure ()
+
+
+updateScale :: (JavaObjectClass this_) => this_ -> Float -> Float -> IO (())
+updateScale object_ a1 a2 = jmethod object_ "updateScale" (\() -> (updateScale_impl (javaCast object_ :: GDObject))) () a1 a2
+
+updateScale_super :: (JavaObjectClass this_) => this_ -> Float -> Float -> IO (())
+updateScale_super object_ a1 a2 = (updateScale_impl (javaCast object_ :: GDObject)) a1 a2
+
+updateScale_impl :: GDObject -> Float -> Float -> IO (())
+updateScale_impl this scaleX scaleY = do
+        jset (this).initScaleX (scaleX)
+        jset (this).initScaleY (scaleY)
+        Control.Monad.void (GDObject.updateSize this (Prelude.truncate (((Prelude.fromIntegral (jget (this).width)) * scaleX))) (Prelude.truncate (((Prelude.fromIntegral (jget (this).height)) * scaleY))))
+        pure ()
+
+
+updateSize :: (JavaObjectClass this_) => this_ -> Int -> Int -> IO (())
+updateSize object_ a1 a2 = jmethod object_ "updateSize" (\() -> (updateSize_impl (javaCast object_ :: GDObject))) () a1 a2
+
+updateSize_super :: (JavaObjectClass this_) => this_ -> Int -> Int -> IO (())
+updateSize_super object_ a1 a2 = (updateSize_impl (javaCast object_ :: GDObject)) a1 a2
+
+updateSize_impl :: GDObject -> Int -> Int -> IO (())
+updateSize_impl this width height = do
+        jset (this).width (width)
+        jset (this).height (height)
+        jset (this).halfWidth ((width `quot` 2))
+        jset (this).halfHeight ((height `quot` 2))
+        pure ()
+
+
+forceAngle_Method :: (JavaObjectClass this_) => this_ -> IO (Int)
+forceAngle_Method object_ = jmethod object_ "forceAngle" (\() -> (forceAngle_Method_impl (javaCast object_ :: GDObject))) ()
+
+forceAngle_Method_super :: (JavaObjectClass this_) => this_ -> IO (Int)
+forceAngle_Method_super object_ = (forceAngle_Method_impl (javaCast object_ :: GDObject))
+
+forceAngle_Method_impl :: GDObject -> IO (Int)
+forceAngle_Method_impl this = do
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jget (this).forceAngle)) :: Int32) :: Int))
+
+
+getAnimationFromIndex :: (JavaObjectClass this_) => this_ -> Int -> IO (String)
+getAnimationFromIndex object_ a1 = jmethod object_ "getAnimationFromIndex" (\() -> (getAnimationFromIndex_impl (javaCast object_ :: GDObject))) () a1
+
+getAnimationFromIndex_super :: (JavaObjectClass this_) => this_ -> Int -> IO (String)
+getAnimationFromIndex_super object_ a1 = (getAnimationFromIndex_impl (javaCast object_ :: GDObject)) a1
+
+getAnimationFromIndex_impl :: GDObject -> Int -> IO (String)
+getAnimationFromIndex_impl this index = do
+        jpure ((jget ((jio (StringUtil.getInstance))).eMPTY_STRING))
+
+
+getAnimation :: (JavaObjectClass this_) => this_ -> String -> IO (String)
+getAnimation object_ a1 = jmethod object_ "getAnimation" (\() -> (getAnimation_impl (javaCast object_ :: GDObject))) () a1
+
+getAnimation_super :: (JavaObjectClass this_) => this_ -> String -> IO (String)
+getAnimation_super object_ a1 = (getAnimation_impl (javaCast object_ :: GDObject)) a1
+
+getAnimation_impl :: GDObject -> String -> IO (String)
+getAnimation_impl this animationName = do
+        javaThrow ((JavaException "RuntimeException" ""))
+
+
+setAnimation :: (JavaObjectClass this_) => this_ -> String -> IO (Bool)
+setAnimation object_ a1 = jmethod object_ "setAnimation" (\() -> (setAnimation_impl (javaCast object_ :: GDObject))) () a1
+
+setAnimation_super :: (JavaObjectClass this_) => this_ -> String -> IO (Bool)
+setAnimation_super object_ a1 = (setAnimation_impl (javaCast object_ :: GDObject)) a1
+
+setAnimation_impl :: GDObject -> String -> IO (Bool)
+setAnimation_impl this animationName = do
+        jpure (False)
+
+
+width_Method :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> IO (Int)
+width_Method object_ a1 = jmethod object_ "width" (\() -> (width_Method_impl (javaCast object_ :: GDObject))) () a1
+
+width_Method_super :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> IO (Int)
+width_Method_super object_ a1 = (width_Method_impl (javaCast object_ :: GDObject)) a1
+
+width_Method_impl :: GDObject -> Graphics.Graphics -> IO (Int)
+width_Method_impl this graphicsCanBeNull = do
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jget (this).width)) :: Int32) :: Int))
+
+
+height_Method :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> IO (Int)
+height_Method object_ a1 = jmethod object_ "height" (\() -> (height_Method_impl (javaCast object_ :: GDObject))) () a1
+
+height_Method_super :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> IO (Int)
+height_Method_super object_ a1 = (height_Method_impl (javaCast object_ :: GDObject)) a1
+
+height_Method_impl :: GDObject -> Graphics.Graphics -> IO (Int)
+height_Method_impl this graphicsCanBeNull = do
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jget (this).height)) :: Int32) :: Int))
+
+
+-- Java overloads of setX: calls the overload for the types of the arguments
+setX :: (JavaObjectClass this_, JavaObjectClass o1) => this_ -> o1 -> IO (())
+setX this a1
+    | joverloadMatches a1 (javaNull :: Double) = setX_overload1 this (javaCast a1 :: Double)
+    | joverloadMatches a1 (javaNull :: Int) = setX_overload2 this (javaCast a1 :: Int)
+    | jisWidenedArgument a1 (javaNull :: Double) = setX_overload1 this (jwidenArgument a1 :: Double)
+    | otherwise = setX_overload2 this (javaCast a1 :: Int)
+
+setX_overload1 :: (JavaObjectClass this_) => this_ -> Double -> IO (())
+setX_overload1 object_ a1 = jmethod object_ "setX_overload1" (\() -> (setX_overload1_impl (javaCast object_ :: GDObject))) () a1
+
+setX_overload1_super :: (JavaObjectClass this_) => this_ -> Double -> IO (())
+setX_overload1_super object_ a1 = (setX_overload1_impl (javaCast object_ :: GDObject)) a1
+
+setX_overload1_impl :: GDObject -> Double -> IO (())
+setX_overload1_impl this x = do
+        Control.Monad.void (GDObject.setX this (Prelude.truncate x))
+        pure ()
+
+
+setX_overload2 :: (JavaObjectClass this_) => this_ -> Int -> IO (())
+setX_overload2 object_ a1 = jmethod object_ "setX_overload2" (\() -> (setX_overload2_impl (javaCast object_ :: GDObject))) () a1
+
+setX_overload2_super :: (JavaObjectClass this_) => this_ -> Int -> IO (())
+setX_overload2_super object_ a1 = (setX_overload2_impl (javaCast object_ :: GDObject)) a1
+
+setX_overload2_impl :: GDObject -> Int -> IO (())
+setX_overload2_impl this x = do
+        jset (this).xP (x)
+        pure ()
+
+
+-- Java overloads of setY: calls the overload for the types of the arguments
+setY :: (JavaObjectClass this_, JavaObjectClass o1) => this_ -> o1 -> IO (())
+setY this a1
+    | joverloadMatches a1 (javaNull :: Double) = setY_overload1 this (javaCast a1 :: Double)
+    | joverloadMatches a1 (javaNull :: Int) = setY_overload2 this (javaCast a1 :: Int)
+    | jisWidenedArgument a1 (javaNull :: Double) = setY_overload1 this (jwidenArgument a1 :: Double)
+    | otherwise = setY_overload2 this (javaCast a1 :: Int)
+
+setY_overload1 :: (JavaObjectClass this_) => this_ -> Double -> IO (())
+setY_overload1 object_ a1 = jmethod object_ "setY_overload1" (\() -> (setY_overload1_impl (javaCast object_ :: GDObject))) () a1
+
+setY_overload1_super :: (JavaObjectClass this_) => this_ -> Double -> IO (())
+setY_overload1_super object_ a1 = (setY_overload1_impl (javaCast object_ :: GDObject)) a1
+
+setY_overload1_impl :: GDObject -> Double -> IO (())
+setY_overload1_impl this y = do
+        Control.Monad.void (GDObject.setY this (Prelude.truncate y))
+        pure ()
+
+
+setY_overload2 :: (JavaObjectClass this_) => this_ -> Int -> IO (())
+setY_overload2 object_ a1 = jmethod object_ "setY_overload2" (\() -> (setY_overload2_impl (javaCast object_ :: GDObject))) () a1
+
+setY_overload2_super :: (JavaObjectClass this_) => this_ -> Int -> IO (())
+setY_overload2_super object_ a1 = (setY_overload2_impl (javaCast object_ :: GDObject)) a1
+
+setY_overload2_impl :: GDObject -> Int -> IO (())
+setY_overload2_impl this y = do
+        jset (this).yP (y)
+        pure ()
+
+
+x :: (JavaObjectClass this_) => this_ -> IO (Int)
+x object_ = jmethod object_ "x" (\() -> (x_impl (javaCast object_ :: GDObject))) ()
+
+x_super :: (JavaObjectClass this_) => this_ -> IO (Int)
+x_super object_ = (x_impl (javaCast object_ :: GDObject))
+
+x_impl :: GDObject -> IO (Int)
+x_impl this = do
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jget (this).xP)) :: Int32) :: Int))
+
+
+y :: (JavaObjectClass this_) => this_ -> IO (Int)
+y object_ = jmethod object_ "y" (\() -> (y_impl (javaCast object_ :: GDObject))) ()
+
+y_super :: (JavaObjectClass this_) => this_ -> IO (Int)
+y_super object_ = (y_impl (javaCast object_ :: GDObject))
+
+y_impl :: GDObject -> IO (Int)
+y_impl this = do
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jget (this).yP)) :: Int32) :: Int))
+
+
+x2 :: (JavaObjectClass this_) => this_ -> IO (Int)
+x2 object_ = jmethod object_ "x2" (\() -> (x2_impl (javaCast object_ :: GDObject))) ()
+
+x2_super :: (JavaObjectClass this_) => this_ -> IO (Int)
+x2_super object_ = (x2_impl (javaCast object_ :: GDObject))
+
+x2_impl :: GDObject -> IO (Int)
+x2_impl this = do
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral (((jget (this).xP) + (jget (this).width))) :: Int32) :: Int))
+
+
+y2 :: (JavaObjectClass this_) => this_ -> IO (Int)
+y2 object_ = jmethod object_ "y2" (\() -> (y2_impl (javaCast object_ :: GDObject))) ()
+
+y2_super :: (JavaObjectClass this_) => this_ -> IO (Int)
+y2_super object_ = (y2_impl (javaCast object_ :: GDObject))
+
+y2_impl :: GDObject -> IO (Int)
+y2_impl this = do
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral (((jget (this).yP) + (jget (this).height))) :: Int32) :: Int))
+
+
+pointX :: (JavaObjectClass this_) => this_ -> GPoint.GPoint -> IO (Int)
+pointX object_ a1 = jmethod object_ "pointX" (\() -> (pointX_impl (javaCast object_ :: GDObject))) () a1
+
+pointX_super :: (JavaObjectClass this_) => this_ -> GPoint.GPoint -> IO (Int)
+pointX_super object_ a1 = (pointX_impl (javaCast object_ :: GDObject)) a1
+
+pointX_impl :: GDObject -> GPoint.GPoint -> IO (Int)
+pointX_impl this point = do
+        adjustedAngle <- newIORef =<< jpure ((Prelude.fromIntegral (jget (this).angleP) :: Int) :: Int)
+        fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when (javaGuardValue_ > 359) $ javaIteration (loop) $ do
+            jset adjustedAngle (((jget adjustedAngle) - 360))
+        fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when (javaGuardValue_ < 0) $ javaIteration (loop) $ do
+            jset adjustedAngle (((jget adjustedAngle) + 360))
+        x <- jpure (((Prelude.fromIntegral (((jio (NoDecimalTrigTable.cos ((jget (this).noDecimalTrigTable)) (jget adjustedAngle))) * (Prelude.fromIntegral ((((jio (GPoint.getX point)) - (jget (this).halfWidth)) - (((jget (this).halfWidth) `quot` 2)))))))) `quot` (jget ((jget (this).noDecimalTrigTable)).sCALE)))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.truncate ((((Prelude.fromIntegral (jget (this).xP)) + (((Prelude.fromIntegral x) * (jget (this).offsetX)))) + (Prelude.fromIntegral (jio (BaseOffsetBehavior.pointX ((jget (this).offsetBehavior)) (jget (this).halfWidth)))))))) :: Int32) :: Int))
+
+
+pointY :: (JavaObjectClass this_) => this_ -> GPoint.GPoint -> IO (Int)
+pointY object_ a1 = jmethod object_ "pointY" (\() -> (pointY_impl (javaCast object_ :: GDObject))) () a1
+
+pointY_super :: (JavaObjectClass this_) => this_ -> GPoint.GPoint -> IO (Int)
+pointY_super object_ a1 = (pointY_impl (javaCast object_ :: GDObject)) a1
+
+pointY_impl :: GDObject -> GPoint.GPoint -> IO (Int)
+pointY_impl this point = do
+    javaCatchReturn $ do
+        adjustedAngle <- newIORef =<< jpure ((Prelude.fromIntegral (jget (this).angleP) :: Int) :: Int)
+        fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when (javaGuardValue_ > 359) $ javaIteration (loop) $ do
+            jset adjustedAngle (((jget adjustedAngle) - 360))
+        fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when (javaGuardValue_ < 0) $ javaIteration (loop) $ do
+            jset adjustedAngle (((jget adjustedAngle) + 360))
+        (GPoint.getX point) >>= \javaGuardValue_ -> if (javaGuardValue_ > (jget (this).halfWidth)) then do
+            y <- jpure (((Prelude.fromIntegral (((jio (NoDecimalTrigTable.sin ((jget (this).noDecimalTrigTable)) (jget adjustedAngle))) * (Prelude.fromIntegral (((jio (GPoint.getY point)) - (((jget (this).halfHeight) `quot` 2)))))))) `quot` (jget ((jget (this).noDecimalTrigTable)).sCALE)))
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.truncate ((((Prelude.fromIntegral (jget (this).yP)) + (((Prelude.fromIntegral y) * (jget (this).offsetY)))) + (Prelude.fromIntegral (jio (BaseOffsetBehavior.pointY ((jget (this).offsetBehavior)) (jget (this).halfHeight)))))))) :: Int32) :: Int) :: Int)
+        else do
+            y <- jpure (((Prelude.fromIntegral (((jio (NoDecimalTrigTable.sin ((jget (this).noDecimalTrigTable)) (jget adjustedAngle))) * (Prelude.fromIntegral (Prelude.negate (((jio (GPoint.getY point)) - (((jget (this).halfHeight) `quot` 2))))))))) `quot` (jget ((jget (this).noDecimalTrigTable)).sCALE)))
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.truncate ((((Prelude.fromIntegral (jget (this).yP)) + (((Prelude.fromIntegral y) * (jget (this).offsetY)))) + (Prelude.fromIntegral (jio (BaseOffsetBehavior.pointY ((jget (this).offsetBehavior)) (jget (this).halfHeight)))))))) :: Int32) :: Int) :: Int)
+
+
+setAngle_j1 :: (JavaObjectClass this_) => this_ -> Int16 -> IO (())
+setAngle_j1 object_ a1 = jmethod object_ "setAngle" (\() -> (setAngle_j1_impl (javaCast object_ :: GDObject))) () a1
+
+setAngle_j1_super :: (JavaObjectClass this_) => this_ -> Int16 -> IO (())
+setAngle_j1_super object_ a1 = (setAngle_j1_impl (javaCast object_ :: GDObject)) a1
+
+setAngle_j1_impl :: GDObject -> Int16 -> IO (())
+setAngle_j1_impl this angle = do
+        jset (this).angleP (angle)
+        pure ()
+
+
+setAngle_j2 :: (JavaObjectClass this_) => this_ -> Int16 -> GDGameLayer.GDGameLayer -> IO (())
+setAngle_j2 object_ a1 a2 = jmethod object_ "setAngle_2" (\() -> (setAngle_j2_impl (javaCast object_ :: GDObject))) () a1 a2
+
+setAngle_j2_super :: (JavaObjectClass this_) => this_ -> Int16 -> GDGameLayer.GDGameLayer -> IO (())
+setAngle_j2_super object_ a1 a2 = (setAngle_j2_impl (javaCast object_ :: GDObject)) a1 a2
+
+setAngle_j2_impl :: GDObject -> Int16 -> GDGameLayer.GDGameLayer -> IO (())
+setAngle_j2_impl this angle gameLayer = do
+        jset (this).updateSinceSetAngle (False)
+        adjustedAngle <- newIORef =<< jpure (angle :: Int16)
+        fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when ((Prelude.fromIntegral javaGuardValue_ :: Int) > 359) $ javaIteration (loop) $ do
+            jset adjustedAngle ((Prelude.fromIntegral ((Prelude.fromIntegral (jget adjustedAngle) :: Int) - 360)))
+        fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when ((Prelude.fromIntegral javaGuardValue_ :: Int) < 0) $ javaIteration (loop) $ do
+            jset adjustedAngle ((Prelude.fromIntegral ((Prelude.fromIntegral (jget adjustedAngle) :: Int) + 360)))
+        jset (this).angleP ((jget adjustedAngle))
+        Control.Monad.void (GDGameLayer.setRotation gameLayer (jget adjustedAngle))
+        pure ()
+
+-- The Java overloads of setAngle by their parameter count
+class JArity_GDObject_setAngle f_ where
+    setAngle :: f_
+instance (JavaObjectClass this_, a1 ~ (Int16), r_ ~ (())) => JArity_GDObject_setAngle (this_ -> a1 -> IO r_) where
+    setAngle = setAngle_j1
+instance (JavaObjectClass this_, a1 ~ (Int16), a2 ~ (GDGameLayer.GDGameLayer), r_ ~ (())) => JArity_GDObject_setAngle (this_ -> a1 -> a2 -> IO r_) where
+    setAngle = setAngle_j2
+
+
+angle_j1 :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Int16)
+angle_j1 object_ a1 = jmethod object_ "angle" (\() -> (angle_j1_impl (javaCast object_ :: GDObject))) () a1
+
+angle_j1_super :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Int16)
+angle_j1_super object_ a1 = (angle_j1_impl (javaCast object_ :: GDObject)) a1
+
+angle_j1_impl :: GDObject -> GDGameLayer.GDGameLayer -> IO (Int16)
+angle_j1_impl this gameLayer = do
+        jpure ((jget (this).angleP))
+
+
+angle_j0 :: (JavaObjectClass this_) => this_ -> IO (Int16)
+angle_j0 object_ = jmethod object_ "angle_0" (\() -> (angle_j0_impl (javaCast object_ :: GDObject))) ()
+
+angle_j0_super :: (JavaObjectClass this_) => this_ -> IO (Int16)
+angle_j0_super object_ = (angle_j0_impl (javaCast object_ :: GDObject))
+
+angle_j0_impl :: GDObject -> IO (Int16)
+angle_j0_impl this = do
+        jpure ((jget (this).angleP))
+
+-- The Java overloads of Angle by their parameter count
+class JArity_GDObject_angle f_ where
+    angle :: f_
+instance (JavaObjectClass this_, a1 ~ (GDGameLayer.GDGameLayer), r_ ~ (Int16)) => JArity_GDObject_angle (this_ -> a1 -> IO r_) where
+    angle = angle_j1
+instance (JavaObjectClass this_, r_ ~ (Int16)) => JArity_GDObject_angle (this_ -> IO r_) where
+    angle = angle_j0
+
+
+-- Java overloads of Variable: calls the overload for the types of the arguments
+variable :: (JavaObjectClass this_, JavaObjectClass o1) => this_ -> o1 -> IO (JavaObject)
+variable this a1
+    | joverloadMatches a1 (javaNull :: Int) = fmap jtoObject (variable_overload1 this (javaCast a1 :: Int))
+    | joverloadMatches a1 (javaNull :: Float) = fmap jtoObject (variable_overload2 this (javaCast a1 :: Float))
+    | jisWidenedArgument a1 (javaNull :: Float) = fmap jtoObject (variable_overload2 this (jwidenArgument a1 :: Float))
+    | otherwise = fmap jtoObject (variable_overload2 this (javaCast a1 :: Float))
+
+variable_overload1 :: (JavaObjectClass this_) => this_ -> Int -> IO (Int)
+variable_overload1 object_ a1 = jmethod object_ "variable_overload1" (\() -> (variable_overload1_impl (javaCast object_ :: GDObject))) () a1
+
+variable_overload1_super :: (JavaObjectClass this_) => this_ -> Int -> IO (Int)
+variable_overload1_super object_ a1 = (variable_overload1_impl (javaCast object_ :: GDObject)) a1
+
+variable_overload1_impl :: GDObject -> Int -> IO (Int)
+variable_overload1_impl this value = do
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral (value) :: Int32) :: Int))
+
+
+variable_overload2 :: (JavaObjectClass this_) => this_ -> Float -> IO (Float)
+variable_overload2 object_ a1 = jmethod object_ "variable_overload2" (\() -> (variable_overload2_impl (javaCast object_ :: GDObject))) () a1
+
+variable_overload2_super :: (JavaObjectClass this_) => this_ -> Float -> IO (Float)
+variable_overload2_super object_ a1 = (variable_overload2_impl (javaCast object_ :: GDObject)) a1
+
+variable_overload2_impl :: GDObject -> Float -> IO (Float)
+variable_overload2_impl this value = do
+        jpure (value)
+
+
+-- Java overloads of VariableChildCount: calls the overload for the types of the arguments
+variableChildCount :: (JavaObjectClass this_, JavaObjectClass o1) => this_ -> o1 -> IO (Int)
+variableChildCount this a1
+    | joverloadMatches a1 (javaNull :: JavaArray (Int)) = variableChildCount_overload1 this (javaCast a1 :: JavaArray (Int))
+    | joverloadMatches a1 (javaNull :: JavaArray (String)) = variableChildCount_overload2 this (javaCast a1 :: JavaArray (String))
+    | otherwise = variableChildCount_overload2 this (javaCast a1 :: JavaArray (String))
+
+variableChildCount_overload1 :: (JavaObjectClass this_) => this_ -> JavaArray (Int) -> IO (Int)
+variableChildCount_overload1 object_ a1 = jmethod object_ "variableChildCount_overload1" (\() -> (variableChildCount_overload1_impl (javaCast object_ :: GDObject))) () a1
+
+variableChildCount_overload1_super :: (JavaObjectClass this_) => this_ -> JavaArray (Int) -> IO (Int)
+variableChildCount_overload1_super object_ a1 = (variableChildCount_overload1_impl (javaCast object_ :: GDObject)) a1
+
+variableChildCount_overload1_impl :: GDObject -> JavaArray (Int) -> IO (Int)
+variableChildCount_overload1_impl this array = do
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jlength array)) :: Int32) :: Int))
+
+
+variableChildCount_overload2 :: (JavaObjectClass this_) => this_ -> JavaArray (String) -> IO (Int)
+variableChildCount_overload2 object_ a1 = jmethod object_ "variableChildCount_overload2" (\() -> (variableChildCount_overload2_impl (javaCast object_ :: GDObject))) () a1
+
+variableChildCount_overload2_super :: (JavaObjectClass this_) => this_ -> JavaArray (String) -> IO (Int)
+variableChildCount_overload2_super object_ a1 = (variableChildCount_overload2_impl (javaCast object_ :: GDObject)) a1
+
+variableChildCount_overload2_impl :: GDObject -> JavaArray (String) -> IO (Int)
+variableChildCount_overload2_impl this array = do
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jlength array)) :: Int32) :: Int))
+
+
+objectName :: (JavaObjectClass this_) => this_ -> IO (String)
+objectName object_ = jmethod object_ "objectName" (\() -> (objectName_impl (javaCast object_ :: GDObject))) ()
+
+objectName_super :: (JavaObjectClass this_) => this_ -> IO (String)
+objectName_super object_ = (objectName_impl (javaCast object_ :: GDObject))
+
+objectName_impl :: GDObject -> IO (String)
+objectName_impl this = do
+        jpure ((jget (this).name))
+
+
+reset :: (JavaObjectClass this_) => this_ -> IO (())
+reset object_ = jmethod object_ "reset" (\() -> (reset_impl (javaCast object_ :: GDObject))) ()
+
+reset_super :: (JavaObjectClass this_) => this_ -> IO (())
+reset_super object_ = (reset_impl (javaCast object_ :: GDObject))
+
+reset_impl :: GDObject -> IO (())
+reset_impl this = do
+        pure ()
+
+
+getBehavior :: (JavaObjectClass this_) => this_ -> Int -> IO (GDBehavior.GDBehavior)
+getBehavior object_ a1 = jmethod object_ "getBehavior" (\() -> (getBehavior_impl (javaCast object_ :: GDObject))) () a1
+
+getBehavior_super :: (JavaObjectClass this_) => this_ -> Int -> IO (GDBehavior.GDBehavior)
+getBehavior_super object_ a1 = (getBehavior_impl (javaCast object_ :: GDObject)) a1
+
+getBehavior_impl :: GDObject -> Int -> IO (GDBehavior.GDBehavior)
+getBehavior_impl this index = do
+        jpure ((javaCast (jindex ((jget (this).behaviorArray)) (index)) :: GDBehavior.GDBehavior))
+
+
+toShortString :: (JavaObjectClass this_) => this_ -> IO (String)
+toShortString object_ = jmethod object_ "toShortString" (\() -> (toShortString_impl (javaCast object_ :: GDObject))) ()
+
+toShortString_super :: (JavaObjectClass this_) => this_ -> IO (String)
+toShortString_super object_ = (toShortString_impl (javaCast object_ :: GDObject))
+
+toShortString_impl :: GDObject -> IO (String)
+toShortString_impl this = do
+        commonSeps <- (CommonSeps.getInstance)
+        gdObjectStrings <- (GDObjectStrings.getInstance)
+        positionStrings <- (PositionStrings.getInstance)
+        commonLabels <- (CommonLabels.getInstance)
+        stringBuilder <- (StringMaker.new_)
+        (StringMaker.toString ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append stringBuilder (jget (gdObjectStrings).gDOBJECT)))) (jget ((jio (CommonSeps.getInstance))).cOLON)))) (jget (this).name)))) (jget (commonSeps).sPACE)))) (jget (positionStrings).x_LABEL)))) (jget (this).xP)))) (jget (positionStrings).y_LABEL)))) (jget (this).yP)))) (jget (commonLabels).wIDTH_LABEL)))) (jget (this).width)))) (jget (commonLabels).hEIGHT_LABEL)))) (jget (this).height)))))
+
+
+toString :: (JavaObjectClass this_) => this_ -> IO (String)
+toString object_ = jmethod object_ "toString" (\() -> (toString_impl (javaCast object_ :: GDObject))) ()
+
+toString_super :: (JavaObjectClass this_) => this_ -> IO (String)
+toString_super object_ = (toString_impl (javaCast object_ :: GDObject))
+
+toString_impl :: GDObject -> IO (String)
+toString_impl this = do
+        commonSeps <- (CommonSeps.getInstance)
+        graphicsStrings <- (GraphicsStrings.getInstance)
+        positionStrings <- (PositionStrings.getInstance)
+        commonLabels <- (CommonLabels.getInstance)
+        gdObjectStrings <- (GDObjectStrings.getInstance)
+        stringBuilder <- (StringMaker.new_)
+        (StringMaker.toString ((jio (StringMaker.appendfloat ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendfloat ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append stringBuilder (jget (gdObjectStrings).gDOBJECT)))) (jget ((jio (CommonSeps.getInstance))).cOLON)))) (jget (this).name)))) (jio (jobjectHashCode this))))) (jget (commonSeps).sPACE)))) (jget (positionStrings).x_LABEL)))) (jget (this).xP)))) (jget (positionStrings).y_LABEL)))) (jget (this).yP)))) (jget (commonSeps).sPACE)))) (jget (positionStrings).z_LABEL)))) (jget (this).zOrder)))) (jget (commonSeps).sPACE)))) (jget (commonLabels).wIDTH_LABEL)))) (jget (this).width)))) (jget (commonSeps).sPACE)))) (jget (commonLabels).hEIGHT_LABEL)))) (jget (this).height)))) (jget (commonSeps).sPACE)))) (jget (commonLabels).wIDTH_LABEL)))) (jget (this).halfWidth)))) (jget (commonSeps).sPACE)))) (jget (commonLabels).hEIGHT_LABEL)))) (jget (this).halfHeight)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).aNIMATION)))) (jget (this).animation)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).aNGLE)))) (jget (commonSeps).cOLON)))) (Prelude.fromIntegral (jget (this).angleP) :: Int)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).mOVEMENT_ANGLE)))) (jget (commonSeps).cOLON)))) (jget (this).movement_angle)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).rOTATION)))) (jget (commonSeps).cOLON)))) (jget (this).rotationP)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).oPACITY)))) (jget (commonSeps).cOLON)))) (jget (this).opacity)))))
+
+

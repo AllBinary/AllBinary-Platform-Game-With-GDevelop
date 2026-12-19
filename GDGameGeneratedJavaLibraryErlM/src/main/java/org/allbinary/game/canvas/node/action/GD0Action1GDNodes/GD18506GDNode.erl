@@ -1,0 +1,278 @@
+%objectsGroupsAsString=,Enemy,
+% Generated Code Do Not Modify
+% package org.allbinary.game.canvas.node.action.GD0Action1GDNodes
+% import javax.microedition.lcdui.MidpCanvas
+% import javax.microedition.lcdui.Graphics
+% import javax.microedition.lcdui.MidpImage
+% import org.json.me.JSONArray
+% import org.json.me.JSONObject
+% import org.json.me.JSONTokener
+% import org.allbinary.TsUtil
+% import org.allbinary.AndroidUtil
+% import org.allbinary.J2MEUtil
+% import org.allbinary.game.layout.GDConfig
+% import org.allbinary.animation.AnimationBehavior
+% import org.allbinary.animation.special.SpecialAnimation
+% import org.allbinary.canvas.GameGlobalsFactory
+% import org.allbinary.game.canvas.ABToGBUtil
+% import org.allbinary.game.canvas.GDExtensionGDNodes
+% import org.allbinary.game.canvas.GD0LayoutUtil
+% import org.allbinary.game.canvas.GD0GDObjectsFactory
+% import org.allbinary.game.canvas.GD0SpecialAnimationGDResources
+% import org.allbinary.game.canvas.GD0SpecialAnimationGlobals
+% import org.allbinary.game.canvas.GD0SpecialAnimationImageResources
+% import org.allbinary.game.canvas.GDGameGlobals
+% import org.allbinary.game.canvas.GDGameSoftwareInfo
+% import org.allbinary.game.canvas.GDGlobalsGDObjectsFactory
+% import org.allbinary.game.canvas.GDGlobalsGDResources
+% import org.allbinary.game.commands.GameCommandsFactory
+% import org.allbinary.game.GDGameCommandFactory
+% import org.allbinary.game.GameInfo
+% import org.allbinary.game.configuration.persistance.GDStructure
+% import org.allbinary.game.configuration.persistance.JSONPersistance
+% import org.allbinary.game.displayable.canvas.AllBinaryGameCanvas
+% import org.allbinary.game.input.GameInputProcessor
+% import org.allbinary.game.input.InputFactory
+% import org.allbinary.game.input.event.GameKeyEvent
+% import org.allbinary.game.layer.GDGameLayer
+% import org.allbinary.game.layout.GDNode
+% import org.allbinary.game.layer.special.TempGameLayerUtil
+% import org.allbinary.game.layout.GDObject
+% import org.allbinary.game.layer.AllBinaryGameLayerManager
+% import org.allbinary.game.layout.GDObjectFactory
+% import org.allbinary.game.layer.GDGameLayerFactory
+% import org.allbinary.game.layer.identification.GroupLayerManagerListener
+% import org.allbinary.game.layer.special.GDConditionWithGroupActions
+% import org.allbinary.game.layer.GDPrimitiveDrawing
+% import org.allbinary.game.layer.GDRectOnlyPrimitiveDrawing
+% import org.allbinary.game.layer.GDPrimitiveDrawingLinesOnly
+% import org.allbinary.game.layer.GDPrimitiveDrawingLinesOnlyAnimationFactory
+% import org.allbinary.game.layer.GDPrimitiveDrawingAnimationFactory
+% import org.allbinary.game.layer.GDRectOnlyPrimitiveDrawingAnimationFactory
+% import org.allbinary.game.physics.velocity.DragVelocityBehavior
+% import org.allbinary.game.physics.velocity.NoDragVelocityBehavior
+% import org.allbinary.game.rand.MyRandomFactory
+% import org.allbinary.game.score.BasicHighScoresFactory
+% import org.allbinary.game.score.HighScore
+% import org.allbinary.game.score.HighScoreNamePersistanceSingleton
+% import org.allbinary.game.score.HighScores
+% import org.allbinary.game.score.HighScoresHelperBase
+% import org.allbinary.game.score.HighScoresResultsListener
+% import org.allbinary.game.score.displayable.HighScoreUtil
+% import org.allbinary.graphics.PointFactory
+% import org.allbinary.graphics.GameRectangle
+% import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
+% import org.allbinary.graphics.color.BasicColor
+% import org.allbinary.graphics.color.SmallBasicColorCacheFactory
+% import org.allbinary.graphics.color.BasicColorUtil
+% import org.allbinary.graphics.displayable.MyCanvas
+% import org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton
+% import org.allbinary.graphics.displayable.command.MyCommandsFactory
+% import org.allbinary.input.event.VirtualKeyboardEventHandler
+% import org.allbinary.input.motion.gesture.MotionGestureInput
+% import org.allbinary.input.motion.gesture.observer.MotionGestureEvent
+% import org.allbinary.layer.AllBinaryLayerManager
+% import org.allbinary.string.CommonStrings
+% import org.allbinary.logic.string.StringMaker
+% import org.allbinary.string.CommonSeps
+% import org.allbinary.logic.string.StringUtil
+% import org.allbinary.logic.communication.log.LogUtil
+% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
+% import org.allbinary.media.audio.Sound
+% import org.allbinary.math.NoDecimalTrigTable
+% import org.allbinary.string.CommonPhoneStrings
+% import org.allbinary.time.GameTickTimeDelayHelper
+% import org.allbinary.time.GameTickTimeDelayHelperFactory
+% import org.allbinary.time.TimeDelayHelper
+% import org.allbinary.logic.NullUtil
+% import org.allbinary.util.ArrayUtil
+% import org.allbinary.util.BasicArrayList
+% import org.allbinary.util.BasicArrayListD
+% import org.allbinary.media.audio.PlayerComposite
+% import org.allbinary.thread.SecondaryThreadPool
+% import org.allbinary.game.layer.behavior.GDBehaviorUtil
+% import org.allbinary.game.layer.behavior.PathFindingBehavior
+% import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
+% import org.allbinary.thread.PathFindingThreadPool
+% import org.allbinary.logic.io.file.FileSystem
+% import org.allbinary.logic.math.SmallIntegerSingletonFactory
+% import org.allbinary.game.layout.GDStrings
+% import org.allbinary.game.layout.GDUtil
+% import org.allbinary.game.canvas.GD0SpecialAnimationExternalLayoutGDNodes
+% import org.allbinary.game.canvas.GD0SpecialAnimationExternalLayoutGDNodes
+% import org.allbinary.game.canvas.GD0SpecialAnimationExternalLayoutGDNodes
+% import org.allbinary.game.gd.resource.GDBombLaserretro003Sound
+% import org.allbinary.game.gd.resource.GDLowrandomSound
+% import org.allbinary.game.gd.resource.GDLaserretro004Sound
+% import org.allbinary.game.gd.resource.GDLaserretro004Sound
+% import org.allbinary.game.gd.resource.GDRetroExplosionShort08Sound
+% import org.allbinary.game.gd.resource.GDRetroExplosionShort07Sound
+% import org.allbinary.game.gd.resource.GDRetroExplosionShort10Sound
+% import org.allbinary.game.gd.resource.GDRetroExplosionShort10Sound
+% import org.allbinary.game.gd.resource.GDTwotone2Sound
+% import org.allbinary.game.gd.resource.GDRetroExplosionShort08Sound
+% import org.allbinary.game.canvas.node.action.GD0Action1GDNodes
+% import org.allbinary.game.canvas.GD0GDObjectsFactory.Invader1
+% import org.allbinary.game.canvas.GD0GDObjectsFactory.Bomb
+
+-module('GD18506GDNode').
+-allbinary_package('org.allbinary.game.canvas.node.action.GD0Action1GDNodes').
+-compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_super(['GDNode']).
+
+'$handle_undefined_function'(Function, Arguments) ->
+    apply('GDNode', Function, Arguments).
+
+init_fields(This) ->
+    allbinary_java:init_field(This, jouter, undefined),
+    erlang:put({This, 'nullUtil_pGD18506GDNode'}, 'NullUtil':getInstance()),
+    erlang:put({This, 'arrayUtil_pGD18506GDNode'}, 'ArrayUtil':getInstance()),
+    erlang:put({This, 'stringUtil_pGD18506GDNode'}, 'StringUtil':getInstance()),
+    erlang:put({This, 'tsUtil_pGD18506GDNode'}, 'TsUtil':getInstance()),
+    erlang:put({This, 'basicColorUtil_pGD18506GDNode'}, 'BasicColorUtil':getInstance()),
+    erlang:put({This, 'virtualKeyboardEventHandler_pGD18506GDNode'}, 'VirtualKeyboardEventHandler':getInstance()),
+    erlang:put({This, 'smallBasicColorCacheFactory_pGD18506GDNode'}, 'SmallBasicColorCacheFactory':getInstance()),
+    erlang:put({This, 'gameTickTimeDelayHelper_pGD18506GDNode'}, 'GameTickTimeDelayHelperFactory':getInstance()),
+    erlang:put({This, 'gameGlobalsFactory_pGD18506GDNode'}, 'GameGlobalsFactory':getInstance()),
+    erlang:put({This, 'gdStrings_pGD18506GDNode'}, 'GDStrings':getInstance()),
+    erlang:put({This, 'gdBehaviorUtil_pGD18506GDNode'}, 'GDBehaviorUtil':getInstance()),
+    erlang:put({This, 'abeClientInformation_pGD18506GDNode'}, erlang:get(allbinary_java:static_key('GDGameSoftwareInfo', 'TEMP_HACK_CLIENT_INFORMATION'))),
+    erlang:put({This, 'gdUtil_pGD18506GDNode'}, 'GDUtil':getInstance()),
+    erlang:put({This, 'gameGlobals_pGD18506GDNode'}, 'GDGameGlobals':getInstance()),
+    erlang:put({This, 'gdExtensionGDNodes_pGD18506GDNode'}, 'GDExtensionGDNodes':getInstance()),
+    erlang:put({This, 'globalResources_pGD18506GDNode'}, 'GDGlobalsGDResources':getInstance()),
+    erlang:put({This, 'gdGlobalsObjectsFactory_pGD18506GDNode'}, 'GDGlobalsGDObjectsFactory':getInstance()),
+    erlang:put({This, 'globals_pGD18506GDNode'}, 'GD0SpecialAnimationGlobals':getInstance()),
+    erlang:put({This, 'gdObjectsFactory_pGD18506GDNode'}, 'GD0GDObjectsFactory':getInstance()),
+    erlang:put({This, 'imageResources_pGD18506GDNode'}, 'GD0SpecialAnimationImageResources':getInstance()),
+    erlang:put({This, 'resources_pGD18506GDNode'}, 'GD0SpecialAnimationGDResources':getInstance()),
+    erlang:put({This, 'scale_pGD18506GDNode'}, erlang:get({'GD0LayoutUtil':getInstance(), scale})),
+    erlang:put({This, 'ACTION_AS_STRING_18506_pGD18506GDNode'}, "B: Action nodeId=N84042 - 18506 type=Create parameters=,Bomb,Invader1.X() + (Invader1.Width(null) / 2),Invader1.Y(),,"),
+    erlang:put({This, 'createdGameLayer_pGD18506GDNode'}, 'CollidableDestroyableDamageableLayer':getNullInstance()),
+    ok.
+
+
+new(Jouter) ->
+    allbinary_java:class_init(?MODULE),
+    This = make_ref(),
+    erlang:put({This, '$class'}, ?MODULE),
+    '$init'(This, Jouter),
+    This.
+
+'$init'(This, Jouter) ->
+        'GDNode':'$init'(This, 18506),
+        init_fields(This),
+        erlang:put({This, jouter}, Jouter).
+
+% throws Exception
+process(This) ->
+        'GDNode':processStats(This),
+        GameLayerArray = erlang:get({erlang:get({This, 'gameGlobals_pGD18506GDNode'}), tempGameLayerArray}),
+        Invader1GDGameLayer = array:get(4, GameLayerArray),
+        Invader1 = erlang:get({Invader1GDGameLayer, gdObject}),
+        BombGDGameLayerList = erlang:get({erlang:get({This, 'globals_pGD18506GDNode'}), 'BombGDGameLayerList'}),
+        Bomb = (fun(Target_N70510) -> (erlang:get({Target_N70510, '$class'})):get(Target_N70510, (trunc(((fun(Target_N70547) -> (erlang:get({Target_N70547, '$class'})):'BombHeight'(Target_N70547, 0) end)(erlang:get({This, 'imageResources_pGD18506GDNode'}))))), (trunc(((fun(Target_N70593) -> (erlang:get({Target_N70593, '$class'})):'BombHeight'(Target_N70593, 0) end)(erlang:get({This, 'imageResources_pGD18506GDNode'}))))), erlang:get({erlang:get({This, 'globals_pGD18506GDNode'}), 'BOMB_OBJECT_NAME'})) end)(erlang:get({erlang:get({This, 'gdObjectsFactory_pGD18506GDNode'}), 'BombGDObjectFactory'})),
+        (erlang:get({Bomb, '$class'})):set(Bomb, erlang:get({erlang:get({This, 'stringUtil_pGD18506GDNode'}), 'EMPTY_STRING'}), ((erlang:get({Invader1, '$class'})):'X'(Invader1) + (allbinary_java:divide((erlang:get({Invader1, '$class'})):'Width'(Invader1, undefined), 2))), (erlang:get({Invader1, '$class'})):'Y'(Invader1), 6),
+        (erlang:get({This, '$class'})):processCreateWithGDObject(This, Bomb),
+        (erlang:get({This, '$class'})):processEnd(This),
+        true.
+
+% throws Exception
+processCreate(This) ->
+        'GDNode':processStats(This),
+        GameLayerArray = erlang:get({erlang:get({This, 'gameGlobals_pGD18506GDNode'}), tempGameLayerArray}),
+        Invader1GDGameLayer = array:get(4, GameLayerArray),
+        Invader1 = erlang:get({Invader1GDGameLayer, gdObject}),
+        BombGDGameLayerList = erlang:get({erlang:get({This, 'globals_pGD18506GDNode'}), 'BombGDGameLayerList'}),
+        Bomb = (fun(Target_N71273) -> (erlang:get({Target_N71273, '$class'})):get(Target_N71273, (trunc(((fun(Target_N71310) -> (erlang:get({Target_N71310, '$class'})):'BombHeight'(Target_N71310, 0) end)(erlang:get({This, 'imageResources_pGD18506GDNode'}))))), (trunc(((fun(Target_N71356) -> (erlang:get({Target_N71356, '$class'})):'BombHeight'(Target_N71356, 0) end)(erlang:get({This, 'imageResources_pGD18506GDNode'}))))), erlang:get({erlang:get({This, 'globals_pGD18506GDNode'}), 'BOMB_OBJECT_NAME'})) end)(erlang:get({erlang:get({This, 'gdObjectsFactory_pGD18506GDNode'}), 'BombGDObjectFactory'})),
+        (erlang:get({Bomb, '$class'})):set(Bomb, erlang:get({erlang:get({This, 'stringUtil_pGD18506GDNode'}), 'EMPTY_STRING'}), ((erlang:get({Invader1, '$class'})):'X'(Invader1) + (allbinary_java:divide((erlang:get({Invader1, '$class'})):'Width'(Invader1, undefined), 2))), (erlang:get({Invader1, '$class'})):'Y'(Invader1), 6),
+        (erlang:get({This, '$class'})):processCreateWithGDObject(This, Bomb),
+        true.
+
+% throws Exception
+processCreateWithGDObject(This, GdObject) ->
+        'GDNode':processCreateStats(This, GdObject),
+        StringBuilder = 'StringMaker':new(),
+        erlang:put({local, ?MODULE, 'N71676', 'BombGDGameLayer'}, undefined),
+        case ((fun(Target_N71798) -> (erlang:get({Target_N71798, '$class'})):size(Target_N71798) end)(erlang:get({erlang:get({This, 'globals_pGD18506GDNode'}), 'BombCacheGDGameLayerList'})) < 1) of
+            true ->
+            case (array:get(16, erlang:get({erlang:get({This, 'gameGlobals_pGD18506GDNode'}), creationIndex})) =:= 'Integer':'MAX_VALUE'()) of
+                true ->
+                erlang:put({erlang:get({This, 'gameGlobals_pGD18506GDNode'}), creationIndex}, array:set(16, 0, erlang:get({erlang:get({This, 'gameGlobals_pGD18506GDNode'}), creationIndex})));
+                false -> ok
+            end,
+            erlang:put({local, ?MODULE, 'N71676', 'BombGDGameLayer'}, (fun(Target_N72058) -> (erlang:get({Target_N72058, '$class'})):create(Target_N72058, 0, (fun(Target_N72090) -> (erlang:get({Target_N72090, '$class'})):toString(Target_N72090) end)((fun(Target_N72097) -> (erlang:get({Target_N72097, '$class'})):appendint(Target_N72097, trunc(array:get(16, erlang:get({erlang:get({This, 'gameGlobals_pGD18506GDNode'}), creationIndex})))) end)((fun(Target_N72104) -> (erlang:get({Target_N72104, '$class'})):append(Target_N72104, erlang:get({'CommonSeps':getInstance(), 'UNDERSCORE'})) end)((erlang:get({StringBuilder, '$class'})):append(StringBuilder, erlang:get({erlang:get({This, 'globals_pGD18506GDNode'}), 'BOMB_OBJECT_NAME'}))))), GdObject, erlang:get({This, 'scale_pGD18506GDNode'}), erlang:get({This, 'scale_pGD18506GDNode'}), erlang:get(allbinary_java:static_key('GDConditionWithGroupActions', 'NULL_GD_CONDITION_WITH_GROUP_ACTIONS'))) end)(erlang:get({erlang:get({This, 'resources_pGD18506GDNode'}), 'BombGDGameLayerFactory'}))),
+            erlang:put({erlang:get({This, 'gameGlobals_pGD18506GDNode'}), creationIndex}, array:set(16, (array:get(16, erlang:get({erlang:get({This, 'gameGlobals_pGD18506GDNode'}), creationIndex})) + 1), erlang:get({erlang:get({This, 'gameGlobals_pGD18506GDNode'}), creationIndex})));
+            false ->
+            erlang:put({local, ?MODULE, 'N71676', 'BombGDGameLayer'}, (fun(Target_N71853) -> (erlang:get({Target_N71853, '$class'})):removeAt(Target_N71853, 0) end)(erlang:get({erlang:get({This, 'globals_pGD18506GDNode'}), 'BombCacheGDGameLayerList'}))),
+            (fun(Target_N71905) -> (erlang:get({Target_N71905, '$class'})):setGDObject(Target_N71905, GdObject) end)(erlang:get({local, ?MODULE, 'N71676', 'BombGDGameLayer'}))
+        end,
+        AbToGBUtil = 'ABToGBUtil':getInstance(),
+        AllBinaryGameLayerManager = erlang:get({AbToGBUtil, allBinaryGameLayerManager}),
+        erlang:put({erlang:get({This, 'gameGlobals_pGD18506GDNode'}), tempGameLayerArray}, array:set(16, erlang:get({local, ?MODULE, 'N71676', 'BombGDGameLayer'}), erlang:get({erlang:get({This, 'gameGlobals_pGD18506GDNode'}), tempGameLayerArray}))),
+        (fun(Target_N72497) -> (erlang:get({Target_N72497, '$class'})):setAllBinaryGameLayerManager(Target_N72497, AllBinaryGameLayerManager) end)(erlang:get({local, ?MODULE, 'N71676', 'BombGDGameLayer'})),
+        (fun(Target_N72528) -> (erlang:get({Target_N72528, '$class'})):add(Target_N72528, erlang:get({local, ?MODULE, 'N71676', 'BombGDGameLayer'})) end)(erlang:get({erlang:get({This, 'globals_pGD18506GDNode'}), 'BombGDGameLayerList'})),
+        erlang:put({This, 'createdGameLayer_pGD18506GDNode'}, erlang:get({local, ?MODULE, 'N71676', 'BombGDGameLayer'})),
+        false.
+
+% throws Exception
+processMotion(This, MotionGestureEvent, LastMotionGestureInput) ->
+        'GDNode':processMotionStats(This, MotionGestureEvent),
+        (erlang:get({This, '$class'})):process(This).
+
+% throws Exception
+processCreateGD(This, GameLayerArray) when (is_tuple(GameLayerArray) orelse GameLayerArray =:= undefined) ->
+        Invader1GDGameLayer = array:get(4, GameLayerArray),
+        Invader1 = erlang:get({Invader1GDGameLayer, gdObject}),
+        BombGDGameLayerList = erlang:get({erlang:get({This, 'globals_pGD18506GDNode'}), 'BombGDGameLayerList'}),
+        Bomb = (fun(Target_N73036) -> (erlang:get({Target_N73036, '$class'})):get(Target_N73036, (trunc(((fun(Target_N73073) -> (erlang:get({Target_N73073, '$class'})):'BombHeight'(Target_N73073, 0) end)(erlang:get({This, 'imageResources_pGD18506GDNode'}))))), (trunc(((fun(Target_N73119) -> (erlang:get({Target_N73119, '$class'})):'BombHeight'(Target_N73119, 0) end)(erlang:get({This, 'imageResources_pGD18506GDNode'}))))), erlang:get({erlang:get({This, 'globals_pGD18506GDNode'}), 'BOMB_OBJECT_NAME'})) end)(erlang:get({erlang:get({This, 'gdObjectsFactory_pGD18506GDNode'}), 'BombGDObjectFactory'})),
+        (erlang:get({Bomb, '$class'})):set(Bomb, erlang:get({erlang:get({This, 'stringUtil_pGD18506GDNode'}), 'EMPTY_STRING'}), ((erlang:get({Invader1, '$class'})):'X'(Invader1) + (allbinary_java:divide((erlang:get({Invader1, '$class'})):'Width'(Invader1, undefined), 2))), (erlang:get({Invader1, '$class'})):'Y'(Invader1), 6),
+        (erlang:get({This, '$class'})):processCreateWithGDObject(This, Bomb),
+        false;
+processCreateGD(This, Argument1) ->
+    'GDNode':processCreateGD(This, Argument1).
+
+% throws Exception
+processGD(This, GameLayerArray) when (is_tuple(GameLayerArray) orelse GameLayerArray =:= undefined) ->
+        erlang:put({local, ?MODULE, 'N73480', gameLayerArray}, GameLayerArray),
+        begin erlang:erase({'$out_array', 'processGDStats', 1, 1}), erlang:put({'$out_array_taking', 'processGDStats', 1, 1}, true), OutArrayCall_N73491 = 'GDNode':processGDStats(This, erlang:get({local, ?MODULE, 'N73480', gameLayerArray})), erlang:erase({'$out_array_taking', 'processGDStats', 1, 1}), case erlang:erase({'$out_array', 'processGDStats', 1, 1}) of undefined -> ok; OutArray_N73503 -> erlang:put({local, ?MODULE, 'N73480', gameLayerArray}, OutArray_N73503), erlang:put({'$out_array', 'processGD', 1, 1}, OutArray_N73503) end, OutArrayCall_N73491 end,
+        try
+            Invader1GDGameLayer = array:get(4, erlang:get({local, ?MODULE, 'N73480', gameLayerArray})),
+            Invader1 = erlang:get({Invader1GDGameLayer, gdObject}),
+            BombGDGameLayerList = erlang:get({erlang:get({This, 'globals_pGD18506GDNode'}), 'BombGDGameLayerList'}),
+            Bomb = (fun(Target_N73732) -> (erlang:get({Target_N73732, '$class'})):get(Target_N73732, (trunc(((fun(Target_N73769) -> (erlang:get({Target_N73769, '$class'})):'BombHeight'(Target_N73769, 0) end)(erlang:get({This, 'imageResources_pGD18506GDNode'}))))), (trunc(((fun(Target_N73815) -> (erlang:get({Target_N73815, '$class'})):'BombHeight'(Target_N73815, 0) end)(erlang:get({This, 'imageResources_pGD18506GDNode'}))))), erlang:get({erlang:get({This, 'globals_pGD18506GDNode'}), 'BOMB_OBJECT_NAME'})) end)(erlang:get({erlang:get({This, 'gdObjectsFactory_pGD18506GDNode'}), 'BombGDObjectFactory'})),
+            (erlang:get({Bomb, '$class'})):set(Bomb, erlang:get({erlang:get({This, 'stringUtil_pGD18506GDNode'}), 'EMPTY_STRING'}), ((erlang:get({Invader1, '$class'})):'X'(Invader1) + (allbinary_java:divide((erlang:get({Invader1, '$class'})):'Width'(Invader1, undefined), 2))), (erlang:get({Invader1, '$class'})):'Y'(Invader1), 6),
+            (erlang:get({This, '$class'})):processCreateWithGDObject(This, Bomb)
+        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
+            (fun(Target_N74098) -> (erlang:get({Target_N74098, '$class'})):put(Target_N74098, allbinary_java:string_concat([erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION_LABEL'}), erlang:get({This, 'ACTION_AS_STRING_18506_pGD18506GDNode'})]), This, erlang:get({erlang:get({This, commonStrings}), 'PROCESS'}), E) end)(erlang:get({This, logUtil}))
+        end,
+        true;
+processGD(This, Argument1) ->
+    'GDNode':processGD(This, Argument1).
+
+processGDGameLayer(This, GameLayer, X, Y) when is_integer(X), is_integer(Y) ->
+        GdObject = erlang:get({GameLayer, gdObject}),
+        (erlang:get({This, '$class'})):processGDObject(This, GdObject, X, Y);
+processGDGameLayer(This, Argument1, Argument2, Argument3) ->
+    'GDNode':processGDGameLayer(This, Argument1, Argument2, Argument3).
+
+processGDObject(This, GdObject, X, Y) when is_integer(X), is_integer(Y) ->
+        erlang:error({'RuntimeException'});
+processGDObject(This, Argument1, Argument2, Argument3) ->
+    'GDNode':processGDObject(This, Argument1, Argument2, Argument3).
+
+% throws Exception
+processEnd(This) ->
+        'GDNode':processEndStats(This),
+        case (erlang:get({This, 'createdGameLayer_pGD18506GDNode'}) =/= 'CollidableDestroyableDamageableLayer':getNullInstance()) of
+            true ->
+            BombGDGameLayer = erlang:get({This, 'createdGameLayer_pGD18506GDNode'}),
+            (erlang:get({BombGDGameLayer, '$class'})):updateGDObject(BombGDGameLayer, erlang:get({erlang:get({erlang:get({This, 'gdUtil_pGD18506GDNode'}), globalsGameTickTimeDelayHelper}), timeDelta})),
+            AbToGBUtil = 'ABToGBUtil':getInstance(),
+            AllBinaryGameLayerManager = erlang:get({AbToGBUtil, allBinaryGameLayerManager}),
+            (erlang:get({AllBinaryGameLayerManager, '$class'})):insert(AllBinaryGameLayerManager, BombGDGameLayer);
+            false ->
+            ok
+        end.
+
+

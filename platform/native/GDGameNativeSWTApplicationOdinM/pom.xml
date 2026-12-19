@@ -91,6 +91,12 @@
                     <argument>${project.basedir}/desktop-sources.txt</argument><argument>${app}/odin/lib</argument>
                     <argument>${converter}/src/main/java/org/allbinary/converter/odin/JavaAsXmlToOdin.xsl</argument><argument>${app}/odin/xml</argument>
                   </arguments></configuration></execution>
+                <execution><id>check-odin-test-audio</id><phase>package</phase><goals><goal>exec</goal></goals>
+                  <configuration><executable>${java.home}/bin/java</executable><arguments>
+                    <argument>${odin.tools}/../gdevelop/OdinSilentDesktop.java</argument>
+                    <argument>${desktop.muted}</argument><argument>${app}</argument>
+                  </arguments></configuration>
+                </execution>
                 <execution><id>generate-odin-program</id><phase>package</phase><goals><goal>exec</goal></goals>
                   <configuration><executable>${java.home}/bin/java</executable><arguments><argument>-Xmx3g</argument>
                     <argument>${converter}/src/main/java/org/allbinary/converter/odin/OdinProgramGenerator.java</argument><argument>${app}/odin/lib</argument><argument>${app}/odin/program</argument><argument>NativeBareMain</argument><argument>--compact-filenames</argument>

@@ -1,3 +1,4 @@
+worklua/j2me/GDGameDesktopCompatibilityLuaM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEWithSWTLuaM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryLuaM/src/main/java
 GDGamesP/platform/j2se/GDGamePCClientInfoJavaLibraryLuaM/src/main/java
