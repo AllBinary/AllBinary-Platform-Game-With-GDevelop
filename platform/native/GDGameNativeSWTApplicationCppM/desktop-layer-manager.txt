@@ -1,0 +1,5 @@
+j2me/media/graphics/layer/AllBinaryLayerJavaLibraryM/src/main/java/org/allbinary/layer/LayerManager.xml
+j2me/media/graphics/layer/CollisionLayerJavaLibraryM/src/main/java/org/allbinary/ai/OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer.xml
+j2me/media/graphics/layer/CollisionLayerJavaLibraryM/src/main/java/org/allbinary/game/input/OptimizedGameInputLayerProcessorForCollidableLayer.xml
+j2me/media/graphics/layer/CollisionLayerJavaLibraryM/src/main/java/org/allbinary/game/collision/OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.xml
+j2me/games/TickableJavaLibraryM/src/main/java/org/allbinary/game/tick/OptimizedTickableLayerProcessor.xml

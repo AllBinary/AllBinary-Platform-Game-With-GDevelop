@@ -13,6 +13,8 @@
  */
 package org.allbinary.gdevelop.loader;
 
+import java.nio.file.Path;
+import java.nio.file.Files;
 import junit.framework.TestCase;
 
 import org.allbinary.logic.NullUtil;
@@ -182,6 +184,27 @@ public class GDLanguagePathsTest extends TestCase {
             paths.getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\GDGameMIDlet.java"));
     }
 
+    public void testCppDesktopPairs() throws Exception {
+        final GDPaths paths = this.create(this.gdLanguageFactory.CPP);
+        assertTrue(paths.isDesktopOnly());
+        assertEquals("GDLayoutCpp.xsl", paths.getXslPath("GDLayout.xsl"));
+        final Path folder = Files.createTempDirectory("gd-cpp-pair");
+        final Path source = folder.resolve("Game.cpp");
+        final Path header = folder.resolve("Game.h");
+        paths.writeGeneratedFile(source.toString(), "class Game {};\n" + GDPaths.C_SOURCE_MARKER + "\n#include \"Game.h\"");
+        assertEquals("class Game {};", Files.readString(header).trim());
+        assertEquals("#include \"Game.h\"", Files.readString(source).trim());
+        for (final String invalid : new String[]{"incomplete", "header" + GDPaths.C_SOURCE_MARKER, "a" + GDPaths.C_SOURCE_MARKER + "b" + GDPaths.C_SOURCE_MARKER + "c"}) {
+            try {
+                paths.writeGeneratedFile(source.toString(), invalid);
+                fail("Invalid pair was accepted");
+            } catch (final IllegalArgumentException expected) {
+                assertEquals("class Game {};", Files.readString(header).trim());
+                assertEquals("#include \"Game.h\"", Files.readString(source).trim());
+            }
+        }
+    }
+
     public void testC23Paths() {
         final GDPaths paths = this.create(this.gdLanguageFactory.C);
         assertTrue(paths.isDesktopOnly());
@@ -257,6 +280,7 @@ public class GDLanguagePathsTest extends TestCase {
         assertSame(this.gdLanguageFactory.GRAIN, this.gdLanguageFactory.get("Grain"));
         assertSame(this.gdLanguageFactory.ELM, this.gdLanguageFactory.get("Elm"));
         assertSame(this.gdLanguageFactory.ELM, this.gdLanguageFactory.get("42"));
+        assertSame(this.gdLanguageFactory.CLOJURE, this.gdLanguageFactory.get("clj"));
         assertEquals("..\\GDGameBaseJavaLibrarySwiftM\\src\\main\\java\\org\\allbinary\\game\\GDGameMIDlet.swift",
             this.create(this.gdLanguageFactory.SWIFT).getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\GDGameMIDlet.java"));
     }

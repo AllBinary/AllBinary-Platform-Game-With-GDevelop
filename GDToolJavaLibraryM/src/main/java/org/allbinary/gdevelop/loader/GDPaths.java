@@ -273,7 +273,7 @@ public class GDPaths {
 
     public boolean isDesktopOnly() {
         final GDLanguageFactory factory = GDLanguageFactory.getInstance();
-        return this.language == factory.CSHARP || this.language == factory.C || this.language == factory.ANGELSCRIPT || this.language == factory.DART || this.language == factory.SCALA || this.language == factory.D || this.language == factory.JULIA
+        return this.language == factory.CSHARP || this.language == factory.C || this.language == factory.CPP || this.language == factory.ANGELSCRIPT || this.language == factory.DART || this.language == factory.SCALA || this.language == factory.GROOVY || this.language == factory.CLOJURE || this.language == factory.D || this.language == factory.JULIA
             || this.language == factory.ERLANG || this.language == factory.FSHARP || this.language == factory.GDSCRIPT
             || this.language == factory.ODIN || this.language == factory.LUA || this.language == factory.LUAU || this.language == factory.WREN
             || this.language == factory.ZIG || this.language == factory.HASKELL || this.language == factory.JANET;
@@ -319,16 +319,16 @@ public class GDPaths {
             writeModules(path, result, writer, true);
             return;
         }
-        if (this.language != GDLanguageFactory.getInstance().C || !path.endsWith(this.outputExtensionArray[0])) {
+        if ((this.language != GDLanguageFactory.getInstance().C && this.language != GDLanguageFactory.getInstance().CPP) || !path.endsWith(this.outputExtensionArray[0])) {
             writer.overwrite(path, result);
             return;
         }
-        final int split = result.indexOf(C_SOURCE_MARKER);
-        if (split < 0 || split != result.lastIndexOf(C_SOURCE_MARKER)) {
+        final int split = result.indexOf(GDPaths.C_SOURCE_MARKER);
+        if (split < 0 || split != result.lastIndexOf(GDPaths.C_SOURCE_MARKER)) {
             throw new IllegalArgumentException("Expected one C header/source separator for " + path);
         }
         final String header = result.substring(0, split).trim();
-        final String source = result.substring(split + C_SOURCE_MARKER.length()).trim();
+        final String source = result.substring(split + GDPaths.C_SOURCE_MARKER.length()).trim();
         if (header.isEmpty() || source.isEmpty()) {
             throw new IllegalArgumentException("Empty C header or implementation for " + path);
         }

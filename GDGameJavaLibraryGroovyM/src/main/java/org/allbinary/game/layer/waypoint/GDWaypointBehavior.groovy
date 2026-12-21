@@ -1,0 +1,342 @@
+/* Generated Code Do Not Modify */
+package org.allbinary.game.layer.waypoint;
+
+import org.allbinary.game.input.form.PrimaryWaypointHelper;
+import org.allbinary.game.layer.PathFindingLayerInterface;
+import org.allbinary.game.layer.RTSLayerEvent;
+import org.allbinary.game.layer.SensorAction;
+import org.allbinary.game.layer.SensorActionFactory;
+import org.allbinary.game.layer.WaypointBehaviorBase;
+import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
+import org.allbinary.game.layer.unit.UnitWaypointStrings;
+import org.allbinary.game.layer.waypoint.event.WaypointEventListenerInterface;
+import org.allbinary.graphics.color.BasicColorFactory;
+import org.allbinary.layer.AllBinaryLayer;
+import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.communication.log.ForcedLogUtil;
+import org.allbinary.logic.string.StringMaker;
+import org.allbinary.logic.string.StringUtil;
+import org.allbinary.logic.util.event.AllBinaryEventObject;
+import org.allbinary.logic.util.event.EventStrings;
+import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory;
+import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
+import org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory;
+import org.allbinary.time.TimeDelayHelper;
+import org.allbinary.util.BasicArrayList;
+import org.allbinary.util.BasicArrayListD;
+import org.allbinary.util.BasicArrayListUtil;
+import org.allbinary.util.ImmutableBasicArrayList;
+
+@groovy.transform.CompileStatic
+public class GDWaypointBehavior extends WaypointBehaviorBase implements WaypointEventListenerInterface {
+    protected static final BasicArrayList DEFAULT = new ImmutableBasicArrayList('DefaultAndImmutable', 0);
+
+    protected final LogUtil logUtil = LogUtil.getInstance();
+
+    private final UnitWaypointStrings unitWaypointStrings = UnitWaypointStrings.getInstance();
+
+    private int longWeaponRange = 0;
+
+    private SensorAction sensorAction = SensorActionFactory.getInstance().@ATTACK;
+
+    private final TimeDelayHelper completeTimeDelayHelper;
+
+    protected GeographicMapCellHistory currentGeographicMapCellHistoryP;
+
+    private GeographicMapCellPosition lastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+
+    private GeographicMapCellPosition currentPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+
+    private final CollidableDestroyableDamageableLayer FAKE_WAYPOINT_LAYER;
+
+    protected final BasicArrayList targetListP;
+
+    private boolean moving = false;
+
+    private boolean movingFromStopped = false;
+
+    protected BasicArrayList waypointPathsListP = BasicArrayListUtil.getInstance().getImmutableInstance();
+
+    private final BasicArrayList possibleTargetList;
+
+    private int currentTargetDistance = Integer.MAX_VALUE;
+
+    protected CollidableDestroyableDamageableLayer currentTargetLayerInterfaceP = CollidableDestroyableDamageableLayer.getNullInstance();
+
+    protected GeographicMapCellPosition currentTargetGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+
+    private boolean trackingWaypoint;
+
+    protected final PathFindingLayerInterface associatedAdvancedRTSGameLayer;
+
+    protected GDWaypointBehavior(final PathFindingLayerInterface associatedAdvancedRTSGameLayer, final CollidableDestroyableDamageableLayer fakeWaypoint) throws Exception {
+        this.@associatedAdvancedRTSGameLayer = associatedAdvancedRTSGameLayer;
+        this.@completeTimeDelayHelper = new TimeDelayHelper(30000);
+        this.@targetListP = new BasicArrayListD();
+        this.@possibleTargetList = new BasicArrayListD();
+        this.setWaypointPathsList(GDWaypointBehavior.DEFAULT);
+        this.@currentGeographicMapCellHistoryP = new GeographicMapCellHistory();
+        this.@FAKE_WAYPOINT_LAYER = fakeWaypoint;
+    }
+
+    protected void initRange(final int weaponRange) {
+        this.@longWeaponRange = Math.divideExact(weaponRange, 2);
+    }
+
+    @Override
+    public void onEvent(final AllBinaryEventObject eventObject) {
+        ForcedLogUtil.log(EventStrings.getInstance().@PERFORMANCE_MESSAGE, this);
+    }
+
+    @Override
+    public void onWaypointEvent(final RTSLayerEvent event) throws Exception {
+        //logUtil.put("", this, "onWaypointEvent");
+        final PathFindingLayerInterface advancedRTSGameLayer = ((PathFindingLayerInterface) event.getRtsLayer());
+        this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().onWaypointEvent(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer);
+        // advancedRTSGameLayer.getParentLayer() == null for buildings
+        if (this.associatedAdvancedRTSGameLayer.isSelected()) {
+            this.addWaypointFromUser(advancedRTSGameLayer);
+        } else if (advancedRTSGameLayer.shouldAddWaypointFromBuilding()) {
+            this.addWaypointFromBuilding(advancedRTSGameLayer);
+        }
+    }
+
+    protected void addWaypointFromUser(final PathFindingLayerInterface advancedRTSGameLayer) throws Exception {
+    }
+
+    private void addWaypointFromBuilding(final PathFindingLayerInterface advancedRTSGameLayer) throws Exception {
+        if (advancedRTSGameLayer === PrimaryWaypointHelper.getInstance().getWaypointLayer() || advancedRTSGameLayer.getParentLayer() == this.associatedAdvancedRTSGameLayer.getParentLayer()) {
+            if (!this.targetListP.contains(advancedRTSGameLayer)) {
+                this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().addWaypointFromBuilding(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer);
+                if (advancedRTSGameLayer.isDestroyed()) {
+                    throw new Exception('Trying to add a dead: ' + advancedRTSGameLayer);
+                }
+                this.targetListP.add(advancedRTSGameLayer);
+                this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().addWaypointFromBuildingList(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer, this.targetListP);
+            }
+        }
+    }
+
+    @Override
+    public boolean isWaypointListEmptyOrOnlyTargets() {
+        return false;
+    }
+
+    public boolean insertWaypoint(final int index, final CollidableDestroyableDamageableLayer rtsLayer) throws Exception {
+        if (this.canInsertWaypoint(index, rtsLayer)) {
+            this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().insertWaypoint(this.associatedAdvancedRTSGameLayer, index, rtsLayer, this.getName());
+            if (rtsLayer.isDestroyed()) {
+                throw new Exception('Trying to add a dead: ' + rtsLayer);
+            }
+            this.targetListP.addAt(index, rtsLayer);
+            this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().insertWaypointList(this.associatedAdvancedRTSGameLayer, index, rtsLayer, this.getName(), this.targetListP);
+            return true;
+        }
+        return false;
+    }
+
+    protected void move() {
+        if (this.isMoving()) {
+            this.setMovingFromStopped(false);
+        } else {
+            this.setMovingFromStopped(true);
+        }
+        this.setMoving(false);
+    }
+
+    protected void setRandomGeographicMapCellHistory(final BasicArrayList pathsList) throws Exception {
+        if (pathsList === BasicArrayListUtil.getInstance().getImmutableInstance()) {
+            this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().setRandomGeographicMapCellHistory(this.associatedAdvancedRTSGameLayer);
+            return;
+        }
+        final int size = pathsList.size();
+        this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().setRandomGeographicMapCellHistoryList(this.associatedAdvancedRTSGameLayer, pathsList);
+        if (size > 0) {
+            final BasicArrayList geographicMapCellPositionBasicArrayList = ((BasicArrayList) BasicArrayListUtil.getInstance().getRandom(pathsList));
+            this.setGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList);
+        }
+    }
+
+    protected void setGeographicMapCellHistoryPath(final BasicArrayList geographicMapCellPositionBasicArrayList) throws Exception {
+        this.@lastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        if (this.associatedAdvancedRTSGameLayer.isShowMoreCaptionStates()) {
+            this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings.@PATHING, BasicColorFactory.getInstance().@GREEN);
+        }
+        this.currentGeographicMapCellHistoryP.init();
+        //System.out.println("geographicMapCellPositionBasicArrayList: " + geographicMapCellPositionBasicArrayList.size());
+        this.associatedAdvancedRTSGameLayer.init(this.currentGeographicMapCellHistoryP, geographicMapCellPositionBasicArrayList);
+        this.setTrackingWaypoint(true);
+        this.getCompleteTimeDelayHelper().setStartTimeTNT();
+    }
+
+    protected boolean canInsertWaypoint(final int index, final CollidableDestroyableDamageableLayer rtsLayer) {
+        if (this.targetListP.size() > 4) {
+        } else if (this.targetListP.contains(rtsLayer)) {
+        } else {
+            return true;
+        }
+        return false;
+    }
+
+    public void addBuildingChase(final AllBinaryLayer allbinaryLayer, final GeographicMapCellPosition cellPosition) throws Exception {
+    }
+
+    protected void moveAwayFromBuilding(final PathFindingLayerInterface buildingLayer) throws Exception {
+        final GeographicMapCellPosition geographicMapCellPosition = this.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition();
+        if (geographicMapCellPosition === SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+            return;
+        }
+        final BasicArrayList list = buildingLayer.getGeographicMapCellPositionArea().getOccupyingGeographicMapCellPositionList();
+        if (list.contains(geographicMapCellPosition)) {
+            if (this.insertWaypoint(0, this.FAKE_WAYPOINT_LAYER)) {
+                this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().moveAwayFromBuilding(this.associatedAdvancedRTSGameLayer);
+                this.setCurrentTargetLayerInterface(((CollidableDestroyableDamageableLayer) this.FAKE_WAYPOINT_LAYER));
+                final BasicArrayList pathsList = buildingLayer.getMoveOutOfBuildAreaPath(geographicMapCellPosition);
+                // {
+                this.associatedAdvancedRTSGameLayer.setClosestGeographicMapCellHistory(pathsList);
+            }
+        }
+    }
+
+    private final TimeDelayHelper repeatedToLong = new TimeDelayHelper(22000);
+
+    @Override
+    public boolean needToMove() {
+        this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().needToMove(this.associatedAdvancedRTSGameLayer, this);
+        if (this.isTrackingWaypoint() || this.sensorAction === SensorActionFactory.getInstance().@EVADE || (this.currentTargetLayerInterfaceP !== CollidableDestroyableDamageableLayer.getNullInstance() && this.getCurrentTargetDistance() >= this.longWeaponRange + this.currentTargetLayerInterfaceP.getHalfHeight())) {
+            this.repeatedToLong.setStartTimeTNT();
+            return true;
+        }
+        if (this.repeatedToLong.isTimeTNT()) {
+            final String message = 'Repeating too long: ' + this.getMovementLogicAsString();
+            ForcedLogUtil.log(message, this.associatedAdvancedRTSGameLayer);
+        }
+        return false;
+    }
+
+    @Override
+    public String getMovementLogicAsString() {
+        final StringMaker stringBuffer = new StringMaker();
+        stringBuffer.append('isTrackingWaypoint: ');
+        stringBuffer.appendboolean(this.isTrackingWaypoint());
+        stringBuffer.append(' sensorAction: ');
+        stringBuffer.append(this.sensorAction.@name);
+        stringBuffer.append(' getCurrentTargetLayerInterface: ');
+        stringBuffer.append(StringUtil.getInstance().toString(this.currentTargetLayerInterfaceP));
+        if (this.currentTargetLayerInterfaceP !== CollidableDestroyableDamageableLayer.getNullInstance()) {
+            stringBuffer.append(' Target Range: ');
+            stringBuffer.appendint(this.getCurrentTargetDistance());
+            stringBuffer.append(' >= ');
+            stringBuffer.appendint(this.longWeaponRange + this.currentTargetLayerInterfaceP.getHalfHeight());
+        }
+        return stringBuffer.toString();
+    }
+
+    public boolean isMovingFromStopped() {
+        return this.movingFromStopped;
+    }
+
+    /**      * @param movingFromStopped the movingFromStopped to set      */
+    protected void setMovingFromStopped(boolean movingFromStopped) {
+        this.@movingFromStopped = movingFromStopped;
+    }
+
+    @Override
+    public void setWaypointPathsList(BasicArrayList waypointPathsList) {
+        this.@waypointPathsListP = waypointPathsList;
+    }
+
+    @Override
+    public BasicArrayList getWaypointPathsList() {
+        return this.waypointPathsListP;
+    }
+
+    /**      * @return the moving      */
+    protected boolean isMoving() {
+        return this.moving;
+    }
+
+    /**      * @param moving the moving to set      */
+    protected void setMoving(boolean moving) {
+        this.@moving = moving;
+    }
+
+    /**      * @return the trackingWaypoint      */
+    @Override
+    public boolean isTrackingWaypoint() {
+        return this.trackingWaypoint;
+    }
+
+    protected BasicArrayList getPossibleTargetList() {
+        return this.possibleTargetList;
+    }
+
+    protected void setLastPathGeographicMapCellPosition(GeographicMapCellPosition lastPathGeographicMapCellPosition) {
+        this.@lastPathGeographicMapCellPosition = lastPathGeographicMapCellPosition;
+    }
+
+    protected GeographicMapCellPosition getLastPathGeographicMapCellPosition() {
+        return this.lastPathGeographicMapCellPosition;
+    }
+
+    protected void setCurrentPathGeographicMapCellPosition(final GeographicMapCellPosition currentPathGeographicMapCellPosition) {
+        this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().setCurrentPathGeographicMapCellPosition(this.associatedAdvancedRTSGameLayer, this.currentPathGeographicMapCellPosition, currentPathGeographicMapCellPosition);
+        this.@currentPathGeographicMapCellPosition = currentPathGeographicMapCellPosition;
+    }
+
+    @Override
+    public GeographicMapCellPosition getCurrentPathGeographicMapCellPosition() {
+        return this.currentPathGeographicMapCellPosition;
+    }
+
+    protected void setSensorAction(SensorAction sensorAction) {
+        this.@sensorAction = sensorAction;
+    }
+
+    protected SensorAction getSensorAction() {
+        return this.sensorAction;
+    }
+
+    /**      * @return the waypointList      */
+    protected BasicArrayList getTargetList() {
+        return this.targetListP;
+    }
+
+    protected void setCurrentTargetLayerInterface(CollidableDestroyableDamageableLayer currentTargetLayerInterface) throws Exception {
+        this.@currentTargetLayerInterfaceP = currentTargetLayerInterface;
+        if (this.currentTargetLayerInterfaceP !== CollidableDestroyableDamageableLayer.getNullInstance()) {
+            this.@currentTargetGeographicMapCellPosition = (((PathFindingLayerInterface) this.currentTargetLayerInterfaceP)).getCurrentGeographicMapCellPosition();
+        } else {
+            this.@currentTargetGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        }
+    }
+
+    @Override
+    public CollidableDestroyableDamageableLayer getCurrentTargetLayerInterface() {
+        return this.currentTargetLayerInterfaceP;
+    }
+
+    protected void setCurrentTargetDistance(int currentTargetDistance) {
+        this.@currentTargetDistance = currentTargetDistance;
+    }
+
+    protected int getCurrentTargetDistance() {
+        return this.currentTargetDistance;
+    }
+
+    protected TimeDelayHelper getCompleteTimeDelayHelper() {
+        return this.completeTimeDelayHelper;
+    }
+
+    @Override
+    public GeographicMapCellHistory getCurrentGeographicMapCellHistory() {
+        return this.currentGeographicMapCellHistoryP;
+    }
+
+    protected void setTrackingWaypoint(boolean trackingWaypoint) {
+        this.@trackingWaypoint = trackingWaypoint;
+    }
+
+}
+
+

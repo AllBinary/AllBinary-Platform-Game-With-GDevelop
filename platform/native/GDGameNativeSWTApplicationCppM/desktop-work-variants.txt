@@ -1,0 +1,17 @@
+j2me/media/graphics/effects/snow/SnowJavaLibraryM/src/main/java/org/allbinary/game/snow/SnowFactory.xml
+j2me/media/graphics/effects/snow/SnowJavaLibraryM/src/main/java/org/allbinary/game/snow/configuration/SnowGameConfigurationCentral.xml
+j2me/games/arcade/platformer/PlatformerGameBehaviorJavaLibraryM/src/main/java/org/allbinary/game/behavior/platformer/CharacterFrictionProperties.xml
+j2me/games/arcade/platformer/PlatformerGameBehaviorJavaLibraryM/src/main/java/org/allbinary/game/behavior/platformer/GeographicMapPlatformGameLayerBehavior.xml
+j2me/games/arcade/platformer/PlatformerGameBehaviorJavaLibraryM/src/main/java/org/allbinary/game/behavior/platformer/InitialJumpBehavior.xml
+j2me/games/arcade/platformer/PlatformerGameBehaviorJavaLibraryM/src/main/java/org/allbinary/game/behavior/platformer/NonPlayerPlatformCharacterBehavior.xml
+j2me/games/arcade/platformer/PlatformerGameBehaviorJavaLibraryM/src/main/java/org/allbinary/game/behavior/platformer/PlatformCharacterBehavior.xml
+j2me/games/arcade/platformer/PlatformerGameBehaviorJavaLibraryM/src/main/java/org/allbinary/game/behavior/platformer/PlatformCharacterInterface.xml
+j2me/games/arcade/platformer/PlatformerGameBehaviorJavaLibraryM/src/main/java/org/allbinary/game/behavior/platformer/PlatformGameLayerBehavior.xml
+j2me/games/arcade/platformer/PlatformerGameBehaviorJavaLibraryM/src/main/java/org/allbinary/game/behavior/platformer/PlayerPlatformCharacterBehavior.xml
+j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryM/src/main/java/org/allbinary/game/layer/AllBinaryAdjustedQuarterRotationSpriteToRotationAnimation.xml
+j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryM/src/main/java/org/allbinary/game/layer/AllBinaryQuarterRotationSpriteToRotationAnimation.xml
+j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryM/src/main/java/org/allbinary/game/layer/AllBinaryQuarterRotationSpriteToRotationAnimationFactory.xml
+j2me/media/graphics/effects/snow/SnowJavaLibraryM/src/main/java/org/allbinary/game/snow/configuration/SnowGameConfiguration.xml
+j2me/media/graphics/effects/snow/SnowJavaLibraryM/src/main/java/org/allbinary/game/snow/configuration/SnowGameFeature.xml
+j2me/media/graphics/effects/snow/SnowJavaLibraryM/src/main/java/org/allbinary/game/snow/Snow.xml
+j2me/media/graphics/effects/snow/SnowJavaLibraryM/src/main/java/org/allbinary/game/snow/SnowPaintable.xml

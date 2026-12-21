@@ -1,0 +1,104 @@
+/*  * AllBinary Open License Version 1  * Copyright (c) 2022 AllBinary  *   * By agreeing to this license you and any business entity you represent are  * legally bound to the AllBinary Open License Version 1 legal agreement.  *   * You may obtain the AllBinary Open License Version 1 legal agreement from  * AllBinary or the root directory of AllBinary's AllBinary Platform repository.  *   * Created By: Travis Berthelot  *   */
+/* Generated Code Do Not Modify */
+package org.allbinary.game.layer;
+
+import javax.microedition.lcdui.Graphics;
+import org.allbinary.animation.Animation;
+import org.allbinary.animation.vector.ARectangleFilledAnimation;
+import org.allbinary.graphics.color.BasicColor;
+import org.allbinary.graphics.color.BasicColorFactory;
+import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.util.BasicArrayList;
+import org.allbinary.util.BasicArrayListD;
+import org.allbinary.util.CircularIndexUtil;
+
+/**  *  * @author User  */
+@groovy.transform.CompileStatic
+public class GDPrimitiveDrawing extends Animation {
+    protected final LogUtil logUtil = LogUtil.getInstance();
+
+    public final BasicArrayList[] animationListArray = new BasicArrayList[] {new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD()};
+
+    private final CircularIndexUtil circularIndexUtil = CircularIndexUtil.createInstance(this.animationListArray.length);
+
+    public final BasicArrayList colorAnimationInUseList = new BasicArrayListD();
+
+    public final BasicArrayList colorAnimationCacheList = new BasicArrayListD();
+
+    public final BasicArrayList aRetangleFilledAnimationInUseList = new BasicArrayListD();
+
+    public final BasicArrayList aRetangleFilledAnimationCacheList = new BasicArrayListD();
+
+    public BasicArrayList animationList = this.animationListArray[this.animationListArray.length - 1];
+
+    @Override
+    public void nextFrame() {
+        this.@animationList = this.animationListArray[this.circularIndexUtil.getIndex()];
+        this.circularIndexUtil.next();
+        //logUtil.put("nextFrame: " + this.animationListArray[this.circularIndexUtil.getIndex()].size(), this, commonStrings.PROCESS);
+        this.animationListArray[this.circularIndexUtil.getIndex()].clear();
+        this.colorAnimationCacheList.addAllList(this.colorAnimationInUseList);
+        this.colorAnimationInUseList.clear();
+        this.aRetangleFilledAnimationCacheList.addAllList(this.aRetangleFilledAnimationInUseList);
+        this.aRetangleFilledAnimationInUseList.clear();
+    }
+
+    public void addFillColor(final BasicColor basicColor) {
+        if (this.colorAnimationCacheList.size() == 0) {
+            final Animation colorAnimation = new Animation();
+            colorAnimation.setBasicColorP(basicColor);
+            this.animationListArray[this.circularIndexUtil.getIndex()].add(colorAnimation);
+            this.colorAnimationInUseList.add(colorAnimation);
+        } else {
+            final Animation colorAnimation = ((Animation) this.colorAnimationCacheList.removeAt(this.colorAnimationCacheList.size() - 1));
+            colorAnimation.setBasicColorP(basicColor);
+            this.animationListArray[this.circularIndexUtil.getIndex()].add(colorAnimation);
+            this.colorAnimationInUseList.add(colorAnimation);
+        }
+    }
+
+    public void addFillRectangle(final int x, final int y, final int x2, final int y2) {
+        if (this.aRetangleFilledAnimationCacheList.size() == 0) {
+            final ARectangleFilledAnimation rectangleFilledAnimation = new ARectangleFilledAnimation();
+            rectangleFilledAnimation.@x = x;
+            rectangleFilledAnimation.@y = y;
+            rectangleFilledAnimation.setWidth(x2 - x);
+            rectangleFilledAnimation.setHeight(y2 - y);
+            this.animationListArray[this.circularIndexUtil.getIndex()].add(rectangleFilledAnimation);
+            this.aRetangleFilledAnimationInUseList.add(rectangleFilledAnimation);
+        } else {
+            final ARectangleFilledAnimation rectangleFilledAnimation = ((ARectangleFilledAnimation) this.aRetangleFilledAnimationCacheList.removeAt(this.aRetangleFilledAnimationCacheList.size() - 1));
+            rectangleFilledAnimation.@x = x;
+            rectangleFilledAnimation.@y = y;
+            rectangleFilledAnimation.setWidth(x2 - x);
+            rectangleFilledAnimation.setHeight(y2 - y);
+            this.animationListArray[this.circularIndexUtil.getIndex()].add(rectangleFilledAnimation);
+            this.aRetangleFilledAnimationInUseList.add(rectangleFilledAnimation);
+        }
+    }
+
+    //    private int lastSize;
+    @Override
+    public void paintXY(final Graphics graphics, final int x, final int y) {
+        final BasicArrayList animationList = this.animationList;
+        final int size = animationList.size();
+        //        }
+        for (int index = 0; index < size; index++) {
+            (((Animation) animationList.get(index))).paintXY(graphics, x, y);
+        }
+    }
+
+    @Override
+    public void paintThreedXYZ(final Graphics graphics, final int x, final int y, final int z) {
+        final BasicArrayList animationList = this.animationList;
+        final int size = animationList.size();
+        Animation animation;
+        for (int index = 0; index < size; index++) {
+            animation = ((Animation) animationList.get(index));
+            animation.paintThreedXYZ(graphics, x, y, z);
+        }
+    }
+
+}
+
+

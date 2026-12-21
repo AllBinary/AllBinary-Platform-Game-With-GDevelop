@@ -1,0 +1,303 @@
+/* * AllBinary Open License Version 1 * Copyright (c) 2011 AllBinary *  * By agreeing to this license you and any business entity you represent are * legally bound to the AllBinary Open License Version 1 legal agreement. *  * You may obtain the AllBinary Open License Version 1 legal agreement from * AllBinary or the root directory of AllBinary's AllBinary Platform repository. *  * Created By: Travis Berthelot *   */
+/* Generated Code Do Not Modify */
+package org.allbinary.game.layout;
+
+import javax.microedition.lcdui.Graphics;
+import org.allbinary.AndroidUtil;
+import org.allbinary.game.configuration.feature.Features;
+import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.behavior.GDBehavior;
+import org.allbinary.game.layer.behavior.GDBehaviorUtil;
+import org.allbinary.graphics.GPoint;
+import org.allbinary.graphics.GraphicsStrings;
+import org.allbinary.graphics.color.BasicColor;
+import org.allbinary.graphics.color.BasicColorFactory;
+import org.allbinary.graphics.opengles.OpenGLFeatureFactory;
+import org.allbinary.string.CommonSeps;
+import org.allbinary.logic.communication.log.LogUtil;
+import org.allbinary.logic.string.StringMaker;
+import org.allbinary.logic.string.StringUtil;
+import org.allbinary.math.NoDecimalTrigTable;
+import org.allbinary.math.PositionStrings;
+import org.allbinary.string.CommonLabels;
+
+/**  *  * @author User  */
+@groovy.transform.CompileStatic
+public class GDObject {
+    protected final LogUtil logUtil = LogUtil.getInstance();
+
+    private final NoDecimalTrigTable noDecimalTrigTable = NoDecimalTrigTable.getInstance();
+
+    public GDInitialVariables initialVariables = GDInitialVariables.getInstance();
+
+    //public boolean debug = false;
+    public final String name;
+
+    public final String type;
+
+    public final GDBehavior[] behaviorArray = new GDBehavior[GDBehaviorUtil.getInstance().@MAX];
+
+    //BEHAVIOR_MAX
+    public final boolean[] isBehaviorEnabledArray = new boolean[10];
+
+    //BEHAVIOR_MAX
+    public final boolean[] hasBehaviorArray = new boolean[10];
+
+    private final BaseOffsetBehavior offsetBehavior;
+
+    public int xP;
+
+    public int yP;
+
+    public int zOrder;
+
+    public float rotationP;
+
+    public float rotationZP;
+
+    public short angleP;
+
+    public int movement_angle;
+
+    public float scaleX = 1.0f;
+
+    public float scaleY = 1.0f;
+
+    public float initScaleX = 1.0f;
+
+    public float initScaleY = 1.0f;
+
+    public float customScale = 1.0f;
+
+    public int animation;
+
+    public float timeScale = 1.0f;
+
+    public float opacity = 255;
+
+    public BasicColor basicColor = BasicColorFactory.getInstance().@NULL_COLOR;
+
+    //    public int canvasHeight;
+    public int widthAtInitialScale;
+
+    public int heightAtInitialScale;
+
+    public int width;
+
+    public int height;
+
+    private int halfWidth;
+
+    private int halfHeight;
+
+    public boolean updateSinceSetAngle;
+
+    public int forceAngle = 0;
+
+    public GDObject(final int width, final int height, final String name, final String type) {
+        this.@name = name;
+        this.@type = type;
+        this.updateSize(width, height);
+        final Features features = Features.getInstance();
+        final OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
+        if (features.isFeature(openGLFeatureFactory.@OPENGL_2D_AND_3D) || features.isFeature(openGLFeatureFactory.@OPENGL_3D)) {
+            this.@offsetBehavior = BaseOffsetBehavior.getInstance();
+        } else {
+            this.@offsetBehavior = OffsetBehavior.getInstance();
+        }
+    }
+
+    public void set(final String unknown, final int x, final int y, final int zOrder) {
+        this.@xP = x;
+        this.@yP = y;
+        this.@zOrder = zOrder;
+    }
+
+    public void updateScale(final float scaleX, final float scaleY) {
+        this.@initScaleX = scaleX;
+        this.@initScaleY = scaleY;
+        this.updateSize(((int) (((float) (this.width * scaleX)))), ((int) (((float) (this.height * scaleY)))));
+    }
+
+    public void updateSize(final int width, final int height) {
+        this.@width = width;
+        this.@height = height;
+        this.@halfWidth = Math.divideExact(width, 2);
+        this.@halfHeight = Math.divideExact(height, 2);
+    }
+
+    public int ForceAngle() {
+        return this.forceAngle;
+    }
+
+    public String getAnimationFromIndex(final int index) {
+        return StringUtil.getInstance().@EMPTY_STRING;
+    }
+
+    public String getAnimation(final String animationName) {
+        throw new RuntimeException();
+    }
+
+    public boolean setAnimation(final String animationName) {
+        return false;
+    }
+
+    public int Width(final Graphics graphicsCanBeNull) {
+        //return canvasWidth;
+        return this.width;
+    }
+
+    public int Height(final Graphics graphicsCanBeNull) {
+        //return canvasHeight;
+        return this.height;
+    }
+
+    public void setX(final double x) {
+        this.setX(((int) x));
+    }
+
+    //private static final String MAP = "Map";
+    public void setX(final int x) {
+        //        } else {
+        this.@xP = x;
+    }
+
+    public void setY(final double y) {
+        this.setY(((int) y));
+    }
+
+    public void setY(final int y) {
+        //        } else {
+        this.@yP = y;
+    }
+
+    public int X() {
+        return this.xP;
+    }
+
+    public int Y() {
+        return this.yP;
+    }
+
+    public int X2() {
+        return this.xP + this.width;
+    }
+
+    public int Y2() {
+        return this.yP + this.height;
+    }
+
+    private final float offsetX = GDConfig.getInstance().getInverseScale();
+
+    private final float offsetY = 1.00f;
+
+    //private final StringMaker stringBuilder = new StringMaker();
+    public int PointX(final GPoint point) {
+        int adjustedAngle = this.angleP;
+        while (adjustedAngle > 359) {
+            adjustedAngle -= 360;
+        }
+        while (adjustedAngle < 0) {
+            adjustedAngle += 360;
+        }
+        final int x = Math.divideExact(((int) (this.noDecimalTrigTable.cos(adjustedAngle) * (point.getX() - this.halfWidth - (Math.divideExact(this.halfWidth, 2))))), this.noDecimalTrigTable.@SCALE);
+        // + this.width
+        return ((int) (((float) (((float) (this.xP + (((float) (x * this.offsetX))))) + this.offsetBehavior.PointX(this.halfWidth)))));
+    }
+
+    public int PointY(final GPoint point) {
+        int adjustedAngle = this.angleP;
+        while (adjustedAngle > 359) {
+            adjustedAngle -= 360;
+        }
+        while (adjustedAngle < 0) {
+            adjustedAngle += 360;
+        }
+        if (point.getX() > this.halfWidth) {
+            final int y = Math.divideExact(((int) (this.noDecimalTrigTable.sin(adjustedAngle) * (point.getY() - (Math.divideExact(this.halfHeight, 2))))), this.noDecimalTrigTable.@SCALE);
+            return ((int) (((float) (((float) (this.yP + (((float) (y * this.offsetY))))) + this.offsetBehavior.PointY(this.halfHeight)))));
+        } else {
+            final int y = Math.divideExact(((int) (this.noDecimalTrigTable.sin(adjustedAngle) * -(point.getY() - (Math.divideExact(this.halfHeight, 2))))), this.noDecimalTrigTable.@SCALE);
+            return ((int) (((float) (((float) (this.yP + (((float) (y * this.offsetY))))) + this.offsetBehavior.PointY(this.halfHeight)))));
+        }
+    }
+
+    public void setAngle(final short angle) {
+        //        }
+        this.@angleP = angle;
+    }
+
+    public void setAngle(final short angle, final GDGameLayer gameLayer) {
+        this.@updateSinceSetAngle = false;
+        //int adjustedAngle = angle - 270;
+        short adjustedAngle = angle;
+        while (adjustedAngle > 359) {
+            adjustedAngle = ((short) (adjustedAngle - 360));
+        }
+        while (adjustedAngle < 0) {
+            adjustedAngle = ((short) (adjustedAngle + 360));
+        }
+        //this.setAngle(adjustedAngle);
+        this.@angleP = adjustedAngle;
+        //        if (gameLayer != CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER) {
+        gameLayer.setRotation(adjustedAngle);
+    }
+
+    public short Angle(final GDGameLayer gameLayer) {
+        return this.angleP;
+    }
+
+    public short Angle() {
+        //.append(objectStrings.ANGLE).append(angle).toString(), this, objectStrings.ANGLE);
+        return this.angleP;
+    }
+
+    public int Variable(final int value) {
+        return value;
+    }
+
+    public float Variable(final float value) {
+        return value;
+    }
+
+    public int VariableChildCount(final int[] array) {
+        return array.length;
+    }
+
+    public int VariableChildCount(final String[] array) {
+        return array.length;
+    }
+
+    public String ObjectName() {
+        return this.name;
+    }
+
+    public void reset() {
+    }
+
+    public GDBehavior getBehavior(final int index) {
+        return ((GDBehavior) this.behaviorArray[index]);
+    }
+
+    public String toShortString() {
+        final CommonSeps commonSeps = CommonSeps.getInstance();
+        final GDObjectStrings gdObjectStrings = GDObjectStrings.getInstance();
+        final PositionStrings positionStrings = PositionStrings.getInstance();
+        final CommonLabels commonLabels = CommonLabels.getInstance();
+        final StringMaker stringBuilder = new StringMaker();
+        return stringBuilder.append(gdObjectStrings.@GDOBJECT).append(CommonSeps.getInstance().@COLON).append(this.name).append(commonSeps.@SPACE).append(positionStrings.@X_LABEL).appendint(this.xP).append(positionStrings.@Y_LABEL).appendint(this.yP).append(commonLabels.@WIDTH_LABEL).appendint(this.width).append(commonLabels.@HEIGHT_LABEL).appendint(this.height).toString();
+    }
+
+    public String toString() {
+        final CommonSeps commonSeps = CommonSeps.getInstance();
+        final GraphicsStrings graphicsStrings = GraphicsStrings.getInstance();
+        final PositionStrings positionStrings = PositionStrings.getInstance();
+        final CommonLabels commonLabels = CommonLabels.getInstance();
+        final GDObjectStrings gdObjectStrings = GDObjectStrings.getInstance();
+        final StringMaker stringBuilder = new StringMaker();
+        return stringBuilder.append(gdObjectStrings.@GDOBJECT).append(CommonSeps.getInstance().@COLON).append(this.name).appendint(this.hashCode()).append(commonSeps.@SPACE).append(positionStrings.@X_LABEL).appendint(this.xP).append(positionStrings.@Y_LABEL).appendint(this.yP).append(commonSeps.@SPACE).append(positionStrings.@Z_LABEL).appendint(this.zOrder).append(commonSeps.@SPACE).append(commonLabels.@WIDTH_LABEL).appendint(this.width).append(commonSeps.@SPACE).append(commonLabels.@HEIGHT_LABEL).appendint(this.height).append(commonSeps.@SPACE).append(commonLabels.@WIDTH_LABEL).appendint(this.halfWidth).append(commonSeps.@SPACE).append(commonLabels.@HEIGHT_LABEL).appendint(this.halfHeight).append(commonSeps.@SPACE).append(graphicsStrings.@ANIMATION).appendint(this.animation).append(commonSeps.@SPACE).append(graphicsStrings.@ANGLE).append(commonSeps.@COLON).appendint(this.angleP).append(commonSeps.@SPACE).append(graphicsStrings.@MOVEMENT_ANGLE).append(commonSeps.@COLON).appendint(this.movement_angle).append(commonSeps.@SPACE).append(graphicsStrings.@ROTATION).append(commonSeps.@COLON).appendfloat(this.rotationP).append(commonSeps.@SPACE).append(graphicsStrings.@OPACITY).append(commonSeps.@COLON).appendfloat(this.opacity).toString();
+    }
+
+}
+
+

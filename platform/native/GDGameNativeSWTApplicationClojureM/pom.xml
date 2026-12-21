@@ -1,0 +1,92 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.game.gdevelop</groupId>
+    <artifactId>GDGameNativeSWTApplicationClojure</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <properties>
+        <clojure.cache>--enable-native-access=ALL-UNNAMED</clojure.cache>
+        <desktop.build>${project.build.directory}</desktop.build>
+        <game.checkout>${project.basedir}/../../..</game.checkout>
+        <java.swt>${game.checkout}/platformx/j2se/GDGameJ2SEWithSWTApplicationM</java.swt>
+        <game.wavs>${java.swt}/src/main/resources/wav</game.wavs>
+        <mydev>${game.checkout}/..</mydev>
+        <clojure.user.home>${user.home}</clojure.user.home>
+        <clojure.tools>C:/clojure/clojure-tools-1.12.6.1673.jar</clojure.tools>
+        <runtime>${mydev}/workclojure/j2me/J2SEForClojureLibraryClojureM/src/main/java</runtime>
+        <launcher>${mydev}/work/allbinary_src/JavaAsXmlToLanguageLibraryM/planned_language_build/clojure</launcher>
+        <app>${desktop.build}/application</app>
+        <integration>${mydev}/AllBinary-Platform-Integration/embedded/j2me/microemulator</integration>
+    </properties>
+    <build><plugins>
+        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version>
+            <executions><execution><id>desktop-resources</id><phase>process-resources</phase><goals><goal>copy-resources</goal></goals>
+                <configuration><outputDirectory>${app}/resources</outputDirectory><resources>
+                    <resource><directory>${java.swt}/src/main/resources</directory><excludes><exclude>wav/**</exclude></excludes></resource>
+                    <resource><directory>${java.swt}/target/resources</directory><includes><include>**/*.png</include></includes></resource>
+                    <resource><directory>${integration}/custom/MicroemulatorSkinJavaLibraryM/src/main/resources</directory></resource>
+                    <resource><directory>${integration}/3.0.0/microemulator/microemu-avian-javase/src/main/resources</directory></resource>
+                    <resource><directory>${game.wavs}</directory><targetPath>wav</targetPath><includes><include>*.wav</include></includes></resource></resources></configuration>
+            </execution><execution><id>desktop-swt-libraries</id><phase>process-resources</phase><goals><goal>copy-resources</goal></goals>
+                <configuration><outputDirectory>${app}/native</outputDirectory><resources><resource><directory>${game.checkout}/platformx/j2se/GDGameJ2SEWithSWTFastBuildApplicationM</directory>
+                <includes><include>swt-*.dll</include></includes></resource></resources></configuration>
+            </execution></executions>
+        </plugin>
+        <plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version><executions>
+            <execution><id>package-clojure-desktop</id><phase>package</phase><goals><goal>exec</goal></goals>
+                <configuration><executable>java</executable><arguments>
+                    <argument>${launcher}/ClojureApplication.java</argument><argument>${project.basedir}/desktop-sources.txt</argument>
+                    <argument>${mydev}</argument><argument>${app}/GDGameClojure.jar</argument><argument>${runtime}</argument><argument>${launcher}/run-application.clj</argument>
+                </arguments></configuration>
+            </execution>
+            <execution><id>link-swt-structs</id><phase>package</phase><goals><goal>exec</goal></goals>
+                <configuration><executable>java</executable><arguments>
+                    <argument>${mydev}/work/allbinary_src/LLMToolsJavaLibraryM/src/main/java/org/allbinary/llmtools/gdevelop/ClojureSwtPackage.java</argument>
+                    <argument>${app}/GDGameClojure.jar</argument>
+                </arguments></configuration>
+            </execution>
+
+            <execution><id>run-swt-application</id><goals><goal>exec</goal></goals><configuration>
+                <workingDirectory>${app}</workingDirectory><executable>java</executable><arguments>
+                    <argument>-Xmx640m</argument><argument>-XX:ActiveProcessorCount=4</argument><argument>${clojure.cache}</argument><argument>-Duser.home=${clojure.user.home}</argument><argument>-Djava.library.path=${app}/native</argument>
+                    <argument>-cp</argument><argument>${clojure.tools}${path.separator}${app}/GDGameClojure.jar${path.separator}${app}/resources</argument>
+                    <argument>clojure.main</argument><argument>@allbinary/run-application.clj</argument><argument>NativeBareMain</argument>
+                </arguments></configuration>
+            </execution>
+        </executions></plugin>
+    </plugins></build>
+    <profiles><profile><id>silent-test</id><properties><game.wavs>${silent.wavs}</game.wavs></properties></profile>        <profile><id>aot</id>
+            <properties><clojure.cache>-XX:AOTCache=${app}/GDGameClojure.aot</clojure.cache></properties>
+            <build><plugins><plugin>
+                <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version>
+                <executions>            <!-- Ahead of time compile the converted namespaces (run-application.clj -Dallbinary.aot.dir) and add the classes
+                 to the jar, so the game does not compile about 2900 files at start up. -->
+            <execution><id>aot-clojure-desktop</id><phase>package</phase><goals><goal>exec</goal></goals>
+                <configuration><executable>java</executable><arguments>
+                    <argument>-Xmx1g</argument><argument>-XX:ActiveProcessorCount=4</argument><argument>-Dallbinary.aot.dir=${desktop.build}/aot-classes</argument>
+                    <argument>-cp</argument><argument>${clojure.tools}${path.separator}${app}/GDGameClojure.jar</argument>
+                    <argument>clojure.main</argument><argument>@allbinary/run-application.clj</argument>
+                </arguments></configuration>
+            </execution>
+            <execution><id>add-aot-classes</id><phase>package</phase><goals><goal>exec</goal></goals>
+                <configuration><executable>java</executable><arguments>
+                    <argument>${launcher}/ClojureApplication.java</argument><argument>--add-classes</argument>
+                    <argument>${app}/GDGameClojure.jar</argument><argument>${desktop.build}/aot-classes.jar</argument>
+                </arguments></configuration>
+            </execution>
+            <!-- JVM AOT cache (JDK 25+): a training run loads every converted class and the JVM writes them, loaded and
+                 linked, to GDGameClojure.aot; the game runs with -XX:AOTCache (same -Xmx and class path prefix). -->
+            <execution><id>aot-cache-training</id><phase>package</phase><goals><goal>exec</goal></goals>
+                <configuration><executable>java</executable><arguments>
+                    <argument>-Xmx640m</argument><argument>-XX:ActiveProcessorCount=4</argument>
+                    <argument>-XX:AOTCacheOutput=${app}/GDGameClojure.aot</argument><argument>-Dallbinary.aot.train=true</argument>
+                    <argument>-cp</argument><argument>${clojure.tools}${path.separator}${app}/GDGameClojure.jar</argument>
+                    <argument>clojure.main</argument><argument>@allbinary/run-application.clj</argument>
+                </arguments></configuration>
+            </execution>
+
+                </executions>
+            </plugin></plugins></build>
+        </profile>
+    </profiles>
+</project>

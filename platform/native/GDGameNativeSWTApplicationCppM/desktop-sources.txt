@@ -1,0 +1,12 @@
+platform/j2se/GDGameJ2SEWithSWTCppM/src/main/java
+platform/j2se/GDGameJ2SEJavaLibraryCppM/src/main/java
+platform/j2se/GDGamePCClientInfoJavaLibraryCppM/src/main/java
+GDGameBaseJavaLibraryCppM/src/main/java
+GDGamePreBaseJavaLibraryCppM/src/main/java
+GDGameGeneratedJavaLibraryCppM/src/main/java
+GDGameJavaLibraryCppM/src/main/java
+GDGameTouchJavaLibraryCppM/src/main/java
+GDGameWavSoundsJavaLibraryCppM/src/main/java
+resource/GDGameLazyJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryCppM/src/main/java
+resource/GDGameOpenGLESImageAnimationInterfaceResourceFactoryJavaLibraryCppM/src/main/java
+resource/GDGameResourceJavaLibraryCppM/src/main/java

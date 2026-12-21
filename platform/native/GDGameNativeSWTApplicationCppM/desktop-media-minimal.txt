@@ -1,0 +1,8 @@
+# Desktop media classes: J2SEMediaMIDPMinimalJavaLibraryM (javax.sound wav clips), paths relative to mydev.
+# The alternative is desktop-media-miniaudio.txt (pom property cpp.media.manifest).
+workingjavaparserxml/j2me/media/sound/J2SEMediaMIDPMinimalJavaLibraryM/src/main/java/org/allbinary/media/audio/AllBinaryMediaManager.xml
+workingjavaparserxml/j2me/media/sound/J2SEMediaMIDPMinimalJavaLibraryM/src/main/java/org/allbinary/media/audio/AllBinaryMediaManagerShutdown.xml
+workingjavaparserxml/j2me/media/sound/J2SEMediaMIDPMinimalJavaLibraryM/src/main/java/org/allbinary/media/audio/NullAudioFormat.xml
+workingjavaparserxml/j2me/media/sound/J2SEMediaMIDPMinimalJavaLibraryM/src/main/java/org/allbinary/media/audio/NullClip.xml
+workingjavaparserxml/j2me/media/sound/J2SEMediaMIDPMinimalJavaLibraryM/src/main/java/org/allbinary/media/audio/NullJ2SEControl.xml
+workingjavaparserxml/j2me/media/sound/J2SEMediaMIDPMinimalJavaLibraryM/src/main/java/org/allbinary/media/audio/PCClipWavPlayer.xml

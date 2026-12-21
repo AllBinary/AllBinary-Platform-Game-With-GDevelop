@@ -1,0 +1,14 @@
+platform/j2se/GDGameJ2SEWithSWTGroovyM/src/main/java
+platform/j2se/GDGameJ2SEJavaLibraryGroovyM/src/main/java
+platform/j2se/GDGamePCClientInfoJavaLibraryGroovyM/src/main/java
+GDGameBaseJavaLibraryGroovyM/src/main/java
+GDGamePreBaseJavaLibraryGroovyM/src/main/java
+GDGameGeneratedJavaLibraryGroovyM/src/main/java
+GDGameJavaLibraryGroovyM/src/main/java
+GDGameTouchJavaLibraryGroovyM/src/main/java
+GDGameWavSoundsJavaLibraryGroovyM/src/main/java
+resource/GDGameLazyJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryGroovyM/src/main/java
+resource/GDGameOpenGLESImageAnimationInterfaceResourceFactoryJavaLibraryGroovyM/src/main/java
+resource/GDGameResourceJavaLibraryGroovyM/src/main/java
+
+replace_these_stub_projects/GDFormJavaLibraryGroovyM/src/main/java

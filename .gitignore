@@ -291,3 +291,38 @@ non_gwt_javascript.js
 # Direct Wren output uses the shortened converter class names.
 /resource/GDGameLazyJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryWrenM/src/main/java/org/allbinary/animation/image/GD[0-9]*Game*ResourcesImageBasedAn*aceFactory.wren
 /resource/GDGameLazyJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryWrenM/src/main/java/org/allbinary/animation/image/GDGameGlobalGameResourcesImageBasedAn*aceFactory.wren
+
+# C++ desktop support shares names with generated files.
+!/GDGameBaseJavaLibraryCppM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.cpp
+!/GDGameBaseJavaLibraryCppM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.h
+!/GDGameBaseJavaLibraryCppM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.cpp
+!/GDGameBaseJavaLibraryCppM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.h
+!/GDGameJavaLibraryCppM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.cpp
+!/GDGameJavaLibraryCppM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.h
+!/platform/j2*/GDGameJ2*JavaLibraryCppM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.cpp
+!/platform/j2*/GDGameJ2*JavaLibraryCppM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.h
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryCppM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.cpp
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryCppM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h
+!/**/src/main/java/**/*Cpp.xsl
+
+# Groovy support counterparts and direct templates
+!/GDGameBaseJavaLibraryGroovyM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.groovy
+!/GDGameBaseJavaLibraryGroovyM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.groovy
+!/GDGameJavaLibraryGroovyM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.groovy
+!/platform/j2*/GDGameJ2*JavaLibraryGroovyM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.groovy
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryGroovyM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.groovy
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/layer/**/GDCustom*Groovy.xsl
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsGroovy.xsl
+!/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesGroovy.xsl
+
+# Clojure support and direct GDevelop templates
+!/GDGameBaseJavaLibraryClojureM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.clj
+!/GDGameBaseJavaLibraryClojureM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.clj
+!/GDGameJavaLibraryClojureM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.clj
+!/platform/j2*/GDGameJ2*JavaLibraryClojureM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.clj
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryClojureM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.clj
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/layer/**/GDCustom*Clojure.xsl
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsClojure.xsl
+!/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesClojure.xsl
+!/GDGameBaseJavaLibraryClojureM/src/main/java/org/allbinary/game/GDGameMIDlet.clj
+!/platform/native/GDGameNativeSWTApplicationClojureM/desktop-sources.txt
