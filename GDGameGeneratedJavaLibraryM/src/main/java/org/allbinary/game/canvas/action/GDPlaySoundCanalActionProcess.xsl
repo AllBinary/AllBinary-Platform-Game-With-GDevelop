@@ -48,6 +48,7 @@ Created By: Travis Berthelot
                                 this.gameGlobals.channelList(this.gameGlobals.channelSoundArray,soundChannelIndex).add(sound);
                             }
 
+                            <xsl:call-template name="channelPitch"/>
                             // Explicit channel playback must start even before the first game tick.
                             player.getPlayerP().start();
                             this.gameGlobals.trackSound(soundChannelIndex, player, leftVolume);

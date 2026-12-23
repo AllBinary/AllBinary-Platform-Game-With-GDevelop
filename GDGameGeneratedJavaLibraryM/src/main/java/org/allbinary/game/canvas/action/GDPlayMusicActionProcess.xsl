@@ -152,6 +152,18 @@ Created By: Travis Berthelot
                         }
     </xsl:template>
 
+    <xsl:template name="channelPitch">
+        <xsl:variable name="pitch" select="parameters[6]"/>
+        <xsl:if test="not(ancestor::eventsFunctionsExtensions)">
+                            GDGlobals.applyPitch(player, <xsl:choose>
+            <xsl:when test="ancestor::layouts[1]/variables[name=$pitch and type='number']">this.globals.<xsl:value-of select="$pitch"/></xsl:when>
+            <xsl:when test="/game/variables[name=$pitch and type='number']">this.gameGlobals.<xsl:value-of select="$pitch"/></xsl:when>
+            <xsl:when test="number($pitch) = number($pitch) and number($pitch) > 0"><xsl:value-of select="number($pitch)"/></xsl:when>
+            <xsl:otherwise>1</xsl:otherwise>
+        </xsl:choose>);
+        </xsl:if>
+    </xsl:template>
+
     <xsl:template name="playbackVolume">
         <xsl:param name="volume"/>
         <xsl:variable name="level">

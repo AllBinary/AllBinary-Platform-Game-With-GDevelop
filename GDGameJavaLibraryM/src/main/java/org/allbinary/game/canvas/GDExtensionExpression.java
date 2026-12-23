@@ -344,6 +344,7 @@ public class GDExtensionExpression extends GDNode {
                 case "PosX": case "PosY":
                     final double position = this.number(parameters[0] + "." + type.substring(3) + "()");
                     return inverted != GDInstructionOperands.compare(position, parameters[1], this.number(parameters[2]));
+                case "BoundingBoxCenterX": case "BoundingBoxLeft": case "BoundingBoxRight":
                 case "BoundingBoxCenterY": case "BoundingBoxTop": case "BoundingBoxBottom":
                     return inverted != GDInstructionOperands.compare(
                             GDInstructionOperands.property(this.target(parameters[0]).gdObject, type),
@@ -387,6 +388,9 @@ public class GDExtensionExpression extends GDNode {
                 return inverted != Boolean.TRUE.equals(this.dispatch(type, parameters));
             }
             if ("VarScene".equals(type)) {
+                if (parameters[0].endsWith("]")) {
+                    return inverted != GDInstructionOperands.compare(this.number(parameters[0]), parameters[1], this.number(parameters[2]));
+                }
                 final String path = this.indexedPath(parameters[0]);
                 final Object left = this.variables.has(this.scene, path) ? this.variables.get(this.scene, path) : 0;
                 return inverted != GDInstructionOperands.compare(((Number) left).doubleValue(), parameters[1], this.number(parameters[2]));
@@ -600,11 +604,20 @@ public class GDExtensionExpression extends GDNode {
                         return;
                     }
                     break;
+                case "SceneVariablePushNumber":
+                case "SceneVariableRemoveAt":
+                case "GlobalVariableRemoveAt":
+                case "GlobalVariablePushString":
+                case "PushStringToObjectVariable":
+                case "CopyVariableToArgument":
+                case "CopyVariableToArgument2":
                 case "CopyArgumentToVariable":
                 case "CopyArgumentToVariable2":
                 case "VariableRemoveChild":
                     final String operation = "CopyArgumentToVariable".equals(type) ? "CopyArgumentToVariable2" : type;
-                    final GDInstruction instruction = new GDInstruction(this.scene, this.game, new BasicArrayList[0], operation, false, parameters);
+                    final boolean copyOut = type.equals("CopyVariableToArgument") || type.equals("CopyVariableToArgument2");
+                    final String[] operands = copyOut ? new String[]{parameters[0], this.indexedPath(parameters[1])} : parameters;
+                    final GDInstruction instruction = new GDInstruction(this.scene, this.game, new BasicArrayList[0], operation, false, operands);
                     instruction.arguments.putAll(this.arguments);
                     instruction.execute();
                     return;

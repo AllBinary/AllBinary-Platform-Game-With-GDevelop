@@ -411,7 +411,8 @@ Created By: Travis Berthelot
                         </xsl:choose>
                     </xsl:for-each>
 
-                    <xsl:if test="not(contains($foundSubProcessing, 'found'))" >
+                    <!-- A standalone linked-object condition runs the actions for each matching layer. -->
+                    <xsl:if test="not(contains($foundSubProcessing, 'found')) and not(count(conditions) = 1 and conditions/type/value='LinkedObjects::PickObjectsLinkedTo')" >
                         
                         <xsl:call-template name="actionsProcessing" >
                             <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>

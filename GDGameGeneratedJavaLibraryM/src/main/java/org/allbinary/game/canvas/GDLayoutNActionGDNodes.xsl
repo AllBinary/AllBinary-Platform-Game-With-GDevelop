@@ -161,6 +161,7 @@ Created By: Travis Berthelot
                 import org.allbinary.util.BasicArrayList;
                 import org.allbinary.util.BasicArrayListD;
                 import org.allbinary.media.audio.PlayerComposite;
+                import org.allbinary.game.canvas.GDGlobals;
                 import org.allbinary.thread.SecondaryThreadPool;
                 import org.allbinary.game.layer.behavior.GDBehaviorUtil;
                 import org.allbinary.game.layer.behavior.PathFindingBehavior;

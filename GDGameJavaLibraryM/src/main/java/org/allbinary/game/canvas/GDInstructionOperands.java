@@ -23,6 +23,8 @@ class GDInstructionOperands {
     int selected;
 
     int nearestNode = -1;
+    private static final int[] NO_FILTERS = new int[0];
+    int[] instanceFilters = GDInstructionOperands.NO_FILTERS;
 
     private GDGameLayer sourceLayer(final ArrayList<GDGameLayer> candidates) {
         if (this.nearestNode >= 0 && this.state.nearestByNode.containsKey(this.nearestNode)) {
@@ -80,7 +82,11 @@ class GDInstructionOperands {
     }
 
     int countInstances(final String target, final boolean picked) throws Exception {
-        this.collect(target, this.countLayers);
+        if (picked) {
+            this.collect(target, this.countLayers);
+        } else {
+            this.collectScene(target, this.countLayers);
+        }
         return picked ? this.pickedCount(target, this.countLayers) : this.countLayers.size();
     }
 
@@ -92,6 +98,11 @@ class GDInstructionOperands {
     }
 
     void collect(final String name, final ArrayList<GDGameLayer> list) throws Exception {
+        this.collectScene(name, list);
+        for (final int node : this.instanceFilters) { this.state.picks(node).restrict(list); }
+    }
+
+    void collectScene(final String name, final ArrayList<GDGameLayer> list) throws Exception {
         list.clear();
         this.variables.collect(this.scene, name, list);
         if (list.isEmpty()) { this.variables.collect(this.game, name, list); }
@@ -145,16 +156,28 @@ class GDInstructionOperands {
         return GDInstructionOperands.property(object, name);
     }
 
+    private static double halfExtent(final GDObject object, final boolean horizontal) {
+        final double width = horizontal ? object.width : object.height;
+        final double height = horizontal ? object.height : object.width;
+        final int angle = object.Angle() % 180;
+        if (angle == 0) { return width * 0.5; }
+        if (Math.abs(angle) == 90) { return height * 0.5; }
+        final double radians = Math.toRadians(angle);
+        return (Math.abs(Math.cos(radians)) * width + Math.abs(Math.sin(radians)) * height) * 0.5;
+    }
+
     static double property(final GDObject object, final String name) {
         switch (name) {
             case "Width": return object.width;
             case "Height": return object.height;
-            case "X": case "BoundingBoxLeft": return object.X();
-            case "Y": case "BoundingBoxTop": return object.Y();
+            case "X": return object.X();
+            case "Y": return object.Y();
+            case "BoundingBoxLeft": return object.X() + object.width * 0.5 - GDInstructionOperands.halfExtent(object, true);
+            case "BoundingBoxTop": return object.Y() + object.height * 0.5 - GDInstructionOperands.halfExtent(object, false);
             case "CenterX": case "BoundingBoxCenterX": return object.X() + object.width * 0.5;
             case "CenterY": case "BoundingBoxCenterY": return object.Y() + object.height * 0.5;
-            case "BoundingBoxRight": return object.X2();
-            case "BoundingBoxBottom": return object.Y2();
+            case "BoundingBoxRight": return object.X() + object.width * 0.5 + GDInstructionOperands.halfExtent(object, true);
+            case "BoundingBoxBottom": return object.Y() + object.height * 0.5 + GDInstructionOperands.halfExtent(object, false);
             case "Animation": return object.animation;
             case "ZOrder": return object.zOrder;
             case "Direction": return object.directionOrAngle();
@@ -351,6 +374,12 @@ class GDInstructionOperands {
                     if (function.endsWith(".VariableString")) {
                         return this.objectText(function.substring(0, function.indexOf('.')), arg);
                     }
+                    if (function.endsWith(".Animation::Name") || function.endsWith(".Animation::this.gdUtil.Name")) {
+                        this.collect(function.substring(0, function.indexOf('.')), this.other);
+                        if (this.other.isEmpty()) { return ""; }
+                        final GDObject animated = this.sourceLayer(this.other).gdObject;
+                        return animated.getAnimationFromIndex(animated.animation);
+                    }
                     if (function.endsWith(".ObjectName")) {
                         if (!this.state.clickedObject.isEmpty()) { return this.state.clickedObject; }
                         this.collect(function.substring(0, function.length() - 11), this.other);
@@ -541,6 +570,8 @@ class GDInstructionOperands {
                 case "Time": if (arg.equals("\"timestamp\"")) { return System.currentTimeMillis(); } break;
                 case "CameraX": case "CameraCenterX": return this.state.cameraLeft(this.cameraLayer(arg)) + this.util.SceneWindowWidth() / 2.0;
                 case "CameraY": case "CameraCenterY": return this.state.cameraTop(this.cameraLayer(arg)) + this.util.SceneWindowHeight() / 2.0;
+                case "CameraRotation": case "VueRotation": case "CameraAngle":
+                    return this.state.cameraAngles.getOrDefault(this.cameraLayer(arg), 0.0);
                 case "CameraBorderLeft": return this.state.cameraLeft(this.cameraLayer(arg));
                 case "CameraBorderTop": return this.state.cameraTop(this.cameraLayer(arg));
                 case "CameraBorderRight": return this.state.cameraLeft(this.cameraLayer(arg)) + this.util.SceneWindowWidth();

@@ -60,6 +60,12 @@ Created By: Travis Berthelot
                 package org.allbinary.game.canvas;
 
                 import javax.microedition.lcdui.Font;
+                <xsl:if test="/game//actions[type/value='UnloadAllAudio']">
+                    <xsl:for-each select="/game/layouts">
+                import org.allbinary.media.audio.GD<xsl:value-of select="position()-1"/>GameMusicFactory;
+                import org.allbinary.media.audio.GD<xsl:value-of select="position()-1"/>GameSoundsFactory;
+                    </xsl:for-each>
+                </xsl:if>
                 import javax.microedition.lcdui.Graphics;
 
                 import org.json.me.JSONArray;
@@ -181,6 +187,17 @@ Created By: Travis Berthelot
                         public final GDNode[] nodeArray = new GDNode[this.MAX_NODES];
 
                         public final BasicArrayList[] channelSoundArray = new BasicArrayList[16];
+                        <xsl:if test="/game//actions[type/value='UnloadAllAudio']">
+                        @Override
+                        public void unloadAllAudio(final BasicArrayList[] channels) throws Exception {
+                            // Include clips initialized by the media manager before their first event.
+                            <xsl:for-each select="/game/layouts">
+                            this.includeLoadedAudio(GD<xsl:value-of select="position()-1"/>GameSoundsFactory.getInstance().soundList);
+                            this.includeLoadedAudio(GD<xsl:value-of select="position()-1"/>GameMusicFactory.getInstance().soundList);
+                            </xsl:for-each>
+                            super.unloadAllAudio(channels);
+                        }
+                        </xsl:if>
 
                     //objectsGroups - START
                     <xsl:for-each select="objectsGroups" >

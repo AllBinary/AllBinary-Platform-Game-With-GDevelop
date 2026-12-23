@@ -328,6 +328,10 @@ Created By: Travis Berthelot
                         <xsl:text>&#10;</xsl:text>
 
                     <xsl:choose>
+                    <xsl:when test="$typeValue='PickRandomInstance' or $typeValue='AjoutHasard' or
+                            (contains('|SetX|SetY|MettreX|MettreY|SetAngle|SetAnimationName|ChangeAnimation|SetBooleanObjectVariable|SetStringObjectVariable|SetNumberObjectVariable|ModVarObjet|SetNumberVariable|ModVarScene|SetStringVariable|TextObject::String|Opacity|SetCenter|SetCenterX|SetCenterY|',concat('|',$typeValue,'|')) and ancestor::events[conditions[contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|',concat('|',type/value,'|'))] or actions[type/value='PickRandomInstance' or type/value='AjoutHasard']])">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="($typeValue = 'AnimatableCapability::AnimatableBehavior::SetName' and parameters[3] = '=' and starts-with(parameters[4], '&quot;') and substring(parameters[4], string-length(parameters[4])) = '&quot;') or
                                 ($typeValue = 'AnimatableCapability::AnimatableBehavior::SetSpeedScale' and parameters[3] = '=' and number(parameters[4]) = number(parameters[4])) or
                                 ($typeValue = 'AddForceXY' and (not(string(parameters[2])) or not(string(parameters[3]))))">
@@ -445,7 +449,13 @@ Created By: Travis Berthelot
                                 $typeValue = 'ChangeLayerTimeScale' or
                                 $typeValue = 'SetSceneVariableAsBoolean' or $typeValue = 'ToggleSceneVariableAsBoolean' or
                                 $typeValue = 'ToggleGlobalVariableAsBoolean' or
-                                $typeValue = 'CopyArgumentToVariable2'">
+                                $typeValue = 'CopyArgumentToVariable2' or $typeValue = 'CopyVariableToArgument' or $typeValue = 'CopyVariableToArgument2'">
+                    <xsl:call-template name="instructionMethods">
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="$typeValue='UnloadAllAudio' or $typeValue='ModPlayingOffsetSoundChannel' or
+                                $typeValue='ModPitchMusicChannel' or $typeValue='FadeSoundVolume' or $typeValue='StopMusicChannel'">
                     <xsl:call-template name="instructionMethods">
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
@@ -454,7 +464,7 @@ Created By: Travis Berthelot
                                 $typeValue = 'EcrireFichierExp' or $typeValue = 'LireFichierExp' or $typeValue = 'UnloadFile' or
                                 $typeValue = 'ModVolumeMusicCanal' or $typeValue = 'ModPlayingOffsetMusicChannel' or
                                 $typeValue = 'ReadNumberFromStorage' or
-                                $typeValue = 'SetEffectStringParameter' or
+                                $typeValue = 'SetEffectStringParameter' or $typeValue = 'SetEffectDoubleParameter' or
                                 $typeValue = 'PushString' or $typeValue = 'ClearVariableChildren' or
                                 ($typeValue = 'TextContainerCapability::TextContainerBehavior::SetValue' and (contains(parameters[4], 'ArrayTools::') or contains(parameters[4], 'Inventories::'))) or
                                 ($typeValue = 'SetStringVariable' and (ancestor::layouts/objectsGroups/name=substring-before(parameters[3], '.') or ancestor::events/variables/name=parameters[1])) or
@@ -479,8 +489,11 @@ Created By: Travis Berthelot
                                 $typeValue = 'SendAsyncRequest' or
                                 $typeValue = 'LoadFile' or
                                 $typeValue = 'SetGameResolutionSize' or
+                                $typeValue = 'SetCameraAngle' or $typeValue = 'RotateCamera' or
+                                $typeValue = 'SetAdaptGameResolutionAtRuntime' or $typeValue = 'SetGameResolutionResizeMode' or
                                 $typeValue = 'FadeMusicVolume' or
-                                $typeValue = 'RemoveVariableAt' or
+                                $typeValue = 'RemoveVariableAt' or $typeValue = 'SceneVariableRemoveAt' or $typeValue = 'GlobalVariableRemoveAt' or
+                                $typeValue = 'GlobalVariablePushString' or $typeValue = 'PushStringToObjectVariable' or
                                 $typeValue = 'PushNumberToObjectVariable' or
                                 $typeValue = 'PushNumber' or
                                 $typeValue = 'SceneVariablePushNumber'">
@@ -2052,9 +2065,7 @@ Created By: Travis Berthelot
                 <xsl:when test="$typeValue = 'RemoveObjectTimer'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>
-                <xsl:when test="$typeValue = 'SetEffectDoubleParameter'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
-                </xsl:when>
+
                               
                 <xsl:when test="$typeValue = 'SetEffectBooleanParameter'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA

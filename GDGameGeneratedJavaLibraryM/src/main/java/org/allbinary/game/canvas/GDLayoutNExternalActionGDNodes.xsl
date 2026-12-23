@@ -100,6 +100,7 @@ Created By: Travis Berthelot
                 import org.allbinary.game.layout.GDStrings;
                 import org.allbinary.input.event.VirtualKeyboardEventHandler;
                 import org.allbinary.game.canvas.GDInstruction;
+                import org.allbinary.game.canvas.GDGlobals;
                 import org.allbinary.game.canvas.GDExtensionExpression;
                 import org.allbinary.game.canvas.GDGameSoftwareInfo;
                 import org.allbinary.game.canvas.GDGlobalsGDObjectsFactory;

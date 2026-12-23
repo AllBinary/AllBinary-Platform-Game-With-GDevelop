@@ -12,6 +12,32 @@ public final class GDCameraInstructionTest extends TestCase {
         return new GDInstruction(this.scene, this.game, new BasicArrayList[0], type, false, parameters);
     }
 
+    public void testLayerAngleAndBorders() throws Exception {
+        this.scene.activate();
+        final GDUtil util = GDUtil.getInstance();
+        try {
+            this.action("SetGameResolutionSize", "", "320", "240").execute();
+            this.action("SetGameResolutionResizeMode", "", "\"adaptHeight\"").execute();
+            this.action("SetAdaptGameResolutionAtRuntime", "", "no").execute();
+            this.action("SetCameraAngle", "", "=", "20", "\"World\"", "0").execute();
+            this.action("SetCameraAngle", "", "+", "12.5", "\"World\"", "0").execute();
+            assertTrue(this.action("CameraAngle", "", "=", "32.5", "\"World\"", "0").execute());
+            assertFalse(this.action("CameraAngle", "", "=", "32.5", "", "0").execute());
+            assertTrue(this.action("CameraAngle", "", "=", "CameraAngle(\"World\",0)", "\"World\"", "0").execute());
+            this.scene.instructions.cameraX.put("World", -20);
+            this.scene.instructions.cameraY.put("World", 15);
+            assertTrue(this.action("CameraBorderLeft", "", "\"World\"", "", "<", "0").execute());
+            assertTrue(this.action("CameraBorderTop", "", "\"World\"", "", ">", "0").execute());
+            assertTrue(this.action("CameraBorderRight", "", "\"World\"", "", "=", "300").execute());
+            assertTrue(this.action("CameraBorderBottom", "", "\"World\"", "", "=", "255").execute());
+            this.scene.instructions.reset();
+            assertTrue(this.action("CameraAngle", "", "=", "0", "\"World\"", "0").execute());
+        } finally {
+            this.scene.deactivate();
+            util.resetResolution();
+        }
+    }
+
     public void testCenterOperatorsAndClamp() throws Exception {
         this.scene.activate();
         final GDUtil util = GDUtil.getInstance();

@@ -9,6 +9,7 @@
             <xsl:when test="type/value = 'ModVarObjet' and parameters[3]='='">SetNumberObjectVariable</xsl:when>
             <xsl:when test="type/value = 'TextEntryObject::String'">TextObject::String</xsl:when>
             <xsl:when test="type/value = 'ModVarObjetTxt'">SetStringObjectVariable</xsl:when>
+            <xsl:when test="type/value='SetNumberVariable' and parameters[2]!='=' and ancestor::layouts[1]/variables/name=parameters[1] and not(ancestor::events/variables/name=parameters[1])">ModVarScene</xsl:when>
             <xsl:when test="$capabilityEffect">EnableEffect</xsl:when>
             <xsl:otherwise><xsl:value-of select="type/value"/></xsl:otherwise>
         </xsl:choose>", <xsl:value-of select="type/inverted = 'true'"/>, new String[] {
@@ -29,7 +30,9 @@
                 </xsl:otherwise>
             </xsl:choose>
             <xsl:text>"</xsl:text>
-        </xsl:for-each>}
+        </xsl:for-each>
+        <xsl:if test="type/value = 'SetAdaptGameResolutionAtRuntime' and /game/properties/windowWidth > 0 and /game/properties/windowHeight > 0">,
+            "<xsl:value-of select="/game/properties/windowWidth"/>", "<xsl:value-of select="/game/properties/windowHeight"/>"</xsl:if>}
     </xsl:template>
 
     <xsl:template name="instructionMethods">
@@ -52,7 +55,7 @@
             </xsl:when>
             <xsl:otherwise>
                 <xsl:variable name="objectName"><xsl:choose>
-                    <xsl:when test="type/value = 'Raycaster3D::RaycastFromCameraCenter'"><xsl:value-of select="parameters[2]"/></xsl:when>
+                    <xsl:when test="type/value = 'Raycaster3D::RaycastFromCameraCenter' or type/value='PickRandomInstance' or type/value='AjoutHasard'"><xsl:value-of select="parameters[2]"/></xsl:when>
                     <xsl:otherwise><xsl:value-of select="parameters[1]"/></xsl:otherwise>
                 </xsl:choose></xsl:variable>
                 <xsl:variable name="scopeLayout" select="ancestor::layouts[1] | /game/layouts[name=current()/ancestor::externalEvents[1]/associatedLayout]"/>
@@ -112,6 +115,16 @@
                                 "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(parameters[3], '&#13;&#10;', '  ')"/></xsl:call-template>",
                                 <xsl:value-of select="type/inverted='true'"/>)
                         </xsl:for-each>
+                    </xsl:if>
+                    <xsl:if test="ancestor::events[conditions[contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|',concat('|',type/value,'|'))] or actions[type/value='PickRandomInstance' or type/value='AjoutHasard']]">
+                        <xsl:variable name="inputs" select="preceding-sibling::conditions | preceding-sibling::actions[current()/self::actions] | ../conditions[current()/self::actions] | ../ancestor::events/conditions | ../ancestor::events/actions"/>
+                        <xsl:variable name="pickConditions" select="'|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|PosX|PosY|ObjectVariableAsBoolean|StringObjectVariable|'"/>
+                        <xsl:variable name="output" select="(self::conditions and contains($pickConditions,concat('|',type/value,'|'))) or type/value='PickRandomInstance' or type/value='AjoutHasard'"/>
+                        .withInstanceFilters(<xsl:choose><xsl:when test="$output"><xsl:value-of select="number(substring(generate-id(),2)-65536)"/></xsl:when><xsl:otherwise>-1</xsl:otherwise></xsl:choose>, new int[] {
+                            <xsl:for-each select="$inputs[(self::conditions and contains($pickConditions,concat('|',type/value,'|'))) or type/value='PickRandomInstance' or type/value='AjoutHasard']">
+                                <xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,
+                            </xsl:for-each>
+                        })
                     </xsl:if>
                     <xsl:if test="type/value='StringObjectVariable' and ancestor::events/conditions[type/value='SourisSurObjet' and parameters[1]=current()/parameters[1]]">.withPointerFilter()</xsl:if>
                     <xsl:for-each select="ancestor::events[conditions/type/value='PickNearest'][1]/conditions[type/value='PickNearest'][1]">

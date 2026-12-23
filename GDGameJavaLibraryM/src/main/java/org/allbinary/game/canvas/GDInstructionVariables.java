@@ -176,6 +176,20 @@ final class GDInstructionVariables {
         return count;
     }
 
+    void removeAt(final Object owner, final String path, final int index) throws Exception {
+        if (!this.has(owner, path)) { return; }
+        final Object current = this.get(owner, path);
+        if (!current.getClass().isArray() && !(current instanceof BasicArrayList) && !(current instanceof ArrayList)) { return; }
+        final int size = this.count(owner, path);
+        final int position = index < 0 ? Math.max(0, size + index) : index;
+        if (position >= size) { return; }
+        if (current instanceof ArrayList) {
+            ((ArrayList<?>)current).remove(position);
+            return;
+        }
+        this.resize(owner, path, position, 0, false);
+    }
+
     void resize(final Object owner, final String name, final int index, final double number, final boolean push) throws Exception {
         if (!this.has(owner, name)) {
             if (push) { this.set(owner, name, new double[] {number}); }

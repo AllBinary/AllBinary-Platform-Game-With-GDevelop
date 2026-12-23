@@ -458,7 +458,7 @@ Created By: Travis Berthelot
                         <xsl:for-each select="objects" >
                             <xsl:variable name="nameWithCall" ><xsl:value-of select="name" />.</xsl:variable>
                             <xsl:if test="not((string-length($parentConditionObject) > 0 and name = $parentConditionObject) or (string-length($parentConditionObject) = 0 and name = $name))" >
-                            <xsl:if test="contains($parametersAsString, $nameWithCall)" >
+                            <xsl:if test="contains(concat(',', translate($parametersAsString, ' ()+-*/%=&lt;&gt;!&amp;|[]&#9;&#10;&#13;', ',,,,,,,,,,,,,,,,,,,')), concat(',', $nameWithCall))" >
                             <xsl:value-of select="name" />GDGameLayer.updatePosition();
                             </xsl:if>
                             </xsl:if>
@@ -476,7 +476,7 @@ Created By: Travis Berthelot
                         <xsl:for-each select="objects" >
                             <xsl:variable name="nameWithCall" ><xsl:value-of select="name" />.</xsl:variable>
                             <xsl:if test="not((string-length($parentConditionObject) > 0 and name = $parentConditionObject) or (string-length($parentConditionObject) = 0 and name = $name))" >
-                            <xsl:if test="contains($parametersAsString, $nameWithCall)" >
+                            <xsl:if test="contains(concat(',', translate($parametersAsString, ' ()+-*/%=&lt;&gt;!&amp;|[]&#9;&#10;&#13;', ',,,,,,,,,,,,,,,,,,,')), concat(',', $nameWithCall))" >
                             <xsl:value-of select="name" />GDGameLayer.updatePosition();
                             </xsl:if>
                             </xsl:if>

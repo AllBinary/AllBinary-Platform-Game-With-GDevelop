@@ -126,7 +126,22 @@ Created By: Travis Berthelot
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
+                <xsl:when test="contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|',concat('|',$typeValue,'|')) or
+                                (($typeValue='PosX' or $typeValue='PosY') and ancestor::events[conditions[contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|',concat('|',type/value,'|'))] or actions[type/value='PickRandomInstance' or type/value='AjoutHasard']])">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
                 <!-- The enclosing event dispatches nested ForEach nodes. Use a pure count predicate here. -->
+                <xsl:when test="$typeValue = 'CameraAngle' or $typeValue = 'IsMouseInsideCanvas' or
+                                $typeValue = 'CameraBorderLeft' or $typeValue = 'CameraBorderRight' or
+                                $typeValue = 'CameraBorderTop' or $typeValue = 'CameraBorderBottom'">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$typeValue = 'SceneInstancesCount' and (key('objectsGroupsByName', string(parameters[2])) or ../events[type='BuiltinCommonInstructions::ForEach'] or contains(parameters[4],'SceneInstancesCount('))">
                     <xsl:call-template name="instructionConditionGDNode">
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
@@ -178,7 +193,7 @@ Created By: Travis Berthelot
                                 $typeValue = 'BoundingBoxCenterY' or
                                 $typeValue = 'Height' or
                                 $typeValue = 'IsTotalForceAngleAround' or
-                                $typeValue = 'VariableChildCount' or
+                                $typeValue = 'VariableChildCount' or $typeValue = 'SceneVariableChildCount' or
                                 $typeValue = 'BoundingBoxRight' or
                                 $typeValue = 'CursorX' or
                                 $typeValue = 'TimeScale' or
@@ -372,14 +387,11 @@ Created By: Travis Berthelot
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                     </xsl:call-template>
                 </xsl:when>
-                <xsl:when test="$typeValue = 'SoundChannelPlayingOffset'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
-                </xsl:when>
-                <xsl:when test="$typeValue = 'MusicChannelPlayingOffset'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
-                </xsl:when>
-                <xsl:when test="$typeValue = 'SoundChannelPitch'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
+                <xsl:when test="$typeValue = 'SoundChannelPlayingOffset' or $typeValue = 'MusicChannelPlayingOffset' or $typeValue = 'SoundChannelPitch'">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
                 </xsl:when>
                 <xsl:when test="$typeValue = 'MusicChannelPitch'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
@@ -648,9 +660,7 @@ Created By: Travis Berthelot
                     <xsl:when test="$typeValue = 'SeDirige'" >
                         //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
                     </xsl:when>
-                    <xsl:when test="$typeValue = 'EstTourne'" >
-                        //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
-                    </xsl:when>
+
                         
 
 
@@ -726,18 +736,6 @@ Created By: Travis Berthelot
                     <xsl:when test="$typeValue = 'CameraHeight'" >
                         //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
                     </xsl:when>
-                    <xsl:when test="$typeValue = 'CameraBorderLeft'" >
-                        //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
-                    </xsl:when>
-                    <xsl:when test="$typeValue = 'CameraBorderRight'" >
-                        //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
-                    </xsl:when>
-                    <xsl:when test="$typeValue = 'CameraBorderTop'" >
-                        //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
-                    </xsl:when>
-                    <xsl:when test="$typeValue = 'CameraBorderBottom'" >
-                        //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
-                    </xsl:when>                        
                 <xsl:when test="$typeValue = 'LayerVisible'" >
                     
                     <xsl:call-template name="layerVisibleConditionGDNode" >
@@ -750,9 +748,7 @@ Created By: Travis Berthelot
                     </xsl:call-template>
                     
                 </xsl:when>                
-                    <xsl:when test="$typeValue = 'CameraAngle'" >
-                        //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
-                    </xsl:when>
+
                     <xsl:when test="$typeValue = 'LayerEffectEnabled'" >
                         //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
                     </xsl:when>
@@ -969,9 +965,7 @@ Created By: Travis Berthelot
                         //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
                     </xsl:when>
                     
-                    <xsl:when test="$typeValue = 'IsMouseInsideCanvas'" >
-                        //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
-                    </xsl:when>
+
                     <xsl:when test="$typeValue = 'SourisX'" >
                         //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
                     </xsl:when>

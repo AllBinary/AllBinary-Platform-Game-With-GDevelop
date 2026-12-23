@@ -14,6 +14,9 @@
 package org.allbinary.game.canvas;
 
 import java.util.HashMap;
+import java.util.HashSet;
+import javax.microedition.media.Control;
+import javax.microedition.media.control.RateControl;
 import org.allbinary.game.layout.GDNode;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
@@ -51,14 +54,36 @@ public class GDGlobals {
     final HashMap<Integer, Channel> soundChannels = new HashMap<>();
     final HashMap<Integer, Channel> musicChannels = new HashMap<>();
 
+    private final HashSet<Sound> loadedSounds = new HashSet<>();
+
     public PlayerComposite prepareAudio(final Sound sound) throws Exception {
+        this.loadedSounds.add(sound);
         if (sound.getPlayerP() == NoPlayer.NO_PLAYER) {
             sound.init();
         }
         return (PlayerComposite) sound.getPlayerP();
     }
 
+    protected final void includeLoadedAudio(final BasicArrayList sounds) throws Exception {
+        for (int i = 0; i < sounds.size(); i++) {
+            this.loadedSounds.add((Sound)sounds.get(i));
+        }
+    }
+
+    public void unloadAllAudio(final BasicArrayList[] channels) throws Exception {
+        for (final Sound sound : new HashSet<>(this.loadedSounds)) {
+            this.unloadAudio(sound);
+        }
+        this.musicChannels.clear();
+        this.soundChannels.clear();
+        this.extraChannels.clear();
+        for (final BasicArrayList list : channels) {
+            if (list != null) { list.clear(); }
+        }
+    }
+
     public void unloadAudio(final Sound sound) throws Exception {
+        this.loadedSounds.remove(sound);
         if (sound.getPlayerP() == NoPlayer.NO_PLAYER) {
             return;
         }
@@ -98,6 +123,25 @@ public class GDGlobals {
         if (index < 0) { throw new IllegalArgumentException("Negative channel " + index); }
         if (!this.extraChannels.containsKey(index)) { this.extraChannels.put(index,new BasicArrayListD()); }
         return this.extraChannels.get(index);
+    }
+
+    public void stopMusicChannel(final int index) throws Exception {
+        final Channel channel = this.musicChannels.remove(index);
+        if (channel != null) { channel.player.stop(); }
+    }
+
+    public static double pitch(final Channel channel) {
+        if (channel == null) { return 1; }
+        final Control control = channel.player.getControl("RateControl");
+        if (control instanceof RateControl) { return ((RateControl)control).getRate() / 100000.0; }
+        return 1;
+    }
+
+    public static void applyPitch(final PlayerComposite player, final double pitch) {
+        final Control control = player.getControl("RateControl");
+        if (control instanceof RateControl) {
+            ((RateControl)control).setRate((int)Math.round(Math.max(0.5, Math.min(4, pitch)) * 100000));
+        }
     }
 
     public void trackSound(final int index, final PlayerComposite player, final int volume) {

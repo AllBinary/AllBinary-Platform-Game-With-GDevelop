@@ -54,6 +54,26 @@ public class GDUtil {
         return this.globalsGameTickTimeDelayHelper.timeDelta * .001;
     }
 
+    private boolean adaptResolution;
+    private String resizeMode = "";
+
+    public void setAdaptResolution(final boolean enabled, final int projectWidth, final int projectHeight) {
+        if (enabled && this.resolutionWidth == 0) {
+            this.setResolution(projectWidth, projectHeight);
+        }
+        this.adaptResolution = enabled;
+    }
+
+    public void setResizeMode(final String mode) {
+        this.resizeMode = mode;
+    }
+
+    public boolean mouseInsideCanvas() {
+        final int x = this.MouseX();
+        final int y = this.MouseY();
+        return x >= 0 && y >= 0 && x < this.ScreenWidth() && y < this.gameTickDisplayInfoSingleton.getLastHeight();
+    }
+
     private int resolutionWidth;
     private int resolutionHeight;
 
@@ -65,6 +85,8 @@ public class GDUtil {
     }
 
     public void resetResolution() {
+        this.adaptResolution = false;
+        this.resizeMode = "";
         this.resolutionWidth = 0;
         this.resolutionHeight = 0;
     }
@@ -74,11 +96,25 @@ public class GDUtil {
     }
 
     public int SceneWindowWidth() {
-        return this.resolutionWidth > 0 ? this.resolutionWidth : this.gameTickDisplayInfoSingleton.getLastWidth();
+        final int physical = this.gameTickDisplayInfoSingleton.getLastWidth();
+        final int other = this.gameTickDisplayInfoSingleton.getLastHeight();
+        if (this.adaptResolution && this.resolutionHeight > 0 && physical > 0 && other > 0
+                && ("adaptWidth".equals(this.resizeMode) || ("scaleOuter".equals(this.resizeMode)
+                && (long) physical * this.resolutionHeight > (long) other * this.resolutionWidth))) {
+            return (int) ((long) this.resolutionHeight * physical / other);
+        }
+        return this.resolutionWidth > 0 ? this.resolutionWidth : physical;
     }
 
     public int SceneWindowHeight() {
-        return this.resolutionHeight > 0 ? this.resolutionHeight : this.gameTickDisplayInfoSingleton.getLastHeight();
+        final int physical = this.gameTickDisplayInfoSingleton.getLastHeight();
+        final int other = this.gameTickDisplayInfoSingleton.getLastWidth();
+        if (this.adaptResolution && this.resolutionWidth > 0 && physical > 0 && other > 0
+                && ("adaptHeight".equals(this.resizeMode) || ("scaleOuter".equals(this.resizeMode)
+                && (long) physical * this.resolutionWidth > (long) other * this.resolutionHeight))) {
+            return (int) ((long) this.resolutionWidth * physical / other);
+        }
+        return this.resolutionHeight > 0 ? this.resolutionHeight : physical;
     }
 
     // Event expressions can generate a different tint on every spawn.

@@ -8,6 +8,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Random;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import javax.microedition.lcdui.Canvas;
@@ -28,6 +29,7 @@ public final class GDInstructionState {
     public AllBinaryGameLayerManager layerManager = AllBinaryGameLayerManager.getNullInstance();
     final GDInstructionVariables variables = new GDInstructionVariables();
     final HashMap<String, Double> layerTimeScale = new HashMap<>();
+    final HashMap<String, Double> cameraAngles = new HashMap<>();
     final HashMap<String, Integer> cameraX = new HashMap<>();
     final HashMap<String, Integer> cameraY = new HashMap<>();
 
@@ -411,6 +413,7 @@ public final class GDInstructionState {
         }
         this.originalColors.clear();
         this.effects.clear();
+        this.cameraAngles.clear();
         this.cameraX.clear();
         this.cameraY.clear();
         this.tweens.clear();
@@ -529,11 +532,19 @@ public final class GDInstructionState {
     }
 
     final HashMap<Integer, GDGameLayer> nearestByNode = new HashMap<>();
+    final Random instanceRandom = new Random();
+    private final HashMap<Integer, GDInstanceSelection> instancePicks = new HashMap<>();
+
+    GDInstanceSelection picks(final int node) {
+        if (!this.instancePicks.containsKey(node)) { this.instancePicks.put(node, new GDInstanceSelection()); }
+        return this.instancePicks.get(node);
+    }
 
     public void finishFrame() {
         this.pointerDeltaX = 0;
         this.pointerDeltaY = 0;
         this.nearestByNode.clear();
+        for (final GDInstanceSelection selection : this.instancePicks.values()) { selection.reset(); }
         this.touchStarted = false;
         this.touchStarts.clear();
         this.touchEnds.clear();
@@ -593,7 +604,7 @@ public final class GDInstructionState {
     }
 
     private static final class Fade {
-        private final GDGlobals game;
+        private final HashMap<Integer,GDGlobals.Channel> channels;
         private final int index;
         private final GDGlobals.Channel channel;
         private final int initial;
@@ -601,17 +612,17 @@ public final class GDInstructionState {
         private final long start = System.currentTimeMillis();
         private final long duration;
 
-        Fade(final GDGlobals game, final int index, final int target, final long duration) {
-            this.game = game;
+        Fade(final HashMap<Integer,GDGlobals.Channel> channels, final int index, final int target, final long duration) {
+            this.channels = channels;
             this.index = index;
-            this.channel = game.musicChannels.get(index);
+            this.channel = channels.get(index);
             this.initial = this.channel.volume;
             this.target = Math.max(0, Math.min(100, target));
             this.duration = duration;
         }
 
         boolean step(final long now) {
-            if (this.game.musicChannels.get(this.index) != this.channel) { return true; }
+            if (this.channels.get(this.index) != this.channel) { return true; }
             final double ratio = this.duration <= 0 ? 1 : Math.min(1, Math.max(0, now - this.start) / (double) this.duration);
             final int volume = (int) Math.round(this.initial + (this.target - this.initial) * ratio);
             this.channel.player.setVolume(volume, volume);
@@ -622,12 +633,15 @@ public final class GDInstructionState {
     }
 
     void channel(final GDGlobals game, final int index, final String action, final int volume, final double seconds) throws Exception {
-        if ("FadeMusicVolume".equals(action)) {
-            if (!game.musicChannels.containsKey(index)) { return; }
+        if ("FadeMusicVolume".equals(action) || "FadeSoundVolume".equals(action)) {
+            final HashMap<Integer,GDGlobals.Channel> channels = "FadeSoundVolume".equals(action)
+                    ? game.soundChannels : game.musicChannels;
+            if (!channels.containsKey(index)) { return; }
             for (int j = this.fades.size() - 1; j >= 0; j--) {
-                if (this.fades.get(j).index == index) { this.fades.remove(j); }
+                final Fade current = this.fades.get(j);
+                if (current.channels == channels && current.index == index) { this.fades.remove(j); }
             }
-            final Fade fade = new Fade(game, index, volume, (long) (seconds * 1000));
+            final Fade fade = new Fade(channels, index, volume, (long) (seconds * 1000));
             if (!fade.step(System.currentTimeMillis())) { this.fades.add(fade); }
             return;
         }
