@@ -127,7 +127,7 @@ Created By: Travis Berthelot
                         //gdObjectName=<xsl:value-of select="$gdObjectName" />
 
 <!--                    <xsl:variable name="closedValueForGDObject" ><xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:if test="text() = '&lt;' or text() = '&lt;='" >GDGameLayer.getYP()</xsl:if><xsl:if test="text() = '&gt;' or text() = '&gt;='" >.Y2()</xsl:if></xsl:if></xsl:for-each></xsl:variable>-->
-                        <xsl:variable name="closedValueForGDObject" ><xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:if test="text() = '&lt;' or text() = '&lt;=' or text() = '&gt;' or text() = '&gt;='" >GDGameLayer.getYP()</xsl:if></xsl:if></xsl:for-each></xsl:variable>
+                        <xsl:variable name="closedValueForGDObject" ><xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:if test="text() = '&lt;' or text() = '&lt;=' or text() = '&gt;' or text() = '&gt;=' or text() = '!=' or text() = '='" >GDGameLayer.getYP()</xsl:if></xsl:if></xsl:for-each></xsl:variable>
                         
                         <xsl:variable name="hasKnownParamsFromParent" ><xsl:if test="contains($hasForEachProcessGD, 'found') or contains($hasCollisionProcessGD, 'found') or contains($hasDistanceProcessGD, 'found') or contains($hasLinkedObjectsPickObjectsLinkedToProcessGD, 'found')" >found</xsl:if></xsl:variable>
                         <xsl:if test="not(contains($hasKnownParamsFromParent, 'found'))" >                            

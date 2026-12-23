@@ -30,9 +30,15 @@ import org.allbinary.J2MEUtil;
 import org.allbinary.game.init.GDGameStaticInitializerFactory;
         <xsl:for-each select="layouts" >
             <xsl:variable name="layoutName" select="name" />
+            <xsl:variable name="layoutWords">
+                <xsl:call-template name="camelcase">
+                    <xsl:with-param name="text" select="translate($layoutName, '_', ' ')"/>
+                </xsl:call-template>
+            </xsl:variable>
+            <xsl:variable name="layoutClassName" select="translate($layoutWords, ' ', '')"/>
             <xsl:variable name="layoutIndex" select="position() - 1" />
             <xsl:if test="number($layoutIndex) = <GD_CURRENT_INDEX>" >
-import org.allbinary.game.level.GDGame<xsl:value-of select="$layoutName" />LevelBuilder;
+import org.allbinary.game.level.GDGame<xsl:value-of select="$layoutClassName" />LevelBuilder;
             </xsl:if>
         </xsl:for-each>
     
@@ -132,9 +138,15 @@ import org.allbinary.logic.system.security.licensing.AbeClientInformationInterfa
 
         <xsl:for-each select="layouts" >
             <xsl:variable name="layoutName" select="name" />
+            <xsl:variable name="layoutWords">
+                <xsl:call-template name="camelcase">
+                    <xsl:with-param name="text" select="translate($layoutName, '_', ' ')"/>
+                </xsl:call-template>
+            </xsl:variable>
+            <xsl:variable name="layoutClassName" select="translate($layoutWords, ' ', '')"/>
             <xsl:variable name="layoutIndex" select="position() - 1" />
             <xsl:if test="number($layoutIndex) = <GD_CURRENT_INDEX>" >
-public class GDGame<xsl:value-of select="$layoutName" />Canvas extends CombatGameCanvas //MultiPlayerGameCanvas //AllBinaryGameCanvas
+public class GDGame<xsl:value-of select="$layoutClassName" />Canvas extends CombatGameCanvas //MultiPlayerGameCanvas //AllBinaryGameCanvas
 {
 
     private final BasicColorUtil basicColorUtil = BasicColorUtil.getInstance();
@@ -164,7 +176,7 @@ public class GDGame<xsl:value-of select="$layoutName" />Canvas extends CombatGam
        
     private final AbeClientInformationInterface abeClientInformation;
     
-    public GDGame<xsl:value-of select="$layoutName" />Canvas(final AbeClientInformationInterface abeClientInformation,
+    public GDGame<xsl:value-of select="$layoutClassName" />Canvas(final AbeClientInformationInterface abeClientInformation,
         final CommandListener commandListener, final AllBinaryGameLayerManager allBinaryGameLayerManager) 
         throws Exception
     {
@@ -250,7 +262,7 @@ public class GDGame<xsl:value-of select="$layoutName" />Canvas extends CombatGam
     }
 
     <!-- 
-    public GDGame<xsl:value-of select="$layoutName" />Canvas(AllBinaryGameLayerManager allBinaryGameLayerManager)
+    public GDGame<xsl:value-of select="$layoutClassName" />Canvas(AllBinaryGameLayerManager allBinaryGameLayerManager)
     throws Exception
     {
         this(null, allBinaryGameLayerManager);
@@ -546,7 +558,7 @@ public class GDGame<xsl:value-of select="$layoutName" />Canvas extends CombatGam
 
         final AllBinaryGameLayerManager layerManager = this.getLayerManager();
 
-        new GDGame<xsl:value-of select="$layoutName" />LevelBuilder(layerManager).build();
+        new GDGame<xsl:value-of select="$layoutClassName" />LevelBuilder(layerManager).build();
 
         progressCanvas.addNormalPortion(this.portion, "Set Background");
 

@@ -159,7 +159,7 @@ Created By: Travis Berthelot
 
                             };
                             this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />] = NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
-                            <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDNode = NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
+                            <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:call-template name="externalLayoutNodeField"/> = NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
     </xsl:template>
 
     <xsl:template name="externalLinkLayoutGDNodeCall" >
@@ -167,7 +167,7 @@ Created By: Travis Berthelot
 
                             GD<xsl:value-of select="$layoutIndex" />Game<xsl:value-of select="position() - 1" />ExternalLinkLayoutGDNode.getInstance().init(imageResources, resources);
                             this.layoutNameList.add("<xsl:value-of select="name" />");
-                            this.layoutGDNodeList.add(<xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDNode);
+                            this.layoutGDNodeList.add(<xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:call-template name="externalLayoutNodeField"/>);
     </xsl:template>
 
     <xsl:template name="externalLinkLayoutGDNode" >
@@ -196,19 +196,36 @@ Created By: Travis Berthelot
                                     this.logUtil.putF(this.EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "<xsl:value-of select="name" />", this, this.commonStrings.PROCESS);
                                     
                                     //Create the Objects in the layout=<xsl:value-of select="name" />
-                                    <xsl:call-template name="createInstancesCalls" >
-                                        <xsl:with-param name="layoutIndex" >
-                                            <xsl:value-of select="$layoutIndex" />
-                                        </xsl:with-param>
-                                        <xsl:with-param name="layoutType" >External</xsl:with-param>
-                                    </xsl:call-template>
-                                    
+                                    <xsl:choose>
+                                        <xsl:when test="count(instances) &gt; 512">
+                                            <xsl:variable name="externalIndex" select="count(preceding-sibling::externalLayouts)"/>
+                                            <xsl:for-each select="instances[(position() - 1) mod 512 = 0]">
+                                    this.createBatch<xsl:value-of select="position()"/>();
+                                            </xsl:for-each>
                                     return true;
                                 }
-
+                                            <xsl:for-each select="instances">
+                                                <xsl:if test="(position() - 1) mod 512 = 0">
+                                private void createBatch<xsl:value-of select="floor((position() - 1) div 512) + 1"/>() throws Exception {
+                                                </xsl:if>
+                                    GD<xsl:value-of select="$externalIndex"/>GameExternal<xsl:value-of select="position() - 1"/>CreateInstance.getInstance().init(this.imageResources, this.resources);
+                                                <xsl:if test="position() mod 512 = 0 or position() = last()">
+                                }
+                                                </xsl:if>
+                                            </xsl:for-each>
+                                        </xsl:when>
+                                        <xsl:otherwise>
+                                            <xsl:call-template name="createInstancesCalls" >
+                                                <xsl:with-param name="layoutIndex" select="count(preceding-sibling::externalLayouts)"/>
+                                                <xsl:with-param name="layoutType">External</xsl:with-param>
+                                            </xsl:call-template>
+                                    return true;
+                                }
+                                        </xsl:otherwise>
+                                    </xsl:choose>
                             };
                             this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />] = NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
-                            <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDNode = NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
+                            <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:call-template name="externalLayoutNodeField"/> = NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
 
     </xsl:template>
 

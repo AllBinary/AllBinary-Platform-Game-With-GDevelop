@@ -10,7 +10,19 @@
 
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
 
+    <xsl:import href="./GDInstructionLiteral.xsl"/>
     <xsl:output method="html"/>
+
+    <!-- Keep the runtime lookup name independent from Java field syntax. -->
+    <xsl:template name="externalLayoutNodeField">
+        <xsl:choose>
+            <xsl:when test="self::externalLayouts and (translate(name,'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_','') != '' or contains('0123456789',substring(name,1,1)) or ../externalEvents/name=name)">
+                <xsl:text>gd$externalLayout$</xsl:text><xsl:value-of select="count(preceding-sibling::externalLayouts)"/>
+            </xsl:when>
+            <xsl:otherwise><xsl:value-of select="name"/></xsl:otherwise>
+        </xsl:choose>
+        <xsl:text>GDNode</xsl:text>
+    </xsl:template>
 
     <xsl:template name="addGlobals">
         <xsl:param name="text" />
@@ -418,12 +430,16 @@
         <xsl:param name="name" />
         <xsl:param name="layoutIndex" />
 
+        <!-- A layout object and a game variable can legally have the same name.
+             Object layer lists still belong to the scene. -->
+        <xsl:param name="variableLookup" select="false()"/>
+        <xsl:variable name="sceneObject" select="ancestor-or-self::layouts/objects[name = $name]"/>
         <xsl:variable name="isGlobal" >
         <xsl:for-each select="/game" >
             <xsl:for-each select="objects" >
                 <xsl:if test="name = $name" >found</xsl:if>
             </xsl:for-each>
-            <xsl:for-each select="variables" >
+            <xsl:for-each select="variables[$variableLookup or not($sceneObject)]" >
                 <xsl:if test="name = $name" >found</xsl:if>
             </xsl:for-each>
         </xsl:for-each>
@@ -436,7 +452,7 @@
             <xsl:for-each select="objects" >
                 <xsl:if test="name = $name" ><xsl:value-of select="name" />found</xsl:if>
             </xsl:for-each>
-            <xsl:for-each select="variables" >
+            <xsl:for-each select="variables[$variableLookup or not($sceneObject)]" >
                 <xsl:if test="name = $name" ><xsl:value-of select="name" />found</xsl:if>
             </xsl:for-each>
             </xsl:if>
@@ -538,6 +554,37 @@
         <xsl:if test="contains($isGlobal, 'found')" >gdGlobalsObjectsFactory</xsl:if><xsl:if test="not(contains($isGlobal, 'found'))" >this.gdObjectsFactory</xsl:if>
     </xsl:template>
 
+        <!-- GDevelop can serialize an integer as 1.0. Emit matching literals and
+         field types for initialization and reset without truncating fractions. -->
+    <xsl:template name="javaVariableNumber">
+        <xsl:param name="declare" select="false()"/>
+        <xsl:text>&#10;</xsl:text>
+        <xsl:variable name="number" select="number(value)"/>
+        <xsl:variable name="lower" select="translate(name, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')"/>
+        <xsl:variable name="speed" select="type = 'number' and contains($lower, 'speed')"/>
+        <xsl:variable name="writes" select="ancestor::layouts//actions[(type/value = 'SetNumberVariable' or type/value = 'ModVarScene') and parameters[1] = current()/name]/parameters[3]"/>
+        <xsl:variable name="fractionalWrite" select="$writes[number(.) = number(.) and number(.) != floor(number(.)) or contains(., '.ScaleX()') or contains(., '.ScaleY()')]"/>
+        <xsl:variable name="floating" select="$fractionalWrite or contains(name, 'Float') or contains($lower, '_speed') or ($number = $number and floor($number) != $number)"/>
+        <xsl:variable name="long" select="contains(name, 'time') or contains(name, 'Time') or contains(name, 'Delay') or contains(name, 'Long') or contains(name, 'MAX_VALUE') or $number &gt; 2147483647 or $number &lt; -2147483648"/>
+        <xsl:choose>
+            <xsl:when test="not($declare)">this.</xsl:when>
+            <xsl:when test="$floating"><xsl:text>public float </xsl:text></xsl:when>
+            <xsl:when test="$long"><xsl:text>public long </xsl:text></xsl:when>
+            <xsl:otherwise><xsl:text>public int </xsl:text></xsl:otherwise>
+        </xsl:choose>
+        <xsl:value-of select="name"/><xsl:text> = </xsl:text>
+        <xsl:choose>
+            <xsl:when test="not($number = $number)">0</xsl:when>
+            <xsl:when test="$floating"><xsl:value-of select="value"/>f</xsl:when>
+            <xsl:when test="value = '9223372036854776000'">9223372036854775807L</xsl:when>
+            <xsl:when test="$long and not(contains(value, '.'))"><xsl:value-of select="value"/>L</xsl:when>
+            <xsl:otherwise>
+                <xsl:value-of select="$number"/><xsl:if test="$long">L</xsl:if>
+            </xsl:otherwise>
+        </xsl:choose>
+        <xsl:if test="$speed"><xsl:text> * GDConfig.getInstance().getScaleHack()</xsl:text></xsl:if>;<xsl:text>&#10;</xsl:text>
+    </xsl:template>
+
     <xsl:template name="variables" >
                         <xsl:for-each select="variables" >
                             <xsl:variable name="name" ><xsl:call-template name="lower-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template></xsl:variable>
@@ -549,40 +596,12 @@
                                 <xsl:if test="value = '' or number(value) != value or contains(name, 'String')" >
                         public String <xsl:value-of select="name" /> = <xsl:if test="value = ''" >this.stringUtil.EMPTY_STRING</xsl:if><xsl:if test="value != ''" >"<xsl:value-of select="value" />"</xsl:if>;
                                 </xsl:if>
-                                <xsl:if test="not(value = '' or number(value) != value or contains(name, 'String'))" >
-                        public int <xsl:value-of select="name" /> = <xsl:value-of select="value" />;
-                                </xsl:if>
+                                <xsl:if test="not(value = '' or number(value) != value or contains(name, 'String'))" ><xsl:call-template name="javaVariableNumber"><xsl:with-param name="declare" select="true()"/></xsl:call-template></xsl:if>
                             </xsl:if>
                             <xsl:if test="type = 'boolean'" >
                         public boolean <xsl:value-of select="name" /> = <xsl:value-of select="value" />;
                             </xsl:if>
-                            <xsl:if test="type = 'number'" >
-                                <xsl:if test="contains(name, 'Float')" >
-                        public float <xsl:value-of select="name" /> = <xsl:value-of select="value" />;
-                                </xsl:if>
-                                <xsl:if test="contains($name, 'speed')" >
-                        //TWB - speed hack
-                                    <xsl:if test="contains($name, '_speed')" >
-                        public float <xsl:value-of select="name" /> = <xsl:value-of select="value" /> * GDConfig.getInstance().getScaleHack();
-                                    </xsl:if>
-                                    <xsl:if test="contains($name, 'speed') and not(contains($name, '_speed'))" >
-                        public int <xsl:value-of select="name" /> = <xsl:value-of select="value" /> * GDConfig.getInstance().getScaleHack();
-                                    </xsl:if>
-                                </xsl:if>
-                                <xsl:if test="not(contains(name, 'time') or contains(name, 'Time') or contains(name, 'Delay') or contains(name, 'MAX_VALUE') or contains($name, 'speed') or contains(name, 'Long') or contains(name, 'Float'))" >
-                        public int <xsl:value-of select="name" /> = <xsl:value-of select="value" />;
-                                </xsl:if>
-                                <xsl:if test="(contains(name, 'time') or contains(name, 'Time') or contains(name, 'Delay') or contains(name, 'MAX_VALUE') or contains(name, 'Long')) and not(contains(name, 'Float'))" >
-                                    <xsl:if test="value != '9223372036854776000'" >
-                        public long <xsl:value-of select="name" /> = <xsl:value-of select="value" />;
-                                    </xsl:if>
-                                    <xsl:if test="value = '9223372036854776000'" >
-                        //Long.MAX_VALUE = 9223372036854776000 GD does not like the real value 9223372036854775807L
-                        public long <xsl:value-of select="name" /> = 9223372036854775807L;
-                                    </xsl:if>
-                                </xsl:if>
-                            </xsl:if>
-                        //array
+                            <xsl:if test="type = 'number'"><xsl:call-template name="javaVariableNumber"><xsl:with-param name="declare" select="true()"/></xsl:call-template></xsl:if>
                         <xsl:if test="type = 'array'" >
                             <xsl:if test="contains(name, 'BoolArray')" >
                         public boolean[] <xsl:value-of select="name" /> = {
@@ -622,14 +641,24 @@
 
                             </xsl:if>
 
-                            <xsl:if test="not(contains(name, 'IntArray') or contains(name, 'LongArray') or contains(name, 'BoolArray') or contains(name, 'highScoresNameArray'))" >
+                            <xsl:variable name="numericChildren" select="(children and not(children[not(type = 'number')])) or (not(children) and ancestor::layouts//actions[type/value = 'PushNumber' or type/value = 'SceneVariablePushNumber']/parameters[1] = current()/name)"/>
+                            <xsl:if test="$numericChildren and not(contains(name, 'IntArray') or contains(name, 'LongArray') or contains(name, 'BoolArray') or contains(name, 'highScoresNameArray'))">
+                        public int <xsl:value-of select="name"/>Index = 0;
+                        public <xsl:choose><xsl:when test="children[contains(value,'.')]">double</xsl:when><xsl:otherwise>int</xsl:otherwise></xsl:choose>[] <xsl:value-of select="name"/> = {<xsl:for-each select="children"><xsl:value-of select="value"/>,</xsl:for-each>};
+                            </xsl:if>
+                            <xsl:variable name="matrix" select="(children and not(children[type!='array'])) or (not(children) and ancestor::layouts[1]//actions[type/value='ArrayTools::AppendAll' and parameters[3]=current()/name and parameters[2]=ancestor::layouts[1]/variables[children/type='array']/name])"/>
+                            <xsl:if test="$matrix and not(contains(name,'IntArray') or contains(name,'LongArray') or contains(name,'BoolArray') or contains(name,'highScoresNameArray'))">
+                        public int <xsl:value-of select="name"/>Index = 0;
+                        public String[][] <xsl:value-of select="name"/> = {<xsl:for-each select="children">{<xsl:for-each select="children">"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value,'&#10;&#13;','  ')"/></xsl:call-template>",</xsl:for-each>},<xsl:text>&#10;</xsl:text></xsl:for-each>};
+                            </xsl:if>
+                            <xsl:if test="not($matrix) and not($numericChildren) and not(contains(name, 'IntArray') or contains(name, 'LongArray') or contains(name, 'BoolArray') or contains(name, 'highScoresNameArray'))" >
                                 
                                 <xsl:if test="contains(name, 'Size2') or contains(name, 'Size3')" >
                                     //TWB - Hack skipping strings that should be defined already.
                                 </xsl:if>
                                 <xsl:if test="not(contains(name, 'Size2') or contains(name, 'Size3'))" >
                                 <xsl:for-each select="children" >
-                                    <xsl:if test="not(preceding::variables/children/value = value)" >
+                                    <xsl:if test="not(preceding::variables/children/value = value) and not(contains(value, '-'))" >
                                         <xsl:if test="string-length(value) > 0" >
                         public final String <xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(translate(value, '.', '_'), ':', '_'), '\', '_')" /></xsl:with-param></xsl:call-template> = "<xsl:value-of select="value" />";
                                         </xsl:if>
@@ -640,7 +669,8 @@
                         public int <xsl:value-of select="name" />Index = 0;
                         public String[] <xsl:value-of select="name" /> = {
                                         <xsl:for-each select="children" >
-                                            <xsl:if test="string-length(value) > 0" ><xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(translate(value, '.', '_'), ':', '_'), '\', '_')" /></xsl:with-param></xsl:call-template>,</xsl:if>
+                                            <xsl:if test="string-length(value) > 0 and contains(value, '-')">"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="value"/></xsl:call-template>",</xsl:if>
+                                            <xsl:if test="string-length(value) > 0 and not(contains(value, '-'))" ><xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(translate(value, '.', '_'), ':', '_'), '\', '_')" /></xsl:with-param></xsl:call-template>,</xsl:if>
                                             <xsl:if test="string-length(value) = 0" >stringUtil.EMPTY_STRING,</xsl:if>
                                         <xsl:text>&#10;</xsl:text>
                                         </xsl:for-each>                                        
@@ -674,37 +704,13 @@
                                 <xsl:if test="value = '' or number(value) != value or contains(name, 'String')" >
                         this.<xsl:value-of select="name" /> = <xsl:if test="value = ''" >stringUtil.EMPTY_STRING</xsl:if><xsl:if test="value != ''" >"<xsl:value-of select="value" />"</xsl:if>;
                                 </xsl:if>
-                                <xsl:if test="not(value = '' or number(value) != value or contains(name, 'String'))" >
-                        this.<xsl:value-of select="name" /> = <xsl:value-of select="value" />;
-                                </xsl:if>
+                                <xsl:if test="not(value = '' or number(value) != value or contains(name, 'String'))" ><xsl:call-template name="javaVariableNumber"/></xsl:if>
                             </xsl:if>
                             <xsl:if test="type = 'boolean'" >
                         this.<xsl:value-of select="name" /> = <xsl:value-of select="value" />;
                             </xsl:if>
-                            <xsl:if test="type = 'number'" >
-                                <xsl:if test="contains(name, 'scale')" >
-                        //Skip resetting scale
-                                </xsl:if>
-                                <xsl:if test="not(contains(name, 'scale'))" >
-                                <xsl:if test="contains($name, 'speed')" >
-                        //TWB - speed hack
-                        this.<xsl:value-of select="name" /> = <xsl:value-of select="value" /> * GDConfig.getInstance().getScaleHack();
-                                </xsl:if>
-                                <xsl:if test="not(contains(name, 'Time') or contains(name, 'Delay') or contains(name, 'MAX_VALUE') or contains($name, 'speed'))" >
-                        this.<xsl:value-of select="name" /> = <xsl:value-of select="value" />;
-                                </xsl:if>
-                                <xsl:if test="contains(name, 'Time') or contains(name, 'Delay') or contains(name, 'MAX_VALUE')" >
-                                    <xsl:if test="value != '9223372036854776000'" >
-                        this.<xsl:value-of select="name" /> = <xsl:value-of select="value" />;
-                                    </xsl:if>
-                                    <xsl:if test="value = '9223372036854776000'" >
-                        //Long.MAX_VALUE = 9223372036854776000 GD does not like the real value 9223372036854775807L
-                        this.<xsl:value-of select="name" /> = 9223372036854775807L;
-                                    </xsl:if>
-                                </xsl:if>
-                                </xsl:if>
-                            </xsl:if>
-                            <xsl:if test="type = 'array'" >
+                            <xsl:if test="type = 'number' and not(contains(name, 'scale'))"><xsl:call-template name="javaVariableNumber"/></xsl:if>
+                        <xsl:if test="type = 'array'" >
                         //array
                             <xsl:if test="contains(name, 'BoolArray')" >
                         this.<xsl:value-of select="name" /> = new boolean[] {
@@ -763,6 +769,14 @@
         <xsl:variable name="normalized-text" select="concat(' ', normalize-space($text), ' ')"/>
         <xsl:variable name="padded-word" select="concat(' ', $word, ' ')"/>
         <xsl:if test="contains($normalized-text, $padded-word)" >found</xsl:if>
+    </xsl:template>
+
+    <!-- Only the Java identifier changes. The string value keeps the animation name. -->
+    <xsl:template name="javaAnimationConstant">
+        <xsl:if test="string-length(name) and contains('0123456789', substring(name, 1, 1))">ANIMATION_</xsl:if>
+        <xsl:call-template name="upper-case">
+            <xsl:with-param name="text" select="translate(name, ' -.;!:/(),+&quot;?', '_____________')"/>
+        </xsl:call-template>
     </xsl:template>
 
 </xsl:stylesheet>

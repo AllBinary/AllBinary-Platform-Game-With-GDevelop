@@ -1,3 +1,5 @@
+-org/mapgenerator/LayerType.c
+-org/mapgenerator/TileType.c
 -org/allbinary/logic/system/security/crypt/jcehelper/SecretComposite.c
 org/eclipse/swt/internal/Library.c
 org/eclipse/swt/graphics/EclipseDevice.c

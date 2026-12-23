@@ -32,21 +32,18 @@ Created By: Travis Berthelot
                     
                         //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
 
-                        <xsl:variable name="fileName" ><xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:call-template name="after-lastIndexOf"><xsl:with-param name="string" ><xsl:value-of select="text()" /></xsl:with-param><xsl:with-param name="char" >/</xsl:with-param></xsl:call-template></xsl:if></xsl:for-each></xsl:variable>
-                        <xsl:variable name="fileName2" ><xsl:value-of select="translate(substring-before($fileName, '.'), '_', ' ')" /></xsl:variable>
-                        <xsl:variable name="fileName3" ><xsl:call-template name="camelcase" ><xsl:with-param name="text" ><xsl:value-of select="$fileName2" /></xsl:with-param></xsl:call-template></xsl:variable>
-                        <xsl:variable name="fileName4" ><xsl:value-of select="translate($fileName3, ' ', '')" /></xsl:variable>
+                        <xsl:variable name="fileName4"><xsl:call-template name="soundClassStem"/></xsl:variable>
                         
                         <xsl:variable name="volume" ><xsl:for-each select="parameters" ><xsl:if test="position() = 4" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
                         try {
 
                             final Sound sound = <xsl:if test="not($fileName4 = 'Select' or $fileName4 = 'Error')" >GD</xsl:if><xsl:value-of select="$fileName4" />Sound.getInstance();
-                            final PlayerComposite player = (PlayerComposite) sound.getPlayerP();
+                            final PlayerComposite player = this.gameGlobals.prepareAudio(sound);
                             
                             int leftVolume = 100;
                             int rightVolume = 100;
                             <xsl:if test="string-length($volume) > 0 and (number($volume) = $volume or contains($volume, 'Variable'))" >
-                            final int volume = <xsl:value-of select="$volume" />;
+                            final int volume = <xsl:choose><xsl:when test="contains($volume,'[')">this.globals.instructions.readNumber(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$volume"/></xsl:call-template>")</xsl:when><xsl:otherwise><xsl:value-of select="$volume"/></xsl:otherwise></xsl:choose>;
                             //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + volume, this, this.commonStrings.PROCESS);
                             leftVolume = volume;
                             rightVolume = volume;

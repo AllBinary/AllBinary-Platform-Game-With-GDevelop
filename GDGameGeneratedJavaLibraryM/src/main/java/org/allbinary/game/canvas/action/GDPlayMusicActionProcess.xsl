@@ -16,6 +16,45 @@ Created By: Travis Berthelot
 <xsl:stylesheet version="1.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
 
+    <xsl:template name="soundClassWords">
+        <xsl:param name="text"/>
+        <xsl:variable name="separator" select="substring(translate($text, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 ', ''), 1, 1)"/>
+        <xsl:choose>
+            <xsl:when test="$separator != ''">
+                <xsl:call-template name="soundClassWords">
+                    <xsl:with-param name="text" select="translate($text, $separator, ' ')"/>
+                </xsl:call-template>
+            </xsl:when>
+            <xsl:otherwise><xsl:value-of select="$text"/></xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <!-- Keep class names in sync with GDToAllBinarySoundsGenerator.classStem.
+         Strip only the final extension, so a period inside a track name is a separator. -->
+    <xsl:template name="soundClassStem">
+        <xsl:variable name="file">
+            <xsl:call-template name="after-lastIndexOf">
+                <xsl:with-param name="string" select="translate(parameters[2], '\', '/')"/>
+                <xsl:with-param name="char" select="'/'"/>
+            </xsl:call-template>
+        </xsl:variable>
+        <xsl:variable name="extension">
+            <xsl:call-template name="after-lastIndexOf">
+                <xsl:with-param name="string" select="$file"/>
+                <xsl:with-param name="char" select="'.'"/>
+            </xsl:call-template>
+        </xsl:variable>
+        <xsl:variable name="stem" select="substring($file, 1, string-length($file) - string-length($extension) - 1)"/>
+        <xsl:variable name="words">
+            <xsl:call-template name="soundClassWords"><xsl:with-param name="text" select="$stem"/></xsl:call-template>
+        </xsl:variable>
+        <xsl:variable name="name">
+            <xsl:call-template name="camelcase">
+                <xsl:with-param name="text" select="normalize-space($words)"/>
+            </xsl:call-template>
+        </xsl:variable>
+        <xsl:value-of select="translate($name, ' ', '')"/>
+    </xsl:template>
     <xsl:template name="playMusicActionProcess" >
         <xsl:param name="forExtension" />
         <xsl:param name="layoutIndex" />
@@ -32,32 +71,31 @@ Created By: Travis Berthelot
                     
                         //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
 
-                        <xsl:variable name="fileName" ><xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:call-template name="after-lastIndexOf"><xsl:with-param name="string" ><xsl:value-of select="text()" /></xsl:with-param><xsl:with-param name="char" >/</xsl:with-param></xsl:call-template></xsl:if></xsl:for-each></xsl:variable>
-                        <xsl:variable name="fileName2" ><xsl:value-of select="translate(substring-before($fileName, '.'), '_', ' ')" /></xsl:variable>
-                        <xsl:variable name="fileName3" ><xsl:call-template name="camelcase" ><xsl:with-param name="text" ><xsl:value-of select="$fileName2" /></xsl:with-param></xsl:call-template></xsl:variable>
-                        <xsl:variable name="fileName4" ><xsl:value-of select="translate($fileName3, ' ', '')" /></xsl:variable>
+                        <xsl:variable name="fileName4"><xsl:call-template name="soundClassStem"/></xsl:variable>
                         
                         <xsl:variable name="volume" ><xsl:for-each select="parameters" ><xsl:if test="position() = 4" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
                         
                         try {
 
                             final Sound sound = <xsl:if test="not($fileName4 = 'Select' or $fileName4 = 'Error')" >GD</xsl:if><xsl:value-of select="$fileName4" />Sound.getInstance();
-                            final PlayerComposite player = (PlayerComposite) sound.getPlayerP();
+                            <xsl:choose>
+                            <xsl:when test="type/value = 'PreloadMusic'">
+                                this.gameGlobals.prepareAudio(sound).prefetch();
+                            </xsl:when>
+                            <xsl:when test="type/value = 'UnloadSound'">
+                                this.gameGlobals.unloadAudio(sound);
+                            </xsl:when>
+                            <xsl:otherwise>
+                            final PlayerComposite player = this.gameGlobals.prepareAudio(sound);
                             
-                            int leftVolume = 100;
-                            int rightVolume = 100;
-                            <xsl:if test="string-length($volume) > 0 and (number($volume) = $volume or contains($volume, 'Variable'))" >
-                            final int volume = <xsl:value-of select="$volume" />;
-                            //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + volume, this, this.commonStrings.PROCESS);
-                            leftVolume = volume;
-                            rightVolume = volume;
-                            player.setVolume(leftVolume, rightVolume);
-                            </xsl:if>
+                            <xsl:call-template name="playbackVolume"><xsl:with-param name="volume" select="$volume"/></xsl:call-template>
                             
                             //player.start();
                             final ABToGBUtil abToGBUtil = ABToGBUtil.getInstance();
                             final MyCanvas abCanvas = (MyCanvas) abToGBUtil.abCanvas;
                             abCanvas.nextSong(sound, leftVolume, rightVolume);
+                            </xsl:otherwise>
+                            </xsl:choose>
 
                         } catch(Exception e) {
                             this.logUtil.put(this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS, e);
@@ -114,4 +152,19 @@ Created By: Travis Berthelot
                         }
     </xsl:template>
 
+    <xsl:template name="playbackVolume">
+        <xsl:param name="volume"/>
+        <xsl:variable name="level">
+            <xsl:choose>
+                <xsl:when test="contains($volume,'[')">this.globals.instructions.readNumber(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$volume"/></xsl:call-template>")</xsl:when>
+                <xsl:when test="ancestor::layouts[1]/variables[name = $volume and type = 'number']">this.globals.<xsl:value-of select="$volume"/></xsl:when>
+                <xsl:when test="/game/variables[name = $volume and type = 'number']">this.gameGlobals.<xsl:value-of select="$volume"/></xsl:when>
+                <xsl:when test="number($volume) = number($volume) or contains($volume, 'Variable')"><xsl:value-of select="$volume"/></xsl:when>
+                <xsl:otherwise>100</xsl:otherwise>
+            </xsl:choose>
+        </xsl:variable>
+                            final int leftVolume = Math.max(0, Math.min(100, (int) (<xsl:value-of select="$level"/>)));
+                            final int rightVolume = leftVolume;
+                            player.setVolume(leftVolume, rightVolume);
+    </xsl:template>
 </xsl:stylesheet>

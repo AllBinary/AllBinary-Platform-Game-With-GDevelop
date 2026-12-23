@@ -58,7 +58,7 @@ public class FileSystem
         if (realFilePathAsStringArray == null) {
             return new string[PAGE_SIZE];
         }
-        int totalPages = (realFilePathAsStringArray.Length / PAGE_SIZE) + 1;
+        int totalPages = (JavaOps.div(realFilePathAsStringArray.Length, PAGE_SIZE)) + 1;
         fileList = new string[totalPages * PAGE_SIZE];
         int size = realFilePathAsStringArray.Length;
         logUtil.putF(new StringMaker().append("FileSystem::ReadDirectory - total files: ").appendint(size).ToString(), currentDirPath, commonStrings.PROCESS);
@@ -74,8 +74,8 @@ public class FileSystem
 
     private static string FixPath(string path)
     {
-        if (path.EndsWith(CommonSeps.getInstance().COLON)) {
-            return path + FilePathData.getInstance().SEPARATORCHAR;
+        if (path.endsWith(CommonSeps.getInstance().COLON)) {
+            return JavaText.of(path) + JavaText.of(FilePathData.getInstance().SEPARATORCHAR);
         }
         return path;
     }
@@ -95,7 +95,7 @@ public class FileSystem
     {
         AbPathData pathData = AbPathData.getInstance();
         string name = pathData.getNameFromPath(fullPath);
-        if (name.StartsWith(pathData.EXTENSION_SEP)) {
+        if (name.startsWith(pathData.EXTENSION_SEP)) {
             return StringUtil.getInstance().EMPTY_STRING;
         } else {
             return pathData.getExtensionWithDot(name);

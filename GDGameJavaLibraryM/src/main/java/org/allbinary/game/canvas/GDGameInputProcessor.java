@@ -75,6 +75,7 @@ public class GDGameInputProcessor {
         for(int index = 0; index < size; index++) {
             gameKeyEvent = (GameKeyEvent) this.gameKeyEventList.get(index);
             //logUtil.put("press key: " + gameKeyEvent.getKey(), this, gameInputStrings.PROCESS_INPUT);
+            globals.instructions.key(gameKeyEvent.getKey(), true);
             globals.inputProcessorArray[gameKeyEvent.getKey()].processEvent(allbinaryLayerManager, gameKeyEvent);
         }
 
@@ -83,6 +84,7 @@ public class GDGameInputProcessor {
         for(int index = 0; index < size2; index++) {
             gameKeyEvent = (GameKeyEvent) this.removalGameKeyEventList.get(index);
             //logUtil.put("release key: " + gameKeyEvent.getKey(), this, gameInputStrings.PROCESS_INPUT);
+            globals.instructions.key(gameKeyEvent.getKey(), false);
             globals.inputProcessorArray[gameKeyEvent.getKey()].processReleasedEvent(allbinaryLayerManager, gameKeyEvent);
         }
 

@@ -14,11 +14,18 @@ Created By: Travis Berthelot
 -->
 
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+    <xsl:import href="../GDGameGeneratedJavaLibraryM/src/main/java/case.xsl" />
     <xsl:output method="html" indent="yes" />
     
     <xsl:template match="/game">
         <xsl:for-each select="layouts" >
             <xsl:variable name="layoutName" select="name" />
+            <xsl:variable name="layoutWords">
+                <xsl:call-template name="camelcase">
+                    <xsl:with-param name="text" select="translate($layoutName, '_', ' ')"/>
+                </xsl:call-template>
+            </xsl:variable>
+            <xsl:variable name="layoutClassName" select="translate($layoutWords, ' ', '')"/>
             <xsl:variable name="index" select="position() - 1" />
             <!--
             <xsl:if test="number($index) > 1" >
@@ -49,7 +56,7 @@ import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory;
 import org.allbinary.graphics.displayable.command.MyCommandsFactory;
 import org.allbinary.util.ABHashtable;
 
-public class GDGame<xsl:value-of select="$layoutName" />CanvasRunnable implements Runnable
+public class GDGame<xsl:value-of select="$layoutClassName" />CanvasRunnable implements Runnable
 {
     protected final LogUtil logUtil = LogUtil.getInstance();
     
@@ -60,7 +67,7 @@ public class GDGame<xsl:value-of select="$layoutName" />CanvasRunnable implement
     
     private final DemoGameMidletEvent startGameMidletEvent;
     
-    public GDGame<xsl:value-of select="$layoutName" />CanvasRunnable(DemoGameMidlet demoGameMidlet, ABHashtable hashtable)
+    public GDGame<xsl:value-of select="$layoutClassName" />CanvasRunnable(DemoGameMidlet demoGameMidlet, ABHashtable hashtable)
     {
         this.demoGameMidlet = (GDGameMIDlet) demoGameMidlet;
         this.hashtable = hashtable;
@@ -86,7 +93,7 @@ public class GDGame<xsl:value-of select="$layoutName" />CanvasRunnable implement
             // mediaInit();
 
             this.demoGameMidlet.setGameCanvasRunnableInterface(
-                    this.demoGameMidlet.createGDGame<xsl:value-of select="$layoutName" />CanvasRunnableInterface());
+                    this.demoGameMidlet.createGDGame<xsl:value-of select="$layoutClassName" />CanvasRunnableInterface());
 
             this.demoGameMidlet.getGameCanvasRunnableInterface().setLoadStateHashtable(this.hashtable);
 

@@ -74,6 +74,7 @@ public class GDToolStrings {
     public final String GD_CURRENT_LAYOUT_INDEX = "<GD_CURRENT_INDEX>";
     public final String GD_EXTERNAL_LAYOUT_INDEX = "<GD_EXTERNAL_LAYOUT_INDEX>";
     public final String GD_CREATE_INSTANCE_INDEX = "<GD_CREATE_INSTANCE_INDEX>";
+    public final String GD_EXTERNAL_BATCH_SIZE = "<GD_EXTERNAL_BATCH_SIZE>";
     public final String GD_NODE_IDS = "<GD_NODE_IDS>";
 
     public final String NOT_USED_FOR_THREED_GAMES = "Not Used For Threed Games ";

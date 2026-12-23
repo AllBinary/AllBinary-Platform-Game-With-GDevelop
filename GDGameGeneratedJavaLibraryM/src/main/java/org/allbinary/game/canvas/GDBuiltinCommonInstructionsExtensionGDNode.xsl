@@ -67,10 +67,10 @@ Created By: Travis Berthelot
             //<xsl:value-of select="type" /> NOT_IMPLEMENTED
             </xsl:when>
             <xsl:when test="type = 'BuiltinCommonInstructions::JsCode'" >
-                <xsl:call-template name="javascriptCodeEventGDNode" >
-                    <xsl:param name="totalRecursions" ><xsl:value-of select="$totalRecursions" /></xsl:param>
-                    <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
-                </xsl:call-template>
+                @Override
+                public boolean processExtensionParams(final Object[] objectArray, final int[] intArray, final long[] longArray, final float[] floatArray) {
+                    throw new UnsupportedOperationException("JavaScript extension event <xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>");
+                }
             </xsl:when>
             <xsl:when test="type = 'BuiltinCommonInstructions::Else'" >
             //<xsl:value-of select="type" /> NOT_IMPLEMENTED

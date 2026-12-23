@@ -28,6 +28,10 @@ Created By: Travis Berthelot
         
                         <xsl:variable name="param" ><xsl:for-each select="parameters" ><xsl:if test="position() = 1" ><xsl:call-template name="addGlobalsForVariables" ><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="text" ><xsl:value-of select="text()" /></xsl:with-param></xsl:call-template></xsl:if></xsl:for-each></xsl:variable>
 
+                        <!-- Dotted utility calls and decimal literals are already valid Java expressions. -->
+                        <xsl:variable name="angleOwner" select="substring-before(parameters[3], '.')" />
+                        <xsl:variable name="angleUsesObject" select="$angleOwner != '' and (key('objectsByName', $angleOwner) or key('objectsGroupsByName', $angleOwner))" />
+
                         <xsl:variable name="beforeSecondParam0" ><xsl:value-of select="substring-before($param, '.')" /></xsl:variable>
                         <xsl:variable name="beforeSecondParam" ><xsl:if test="contains($beforeSecondParam0, '-')" ><xsl:value-of select="substring-after($beforeSecondParam0, '-')" /></xsl:if><xsl:if test="not(contains($beforeSecondParam0, '-'))" ><xsl:value-of select="$beforeSecondParam0" /></xsl:if></xsl:variable>
                         <xsl:variable name="beforeSecondParam2" ><xsl:if test="contains($beforeSecondParam0, '-')" >-</xsl:if></xsl:variable>
@@ -98,7 +102,7 @@ Created By: Travis Berthelot
 
                         <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
                             <xsl:if test="not(contains(text(), 'Variable('))" >
-                            <xsl:if test="substring-before(text(), '.') != ''" >
+                            <xsl:if test="$angleUsesObject" >
                                 Object <xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayer = this.nullUtil.NULL_OBJECT;
                                 if(this.globals.<xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayerList.size() <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
                                     <xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayer = this.globals.<xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayerList.get(0);
@@ -110,7 +114,7 @@ Created By: Travis Berthelot
 
                         <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
                             <xsl:if test="not(contains(text(), 'Variable('))" >
-                            <xsl:if test="substring-before(text(), '.') != ''" >
+                            <xsl:if test="$angleUsesObject" >
                                 if(<xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayer != this.nullUtil.NULL_OBJECT) {
                             </xsl:if>
                             </xsl:if>
@@ -120,10 +124,10 @@ Created By: Travis Berthelot
                         final short angle = (short)                         <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
                             <xsl:if test="contains(text(), 'Variable(')" ><xsl:value-of select="substring-before(text(), 'Variable(')" />Variable(<xsl:value-of select="substring-after(text(), 'Variable(')" /></xsl:if>
                             <xsl:if test="not(contains(text(), 'Variable('))" >
-                            <xsl:if test="substring-before(text(), '.') = ''" >
+                            <xsl:if test="not($angleUsesObject)" >
                                 <xsl:value-of select="text()" />
                             </xsl:if>
-                            <xsl:if test="substring-before(text(), '.') != ''" >
+                            <xsl:if test="$angleUsesObject" >
                                 (((GDGameLayer) <xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayer)).gdObject.<xsl:value-of select="substring-after(text(), '.')" />
                             </xsl:if>
                             </xsl:if>
@@ -141,7 +145,7 @@ Created By: Travis Berthelot
                         
                         <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
                             <xsl:if test="not(contains(text(), 'Variable('))" >
-                            <xsl:if test="substring-before(text(), '.') != ''" >
+                            <xsl:if test="$angleUsesObject" >
                                 }
                             </xsl:if>
                             </xsl:if>
@@ -215,7 +219,7 @@ Created By: Travis Berthelot
                     //Hackish method 1st param or list - 2
                         <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
                             <xsl:if test="not(contains(text(), 'Variable('))" >
-                            <xsl:if test="substring-before(text(), '.') != ''" >
+                            <xsl:if test="$angleUsesObject" >
                                 Object <xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayer = this.nullUtil.NULL_OBJECT;
                                 if(this.globals.<xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayerList.size() <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
                                     <xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayer = this.globals.<xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayerList.get(0);
@@ -227,7 +231,7 @@ Created By: Travis Berthelot
 
                         <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
                             <xsl:if test="not(contains(text(), 'Variable('))" >
-                            <xsl:if test="substring-before(text(), '.') != ''" >
+                            <xsl:if test="$angleUsesObject" >
                                 if(<xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayer != this.nullUtil.NULL_OBJECT) {
                             </xsl:if>
                             </xsl:if>
@@ -237,10 +241,10 @@ Created By: Travis Berthelot
                         final short angle = (short)                         <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
                             <xsl:if test="contains(text(), 'Variable(')" ><xsl:value-of select="substring-before(text(), 'Variable(')" />Variable(<xsl:value-of select="substring-after(text(), 'Variable(')" /></xsl:if>
                             <xsl:if test="not(contains(text(), 'Variable('))" >
-                            <xsl:if test="substring-before(text(), '.') = ''" >
+                            <xsl:if test="not($angleUsesObject)" >
                                 <xsl:value-of select="text()" />
                             </xsl:if>
-                            <xsl:if test="substring-before(text(), '.') != ''" >
+                            <xsl:if test="$angleUsesObject" >
                                 (((GDGameLayer) <xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayer)).gdObject.<xsl:value-of select="substring-after(text(), '.')" />
                             </xsl:if>
                             </xsl:if>
@@ -262,7 +266,7 @@ Created By: Travis Berthelot
                         
                         <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
                             <xsl:if test="not(contains(text(), 'Variable('))" >
-                            <xsl:if test="substring-before(text(), '.') != ''" >
+                            <xsl:if test="$angleUsesObject" >
                                 }
                             </xsl:if>
                             </xsl:if>
@@ -294,10 +298,10 @@ Created By: Travis Berthelot
                         final short angle = (short) <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
                             <xsl:if test="contains(text(), 'Variable(')" ><xsl:value-of select="substring-before(text(), 'Variable(')" />Variable(<xsl:value-of select="substring-after(text(), 'Variable(')" /></xsl:if>
                             <xsl:if test="not(contains(text(), 'Variable('))" >
-                            <xsl:if test="substring-before(text(), '.') = ''" >
+                            <xsl:if test="not($angleUsesObject)" >
                                 <xsl:value-of select="text()" />
                             </xsl:if>
-                            <xsl:if test="substring-before(text(), '.') != ''" >
+                            <xsl:if test="$angleUsesObject" >
                                 <xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="substring-after(text(), '.')" />
                             </xsl:if>
                             </xsl:if>

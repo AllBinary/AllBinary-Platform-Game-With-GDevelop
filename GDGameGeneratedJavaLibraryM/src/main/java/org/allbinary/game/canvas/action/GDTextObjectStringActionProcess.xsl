@@ -87,7 +87,17 @@ Created By: Travis Berthelot
                                 <xsl:if test="position() = 3" >
                                     <xsl:if test="not(contains($thirdParam, '+')) and contains($thirdParam, '&quot;') and $thirdParam != '&quot;&quot;'" >
                                         //GDStringLiteral - TextObject::String
-                                        private final String <xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(translate($thirdParam, '?', '_'), '&quot;', ' '), ' ', '_')" /></xsl:with-param></xsl:call-template> = <xsl:value-of select="$thirdParam" />;
+                                        private final String textValue_<xsl:value-of select="$nodeId"/> = <xsl:choose>
+                                            <xsl:when test="starts-with($thirdParam1, '&quot;') and substring($thirdParam1, string-length($thirdParam1)) = '&quot;'">
+                                                <xsl:choose>
+                                                    <xsl:when test="contains($thirdParam1, '&#10;') or contains($thirdParam1, '&#13;')">
+                                                        <xsl:text>"</xsl:text><xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="substring($thirdParam1, 2, string-length($thirdParam1) - 2)"/></xsl:call-template><xsl:text>"</xsl:text>
+                                                    </xsl:when>
+                                                    <xsl:otherwise><xsl:value-of select="$thirdParam1" disable-output-escaping="yes"/></xsl:otherwise>
+                                                </xsl:choose>
+                                            </xsl:when>
+                                            <xsl:otherwise><xsl:value-of select="$thirdParam"/></xsl:otherwise>
+                                        </xsl:choose>;
                                     </xsl:if>
                                 </xsl:if>
                             </xsl:for-each>
@@ -99,6 +109,12 @@ Created By: Travis Berthelot
                             super.processStats();
                         
                             //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
+                            <xsl:variable name="textSource" select="substring-before($thirdParam, 'GDGameLayer.Text()')"/>
+                            <xsl:if test="key('objectsByName', $textSource)">
+                            final BasicArrayList sourceLayers = <xsl:call-template name="globals"><xsl:with-param name="name" select="$textSource"/></xsl:call-template>.<xsl:value-of select="$textSource"/>GDGameLayerList;
+                            if (sourceLayers.size() == 0) { return false; }
+                            final GDGameLayer <xsl:value-of select="$textSource"/>GDGameLayer = (GDGameLayer) sourceLayers.get(0);
+                            </xsl:if>
                             //Parameters - 2                            
                             <xsl:for-each select="parameters" >
                                 <xsl:if test="position() = 1" >
@@ -112,7 +128,7 @@ Created By: Travis Berthelot
                                     <xsl:if test="$thirdParam = '&quot;&quot;'" >stringUtil.EMPTY_STRING</xsl:if>
                                     <xsl:if test="$thirdParam != '&quot;&quot;'" >
                                         <xsl:if test="contains($thirdParam, '&quot;') and not(contains($thirdParam, '+'))" >
-                                            <xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(translate($thirdParam, '?', '_'), '&quot;', ' '), ' ', '_')" /></xsl:with-param></xsl:call-template>
+                                            this.textValue_<xsl:value-of select="$nodeId"/>
                                         </xsl:if>
                                         <xsl:if test="not(contains($thirdParam, '&quot;') and not(contains($thirdParam, '+')))" >
                                             <xsl:value-of select="$thirdParam" />
@@ -150,7 +166,7 @@ Created By: Travis Berthelot
                                     <xsl:if test="$thirdParam = '&quot;&quot;'" >stringUtil.EMPTY_STRING</xsl:if>
                                     <xsl:if test="$thirdParam != '&quot;&quot;'" >
                                         <xsl:if test="contains($thirdParam, '&quot;') and not(contains($thirdParam, '+'))" >
-                                            <xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(translate($thirdParam, '?', '_'), '&quot;', ' '), ' ', '_')" /></xsl:with-param></xsl:call-template>
+                                            this.textValue_<xsl:value-of select="$nodeId"/>
                                         </xsl:if>
                                         <xsl:if test="not(contains($thirdParam, '&quot;') and not(contains($thirdParam, '+')))" >
                                             <xsl:value-of select="$thirdParam" />

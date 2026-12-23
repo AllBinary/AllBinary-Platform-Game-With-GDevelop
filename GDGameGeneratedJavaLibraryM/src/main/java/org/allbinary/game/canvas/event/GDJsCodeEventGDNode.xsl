@@ -90,7 +90,7 @@ Created By: Travis Berthelot
                                     this.logUtil.put(this.EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + this.commonStrings.NOT_IMPLEMENTED, this, this.commonStrings.PROCESS, new Exception());
                                 </xsl:if>
 
-                                    /*<xsl:value-of select="inlineCode" />*/
+                                    <!-- JavaScript source can contain nested comment terminators. Keep it in the source JSON. -->
 
                                     return true;
                                 }

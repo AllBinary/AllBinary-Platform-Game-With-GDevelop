@@ -151,7 +151,7 @@ public class SliderAnimation : IndexedAnimation
         } else if (thumbX > maxX) {
             usedThumbX = maxX;
         }
-        int value = (100 * usedThumbX / this.width);
+        int value = (JavaOps.div(100 * usedThumbX, this.width));
         if (value > 100) {
             value = 100;
         }

@@ -560,7 +560,9 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
 
                 for (int index4 = 0; index4 < externalLayoutTotalForSceneLayout; index4++) {
 
-                index4AsString = Integer.toString(index4);
+                // Java XSL selects from the full externalLayouts list, not the per-scene subset.
+                final int externalIndex = this.gdPaths.language.isJava() ? gdGameInfo.getExternalLayoutIndex(index, index4) : index4;
+                index4AsString = Integer.toString(externalIndex);
 
                 //stringMaker.delete(0, stringMaker.length());
                 //logUtil.put(stringMaker.append("xslt:").append(index2).toString(), this, commonStrings.PROCESS);
@@ -576,7 +578,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                     xmlStringArray[index2]);
                  
                 stringMaker.delete(0, stringMaker.length());
-                final String fileName = this.gdPaths.getOutputPath(stringMaker.append(EXTERNAL_LINK_LAYOUTS_START[index2]).append(indexAsString).append(EXTERNAL_LINK_LAYOUTS_MID[index2]).appendint(index4).append(EXTERNAL_LINK_LAYOUTS_END[index2]).toString());
+                final String fileName = this.gdPaths.getOutputPath(stringMaker.append(this.EXTERNAL_LINK_LAYOUTS_START[index2]).append(indexAsString).append(this.EXTERNAL_LINK_LAYOUTS_MID[index2]).appendint(externalIndex).append(this.EXTERNAL_LINK_LAYOUTS_END[index2]).toString());
                 this.directory.create(new AbFilePath(fileName));
 
                 //logUtil.put(RESULT + result, this, commonStrings.PROCESS);
@@ -632,41 +634,57 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
 
                 for (int index4 = 0; index4 < externalLayoutTotalForSceneLayout; index4++) {
 
-                externalCreateInstanceTotal = gdGameInfo.getExternalLayoutInstanceTotal(index4);
-                index4AsString = Integer.toString(index4);
+                // Java XSL selects from the full externalLayouts list, not the per-scene subset.
+                final int externalIndex = this.gdPaths.language.isJava() ? gdGameInfo.getExternalLayoutIndex(index, index4) : index4;
+                index4AsString = Integer.toString(externalIndex);
+                externalCreateInstanceTotal = gdGameInfo.getExternalLayoutInstanceTotal(externalIndex);
 
-                for (int index5 = 0; index5 < externalCreateInstanceTotal; index5++) {
+                final boolean batchJava = this.gdPaths.language.isJava()
+                        && xslDocumentAsString[index2].contains(this.gdToolStrings.GD_EXTERNAL_BATCH_SIZE);
+                final int batchSize = batchJava ? Math.max(1, Math.min(256, Integer.getInteger("gd.externalBatchSize", 128))) : 1;
+                final String separator = "//GD_EXTERNAL_PLACEMENT_BOUNDARY";
+                for (int index5 = 0; index5 < externalCreateInstanceTotal; index5 += batchSize) {
 
-                createInstanceIndexAsString = Integer.toString(index5);
+                    createInstanceIndexAsString = Integer.toString(index5);
 
-                //stringMaker.delete(0, stringMaker.length());
-                //logUtil.put(stringMaker.append("xslt:").append(index2).toString(), this, commonStrings.PROCESS);
-                timeDelayHelper.setStartTimeTNT();
+                    //stringMaker.delete(0, stringMaker.length());
+                    //logUtil.put(stringMaker.append("xslt:").append(index2).toString(), this, commonStrings.PROCESS);
+                    timeDelayHelper.setStartTimeTNT();
 
-                //logUtil.put("xsl index: " + index2, this, commonStrings.PROCESS);
-                stringMaker.delete(0, stringMaker.length());
-                this.logUtil.putF(stringMaker.append(this.gdToolStrings.FILENAME).append(XSL_PATH_INPUT_CREATE_INSTANCE_ARRAY[index2]).toString(), this, this.commonStrings.PROCESS);
+                    //logUtil.put("xsl index: " + index2, this, commonStrings.PROCESS);
+                    stringMaker.delete(0, stringMaker.length());
+                    this.logUtil.putF(stringMaker.append(this.gdToolStrings.FILENAME).append(XSL_PATH_INPUT_CREATE_INSTANCE_ARRAY[index2]).toString(), this, this.commonStrings.PROCESS);
 
-                String result = this.gdXslTemplates.translate(XSL_PATH_INPUT_CREATE_INSTANCE_ARRAY[index2], xslDocumentAsString[index2],
-                    new String[] {this.gdToolStrings.GD_CURRENT_LAYOUT_INDEX, this.gdToolStrings.GD_EXTERNAL_LAYOUT_INDEX, this.gdToolStrings.GD_CREATE_INSTANCE_INDEX},
-                    new String[] {indexAsString, index4AsString, createInstanceIndexAsString},
-                    xmlStringArray[index2]);
-                 
-                stringMaker.delete(0, stringMaker.length());
-                final String fileName = this.gdPaths.getOutputPath(stringMaker.append(EXTERNAL_CREATE_INSTANCE_START[index2]).append(indexAsString).append(EXTERNAL_CREATE_INSTANCE_MID[index2]).appendint(index5).append(EXTERNAL_CREATE_INSTANCE_END[index2]).toString());
-                this.directory.create(new AbFilePath(fileName));
+                    String result = this.gdXslTemplates.translate(XSL_PATH_INPUT_CREATE_INSTANCE_ARRAY[index2], xslDocumentAsString[index2],
+                        new String[] {this.gdToolStrings.GD_CURRENT_LAYOUT_INDEX, this.gdToolStrings.GD_EXTERNAL_LAYOUT_INDEX, this.gdToolStrings.GD_CREATE_INSTANCE_INDEX, this.gdToolStrings.GD_EXTERNAL_BATCH_SIZE},
+                        new String[] {indexAsString, index4AsString, createInstanceIndexAsString, Integer.toString(batchSize)},
+                        xmlStringArray[index2]);
+                    int start = 0;
+                    final int stop = Math.min(externalCreateInstanceTotal, index5 + batchSize);
+                    for (int placement = index5; placement < stop; placement++) {
+                        final int boundary = batchJava ? result.indexOf(separator, start) : -1;
+                        if ((boundary >= 0) != (placement + 1 < stop)) {
+                            throw new IllegalStateException("Unexpected external placement count at " + placement);
+                        }
+                        String unit = result.substring(start, boundary < 0 ? result.length() : boundary);
+                        start = boundary + separator.length();
 
-                //logUtil.put(RESULT + result, this, commonStrings.PROCESS);
-                stringMaker.delete(0, stringMaker.length());
-                this.logUtil.putF(stringMaker.append(this.gdToolStrings.FILENAME).append(fileName).toString(), this, this.commonStrings.PROCESS);
+                        stringMaker.delete(0, stringMaker.length());
+                        final String fileName = this.gdPaths.getOutputPath(stringMaker.append(this.EXTERNAL_CREATE_INSTANCE_START[index2]).append(this.gdPaths.language.isJava() ? index4AsString : indexAsString).append(this.EXTERNAL_CREATE_INSTANCE_MID[index2]).appendint(placement).append(this.EXTERNAL_CREATE_INSTANCE_END[index2]).toString());
+                        this.directory.create(new AbFilePath(fileName));
 
-                    final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
-                    result = replaceLT.all(result);
-                    gdPaths.writeGeneratedFile(fileName, result);
+                        //logUtil.put(RESULT + result, this, commonStrings.PROCESS);
+                        stringMaker.delete(0, stringMaker.length());
+                        this.logUtil.putF(stringMaker.append(this.gdToolStrings.FILENAME).append(fileName).toString(), this, this.commonStrings.PROCESS);
 
-                stringMaker.delete(0, stringMaker.length());
-                this.logUtil.putF(stringMaker.appendint(index).append(this.commonSeps.COMMA).appendint(index2).append(CommonLabels.getInstance().ELAPSED).appendlong(timeDelayHelper.getElapsedTNT()).toString(), this, this.commonStrings.PROCESS);
-                }
+                        final Replace replaceLT = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
+                        unit = replaceLT.all(unit);
+                        this.gdPaths.writeGeneratedFile(fileName, unit);
+                    }
+
+                    stringMaker.delete(0, stringMaker.length());
+                    this.logUtil.putF(stringMaker.appendint(index).append(this.commonSeps.COMMA).appendint(index2).append(CommonLabels.getInstance().ELAPSED).appendlong(timeDelayHelper.getElapsedTNT()).toString(), this, this.commonStrings.PROCESS);
+                    }
                 }
             }
 
@@ -1267,6 +1285,13 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
 
     public void process(final int startIndex, final GDGameInfo gdGameInfo, final boolean[] finished) {
         try {
+            this.generate(startIndex,gdGameInfo,finished,false);
+        } catch (final Exception e) {
+            this.logUtil.put(this.GAME_XML_NOT_FORMATTED, this, this.commonStrings.PROCESS, e);
+        }
+    }
+
+    private void generate(final int startIndex, final GDGameInfo gdGameInfo, final boolean[] finished, final boolean actionsOnly) throws Exception {
             final int layoutTotal = gdGameInfo.layoutTotal;
 
             //final SharedBytes sharedBytes = SharedBytes.getInstance();
@@ -1300,6 +1325,14 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
             final String gameXmlAsString2 = gameXmlAsString;
             final String layoutGameXmlAsString2 = layoutGameXmlAsString;
             final String sceneGlobalsGameXmlAsString2 = sceneGlobalsGameXmlAsString;
+            if (actionsOnly && Boolean.getBoolean("gd.generator.fieldsOnly")) {
+                this.generateFields(gameXmlAsString2,sceneGlobalsGameXmlAsString2,layoutTotal,sharedBytes);
+                return;
+            }
+            if (actionsOnly) {
+                this.generateActionGDNodes(gameXmlAsString2,layoutGameXmlAsString2,layoutTotal,new StringMaker());
+                return;
+            }
 
             final Runnable runnable = new Runnable() {
                 public void run() {
@@ -1456,21 +1489,39 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
             };
 
             new Thread(runnable5).start();
-
-        } catch (Exception e) {
-            this.logUtil.put(this.GAME_XML_NOT_FORMATTED, this, this.commonStrings.PROCESS, e);
-        }
-
     }
 
-    public static void main(String[] args) throws Exception {
+    private void generateFields(final String game, final String sceneGlobals, final int count, final SharedBytes buffer)
+            throws Exception {
+        final Replace unescape = new Replace(this.gdToolStrings.LESS_THAN_ESCAPE_CODE, this.gdToolStrings.LESS_THAN);
+        for (int i = 0; i < this.GLOBALS_XSL_PATH_INPUT_ARRAY.length; i++) {
+            final String path = this.GLOBALS_XSL_PATH_INPUT_ARRAY[i];
+            if (!this.gdData.GD_GLOBALS.equals(path)) { continue; }
+            final String stylesheet = this.gdData.getAsString(path,buffer);
+            final String result = this.gdXslTemplates.translate(path,stylesheet,game);
+            this.gdPaths.writeGeneratedFile(this.gdPaths.getOutputPath(this.GLOBALS_START[i]+this.GLOBALS_END[i]),unescape.all(result));
+        }
+        for (int i = 0; i < this.LAYOUT_XSL_PATH_INPUT_ARRAY.length; i++) {
+            final String path = this.LAYOUT_XSL_PATH_INPUT_ARRAY[i];
+            if (!this.gdData.GD_LAYOUT_SCENE_AS_SPECIAL_ANIMATION_GLOBALS.equals(path)) { continue; }
+            final String stylesheet = this.gdData.getAsString(path,buffer);
+            for (int scene = 0; scene < count; scene++) {
+                final String index = Integer.toString(scene);
+                final String result = this.gdXslTemplates.translate(path,stylesheet,
+                        this.gdToolStrings.GD_CURRENT_LAYOUT_INDEX,index,sceneGlobals);
+                this.gdPaths.writeGeneratedFile(this.gdPaths.getOutputPath(this.LAYOUT_START[i]+index+this.LAYOUT_END[i]),unescape.all(result));
+            }
+        }
+    }
+
+    public static void main(final String[] args) throws Exception {
         DomDocumentHelper.init();
         GDPaths.init(args);
 
         //Generate Layout 1
-        final boolean[] finished = new boolean[6];
+        final boolean[] finished = new boolean[9];
         final GDGameInfo gdGameInfo = new GDGenerateGDGameInfo().process();
-        new GDLayoutsToAllBinaryLayoutGenerator().process(1, gdGameInfo, finished);
+        new GDLayoutsToAllBinaryLayoutGenerator().generate(1, gdGameInfo, finished, Boolean.getBoolean("gd.generator.actionsOnly") || Boolean.getBoolean("gd.generator.fieldsOnly"));
 
         //new GDLayoutsToAllBinaryLayoutGenerator().process(0, gdGameInfo);
     }

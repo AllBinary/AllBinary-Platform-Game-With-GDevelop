@@ -35,21 +35,21 @@ public class GDResourceFactory
     public readonly string TILE_SET = "tileset";
     public virtual string get(string kind)
     {
-        if (string.CompareOrdinal(kind, this.IMAGE) == 0) {
+        if (kind.compareTo(this.IMAGE) == 0) {
             return this.IMAGE;
-        } else if (string.CompareOrdinal(kind, this.AUDIO) == 0) {
+        } else if (kind.compareTo(this.AUDIO) == 0) {
             return this.AUDIO;
-        } else if (string.CompareOrdinal(kind, this.FONT) == 0) {
+        } else if (kind.compareTo(this.FONT) == 0) {
             return this.FONT;
-        } else if (string.CompareOrdinal(kind, this.VIDEO) == 0) {
+        } else if (kind.compareTo(this.VIDEO) == 0) {
             return this.VIDEO;
-        } else if (string.CompareOrdinal(kind, this.JSON) == 0) {
+        } else if (kind.compareTo(this.JSON) == 0) {
             return this.JSON;
-        } else if (string.CompareOrdinal(kind, this.TILE_MAP) == 0) {
+        } else if (kind.compareTo(this.TILE_MAP) == 0) {
             return this.TILE_MAP;
-        } else if (string.CompareOrdinal(kind, this.TILE_SET) == 0) {
+        } else if (kind.compareTo(this.TILE_SET) == 0) {
             return this.TILE_SET;
-        } else if (string.CompareOrdinal(kind, this.BITMAP_FONT) == 0) {
+        } else if (kind.compareTo(this.BITMAP_FONT) == 0) {
             return this.BITMAP_FONT;
         } else {
             CommonStrings commonStrings = CommonStrings.getInstance();
@@ -61,21 +61,21 @@ public class GDResourceFactory
     public virtual GDResource create(JSONObject jsonObject)
     {
         string kind = this.get(jsonObject.getString(this.KIND));
-        if (kind == this.IMAGE) {
+        if ((object) kind == (object) this.IMAGE) {
             return new GDImageResource(kind, jsonObject);
-        } else if (kind == this.AUDIO) {
+        } else if ((object) kind == (object) this.AUDIO) {
             return new GDAudioResource(kind, jsonObject);
-        } else if (kind == this.FONT) {
+        } else if ((object) kind == (object) this.FONT) {
             return new GDFontResource(kind, jsonObject);
-        } else if (kind == this.VIDEO) {
+        } else if ((object) kind == (object) this.VIDEO) {
             return new GDVideoResource(kind, jsonObject);
-        } else if (kind == this.JSON) {
+        } else if ((object) kind == (object) this.JSON) {
             return new GDJsonResource(kind, jsonObject);
-        } else if (kind == this.TILE_MAP) {
+        } else if ((object) kind == (object) this.TILE_MAP) {
             return new GDJsonResource(kind, jsonObject);
-        } else if (kind == this.TILE_SET) {
+        } else if ((object) kind == (object) this.TILE_SET) {
             return new GDJsonResource(kind, jsonObject);
-        } else if (kind == this.BITMAP_FONT) {
+        } else if ((object) kind == (object) this.BITMAP_FONT) {
             return new GDBitmapFontResource(kind, jsonObject);
         } else {
             throw new SystemException(kind);

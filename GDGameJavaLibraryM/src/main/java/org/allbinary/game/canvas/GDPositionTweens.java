@@ -1,0 +1,112 @@
+package org.allbinary.game.canvas;
+
+import java.util.ArrayList;
+import org.allbinary.game.layer.GDGameLayer;
+
+/** Updates position relative to the layer's current position, including camera scrolling. */
+final class GDPositionTweens {
+    private final ArrayList<Transition> active = new ArrayList<>();
+
+    private static final class Transition {
+        final GDGameLayer layer;
+        final String name;
+        final boolean horizontal;
+        double distance;
+        boolean angular;
+        int initialAngle;
+        final String easing;
+        final long start;
+        final long duration;
+        final boolean destroy;
+        int advanced;
+        double otherDistance;
+        int otherAdvanced;
+
+        Transition(final GDGameLayer layer, final String name, final boolean horizontal, final double target,
+                final String easing, final long start, final long duration, final boolean destroy) {
+            this.layer = layer;
+            this.name = name;
+            this.horizontal = horizontal;
+            this.distance = target - (horizontal ? layer.getXP() : layer.getYP());
+            this.easing = easing;
+            this.start = start;
+            this.duration = duration;
+            this.destroy = destroy;
+        }
+
+        boolean update(final long now) throws Exception {
+            if (this.layer.isDestroyed()) { return true; }
+            final double t = this.duration <= 0 ? 1.0 : Math.max(0, Math.min(1, (now - this.start) / (double)this.duration));
+            final double progress;
+            if ("easeOutCubic".equals(this.easing)) {
+                final double inverse = 1 - t;
+                progress = 1 - inverse * inverse * inverse;
+            } else if ("easeInCubic".equals(this.easing)) {
+                progress = t * t * t;
+            } else {
+                progress = t;
+            }
+            final int amount = (int)Math.round(this.distance * progress);
+            final int delta = amount - this.advanced;
+            this.advanced = amount;
+            final int otherAmount = (int)Math.round(this.otherDistance * progress);
+            final int otherDelta = otherAmount - this.otherAdvanced;
+            this.otherAdvanced = otherAmount;
+            if (this.angular) {
+                if (delta != 0) {
+                    this.layer.gdObject.setAngle((short)(this.initialAngle + amount), this.layer);
+                }
+            } else if (delta != 0 || otherDelta != 0) {
+                this.layer.setPosition(this.layer.getXP() + (this.horizontal ? delta : otherDelta),
+                        this.layer.getYP() + (this.horizontal ? otherDelta : delta), this.layer.getZP());
+                this.layer.updateGDObject(0);
+            }
+            if (t >= 1 && this.destroy) { this.layer.setDestroyed(true); }
+            return t >= 1;
+        }
+    }
+
+    void clear() { this.active.clear(); }
+
+    boolean playing(final GDGameLayer layer, final String name) {
+        for (final Transition item : this.active) {
+            if (item.layer == layer && item.name.equals(name)) { return true; }
+        }
+        return false;
+    }
+
+    void start(final GDGameLayer layer, final String name, final boolean horizontal, final double target,
+            final String easing, final long now, final long duration, final boolean destroy) throws Exception {
+        this.schedule(new Transition(layer, name, horizontal, target, easing, now, duration, destroy));
+    }
+
+    void startAngle(final GDGameLayer layer, final String name, final double target,
+            final String easing, final long now, final long duration, final boolean destroy) throws Exception {
+        final Transition transition = new Transition(layer, name, true, layer.getXP(), easing, now, duration, destroy);
+        transition.angular = true;
+        transition.initialAngle = layer.gdObject.Angle();
+        transition.distance = target - transition.initialAngle;
+        this.schedule(transition);
+    }
+
+    void startPosition(final GDGameLayer layer, final String name, final double x, final double y,
+            final String easing, final long now, final long duration, final boolean destroy) throws Exception {
+        final Transition transition = new Transition(layer, name, true, x, easing, now, duration, destroy);
+        transition.otherDistance = y - layer.getYP();
+        this.schedule(transition);
+    }
+
+    private void schedule(final Transition next) throws Exception {
+        for (int index = this.active.size() - 1; index >= 0; index--) {
+            final Transition item = this.active.get(index);
+            if (item.layer == next.layer && item.name.equals(next.name)) { this.active.remove(index); }
+        }
+        if (!next.update(next.start)) { this.active.add(next); }
+    }
+
+    void update(final long now) throws Exception {
+        for (int index = this.active.size() - 1; index >= 0; index--) {
+            if (this.active.get(index).update(now)) { this.active.remove(index); }
+        }
+    }
+}

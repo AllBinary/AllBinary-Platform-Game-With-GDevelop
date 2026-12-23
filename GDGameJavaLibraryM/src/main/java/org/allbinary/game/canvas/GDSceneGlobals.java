@@ -21,6 +21,29 @@ import org.allbinary.game.input.InputFactory;
  * @author User
  */
 public class GDSceneGlobals {
+    private static final ThreadLocal<GDSceneGlobals> ACTIVE = new ThreadLocal<>();
+
+    public static boolean hasCurrent() {
+        return GDSceneGlobals.ACTIVE.get() != null;
+    }
+
+    public void deactivate() {
+        if (GDSceneGlobals.ACTIVE.get() == this) {
+            GDSceneGlobals.ACTIVE.remove();
+        }
+    }
+
+    public static GDSceneGlobals current() {
+        final GDSceneGlobals globals = GDSceneGlobals.ACTIVE.get();
+        if (globals == null) { throw new IllegalStateException("No active GDevelop scene"); }
+        return globals;
+    }
+
+    public void activate() {
+        GDSceneGlobals.ACTIVE.set(this);
+    }
+
+    public final GDInstructionState instructions = new GDInstructionState();
     
     public final GameInputProcessor[] anyKeyProcessorArray = new GameInputProcessor[1];
     public final GameInputProcessor[] inputProcessorArray = new GameInputProcessor[InputFactory.getInstance().MAX];

@@ -144,12 +144,14 @@ Created By: Travis Berthelot
                         abToGBUtil.abCanvas = abCanvas;
                         abToGBUtil.allBinaryGameLayerManager = allBinaryGameLayerManager;
 
+
                         if(GD<xsl:value-of select="$layoutIndex" />SpecialAnimation.instance == NullUtil.getInstance().NULL_OBJECT) {
                             GD<xsl:value-of select="$layoutIndex" />SpecialAnimation.instance = new GD<xsl:value-of select="$layoutIndex" />SpecialAnimation();
                         } else {
                             final GD<xsl:value-of select="$layoutIndex" />SpecialAnimation myInstance = (GD<xsl:value-of select="$layoutIndex" />SpecialAnimation) GD<xsl:value-of select="$layoutIndex" />SpecialAnimation.instance;
                             myInstance.reinitInstances();
                         }
+                        GD<xsl:value-of select="$layoutIndex"/>SpecialAnimationGlobals.getInstance().instructions.layerManager = allBinaryGameLayerManager;
                         return (GD<xsl:value-of select="$layoutIndex" />SpecialAnimation) GD<xsl:value-of select="$layoutIndex" />SpecialAnimation.instance;
 
                     }
@@ -172,6 +174,13 @@ Created By: Travis Berthelot
                         private final GDNodes gdNodes = GDNodeUtil.getInstance().getOrCreateInstance(<xsl:value-of select="$layoutIndex" />);
 
                         private final GDUtil gdUtil = GDUtil.getInstance();
+                        <xsl:for-each select="objects[platformRectangles and behaviors/type = 'PlatformBehavior::PlatformBehavior']">
+                        private final int[] <xsl:value-of select="name"/>SurfaceBounds = new int[] {
+                            <xsl:for-each select="platformRectangles">
+                            <xsl:value-of select="x"/>, <xsl:value-of select="y"/>, <xsl:value-of select="width"/>, <xsl:value-of select="height"/>,
+                            </xsl:for-each>
+                        };
+                        </xsl:for-each>
                         private final GDGameGlobals gameGlobals = GDGameGlobals.getInstance();
                         private final GDExtensionGDNodes gdExtensionGDNodes = GDExtensionGDNodes.getInstance();
                         
@@ -239,12 +248,14 @@ Created By: Travis Berthelot
                         boolean pressedAlready = false;
                         for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> motionEventSize; index++) {
 
+                            if (index <xsl:text disable-output-escaping="yes">&gt;=</xsl:text> motionEventList.size()) { break; }
                             motionGestureEvent = (MotionGestureEvent) motionEventList.get(index);
                             motionGestureInput = motionGestureEvent.getMotionGesture();
 
                             if (motionGestureInput == this.touchMotionGestureFactory.PRESSED) {
                                 this.globals.lastMotionGestureInput = motionGestureInput;
                                 pressedAlready = true;
+                                this.globals.instructions.startTouch(motionGestureEvent.getId(), motionGestureEvent.getCurrentPoint());
                             } else if(motionGestureInput == this.touchMotionGestureFactory.RELEASED) {
                             
                         <xsl:for-each select="objects" >
@@ -292,6 +303,8 @@ Created By: Travis Berthelot
                         </xsl:for-each>
 
                             //final MotionGestureInput motionGestureInput = motionGestureEvent.getMotionGesture();
+                            this.globals.instructions.moveTouch(motionGestureEvent.getId(), motionGestureEvent.getCurrentPoint(),
+                                    motionGestureInput == this.touchMotionGestureFactory.RELEASED);
                             this.globals.lastPointGDNode.processMotion(motionGestureEvent, this.globals.lastMotionGestureInput);
 
                             //MouseButton
@@ -302,6 +315,7 @@ Created By: Travis Berthelot
                         }
                     
                         for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> motionEventSize; index++) {
+                            if (motionEventList.size() == 0) { break; }
                             motionEventList.removeAt(0);
                         }
 
@@ -311,6 +325,7 @@ Created By: Travis Berthelot
                         pressedAlready = false;
                         for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> motionEventSize; index++) {
 
+                            if (index <xsl:text disable-output-escaping="yes">&gt;=</xsl:text> scrollingMotionEventList.size()) { break; }
                             motionGestureEvent = (MotionGestureEvent) scrollingMotionEventList.get(index);
                             motionGestureInput = motionGestureEvent.getMotionGesture();
 
@@ -334,6 +349,7 @@ Created By: Travis Berthelot
                         }
 
                         for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> motionEventSize; index++) {
+                            if (scrollingMotionEventList.size() == 0) { break; }
                             scrollingMotionEventList.removeAt(0);
                         }
                         //Scrolling - END
@@ -346,6 +362,8 @@ Created By: Travis Berthelot
                         try {
 
                         this.gdUtil.globalsGameTickTimeDelayHelper.loop();
+                        this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta = this.globals.instructions.beginFrame(
+                                this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
 
                         if(this.globals.processingMotionEventListIndex == 0) {
                             this.globals.processingMotionEventListIndex = 1;
@@ -371,6 +389,25 @@ Created By: Travis Berthelot
                     </xsl:call-template>
                     //PrimitiveDrawing::Drawer - clearBetweenFrames - END
 
+                        this.globals.activate();
+                        this.globals.instructions.update(this.globals);
+                        <xsl:for-each select="objects/behaviors">
+                            <xsl:variable name="behavior" select="."/>
+                            <xsl:variable name="extensionName" select="substring-before(type, '::')"/>
+                            <xsl:variable name="behaviorName" select="substring-after(type, '::')"/>
+                            <xsl:variable name="definition" select="/game/eventsFunctionsExtensions[name=$extensionName]/eventsBasedBehaviors[name=$behaviorName]"/>
+                            <xsl:if test="$definition/eventsFunctions/parameters/type = 'objectEffectName' and $definition/eventsFunctions/name='doStepPreEvents'">
+                        ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__doStepPreEventsGDNode)
+                                .stepBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
+                                <xsl:for-each select="$definition/propertyDescriptors">
+                                    <xsl:variable name="property" select="name"/>
+                                    <xsl:if test="$behavior/*[name()=$property]">
+                                        {"<xsl:value-of select="name"/>", "<xsl:value-of select="type"/>", "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$behavior/*[name()=$property]"/></xsl:call-template>"},
+                                    </xsl:if>
+                                </xsl:for-each>
+                                });
+                            </xsl:if>
+                        </xsl:for-each>
                         this.processMotionEvents();
 
                         this.gdNodes.process();
@@ -384,6 +421,33 @@ Created By: Travis Berthelot
                         </xsl:with-param>
                     </xsl:call-template>
                     //eventsProcess - END
+                    <xsl:for-each select="objects/behaviors">
+                        <xsl:variable name="behavior" select="."/>
+                        <xsl:variable name="extensionName" select="substring-before(type, '::')"/>
+                        <xsl:variable name="behaviorName" select="substring-after(type, '::')"/>
+                        <xsl:variable name="definition" select="/game/eventsFunctionsExtensions[name=$extensionName]/eventsBasedBehaviors[name=$behaviorName]"/>
+                        <xsl:variable name="post" select="$definition/eventsFunctions[name='doStepPostEvents']"/>
+                        <xsl:if test="$post//actions and not($post//actions[type/value!='SetStringVariable']) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
+                        ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__doStepPostEventsGDNode)
+                            .stepBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
+                            <xsl:for-each select="$definition/propertyDescriptors">
+                                <xsl:variable name="property" select="name"/>
+                                <xsl:if test="$behavior/*[name()=$property]">
+                                    {"<xsl:value-of select="name"/>", "<xsl:value-of select="type"/>", "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$behavior/*[name()=$property]"/></xsl:call-template>"},
+                                </xsl:if>
+                            </xsl:for-each>
+                            });
+                        </xsl:if>
+                    </xsl:for-each>
+                    <xsl:if test="objects/behaviors[type = 'PlatformBehavior::PlatformerObjectBehavior']">
+                        this.globals.instructions.platforms.beginFrame();
+                        <xsl:for-each select="/game/objects[behaviors/type = 'PlatformBehavior::PlatformBehavior']">
+                        this.globals.instructions.platforms.addSurfaces(this.gameGlobals.<xsl:value-of select="name"/>GDGameLayerList);
+                        </xsl:for-each>
+                        <xsl:for-each select="objects[behaviors/type = 'PlatformBehavior::PlatformBehavior']">
+                        this.globals.instructions.platforms.addSurfaces(this.globals.<xsl:value-of select="name"/>GDGameLayerList<xsl:if test="platformRectangles">, this.<xsl:value-of select="name"/>SurfaceBounds</xsl:if>);
+                        </xsl:for-each>
+                    </xsl:if>
                     
                     int size;
                     <xsl:for-each select="objects" >
@@ -427,17 +491,31 @@ Created By: Travis Berthelot
                            GDGameLayer gameLayer;
                            for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
                                gameLayer = ((GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.get(index));
-                               gameLayer.process(this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
-                               gameLayer.animate(this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
+                               final long layerDelta = this.globals.instructions.layerDelta(gameLayer.gdObject.gdLayerName,
+                                       this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
+                               if (layerDelta != 0 || (this.globals.instructions.timeScale == 1 <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> this.globals.instructions.layerTimeScale.isEmpty())) {
+                                   gameLayer.process(layerDelta);
+                                   <xsl:for-each select="behaviors[type = 'PlatformBehavior::PlatformerObjectBehavior']">
+                                   this.globals.instructions.platforms.step(gameLayer, layerDelta,
+                <xsl:choose><xsl:when test="gravity"><xsl:value-of select="gravity"/></xsl:when><xsl:otherwise>1000</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                <xsl:choose><xsl:when test="maxFallingSpeed"><xsl:value-of select="maxFallingSpeed"/></xsl:when><xsl:otherwise>700</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                <xsl:choose><xsl:when test="jumpSpeed"><xsl:value-of select="jumpSpeed"/></xsl:when><xsl:otherwise>600</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                <xsl:choose><xsl:when test="maxSpeed"><xsl:value-of select="maxSpeed"/></xsl:when><xsl:otherwise>250</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                <xsl:choose><xsl:when test="acceleration"><xsl:value-of select="acceleration"/></xsl:when><xsl:otherwise>1500</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                <xsl:choose><xsl:when test="deceleration"><xsl:value-of select="deceleration"/></xsl:when><xsl:otherwise>1500</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale);
+                                   </xsl:for-each>
+                                   gameLayer.animate(layerDelta);
+                               }
                            }
 
                         }
                     </xsl:for-each>
 
-                        this.gdUtil.globalsGameTickTimeDelayHelper.lastStartTime = this.gameTickTimeDelayHelper.startTime;
-                    
                         } catch(Exception e) {
                             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+                        } finally {
+                            this.gdUtil.globalsGameTickTimeDelayHelper.lastStartTime = this.gameTickTimeDelayHelper.startTime;
+                            this.globals.instructions.finishFrame();
                         }
                         
                     }
@@ -505,6 +583,8 @@ Created By: Travis Berthelot
 
                     @Override
                     public void open() {
+                        this.globals.activate();
+                        this.globals.instructions.open();
 
                         //this.logUtil.putF("scene - open", this, this.commonStrings.PROCESS);
 
@@ -547,6 +627,7 @@ Created By: Travis Berthelot
                         }
                         
                         this.globals.lastMotionGestureInput = this.touchMotionGestureFactory.NO_MOTION;
+                        this.globals.deactivate();
                     
                     //eventsClose - START
                     <xsl:call-template name="eventsClose" >
@@ -594,6 +675,7 @@ Created By: Travis Berthelot
                     
                     @Override
                     public void reset() {
+                        this.globals.instructions.reset();
 
                         //this.logUtil.putF("scene - clear", this, this.commonStrings.PROCESS);
 

@@ -33,27 +33,40 @@ namespace org.allbinary.game.layer.waypoint;
 public class GDWaypointBehavior : WaypointBehaviorBase, WaypointEventListenerInterface
 {
     public static readonly BasicArrayList DEFAULT = new ImmutableBasicArrayList("DefaultAndImmutable", 0);
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    private readonly UnitWaypointStrings unitWaypointStrings = UnitWaypointStrings.getInstance();
-    private int longWeaponRange = 0;
-    private SensorAction sensorAction = SensorActionFactory.getInstance().ATTACK;
+    public readonly LogUtil logUtil;
+    private readonly UnitWaypointStrings unitWaypointStrings;
+    private int longWeaponRange;
+    private SensorAction sensorAction;
     private readonly TimeDelayHelper completeTimeDelayHelper;
     public GeographicMapCellHistory currentGeographicMapCellHistoryP;
-    private GeographicMapCellPosition lastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    private GeographicMapCellPosition currentPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    private GeographicMapCellPosition lastPathGeographicMapCellPosition;
+    private GeographicMapCellPosition currentPathGeographicMapCellPosition;
     private readonly CollidableDestroyableDamageableLayer FAKE_WAYPOINT_LAYER;
     public readonly BasicArrayList targetListP;
-    private bool moving = false;
-    private bool movingFromStopped = false;
-    public BasicArrayList waypointPathsListP = BasicArrayListUtil.getInstance().getImmutableInstance();
+    private bool moving;
+    private bool movingFromStopped;
+    public BasicArrayList waypointPathsListP;
     private readonly BasicArrayList possibleTargetList;
-    private int currentTargetDistance = int.MaxValue;
-    public CollidableDestroyableDamageableLayer currentTargetLayerInterfaceP = CollidableDestroyableDamageableLayer.getNullInstance();
-    public GeographicMapCellPosition currentTargetGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    private int currentTargetDistance;
+    public CollidableDestroyableDamageableLayer currentTargetLayerInterfaceP;
+    public GeographicMapCellPosition currentTargetGeographicMapCellPosition;
     private bool trackingWaypoint = false;
     public readonly PathFindingLayerInterface associatedAdvancedRTSGameLayer;
     public GDWaypointBehavior(PathFindingLayerInterface associatedAdvancedRTSGameLayer, CollidableDestroyableDamageableLayer fakeWaypoint)
     {
+        this.logUtil = LogUtil.getInstance();
+        this.unitWaypointStrings = UnitWaypointStrings.getInstance();
+        this.longWeaponRange = 0;
+        this.sensorAction = SensorActionFactory.getInstance().ATTACK;
+        this.lastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        this.currentPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        this.moving = false;
+        this.movingFromStopped = false;
+        this.waypointPathsListP = BasicArrayListUtil.getInstance().getImmutableInstance();
+        this.currentTargetDistance = int.MaxValue;
+        this.currentTargetLayerInterfaceP = CollidableDestroyableDamageableLayer.getNullInstance();
+        this.currentTargetGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        this.repeatedToLong = new TimeDelayHelper(22000);
         this.associatedAdvancedRTSGameLayer = associatedAdvancedRTSGameLayer;
         this.completeTimeDelayHelper = new TimeDelayHelper(30000);
         this.targetListP = new BasicArrayListD();
@@ -97,7 +110,7 @@ public class GDWaypointBehavior : WaypointBehaviorBase, WaypointEventListenerInt
             if (!this.targetListP.contains(advancedRTSGameLayer)) {
                 this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().addWaypointFromBuilding(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer);
                 if (advancedRTSGameLayer.isDestroyed()) {
-                    throw new Exception("Trying to add a dead: " + advancedRTSGameLayer);
+                    throw new Exception("Trying to add a dead: " + JavaText.of(advancedRTSGameLayer));
                 }
                 this.targetListP.add(advancedRTSGameLayer);
                 this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().addWaypointFromBuildingList(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer, this.targetListP);
@@ -116,7 +129,7 @@ public class GDWaypointBehavior : WaypointBehaviorBase, WaypointEventListenerInt
         if (this.canInsertWaypoint(index, rtsLayer)) {
             this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().insertWaypoint(this.associatedAdvancedRTSGameLayer, index, rtsLayer, this.getName());
             if (rtsLayer.isDestroyed()) {
-                throw new Exception("Trying to add a dead: " + rtsLayer);
+                throw new Exception("Trying to add a dead: " + JavaText.of(rtsLayer));
             }
             this.targetListP.addAt(index, rtsLayer);
             this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().insertWaypointList(this.associatedAdvancedRTSGameLayer, index, rtsLayer, this.getName(), this.targetListP);
@@ -196,7 +209,7 @@ public class GDWaypointBehavior : WaypointBehaviorBase, WaypointEventListenerInt
         }
     }
 
-    private readonly TimeDelayHelper repeatedToLong = new TimeDelayHelper(22000);
+    private readonly TimeDelayHelper repeatedToLong;
     public override bool needToMove()
     {
         this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().needToMove(this.associatedAdvancedRTSGameLayer, this);

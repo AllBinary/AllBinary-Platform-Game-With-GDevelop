@@ -90,6 +90,19 @@ Created By: Travis Berthelot
                     <xsl:variable name="hasCollisionNP" ><xsl:for-each select="conditions" ><xsl:if test="type/value = 'CollisionNP' or type/value = 'Collision'" >found</xsl:if></xsl:for-each></xsl:variable>
                     <xsl:variable name="process" ><xsl:choose><xsl:when test="contains($hasDistance, 'found')" >processGD(this.gameGlobals.tempGameLayerArray)</xsl:when><xsl:when test="contains($hasCollisionNP, 'found')" >processGD(this.gameGlobals.tempGameLayerArray)</xsl:when><xsl:otherwise>process()</xsl:otherwise></xsl:choose></xsl:variable>
 
+                    <xsl:variable name="deleteName" select="actions[1][type/value='Delete' or type/value='MettreX' or type/value='MettreY']/parameters[1]"/>
+                    <xsl:variable name="positionUpdate" select="count(actions)=1 and not(events) and actions[type/value='MettreX' or type/value='MettreY'] and count(conditions)=1 and conditions[parameters[1]=$deleteName and (type/value='BoundingBoxRight' or type/value='BoundingBoxBottom' or type/value='CenterX' or type/value='CenterY')]"/>
+                    <xsl:variable name="deleteObject" select="(ancestor::layouts[1]/objects[name=$deleteName] | /game/objects[name=$deleteName])[1]"/>
+                    <xsl:variable name="animationDelete" select="$deleteObject and count(actions)=1 and not(events) and conditions[type/value='AnimationEnded2'] and not(conditions[not((type/value='AnimationName' or type/value='AnimationEnded2') and parameters[1]=$deleteName)])"/>
+                    <xsl:choose>
+                        <xsl:when test="$animationDelete or ($positionUpdate and $deleteObject)">
+                    // Test every predicate against the same instance. Destruction can remove it immediately.
+                    final BasicArrayList candidates = <xsl:call-template name="globals"><xsl:with-param name="name" select="$deleteName"/></xsl:call-template>.<xsl:value-of select="$deleteName"/>GDGameLayerList;
+                    for (int index = candidates.size() - 1; index <xsl:text disable-output-escaping="yes">&gt;=</xsl:text> 0; index--) {
+                        this.processIndex(index);
+                    }
+                        </xsl:when>
+                        <xsl:otherwise>
                     <xsl:for-each select="conditions" >
                         <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
                         <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
@@ -156,7 +169,15 @@ Created By: Travis Berthelot
                         <xsl:if test="type != 'BuiltinCommonInstructions::Comment' and type != 'BuiltinCommonInstructions::Link'" >
                             //Event nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="type" /> <xsl:if test="target" > target=<xsl:value-of select="target" /></xsl:if>
                             //Events only - //Event - //<xsl:value-of select="type" /> - call
+                            <xsl:choose>
+                            <xsl:when test="$process='process()' and ancestor::layouts and not(../conditions) and ../actions[type/value='Wait'] and not(../actions[type/value='Wait' and not(number(parameters[1])=number(parameters[1]))]) and not(../actions[type/value='Create' or type/value='CreateByName']) and not(ancestor::events[type='BuiltinCommonInstructions::ForEach'])">
+                            this.globals.instructions.afterSeconds(<xsl:value-of select="sum(../actions[type/value='Wait']/parameters[1])"/>,
+                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />]);
+                            </xsl:when>
+                            <xsl:otherwise>
                             this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].<xsl:value-of select="$process" />;
+                            </xsl:otherwise>
+                            </xsl:choose>
                         </xsl:if>
                         <xsl:if test="type = 'BuiltinCommonInstructions::Link'" >
                             //Event nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> position=<xsl:value-of select="position()" /> type=<xsl:value-of select="type" /> 
@@ -191,6 +212,7 @@ Created By: Travis Berthelot
                         </xsl:choose>
                     </xsl:for-each>
 
+                        </xsl:otherwise></xsl:choose>
                     return true;
 
                 }
@@ -290,6 +312,11 @@ Created By: Travis Berthelot
 
                     //this.logUtil.putF(EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "motion", this, this.commonStrings.PROCESS);
 
+                    <xsl:choose>
+                        <xsl:when test="$animationDelete or ($positionUpdate and $deleteObject)">
+                    return this.process();
+                        </xsl:when>
+                        <xsl:otherwise>
                     <xsl:for-each select="conditions" >
                         <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
                         <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
@@ -302,8 +329,7 @@ Created By: Travis Berthelot
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput);
                             </xsl:when>
                             <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo'" >
-                        //LinkedObjects::PickObjectsLinkedTo does not have processMotion(motionGestureEvent, lastMotionGestureInput) logic
-                        this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processIndex(index3);
+                        this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput);
                             </xsl:when>
                             <xsl:otherwise>
                         if(this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput)) {
@@ -350,6 +376,7 @@ Created By: Travis Berthelot
                     </xsl:for-each>
 
                     return true;                           
+                    </xsl:otherwise></xsl:choose>
                 }
 
                 @Override
@@ -358,6 +385,12 @@ Created By: Travis Berthelot
                         
                     //this.logUtil.putF(EVENT_AS_STRING_GD_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
                     
+                    <xsl:if test="$animationDelete">
+                        <xsl:variable name="slot" select="count($deleteObject/preceding::objects) + count($deleteObject/preceding::objectsGroups)"/>
+                    if (gameLayerArray.length <xsl:text disable-output-escaping="yes">&lt;=</xsl:text> <xsl:value-of select="$slot"/> || gameLayerArray[<xsl:value-of select="$slot"/>] == null) {
+                        return this.process();
+                    }
+                    </xsl:if>
                     <xsl:for-each select="conditions" >
                         <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
                         <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>

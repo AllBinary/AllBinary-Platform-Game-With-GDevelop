@@ -296,6 +296,7 @@ Created By: Travis Berthelot
                     }
 
                     public void build() {
+                        this.globals.activate();
                     
                         try {
                             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.PROCESS);

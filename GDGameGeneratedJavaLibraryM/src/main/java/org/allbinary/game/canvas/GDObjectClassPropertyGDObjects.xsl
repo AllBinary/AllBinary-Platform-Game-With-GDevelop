@@ -15,22 +15,49 @@ Created By: Travis Berthelot
 
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
 
+    <xsl:import href="./GDInstructionLiteral.xsl" />
+
+    <xsl:template name="objectStringValue">
+        <xsl:choose>
+            <xsl:when test="string-length(value) = 0">this.stringUtil.EMPTY_STRING</xsl:when>
+            <xsl:when test="starts-with(value, '&quot;') and substring(value, string-length(value)) = '&quot;'"><xsl:value-of select="value"/></xsl:when>
+            <xsl:otherwise>"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value, '&#10;&#13;', '  ')"/></xsl:call-template>"</xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <!-- Empty arrays do not declare an element type. A numeric push also promotes
+         a default zero on a group member when the same group field is an array. -->
+    <xsl:template name="objectNumericPush">
+        <xsl:variable name="member" select="../name"/>
+        <xsl:variable name="groups" select="../../objectsGroups[objects/name=$member]"/>
+        <xsl:variable name="arrayMember" select="../../objects[name=$groups/objects/name]/variables[name=current()/name and type='array']"/>
+        <xsl:if test="(type='array' or (type='number' and value=0 and $arrayMember)) and not(children[not(type='number')]) and
+            ancestor::layouts[1]//actions[type/value='PushNumberToObjectVariable' and parameters[2]=current()/name and
+            (parameters[1]=$member or parameters[1]=$groups/name)]">true</xsl:if>
+    </xsl:template>
+
     <xsl:template name="variablesForGDObject" >
         <xsl:param name="layoutIndex" />
+        <xsl:param name="inherited" select="/.."/>
 
-                    <xsl:for-each select="variables" >
+                    <xsl:for-each select="variables[not(name = $inherited/name)]" >
+                        <xsl:variable name="pushAsArray"><xsl:call-template name="objectNumericPush"/></xsl:variable>
+                        <xsl:if test="$pushAsArray='true'">
+                    public double[] <xsl:value-of select="name"/> = {<xsl:for-each select="children"><xsl:value-of select="value"/>,</xsl:for-each>};
+                        </xsl:if>
                         <xsl:variable name="name" ><xsl:call-template name="lower-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template></xsl:variable>
                     //Object - //variable - //<xsl:value-of select="type" /> - name=<xsl:value-of select="name" /> - value=<xsl:value-of select="value" />
                         <xsl:if test="type = 'string'" >
-                            <xsl:if test="number(value) != value" >
-                    public String <xsl:value-of select="name" /> = <xsl:if test="string-length(value) > 0" ><xsl:value-of select="value" /></xsl:if><xsl:if test="string-length(value) = 0" >stringUtil.EMPTY_STRING</xsl:if>;
+                            <xsl:variable name="assignedString" select="/game//actions[type/value='SetStringObjectVariable' and parameters[1]=current()/../name and parameters[2]=current()/name]"/>
+                            <xsl:if test="number(value) != value or $assignedString" >
+                    public String <xsl:value-of select="name" /> = <xsl:call-template name="objectStringValue"/>;
                             </xsl:if>
-                            <xsl:if test="number(value) = value" >
+                            <xsl:if test="number(value) = value and not($assignedString)" >
                     //This is supposed to be a string
                     public float <xsl:value-of select="name" /> = <xsl:value-of select="value" />;
                             </xsl:if>
                         </xsl:if>
-                        <xsl:if test="type = 'number'" >
+                        <xsl:if test="type = 'number' and not($pushAsArray='true')" >
                             <xsl:if test="contains($name, 'speed')" >
                     //TWB - speed hack
                                 <xsl:if test="contains($name, '_speed')" >
@@ -41,7 +68,8 @@ Created By: Travis Berthelot
                                 </xsl:if>
                             </xsl:if>
                             <xsl:if test="not(contains(name, 'Time') or contains(name, 'Delay') or contains(name, 'MAX_VALUE') or contains($name, 'speed') or contains(name, 'score'))" >
-                    public int <xsl:value-of select="name" /> = <xsl:value-of select="value" />;
+                                <xsl:variable name="fractional" select="ancestor::layouts[1]//actions[(type/value = 'ModVarObjet' or type/value = 'SetNumberObjectVariable') and parameters[1] = current()/../name and parameters[2] = current()/name and contains(parameters[4], 'RandomFloatInRange(')]"/>
+                    public <xsl:choose><xsl:when test="$fractional">double</xsl:when><xsl:otherwise>int</xsl:otherwise></xsl:choose><xsl:text> </xsl:text><xsl:value-of select="name" /> = <xsl:value-of select="value" />;
                             </xsl:if>
                             <xsl:if test="contains(name, 'Time') or contains(name, 'Delay') or contains(name, 'MAX_VALUE') or contains(name, 'score')" >
                                 <xsl:if test="value != '9223372036854776000'" >
@@ -56,7 +84,7 @@ Created By: Travis Berthelot
                         <xsl:if test="type = 'boolean'" >
                     public boolean <xsl:value-of select="name" /> = <xsl:value-of select="value" />;
                         </xsl:if>
-                        <xsl:if test="type = 'array'" >
+                        <xsl:if test="type = 'array' and not($pushAsArray='true')" >
                             <xsl:if test="contains(name, 'BoolArray')" >
                     public boolean[] <xsl:value-of select="name" /> = {
                             <xsl:for-each select="children" >
@@ -87,7 +115,7 @@ Created By: Travis Berthelot
                     public int <xsl:value-of select="name" />Index = 0;
                     public String[] <xsl:value-of select="name" /> = {
                             <xsl:for-each select="children" >
-                        "<xsl:value-of select="value" />",
+                        "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="value"/></xsl:call-template>",
                             </xsl:for-each>
                     };
                             </xsl:if>
@@ -97,18 +125,23 @@ Created By: Travis Berthelot
     
     <xsl:template name="variablesResetForGDObject" >
                     <xsl:for-each select="variables" >
+                        <xsl:variable name="pushAsArray"><xsl:call-template name="objectNumericPush"/></xsl:variable>
+                        <xsl:if test="$pushAsArray='true'">
+                    this.<xsl:value-of select="name"/> = new double[] {<xsl:for-each select="children"><xsl:value-of select="value"/>,</xsl:for-each>};
+                        </xsl:if>
                         <xsl:variable name="name" ><xsl:call-template name="lower-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template></xsl:variable>
                     //Object - //reset - //variable - //<xsl:value-of select="type" /> - name=<xsl:value-of select="name" /> - value=<xsl:value-of select="value" />
                         <xsl:if test="type = 'string'" >
-                            <xsl:if test="number(value) != value" >
-                    this.<xsl:value-of select="name" /> = <xsl:if test="string-length(value) > 0" ><xsl:value-of select="value" /></xsl:if><xsl:if test="string-length(value) = 0" >stringUtil.EMPTY_STRING</xsl:if>;
+                            <xsl:variable name="assignedString" select="/game//actions[type/value='SetStringObjectVariable' and parameters[1]=current()/../name and parameters[2]=current()/name]"/>
+                            <xsl:if test="number(value) != value or $assignedString" >
+                    this.<xsl:value-of select="name" /> = <xsl:call-template name="objectStringValue"/>;
                             </xsl:if>
-                            <xsl:if test="number(value) = value" >
+                            <xsl:if test="number(value) = value and not($assignedString)" >
                     //This is supposed to be a string
                     this.<xsl:value-of select="name" /> = <xsl:value-of select="value" />;
                             </xsl:if>
                         </xsl:if>
-                        <xsl:if test="type = 'number'" >
+                        <xsl:if test="type = 'number' and not($pushAsArray='true')" >
                             <xsl:if test="contains(name, 'scale')" >
                     //Skip resetting scale
                             </xsl:if>
@@ -134,11 +167,11 @@ Created By: Travis Berthelot
                         <xsl:if test="type = 'boolean'" >
                     this.<xsl:value-of select="name" /> = <xsl:value-of select="value" />;
                         </xsl:if>
-                        <xsl:if test="type = 'array'" >
+                        <xsl:if test="type = 'array' and not($pushAsArray='true')" >
                             <xsl:if test="contains(name, 'BoolArray')" >
                     this.<xsl:value-of select="name" /> = new boolean[] {
                             <xsl:for-each select="children" >
-                        "<xsl:value-of select="value" />",
+                        "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="value"/></xsl:call-template>",
                             </xsl:for-each>
                     };
                             </xsl:if>
@@ -164,7 +197,7 @@ Created By: Travis Berthelot
                             <xsl:if test="not(contains(name, 'IntArray') or contains(name, 'LongArray') or contains(name, 'BoolArray'))" >
                     this.<xsl:value-of select="name" /> = new String[] {
                             <xsl:for-each select="children" >
-                        "<xsl:value-of select="value" />",
+                        "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="value"/></xsl:call-template>",
                             </xsl:for-each>
                     };
                             </xsl:if>
@@ -174,16 +207,26 @@ Created By: Travis Berthelot
     
     <xsl:template name="gdObject" >
         <xsl:param name="name" />
-        <xsl:variable name="hasObjectInObjectsGroups" ><xsl:for-each select="/game/layouts/objectsGroups" ><xsl:variable name="objectsGroupsName" select="name" /><xsl:for-each select="objects" ><xsl:if test="name = $name" >found</xsl:if></xsl:for-each></xsl:for-each></xsl:variable>
-        <xsl:for-each select="/game/layouts/objectsGroups" ><xsl:variable name="objectsGroupsName" select="name" /><xsl:for-each select="objects" ><xsl:if test="name = $name" ><xsl:value-of select="$objectsGroupsName" /></xsl:if></xsl:for-each></xsl:for-each><xsl:if test="not(contains($hasObjectInObjectsGroups, 'found'))" >GDObject</xsl:if>
+        <xsl:variable name="baseGroup" select="../objectsGroups[objects/name=$name][1]"/>
+        <!-- The first member defines the generated fields. A nested group with
+             the same first member inherits the outer group's entire schema. -->
+        <xsl:variable name="subgroup" select="$baseGroup/following-sibling::objectsGroups[objects/name=$name and objects[1]/name=$baseGroup/objects[1]/name and not(objects[not(name=$baseGroup/objects/name)])][1]"/>
+        <xsl:choose>
+            <xsl:when test="$subgroup and not($baseGroup/preceding-sibling::objectsGroups[objects[1]/name=$baseGroup/objects[1]/name])"><xsl:value-of select="$subgroup/name"/></xsl:when>
+            <xsl:when test="$baseGroup"><xsl:value-of select="$baseGroup/name"/></xsl:when>
+            <xsl:otherwise>GDObject</xsl:otherwise>
+        </xsl:choose>
     </xsl:template>
     
     <xsl:template name="objectsClassPropertyGDObjects" >
         <xsl:param name="layoutIndex" />
 
         //ObjectsGroups - GDObject
-        <xsl:for-each select="/game/layouts/objectsGroups" >
-        public class <xsl:value-of select="name" /> extends GDObject {
+        <xsl:for-each select="objectsGroups" >
+        <xsl:variable name="leader" select="objects[1]/name"/>
+        <xsl:variable name="outerGroup" select="preceding-sibling::objectsGroups[objects[1]/name=$leader][last()]"/>
+        <xsl:variable name="inheritsSchema" select="$outerGroup and not(objects[not(name=$outerGroup/objects/name)])"/>
+        public class <xsl:value-of select="name" /> extends <xsl:choose><xsl:when test="$inheritsSchema"><xsl:value-of select="$outerGroup/name"/></xsl:when><xsl:otherwise>GDObject</xsl:otherwise></xsl:choose> {
 
             private final StringUtil stringUtil = StringUtil.getInstance();
             private final TsUtil tsUtil = TsUtil.getInstance();
@@ -192,11 +235,12 @@ Created By: Travis Berthelot
                 super(width, height, name, type);
             }
 
+            <xsl:if test="not($inheritsSchema)">
             <xsl:for-each select="objects" >
                 <xsl:if test="position() = 1" >
                 <xsl:variable name="objectName" select="name" />
                 
-            <xsl:for-each select="/game/layouts/objects" >
+            <xsl:for-each select="../../objects | /game/objects[not(name=current()/../../objects/name)]" >
                 <xsl:variable name="name" select="name" />
 
                     <xsl:if test="name = $objectName" >
@@ -217,7 +261,7 @@ Created By: Travis Berthelot
                 <xsl:if test="position() = 1" >
                 <xsl:variable name="objectName" select="name" />
                 
-            <xsl:for-each select="/game/layouts/objects" >
+            <xsl:for-each select="../../objects | /game/objects[not(name=current()/../../objects/name)]" >
                 <xsl:variable name="name" select="name" />
                 
                 <xsl:if test="name = $objectName" >
@@ -244,7 +288,7 @@ Created By: Travis Berthelot
                 super.setY(y);
             }
             */
-            
+            </xsl:if>
         }
         </xsl:for-each>
         
@@ -262,13 +306,24 @@ Created By: Travis Berthelot
                 public final class <xsl:value-of select="name" /> extends <xsl:call-template name="gdObject" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template> 
                 <xsl:if test="type = 'SpriteMultitouchJoystick::SpriteMultitouchJoystick'" > implements SoftJoystickInterface </xsl:if>{
 
+                    private final GDGameGlobals gameGlobals = GDGameGlobals.getInstance();
+                    <xsl:if test="string(number($layoutIndex)) != 'NaN'">
                     private final GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals globals = GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals.getInstance();
+                    </xsl:if>
                     private final StringUtil stringUtil = StringUtil.getInstance();
                     private final TsUtil tsUtil = TsUtil.getInstance();
 
-                    <xsl:variable name="hasObjectInObjectsGroups" ><xsl:for-each select="/game/layouts/objectsGroups" ><xsl:variable name="objectsGroupsName" select="name" /><xsl:for-each select="objects" ><xsl:if test="name = $name" >found</xsl:if></xsl:for-each></xsl:for-each></xsl:variable>
+                    <xsl:variable name="hasObjectInObjectsGroups" select="../objectsGroups[objects/name=$name][1]"/>
 
-                    <xsl:if test="not(contains($hasObjectInObjectsGroups, 'found'))" >
+                    <!-- Group classes inherit the first member's fields. Declare additional member-specific fields locally. -->
+                    <xsl:if test="$hasObjectInObjectsGroups">
+                        <xsl:variable name="baseMember" select="$hasObjectInObjectsGroups/objects[1]/name"/>
+                        <xsl:call-template name="variablesForGDObject">
+                            <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                            <xsl:with-param name="inherited" select="../objects[name=$baseMember]/variables"/>
+                        </xsl:call-template>
+                    </xsl:if>
+                    <xsl:if test="not($hasObjectInObjectsGroups)" >
 
                         <xsl:call-template name="variablesForGDObject" >
                             <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
@@ -289,7 +344,7 @@ Created By: Travis Berthelot
                     //animations/directions/sprites/originPoint/y <xsl:value-of select="animations/directions/sprites/originPoint/y" />                    
                     public final String[] ANIMATION_NAMES = {
                 <xsl:for-each select="animations" >
-                    <xsl:variable name="animationName" ><xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(name, ' ', '_'), '&quot;', '')" /></xsl:with-param></xsl:call-template></xsl:variable>
+                    <xsl:variable name="animationName"><xsl:call-template name="javaAnimationConstant"/></xsl:variable>
                     <xsl:if test="string-length($animationName) > 0" >
                     <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$animationName" />,
                     </xsl:if>
@@ -303,7 +358,10 @@ Created By: Travis Berthelot
                     <xsl:if test="string-length(type) = 0 or type = 'TextObject::Text' or type = 'TextInput::TextInputObject' or type = 'PanelSpriteSlider::PanelSpriteSlider' or type = 'SelectBox::SelectBox'" >StringUtil.getInstance().EMPTY_STRING</xsl:if>
                     <xsl:if test="not(string-length(type) = 0 or type = 'TextObject::Text' or type = 'TextInput::TextInputObject' or type = 'PanelSpriteSlider::PanelSpriteSlider' or type = 'SelectBox::SelectBox')" >
 <!--                        <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>-->
-                        GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals.getInstance().<xsl:call-template name="upper-case" >
+                        <xsl:choose>
+                            <xsl:when test="$layoutIndex = 'Globals'">GDGameGlobals</xsl:when>
+                            <xsl:otherwise>GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals</xsl:otherwise>
+                        </xsl:choose>.getInstance().<xsl:call-template name="upper-case" >
                             <xsl:with-param name="text" >
                                 <xsl:value-of select="translate(type, ':', '_')" />
                             </xsl:with-param>
@@ -327,20 +385,25 @@ Created By: Travis Berthelot
                         </xsl:if>
                     </xsl:for-each>
 
-                    <xsl:if test="contains($hasObjectInObjectsGroups, 'found')" >
+                    <xsl:if test="$hasObjectInObjectsGroups" >
                     <xsl:for-each select="variables" >
+                        <xsl:variable name="pushAsArray"><xsl:call-template name="objectNumericPush"/></xsl:variable>
+                        <xsl:if test="$pushAsArray='true'">
+                    this.<xsl:value-of select="name"/> = new double[] {<xsl:for-each select="children"><xsl:value-of select="value"/>,</xsl:for-each>};
+                        </xsl:if>
                         <xsl:variable name="name" ><xsl:call-template name="lower-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template></xsl:variable>
                     //animations - //variable - //<xsl:value-of select="type" /> - name=<xsl:value-of select="name" /> - value=<xsl:value-of select="value" />
                         <xsl:if test="type = 'string'" >
-                            <xsl:if test="number(value) != value" >
-                    this.<xsl:value-of select="name" /> = <xsl:if test="string-length(value) > 0" ><xsl:value-of select="value" /></xsl:if><xsl:if test="string-length(value) = 0" >stringUtil.EMPTY_STRING</xsl:if>;
+                            <xsl:variable name="assignedString" select="/game//actions[type/value='SetStringObjectVariable' and parameters[1]=current()/../name and parameters[2]=current()/name]"/>
+                            <xsl:if test="number(value) != value or $assignedString" >
+                    this.<xsl:value-of select="name" /> = <xsl:call-template name="objectStringValue"/>;
                             </xsl:if>
-                            <xsl:if test="number(value) = value" >
+                            <xsl:if test="number(value) = value and not($assignedString)" >
                     //This is supposed to be a string
                     this.<xsl:value-of select="name" /> = <xsl:value-of select="value" />;
                             </xsl:if>
                         </xsl:if>
-                        <xsl:if test="type = 'number'" >
+                        <xsl:if test="type = 'number' and not($pushAsArray='true')" >
                             <xsl:if test="contains(name, 'scale')" >
                     //Skip resetting scale
                             </xsl:if>
@@ -366,32 +429,32 @@ Created By: Travis Berthelot
                         <xsl:if test="type = 'boolean'" >
                     this.<xsl:value-of select="name" /> = <xsl:value-of select="value" />;
                         </xsl:if>
-                        <xsl:if test="type = 'array'" >
+                        <xsl:if test="type = 'array' and not($pushAsArray='true')" >
                             <xsl:if test="contains(name, 'BoolArray')" >
-                    this.<xsl:value-of select="name" /> = {
+                    this.<xsl:value-of select="name" /> = new boolean[] {
                             <xsl:for-each select="children" >
-                        "<xsl:value-of select="value" />",
+                        "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="value"/></xsl:call-template>",
                             </xsl:for-each>
                     };
                             </xsl:if>
                             <xsl:if test="contains(name, 'IntArray')" >
-                    this.<xsl:value-of select="name" /> = {
+                    this.<xsl:value-of select="name" /> = new int[] {
                             <xsl:for-each select="children" >
                         <xsl:value-of select="value" />,
                             </xsl:for-each>
                     };
                             </xsl:if>
                             <xsl:if test="contains(name, 'LongArray')" >
-                    this.<xsl:value-of select="name" /> = {
+                    this.<xsl:value-of select="name" /> = new long[] {
                             <xsl:for-each select="children" >
                         <xsl:value-of select="value" />L,
                             </xsl:for-each>
                     };
                             </xsl:if>
                             <xsl:if test="not(contains(name, 'IntArray') or contains(name, 'LongArray') or contains(name, 'BoolArray'))" >
-                    this.<xsl:value-of select="name" /> = {
+                    this.<xsl:value-of select="name" /> = new String[] {
                             <xsl:for-each select="children" >
-                        "<xsl:value-of select="value" />",
+                        "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="value"/></xsl:call-template>",
                             </xsl:for-each>
                     };
                             </xsl:if>
@@ -401,8 +464,40 @@ Created By: Travis Berthelot
                         
                     }
 
+                    <xsl:if test="effects/name">
+                    @Override
+                    public boolean hasEffect(final String effectName) {
+                        <xsl:for-each select="effects[name]">
+                        if ("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(name, '&#13;&#10;', '  ')"/></xsl:call-template>".equals(effectName)) { return true; }
+                        </xsl:for-each>
+                        return false;
+                    }
+                    </xsl:if>
+
                     <xsl:if test="animations" >
                     @Override
+                    public int animationFrameCount() {
+                        <xsl:for-each select="animations">
+                            <xsl:if test="not(useMultipleDirections='true') and count(directions)=1">
+                        if (this.animation == <xsl:value-of select="position()-1"/>) { return <xsl:value-of select="count(directions/sprites)"/>; }
+                            </xsl:if>
+                        </xsl:for-each>
+                        return 0;
+                    }
+
+                    @Override
+                    <xsl:if test="animations[useMultipleDirections = 'true']">
+                    public boolean usesMultipleDirections() {
+                        <xsl:for-each select="animations">
+                            <xsl:if test="useMultipleDirections = 'true'">
+                        if (this.animation == <xsl:value-of select="position() - 1"/>) { return true; }
+                            </xsl:if>
+                        </xsl:for-each>
+                        return false;
+                    }
+
+                    @Override
+                    </xsl:if>
                     public String getAnimationFromIndex(final int index) {
                         <xsl:variable name="hasAnimationWithName" >
                             <xsl:for-each select="animations" >
@@ -410,6 +505,9 @@ Created By: Travis Berthelot
                             </xsl:for-each>
                         </xsl:variable>
                         <xsl:if test="contains($hasAnimationWithName, 'found')" >
+                        if (index <xsl:text disable-output-escaping="yes">&lt;</xsl:text> 0 || index <xsl:text disable-output-escaping="yes">&gt;=</xsl:text> this.ANIMATION_NAMES.length) {
+                            return this.ANIMATION_NAMES[this.animation];
+                        }
                         return this.ANIMATION_NAMES[index];
                         </xsl:if>
                         <xsl:if test="not(contains($hasAnimationWithName, 'found'))" >
@@ -548,9 +646,8 @@ Created By: Travis Berthelot
                         return stickForceY;
                     }
 
-                    @Override
                     public float DeadZoneRadius() {
-                        return deadZoneRadius;
+                        return this.deadZoneRadius;
                     }
                     </xsl:if>
                     <xsl:if test="type = 'Scrollbar::Scrollbar'" >
@@ -608,7 +705,7 @@ Created By: Travis Berthelot
                     }
                 };
 
-                class GDObjectClass2GDObjectFactory extends GDObjectFactory {
+                class <xsl:value-of select="name" />GDObjectClass2GDObjectFactory extends GDObjectFactory {
 
                     @Override
                     public GDObject get(final int width, final int height, final String name) {
@@ -617,7 +714,7 @@ Created By: Travis Berthelot
 
                 };
 
-                public final GDObjectFactory <xsl:value-of select="name" />GDObjectFactory = new GDObjectClass2GDObjectFactory();
+                public final GDObjectFactory <xsl:value-of select="name" />GDObjectFactory = new <xsl:value-of select="name" />GDObjectClass2GDObjectFactory();
 
             </xsl:if>
 

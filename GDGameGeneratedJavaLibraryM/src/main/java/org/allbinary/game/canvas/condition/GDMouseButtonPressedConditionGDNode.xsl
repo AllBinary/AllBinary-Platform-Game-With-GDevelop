@@ -43,15 +43,25 @@ Created By: Travis Berthelot
                     <xsl:variable name="conditionAsString" >Condition nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="type/value" /> parameters=<xsl:value-of select="$parametersAsString" /></xsl:variable>
                         private final String CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> = "<xsl:value-of select="translate($conditionAsString, $quote, ' ')" />";
 
+                    <xsl:variable name="pressObject" select="../conditions[type/value='SourisSurObjet' or type/value='IsCursorOnObject']/parameters[1]"/>
+                    <xsl:variable name="directPress" select="not(contains($forExtension,'found')) and count(../conditions)=3 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and ancestor::layouts[1]/objects/name=$pressObject"/>
+                    <xsl:if test="$directPress">
+                    private long previousPress = -1;
+                    </xsl:if>
                     //mouseButtonPressedConditionGDNode - action
                     //MouseButtonPressed - condition - //forExtension=<xsl:value-of select="$forExtension" />
                         <xsl:if test="not(contains($forExtension, 'found'))" >
                     @Override
                     public boolean process() throws Exception {
                         super.processStats();
+                        <xsl:if test="$directPress">
+                            if (this.previousPress == this.globals.instructions.pressNumber()
+                                    || !this.globals.instructions.pressingAny(this.globals.<xsl:value-of select="$pressObject"/>GDGameLayerList)) { return false; }
+                            this.previousPress = this.globals.instructions.pressNumber();
+                        </xsl:if>
                         
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
-                            <xsl:for-each select=".." >
+                            <xsl:for-each select="parent::*[not($directPress)]" >
                                 <xsl:call-template name="actionsProcessing" >
                                     <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                                     <xsl:with-param name="methodCall" >process()</xsl:with-param>
@@ -78,10 +88,17 @@ Created By: Travis Berthelot
 
                     public boolean processMotion(final MotionGestureEvent motionGestureEvent, final MotionGestureInput lastMotionGestureInput) throws Exception {
                         super.processMotionStats(motionGestureEvent);
+                        <xsl:if test="$directPress">
+                            if (this.previousPress == this.globals.instructions.pressNumber()
+                                    || !this.globals.instructions.pressingAny(this.globals.<xsl:value-of select="$pressObject"/>GDGameLayerList)) { return false; }
+                            this.previousPress = this.globals.instructions.pressNumber();
+                            // The enclosing motion event owns the action list. Re-arm Once for this new press.
+                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(../conditions[type/value='BuiltinCommonInstructions::Once']), 2) - 65536)"/>].reset();
+                        </xsl:if>
                         
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "motion", this, this.commonStrings.PROCESS);
                             
-                            <xsl:for-each select=".." >
+                            <xsl:for-each select="parent::*[not($directPress)]" >
                                 <xsl:call-template name="actionsProcessing" >
                                     <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                                     <xsl:with-param name="methodCall" >processMotion(motionGestureEvent, lastMotionGestureInput)</xsl:with-param>

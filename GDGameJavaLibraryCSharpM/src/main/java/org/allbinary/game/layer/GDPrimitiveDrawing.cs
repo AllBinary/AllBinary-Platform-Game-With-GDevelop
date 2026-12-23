@@ -30,13 +30,13 @@ namespace org.allbinary.game.layer;
 
 public class GDPrimitiveDrawing : Animation
 {
-    public readonly LogUtil logUtil = LogUtil.getInstance();
-    public readonly BasicArrayList[] animationListArray = new BasicArrayList[] { new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD() };
+    public readonly LogUtil logUtil;
+    public readonly BasicArrayList[] animationListArray;
     private readonly CircularIndexUtil circularIndexUtil;
-    public readonly BasicArrayList colorAnimationInUseList = new BasicArrayListD();
-    public readonly BasicArrayList colorAnimationCacheList = new BasicArrayListD();
-    public readonly BasicArrayList aRetangleFilledAnimationInUseList = new BasicArrayListD();
-    public readonly BasicArrayList aRetangleFilledAnimationCacheList = new BasicArrayListD();
+    public readonly BasicArrayList colorAnimationInUseList;
+    public readonly BasicArrayList colorAnimationCacheList;
+    public readonly BasicArrayList aRetangleFilledAnimationInUseList;
+    public readonly BasicArrayList aRetangleFilledAnimationCacheList;
     public BasicArrayList animationList;
     public override void nextFrame()
     {
@@ -107,7 +107,13 @@ public class GDPrimitiveDrawing : Animation
 
     public GDPrimitiveDrawing()
     {
+        this.logUtil = LogUtil.getInstance();
+        this.animationListArray = new BasicArrayList[] { new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD(), new BasicArrayListD() };
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.animationListArray.Length);
+        this.colorAnimationInUseList = new BasicArrayListD();
+        this.colorAnimationCacheList = new BasicArrayListD();
+        this.aRetangleFilledAnimationInUseList = new BasicArrayListD();
+        this.aRetangleFilledAnimationCacheList = new BasicArrayListD();
         this.animationList = this.animationListArray[this.animationListArray.Length - 1];
     }
 

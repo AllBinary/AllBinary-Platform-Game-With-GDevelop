@@ -21,6 +21,7 @@ import org.allbinary.animation.Animation;
 import org.allbinary.animation.AnimationInterfaceFactoryInterface;
 import org.allbinary.animation.BasicAnimationInterfaceFactoryInterface;
 import org.allbinary.animation.IndexedAnimation;
+import org.allbinary.animation.IndexedAnimationBehavior;
 import org.allbinary.animation.NullIndexedAnimationFactory;
 import org.allbinary.animation.RotationAnimation;
 import org.allbinary.animation.text.TextChangeListener;
@@ -295,6 +296,7 @@ public class GDGameLayer
 
         final int size = this.initIndexedAnimationInterfaceArrayP.length;
         for (int index = 0; index < size; index++) {
+            this.resetFrameTime(this.initIndexedAnimationInterfaceArrayP[index]);
             this.initIndexedAnimationInterfaceArrayP[index].setFrame(this.frameUtil.getFrameForAngle((short) 0, 1));
         }
 
@@ -472,6 +474,10 @@ public class GDGameLayer
     }
 
     //RuntimeObject.cpp
+    public void AddForceUsingPolarCoordinates(final double angle, final double length, final double clearing) {
+        this.AddForceUsingPolarCoordinates((float)angle, (float)length, (float)clearing);
+    }
+
     public void AddForceUsingPolarCoordinates(final float angle, final float length, final float clearing) {
         
         //if(this.gdObject.updateSinceSetAngle) {
@@ -517,12 +523,22 @@ public class GDGameLayer
         }
     }
 
+    public int linearVelocityAngle() {
+        final long vx = this.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled();
+        final long vy = this.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled();
+        return (int) Math.round(Math.toDegrees(Math.atan2(vy, vx)));
+    }
+
     public void StopForce() {
         
         this.velocityInterface.setVelocityi(0, 0, 0);
 
     }
     
+    public void AddForce(final double x, final double y) {
+        this.AddForce((int)Math.round(x), (int)Math.round(y));
+    }
+
     public void AddForce(final int x, final int y) {
         
         this.velocityInterface.getVelocityXBasicDecimalP().setint(x * this.SCALE_FACTOR2);
@@ -600,7 +616,20 @@ public class GDGameLayer
         //}
     }
 
+    public boolean hasAnimationEnded() throws Exception {
+        final IndexedAnimation current = this.initIndexedAnimationInterfaceArrayP[this.gdObject.animation];
+        return GDIndividualAnimationBehavior.hasAnimationEnded(current);
+    }
+
+    private void resetFrameTime(final IndexedAnimation animation) {
+        if (animation.getAnimationBehavior() instanceof IndexedAnimationBehavior) {
+            final IndexedAnimationBehavior behavior = (IndexedAnimationBehavior) animation.getAnimationBehavior();
+            behavior.elapsedTime = 0;
+        }
+    }
+
     public void resetAnimation() {
+        this.resetFrameTime(this.initIndexedAnimationInterfaceArrayP[this.gdObject.animation]);
         this.resetAnimationBehavior.resetAnimation(this.indexedAnimationInterfaceArrayP, this.gdObject.animation);
     }
     

@@ -16,6 +16,7 @@ Created By: Travis Berthelot
 <xsl:stylesheet version="1.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
 
+    <xsl:import href="./GDInstructionGDNode.xsl" />
     <xsl:import href="./action/GDTextContainerCapabilityTextContainerBehaviorSetValueActionProcess.xsl" />
     <xsl:import href="./action/GDTextObjectStringActionProcess.xsl" />
     <xsl:import href="./action/GDTextObjectChangeColorActionProcess.xsl" />
@@ -149,7 +150,7 @@ Created By: Travis Berthelot
             <xsl:variable name="extensionNames" >
                 <xsl:for-each select="actions" >
                     <xsl:variable name="typeValue" select="type/value" />
-                    <xsl:for-each select="//eventsFunctionsExtensions" >
+                    <xsl:for-each select="/game/eventsFunctionsExtensions" >
                         <xsl:if test="contains($typeValue, name)" ><xsl:value-of select="$typeValue" />,</xsl:if>
                     </xsl:for-each>
                 </xsl:for-each>
@@ -171,11 +172,8 @@ Created By: Travis Berthelot
                     
                 <xsl:choose>
 
-                <xsl:when test="$typeValue = 'PlayMusic' or $typeValue = 'PlaySoundOnChannel'" >
-                    <xsl:variable name="fileName" ><xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:call-template name="after-lastIndexOf"><xsl:with-param name="string" ><xsl:value-of select="text()" /></xsl:with-param><xsl:with-param name="char" >/</xsl:with-param></xsl:call-template></xsl:if></xsl:for-each></xsl:variable>
-                    <xsl:variable name="fileName2" ><xsl:value-of select="translate(substring-before($fileName, '.'), '_', ' ')" /></xsl:variable>
-                    <xsl:variable name="fileName3" ><xsl:call-template name="camelcase" ><xsl:with-param name="text" ><xsl:value-of select="$fileName2" /></xsl:with-param></xsl:call-template></xsl:variable>
-                    <xsl:variable name="fileName4" ><xsl:value-of select="translate($fileName3, ' ', '')" /></xsl:variable>
+                <xsl:when test="$typeValue = 'PlayMusic' or $typeValue = 'PreloadMusic' or $typeValue = 'UnloadSound' or $typeValue = 'PlaySoundOnChannel' or $typeValue = 'PlaySoundCanal' or $typeValue = 'PlayMusicCanal' or $typeValue = 'PlayMusicOnChannel' or $typeValue = 'PlaySound'" >
+                    <xsl:variable name="fileName4"><xsl:call-template name="soundClassStem"/></xsl:variable>
                         
                     import <xsl:if test="$fileName4 = 'Select' or $fileName4 = 'Error'" >org.allbinary.media.audio.</xsl:if><xsl:if test="not($fileName4 = 'Select' or $fileName4 = 'Error')" >org.allbinary.game.gd.resource.GD</xsl:if><xsl:value-of select="$fileName4" />Sound;
 
@@ -257,7 +255,7 @@ Created By: Travis Berthelot
             <xsl:variable name="extensionNames" >
                 <xsl:for-each select="actions" >
                     <xsl:variable name="typeValue" select="type/value" />
-                    <xsl:for-each select="//eventsFunctionsExtensions" >
+                    <xsl:for-each select="/game/eventsFunctionsExtensions" >
                         <xsl:if test="contains($typeValue, name)" ><xsl:value-of select="$typeValue" />,</xsl:if>
                     </xsl:for-each>
                 </xsl:for-each>
@@ -330,7 +328,170 @@ Created By: Travis Berthelot
                         <xsl:text>&#10;</xsl:text>
 
                     <xsl:choose>
-                    <xsl:when test="$typeValue = 'TextObject::String'" >
+                    <xsl:when test="($typeValue = 'AnimatableCapability::AnimatableBehavior::SetName' and parameters[3] = '=' and starts-with(parameters[4], '&quot;') and substring(parameters[4], string-length(parameters[4])) = '&quot;') or
+                                ($typeValue = 'AnimatableCapability::AnimatableBehavior::SetSpeedScale' and parameters[3] = '=' and number(parameters[4]) = number(parameters[4])) or
+                                ($typeValue = 'AddForceXY' and (not(string(parameters[2])) or not(string(parameters[3]))))">
+                        <xsl:call-template name="instructionMethods">
+                            <xsl:with-param name="forExtension" select="$forExtension"/>
+                        </xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue = 'OpacityCapability::OpacityBehavior::SetValue' and contains(parameters[4], 'Variable(')) or
+                            ($typeValue = 'ModVarScene' and parameters[2]='=' and contains(parameters[3], 'Variable(')) or
+                            ($typeValue = 'ModVarObjet' and parameters[3]='=' and contains(parameters[4], '][')) or
+                            ($typeValue = 'VariableClearChildren' and ancestor::layouts/variables[type='array']/name=parameters[1]) or
+                            (($typeValue='ArrayTools::AppendAll' or $typeValue='ArrayTools::Shuffle' or $typeValue='ArrayTools::Sort') and ancestor::layouts/variables[type='array']/name=parameters[2])">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue = 'TextObject::String' and parameters[2] = '=' and
+                                (contains(parameters[3], 'InstancesCount(') or starts-with(parameters[3], concat(parameters[1], '.VariableString(')) or
+                                /game/eventsFunctionsExtensions/eventsFunctions[functionType = 'Expression' and count(parameters) = 1 and count(events) = 1 and
+                                not(events/conditions) and count(events/actions) = 1 and events/actions/type/value = 'SetReturnNumber' and
+                                contains(events/actions/parameters[1], 'SceneInstancesCount(') and (contains(current()/parameters[3], concat(../name, '::', name, '(')) or contains(current()/parameters[3], concat(../name, '::this.gdUtil.', name, '(')))]))">
+                        <xsl:call-template name="instructionMethods">
+                            <xsl:with-param name="forExtension" select="$forExtension"/>
+                        </xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="$typeValue = 'EffectCapability::EffectBehavior::EnableEffect' or $typeValue = 'EnableEffect' or
+                                $typeValue = 'BuiltinAsync::ResolveAsyncEventsFunction' or
+                                $typeValue = 'PlatformBehavior::SetCanJump' or $typeValue = 'PlatformBehavior::SimulateControl' or
+                                (($typeValue = 'MettreX' or $typeValue = 'MettreY') and ../conditions[parameters[1]=current()/parameters[1] and (type/value='BoundingBoxRight' or type/value='BoundingBoxBottom' or type/value='CenterX' or type/value='CenterY')])">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue = 'AddForceXY' and ancestor::layouts/objectsGroups/name = parameters[1]) or
+                                ($typeValue = 'ChangeAnimation' and (parameters[2] != '=' or contains(parameters[3], '.Animation()'))) or
+                                ($typeValue = 'TextObject::String' and parameters[2] = '=' and (contains(parameters[3], '.Animation()') or contains(parameters[3], '.String()') or contains(parameters[3], '.DraggableSliderControl::') or contains(parameters[3], '.Health::'))) or
+                                ($typeValue = 'Opacity' and /game/objects/name = parameters[1]) or
+                                ($typeValue = 'ModVarGlobal' and parameters[2] = '=' and number(parameters[3]) = number(parameters[3]) and number(parameters[3]) != floor(number(parameters[3])))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="(($typeValue = 'TextObject::String' or $typeValue = 'ChangeColor') and parameters[contains(., 'ReadPixels::')]) or
+                            ($typeValue = 'ModVarScene' and parameters[2]='=' and contains(parameters[3], '.DraggableSliderControl::')) or
+                            $typeValue = 'DraggableSliderControl::DraggableSliderControl::SetValue'">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="$typeValue='ChangeScale' and parameters[2]='=' and contains(parameters[3],'.ScaleX()')">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue='SetAngle' and ((parameters[2]='=' and contains(parameters[3],'.Angle()')) or contains(parameters[3],'TimeDelta('))) or
+                            ($typeValue='ModVarScene' and parameters[2]='=' and contains(parameters[3],'.SpeedPathMovement::')) or
+                            ($typeValue='TextContainerCapability::TextContainerBehavior::SetValue' and parameters[3]='=' and (contains(parameters[4],'TimeFormatter::') or contains(parameters[4],'PlayerAuthentication::')))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue='ModVarGlobalTxt' and parameters[2]='=' and contains(parameters[1], '.VariableString(')) or
+                                    ($typeValue='TextObject::String' and parameters[2]='+') or
+                                    ($typeValue='ModVarGlobal' and parameters[2]='=' and contains(parameters[3],'.DraggableSliderControl::')) or
+                                    ($typeValue='JSONToGlobalVariableStructure' and contains(parameters[1],'VariableString(')) or
+                                    ($typeValue='ModVarGlobalTxt' and parameters[2]='=' and contains(parameters[3],'VariableString('))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue='ModVarGlobalTxt' and parameters[2]='=' and contains(parameters[3],'GDGameLayer.Text(')) or
+                            ($typeValue='ModVarGlobal' and parameters[2]='=' and contains(parameters[3],'TimerElapsedTime(')) or
+                            ($typeValue='SetAngle' and ancestor::layouts/variables/name=parameters[3])">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue='ModVarObjet' and parameters[3]='=' and contains(parameters[4],'::')) or
+                            ($typeValue='ModVarScene' and (contains(parameters[3],'::') or contains(parameters[3],'TimerElapsedTime('))) or
+                            ($typeValue='TextObject::String' and parameters[2]='=' and (contains(parameters[3],'ToLocaleString(') or contains(parameters[3],'][')))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="(($typeValue='ModVarScene' or $typeValue='ModVarSceneTxt') and contains(parameters[1],'[')) or
+                            ($typeValue='ModVarScene' and number(parameters[3])=number(parameters[3]) and number(parameters[3]) != floor(number(parameters[3]))) or
+                            ($typeValue='ModVarObjetTxt' and (contains(parameters[4],'VariableString(') or contains(parameters[4],'.Variable(')))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue='ModVarSceneTxt' and (contains(parameters[3],'.String()') or contains(parameters[3],'LastPressedKey('))) or
+                             ($typeValue='ModVarScene' and contains(parameters[3],'[')) or ($typeValue='TextEntryObject::String' and parameters[2]='=')">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue='ChangePlan' and (parameters[2]='-' or parameters[2]='+') and contains(parameters[3],'TimeDelta(')) or
+                            ($typeValue='ModVarObjet' and parameters[3]='=' and contains(parameters[4],'WithThreeJS::')) or
+                            ($typeValue='WithThreeJS::Rotate3DCameraLikeHead' and (not(string(parameters[5])) or parameters[5]='0'))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue = 'RotateTowardPosition' and contains(parameters[2], 'MouseX(')) or (($typeValue = 'MettreX' or $typeValue = 'MettreY') and contains(parameters[3], '.Variable('))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="$typeValue='SpriteMultitouchJoystick::SpriteMultitouchJoystick::TeleportAndPress' or
+                                    $typeValue='SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl' or
+                                    ($typeValue='ActivateBehavior' and ancestor::layouts[1]/objects[name=current()/parameters[1]]/behaviors[name=current()/parameters[2] and type=/game/eventsFunctionsExtensions/eventsBasedBehaviors/type]) or
+                                    ($typeValue='ActivateBehavior' and /game/eventsFunctionsExtensions/eventsBasedBehaviors/name = parameters[2])">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue='Rotate' or $typeValue='SetAngle') and parameters[contains(., '::')]">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="(($typeValue = 'MettreX' or $typeValue = 'MettreY') and contains(parameters[3], '.VariableChildCount(')) or
+                                ($typeValue = 'MettreXY' and parameters[2]='=' and parameters[4]='=' and contains(parameters[5], '.Y()') and (contains(parameters[5], ' + ') or contains(parameters[5], ' - '))) or
+                                (($typeValue = 'Opacity' or $typeValue = 'ChangeColor') and ancestor::layouts[1]/objectsGroups/name = parameters[1]) or
+                                ($typeValue = 'SetAngle' and (contains(parameters[3], 'AngleBetweenPositions(') or contains(parameters[3], 'floor(') or contains(parameters[3], ' / '))) or
+                                ($typeValue = 'RotateTowardPosition' and parameters[4] = '0') or
+                                ($typeValue = 'TextObject::String' and contains(parameters[3], 'SubStr(')) or
+                                $typeValue = 'SetAnimationName'">
+                    <xsl:call-template name="instructionMethods">
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="
+                                $typeValue = 'CentreCamera' or $typeValue = 'CenterCameraOnObject' or
+                                $typeValue = 'SetCenter' or $typeValue = 'SetCenterX' or $typeValue = 'SetCenterY' or
+                                $typeValue = 'Tween::AddObjectAngleTween' or $typeValue = 'Tween::AddObjectPositionTween' or $typeValue = 'Tween::AddObjectPositionXTween' or $typeValue = 'Tween::AddObjectPositionYTween' or
+                                $typeValue = 'FlippableCapability::FlippableBehavior::FlipX' or
+                                ($typeValue = 'ActivateBehavior' and parameters[2]='PlatformerObject') or
+                                $typeValue = 'PlatformBehavior::SimulateLeftKey' or $typeValue = 'PlatformBehavior::SimulateRightKey' or
+                                $typeValue = 'PlatformBehavior::SimulateJumpKey' or ($typeValue = 'SetNumberVariable' and ancestor::events/variables/name = parameters[1]) or
+                                ($typeValue = 'SetNumberObjectVariable' and parameters[3] = '=' and contains(parameters[4], 'StartedTouchId(')) or
+                                $typeValue = 'Bounce::Bounce::BounceOff' or $typeValue = 'Bounce::Bounce::BounceOffHorizontally' or
+                                $typeValue = 'Bounce::Bounce::BounceOffVertically' or $typeValue = 'ChangeTimeScale' or
+                                $typeValue = 'ChangeLayerTimeScale' or
+                                $typeValue = 'SetSceneVariableAsBoolean' or $typeValue = 'ToggleSceneVariableAsBoolean' or
+                                $typeValue = 'ToggleGlobalVariableAsBoolean' or
+                                $typeValue = 'CopyArgumentToVariable2'">
+                    <xsl:call-template name="instructionMethods">
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="
+                                $typeValue = 'EcrireFichierExp' or $typeValue = 'LireFichierExp' or $typeValue = 'UnloadFile' or
+                                $typeValue = 'ModVolumeMusicCanal' or $typeValue = 'ModPlayingOffsetMusicChannel' or
+                                $typeValue = 'ReadNumberFromStorage' or
+                                $typeValue = 'SetEffectStringParameter' or
+                                $typeValue = 'PushString' or $typeValue = 'ClearVariableChildren' or
+                                ($typeValue = 'TextContainerCapability::TextContainerBehavior::SetValue' and (contains(parameters[4], 'ArrayTools::') or contains(parameters[4], 'Inventories::'))) or
+                                ($typeValue = 'SetStringVariable' and (ancestor::layouts/objectsGroups/name=substring-before(parameters[3], '.') or ancestor::events/variables/name=parameters[1])) or
+                                ($typeValue = 'SetNumberObjectVariable' and parameters[3]='=' and ancestor::events/variables/name=parameters[4]) or
+                                ($typeValue = 'SetStringObjectVariable' and parameters[3]='=' and (ancestor::events/variables/name=parameters[4] or contains(parameters[4],'.'))) or
+                                ($typeValue = 'AnimatableCapability::AnimatableBehavior::SetName' and parameters[3]='=' and not(starts-with(parameters[4],'&quot;'))) or
+                                (($typeValue='ReadStringFromStorage' or $typeValue='EcrireFichierTxt') and contains(parameters[2],'+'))">
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                </xsl:when>
+                <xsl:when test="
+                                $typeValue = 'VariableRemoveChild' or
+                                $typeValue = 'SetWindowTitle' or
+                                ($typeValue = 'ChangePlan' and parameters[2] = '=' and (contains(parameters[3], '.ZOrder()') or contains(parameters[3], '.Y()'))) or
+                                $typeValue = 'ClearForces' or
+                                ($typeValue = 'Arreter' and ancestor::layouts/objectsGroups/name=parameters[1]) or
+                                (($typeValue = 'PauseTimer' or $typeValue = 'UnPauseTimer') and not(ancestor::layouts//conditions[type/value='Timer' and parameters[3]=current()/parameters[2]])) or
+                                $typeValue = 'RePlaySoundCanal' or
+                                $typeValue = 'ToggleObjectVariableAsBoolean' or
+                                $typeValue = 'DragCameraWithPointer::DragCameraWithPointer' or
+                                $typeValue = 'ClampCamera' or
+                                $typeValue = 'PauseSoundCanal' or
+                                $typeValue = 'SendAsyncRequest' or
+                                $typeValue = 'LoadFile' or
+                                $typeValue = 'SetGameResolutionSize' or
+                                $typeValue = 'FadeMusicVolume' or
+                                $typeValue = 'RemoveVariableAt' or
+                                $typeValue = 'PushNumberToObjectVariable' or
+                                $typeValue = 'PushNumber' or
+                                $typeValue = 'SceneVariablePushNumber'">
+                    <xsl:call-template name="instructionMethods">
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="$typeValue = 'TextObject::String' and parameters[2]='=' and (contains(parameters[3], 'Gamepads::') or contains(parameters[3],'LastButtonString('))">
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                </xsl:when>
+                <xsl:when test="$typeValue = 'TextObject::String'" >
 
                         <xsl:if test="contains($actionWithTextObjectString, 'found')" >
                         <xsl:call-template name="textObjectStringActionProcess" >
@@ -351,6 +512,12 @@ Created By: Travis Berthelot
 
                     </xsl:when>
 
+                    <xsl:when test="($typeValue = 'TextContainerCapability::TextContainerBehavior::SetValue' and contains(parameters[4], '].')) or ($typeValue = 'SetBooleanVariable' and ancestor::events/variables/name = parameters[1])">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="$typeValue = 'TextContainerCapability::TextContainerBehavior::SetValue' and parameters[3] = '=' and contains(parameters[4], 'ToString(') and (not(contains(parameters[4], '::')) or contains(parameters[4], '.Physics2::this.gdUtil.LinearVelocity'))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="$typeValue = 'TextContainerCapability::TextContainerBehavior::SetValue'" >
                         
                         <xsl:call-template name="textContainerCapabilityTextContainerBehaviorSetValueActionProcess" >
@@ -444,6 +611,10 @@ Created By: Travis Berthelot
                     </xsl:call-template>
 
                 </xsl:when>
+                <xsl:when test="($typeValue = 'SetStringObjectVariable' and (../conditions[type/value='CollisionPoint'] or ../conditions[type/value='StringObjectVariable' and parameters[1]=current()/parameters[1]])) or
+                                ($typeValue = 'SetBooleanObjectVariable' and /game/layouts/objectsGroups/name = parameters[1])">
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$typeValue = 'SetStringObjectVariable'" >
                     
                     <xsl:call-template name="setStringObjectVariableActionProcess" >
@@ -499,6 +670,9 @@ Created By: Travis Berthelot
                     </xsl:call-template>
 
                 </xsl:when>
+                <xsl:when test="$typeValue = 'ModVarObjetTxt' and not(/game/layouts/objects[name=current()/parameters[1]]/variables[name=current()/parameters[2]]) and not(contains(parameters[2],'.'))">
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$typeValue = 'ModVarObjetTxt'" >
 
                     <xsl:call-template name="modVarObjetTxtActionProcess" >
@@ -522,6 +696,9 @@ Created By: Travis Berthelot
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>
 
+                <xsl:when test="$typeValue = 'LinkedObjects::LinkObjects' and ../conditions/type/value = 'DepartScene' and not(../actions/type/value = 'Create')">
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$typeValue = 'LinkedObjects::LinkObjects'" >
                     
                     <xsl:call-template name="linkedObjectsLinkObjectsActionProcess" >
@@ -551,7 +728,12 @@ Created By: Travis Berthelot
                     super.processStats();
 
                     final GD<xsl:value-of select="$layoutIndex" />SpecialAnimationExternalLayoutGDNodes gdLayoutGDNodes = GD<xsl:value-of select="$layoutIndex" />SpecialAnimationExternalLayoutGDNodes.getInstance();
-                    final String LAYOUT = <xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each>;
+                    <xsl:variable name="layoutKey" select="normalize-space(substring-after(parameters[2], '+'))"/>
+                    final String LAYOUT = <xsl:choose>
+                        <xsl:when test="$layoutKey != '' and ancestor::layouts/variables/name = $layoutKey"><xsl:value-of select="substring-before(parameters[2], '+')"/> + this.globals.<xsl:value-of select="$layoutKey"/></xsl:when>
+                        <xsl:when test="$layoutKey != '' and /game/variables/name = $layoutKey"><xsl:value-of select="substring-before(parameters[2], '+')"/> + this.gameGlobals.<xsl:value-of select="$layoutKey"/></xsl:when>
+                        <xsl:otherwise><xsl:value-of select="parameters[2]"/></xsl:otherwise>
+                    </xsl:choose>;
                     final int size = gdLayoutGDNodes.layoutNameList.size();
                     String key;
                     int index = 0;
@@ -808,9 +990,6 @@ Created By: Travis Berthelot
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>
 
-                <xsl:when test="$typeValue = 'ToggleObjectVariableAsBoolean'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
-                </xsl:when>
   
                 <xsl:when test="$typeValue = 'ObjectVariablePush'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
@@ -962,7 +1141,7 @@ Created By: Travis Berthelot
                     </xsl:call-template>
 
                 </xsl:when>
-                <xsl:when test="$typeValue = 'PlayMusic'" >
+                <xsl:when test="$typeValue = 'PlayMusic' or $typeValue = 'PreloadMusic' or $typeValue = 'UnloadSound'" >
                     
                     <xsl:call-template name="playMusicActionProcess" >
                         <xsl:with-param name="forExtension" >
@@ -980,7 +1159,7 @@ Created By: Travis Berthelot
                     </xsl:call-template>
 
                 </xsl:when>
-                <xsl:when test="$typeValue = 'PlayMusicCanal'" >
+                <xsl:when test="$typeValue = 'PlayMusicCanal' or $typeValue = 'PlayMusicOnChannel'" >
                     
                     <xsl:call-template name="playMusicCanalActionProcess" >
                         <xsl:with-param name="forExtension" >
@@ -1127,24 +1306,7 @@ Created By: Travis Berthelot
 
                 </xsl:when>
 
-                <xsl:when test="$typeValue = 'ResetObjectTimer'" >
-                    
-                    <xsl:call-template name="resetObjectTimerActionProcess" >
-                        <xsl:with-param name="forExtension" >
-                            <xsl:value-of select="$forExtension" />
-                        </xsl:with-param>
-                        <xsl:with-param name="layoutIndex" >
-                            <xsl:value-of select="$layoutIndex" />
-                        </xsl:with-param>
-                        <xsl:with-param name="objectsGroupsAsString" >
-                            <xsl:value-of select="$objectsGroupsAsString" />
-                        </xsl:with-param>
-                        <xsl:with-param name="createdObjectsAsString" >
-                            <xsl:value-of select="$createdObjectsAsString" />
-                        </xsl:with-param>
-                    </xsl:call-template>                        
-
-                </xsl:when>
+                <xsl:when test="$typeValue = 'ResetObjectTimer'"><xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template></xsl:when>
 
                 <xsl:when test="$typeValue = 'Opacity' or $typeValue = 'OpacityCapability::OpacityBehavior::SetValue'" >
                     
@@ -1441,6 +1603,12 @@ Created By: Travis Berthelot
 
                 </xsl:when>
                 
+                <xsl:when test="$typeValue = 'SetNumberVariable' and parameters[2] = '=' and number(parameters[3]) = number(parameters[3]) and number(parameters[3]) != floor(number(parameters[3])) and ancestor::layouts/variables/name = parameters[1]">
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                </xsl:when>
+                <xsl:when test="($typeValue = 'SetNumberVariable' and (contains(parameters[3], 'ToNumber(') or contains(parameters[3], 'pow(') or contains(parameters[3], 'sqrt(') or contains(parameters[3], ' / '))) or ($typeValue = 'SetStringVariable' and ancestor::layouts/variables[name = current()/parameters[1] and type = 'string' and number(value) = value])">
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$typeValue = 'SetNumberVariable' or $typeValue = 'ModVarGlobal'" >
 
                     <xsl:call-template name="modVarGlobalActionProcess" >
@@ -1700,6 +1868,13 @@ Created By: Travis Berthelot
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>
 
+                <xsl:when test="($typeValue='Health::Health::SetHealth' and ancestor::layouts/objectsGroups/name=parameters[1] and /game/eventsFunctionsExtensions[name='Health']/eventsBasedBehaviors[name='Health']/eventsFunctions[name='SetHealth']) or
+                                ($typeValue='AddForceAL' and contains(parameters[2],'RandomFloatInRange(') and ../actions[type/value='Create']/parameters[2]=parameters[1])">
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                </xsl:when>
+                <xsl:when test="$typeValue = 'AddForceAL' and starts-with(parameters[2],concat(parameters[1], '.TopDownMovement::')) and contains(parameters[2], 'Angle()')">
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$typeValue = 'AddForceAL'" >
 
                     <xsl:call-template name="addForceALActionProcess" >
@@ -1877,13 +2052,7 @@ Created By: Travis Berthelot
                 <xsl:when test="$typeValue = 'RemoveObjectTimer'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>
-                <xsl:when test="$typeValue = 'EnableEffect'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
-                </xsl:when>
                 <xsl:when test="$typeValue = 'SetEffectDoubleParameter'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
-                </xsl:when>
-                <xsl:when test="$typeValue = 'SetEffectStringParameter'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>
                               
@@ -1894,6 +2063,9 @@ Created By: Travis Berthelot
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>
                 
+                <xsl:when test="$typeValue = 'AnimatableCapability::AnimatableBehavior::SetIndex' and parameters[3] = '=' and not(number(parameters[4]) = number(parameters[4])) and (not(contains(parameters[4], '(')) or contains(parameters[4], '.Variable('))">
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$typeValue = 'AnimatableCapability::AnimatableBehavior::SetIndex'" >
                     <xsl:call-template name="animatableCapabilityAnimatableBehaviorSetIndexActionProcess" >
                         <xsl:with-param name="forExtension" >
@@ -2066,9 +2238,7 @@ Created By: Travis Berthelot
                 <xsl:when test="$typeValue = 'EffectCapability::EffectBehavior::SetEffectBooleanParameter'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>
-                <xsl:when test="$typeValue = 'EffectCapability::EffectBehavior::EnableEffect'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
-                </xsl:when>
+
                                 
                 <xsl:when test="$typeValue = 'ScalableCapability::ScalableBehavior::SetValue'" >
                     //TWB - does this work?
@@ -2187,11 +2357,12 @@ Created By: Travis Berthelot
                 <xsl:when test="$typeValue = 'ChangeBlendMode'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>
-                <xsl:when test="$typeValue = 'SetAnimationName'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
-                </xsl:when>
+
                 <xsl:when test="$typeValue = 'ChangeDirection'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
+                </xsl:when>
+                <xsl:when test="$typeValue = 'ChangeSprite' and parameters[2]='=' and (number(parameters[3])=number(parameters[3]) or contains(parameters[3], '.Variable('))">
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                 </xsl:when>
                 <xsl:when test="$typeValue = 'ChangeSprite'" >
                     
@@ -2348,9 +2519,7 @@ Created By: Travis Berthelot
                 <xsl:when test="$typeValue = 'PlatformBehavior::CanGrabPlatforms'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>
-                <xsl:when test="$typeValue = 'PlatformBehavior::SetCanJump'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
-                </xsl:when>
+
                 <xsl:when test="$typeValue = 'PlatformBehavior::PlatformerObjectBehavior::SetCanNotAirJump'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>
@@ -2729,6 +2898,47 @@ Created By: Travis Berthelot
 
                 </xsl:when>
                 
+                <xsl:when test="not(contains($forExtension,'found')) and /game/eventsFunctionsExtensions[name=substring-before($typeValue,'::')]/eventsFunctions[name=substring-after($typeValue,'::') and count(parameters)=2 and parameters[1]/type='objectList' and parameters[2]/type='string' and .//conditions[type/value='CompareArgumentAsString'] and not(.//actions[not(type/value='SetObjectVariableAsBoolean')])]">
+                    private boolean invokeObjectAction(final int index, final GDGameLayer[] picked) throws Exception {
+                        return ((GDExtensionExpression) this.gdExtensionGDNodes.<xsl:value-of select="translate($typeValue, ':', '_')"/>GDNode).processBehavior(
+                            this.globals, new String[] {
+                                "<xsl:value-of select="parameters[2]"/>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[3]"/></xsl:call-template>"
+                            }, new String[] {"objectList", "string"}, index, picked);
+                    }
+                    @Override
+                    public boolean process() throws Exception { return this.invokeObjectAction(-1, new GDGameLayer[0]); }
+                    @Override
+                    public boolean processIndex(final int index) throws Exception { return this.invokeObjectAction(index, new GDGameLayer[0]); }
+                    @Override
+                    public boolean processGD(final GDGameLayer[] picked) throws Exception { return this.invokeObjectAction(-1, picked); }
+                </xsl:when>
+                <xsl:when test="not(contains($forExtension, 'found')) and /game/eventsFunctionsExtensions[name = substring-before($typeValue, '::')]/eventsBasedBehaviors[name = substring-before(substring-after($typeValue, '::'), '::')]/eventsFunctions[name = substring-after(substring-after($typeValue, '::'), '::') and (parameters/type = 'objectEffectName' or (.//actions[type/value='SetBooleanVariable'] and not(.//actions[not(type/value='SetBooleanVariable')])))]">
+                    private boolean callBehavior(final int index, final GDGameLayer[] picked) throws Exception {
+                        return ((GDExtensionExpression) this.gdExtensionGDNodes.<xsl:value-of select="translate($typeValue, ':', '_')"/>GDNode).processBehavior(
+                            this.globals, new String[] {
+                                <xsl:for-each select="parameters">
+                                    <xsl:if test="position() != 1">, </xsl:if>
+                                    "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(., '&#13;&#10;', '  ')"/></xsl:call-template>"
+                                </xsl:for-each>
+                            }, new String[] {
+                                <xsl:for-each select="/game/eventsFunctionsExtensions[name = substring-before($typeValue, '::')]/eventsBasedBehaviors[name = substring-before(substring-after($typeValue, '::'), '::')]/eventsFunctions[name = substring-after(substring-after($typeValue, '::'), '::')]/parameters">
+                                    <xsl:if test="position() != 1">, </xsl:if>"<xsl:value-of select="type"/>"
+                                </xsl:for-each>
+                            }, index, picked);
+                    }
+                    @Override
+                    public boolean process() throws Exception { return this.callBehavior(-1, new GDGameLayer[0]); }
+                    @Override
+                    public boolean processIndex(final int index) throws Exception { return this.callBehavior(index, new GDGameLayer[0]); }
+                    @Override
+                    public boolean processGD(final GDGameLayer[] picked) throws Exception { return this.callBehavior(-1, picked); }
+                    @Override
+                    public boolean processMotion(final MotionGestureEvent event, final MotionGestureInput previous) throws Exception {
+                        return this.process();
+                    }
+                </xsl:when>
+
                 <xsl:when test="contains($extensionNames, $typeValue)" >
 
                     <xsl:call-template name="extensionActionProcess" >
@@ -2818,7 +3028,7 @@ Created By: Travis Berthelot
                         <xsl:variable name="childEventWithUsedEvent" ><xsl:for-each select="../events" ><xsl:call-template name="childEventWithUsedEvent" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="motionGestureEvent" >true</xsl:with-param></xsl:call-template></xsl:for-each></xsl:variable>
                         <xsl:variable name="hasSourisSurObjetCondition" ><xsl:for-each select="../conditions" ><xsl:variable name="typeValue" select="type/value" /><xsl:if test="$typeValue = 'SourisSurObjet' or $typeValue = 'IsCursorOnObject'" >found</xsl:if></xsl:for-each></xsl:variable>
                         
-                        <xsl:if test="contains($childEventWithUsedEvent, 'found') and contains($hasSourisSurObjetCondition, 'found')" >
+                        <xsl:if test="contains($childEventWithUsedEvent, 'found') and contains($hasSourisSurObjetCondition, 'found') and not($typeValue = 'ModVarGlobal' or $typeValue = 'TextObject::String' or $typeValue = 'Delete' or $typeValue = 'SetSceneVariableAsBoolean' or $typeValue = 'ScalableCapability::ScalableBehavior::SetValue' or $typeValue = 'AnimatableCapability::AnimatableBehavior::SetName')" >
                         //IsCursorOnObject - motionGestureEvent
                         @Override
                         public boolean processMotion(final MotionGestureEvent motionGestureEvent, final MotionGestureInput lastMotionGestureInput) throws Exception {

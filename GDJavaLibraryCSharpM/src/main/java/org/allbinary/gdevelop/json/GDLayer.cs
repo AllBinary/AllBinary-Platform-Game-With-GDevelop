@@ -34,7 +34,7 @@ public class GDLayer
         if (jsonObject.has(gdProjectStrings.NAME)) {
             name = jsonObject.getString(gdProjectStrings.NAME);
         } else {
-            name = Convert.ToString(this.GetHashCode(), 16);
+            name = Convert.ToString((int) (this.GetHashCode()), 16);
         }
         this.name = name;
         bool isVisible = false;

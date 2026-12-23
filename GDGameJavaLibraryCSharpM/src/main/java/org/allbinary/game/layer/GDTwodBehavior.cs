@@ -60,7 +60,7 @@ public class GDTwodBehavior
             gdObject.setAngle(unchecked(((short) adjustedAngle2)));
             gdObject.angleP = unchecked(((short) adjustedAngle2));
             this.getAnimationBehavior().setRotation(gameLayer, angleAdjustment);
-            this.rotationRemainder -= ((float) angleAdjustment);
+            this.rotationRemainder -= angleAdjustment;
         } else {
         }
     }

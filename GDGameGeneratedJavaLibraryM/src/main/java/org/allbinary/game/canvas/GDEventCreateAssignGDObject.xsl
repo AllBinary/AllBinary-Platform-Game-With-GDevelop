@@ -173,7 +173,12 @@ Created By: Travis Berthelot
                                 </xsl:if>
                                 </xsl:variable>                                
                                 <xsl:if test="not(contains($param, 'SceneInstancesCount('))" >
-                                    <xsl:value-of select="$param" />,
+                                    <xsl:choose>
+                                        <xsl:when test="(position()=3 or position()=4) and (not(contains(., '&quot;')) or contains(., '.PointX(') or contains(., '.PointY('))">
+                                            <xsl:call-template name="createCoordinate"><xsl:with-param name="expression" select="string($param)"/></xsl:call-template>
+                                        </xsl:when>
+                                        <xsl:otherwise><xsl:value-of select="$param"/></xsl:otherwise>
+                                    </xsl:choose>,
                                 </xsl:if>
                                 <xsl:if test="contains($param, 'SceneInstancesCount(')" >
                                     <xsl:variable name="objectName" >
@@ -189,21 +194,13 @@ Created By: Travis Berthelot
                         <xsl:if test="position() = last()" >
                             //last=<xsl:value-of select="text()" /> (Base Layer is emtpy)
                             <xsl:variable name="doubleQuote" >""</xsl:variable>
-                            <xsl:if test="contains(text(), 'Below')" >
-                    5
-                            </xsl:if>
-                            <xsl:if test="not(text()) or text() = $doubleQuote or contains(text(), 'Base Layer')" >
-                    6
-                            </xsl:if>
-                            <xsl:if test="contains(text(), 'Above')" >
-                    7
-                            </xsl:if>
-                            <xsl:if test="contains(text(), 'Overlay') or contains(text(), 'gui')" >
-                    Integer.MAX_VALUE - 1
-                            </xsl:if>
-                            <xsl:if test="contains(text(), 'Top')" >
-                    Integer.MAX_VALUE
-                            </xsl:if>
+                            <xsl:choose>
+                                <xsl:when test="contains(., 'Below')">5</xsl:when>
+                                <xsl:when test="contains(., 'Above')">7</xsl:when>
+                                <xsl:when test="contains(., 'Overlay') or contains(., 'gui') or contains(., 'UI')">Integer.MAX_VALUE - 1</xsl:when>
+                                <xsl:when test="contains(., 'Top')">Integer.MAX_VALUE</xsl:when>
+                                <xsl:otherwise>6</xsl:otherwise>
+                            </xsl:choose>
                         </xsl:if>
                     </xsl:for-each>);
                     
@@ -238,7 +235,7 @@ Created By: Travis Berthelot
 
                     <xsl:variable name="hasGameLayer2" ><xsl:for-each select="parameters" ><xsl:if test="position() = 4" ><xsl:if test="contains(text(), '.')" ><xsl:if test="not(contains($gameLayerName5, 'Variable('))" >found</xsl:if></xsl:if></xsl:if></xsl:for-each></xsl:variable>
                     
-                    <xsl:if test="contains($hasGameLayer2, 'found')" >
+                    <xsl:if test="contains($hasGameLayer2, 'found') and (key('objectsByName', $gameLayerName) or key('objectsGroupsByName', $gameLayerName))" >
 
                 <xsl:variable name="hasObjectGroup" >
 <!--                    <xsl:for-each select="//objectsGroups" ><xsl:if test="name = $gameLayerName" >found</xsl:if></xsl:for-each>-->
@@ -340,21 +337,13 @@ Created By: Travis Berthelot
                             //createByNameGDObject - //zOrder - <xsl:value-of select="zOrder" />
                             //last=<xsl:value-of select="text()" /> (Base Layer is emtpy)
                             <xsl:variable name="doubleQuote" >""</xsl:variable>
-                            <xsl:if test="contains(text(), 'Below')" >
-                    5
-                            </xsl:if>
-                            <xsl:if test="not(text()) or text() = $doubleQuote or contains(text(), 'Base Layer')" >
-                    6
-                            </xsl:if>
-                            <xsl:if test="contains(text(), 'Above')" >
-                    7
-                            </xsl:if>
-                            <xsl:if test="contains(text(), 'Overlay') or contains(text(), 'gui')" >
-                    Integer.MAX_VALUE - 1
-                            </xsl:if>
-                            <xsl:if test="contains(text(), 'Top')" >
-                    Integer.MAX_VALUE
-                            </xsl:if>
+                            <xsl:choose>
+                                <xsl:when test="contains(., 'Below')">5</xsl:when>
+                                <xsl:when test="contains(., 'Above')">7</xsl:when>
+                                <xsl:when test="contains(., 'Overlay') or contains(., 'gui') or contains(., 'UI')">Integer.MAX_VALUE - 1</xsl:when>
+                                <xsl:when test="contains(., 'Top')">Integer.MAX_VALUE</xsl:when>
+                                <xsl:otherwise>6</xsl:otherwise>
+                            </xsl:choose>
                         </xsl:if>
                     </xsl:for-each>);
 
@@ -486,21 +475,13 @@ Created By: Travis Berthelot
                             //createByNameGDObject3 - //zOrder - <xsl:value-of select="zOrder" />
                             //last=<xsl:value-of select="text()" /> (Base Layer is emtpy)
                             <xsl:variable name="doubleQuote" >""</xsl:variable>
-                            <xsl:if test="contains(text(), 'Below')" >
-                    5
-                            </xsl:if>
-                            <xsl:if test="not(text()) or text() = $doubleQuote or contains(text(), 'Base Layer')" >
-                    6
-                            </xsl:if>
-                            <xsl:if test="contains(text(), 'Above')" >
-                    7
-                            </xsl:if>
-                            <xsl:if test="contains(text(), 'Overlay') or contains(text(), 'gui')" >
-                    Integer.MAX_VALUE - 1
-                            </xsl:if>
-                            <xsl:if test="contains(text(), 'Top')" >
-                    Integer.MAX_VALUE
-                            </xsl:if>
+                            <xsl:choose>
+                                <xsl:when test="contains(., 'Below')">5</xsl:when>
+                                <xsl:when test="contains(., 'Above')">7</xsl:when>
+                                <xsl:when test="contains(., 'Overlay') or contains(., 'gui') or contains(., 'UI')">Integer.MAX_VALUE - 1</xsl:when>
+                                <xsl:when test="contains(., 'Top')">Integer.MAX_VALUE</xsl:when>
+                                <xsl:otherwise>6</xsl:otherwise>
+                            </xsl:choose>
                         </xsl:if>
                     </xsl:for-each>);
                                         
@@ -526,6 +507,7 @@ Created By: Travis Berthelot
     <xsl:template name="actionsProcessing" >
         <xsl:param name="layoutIndex" />
         <xsl:param name="methodCall" />
+        <xsl:param name="pickedObject" select="/.."/>
         <xsl:param name="parentParam" />
         <xsl:param name="parentParam2" />
 
@@ -545,7 +527,7 @@ Created By: Travis Berthelot
                             </xsl:if>
                         </xsl:for-each>
                         
-                        <xsl:for-each select="actions" >
+                        <xsl:for-each select="actions[not(preceding-sibling::actions[type/value='SendAsyncRequest' and type/await='true' and not(../events) and not(../actions[type/value='Create' or type/value='CreateByName']) and count(../actions[type/await='true'])=1])]" >
                             <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
                             <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
                             //Action nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="type/value" /> inverted=<xsl:value-of select="type/inverted" /> parameters=<xsl:value-of select="$parametersAsString" />
@@ -565,7 +547,7 @@ Created By: Travis Berthelot
                             </xsl:when>
                             <xsl:when test="$createNodeId > number(substring(generate-id(), 2) - 65536)" >
                                 //This is called before Create/CreateByName
-                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].<xsl:value-of select="$methodCall" />;
+                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].<xsl:choose><xsl:when test="$pickedObject and parameters[1] = $pickedObject">processIndex(hitIndex)</xsl:when><xsl:otherwise><xsl:value-of select="$methodCall" /></xsl:otherwise></xsl:choose>;
                             </xsl:when>
                             <xsl:otherwise>
                                 
@@ -663,7 +645,7 @@ Created By: Travis Berthelot
                                 </xsl:if>
                                 <xsl:if test="not(contains($hasParamWithCreateObjectOrGroupInIt, 'found'))" >
                                 //This is called after Create/CreateByName but does not have the Create/CreatByName Object or Group in it
-                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].<xsl:value-of select="$methodCall" />;
+                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].<xsl:choose><xsl:when test="$pickedObject and parameters[1] = $pickedObject">processIndex(hitIndex)</xsl:when><xsl:otherwise><xsl:value-of select="$methodCall" /></xsl:otherwise></xsl:choose>;
                                 </xsl:if>
                             </xsl:otherwise>
                             </xsl:choose>
@@ -678,20 +660,36 @@ Created By: Travis Berthelot
                             this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processEnd();
                             </xsl:if>
                             <xsl:if test="$methodCall = 'processReleased()'" >
-                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].<xsl:value-of select="$methodCall" />;
+                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].<xsl:choose><xsl:when test="$pickedObject and parameters[1] = $pickedObject">processIndex(hitIndex)</xsl:when><xsl:otherwise><xsl:value-of select="$methodCall" /></xsl:otherwise></xsl:choose>;
                             </xsl:if>
                             </xsl:if>
                         </xsl:for-each>
                         </xsl:if>
                         
                         <xsl:if test="not(contains($hasCreateOrCreateByName, 'found'))" >
-                        <xsl:for-each select="actions" >
+                        <xsl:for-each select="actions[not(preceding-sibling::actions[type/value='SendAsyncRequest' and type/await='true' and not(../events) and not(../actions[type/value='Create' or type/value='CreateByName']) and count(../actions[type/await='true'])=1])]" >
                             <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
                             <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
                             //Action nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="type/value" /> inverted=<xsl:value-of select="type/inverted" /> parameters=<xsl:value-of select="$parametersAsString" />
                             <xsl:text>&#10;</xsl:text>
                             //Action - //<xsl:value-of select="type/value" /> - call
-                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].<xsl:value-of select="$methodCall" />;
+                            <xsl:choose>
+                                <xsl:when test="../events and $methodCall='process()' and ancestor::layouts and not(../conditions) and ../actions[type/value='Wait'] and not(../actions[type/value='Wait' and not(number(parameters[1])=number(parameters[1]))]) and not(../actions[type/value='Create' or type/value='CreateByName']) and not(ancestor::events[type='BuiltinCommonInstructions::ForEach']) and preceding-sibling::actions[type/value='Wait'] and not(type/value='Wait')">
+                            this.globals.instructions.afterSeconds(<xsl:value-of select="sum(preceding-sibling::actions[type/value='Wait']/parameters[1])"/>,
+                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />]);
+                                </xsl:when>
+                                <xsl:when test="ancestor::layouts and not(../events) and count(../actions[type/value='Wait']) &gt; 1 and not(../actions[type/value='Wait' and not(number(parameters[1])=number(parameters[1]))]) and preceding-sibling::actions[type/value='Wait'] and not(type/value='Wait')">
+                            this.globals.instructions.afterSeconds(<xsl:value-of select="sum(preceding-sibling::actions[type/value='Wait']/parameters[1])"/>,
+                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />]);
+                                </xsl:when>
+                                <xsl:when test="ancestor::layouts and not(../events) and type/value='SetStringVariable' and not(following-sibling::actions) and preceding-sibling::actions[1][type/value='Wait' and number(parameters[1])=number(parameters[1])]">
+                            this.globals.instructions.afterSeconds(<xsl:value-of select="number(preceding-sibling::actions[1]/parameters[1])"/>,
+                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />]);
+                                </xsl:when>
+                                <xsl:otherwise>
+                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].<xsl:choose><xsl:when test="$pickedObject and parameters[1] = $pickedObject">processIndex(hitIndex)</xsl:when><xsl:otherwise><xsl:value-of select="$methodCall" /></xsl:otherwise></xsl:choose>;
+                                </xsl:otherwise>
+                            </xsl:choose>
                         </xsl:for-each>
                         </xsl:if>
 
@@ -706,4 +704,20 @@ Created By: Travis Berthelot
         <xsl:variable name="name2" ><xsl:value-of select="text()" /></xsl:variable><xsl:variable name="key" >,<xsl:value-of select="$name2" />,</xsl:variable><xsl:if test="contains($createdObjectsAsString, $key)" ><xsl:value-of select="$name2" /></xsl:if>
     </xsl:template>
 
+    <!-- Preserve qualified object expressions while binding standalone scene variables in coordinates. -->
+    <xsl:template name="createCoordinate">
+        <xsl:param name="expression"/>
+        <xsl:variable name="token" select="substring-before(concat($expression, ' '), ' ')"/>
+        <xsl:choose>
+            <xsl:when test="ancestor::events/variables[type='number']/name=$token">this.globals.instructions.eventNumber("<xsl:value-of select="$token"/>")</xsl:when>
+            <xsl:when test="contains($token,'].') and ancestor::layouts[1]/variables[type='array']/name=substring-before($token,'[')">this.globals.instructions.structureNumber("<xsl:value-of select="substring-before($token,'[')"/>", "<xsl:value-of select="substring-before(substring-after($token,'['),']')"/>", "<xsl:value-of select="substring-after($token,'].')"/>")</xsl:when>
+            <xsl:otherwise><xsl:if test="ancestor::layouts[1]/variables[type='number']/name=$token">this.globals.</xsl:if><xsl:value-of select="$token"/></xsl:otherwise>
+        </xsl:choose>
+        <xsl:if test="contains($expression, ' ')">
+            <xsl:text> </xsl:text>
+            <xsl:call-template name="createCoordinate">
+                <xsl:with-param name="expression" select="substring-after($expression,' ')"/>
+            </xsl:call-template>
+        </xsl:if>
+    </xsl:template>
 </xsl:stylesheet>

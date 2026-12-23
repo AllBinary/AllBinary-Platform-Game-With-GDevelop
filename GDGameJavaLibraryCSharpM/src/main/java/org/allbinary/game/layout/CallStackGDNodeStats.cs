@@ -72,7 +72,7 @@ public class CallStackGDNodeStats
 
     public CallStackGDNodeStats()
     {
-        this.callStack = System.Linq.Enumerable.Range(0, this.SIZE).Select(_ => new int[6000]).ToArray();
+        this.callStack = JavaOps.array2<int>(this.SIZE, 6000);
     }
 
 }

@@ -44,7 +44,7 @@ public class StartRunnable : global::java.lang.Runnable
     public virtual void run()
     {
         try {
-            this.logUtil.putF(CommonLabels.getInstance().START_LABEL + "GameCanvasRunnableInterface", this, this.commonStrings.RUN);
+            this.logUtil.putF(JavaText.of(CommonLabels.getInstance().START_LABEL) + "GameCanvasRunnableInterface", this, this.commonStrings.RUN);
             this.demoGameMidlet.commandAction(MyCommandsFactory.getInstance().SET_DISPLAYABLE, ProgressCanvasFactory.getInstance());
             this.demoGameMidlet.setGameCanvasRunnableInterface(this.demoGameMidlet.createDemoGameCanvasRunnableInterface());
             this.demoGameMidlet.demoSetup();
@@ -52,7 +52,7 @@ public class StartRunnable : global::java.lang.Runnable
             this.demoGameMidlet.startGameCanvasRunnableInterface();
             this.demoGameMidlet.postDemoSetup();
             this.logUtil.putF(this.commonStrings.END_RUNNABLE, this, this.commonStrings.RUN);
-        } catch (Exception e) {
+        } catch (Exception e) when (e.isException()) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
         }
     }

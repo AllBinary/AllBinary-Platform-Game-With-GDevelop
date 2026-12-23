@@ -238,4 +238,5 @@ Created By: Travis Berthelot
 
     <xsl:key name="objectsGroupsByName" match="objectsGroups" use="name" />
 
+    <xsl:include href="../GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDIndexedChildNode.xsl"/>
 </xsl:stylesheet>

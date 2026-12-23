@@ -161,8 +161,8 @@ Created By: Travis Berthelot
                                     </xsl:if>
 
                                     <xsl:if test="not(contains($hasPermanentVelocity, 'found'))" >
-                                    <xsl:value-of select="$name" />GDGameLayer.setPosition(<xsl:value-of select="$name" />GDGameLayer.getXP() + (int) (<xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each> * TimeDelta()),
-                                        <xsl:value-of select="$name" />GDGameLayer.getYP() + (int) (<xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each> * TimeDelta()), 
+                                    <xsl:value-of select="$name" />GDGameLayer.setPosition(<xsl:value-of select="$name" />GDGameLayer.getXP() + (int) (<xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each> * this.gdUtil.TimeDelta()),
+                                        <xsl:value-of select="$name" />GDGameLayer.getYP() + (int) (<xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each> * this.gdUtil.TimeDelta()),
                                         <xsl:value-of select="$name" />GDGameLayer.getZP());
 
                                     </xsl:if>

@@ -30,21 +30,21 @@ public class GDEventTypeFactory
     public readonly string WHILE = "BuiltinCommonInstructions::While";
     public virtual string get(string type)
     {
-        if (string.CompareOrdinal(type, this.COMMENT) == 0) {
+        if (type.compareTo(this.COMMENT) == 0) {
             return this.COMMENT;
-        } else if (string.CompareOrdinal(type, this.FOR_EACH) == 0) {
+        } else if (type.compareTo(this.FOR_EACH) == 0) {
             return this.FOR_EACH;
-        } else if (string.CompareOrdinal(type, this.FOR_EACH_CHILD) == 0) {
+        } else if (type.compareTo(this.FOR_EACH_CHILD) == 0) {
             return this.FOR_EACH_CHILD;
-        } else if (string.CompareOrdinal(type, this.GROUP) == 0) {
+        } else if (type.compareTo(this.GROUP) == 0) {
             return this.GROUP;
-        } else if (string.CompareOrdinal(type, this.LINK) == 0) {
+        } else if (type.compareTo(this.LINK) == 0) {
             return this.LINK;
-        } else if (string.CompareOrdinal(type, this.REPEAT) == 0) {
+        } else if (type.compareTo(this.REPEAT) == 0) {
             return this.REPEAT;
-        } else if (string.CompareOrdinal(type, this.STANDARD) == 0) {
+        } else if (type.compareTo(this.STANDARD) == 0) {
             return this.STANDARD;
-        } else if (string.CompareOrdinal(type, this.WHILE) == 0) {
+        } else if (type.compareTo(this.WHILE) == 0) {
             return this.WHILE;
         }
         return StringUtil.getInstance().NULL_STRING;

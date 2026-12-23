@@ -51,7 +51,8 @@ public class GDLayoutsToAllBinaryGenerator
     
     
     public void loadLayout(final GDLayout layout, final int index, final int size) throws Exception {
-        final String name = this.camelCaseUtil.getAsCamelCase(layout.name, this.stringMaker);
+        final String name = this.camelCaseUtil.getAsCamelCase(
+                GDPaths.getInstance().language.isJava() ? layout.name.replace(' ', '_') : layout.name, this.stringMaker);
         this.stringMaker.delete(0, this.stringMaker.length());
                 
         this.nameList.add(name);

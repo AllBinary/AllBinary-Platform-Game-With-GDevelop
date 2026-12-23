@@ -13,6 +13,8 @@
  */
 package org.allbinary.gdevelop.loader;
 
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import org.allbinary.logic.io.file.AbFile;
 import org.allbinary.logic.io.file.FileListFetcher;
 import org.allbinary.logic.io.file.FileUtil;
@@ -42,6 +44,9 @@ public class GDCopy {
             final String PATH = stringMaker.append(gdPaths.ROOT_PATH).append("platform\\html\\GDGameHTMLPlaynJavaLibraryM\\src\\main\\java\\gd\\res\\").toString();
 
             final int size = files.size();
+            if (size > 0) {
+                Files.createDirectories(Paths.get(PATH));
+            }
             stringMaker.delete(0, stringMaker.length());
             this.logUtil.putF(stringMaker.append("Total JSON Files for Copying: ").appendint(size).toString(), this, this.commonStrings.PROCESS);
             AbFile file;

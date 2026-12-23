@@ -37,8 +37,8 @@ public class GDIndividualAnimationBehavior : GDAnimationBehaviorBase
             IndexedAnimation indexedAnimation = initIndexedAnimationInterfaceArray[gdObject.animation];
             IndexedAnimationBehavior indexedAnimationBehavior = ((IndexedAnimationBehavior) indexedAnimation.getAnimationBehavior());
             if (indexedAnimationBehavior.loopTotal < 0 || !indexedAnimation.isLastFrame()) {
-                indexedAnimationBehavior.elapsedTime += timeDelta;
-                if (indexedAnimationBehavior.elapsedTime > (indexedAnimationBehavior.frameDelayTime / Math.Abs(gdObject.timeScale))) {
+                JavaOps.addSet(ref indexedAnimationBehavior.elapsedTime, timeDelta);
+                if (indexedAnimationBehavior.elapsedTime > (JavaOps.div(indexedAnimationBehavior.frameDelayTime, JavaOps.abs(gdObject.timeScale)))) {
                     indexedAnimationBehavior.elapsedTime = 0;
                     if (gdObject.timeScale > 0) {
                         indexedAnimation.nextFrame();
@@ -47,7 +47,7 @@ public class GDIndividualAnimationBehavior : GDAnimationBehaviorBase
                     }
                 }
             }
-        } catch (Exception e) {
+        } catch (Exception e) when (e.isException()) {
             CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, "animate", e);
         }

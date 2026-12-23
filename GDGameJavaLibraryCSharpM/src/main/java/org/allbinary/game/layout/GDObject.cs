@@ -189,7 +189,7 @@ public class GDObject
         while (adjustedAngle < 0) {
             adjustedAngle += 360;
         }
-        int x = ((int) (this.noDecimalTrigTable.cos(adjustedAngle) * (point.getX() - this.halfWidth - (this.halfWidth / 2)))) / this.noDecimalTrigTable.SCALE;
+        int x = JavaOps.div(((int) (this.noDecimalTrigTable.cos(adjustedAngle) * (point.getX() - this.halfWidth - (this.halfWidth / 2)))), this.noDecimalTrigTable.SCALE);
         return ((int) (((float) this.xP) + (((float) x) * this.offsetX) + this.offsetBehavior.PointX(this.halfWidth)));
     }
 
@@ -203,10 +203,10 @@ public class GDObject
             adjustedAngle += 360;
         }
         if (point.getX() > this.halfWidth) {
-            int y_swtLocal1 = ((int) (this.noDecimalTrigTable.sin(adjustedAngle) * (point.getY() - (this.halfHeight / 2)))) / this.noDecimalTrigTable.SCALE;
+            int y_swtLocal1 = JavaOps.div(((int) (this.noDecimalTrigTable.sin(adjustedAngle) * (point.getY() - (this.halfHeight / 2)))), this.noDecimalTrigTable.SCALE);
             return ((int) (((float) this.yP) + (((float) y_swtLocal1) * this.offsetY) + this.offsetBehavior.PointY(this.halfHeight)));
         } else {
-            int y_swtLocal0 = ((int) (this.noDecimalTrigTable.sin(adjustedAngle) * -(point.getY() - (this.halfHeight / 2)))) / this.noDecimalTrigTable.SCALE;
+            int y_swtLocal0 = JavaOps.div(((int) (this.noDecimalTrigTable.sin(adjustedAngle) * -(point.getY() - (this.halfHeight / 2)))), this.noDecimalTrigTable.SCALE);
             return ((int) (((float) this.yP) + (((float) y_swtLocal0) * this.offsetY) + this.offsetBehavior.PointY(this.halfHeight)));
         }
     }
@@ -221,10 +221,10 @@ public class GDObject
         this.updateSinceSetAngle = false;
         short adjustedAngle = angle;
         while (unchecked(((int) adjustedAngle)) > 359) {
-            adjustedAngle = unchecked(((short) (adjustedAngle - 360)));
+            adjustedAngle -= unchecked((short) (360));
         }
         while (unchecked(((int) adjustedAngle)) < 0) {
-            adjustedAngle = unchecked(((short) (adjustedAngle + 360)));
+            adjustedAngle += unchecked((short) (360));
         }
         this.angleP = adjustedAngle;
         gameLayer.setRotation(adjustedAngle);

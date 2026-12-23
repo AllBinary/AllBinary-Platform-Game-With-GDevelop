@@ -109,6 +109,14 @@ Created By: Travis Berthelot
                 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
                 import org.allbinary.game.layout.GDUtil;
 
+                <xsl:for-each select="../externalEvents[associatedLayout = $layoutName]">
+                    <xsl:call-template name="eventsCreateAssignGDObjectGDNodesActionImports">
+                        <xsl:with-param name="caller" select="'externalEventsCreateAssignGDObject'"/>
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="totalRecursions" select="0"/>
+                    </xsl:call-template>
+                </xsl:for-each>
+
                 //LayoutExternalAction name=<xsl:value-of select="$layoutName" />
                 public class GD<xsl:value-of select="$layoutIndex" />SpecialAnimationExternalActionGDNodes extends SpecialAnimation
                 {

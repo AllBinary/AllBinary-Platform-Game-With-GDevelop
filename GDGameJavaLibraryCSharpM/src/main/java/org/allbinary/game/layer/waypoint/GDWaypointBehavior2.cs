@@ -37,22 +37,30 @@ public class GDWaypointBehavior2 : GDWaypointBehavior
 {
     private const string TARGET_DISTANCE = "Target Distance";
     private const string TARGET_LAYER = "Target Layer";
-    private readonly UnitWaypointStrings unitWaypointStrings = UnitWaypointStrings.getInstance();
-    private readonly LayerDistanceUtil layerDistanceUtil = LayerDistanceUtil.getInstance();
-    private readonly ThreadPool pathFindingThreadPool = PathFindingThreadPool.getInstance();
+    private readonly UnitWaypointStrings unitWaypointStrings;
+    private readonly LayerDistanceUtil layerDistanceUtil;
+    private readonly ThreadPool pathFindingThreadPool;
     private readonly bool targetWithoutSensors = true;
-    private int sensorRange = 0;
-    private int closeRange = 0;
+    private int sensorRange;
+    private int closeRange;
     private readonly TimeDelayHelper progressTimeDelayHelper;
-    public GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPositionP = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    private GeographicMapCellPosition afterNextUnvisitedPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    public GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPositionP;
+    private GeographicMapCellPosition afterNextUnvisitedPathGeographicMapCellPosition;
     private readonly BasicArrayList wanderPathsList;
     private readonly WaypointPathRunnableBase waypointPathRunnable;
     private bool waitingOnTargetPath = false;
     private bool waitingOnWaypointPath = false;
-    private CollidableDestroyableDamageableLayer targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer.getNullInstance();
+    private CollidableDestroyableDamageableLayer targetWithoutCachedPathLayerInterface;
     public GDWaypointBehavior2(PathFindingLayerInterface ownerAdvancedRTSGameLayer, CollidableDestroyableDamageableLayer fakeWaypoint) : base(ownerAdvancedRTSGameLayer, fakeWaypoint)
     {
+        this.unitWaypointStrings = UnitWaypointStrings.getInstance();
+        this.layerDistanceUtil = LayerDistanceUtil.getInstance();
+        this.pathFindingThreadPool = PathFindingThreadPool.getInstance();
+        this.sensorRange = 0;
+        this.closeRange = 0;
+        this.nextUnvisitedPathGeographicMapCellPositionP = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        this.afterNextUnvisitedPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        this.targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer.getNullInstance();
         this.buildingSteeringVisitor = new BuildingSteeringVisitor(this);
         // Constructor invocation emitted in the initializer.
         this.progressTimeDelayHelper = new TimeDelayHelper(5000);
@@ -492,7 +500,7 @@ public class GDWaypointBehavior2 : GDWaypointBehavior
     public override void addWaypointFromUser(PathFindingLayerInterface advancedRTSGameLayer)
     {
         if (advancedRTSGameLayer.isDestroyed()) {
-            throw new Exception("Trying to add a dead: " + advancedRTSGameLayer);
+            throw new Exception("Trying to add a dead: " + JavaText.of(advancedRTSGameLayer));
         }
         this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().addWaypointFromUser(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer);
         this.targetListP.clear();
@@ -520,7 +528,7 @@ public class GDWaypointBehavior2 : GDWaypointBehavior
                     return false;
                 }
                 return NullUtil.getInstance().NULL_OBJECT;
-            } catch (Exception e) {
+            } catch (Exception e) when (e.isException()) {
                 CommonStrings commonStrings = CommonStrings.getInstance();
                 LogUtil logUtil = LogUtil.getInstance();
                 logUtil.put(commonStrings.EXCEPTION, this, "visit", e);

@@ -38,7 +38,8 @@ public class GDToAllBinaryCanvasGenerator extends GDTransformGenerator
     public void loadLayout(final GDLayout layout, final int index, final int size) throws Exception
     {
         this.index = index;
-        this.name = this.camelCaseUtil.getAsCamelCase(layout.name, this.stringMaker);
+        this.name = this.camelCaseUtil.getAsCamelCase(
+                GDPaths.getInstance().language.isJava() ? layout.name.replace(' ', '_') : layout.name, this.stringMaker);
         this.stringMaker.delete(0, this.stringMaker.length());
 //        if (index == 1 || size == 1)
 //        {

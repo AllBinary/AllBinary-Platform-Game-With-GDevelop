@@ -56,7 +56,7 @@
                 <xsl:variable name="actionParametersCountBefore" ><xsl:value-of select="count(preceding::parameters[parent::actions]) + count(ancestor::parameters[parent::actions])" /></xsl:variable>
                 //Count - //whileConditions - //Condition - //Parents of Event - //externalEventCountBefore - <xsl:value-of select="$externalEventCountBefore" /> //externalLayouts - <xsl:value-of select="$externalLayoutCountBefore" /> //events = <xsl:value-of select="$eventCountBefore" /> //conditions = <xsl:value-of select="$conditionsCountBefore" /> //actions = <xsl:value-of select="$actionsCountBefore" /> //actionParameters = <xsl:value-of select="$actionParametersCountBefore" />
                 public final int NODE_<xsl:value-of select="$nodeId" /> = <xsl:value-of select="$externalEventCountBefore + $externalLayoutCountBefore + $eventCountBefore + $conditionsCountBefore + $subInstructionsCountBefore + $whileConditionsCountBefore + $actionsCountBefore + $actionParametersCountBefore" />;
-                <xsl:for-each select="subInstructions" >
+                <xsl:for-each select="descendant::subInstructions" >
                     <xsl:variable name="nodeId" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:variable>
                     <xsl:variable name="externalEventCountBefore" ><xsl:value-of select="count(preceding::externalEvents) + count(ancestor::externalEvents)" /></xsl:variable>
                     <xsl:variable name="externalLayoutCountBefore" ><xsl:value-of select="count(preceding::externalLayouts) + count(ancestor::externalLayouts)" /></xsl:variable>
@@ -83,7 +83,7 @@
                 <xsl:variable name="actionParametersCountBefore" ><xsl:value-of select="count(preceding::parameters[parent::actions]) + count(ancestor::parameters[parent::actions])" /></xsl:variable>
                 //Count - //Condition - //Parents of Event - //externalEventCountBefore - <xsl:value-of select="$externalEventCountBefore" /> //externalLayouts - <xsl:value-of select="$externalLayoutCountBefore" /> //events = <xsl:value-of select="$eventCountBefore" /> //conditions = <xsl:value-of select="$conditionsCountBefore" /> //actions = <xsl:value-of select="$actionsCountBefore" /> //actionParameters = <xsl:value-of select="$actionParametersCountBefore" />
                 public final int NODE_<xsl:value-of select="$nodeId" /> = <xsl:value-of select="$externalEventCountBefore + $externalLayoutCountBefore + $eventCountBefore + $conditionsCountBefore + $subInstructionsCountBefore + $whileConditionsCountBefore + $actionsCountBefore + $actionParametersCountBefore" />;
-                <xsl:for-each select="subInstructions" >
+                <xsl:for-each select="descendant::subInstructions" >
                     <xsl:variable name="nodeId" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:variable>
                     <xsl:variable name="externalEventCountBefore" ><xsl:value-of select="count(preceding::externalEvents) + count(ancestor::externalEvents)" /></xsl:variable>
                     <xsl:variable name="externalLayoutCountBefore" ><xsl:value-of select="count(preceding::externalLayouts) + count(ancestor::externalLayouts)" /></xsl:variable>
@@ -444,7 +444,9 @@
             </xsl:for-each>
             </xsl:variable>
             
-            <xsl:if test="contains($hasMotionCondition, 'found')" >
+            <!-- A release listener already handles the hit test and scoped actions.
+                 Do not also run the parent event through the cursor-move path. -->
+            <xsl:if test="contains($hasMotionCondition, 'found') and not(conditions[type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased'])">
 
                 <xsl:for-each select="conditions" >
                     <xsl:if test="type/value = 'SourisSurObjet' or type/value = 'IsCursorOnObject'" >

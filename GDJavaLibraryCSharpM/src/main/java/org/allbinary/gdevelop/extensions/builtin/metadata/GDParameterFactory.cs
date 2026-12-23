@@ -13,7 +13,7 @@ public class GDParameterFactory
         return GDParameterFactory.instance;
     }
 
-    public readonly string OBJECT = "anyType";
+    public readonly string OBJECT = "object";
     public readonly string OBJECT_PTR = "objectPtr";
     public readonly string OBJECT_LIST = "objectList";
     public readonly string OBJECT_LIST_WITHOUT_PICKING = "objectListWithoutPicking";
@@ -41,51 +41,51 @@ public class GDParameterFactory
     public readonly string YES_OR_NO = "yesorno";
     public string get(string parameterType)
     {
-        if (string.CompareOrdinal(parameterType, this.OBJECT) == 0) {
+        if (parameterType.compareTo(this.OBJECT) == 0) {
             return this.OBJECT;
-        } else if (string.CompareOrdinal(parameterType, this.OBJECT_PTR) == 0) {
+        } else if (parameterType.compareTo(this.OBJECT_PTR) == 0) {
             return this.OBJECT_PTR;
-        } else if (string.CompareOrdinal(parameterType, this.OBJECT_LIST) == 0) {
+        } else if (parameterType.compareTo(this.OBJECT_LIST) == 0) {
             return this.OBJECT_LIST;
-        } else if (string.CompareOrdinal(parameterType, this.OBJECT_LIST_WITHOUT_PICKING) == 0) {
+        } else if (parameterType.compareTo(this.OBJECT_LIST_WITHOUT_PICKING) == 0) {
             return this.OBJECT_LIST_WITHOUT_PICKING;
-        } else if (string.CompareOrdinal(parameterType, this.BEHAVIOR) == 0) {
+        } else if (parameterType.compareTo(this.BEHAVIOR) == 0) {
             return this.BEHAVIOR;
-        } else if (string.CompareOrdinal(parameterType, this.NUMBER) == 0) {
+        } else if (parameterType.compareTo(this.NUMBER) == 0) {
             return this.NUMBER;
-        } else if (string.CompareOrdinal(parameterType, this.EXPRESSION) == 0) {
+        } else if (parameterType.compareTo(this.EXPRESSION) == 0) {
             return this.EXPRESSION;
-        } else if (string.CompareOrdinal(parameterType, this.CAMERA) == 0) {
+        } else if (parameterType.compareTo(this.CAMERA) == 0) {
             return this.CAMERA;
-        } else if (string.CompareOrdinal(parameterType, this.FORCE_MULTIPLIER) == 0) {
+        } else if (parameterType.compareTo(this.FORCE_MULTIPLIER) == 0) {
             return this.FORCE_MULTIPLIER;
-        } else if (string.CompareOrdinal(parameterType, this.STRING) == 0) {
+        } else if (parameterType.compareTo(this.STRING) == 0) {
             return this.STRING;
-        } else if (string.CompareOrdinal(parameterType, this.LAYER) == 0) {
+        } else if (parameterType.compareTo(this.LAYER) == 0) {
             return this.LAYER;
-        } else if (string.CompareOrdinal(parameterType, this.COLOR) == 0) {
+        } else if (parameterType.compareTo(this.COLOR) == 0) {
             return this.COLOR;
-        } else if (string.CompareOrdinal(parameterType, this.FILE) == 0) {
+        } else if (parameterType.compareTo(this.FILE) == 0) {
             return this.FILE;
-        } else if (string.CompareOrdinal(parameterType, this.JOY_AXIS) == 0) {
+        } else if (parameterType.compareTo(this.JOY_AXIS) == 0) {
             return this.JOY_AXIS;
-        } else if (string.CompareOrdinal(parameterType, this.STRING_WITH_SELECTOR) == 0) {
+        } else if (parameterType.compareTo(this.STRING_WITH_SELECTOR) == 0) {
             return this.STRING_WITH_SELECTOR;
-        } else if (string.CompareOrdinal(parameterType, this.SCENE_NAME) == 0) {
+        } else if (parameterType.compareTo(this.SCENE_NAME) == 0) {
             return this.SCENE_NAME;
-        } else if (string.CompareOrdinal(parameterType, this.OBJECT_POINT_NAME) == 0) {
+        } else if (parameterType.compareTo(this.OBJECT_POINT_NAME) == 0) {
             return this.OBJECT_POINT_NAME;
-        } else if (string.CompareOrdinal(parameterType, this.OBJECT_ANIMATION_NAME) == 0) {
+        } else if (parameterType.compareTo(this.OBJECT_ANIMATION_NAME) == 0) {
             return this.OBJECT_ANIMATION_NAME;
-        } else if (string.CompareOrdinal(parameterType, this.VARIABLE) == 0) {
+        } else if (parameterType.compareTo(this.VARIABLE) == 0) {
             return this.VARIABLE;
-        } else if (string.CompareOrdinal(parameterType, this.OBJECT_VAR) == 0) {
+        } else if (parameterType.compareTo(this.OBJECT_VAR) == 0) {
             return this.OBJECT_VAR;
-        } else if (string.CompareOrdinal(parameterType, this.GLOBAL_VAR) == 0) {
+        } else if (parameterType.compareTo(this.GLOBAL_VAR) == 0) {
             return this.GLOBAL_VAR;
-        } else if (string.CompareOrdinal(parameterType, this.SCENE_VAR) == 0) {
+        } else if (parameterType.compareTo(this.SCENE_VAR) == 0) {
             return this.SCENE_VAR;
-        } else if (string.CompareOrdinal(parameterType, this.RELATIONAL_OPERATOR) == 0) {
+        } else if (parameterType.compareTo(this.RELATIONAL_OPERATOR) == 0) {
             return this.RELATIONAL_OPERATOR;
         } else {
             throw new SystemException();
@@ -94,22 +94,22 @@ public class GDParameterFactory
 
     public virtual bool isObject(string parameterType)
     {
-        return parameterType == this.OBJECT || parameterType == this.OBJECT_PTR || parameterType == this.OBJECT_LIST || parameterType == this.OBJECT_LIST_WITHOUT_PICKING;
+        return (object) parameterType == (object) this.OBJECT || (object) parameterType == (object) this.OBJECT_PTR || (object) parameterType == (object) this.OBJECT_LIST || (object) parameterType == (object) this.OBJECT_LIST_WITHOUT_PICKING;
     }
 
     public virtual bool isBehavior(string parameterType)
     {
-        return parameterType == this.BEHAVIOR;
+        return (object) parameterType == (object) this.BEHAVIOR;
     }
 
     public virtual bool isExpression(string type, string parameterType)
     {
-        if (type == this.NUMBER) {
-            return parameterType == this.EXPRESSION || parameterType == this.CAMERA || parameterType == this.FORCE_MULTIPLIER;
-        } else if (type == "string") {
-            return parameterType == this.STRING || parameterType == this.LAYER || parameterType == this.COLOR || parameterType == this.FILE || parameterType == this.JOY_AXIS || parameterType == this.STRING_WITH_SELECTOR || parameterType == this.SCENE_NAME || parameterType == this.OBJECT_POINT_NAME || parameterType == this.OBJECT_ANIMATION_NAME;
-        } else if (type == this.VARIABLE) {
-            return parameterType == this.OBJECT_VAR || parameterType == this.GLOBAL_VAR || parameterType == this.SCENE_VAR;
+        if ((object) type == (object) this.NUMBER) {
+            return (object) parameterType == (object) this.EXPRESSION || (object) parameterType == (object) this.CAMERA || (object) parameterType == (object) this.FORCE_MULTIPLIER;
+        } else if ((object) type == (object) "string") {
+            return (object) parameterType == (object) this.STRING || (object) parameterType == (object) this.LAYER || (object) parameterType == (object) this.COLOR || (object) parameterType == (object) this.FILE || (object) parameterType == (object) this.JOY_AXIS || (object) parameterType == (object) this.STRING_WITH_SELECTOR || (object) parameterType == (object) this.SCENE_NAME || (object) parameterType == (object) this.OBJECT_POINT_NAME || (object) parameterType == (object) this.OBJECT_ANIMATION_NAME;
+        } else if ((object) type == (object) this.VARIABLE) {
+            return (object) parameterType == (object) this.OBJECT_VAR || (object) parameterType == (object) this.GLOBAL_VAR || (object) parameterType == (object) this.SCENE_VAR;
         }
         return false;
     }

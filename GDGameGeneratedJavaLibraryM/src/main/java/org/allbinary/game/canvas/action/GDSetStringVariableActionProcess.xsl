@@ -35,6 +35,9 @@ Created By: Travis Berthelot
                     @Override
                     public boolean process() throws Exception {
                         super.processStats();
+                        <xsl:if test="contains($siblingOrParentOrList, 'gameLayerArray[')">
+                        final GDGameLayer[] gameLayerArray = this.gameGlobals.tempGameLayerArray;
+                        </xsl:if>
 
                         //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
                                                 

@@ -42,7 +42,7 @@ public class GDExpressionMetadata
 
     public virtual GDExpressionMetadata addParameter(string type, string description, string optionalObjectType, bool parameterIsOptional)
     {
-        string supplementaryInformation = ((this.parameterFactory.isObject(type) || this.parameterFactory.isBehavior(type)) ? (((optionalObjectType.Length == 0) ? this.stringUtil.EMPTY_STRING : this.extensionNamespace + optionalObjectType)) : optionalObjectType);
+        string supplementaryInformation = ((this.parameterFactory.isObject(type) || this.parameterFactory.isBehavior(type)) ? (((optionalObjectType.Length == 0) ? this.stringUtil.EMPTY_STRING : JavaText.of(this.extensionNamespace) + JavaText.of(optionalObjectType))) : optionalObjectType);
         GDParameterMetadata parameterMetadata = new GDParameterMetadata(type, supplementaryInformation, parameterIsOptional, description, false);
         this.parameterMetadataList.add(parameterMetadata);
         return this;

@@ -68,7 +68,7 @@ public class CallCountGDNodeStats
 
     public CallCountGDNodeStats()
     {
-        this.totalCalls = System.Linq.Enumerable.Range(0, this.SIZE).Select(_ => new long[15000]).ToArray();
+        this.totalCalls = JavaOps.array2<long>(this.SIZE, 15000);
     }
 
 }

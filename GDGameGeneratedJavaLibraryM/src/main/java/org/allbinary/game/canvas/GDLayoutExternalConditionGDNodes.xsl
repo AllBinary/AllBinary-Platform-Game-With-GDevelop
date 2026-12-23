@@ -117,6 +117,7 @@ Created By: Travis Berthelot
                 import org.allbinary.util.BasicArrayList;
                 import org.allbinary.util.BasicArrayListD;
                 import org.allbinary.TsUtil;
+                import org.allbinary.thread.ABRunnable;
                 import org.allbinary.thread.NullRunnable;
                 import org.allbinary.game.layout.GDUtil;
 
@@ -212,4 +213,5 @@ Created By: Travis Berthelot
 
     <xsl:key name="objectsGroupsByName" match="objectsGroups" use="name" />
 
+    <xsl:include href="../GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDIndexedChildNode.xsl"/>
 </xsl:stylesheet>

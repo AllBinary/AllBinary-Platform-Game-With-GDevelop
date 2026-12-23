@@ -39,7 +39,7 @@ public class GDSingleAnimationBehavior : GDAnimationBehaviorBase
                 this.elapsedTime = this.elapsedTime - 200L;
                 initIndexedAnimationInterfaceArray[gdObject.animation].nextFrame();
             }
-        } catch (Exception e) {
+        } catch (Exception e) when (e.isException()) {
             CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, "animate", e);
         }

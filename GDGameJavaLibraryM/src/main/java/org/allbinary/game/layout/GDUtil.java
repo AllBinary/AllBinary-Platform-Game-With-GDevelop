@@ -13,6 +13,10 @@
  */
 package org.allbinary.game.layout;
 
+import org.allbinary.game.canvas.GDSceneGlobals;
+import org.allbinary.graphics.color.BasicColor;
+import org.allbinary.graphics.color.BasicColorFactory;
+
 import org.allbinary.canvas.GameGlobalsFactory;
 import org.allbinary.game.configuration.persistance.GDStructure;
 import org.allbinary.game.rand.MyRandomFactory;
@@ -50,16 +54,70 @@ public class GDUtil {
         return this.globalsGameTickTimeDelayHelper.timeDelta * .001;
     }
 
-    public int SceneWindowWidth() {
+    private int resolutionWidth;
+    private int resolutionHeight;
+
+    public void setResolution(final int width, final int height) {
+        if (width > 0 && height > 0) {
+            this.resolutionWidth = width;
+            this.resolutionHeight = height;
+        }
+    }
+
+    public void resetResolution() {
+        this.resolutionWidth = 0;
+        this.resolutionHeight = 0;
+    }
+
+    public int ScreenWidth() {
         return this.gameTickDisplayInfoSingleton.getLastWidth();
     }
 
-    public int SceneWindowHeight() {
-        return this.gameTickDisplayInfoSingleton.getLastHeight();
+    public int SceneWindowWidth() {
+        return this.resolutionWidth > 0 ? this.resolutionWidth : this.gameTickDisplayInfoSingleton.getLastWidth();
     }
+
+    public int SceneWindowHeight() {
+        return this.resolutionHeight > 0 ? this.resolutionHeight : this.gameTickDisplayInfoSingleton.getLastHeight();
+    }
+
+    // Event expressions can generate a different tint on every spawn.
+    public BasicColor createTint(final int argb) {
+        return BasicColorFactory.getInstance().createInstanceA(argb & 0xff000000, argb & 0xffffff);
+    }
+
+    public int RandomInRange(final int a, final int b) {
+        return Math.min(a, b) + this.Random(Math.abs(b - a));
+    }
+
+    public int CameraBorderLeft() { return this.CameraX("", 0) - this.SceneWindowWidth() / 2; }
+    public int CameraBorderTop() { return this.CameraY("", 0) - this.SceneWindowHeight() / 2; }
+    public int CameraBorderRight() { return this.CameraBorderLeft() + this.SceneWindowWidth(); }
+    public int CameraBorderBottom() { return this.CameraBorderTop() + this.SceneWindowHeight(); }
+    public int CursorX() { return this.MouseX() + this.CameraBorderLeft(); }
+    public int CursorY() { return this.MouseY() + this.CameraBorderTop(); }
 
     public int Random(final int range) {
         return this.randomFactory.getAbsoluteNextInt(range + 1);
+    }
+
+    public int lerp(final int start, final int end, final double fraction) {
+        return (int)Math.round(start + ((double)end - start) * fraction);
+    }
+
+    public int RandomWithStep(final int min, final int max, final int step) {
+        if (max <= min) { return min; }
+        final long stride = Math.max(1,step);
+        final long choices = ((long)max - min) / stride + 1;
+        if (choices <= Integer.MAX_VALUE) {
+            return (int)(min + this.Random((int)choices - 1) * stride);
+        }
+        return (int)(min + (long)(Math.random() * choices) * stride);
+    }
+
+    public float RandomFloat(final double range) {
+        if (range <= 0) { return 0; }
+        return this.Random(range);
     }
 
     public float Random(final double range) {
@@ -148,6 +206,14 @@ public class GDUtil {
         return value;
     }
 
+    public String GlobalVariableString(final int value) {
+        return Integer.toString(value);
+    }
+
+    public String GlobalVariableString(final long value) {
+        return Long.toString(value);
+    }
+
     public String GlobalVariableString(final String value) {
         return value;
     }
@@ -220,24 +286,30 @@ public class GDUtil {
         return this.gameGlobalsFactory.point.getY();
     }
 
-    public int CameraX(final String string, int value) {
-
-        return 0;
+    public int CameraX(final String layer, final int camera) {
+        return (GDSceneGlobals.hasCurrent() ? GDSceneGlobals.current().instructions.cameraLeft(layer) : 0) + this.SceneWindowWidth() / 2;
     }
 
-    public int CameraY(final String string, int value) {
-
-        return 0;
+    public int CameraY(final String layer, final int camera) {
+        return (GDSceneGlobals.hasCurrent() ? GDSceneGlobals.current().instructions.cameraTop(layer) : 0) + this.SceneWindowHeight() / 2;
     }
 
-    public int CameraWidth(final String string, int value) {
+    public int CameraWidth(final String layer, final int camera) {
+        return this.SceneWindowWidth();
+    }
 
-        return this.gameTickDisplayInfoSingleton.getLastWidth();
+    public int CameraHeight(final String layer, final int camera) {
+        return this.SceneWindowHeight();
     }
 
     public long TimerElapsedTime(final TimeDelayHelper timeDelayHelper) {
         return timeDelayHelper.getElapsed(this.globalsGameTickTimeDelayHelper.lastStartTime) / 1000;
     }
+
+    // Legacy event wrappers resolve the named argument to an integer before evaluation.
+    public int GetArgumentAsNumber(final int value) { return value; }
+
+    public int trunc(final double value) { return (int)value; }
 
     public int floor(final int value) {
         return value;
@@ -251,8 +323,20 @@ public class GDUtil {
         return (float) Math.floor((double) value);
     }
 
+    public float mod(final double value, final double mod) {
+        return (float)(value % mod);
+    }
+
     public int mod(final int value, final int mod) {
         return value % mod;
+    }
+
+    public double AngleBetweenPositions(final double x1, final double y1, final double x2, final double y2) {
+        return Math.toDegrees(Math.atan2(y2 - y1, x2 - x1));
+    }
+
+    public int clamp(final int value, final int minimum, final int maximum) {
+        return Math.min(maximum, Math.max(minimum, value));
     }
 
     public int round(final int value) {
@@ -261,6 +345,10 @@ public class GDUtil {
 
     public long round(final long value) {
         return value;
+    }
+
+    public long round(final double value) {
+        return Math.round(value);
     }
 
     public float round(final float value) {
@@ -320,12 +408,28 @@ public class GDUtil {
         return 0;
     }
 
+    public int StartedTouchCount() {
+        return GDSceneGlobals.current().instructions.startedTouches();
+    }
+
+    public int StartedTouchId(final int index) {
+        return GDSceneGlobals.current().instructions.startedId(index);
+    }
+
+    public int TouchX(final int touchId) {
+        return GDSceneGlobals.current().instructions.touchCoordinate(touchId, true);
+    }
+
+    public int TouchY(final int touchId) {
+        return GDSceneGlobals.current().instructions.touchCoordinate(touchId, false);
+    }
+
     public int TouchX(final int touchId, final String name, final int unknown) {
-        return 0;
+        return this.TouchX(touchId) + GDSceneGlobals.current().instructions.cameraLeft(name);
     }
 
     public int TouchY(final int touchId, final String name, final int unknown) {
-        return 0;
+        return this.TouchY(touchId) + GDSceneGlobals.current().instructions.cameraTop(name);
     }
 
     public float ToNumber(final String string) {

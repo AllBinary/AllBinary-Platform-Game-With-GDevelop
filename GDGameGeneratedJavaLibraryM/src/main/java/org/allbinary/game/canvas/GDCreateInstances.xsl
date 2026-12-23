@@ -16,6 +16,8 @@ Created By: Travis Berthelot
 <xsl:stylesheet version="1.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
 
+    <xsl:import href="./GDInstructionLiteral.xsl"/>
+
     <xsl:template name="createInstancesCalls" >
         <xsl:param name="layoutIndex" />
         <xsl:param name="layoutType" />
@@ -32,10 +34,9 @@ Created By: Travis Berthelot
     <xsl:template name="createInstance" >
         <xsl:param name="layoutIndex" />
         <xsl:param name="createInstanceIndex" />
+        <xsl:param name="selectedPlacement" select="instances[position() = number($createInstanceIndex) + 1]"/>
 
-        <xsl:call-template name="globalCentreCameraActions" >
-            <xsl:with-param name="baseLayer" >true</xsl:with-param>
-        </xsl:call-template>
+        <!-- Camera events move the viewport at run time. Initial positions are scene coordinates. -->
                     
         <xsl:call-template name="globalZoomCameraActions" >
             <xsl:with-param name="baseLayer" >true</xsl:with-param>
@@ -50,8 +51,8 @@ Created By: Travis Berthelot
                     final ABToGBUtil abToGBUtil = ABToGBUtil.getInstance();
                     final AllBinaryGameLayerManager allBinaryGameLayerManager = abToGBUtil.allBinaryGameLayerManager;
                     
-                    <xsl:for-each select="instances" >
-                        <xsl:if test="$createInstanceIndex = number(position() - 1)" >
+                    <xsl:for-each select="$selectedPlacement" >
+                        <xsl:if test="self::instances" >
                         <xsl:variable name="nodeIdAsString" >nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> </xsl:variable>
                         <xsl:variable name="name" select="name" />
                         <xsl:variable name="colonName" >:<xsl:value-of select="name" /></xsl:variable>
@@ -64,6 +65,7 @@ Created By: Travis Berthelot
                             //this.logUtil.putF("<xsl:value-of select="$name" />", this, this.commonStrings.CONSTRUCTOR);
                             <xsl:if test="contains(name, 'btn_')" >
                         //btn_ - found
+                        final GD<xsl:value-of select="$layoutIndex" />SpecialAnimationTouchImageResources touchImageResources = GD<xsl:value-of select="$layoutIndex" />SpecialAnimationTouchImageResources.getInstanceOrCreate();
                                 <xsl:if test="height = 0 or width = 0 or not(height) or not(width)" >
                         //final int width = (int) (touchImageResources.<xsl:value-of select="name" />Width(0) / 1.44f);
                         //final int height = (int) (touchImageResources.<xsl:value-of select="name" />Height(0) / 1.44f);
@@ -101,26 +103,18 @@ Created By: Travis Berthelot
 
                             </xsl:if>
                             
-                        <xsl:if test="contains($hasCentreCamera, 'found')" >
-                        final int <xsl:value-of select="name" />X = centerCameraX != 0 ? centerCameraX - width / 2 : (int) (<xsl:value-of select="x" /> * baseLayerScale);
+                        final double tempX = <xsl:value-of select="x" /> * baseLayerScale;
+                        final double tempY = <xsl:value-of select="y" /> * baseLayerScale;
+                        final int <xsl:value-of select="name" />X = (int) tempX;
                         final int <xsl:value-of select="name" />Y =
-                            <xsl:if test="contains(name, 'btn_')" >
+                        <xsl:choose>
+                            <xsl:when test="contains($hasCentreCamera, 'found') and contains(name, 'btn_') and (y = 506 or y = 415)">
                                 //btn_ - Hack - for android orientation change.
                                  (int) <xsl:if test="y = 506" >gameTickDisplayInfoSingleton.getLastHeight() - (touchImageResources.<xsl:value-of select="name" />Height(0) + (touchImageResources.<xsl:value-of select="name" />Height(0) / 100));</xsl:if>
                                 <xsl:if test="y = 415" >gameTickDisplayInfoSingleton.getLastHeight() - (2 * (touchImageResources.<xsl:value-of select="name" />Height(0) + (touchImageResources.<xsl:value-of select="name" />Height(0) / 100)));</xsl:if>
-                            </xsl:if>
-                            <xsl:if test="not(contains(name, 'btn_'))" >
-                                //btn_ - not 2
-                                centerCameraX != 0 ? centerCameraY - height / 2 :  (int) (<xsl:value-of select="y" /> * baseLayerScale);
-                            </xsl:if>
-                        </xsl:if>
-
-                        <xsl:if test="not(contains($hasCentreCamera, 'found'))" >
-                        final float tempX = <xsl:value-of select="x" /> * baseLayerScale;
-                        final float tempY = <xsl:value-of select="y" /> * baseLayerScale;
-                        final int <xsl:value-of select="name" />X = (int) tempX;
-                        final int <xsl:value-of select="name" />Y = (int) tempY;
-                        </xsl:if>
+                            </xsl:when>
+                            <xsl:otherwise>(int) tempY;</xsl:otherwise>
+                        </xsl:choose>
 
                         if(<xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.objectArray == this.nullUtil.NULL_OBJECT_ARRAY) {
                             <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.ensureCapacity(1);
@@ -136,30 +130,14 @@ Created By: Travis Berthelot
                         <xsl:value-of select="name" />Y, 
                     //Create - Instances - //zOrder - <xsl:value-of select="zOrder" />
                     //layer=<xsl:value-of select="layer" /> (Base Layer is emtpy)
-                            <xsl:if test="contains(layer, 'Below')" >
-                    //Below - zOrder
-                    <xsl:value-of select="zOrder" />
-                            </xsl:if>
-                            <xsl:if test="contains(layer, 'touch')" >
-                    //touch - zOrder
-                    <xsl:value-of select="zOrder" />
-                            </xsl:if>
-                            <xsl:if test="not(layer) or string-length(layer) = 0 or contains(layer, 'Base Layer')" >
-                    //Base Layer - zOrder + 200
-                    <xsl:value-of select="zOrder + 200" />
-                            </xsl:if>
-                            <xsl:if test="contains(layer, 'Above')" >
-                    //Above - zOrder + 400
-                    <xsl:value-of select="zOrder + 400" />
-                            </xsl:if>
-                            <xsl:if test="contains(layer, 'Overlay') or contains(layer, 'UI') or contains(text(), 'gui')" >
-                    //Overlay - zOrder + 600
-                    <xsl:value-of select="zOrder + 600" />
-                            </xsl:if>
-                            <xsl:if test="contains(layer, 'Top')" >
-                    //Top - zOrder + 800
-                    <xsl:value-of select="zOrder + 800" />
-                            </xsl:if>);
+                    <xsl:choose>
+                        <xsl:when test="contains(layer, 'Below') or contains(layer, 'touch')"><xsl:value-of select="zOrder"/></xsl:when>
+                        <xsl:when test="contains(layer, 'Above')"><xsl:value-of select="zOrder + 400"/></xsl:when>
+                        <xsl:when test="contains(layer, 'Overlay') or contains(layer, 'UI') or contains(layer, 'gui')"><xsl:value-of select="zOrder + 600"/></xsl:when>
+                        <xsl:when test="contains(layer, 'Top')"><xsl:value-of select="zOrder + 800"/></xsl:when>
+                        <xsl:otherwise><xsl:value-of select="zOrder + 200"/></xsl:otherwise>
+                    </xsl:choose>);
+                    <xsl:value-of select="name"/>.gdLayerName = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(layer, '&#13;&#10;', '  ')"/></xsl:call-template>";
                                                 
                         <xsl:value-of select="name" />.customScale = customScale;
 
@@ -177,7 +155,10 @@ Created By: Travis Berthelot
                                 public void reset() {
                             <xsl:for-each select="initialVariables" >//initialVariables - //<xsl:value-of select="type" /> - //<xsl:value-of select="name" /> - //<xsl:value-of select="value" />
                             <xsl:text>&#10;</xsl:text>
-<xsl:text>                  </xsl:text><xsl:value-of select="$name" />.<xsl:value-of select="name" /> = <xsl:value-of select="value" />;
+<xsl:text>                  </xsl:text><xsl:value-of select="$name" />.<xsl:value-of select="name" /> = <xsl:choose>
+                                    <xsl:when test="type = 'string' and (number(value) != value or ancestor::layouts[1]/objects[name=$name]/variables[name=current()/name and type='string'] or /game/objects[name=$name]/variables[name=current()/name and type='string']) and not(starts-with(value, '&quot;') and substring(value, string-length(value)) = '&quot;')">"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value, '&#13;&#10;', '  ')"/></xsl:call-template>"</xsl:when>
+                                    <xsl:otherwise><xsl:value-of select="value"/></xsl:otherwise>
+                                </xsl:choose>;
                             <xsl:text>&#10;</xsl:text>
                             </xsl:for-each>
                                 }
@@ -212,11 +193,7 @@ Created By: Travis Berthelot
                         //this.logUtil.putF("<xsl:value-of select="$gameLayer" />.getZ()" + <xsl:value-of select="$gameLayer" />.getZ(), this, this.commonStrings.PROCESS);
                         allBinaryGameLayerManager.insert(<xsl:value-of select="name" />GDGameLayer);
 
-                        <xsl:for-each select=".." >
-                            <xsl:call-template name="globalUpdateCentreCameraActions" >
-                                <xsl:with-param name="baseLayer" >true</xsl:with-param>
-                            </xsl:call-template>
-                        </xsl:for-each>
+                        <!-- Camera updates are driven by scene events, not per-instance display listeners. -->
                         
                         }
                         //Create - btn_ - END

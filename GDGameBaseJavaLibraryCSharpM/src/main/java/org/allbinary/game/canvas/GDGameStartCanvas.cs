@@ -43,9 +43,10 @@ namespace org.allbinary.game.canvas;
 
 public class GDGameStartCanvas : DemoCanvas
 {
-    private readonly int WAIT = ((GameSpeed.getInstance().getDelay() * 3) >> 1);
+    private readonly int WAIT;
     public GDGameStartCanvas(AbeClientInformationInterface abeClientInformation, CommandListener commandListener) : base(abeClientInformation, commandListener, new BasicHighScoresFactory(abeClientInformation, GDGameSoftwareInfo.getInstance()), NullPaintable.getInstance(), NullInitUpdatePaintable.getInstance(), new GDGameStaticInitializerFactory(), false)
     {
+        this.WAIT = ((GameSpeed.getInstance().getDelay() * 3) >> 1);
         // Constructor invocation emitted in the initializer.
         this.setWait(this.WAIT);
         GD0SpecialAnimation.getInstance(this, AllBinaryGameLayerManager.getNullInstance());

@@ -34,6 +34,9 @@ public class GDResourceFactory
     public final String KIND = "kind";
     public final String IMAGE = "image";
     public final String AUDIO = "audio";
+    public final String ATLAS = "atlas";
+    public final String SPINE = "spine";
+    public final String MODEL_3D = "model3D";
     public final String FONT = "font";
     public final String VIDEO = "video";
     public final String JSON = "json";
@@ -42,6 +45,9 @@ public class GDResourceFactory
     public final String TILE_SET = "tileset";
     
     public String get(final String kind) {
+        if (this.ATLAS.equals(kind)) { return this.ATLAS; }
+        if (this.SPINE.equals(kind)) { return this.SPINE; }
+        if (this.MODEL_3D.equals(kind)) { return this.MODEL_3D; }
         if (kind.compareTo(this.IMAGE) == 0)
         {
             return this.IMAGE;
@@ -77,6 +83,9 @@ public class GDResourceFactory
     {
         final String kind = this.get(jsonObject.getString(this.KIND));
 
+        if (kind == this.ATLAS || kind == this.SPINE || kind == this.MODEL_3D) {
+            return new GDResource(kind, jsonObject);
+        }
         if (kind == this.IMAGE)
         {
             return new GDImageResource(kind, jsonObject);

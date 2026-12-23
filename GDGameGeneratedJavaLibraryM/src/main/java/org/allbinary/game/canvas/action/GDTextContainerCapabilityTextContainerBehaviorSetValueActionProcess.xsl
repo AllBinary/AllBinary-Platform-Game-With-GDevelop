@@ -35,7 +35,7 @@ Created By: Travis Berthelot
                                 <xsl:if test="position() = 4" >
                                     <xsl:if test="contains(text(), '&quot;') and not(contains(text(), '+')) and text() != '&quot;&quot;'" >
                                         //GDStringLiteral - TextContainerCapability::TextContainerBehavior::SetValue
-                                        private final String <xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(translate(text(), '?', '_'), '&quot;', ' '), ' ', '_')" /></xsl:with-param></xsl:call-template> = <xsl:call-template name="string-replace-all" >
+                                        private final String LITERAL_<xsl:value-of select="number(substring(generate-id(..), 2) - 65536)"/> = <xsl:call-template name="string-replace-all" >
                                             <xsl:with-param name="text" >
                                     <xsl:call-template name="string-replace-all" >
                                         <xsl:with-param name="text" >
@@ -99,7 +99,7 @@ Created By: Travis Berthelot
                                     <xsl:if test="text() = '&quot;&quot;'" >stringUtil.EMPTY_STRING</xsl:if>
                                     <xsl:if test="text() != '&quot;&quot;'" >
                                         <xsl:if test="contains(text(), '&quot;') and not(contains(text(), '+'))" >
-                                            <xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(translate(text(), '?', '_'), '&quot;', ' '), ' ', '_')" /></xsl:with-param></xsl:call-template>
+                                            LITERAL_<xsl:value-of select="number(substring(generate-id(..), 2) - 65536)"/>
                                         </xsl:if>
                                         <xsl:if test="not(contains(text(), '&quot;') and not(contains(text(), '+')))" >
                                             <xsl:call-template name="addGlobals" ><xsl:with-param name="text" ><xsl:value-of select="text()" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>
@@ -136,7 +136,7 @@ Created By: Travis Berthelot
                                     <xsl:if test="text() = '&quot;&quot;'" >stringUtil.EMPTY_STRING</xsl:if>
                                     <xsl:if test="text() != '&quot;&quot;'" >
                                         <xsl:if test="contains(text(), '&quot;') and not(contains(text(), '+'))" >
-                                            <xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(translate(text(), '?', '_'), '&quot;', ' '), ' ', '_')" /></xsl:with-param></xsl:call-template>
+                                            LITERAL_<xsl:value-of select="number(substring(generate-id(..), 2) - 65536)"/>
                                         </xsl:if>
                                         <xsl:if test="not(contains(text(), '&quot;') and not(contains(text(), '+')))" >
                                             <xsl:call-template name="addGlobals" ><xsl:with-param name="text" ><xsl:value-of select="text()" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>

@@ -69,7 +69,10 @@ public class GDIde
         
         //this.useExternalSourceFiles = propertiesJSONObject.getBoolean(gdProjectStrings.USE_EXTERNAL_SOURCE_FILES);
 
-        this.extensionProperties = propertiesJSONObject.getJSONArray(gdProjectStrings.EXTENSION_PROPERTIES);
+        // Older projects predate extension properties.
+        this.extensionProperties = propertiesJSONObject.has(gdProjectStrings.EXTENSION_PROPERTIES)
+                ? propertiesJSONObject.getJSONArray(gdProjectStrings.EXTENSION_PROPERTIES)
+                : JSONArray.NULL_JSONARRAY;
 
         //useDeprecatedZeroAsDefaultZOrder
         //adMobAppId

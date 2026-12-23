@@ -76,7 +76,7 @@ Created By: Travis Berthelot
                     angleIncrement
                     </xsl:if>
                     <xsl:for-each select="directions" >,
-                    new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="timeBetweenFrames * 1000" />)
+                    new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="round(timeBetweenFrames * 1000)" />)
                     </xsl:for-each>
                     )
                         <xsl:if test="contains($lazy, 'true')" >
@@ -117,7 +117,7 @@ Created By: Travis Berthelot
                                         //No instance available - probably should not set instance values here anyways. - probably should not set instance values here anyways.
                                         0, 0
                                     </xsl:if>
-                                    <xsl:for-each select="instances" >
+                                    <xsl:for-each select="instances[name = $name][1]" >
                                         <xsl:if test="name = $name" >
                                             <xsl:if test="contains(name, 'btn_')" >
                                                 //btn_ - found
@@ -174,6 +174,16 @@ Created By: Travis Berthelot
                 <DeadZoneRadius>0.3</DeadZoneRadius>
             </content>
 -->
+            <xsl:if test="$typeValue='ScreenOrientationChecker::ScreenOrientationChecker'">
+                <!-- The parent is an event-only container. Its child objects own the visuals. -->
+                <xsl:variable name="instance" select="(../instances[name=$name] | /game/externalLayouts/instances[name=$name])[1]"/>
+                this.add(this.specialAnimationResources.<xsl:value-of select="$nameInUpperCase"/>_ANIMATION_NAME,
+                        new AnimationInterfaceFactoryInterfaceComposite(new AnimationInterfaceFactoryInterface[]{NullIndexedAnimationFactory.getFactoryInstance()}));
+                this.add(this.specialAnimationResources.<xsl:value-of select="$nameInUpperCase"/>_PROCEDURAL_ANIMATION_NAME,
+                        new BaseAnimationInterfaceFactoryInterfaceComposite(new BasicAnimationInterfaceFactoryInterface[0]));
+                this.addRectangle(this.specialAnimationResources.<xsl:value-of select="$nameInUpperCase"/>_RECTANGLE_NAME,
+                        new Rectangle(pointFactory.createXY(0, 0), <xsl:value-of select="round(sum($instance/width))"/>, <xsl:value-of select="round(sum($instance/height))"/>));
+            </xsl:if>
             <xsl:if test="$typeValue = 'SpriteMultitouchJoystick::SpriteMultitouchJoystick'" >
                 <xsl:variable name="stringValue" select="string" />
             if(true) {
@@ -201,8 +211,8 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$name" />ImageArray[0].getWidth(),
                         <xsl:value-of select="$name" />ImageArray[0].getHeight(),
                         angleIncrement,
-                        AnimationBehaviorFactory.getInstance()
-                        //new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="timeBetweenFrames * 1000" />)
+                        new IndexedAnimationBehaviorFactory(-1, 1000)
+                        //new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="round(timeBetweenFrames * 1000)" />)
                         <xsl:if test="not($platform = 'Array' or $platform = 'HTML')" >, true</xsl:if>
                         )
                         <xsl:if test="contains($lazy, 'true')" >
@@ -219,8 +229,8 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$name" />ImageArray[1].getWidth() / denominator,
                         <xsl:value-of select="$name" />ImageArray[1].getHeight() / denominator,
                         angleIncrement,
-                        AnimationBehaviorFactory.getInstance()
-                        //new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="timeBetweenFrames * 1000" />)
+                        new IndexedAnimationBehaviorFactory(-1, 1000)
+                        //new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="round(timeBetweenFrames * 1000)" />)
                         <xsl:if test="not($platform = 'Array' or $platform = 'HTML')" >, true</xsl:if>
                         ) {
                         
@@ -293,12 +303,10 @@ Created By: Travis Berthelot
                                 <xsl:for-each select=".." >
                                     <xsl:variable name="hasInstance" ><xsl:for-each select="instances" ><xsl:if test="name = $name" >found</xsl:if></xsl:for-each></xsl:variable>
                                     <xsl:if test="not(contains($hasInstance, 'found'))" >
-                                        //No instance available - probably should not set instance values here anyways.
-                                        <xsl:if test="contains($hasOriginPointX, 'found')" >
-                                        <xsl:value-of select="$name" />ImageArray[0].getHeight(), <xsl:value-of select="$name" />ImageArray[0].getHeight()
-                                        </xsl:if>
+                                        // A dynamically created joystick has no initial scene instance.
+                                        <xsl:value-of select="$name" />ImageArray[0].getWidth(), <xsl:value-of select="$name" />ImageArray[0].getHeight()
                                     </xsl:if>
-                                    <xsl:for-each select="instances" >
+                                    <xsl:for-each select="instances[name = $name][1]" >
                                         <xsl:if test="name = $name" >
                                         <xsl:if test="not(preceding-sibling::instances[name = $name])" >
                                             <xsl:if test="contains(name, 'btn_')" >

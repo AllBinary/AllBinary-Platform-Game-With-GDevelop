@@ -26,7 +26,13 @@ Created By: Travis Berthelot
         <xsl:variable name="nodeId" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:variable>
         <xsl:variable name="hasObjectVariable" ><xsl:for-each select="parameters" ><xsl:if test="contains(text(), '.Variable')" >found</xsl:if></xsl:for-each></xsl:variable>
         
-        <xsl:variable name="name" ><xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
+        <xsl:variable name="name">
+            <xsl:choose>
+                <xsl:when test="ancestor::layouts/objectsGroups/name = parameters[1]"><xsl:value-of select="parameters[1]"/></xsl:when>
+            <xsl:when test="starts-with($extensionNameAndExtensionFunction, 'ShakeObject::') and string-length(parameters[1]) &gt; 0"><xsl:value-of select="parameters[1]"/></xsl:when>
+                <xsl:otherwise><xsl:value-of select="parameters[2]"/></xsl:otherwise>
+            </xsl:choose>
+        </xsl:variable>
         <xsl:variable name="fourthParam" ><xsl:for-each select="parameters" ><xsl:if test="position() = 4" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
 
         <xsl:variable name="hasVariable" >
@@ -199,8 +205,8 @@ Created By: Travis Berthelot
                             
                         <xsl:for-each select="parameters" >
                             <xsl:variable name="animationName" ><xsl:value-of select="text()" /></xsl:variable>
-                        <xsl:if test="position() = 1" >if(index <xsl:text disable-output-escaping="yes" >&gt;=</xsl:text> <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="text()" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="text()" />GDGameLayerList.size()) return false;<xsl:text>&#10;</xsl:text></xsl:if>
-                        <xsl:if test="position() = 1" >final GDGameLayer gameLayer = (((GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="text()" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="text()" />GDGameLayerList.get(index)))</xsl:if><xsl:if test="position() = last()" >;</xsl:if>
+                        <xsl:if test="position() = 1 and string-length(.) > 0 or position() = 2 and not(string-length(../parameters[1]))" >if(index <xsl:text disable-output-escaping="yes" >&gt;=</xsl:text> <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="text()" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="text()" />GDGameLayerList.size()) return false;<xsl:text>&#10;</xsl:text></xsl:if>
+                        <xsl:if test="position() = 1 and string-length(.) > 0 or position() = 2 and not(string-length(../parameters[1]))" >final GDGameLayer gameLayer = (((GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="text()" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="text()" />GDGameLayerList.get(index)))</xsl:if><xsl:if test="position() = last()" >;</xsl:if>
                         </xsl:for-each>
                         
                         <xsl:call-template name="extensionMapping" >
@@ -251,7 +257,7 @@ Created By: Travis Berthelot
                             <xsl:with-param name="extensionNameAndExtensionFunction" ><xsl:value-of select="$extensionNameAndExtensionFunction" /></xsl:with-param>
                         </xsl:call-template>
 
-                        return this.<xsl:value-of select="translate(type/value, ':', '_')" />GDNode.processExtensionParams(objectArray, intArray, null, null);
+                        return GDExtensionGDNodes.this.<xsl:value-of select="translate(type/value, ':', '_')" />GDNode.processExtensionParams(objectArray, intArray, longArray, floatArray);
 
                     }
                     </xsl:if>
@@ -264,7 +270,30 @@ Created By: Travis Berthelot
 
                             <xsl:text>&#10;</xsl:text>
                             //extensionMapping - <xsl:value-of select="$extensionNameAndExtensionFunction" />
+                            <xsl:variable name="callee" select="/game/eventsFunctionsExtensions[name=substring-before($extensionNameAndExtensionFunction,'::')]/eventsFunctions[name=substring-after($extensionNameAndExtensionFunction,'::')]"/>
         <xsl:choose>
+                            <xsl:when test="$callee/parameters[1]/type='objectList' and $callee/parameters[2]/type='string' and $callee/parameters[3]/type='expression' and count($callee/parameters)=3 and string-length(parameters[1])=0">
+                            objectArray[1] = <xsl:choose><xsl:when test="string-length($objectOverride) &gt; 0"><xsl:value-of select="$objectOverride"/></xsl:when><xsl:otherwise>gameLayer</xsl:otherwise></xsl:choose>;
+                            objectArray[2] = this.globals.instructions.readText(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[3]"/></xsl:call-template>");
+                            intArray[3] = this.globals.instructions.readNumber(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[4]"/></xsl:call-template>");
+                        </xsl:when>
+                        <xsl:when test="starts-with($extensionNameAndExtensionFunction, 'ShakeObject::') and ancestor::layouts and string-length(parameters[1]) &gt; 0">
+                        objectArray[1] = <xsl:choose><xsl:when test="string-length($objectOverride) &gt; 0"><xsl:value-of select="$objectOverride"/></xsl:when><xsl:otherwise>gameLayer</xsl:otherwise></xsl:choose>;
+                        <xsl:for-each select="parameters[position() &gt; 1]">
+                        objectArray[<xsl:value-of select="position() + 1"/>] = <xsl:choose>
+                            <xsl:when test="number(.)=number(.)">Double.valueOf(<xsl:value-of select="number(.)"/>)</xsl:when>
+                            <xsl:when test=".='yes' or .='oui'">Boolean.TRUE</xsl:when>
+                            <xsl:when test=".='no' or .='non'">Boolean.FALSE</xsl:when>
+                            <xsl:otherwise>"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="."/></xsl:call-template>"</xsl:otherwise>
+                        </xsl:choose>;
+                        </xsl:for-each>
+            </xsl:when>
+            <xsl:when test="$extensionNameAndExtensionFunction = 'SpriteMasking::Mask' and ancestor::layouts[1]/objects/name=parameters[3]">
+                            objectArray[1] = <xsl:choose><xsl:when test="string-length($objectOverride) > 0"><xsl:value-of select="$objectOverride"/></xsl:when><xsl:otherwise>gameLayer</xsl:otherwise></xsl:choose>;
+                            final BasicArrayList maskLayers = this.globals.<xsl:value-of select="parameters[3]"/>GDGameLayerList;
+                            if (maskLayers.size() == 0) { return false; }
+                            objectArray[2] = maskLayers.get(0);
+                            </xsl:when>
                             <xsl:when test="$extensionNameAndExtensionFunction = 'SnapToGrid::SnapObjectToVirtualGrid'" >
                                 <xsl:if test="string-length($objectOverride) > 0" >
                             objectArray[1] = <xsl:value-of select="$objectOverride" />;

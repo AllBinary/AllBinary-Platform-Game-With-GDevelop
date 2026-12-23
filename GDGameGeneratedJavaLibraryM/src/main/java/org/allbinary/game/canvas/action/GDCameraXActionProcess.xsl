@@ -27,23 +27,12 @@ Created By: Travis Berthelot
 
                         //CameraX - action - //forExtension=<xsl:value-of select="$forExtension" />
                         <xsl:if test="not(contains($forExtension, 'found'))" >
+                        private final GDInstruction camera = new GDInstruction(this.globals, this.gameGlobals,
+                            this.gameGlobals.channelSoundArray, <xsl:call-template name="instructionParameters"/>);
+
                         @Override
                         public boolean process() throws Exception {
-
-                            //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
-
-                            final ABToGBUtil abToGBUtil = ABToGBUtil.getInstance();
-                            final AllBinaryGameLayerManager allBinaryGameLayerManager = abToGBUtil.allBinaryGameLayerManager;
-                            final int size = allBinaryGameLayerManager.getSize();
-                            GDGameLayer gameLayer;
-                            for (int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++)
-                            {
-                                gameLayer = (GDGameLayer) allBinaryGameLayerManager.getLayerAt(index);
-                                gameLayer.setPosition(gameLayer.getXP() -<xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each> (int) (<xsl:for-each select="parameters" ><xsl:if test="position() > 2" ><xsl:value-of select="translate(text(), $quote, '')" /></xsl:if> </xsl:for-each>), gameLayer.getYP(), gameLayer.getZP());
-                                gameLayer.updateGDObject(this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
-                            }
-
-                            return true;
+                            return this.camera.moveCamera(true);
                         }
 
                     @Override

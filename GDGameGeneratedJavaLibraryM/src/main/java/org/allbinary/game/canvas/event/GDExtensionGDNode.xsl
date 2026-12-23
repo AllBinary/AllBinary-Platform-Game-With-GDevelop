@@ -23,7 +23,7 @@ Created By: Travis Berthelot
 
                             //extensionGDNode - //name=<xsl:value-of select="name" /> - //version=<xsl:value-of select="version" />
                             //fullName=<xsl:value-of select="fullName" />
-                            //shortDescription=<xsl:value-of select="shortDescription" />
+                            //shortDescription=<xsl:value-of select="normalize-space(shortDescription)" />
                             //author=<xsl:value-of select="author" />
                             //category=<xsl:value-of select="category" />
                             //extensionNamespace=<xsl:value-of select="extensionNamespace" />
@@ -46,7 +46,7 @@ Created By: Travis Berthelot
                     <xsl:for-each select="eventsBasedBehaviors" >
                                 //eventsBasedBehaviors
                     </xsl:for-each>
-                    <xsl:for-each select="eventsBasedObjects" >
+                    <xsl:for-each select="eventsBasedObjects | eventsBasedBehaviors[not(name = ../eventsBasedObjects/name)]" >
                         <xsl:variable name="eventsBasedObjectsName" ><xsl:value-of select="name" /></xsl:variable>
                                 //eventsBasedObjects - //name=<xsl:value-of select="name" />
                                 //fullName=<xsl:value-of select="fullName" />
@@ -90,7 +90,107 @@ Created By: Travis Berthelot
 
     </xsl:template>
 
-    <xsl:template name="eventsFunctionsGDNode" >
+    <xsl:template name="extensionCondition">
+        <xsl:choose>
+            <xsl:when test="type/value = 'BuiltinCommonInstructions::And' or type/value = 'BuiltinCommonInstructions::Or'">
+                <xsl:if test="type/inverted = 'true'">!</xsl:if>(
+                <xsl:for-each select="subInstructions">
+                    <xsl:if test="position() != 1">
+                        <xsl:choose>
+                            <xsl:when test="../type/value = 'BuiltinCommonInstructions::And'"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:when>
+                            <xsl:otherwise> || </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:if>
+                    <xsl:call-template name="extensionCondition"/>
+                </xsl:for-each>)
+            </xsl:when>
+            <xsl:otherwise>frame.condition(<xsl:call-template name="instructionParameters"/>)</xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <xsl:template name="extensionNumericBody">
+        <xsl:for-each select="events[not(disabled = 'true') and not(type = 'BuiltinCommonInstructions::Comment')]">
+            <xsl:variable name="id" select="number(substring(generate-id(), 2) - 65536)"/>
+            <xsl:if test="type = 'BuiltinCommonInstructions::ForEachChildVariable'">
+                for (final String child<xsl:value-of select="$id"/> : frame.childKeys("<xsl:value-of select="iterableVariableName"/>")) {
+                    frame.bindChild("<xsl:value-of select="iterableVariableName"/>", child<xsl:value-of select="$id"/>, "<xsl:value-of select="keyIteratorVariableName"/>", "<xsl:value-of select="valueIteratorVariableName"/>");
+            </xsl:if>
+            <xsl:if test="type = 'BuiltinCommonInstructions::Repeat'">
+                final int total<xsl:value-of select="$id"/> = frame.repetitions("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="repeatExpression"/></xsl:call-template>");
+                for (int step<xsl:value-of select="$id"/> = 0; step<xsl:value-of select="$id"/> <xsl:text disable-output-escaping="yes">&lt;</xsl:text> total<xsl:value-of select="$id"/>; step<xsl:value-of select="$id"/>++) {
+            </xsl:if>
+            <xsl:if test="type = 'BuiltinCommonInstructions::While'">
+                while (frame.canContinue()<xsl:for-each select="whileConditions"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text><xsl:call-template name="extensionCondition"/></xsl:for-each>) {
+            </xsl:if>
+            <xsl:if test="type = 'BuiltinCommonInstructions::ForEach'">
+                for (final GDGameLayer selected<xsl:value-of select="$id"/> : frame.snapshot("<xsl:value-of select="object"/>")) {
+                    frame.select("<xsl:value-of select="object"/>", selected<xsl:value-of select="$id"/>);
+            </xsl:if>
+            <xsl:for-each select="conditions">
+                if (<xsl:call-template name="extensionCondition"/>) {
+            </xsl:for-each>
+            <xsl:for-each select="actions">
+                <xsl:choose>
+                    <xsl:when test="type/value = 'SetReturnNumber'">frame.setResult(</xsl:when>
+                    <xsl:when test="type/value = 'ModVarScene'">frame.assign(</xsl:when>
+                    <xsl:otherwise>frame.action(<xsl:call-template name="instructionParameters"/></xsl:otherwise>
+                </xsl:choose>
+                <xsl:for-each select="parameters[../type/value = 'SetReturnNumber' or ../type/value = 'ModVarScene']">
+                    <xsl:if test="position() != 1">, </xsl:if>
+                    <xsl:text>"</xsl:text><xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(., '&#13;&#10;', '  ')"/></xsl:call-template><xsl:text>"</xsl:text>
+                </xsl:for-each>);
+            </xsl:for-each>
+            <xsl:call-template name="extensionNumericBody"/>
+            <xsl:for-each select="conditions">}</xsl:for-each>
+            <xsl:if test="type = 'BuiltinCommonInstructions::ForEachChildVariable' or type = 'BuiltinCommonInstructions::ForEach' or type = 'BuiltinCommonInstructions::Repeat' or type = 'BuiltinCommonInstructions::While'">}</xsl:if>
+        </xsl:for-each>
+    </xsl:template>
+
+    <xsl:template name="extensionUsesNumericBody">
+        <xsl:variable name="argumentBoolean" select=".//conditions[type/value='CompareArgumentAsString'] and not(.//actions[not(type/value='SetObjectVariableAsBoolean')])"/>
+        <xsl:variable name="layerArguments" select="parameters[type='layer'] and .//actions[type/value='SetCameraX' or type/value='SetCameraY']"/>
+        <xsl:if test="not(.//actions[type/value='Wait']) and ($argumentBoolean or $layerArguments or .//actions/parameters[contains(., 'GetArgumentAsString(')] or ../eventsFunctions[.//events[type='BuiltinCommonInstructions::ForEachChildVariable']] or ../sceneVariables[name='Layers' and type='structure'] or .//conditions[parameters[contains(., 'ArrayTools::this.gdUtil.IndexOf(')]] or ../sceneVariables[type='structure' and name='Inventories'] or .//actions[type/value = 'SetReturnString'] or ../eventsBasedBehaviors or ../eventsFunctions[.//events[type = 'BuiltinCommonInstructions::ForEach' or type = 'BuiltinCommonInstructions::While']] or ../self::eventsBasedBehaviors or ../self::eventsBasedObjects[eventsFunctions/functionType = 'ActionWithOperator' or eventsFunctions//conditions[contains(type/value,'::SwitchFSM::')]] or
+            (.//actions[type/value = 'SetReturnNumber'] and
+            not(.//actions[not(type/value = 'SetReturnNumber' or type/value = 'ModVarScene')]) and
+            not(.//conditions[not(type/value = 'Width' or type/value = 'Height' or type/value = 'Angle' or type/value = 'VarScene')]) and
+            not(.//events[not(type = 'BuiltinCommonInstructions::Standard' or type = 'BuiltinCommonInstructions::ForEach' or type = 'BuiltinCommonInstructions::Group' or type = 'BuiltinCommonInstructions::Comment')] )))">yes</xsl:if>
+    </xsl:template>
+
+    <xsl:template name="eventsFunctionsGDNode">
+        <xsl:param name="extensionName"/>
+        <xsl:variable name="numeric"><xsl:call-template name="extensionUsesNumericBody"/></xsl:variable>
+        <xsl:choose>
+            <xsl:when test="$numeric = 'yes'">
+                <xsl:text>&#10;</xsl:text><xsl:value-of select="$extensionName"/>__<xsl:value-of select="name"/>GDNode =
+                    new GDExtensionExpression(-<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>, this.gameGlobals, this, new String[] {""<xsl:for-each select="parameters">, "<xsl:value-of select="name"/>"</xsl:for-each><xsl:if test="functionType = 'ActionWithOperator'">, "Value"</xsl:if>}) {
+                        @Override
+                        protected void evaluate(final Frame frame) throws Exception {
+                            <xsl:if test="parent::eventsFunctionsExtensions">
+                                frame.extension = "<xsl:value-of select="$extensionName"/>";
+                            </xsl:if>
+                            <xsl:if test="events/inlineCode[contains(.,'noiseManager.getGenerator(name).frequency = eventsFunctionContext.getArgument')]">
+                                frame.setNoiseFrequency();
+                            </xsl:if>
+                            <xsl:if test="events/inlineCode[contains(.,'eventsFunctionContext.returnValue = ') and contains(.,'noiseManager.getGenerator(name).frequency;')]">
+                                frame.readNoiseFrequency();
+                            </xsl:if>
+                            <xsl:if test="parent::eventsBasedBehaviors">
+                            frame.extension = "<xsl:value-of select="../../name"/>";
+                            <xsl:for-each select="../propertyDescriptors">
+                            frame.defaultValue("<xsl:value-of select="name"/>", "<xsl:value-of select="type"/>", "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value, '&#13;&#10;', '  ')"/></xsl:call-template>");
+                            </xsl:for-each>
+                            </xsl:if>
+                            <xsl:call-template name="extensionNumericBody"/>
+                        }
+                    };
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:call-template name="extensionEventNodes"><xsl:with-param name="extensionName" select="$extensionName"/></xsl:call-template>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <xsl:template name="extensionEventNodes" >
         <xsl:param name="extensionName" />        
 
         <xsl:variable name="quote" >"</xsl:variable>
@@ -111,6 +211,7 @@ Created By: Travis Berthelot
                                 //private final String EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> = "Event - nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> position=<xsl:value-of select="position()" /> totalRecursions=-1 type=<xsl:value-of select="type" /> disable=<xsl:value-of select="disabled" />";
                                 <xsl:text>&#10;</xsl:text>
 
+                                private final GDUtil gdUtil = GDUtil.getInstance();
                                 private final Object[] mappedObjectArray = new Object[<xsl:value-of select="count(../parameters) + 1" />];
                                 private final int[] mappedIntArray = new int[<xsl:value-of select="count(../parameters) + 1" />];
                                 private final long[] mappedLongArray = new long[<xsl:value-of select="count(../parameters) + 1" />];
@@ -133,6 +234,9 @@ Created By: Travis Berthelot
                             //description=<xsl:value-of select="description" />
                             //type=<xsl:value-of select="type" />
                         <xsl:choose>
+                            <xsl:when test="type = 'objectList' and preceding-sibling::parameters[type='objectList']/name = name">
+                                <!-- Repeated object slots remain available to positional callers. -->
+                            </xsl:when>
                             <xsl:when test="type = 'objectList'" >
                         final GDGameLayer <xsl:value-of select="name" />GameLayer = (GDGameLayer) objectArray[<xsl:value-of select="position()" />];
                         final GDObject <xsl:value-of select="name" /> = <xsl:value-of select="name" />GameLayer.gdObject;
@@ -148,13 +252,18 @@ Created By: Travis Berthelot
 
                     <xsl:for-each select="conditions" >
                         
-                        <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
+                        <xsl:choose>
+                    <xsl:when test="type/value = 'CompareArgumentAsNumber'">
+                        if (NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />.processExtensionParams(objectArray, intArray, longArray, floatArray)) {
+                    </xsl:when>
+                    <xsl:otherwise>
+                <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
                         <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
                         //Condition (Displayed 2 times) nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="type/value" /> parameters=<xsl:value-of select="$parametersAsString" />
                         
                 <xsl:for-each select="parameters" >
                     <xsl:variable name="param" ><xsl:value-of select="text()" /></xsl:variable>
-                    <xsl:variable name="type" ><xsl:for-each select="../../../parameters" ><xsl:if test="contains($param, name)" ><xsl:value-of select="type" /></xsl:if></xsl:for-each></xsl:variable>
+                    <xsl:variable name="type" ><xsl:for-each select="../../../parameters" ><xsl:if test="($param = name and type='objectList') or (type != 'objectList' and contains($param, name))" ><xsl:value-of select="type" /></xsl:if></xsl:for-each></xsl:variable>
                         //conditions - //parameters - //type=<xsl:value-of select="$type" />
                         <xsl:choose>
                             <xsl:when test="../type/value = 'BuiltinCommonInstructions::CompareNumbers'" >
@@ -173,21 +282,37 @@ Created By: Travis Berthelot
                 </xsl:for-each>
                         
                         //Condition nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="type/value" /> inverted=<xsl:value-of select="type/inverted" /> parameters=<xsl:value-of select="$parametersAsString" />
-                        if(NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />.process(mappedObjectArray, mappedIntArray, mappedLongArray, mappedFloatArray)) {
+                        if(NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />.processExtensionParams(mappedObjectArray, mappedIntArray, mappedLongArray, mappedFloatArray)) {
+                    </xsl:otherwise>
+                </xsl:choose>
                     </xsl:for-each>
 
                         //actions
                         <xsl:for-each select="actions" >
                             
+                <xsl:choose>
+                    <xsl:when test="type/value = 'Wait' and number(parameters[1]) = number(parameters[1])">
+                        GDSceneGlobals.current().instructions.afterSeconds(<xsl:value-of select="number(parameters[1])"/>, new Runnable() {
+                            @Override
+                            public void run() {
+                    </xsl:when>
+                    <xsl:when test="type/value = 'CopyArgumentToVariable2' or type/value = 'BuiltinAsync::ResolveAsyncEventsFunction'">
+                        NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />.processExtensionParams(objectArray, intArray, longArray, floatArray);
+                    </xsl:when>
+                    <xsl:otherwise>
                 <xsl:for-each select="parameters" >
                     <xsl:variable name="param" ><xsl:value-of select="translate(text(), $quote, '')" /></xsl:variable>
-                    <xsl:variable name="type" ><xsl:for-each select="../../../parameters" ><xsl:if test="contains($param, name)" ><xsl:value-of select="type" /></xsl:if></xsl:for-each></xsl:variable>
+                    <xsl:variable name="type" ><xsl:for-each select="../../../parameters" ><xsl:if test="($param = name and type='objectList') or (type != 'objectList' and contains($param, name))" ><xsl:value-of select="type" /></xsl:if></xsl:for-each></xsl:variable>
                         <xsl:choose>
                             <xsl:when test="$type = 'objectList'" >
                             mappedObjectArray[<xsl:value-of select="position()" />] = <xsl:value-of select="$param" />GameLayer;
                             </xsl:when>
                             <xsl:when test="contains($type, 'expression')" >
-                            mappedIntArray[<xsl:value-of select="position()" />] = <xsl:value-of select="$param" />;
+                            mappedIntArray[<xsl:value-of select="position()" />] = <xsl:choose>
+                                <xsl:when test="starts-with($param, 'this.gdUtil.MouseX(') and contains($param, 'GetArgumentAsString(')">GDUtil.getInstance().MouseX()</xsl:when>
+                                <xsl:when test="starts-with($param, 'this.gdUtil.MouseY(') and contains($param, 'GetArgumentAsString(')">GDUtil.getInstance().MouseY()</xsl:when>
+                                <xsl:otherwise><xsl:value-of select="$param"/></xsl:otherwise>
+                            </xsl:choose>;
                             </xsl:when>
                             <xsl:otherwise>
                             //Otherwise - actions - parameters - //type=<xsl:value-of select="$type" />
@@ -199,7 +324,9 @@ Created By: Travis Berthelot
                             <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
                             //Action - GDNode - nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="type/value" /> inverted=<xsl:value-of select="type/inverted" /> parameters=<xsl:value-of select="$parametersAsString" />
                             //this.logUtil.put(new StringMaker().append(mappedIntArray[3]).append(CommonSeps.getInstance().COMMA).append(mappedIntArray[5]).toString(), this, this.commonStrings.PROCESS);
-                            NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />.process(mappedObjectArray, mappedIntArray, mappedLongArray, mappedFloatArray);
+                            NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />.processExtensionParams(mappedObjectArray, mappedIntArray, mappedLongArray, mappedFloatArray);
+                    </xsl:otherwise>
+                </xsl:choose>
                         </xsl:for-each>
                         
                         //events
@@ -207,13 +334,17 @@ Created By: Travis Berthelot
 
                 <xsl:for-each select="parameters" >
                     <xsl:variable name="param" ><xsl:value-of select="text()" /></xsl:variable>
-                    <xsl:variable name="type" ><xsl:for-each select="../../../parameters" ><xsl:if test="contains($param, name)" ><xsl:value-of select="type" /></xsl:if></xsl:for-each></xsl:variable>
+                    <xsl:variable name="type" ><xsl:for-each select="../../../parameters" ><xsl:if test="($param = name and type='objectList') or (type != 'objectList' and contains($param, name))" ><xsl:value-of select="type" /></xsl:if></xsl:for-each></xsl:variable>
                         <xsl:choose>
                             <xsl:when test="$type = 'objectList'" >
                             mappedObjectArray[<xsl:value-of select="position()" />] = <xsl:value-of select="$param" />GameLayer;
                             </xsl:when>
                             <xsl:when test="contains($type, 'expression')" >
-                            mappedIntArray[<xsl:value-of select="position()" />] = <xsl:value-of select="$param" />;
+                            mappedIntArray[<xsl:value-of select="position()" />] = <xsl:choose>
+                                <xsl:when test="starts-with($param, 'this.gdUtil.MouseX(') and contains($param, 'GetArgumentAsString(')">GDUtil.getInstance().MouseX()</xsl:when>
+                                <xsl:when test="starts-with($param, 'this.gdUtil.MouseY(') and contains($param, 'GetArgumentAsString(')">GDUtil.getInstance().MouseY()</xsl:when>
+                                <xsl:otherwise><xsl:value-of select="$param"/></xsl:otherwise>
+                            </xsl:choose>;
                             </xsl:when>
                             <xsl:otherwise>
                             //Otherwise - childevents - parameters - //type=<xsl:value-of select="$type" />
@@ -225,10 +356,14 @@ Created By: Travis Berthelot
                             <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
                             <xsl:if test="type != 'BuiltinCommonInstructions::Comment' and type != 'BuiltinCommonInstructions::Link'" >
                             //Event nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> position=<xsl:value-of select="position()" /> type=<xsl:value-of select="type" /> <xsl:if test="object" > object=<xsl:value-of select="object" /></xsl:if> <xsl:if test="target" > target=<xsl:value-of select="target" /></xsl:if> disable=<xsl:value-of select="disabled" />
-                            NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />.process(mappedObjectArray, mappedIntArray, mappedLongArray, mappedFloatArray);
+                            NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />.processExtensionParams(mappedObjectArray, mappedIntArray, mappedLongArray, mappedFloatArray);
                             </xsl:if>
                         </xsl:for-each>
                     
+                    <xsl:for-each select="actions[type/value = 'Wait' and number(parameters[1]) = number(parameters[1])]">
+                            }
+                        });
+                    </xsl:for-each>
                     <xsl:for-each select="conditions" >
                         }
                     </xsl:for-each>

@@ -39,7 +39,7 @@ public class GDConditionWithGroupActions
         stringBuilder.appendint(size);
         stringBuilder.append(CommonSeps.getInstance().SPACE);
         for (int index = 0; index < size; index++) {
-            stringBuilder.append(this.groupWithActionsList.get(index).ToString());
+            stringBuilder.append(JavaText.toString(this.groupWithActionsList.get(index)));
         }
     }
 

@@ -112,10 +112,10 @@ public class GDCustomMaskCollidableBehavior extends CollidableBaseBehavior
 //        }
         
         final GDGameGlobals gameGlobals = GDGameGlobals.getInstance();
-        //if(((GDCustomGameLayer) ownerLayer).gdObject.type == this.gameGlobals.TILEMAP__COLLISIONMASK) {
+        //if(((GDCustomGameLayer) ownerLayer).gdObject.type == gameGlobals.TILEMAP__COLLISIONMASK) {
         final GDCustomGameLayer customGameLayer = ((GDCustomGameLayer) collisionLayer);
         <xsl:if test="contains($hasLayoutWithTileMapAndIsTopView, 'found')" >
-        if(customGameLayer.gdObject.type == this.gameGlobals.TILEMAP__COLLISIONMASK) {
+        if(customGameLayer.gdObject.type == gameGlobals.TILEMAP__COLLISIONMASK) {
             
             return this.isCollision3(ownerLayer, customGameLayer);
         } else {
@@ -165,7 +165,7 @@ public class GDCustomMaskCollidableBehavior extends CollidableBaseBehavior
         
         try {
             
-            if(collisionMaskCustomGameLayer.allBinaryGameLayerManagerP == AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER) {
+            if(collisionMaskCustomGameLayer.allBinaryGameLayerManagerP == AllBinaryGameLayerManager.getNullInstance()) {
                 this.logUtil.putF(new StringMaker().append("LayerManager was null: ").append(stringUtil.toString(collisionMaskCustomGameLayer.allBinaryGameLayerManagerP)).toString(), this, "move");
                 return false;
             }
@@ -182,7 +182,7 @@ public class GDCustomMaskCollidableBehavior extends CollidableBaseBehavior
                 final GDCustomGameLayer customGameLayer = ((GDCustomGameLayer) ownerLayer);
                 final GDObject gdObject = collisionMaskCustomGameLayer.gdObject;
                 final GeographicMapCellPosition geographicMapCellPosition = customGameLayer.topViewGameBehavior.getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(
-                    geographicMapInterfaceArray, geographicMapCellTypeArray, customGameLayer.getVelocityProperties(), customGameLayer, gdObject.x, gdObject.y);
+                    geographicMapInterfaceArray, geographicMapCellTypeArray, customGameLayer.getVelocityProperties(), customGameLayer, gdObject.X(), gdObject.Y());
 
 //                if(this.tsUtil.compareTo(customGameLayer.gdObject.name, B) == 0) {
 //                    if(lastGeographicMapCellPosition != geographicMapCellPosition) {
@@ -193,18 +193,18 @@ public class GDCustomMaskCollidableBehavior extends CollidableBaseBehavior
 
                 if(geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
                     //final GDGameGlobals gameGlobals = GDGameGlobals.getInstance();
-                    //this.logUtil.put(this.gameGlobals.TILEMAP__COLLISIONMASK, this, this.commonStrings.PROCESS);
+                    //this.logUtil.put(gameGlobals.TILEMAP__COLLISIONMASK, this, this.commonStrings.PROCESS);
                     //this.logUtil.put(gdObject.toShortString(), this, this.commonStrings.PROCESS);
                     return true;
                 }
                 
             } else {
-                this.logUtil.put(this.this.commonStrings.EXCEPTION, this, this.this.commonStrings.PROCESS, new Exception());
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, new Exception());
                 return true;
             }
             
         } catch(Exception e) {
-            this.logUtil.put(this.this.commonStrings.EXCEPTION, this, this.this.commonStrings.PROCESS, e);
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
         }
         
         return false;

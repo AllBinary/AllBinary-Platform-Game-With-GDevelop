@@ -136,8 +136,14 @@ Created By: Travis Berthelot
                             final int initialSize2 = gdGameLayerList2.size();
                             gameLayer2 = (GDGameLayer) gdGameLayerList2.get(index2);
                             
-                        <xsl:if test="contains($param3, '.') and not(contains($gdObjectName, 'Variable('))" >
-                            GDObject <xsl:value-of select="$gdObjectName" /> = gameLayer.gdObject;
+                        <xsl:if test="contains($param3, concat($param1, '.'))">
+                            final GDObject <xsl:value-of select="$param1" /> = gameLayer.gdObject;
+                        </xsl:if>
+                        <xsl:if test="$param2 != $param1 and contains($param3, concat($param2, '.'))">
+                            final GDObject <xsl:value-of select="$param2" /> = gameLayer2.gdObject;
+                        </xsl:if>
+                        <xsl:if test="$gdObjectName != $param1 and $gdObjectName != $param2 and (key('objectsByName', string($gdObjectName)) or key('objectsGroupsByName', string($gdObjectName)))">
+                            final GDObject <xsl:value-of select="$gdObjectName" /> = gameLayer.gdObject;
                         </xsl:if>
                             
                             if(<xsl:if test="$inverted = 'true'" >!</xsl:if>(this.layerDistanceUtil.getDistance(gameLayer, gameLayer2) <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> <xsl:value-of select="$param3" />)) {

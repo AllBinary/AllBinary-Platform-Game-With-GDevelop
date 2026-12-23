@@ -80,6 +80,13 @@ Created By: Travis Berthelot
                         
                         //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
                         
+                        <xsl:if test="../conditions[type/value='MouseButtonReleased'] and ../conditions[type/value='NbObjet' and parameters[1]=$name] and not(../conditions[not(type/value='NbObjet' or type/value='MouseButtonReleased' or type/value='BuiltinCommonInstructions::Once')])">
+                        // A count condition does not populate the pending removal list.
+                        final BasicArrayList candidates = <xsl:call-template name="globals"><xsl:with-param name="name" select="$name"/></xsl:call-template>.<xsl:value-of select="$name"/>GDGameLayerList;
+                        for (int index = candidates.size() - 1; index != -1; index--) {
+                            this.processIndex(index);
+                        }
+                        </xsl:if>
                         return this.process();
                     }
 
@@ -111,9 +118,32 @@ Created By: Travis Berthelot
                             </xsl:if>                        
                         </xsl:variable>
 
+                        <xsl:variable name="deleteObject" select="(ancestor::layouts[1]/objects[name=$name] | /game/objects[name=$name])[1]"/>
+                        <xsl:if test="$deleteObject">
+                        @Override
+                        public boolean processIndex(final int index) throws Exception {
+                            super.processIndexStats(index);
+                            final BasicArrayList candidates = <xsl:call-template name="globals"><xsl:with-param name="name" select="$name"/></xsl:call-template>.<xsl:value-of select="$name"/>GDGameLayerList;
+                            if (index <xsl:text disable-output-escaping="yes">&lt;</xsl:text> 0 || index <xsl:text disable-output-escaping="yes">&gt;=</xsl:text> candidates.size()) { return false; }
+                            final GDGameLayer selected = (GDGameLayer) candidates.get(index);
+                            if (!selected.isDestroyed()) { selected.setDestroyed(true); }
+                            return true;
+                        }
+                        </xsl:if>
+
                         @Override      
                         public boolean processGD(final GDGameLayer[] gameLayerArray) throws Exception {
                             super.processGDStats(gameLayerArray);
+                            <xsl:if test="$deleteObject and ../conditions[type/value='AnimationEnded2' and parameters[1]=$name]">
+                            <xsl:variable name="slot" select="count($deleteObject/preceding::objects) + count($deleteObject/preceding::objectsGroups)"/>
+                            if (gameLayerArray.length <xsl:text disable-output-escaping="yes">&gt;</xsl:text> <xsl:value-of select="$slot"/>) {
+                                final GDGameLayer picked = gameLayerArray[<xsl:value-of select="$slot"/>];
+                                if (picked != null <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> "<xsl:value-of select="$name"/>".equals(picked.gdObject.name)) {
+                                    if (!picked.isDestroyed()) { picked.setDestroyed(true); }
+                                    return true;
+                                }
+                            }
+                            </xsl:if>
                             try {
                      
                                 <xsl:call-template name="siblingOrParentOrList" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param></xsl:call-template>

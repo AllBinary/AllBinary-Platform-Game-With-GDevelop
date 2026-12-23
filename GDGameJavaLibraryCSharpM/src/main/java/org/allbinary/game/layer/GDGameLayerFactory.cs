@@ -64,8 +64,8 @@ public class GDGameLayerFactory
     // throws Exception
     public virtual GDGameLayer create(int layoutIndex, string name, GDObject gdObject, float scaleX, float scaleY, GDConditionWithGroupActions collidableBehavior)
     {
-        if (!name.StartsWith(gdObject.name)) {
-            string animationName = (this.animationInterfaceFactoryInterfaceArray.Length > 0 ? this.animationInterfaceFactoryInterfaceArray[0].ToString() : "empty");
+        if (!name.startsWith(gdObject.name)) {
+            string animationName = (this.animationInterfaceFactoryInterfaceArray.Length > 0 ? JavaText.toString(this.animationInterfaceFactoryInterfaceArray[0]) : "empty");
             this.logUtil.put(new StringMaker().append(name).append(" GDObject name: ").append(gdObject.name).append(" animationInterfaceFactoryInterfaceArray size: ").appendint(this.animationInterfaceFactoryInterfaceArray.Length).append(" animationInterfaceFactoryInterfaceArray[0]: ").append(animationName).ToString(), this, "create", new Exception());
         }
         Rectangle rectangle = new Rectangle(PointFactory.getInstance().ZERO_ZERO, ((int) (this.layerInfo.getWidth() * scaleX)), ((int) (this.layerInfo.getHeight() * scaleY)));

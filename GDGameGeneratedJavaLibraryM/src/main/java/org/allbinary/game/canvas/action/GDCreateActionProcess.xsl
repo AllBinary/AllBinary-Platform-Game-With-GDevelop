@@ -397,7 +397,12 @@ Created By: Travis Berthelot
                                 </xsl:if>
                                 </xsl:variable>                                
                                 <xsl:if test="not(contains($param, 'SceneInstancesCount('))" >
-                                    <xsl:value-of select="$param" />,
+                                    <xsl:choose>
+                                        <xsl:when test="(position()=3 or position()=4) and (not(contains(., '&quot;')) or contains(., '.PointX(') or contains(., '.PointY('))">
+                                            <xsl:call-template name="createCoordinate"><xsl:with-param name="expression" select="string($param)"/></xsl:call-template>
+                                        </xsl:when>
+                                        <xsl:otherwise><xsl:value-of select="$param"/></xsl:otherwise>
+                                    </xsl:choose>,
                                 </xsl:if>
                                 <xsl:if test="contains($param, 'SceneInstancesCount(')" >
                                     <xsl:variable name="objectName" >
@@ -413,23 +418,16 @@ Created By: Travis Berthelot
                         <xsl:if test="position() = last()" >
                             //last=<xsl:value-of select="text()" /> (Base Layer is emtpy)
                             <xsl:variable name="doubleQuote" >""</xsl:variable>
-                            <xsl:if test="contains(text(), 'Below')" >
-                    5
-                            </xsl:if>
-                            <xsl:if test="not(text()) or text() = $doubleQuote or contains(text(), 'Base Layer')" >
-                    6
-                            </xsl:if>
-                            <xsl:if test="contains(text(), 'Above')" >
-                    7
-                            </xsl:if>
-                            <xsl:if test="contains(text(), 'Overlay') or contains(text(), 'gui')" >
-                    Integer.MAX_VALUE - 1
-                            </xsl:if>
-                            <xsl:if test="contains(text(), 'Top')" >
-                    Integer.MAX_VALUE
-                            </xsl:if>
+                            <xsl:choose>
+                                <xsl:when test="contains(., 'Below')">5</xsl:when>
+                                <xsl:when test="contains(., 'Above')">7</xsl:when>
+                                <xsl:when test="contains(., 'Overlay') or contains(., 'gui')">Integer.MAX_VALUE - 1</xsl:when>
+                                <xsl:when test="contains(., 'Top')">Integer.MAX_VALUE</xsl:when>
+                                <xsl:otherwise>6</xsl:otherwise>
+                            </xsl:choose>
                         </xsl:if>
                     </xsl:for-each>);
+                    <xsl:value-of select="$name"/>.gdLayerName = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(parameters[5], '&quot;&#13;&#10;', '')"/></xsl:call-template>";
                     
                     <xsl:if test="not(contains($objectsAsString, $spriteName) or contains($objectsGroupsAsString, $name))" >
                         //this.logUtil.putF("GDObject:<xsl:value-of select="$name" /> != <xsl:value-of select="$spriteName" />", this, this.commonStrings.PROCESS);

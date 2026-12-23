@@ -31,13 +31,14 @@ Created By: Travis Berthelot
             <xsl:otherwise>
         <xsl:for-each select="objectsGroups" >
             //<xsl:value-of select="name" />
+            public BasicArrayList <xsl:value-of select="name" />ImageArrayList = new BasicArrayListD();
 
             <xsl:variable name="isTextObject" ><xsl:for-each select="objects" ><xsl:variable name="name" ><xsl:value-of select="name" /></xsl:variable><xsl:for-each select="//objects" ><xsl:if test="name = $name" ><xsl:if test="type = 'TextObject::Text'" >found</xsl:if></xsl:if></xsl:for-each></xsl:for-each></xsl:variable>
             <xsl:variable name="isTextInput" ><xsl:for-each select="objects" ><xsl:variable name="name" ><xsl:value-of select="name" /></xsl:variable><xsl:for-each select="//objects" ><xsl:if test="name = $name" ><xsl:if test="type = 'TextInput::TextInputObject'" >found</xsl:if></xsl:if></xsl:for-each></xsl:for-each></xsl:variable>
             <xsl:variable name="isPrimitiveDrawingDrawer" ><xsl:for-each select="objects" ><xsl:variable name="name" ><xsl:value-of select="name" /></xsl:variable><xsl:for-each select="//objects" ><xsl:if test="name = $name" ><xsl:if test="type = 'PrimitiveDrawing::Drawer'" >found</xsl:if></xsl:if></xsl:for-each></xsl:for-each></xsl:variable>
             
             <xsl:if test="not(contains($isTextObject, 'found') or contains($isTextInput, 'found') or contains($isPrimitiveDrawingDrawer, 'found'))" >
-            public BasicArrayList <xsl:value-of select="name" />ImageArrayList = new BasicArrayListD();
+
 
             <!-- Groups are not allowed in exclusion list currently -->
             <xsl:if test="$useExclusionList != 'true'" >
@@ -109,7 +110,7 @@ Created By: Travis Berthelot
                 private Image[] <xsl:value-of select="$name" /><xsl:value-of select="name" />ImageArray;
                 </xsl:for-each>
                     -->
-                <xsl:if test="type = 'Sprite'" >
+                <xsl:if test="type = 'Sprite' or type = 'ParticleSystem::ParticleEmitter'" >
                 public final String[] <xsl:value-of select="$name" />ResourceArray;
                 </xsl:if>
 
@@ -494,9 +495,14 @@ Created By: Travis Berthelot
                 </xsl:for-each>
                 </xsl:if>
 
+                <!-- A line or point emitter has no sprite to cache or measure. -->
+                <xsl:variable name="texturelessEmitter" select="type = 'ParticleSystem::ParticleEmitter' and not(animations/directions/sprites/image) and not(texture[string-length(.) &gt; 0])"/>
+                <xsl:if test="$texturelessEmitter">
+                this.<xsl:value-of select="$name"/>ImageArray = new Image[0];
+                </xsl:if>
                 //this.validateSprites(animationInterfaceFactoryInterfaceFactory.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_IMAGE_ARRAY_NAME, <xsl:value-of select="name" />ResourceArray, <xsl:value-of select="name" />ImageArray);
                 hashTable.put(this.animationInterfaceFactoryInterfaceFactory.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_IMAGE_ARRAY_NAME, this.<xsl:value-of select="name" />ImageArray);
-                this.<xsl:value-of select="$name" />Rectangle = new Rectangle(pointFactory.ZERO_ZERO, this.<xsl:value-of select="name" />ImageArray[0].getWidth(), this.<xsl:value-of select="name" />ImageArray[0].getHeight());
+                <xsl:choose><xsl:when test="$texturelessEmitter">this.<xsl:value-of select="$name"/>Rectangle = new Rectangle(pointFactory.ZERO_ZERO, 0, 0);</xsl:when><xsl:otherwise>this.<xsl:value-of select="$name" />Rectangle = new Rectangle(pointFactory.ZERO_ZERO, this.<xsl:value-of select="name" />ImageArray[0].getWidth(), this.<xsl:value-of select="name" />ImageArray[0].getHeight());</xsl:otherwise></xsl:choose>
 
             </xsl:if>
 
@@ -505,7 +511,7 @@ Created By: Travis Berthelot
             </xsl:if>
 
             <xsl:if test="type = 'TextInput::TextInputObject'" >                
-                final int <xsl:value-of select="name" />TextInputAnimationSize = GDConfig.getInstance().getFontScale(<xsl:value-of select="content/fontSize" />);
+                final int <xsl:value-of select="name" />TextInputAnimationSize = (int) GDConfig.getInstance().getFontScale(<xsl:value-of select="content/fontSize" />);
                 this.<xsl:value-of select="$name" />Rectangle = new Rectangle(pointFactory.ZERO_ZERO, <xsl:value-of select="name" />TextInputAnimationSize * (12 - 1), <xsl:value-of select="name" />TextInputAnimationSize);
             </xsl:if>
 

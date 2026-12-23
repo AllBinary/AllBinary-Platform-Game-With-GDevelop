@@ -126,7 +126,7 @@ public class GDGameMotionGestureListener : MotionGestureEventListener
                 draggableGameLayer.isDropped = true;
             }
             this.gameLayerDraggedList.clear();
-        } catch (Exception e) {
+        } catch (Exception e) when (e.isException()) {
             StringMaker stringBuffer = new StringMaker();
             stringBuffer.append(this.commonStrings.EXCEPTION_LABEL);
             stringBuffer.append(StringUtil.getInstance().toString(ev.getMotionGesture()));
@@ -143,7 +143,7 @@ public class GDGameMotionGestureListener : MotionGestureEventListener
             } else if (motionGestureInput == TouchMotionGestureFactory.getInstance().RELEASED) {
                 this.released(ev);
             }
-        } catch (Exception e) {
+        } catch (Exception e) when (e.isException()) {
             StringMaker stringBuffer = new StringMaker();
             stringBuffer.append(this.commonStrings.EXCEPTION_LABEL);
             stringBuffer.append(StringUtil.getInstance().toString(ev.getMotionGesture()));

@@ -49,18 +49,18 @@ public class GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory : BaseRes
             return;
         }
         int portion = 120;
-        string loadingString = this.ToString() + " Loading: ";
+        string loadingString = JavaText.of(this.ToString()) + " Loading: ";
         int index = 0;
         ProgressCanvas progressCanvas = ProgressCanvasFactory.getInstance();
-        progressCanvas.addNormalPortion(portion, loadingString + index++);
+        progressCanvas.addNormalPortion(portion, JavaText.of(loadingString) + index++);
         this.addRectangles();
-        progressCanvas.addNormalPortion(portion, loadingString + index++);
+        progressCanvas.addNormalPortion(portion, JavaText.of(loadingString) + index++);
         base.init(level);
     }
 
     public override bool isLoadingLevel(int level)
     {
-        if (level > 0 && level < int.MaxValue - 100) {
+        if (level > 0 && level < unchecked(int.MaxValue - 100)) {
             return true;
         } else {
             return base.isLoadingLevel(level);

@@ -29,8 +29,11 @@ Created By: Travis Berthelot
             <xsl:variable name="type" ><xsl:value-of select="type" /></xsl:variable>
             <xsl:for-each select="/game/layouts" >
                 <xsl:if test="$layoutName = name" >
+                    <xsl:if test="not(objects[name = $name]) and not(instances[name = $name]) and /game/externalLayouts[associatedLayout = $layoutName]/instances[name = $name]">
+            this.globals.<xsl:value-of select="$name"/>GDInstanceGDGameLayerList.clear();
+                    </xsl:if>
                     <xsl:for-each select="instances" >
-                        <xsl:if test="name = $name" >
+                        <xsl:if test="name = $name and not(../objects[name = $name])" >
                         <xsl:variable name="nodeId" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:variable>
                         <xsl:variable name="hasPriorInstanceWithSameName" ><xsl:if test="../instances[name = $name and number(substring(generate-id(), 2) - 65536) &lt; $nodeId]" >found</xsl:if></xsl:variable>
                             <xsl:if test="not(contains($hasPriorInstanceWithSameName, 'found'))" >
@@ -82,8 +85,11 @@ Created By: Travis Berthelot
             <xsl:variable name="name" ><xsl:value-of select="name" /></xsl:variable>
             <xsl:for-each select="/game/layouts" >
                 <xsl:if test="$layoutName = name" >
+                    <xsl:if test="not(objects[name = $name]) and not(instances[name = $name]) and /game/externalLayouts[associatedLayout = $layoutName]/instances[name = $name]">
+            public final BasicArrayList <xsl:value-of select="$name"/>GDInstanceGDGameLayerList = new BasicArrayList(this.nullUtil.NULL_OBJECT_ARRAY);
+                    </xsl:if>
                     <xsl:for-each select="instances" >
-                        <xsl:if test="name = $name" >
+                        <xsl:if test="name = $name and not(../objects[name = $name])" >
                         <xsl:variable name="nodeId" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:variable>
                         <xsl:variable name="hasPriorInstanceWithSameName" ><xsl:if test="../instances[name = $name and number(substring(generate-id(), 2) - 65536) &lt; $nodeId]" >found</xsl:if></xsl:variable>
                             <xsl:if test="not(contains($hasPriorInstanceWithSameName, 'found'))" >
@@ -155,10 +161,10 @@ Created By: Travis Berthelot
                 //CenterPoint name=<xsl:value-of select="centerPoint/name" /> x=<xsl:value-of select="centerPoint/x" /> y=<xsl:value-of select="centerPoint/y" /> automatic=<xsl:value-of select="centerPoint/automatic" />
                 //customCollisionMask, array, x, y
 -->
-                        <xsl:for-each select="points" >
+                        <xsl:for-each select="points[not(name = preceding::points[generate-id(ancestor::layouts[1]) = generate-id(current()/ancestor::layouts[1])]/name)]" >
                 //Point name=<xsl:value-of select="name" /> x=<xsl:value-of select="x" /> y=<xsl:value-of select="y" />
                 //public final GPoint <xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_POINT = pointFactory.createXY(<xsl:value-of select="x" />, <xsl:value-of select="y" />);
-                public final GPoint <xsl:value-of select="name" /> = pointFactory.createXY((int) (<xsl:value-of select="x" /> * 36 / 25 <xsl:if test="not(contains($hasMoreThanOneImageOrRotationDisabled, 'found'))" >* 1.44f</xsl:if>), (int) (<xsl:value-of select="y" /> * 36 / 25 <xsl:if test="not(contains($hasMoreThanOneImageOrRotationDisabled, 'found'))" >* 1.44f</xsl:if>));
+                public final GPoint <xsl:if test="ancestor::layouts/variables/name = current()/name">point_</xsl:if><xsl:value-of select="name" /> = pointFactory.createXY((int) (<xsl:value-of select="x" /> * 36 / 25 <xsl:if test="not(contains($hasMoreThanOneImageOrRotationDisabled, 'found'))" >* 1.44f</xsl:if>), (int) (<xsl:value-of select="y" /> * 36 / 25 <xsl:if test="not(contains($hasMoreThanOneImageOrRotationDisabled, 'found'))" >* 1.44f</xsl:if>));
                         </xsl:for-each>
                     </xsl:for-each>
                 </xsl:for-each>

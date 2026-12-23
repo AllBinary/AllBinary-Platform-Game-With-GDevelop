@@ -64,6 +64,9 @@ public class GDAnimationBehaviorBase {
         
     }
 
+    /** Form-backed behaviors override this for the currently focused item. */
+    public boolean hasFocus() { return false; }
+
     public void add(final GDGameLayer gameLayer) {
 
     }

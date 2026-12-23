@@ -24,7 +24,6 @@ import org.allbinary.gdevelop.loader.utils.XmlUnicodeReplacer;
 import org.allbinary.logic.io.BufferedWriterUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.string.StringUtil;
-import org.allbinary.logic.string.regex.replace.Replace;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.io.file.FileListFetcher;
 import org.allbinary.string.CommonLabels;
@@ -33,6 +32,8 @@ import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+import java.util.HashMap;
+import java.util.HashSet;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.XML;
@@ -157,31 +158,85 @@ public class GDToAllBinaryGenerationTool
         this.process(gameAsConfigurationJSONObject);
     }
 
+    private void renameEventLinks(final JSONArray events, final HashMap<String, String> symbols) throws Exception {
+        if (events == null) { return; }
+        for (int index = 0; index < events.length(); index++) {
+            if (!(events.get(index) instanceof JSONObject)) { continue; }
+            final JSONObject event = events.getJSONObject(index);
+            if ("BuiltinCommonInstructions::Link".equals(event.optString("type"))) {
+                final String target = event.optString("target");
+                if (symbols.containsKey(target)) { event.put("target", symbols.get(target)); }
+            }
+            this.renameEventLinks(event.optJSONArray("events"), symbols);
+        }
+    }
+
+    // Link names become identifiers in the generated layout. Rename the in-memory
+    // sheet and each link together without changing external layout titles.
+    static void filterEventTrees(final JSONArray owners) throws Exception {
+        if (owners == null) { return; }
+        for (int i = 0; i < owners.length(); i++) {
+            final JSONObject owner = owners.getJSONObject(i);
+            final JSONArray events = owner.optJSONArray("events");
+            if (events == null) { continue; }
+            final JSONArray enabled = new JSONArray();
+            for (int j = 0; j < events.length(); j++) {
+                final JSONObject event = events.getJSONObject(j);
+                if (!"true".equalsIgnoreCase(event.optString("disabled"))) { enabled.put(event); }
+            }
+            if (enabled.length() != events.length()) { owner.put("events",enabled); }
+            GDToAllBinaryGenerationTool.filterEventTrees(enabled);
+        }
+    }
+
+    private void prepareExternalEventSymbols(final JSONObject project) throws Exception {
+        final JSONArray sheets = project.optJSONArray("externalEvents");
+        if (sheets == null || sheets.length() == 0) { return; }
+        final HashSet<String> used = new HashSet<>();
+        final HashMap<String, String> symbols = new HashMap<>();
+        for (int i = 0; i < sheets.length(); i++) { used.add(sheets.getJSONObject(i).optString("name")); }
+        for (int i = 0; i < sheets.length(); i++) {
+            final JSONObject sheet = sheets.getJSONObject(i);
+            final String name = sheet.optString("name");
+            final StringBuilder identifier = new StringBuilder();
+            if (name.isEmpty() || !Character.isJavaIdentifierStart(name.charAt(0))) { identifier.append('_'); }
+            for (int j = 0; j < name.length(); j++) {
+                final char ch = name.charAt(j);
+                identifier.append(Character.isJavaIdentifierPart(ch) ? ch : '_');
+            }
+            if (name.contentEquals(identifier)) { continue; }
+            if (!symbols.containsKey(name)) {
+                while (used.contains(identifier.toString())) { identifier.append('_'); }
+                used.add(identifier.toString());
+                symbols.put(name, identifier.toString());
+            }
+            sheet.put("name", symbols.get(name));
+        }
+        if (!symbols.isEmpty()) {
+            this.renameEventLinks(project.optJSONArray("layouts"), symbols);
+            this.renameEventLinks(sheets, symbols);
+        }
+    }
+
     public void process(final JSONObject gameAsConfigurationJSONObject) throws Exception 
     {
     
         final StringMaker stringMaker = new StringMaker();
         final GDProject gdProject = new GDProject();
+        // Disabled branches may contain unfinished expressions. Exclude them before assigning node IDs.
+        GDToAllBinaryGenerationTool.filterEventTrees(gameAsConfigurationJSONObject.optJSONArray("layouts"));
+        GDToAllBinaryGenerationTool.filterEventTrees(gameAsConfigurationJSONObject.optJSONArray("externalEvents"));
+        this.prepareExternalEventSymbols(gameAsConfigurationJSONObject);
         gdProject.load(gameAsConfigurationJSONObject);
+        GDResourceSelection.getInstance().indexFirstFrames(gameAsConfigurationJSONObject);
         this.xmlConversionHack(gameAsConfigurationJSONObject);
 
         stringMaker.delete(0, stringMaker.length());
         final String xml = stringMaker.append("<game>").append(XML.toString(gameAsConfigurationJSONObject)).append("<variables><value>movement_angle</value><value>angle</value></variables></game>\n").toString();
         final String formattedXml = XmlUnicodeReplacer.sanitize(XmlDocumentHelper.getInstance().format(xml));
-        final String QUOTE = "\"";
-        final Replace replace = new Replace(QUOTE, "&quot;");
-        final Replace replace2 = new Replace("'", "&apos;");
-        final Replace replace3 = new Replace("contentx>", "content>");
-        final String TAG_END = ">";
-        final Replace replace4 = new Replace(">assets\\", TAG_END);
-        final Replace replace5 = new Replace(">assets/", TAG_END);
-        final Replace replace6 = new Replace("°", "deg");
-        String fixQuotes = replace.all(formattedXml);
-        fixQuotes = replace2.all(fixQuotes);
-        fixQuotes = replace3.all(fixQuotes);
-        fixQuotes = replace4.all(fixQuotes);
-        fixQuotes = replace5.all(fixQuotes);
-        fixQuotes = replace6.all(fixQuotes);
+        final String fixQuotes = formattedXml.replace("\"", "&quot;").replace("'", "&apos;")
+                .replace("contentx>", "content>").replace(">assets\\", ">").replace(">assets/", ">")
+                .replace("\u00b0", "deg");
 
         final String fileName = this.gdPaths.GAME_XML_PATH;
         this.logUtil.putF(this.gdToolStrings.FILENAME + fileName, this, this.commonStrings.PROCESS);
@@ -191,7 +246,7 @@ public class GDToAllBinaryGenerationTool
         
         this.allBinaryRotationGenerator.process();
 
-        this.load(gdProject);
+        this.load(gdProject,gameAsConfigurationJSONObject);
 
         final int size2 = this.gdNameFileGeneratorArray.length;
         for(int index = 0; index < size2; index++) {
@@ -273,22 +328,47 @@ public class GDToAllBinaryGenerationTool
         for(int index2 = 0; index2 < size4; index2++) {
 
             final JSONObject layoutJSONObject = layoutJSONArray.getJSONObject(index2);
-            final JSONArray jsonArray = layoutJSONObject.getJSONArray(this.gdProjectStrings.OBJECTS);
-            final int size3 = jsonArray.length();
-            this.logUtil.putF(this.OBJECTS + size3, this, this.commonStrings.PROCESS);
-            for (int index = 0; index < size3; index++) {
+            this.preserveObjectContent(layoutJSONObject);
+        }
+        this.preserveObjectContent(gameAsConfigurationJSONObject);
+    }
 
-                JSONObject jsonObject = jsonArray.getJSONObject(index);
-                if(jsonObject.has(this.gdProjectStrings.CONTENT)) {
-                    this.logUtil.putF(this.CONTENT_REMOVE + index, this, this.commonStrings.PROCESS);
-                    Object object = jsonObject.remove(this.gdProjectStrings.CONTENT);
-                    jsonObject.put(this.gdProjectStrings.CONTENT + this.X, object);
-                }
+    // XML.toString treats "content" as inline text. Protect object properties
+    // in both scopes until the XML element name is restored after conversion.
+    private void preserveObjectContent(final JSONObject scope) {
+        if (!scope.has(this.gdProjectStrings.OBJECTS)) { return; }
+        final JSONArray objects = scope.getJSONArray(this.gdProjectStrings.OBJECTS);
+        final int size = objects.length();
+        this.logUtil.putF(this.OBJECTS + size, this, this.commonStrings.PROCESS);
+        for (int index = 0; index < size; index++) {
+            final JSONObject object = objects.getJSONObject(index);
+            if (object.has(this.gdProjectStrings.CONTENT)) {
+                this.logUtil.putF(this.CONTENT_REMOVE + index, this, this.commonStrings.PROCESS);
+                final Object content = object.remove(this.gdProjectStrings.CONTENT);
+                object.put(this.gdProjectStrings.CONTENT + this.X, content);
             }
         }
     }
     
-    private void load(final GDProject gdProject) throws Exception
+    private void loadExternalActions(final JSONArray events) throws Exception {
+        if (events == null) { return; }
+        for (int i = 0; i < events.length(); i++) {
+            final JSONObject event = events.getJSONObject(i);
+            this.loadExternalActions(event.optJSONArray("events"));
+            final JSONArray actions = event.optJSONArray("actions");
+            if (actions == null) { continue; }
+            final BasicArrayList instructions = new BasicArrayListD();
+            for (int j = 0; j < actions.length(); j++) {
+                final JSONObject action = actions.getJSONObject(j);
+                if (action.has("type") && action.has("parameters")) {
+                    instructions.add(new GDInstruction(action));
+                }
+            }
+            this.loadActions(instructions);
+        }
+    }
+
+    private void load(final GDProject gdProject, final JSONObject project) throws Exception
     {
         final int size2 = this.gdNameFileGeneratorArray.length;
         for(int index = 0; index < size2; index++) {
@@ -317,6 +397,12 @@ public class GDToAllBinaryGenerationTool
         }
 
         //final GDResourceFactory resourceFactory = GDResourceFactory.getInstance();
+        final JSONArray externalEvents = project.optJSONArray("externalEvents");
+        if (externalEvents != null) {
+            for (int sheet = 0; sheet < externalEvents.length(); sheet++) {
+                this.loadExternalActions(externalEvents.getJSONObject(sheet).optJSONArray("events"));
+            }
+        }
         final GDResourcesManager resourcesManager = gdProject.resourcesManager;
         final BasicArrayList resourceList = resourcesManager.resourceList;
         size = resourceList.size();
@@ -328,6 +414,11 @@ public class GDToAllBinaryGenerationTool
         for (int index = 0; index < size; index++)
         {
             resource = (GDResource) resourceList.get(index);
+            // Only bitmap assets and tile data participate in the image-size table.
+            if ("font".equals(resource.kind) || "audio".equals(resource.kind) || "video".equals(resource.kind)
+                    || "atlas".equals(resource.kind) || "spine".equals(resource.kind) || "model3D".equals(resource.kind)) {
+                continue;
+            }
             fileAsString = resource.fileAsString;
 
             startIndex = fileAsString.lastIndexOf('/');
@@ -432,7 +523,8 @@ public class GDToAllBinaryGenerationTool
 
             this.logUtil.putF(this.INSTRUCTION_TYPE_VALUE + instruction.typeValue, this, this.LOAD_ACTIONS);
 
-            if (instruction.typeValue.indexOf(this.PRELOAD_SOUND) >= 0)
+            if (instruction.typeValue.indexOf(this.PRELOAD_SOUND) >= 0
+                    || "PreloadMusic".equals(instruction.typeValue) || "UnloadSound".equals(instruction.typeValue))
             {
                 this.loadExpressions(instruction.parametersExpressionList);
                 
@@ -464,17 +556,11 @@ public class GDToAllBinaryGenerationTool
             
             param = expression.plainString;
             
-            int startIndex = param.lastIndexOf('/');
-            if (startIndex < 0) {
-                startIndex = param.lastIndexOf('\\');
-            }
-            
-            if(startIndex < 0) {
-                startIndex = 0;
-            } else {
-                startIndex++;
-            }
+            final int startIndex = Math.max(param.lastIndexOf('/'), param.lastIndexOf('\\')) + 1;
             final int endIndex = param.lastIndexOf('.');
+            if (endIndex <= startIndex) {
+                return;
+            }
             resourceString = param.substring(startIndex);
             param = param.substring(startIndex, endIndex);
             param = param.toLowerCase();

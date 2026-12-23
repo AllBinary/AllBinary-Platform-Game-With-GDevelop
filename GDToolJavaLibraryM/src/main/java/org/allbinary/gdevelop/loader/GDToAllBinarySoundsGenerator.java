@@ -9,7 +9,7 @@ package org.allbinary.gdevelop.loader;
 import java.io.File;
 import javax.microedition.media.Player;
 
-import org.allbinary.data.CamelCaseUtil;
+
 import org.allbinary.data.resource.ResourceUtil;
 import org.allbinary.game.configuration.feature.Features;
 import org.allbinary.game.configuration.feature.GameFeatureFactory;
@@ -29,7 +29,7 @@ public class GDToAllBinarySoundsGenerator
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private final CommonStrings commonStrings = CommonStrings.getInstance();
-    private final CamelCaseUtil camelCaseUtil = CamelCaseUtil.getInstance();
+
     private final GDPaths gdPaths = GDPaths.getInstance();
     private final GDToolStrings gdToolStrings = GDToolStrings.getInstance();
     private final GDResources gdResources = GDResources.getInstance();
@@ -86,15 +86,27 @@ public class GDToAllBinarySoundsGenerator
         this.gdResources.playSoundResourcePathList.add(resourceString);
     }
 
+    /** Java class component only. The resource lookup retains its original stem. */
+    public static String classStem(final String resource) {
+        final StringBuilder name = new StringBuilder();
+        boolean start = true;
+        for (int i = 0; i < resource.length(); i++) {
+            final char ch = resource.charAt(i);
+            if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9')) {
+                name.append(start ? Character.toUpperCase(ch) : Character.toLowerCase(ch));
+                start = false;
+            } else {
+                start = true;
+            }
+        }
+        return name.toString();
+    }
+
     public void process() throws Exception {
 
-        final String soundDirectory;
-        if (this.gdPaths.isDesktopOnly()) {
-            // SOUND_RESOURCES_ROOT_PATH is already relative to the tool or absolute.
-            soundDirectory = new File(this.gdPaths.SOUND_RESOURCES_ROOT_PATH, "sounds\\release\\wav").getCanonicalPath() + File.separator;
-        } else {
-            soundDirectory = new File(this.gdPaths.ROOT_PATH).getAbsolutePath() + this.gdPaths.SOUND_RESOURCES_ROOT_PATH + "sounds\\release\\wav\\";
-        }
+        // The resource root already includes the project path for all generation modes.
+        final String soundDirectory = new File(this.gdPaths.SOUND_RESOURCES_ROOT_PATH,
+                "sounds\\release\\wav").getCanonicalPath() + File.separator;
         ResourceUtil.getInstance().setLoadingPaths(soundDirectory, ".wav");
         Features.getInstance().add(GameFeatureFactory.getInstance().SOUND);
 
@@ -117,7 +129,7 @@ public class GDToAllBinarySoundsGenerator
             final Player player = AllBinaryMediaManager.createPlayer(resource);
             final long duration = player.getDuration();
             
-            final String name = this.camelCaseUtil.getAsCamelCase(resource, stringMaker);
+            final String name = GDToAllBinarySoundsGenerator.classStem(resource);
             final String newFileAsString = GDTemplateUtil.getInstance().process(this.SOUND_ORIGINAL,
                 new String[] {this.GD_NAME, this.GD_FILE_NAME, this.GD_DURATION}, this.PARAMETER_NAME_ARRAY, new String[] {name, resource, Long.toString(duration)});
             

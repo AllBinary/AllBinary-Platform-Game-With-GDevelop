@@ -13,6 +13,10 @@
  */
 package org.allbinary.gdevelop.loader;
 
+import java.util.HashSet;
+import java.util.Locale;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.io.file.AbFileSystem;
 import org.allbinary.string.CommonSeps;
@@ -44,15 +48,56 @@ public class GDResourceSelection {
     private final String FOUND = "found";
     
     private final int SIZE = 100;
+    private final HashSet<String> firstFrames = new HashSet<>();
+
+    // A new animation may start at any frame number in a shared image sequence.
+    public void indexFirstFrames(final JSONObject game) {
+        this.firstFrames.clear();
+        this.hasRead = false;
+        this.collectFrames(game, "objects");
+        this.collectFrames(game, "layouts");
+        this.collectFrames(game, "eventsFunctionsExtensions");
+    }
+
+    private void collectFrames(final JSONObject parent, final String key) {
+        final JSONArray items = parent.optJSONArray(key);
+        if (items == null) { return; }
+        for (int i = 0; i < items.length(); i++) {
+            if (!(items.get(i) instanceof JSONObject)) { continue; }
+            final JSONObject item = items.getJSONObject(i);
+            if ("directions".equals(key)) {
+                final JSONArray frames = item.optJSONArray("sprites");
+                if (frames != null && frames.length() > 0 && frames.get(0) instanceof JSONObject) {
+                    final String image = frames.getJSONObject(0).optString("image").replace('\\', '/');
+                    final int start = image.lastIndexOf('/') + 1;
+                    final int end = image.lastIndexOf('.');
+                    if (end > start) {
+                        this.firstFrames.add(image.substring(start, end).toUpperCase(Locale.ROOT));
+                    }
+                }
+            } else if ("animations".equals(key)) {
+                this.collectFrames(item, "directions");
+            } else if ("objects".equals(key)) {
+                this.collectFrames(item, "animations");
+            } else if ("eventsFunctionsExtensions".equals(key)) {
+                this.collectFrames(item, "eventsBasedObjects");
+            } else {
+                this.collectFrames(item, "objects");
+            }
+        }
+    }
 
     public boolean appendCommentIfNeeded0(final String name, final String resource, final StringMaker resourceStringMaker, final boolean hasRotationImages) {
                 
         boolean used = true;
         
-        if (resource.toUpperCase().indexOf(this.gdToolStrings._BLANK_) >= 0) {
+        if (this.gdToolStrings._BLANK_.equals(name)) {
             used = false;
             resourceStringMaker.append(this.commonSeps.COMMENT);
         }
+
+        // The image factory maps a sequence's _0 marker to its packed _1 sheet.
+        if (!name.endsWith(this.gdToolStrings.UNDERSCORE_0) && this.firstFrames.contains(name)) { return used; }
 
         if (name.endsWith(this.gdToolStrings.UNDERSCORE_0) && name.indexOf(this.gdToolStrings._TOUCH_) < 0) {
             used = false;
@@ -74,15 +119,18 @@ public class GDResourceSelection {
     public boolean appendCommentIfNeeded(final String name, final String resource, final StringMaker resourceStringMaker, final boolean hasRotationImages) {
                 
         boolean used = true;
-        if (resource.indexOf(this.gdToolStrings._JSON) >= 0 || resource.indexOf(this.gdToolStrings._T) >= 0) {
+        if (!resource.endsWith(this.gdToolStrings.PNG)) {
             used = false;
             resourceStringMaker.append(this.commonSeps.COMMENT);
         }
 
-        if (resource.toUpperCase().indexOf(this.gdToolStrings._BLANK_) >= 0) {
+        if (this.gdToolStrings._BLANK_.equals(name)) {
             used = false;
             resourceStringMaker.append(this.commonSeps.COMMENT);
         }
+
+        // The image factory maps a sequence's _0 marker to its packed _1 sheet.
+        if (!name.endsWith(this.gdToolStrings.UNDERSCORE_0) && this.firstFrames.contains(name)) { return used; }
 
         if (name.endsWith(this.gdToolStrings.UNDERSCORE_0) && name.indexOf(this.gdToolStrings._TOUCH_) < 0) {
             used = false;
@@ -104,10 +152,13 @@ public class GDResourceSelection {
     public boolean appendCommentIfNeeded2(final String name, final String resource, final StringMaker resourceStringMaker, final boolean hasRotationImages) {
                 
         boolean used = true;
-        if (resource.indexOf(this.gdToolStrings._JSON) >= 0 || resource.indexOf(this.gdToolStrings._T) >= 0) {
+        if (!resource.endsWith(this.gdToolStrings.PNG)) {
             used = false;
             resourceStringMaker.append(this.commonSeps.COMMENT);
         }
+
+        // The image factory maps a sequence's _0 marker to its packed _1 sheet.
+        if (!name.endsWith(this.gdToolStrings.UNDERSCORE_0) && this.firstFrames.contains(name)) { return used; }
 
         if (name.endsWith(this.gdToolStrings.UNDERSCORE_0) && name.indexOf(this.gdToolStrings._TOUCH_) < 0) {
             used = false;

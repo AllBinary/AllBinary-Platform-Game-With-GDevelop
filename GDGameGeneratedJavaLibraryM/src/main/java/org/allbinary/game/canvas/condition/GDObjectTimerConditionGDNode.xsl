@@ -56,19 +56,7 @@ Created By: Travis Berthelot
                         //A:
                         <xsl:value-of select="$actionAsStringsStrings" disable-output-escaping="yes" />
 
-                <xsl:for-each select="../../events" >
-
-                <xsl:for-each select="actions" >
-                <xsl:if test="type/value = 'Create'" >
-                    <xsl:for-each select="parameters" >
-                        <xsl:if test="position() = 2" >
-                        final GDGameLayerFactory <xsl:value-of select="text()" />GDGameLayerFactory = resources.<xsl:value-of select="text()" />GDGameLayerFactory;
-                        </xsl:if>
-                    </xsl:for-each>
-                </xsl:if>
-                </xsl:for-each>
-                
-                </xsl:for-each>
+                <!-- Create actions resolve their own factories when the event runs. -->
 
                         //ObjectTimer - condition - //forExtension=<xsl:value-of select="$forExtension" />
                         <xsl:if test="not(contains($forExtension, 'found'))" >

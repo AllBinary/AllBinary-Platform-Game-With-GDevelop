@@ -59,7 +59,8 @@ public class GDInitialInstance
         
         //this.locked = jsonObject.getBoolean(gdProjectStrings.LOCKED);
         
-        this.persistentUuid = jsonObject.getString(gdProjectStrings.PERSISTED_UUID);
+        this.persistentUuid = jsonObject.has(gdProjectStrings.PERSISTED_UUID)
+                ? jsonObject.getString(gdProjectStrings.PERSISTED_UUID) : "";
         
         final JSONArray numberPropertiesJSONArray = jsonObject.getJSONArray(gdProjectStrings.NUMBER_PROPERTIES);
         int size = numberPropertiesJSONArray.length();

@@ -137,7 +137,7 @@ public class ScrollBarAnimation : IndexedAnimation
         } else if (thumbY > maxY) {
             usedThumbX = maxY;
         }
-        int value = (100 * usedThumbX / this.height);
+        int value = (JavaOps.div(100 * usedThumbX, this.height));
         if (value > 100) {
             value = 100;
         }

@@ -16,6 +16,7 @@ Created By: Travis Berthelot
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
 
     <xsl:import href="../GDGameGeneratedJavaLibraryM/src/main/java/case.xsl" />
+    <xsl:import href="../GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDInstructionLiteral.xsl" />
     <xsl:import href="../GDGameGeneratedJavaLibraryM/src/main/java/indexof.xsl" />
     <xsl:import href="../GDGameGeneratedJavaLibraryM/src/main/java/replace.xsl" />
     <xsl:import href="../GDGameGeneratedJavaLibraryM/src/main/java/reverse.xsl" />
@@ -204,7 +205,7 @@ Created By: Travis Berthelot
 
                         <xsl:for-each select="../externalLayouts" >
                             <xsl:if test="$layoutName = associatedLayout" >
-                        public GDNode <xsl:value-of select="name" />GDNode = this.gdNodeUtil.NULL_GDNODE;
+                        public GDNode <xsl:call-template name="externalLayoutNodeField"/> = this.gdNodeUtil.NULL_GDNODE;
                             </xsl:if>
                         </xsl:for-each>
 
@@ -244,13 +245,13 @@ Created By: Travis Berthelot
                         //public final BasicArrayList <xsl:value-of select="name" />GDObjectList<xsl:value-of select="$initialVariablesValue" /> = new BasicArrayListD();
                         public final BasicArrayList <xsl:value-of select="name" />GDGameLayerList<xsl:value-of select="$initialVariablesValue" /> = new BasicArrayListD();
                         public final BasicArrayList <xsl:value-of select="name" />RemoveList<xsl:value-of select="$initialVariablesValue" /> = new BasicArrayListD();
-                        <xsl:if test="type = 'TextObject::Text' or type = 'Sprite'" >
+                        <xsl:if test="type = 'TextObject::Text' or type = 'Sprite' or type = 'PrimitiveDrawing::Drawer'" >
                         public final BasicArrayList <xsl:value-of select="name" />RectangleList<xsl:value-of select="$initialVariablesValue" /> = new BasicArrayListD();
                         </xsl:if>
 
                         <xsl:for-each select="animations" >
-                            <xsl:variable name="animationName" ><xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(name, ' ', '_'), '&quot;', '')" /></xsl:with-param></xsl:call-template></xsl:variable>
-                            <xsl:if test="string-length($animationName)" >
+                            <xsl:variable name="animationName"><xsl:call-template name="javaAnimationConstant"/></xsl:variable>
+                            <xsl:if test="string-length($animationName) and not(/game//children/name = current()/name and translate(name,'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ') = $animationName)" >
                                 <xsl:variable name="nodeId" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:variable>
                                 <xsl:variable name="name" ><xsl:value-of select="name" /></xsl:variable>
 
@@ -271,7 +272,7 @@ Created By: Travis Berthelot
 
 <!--                                <xsl:if test="not(preceding::animations[name = $name])" >-->
                                <xsl:if test="not(contains($hasAnimationWithTheSameName, 'found'))" >
-                        public final String <xsl:value-of select="$animationName" /> = "<xsl:value-of select="name" />";
+                        public final String <xsl:value-of select="$animationName" /> = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>";
                                </xsl:if>
                             </xsl:if>
                         </xsl:for-each>
@@ -301,7 +302,7 @@ Created By: Travis Berthelot
             
             //uniqueValues - Layout - START 
             <xsl:key name="uniqueValues" match="type" use="." />
-            <xsl:for-each select="objects/type[count(. | key('uniqueValues', .)[1]) = 1]" >
+            <xsl:for-each select="objects/type[not(. = ../preceding-sibling::objects/type)]" >
                 public final String <xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(text(), ':', '_')" /></xsl:with-param></xsl:call-template> = this.gameGlobals.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(text(), ':', '_')" /></xsl:with-param></xsl:call-template>;
             </xsl:for-each>
             //uniqueValues - Layout - END
@@ -453,6 +454,9 @@ Created By: Travis Berthelot
                     private final LayerManagerEventListener layerManagerEventListener;
                  
                     private GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals() {
+                        <xsl:for-each select="variables[type='array']/children[type='structure']/children[type='string' or type='number']">
+                        this.instructions.structureStrings.put("<xsl:value-of select="../../name"/>[<xsl:value-of select="count(../preceding-sibling::children)"/>].<xsl:value-of select="name"/>", "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value, '&#10;&#13;', '  ')"/></xsl:call-template>");
+                        </xsl:for-each>
                     
                     <xsl:call-template name="scale" >
                         <xsl:with-param name="layoutIndex" >

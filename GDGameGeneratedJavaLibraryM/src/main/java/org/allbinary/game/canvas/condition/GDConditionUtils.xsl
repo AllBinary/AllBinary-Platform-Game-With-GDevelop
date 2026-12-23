@@ -17,7 +17,7 @@
     
     <xsl:template name="generateCanvasKeyFromGDNameHack" >
         <xsl:param name="key" />
-        <xsl:variable name="key2" ><xsl:call-template name="lower-case" ><xsl:with-param name="text" ><xsl:value-of select="$key" /></xsl:with-param></xsl:call-template></xsl:variable>
+        <xsl:variable name="key2" ><xsl:call-template name="lower-case" ><xsl:with-param name="text" ><xsl:value-of select="translate($key, '&quot;', '')" /></xsl:with-param></xsl:call-template></xsl:variable>
 
         <xsl:choose>
         <xsl:when test="contains($key2, 'up')" >Canvas.UP</xsl:when>
@@ -43,6 +43,13 @@
         <xsl:when test="contains($key2, 'num8')" >Canvas.KEY_NUM8</xsl:when>
         <xsl:when test="contains($key2, 'num9')" >Canvas.KEY_NUM9</xsl:when>
         
+        <xsl:when test="string-length($key2) = 1 and contains('abcdefghijklmnopqrstuvwxyz', $key2)">
+            <xsl:value-of select="97 + string-length(substring-before('abcdefghijklmnopqrstuvwxyz', $key2))"/>
+        </xsl:when>
+        <xsl:when test="$key2 = 'lshift' or $key2 = 'rshift' or $key2 = 'shift'">16</xsl:when>
+        <xsl:when test="$key2 = 'lcontrol' or $key2 = 'rcontrol' or $key2 = 'control'">17</xsl:when>
+        <xsl:when test="contains($key2, 'space')">32</xsl:when>
+        <xsl:when test="$key2 = 'escape'">27</xsl:when>
         <xsl:otherwise>Canvas.UNKNOWN</xsl:otherwise>
         </xsl:choose>
         

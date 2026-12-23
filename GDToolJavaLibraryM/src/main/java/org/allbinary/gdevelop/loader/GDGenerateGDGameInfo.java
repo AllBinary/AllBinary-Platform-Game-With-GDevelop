@@ -56,16 +56,23 @@ public class GDGenerateGDGameInfo
                 gdGameInfo.externalLayoutsTotalPerLayoutPositionList.add(Integer.parseInt((String) externalLayoutsTotalAsStringList.get(index)));
             }
 
-            final BasicArrayList externalLayoutsIndexGroupAsStringList = new Tokenizer(this.commonSeps.SEMICOLON).getTokensFromString((String) resultPartList.get(2), new BasicArrayListD());
-            BasicArrayList externalLayoutsIndexAsStringList;
-            BasicArrayList externalLayoutIndexList;
-            for (int index = 0; index < externalLayoutsIndexGroupAsStringList.size(); index++) {
-                externalLayoutIndexList = new BasicArrayListD();
-                externalLayoutsIndexAsStringList = new Tokenizer(this.commonSeps.COMMA).getTokensFromString((String) externalLayoutsIndexGroupAsStringList.get(index), new BasicArrayListD());
-                for (int indexListIndex = 0; indexListIndex < externalLayoutsIndexAsStringList.size(); indexListIndex++) {
-                    externalLayoutIndexList.add(Integer.parseInt((String) externalLayoutsIndexAsStringList.get(indexListIndex)));
+            // Each scene ends with a semicolon, including scenes without external layouts.
+            final String groups = (String) resultPartList.get(2);
+            int start = 0;
+            for (int index = 0; index < gdGameInfo.layoutTotal; index++) {
+                final int end = groups.indexOf(';', start);
+                if (end < 0) {
+                    throw new IllegalArgumentException("Missing external layout group for scene " + index);
                 }
-                gdGameInfo.externalLayoutsIndexPerLayoutPositionList.add(externalLayoutIndexList);
+                final BasicArrayList indices = new BasicArrayListD();
+                if (start < end) {
+                    final BasicArrayList tokens = new Tokenizer(this.commonSeps.COMMA).getTokensFromString(groups.substring(start, end), new BasicArrayListD());
+                    for (int item = 0; item < tokens.size(); item++) {
+                        indices.add(Integer.parseInt((String) tokens.get(item)));
+                    }
+                }
+                gdGameInfo.externalLayoutsIndexPerLayoutPositionList.add(indices);
+                start = end + 1;
             }
 
             final BasicArrayList instanceTotalPerLayoutAsStringList = new Tokenizer(this.commonSeps.COMMA).getTokensFromString((String) resultPartList.get(3), new BasicArrayListD());
@@ -73,9 +80,12 @@ public class GDGenerateGDGameInfo
                 gdGameInfo.instanceTotalPerLayoutPositionList.add(Integer.parseInt((String) instanceTotalPerLayoutAsStringList.get(index)));
             }
 
-            final BasicArrayList instanceTotalPerExternalLayoutAsStringList = new Tokenizer(this.commonSeps.COMMA).getTokensFromString((String) resultPartList.get(4), new BasicArrayListD());
-            for (int index = 0; index < instanceTotalPerExternalLayoutAsStringList.size(); index++) {
-                gdGameInfo.instanceTotalPerExternalLayoutPositionList.add(Integer.parseInt((String) instanceTotalPerExternalLayoutAsStringList.get(index)));
+            // With no external layouts the XSL ends in a space and there is no fifth token.
+            if (resultPartList.size() > 4) {
+                final BasicArrayList totals = new Tokenizer(this.commonSeps.COMMA).getTokensFromString((String) resultPartList.get(4), new BasicArrayListD());
+                for (int index = 0; index < totals.size(); index++) {
+                    gdGameInfo.instanceTotalPerExternalLayoutPositionList.add(Integer.parseInt((String) totals.get(index)));
+                }
             }
 
             stringMaker.delete(0, stringMaker.length());

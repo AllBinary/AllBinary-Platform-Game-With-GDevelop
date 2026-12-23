@@ -94,10 +94,10 @@ Created By: Travis Berthelot
                 <xsl:if test="whileConditions" >
                     //whileConditions
                     
-                    <xsl:for-each select="whileConditions" >
+                    <xsl:for-each select="whileConditions[1]" >
                     //whileConditions - //<xsl:value-of select="type/value" /> - call
                     this.iterationTotal = 0;
-                    while(this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process()) {
+                    while(<xsl:for-each select="../whileConditions"><xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process()</xsl:for-each>) {
 
                     this.iterationTotal++;
                     if(this.iterationTotal % 10000 == 0) {
@@ -202,10 +202,10 @@ Created By: Travis Berthelot
 
                 <xsl:if test="whileConditions" >
                     //whileConditions
-                    <xsl:for-each select="whileConditions" >
+                    <xsl:for-each select="whileConditions[1]" >
                     //whileConditions - //<xsl:value-of select="type/value" /> - call
                     this.iterationTotal = 0;
-                    while(this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processIndex(index3)) {
+                    while(<xsl:for-each select="../whileConditions"><xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processIndex(index3)</xsl:for-each>) {
 
                     this.iterationTotal++;
                     if(this.iterationTotal % 10000 == 0) {
@@ -311,10 +311,10 @@ Created By: Travis Berthelot
                 <xsl:if test="whileConditions" >
                     //whileConditions
                     
-                    <xsl:for-each select="whileConditions" >
+                    <xsl:for-each select="whileConditions[1]" >
                     //whileConditions - //<xsl:value-of select="type/value" /> - call
                     this.iterationTotal = 0;
-                    while(this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput)) {
+                    while(<xsl:for-each select="../whileConditions"><xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput)</xsl:for-each>) {
 
                     this.iterationTotal++;
                     if(this.iterationTotal % 10000 == 0) {
@@ -399,10 +399,10 @@ Created By: Travis Berthelot
                 <xsl:if test="whileConditions" >
                     //whileConditions
                     
-                    <xsl:for-each select="whileConditions" >
+                    <xsl:for-each select="whileConditions[1]" >
                     //whileConditions - //<xsl:value-of select="type/value" /> - call
                     this.iterationTotal = 0;
-                    while(this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processGD(gameLayerArray)) {
+                    while(<xsl:for-each select="../whileConditions"><xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processGD(gameLayerArray)</xsl:for-each>) {
                     
                     this.iterationTotal++;
                     if(this.iterationTotal % 10000 == 0) {

@@ -38,7 +38,7 @@ public class GDResourcesManager
                 nextJSONObject = conditionJSONArray.getJSONObject(index);
                 this.resourceList.add(resourceFactory.create(nextJSONObject));
             }
-            this.logUtil.putF(this.RESOURCES + this.resourceList.size(), this, commonStrings.CONSTRUCTOR);
+            this.logUtil.putF(JavaText.of(this.RESOURCES) + this.resourceList.size(), this, commonStrings.CONSTRUCTOR);
         }
     }
 

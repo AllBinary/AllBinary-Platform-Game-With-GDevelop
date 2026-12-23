@@ -19,7 +19,7 @@ namespace org.allbinary.gdevelop.extensions.builtin;
 
 public class GDIdeBaseObjectExtension
 {
-    private const string OBJECT = "Any";
+    private const string OBJECT = "Object";
     private readonly GDParameterFactory parameterFactory = GDParameterFactory.getInstance();
     private readonly StringUtil stringUtil = StringUtil.getInstance();
     public readonly GDPlatformExtension platformExtension = GDPlatformExtension.getInstance();

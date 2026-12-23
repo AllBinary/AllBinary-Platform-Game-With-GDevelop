@@ -29,12 +29,15 @@ namespace org.allbinary.game.layer;
 
 public class GDGameLayerManager : AllBinaryGameLayerManager, GeographicMapCompositeInterface
 {
-    private BasicGeographicMap[] geographicMapInterfaceArray = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
-    private GeographicMapCellType[] geographicMapCellTypeArrayField = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
+    private BasicGeographicMap[] geographicMapInterfaceArray;
+    private GeographicMapCellType[] geographicMapCellTypeArrayField;
     public static int MAX_LEVEL = 7;
-    public int layout = 0;
+    public int layout;
     public GDGameLayerManager(BasicColor backgroundBasicColor, BasicColor foregroundBasicColor, GameInfo gameInfo) : base(backgroundBasicColor, foregroundBasicColor, gameInfo)
     {
+        this.geographicMapInterfaceArray = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
+        this.geographicMapCellTypeArrayField = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
+        this.layout = 0;
         // Constructor invocation emitted in the initializer.
     }
 
@@ -56,7 +59,7 @@ public class GDGameLayerManager : AllBinaryGameLayerManager, GeographicMapCompos
     public virtual void setGeographicMapInterface(BasicGeographicMap[] geographicMapInterfaceArray)
     {
         CommonStrings commonStrings = CommonStrings.getInstance();
-        this.logUtil.putF(commonStrings.START + this, this, commonStrings.PROCESS);
+        this.logUtil.putF(JavaOps.plus(commonStrings.START, this), this, commonStrings.PROCESS);
         this.geographicMapInterfaceArray = geographicMapInterfaceArray;
         this.geographicMapCellTypeArrayField = new GeographicMapCellType[this.geographicMapInterfaceArray.Length];
         GeographicMapEventHandler geographicMapEventHandler = GeographicMapEventHandler.getInstance();

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+    <xsl:import href="./GDInstructionLiteral.xsl"/>
+
+    <xsl:template name="instructionParameters">
+        <xsl:variable name="capabilityEffect" select="type/value = 'EffectCapability::EffectBehavior::EnableEffect'"/>
+        "<xsl:choose>
+            <xsl:when test="type/value = 'VarObjetTxt'">StringObjectVariable</xsl:when>
+            <xsl:when test="type/value = 'ModVarObjet' and parameters[3]='='">SetNumberObjectVariable</xsl:when>
+            <xsl:when test="type/value = 'TextEntryObject::String'">TextObject::String</xsl:when>
+            <xsl:when test="type/value = 'ModVarObjetTxt'">SetStringObjectVariable</xsl:when>
+            <xsl:when test="$capabilityEffect">EnableEffect</xsl:when>
+            <xsl:otherwise><xsl:value-of select="type/value"/></xsl:otherwise>
+        </xsl:choose>", <xsl:value-of select="type/inverted = 'true'"/>, new String[] {
+        <xsl:for-each select="parameters[not($capabilityEffect and position() = 2)]">
+            <xsl:if test="position() != 1">, </xsl:if>
+            <xsl:text>"</xsl:text>
+            <xsl:variable name="argument" select="translate(., '&#13;&#10;', '  ')"/>
+            <xsl:variable name="wrapper" select="/game/eventsFunctionsExtensions/eventsFunctions[functionType='Expression' and count(parameters)=1 and
+                    count(events)=1 and not(events/conditions) and count(events/actions)=1 and events/actions/type/value='SetReturnNumber' and
+                    (normalize-space(events/actions/parameters[1]) = concat('SceneInstancesCount(', parameters/name, ')') or normalize-space(events/actions/parameters[1]) = concat('this.gdUtil.SceneInstancesCount(', parameters/name, ')')) and (contains($argument, concat(../name, '::', name, '(')) or contains($argument, concat(../name, '::this.gdUtil.', name, '(')))]"/>
+            <xsl:choose>
+                <xsl:when test="$wrapper">
+                    <xsl:variable name="call" select="concat($wrapper/../name, '::', substring-before(substring-after($argument, concat($wrapper/../name, '::')), '('), '(')"/>
+                    <xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="concat(substring-before($argument, $call), 'SceneInstancesCount(', substring-after($argument, $call))"/></xsl:call-template>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$argument"/></xsl:call-template>
+                </xsl:otherwise>
+            </xsl:choose>
+            <xsl:text>"</xsl:text>
+        </xsl:for-each>}
+    </xsl:template>
+
+    <xsl:template name="instructionMethods">
+        <xsl:param name="forExtension"/>
+        <xsl:choose>
+            <xsl:when test="contains($forExtension, 'found')">
+                @Override
+                public boolean processExtensionParams(final Object[] objects, final int[] ints, final long[] longs, final float[] floats) {
+                    try {
+                        final GDInstruction instruction = new GDInstruction(GDSceneGlobals.current(), this.gameGlobals,
+                            this.gameGlobals.channelSoundArray, <xsl:call-template name="instructionParameters"/>);
+                        return instruction.executeExtension(new String[] {""
+                            <xsl:for-each select="ancestor::eventsFunctions[1]/parameters">
+                                , "<xsl:value-of select="name"/>"
+                            </xsl:for-each>}, objects, ints, longs, floats);
+                    } catch (final Exception problem) {
+                        throw new IllegalStateException(problem);
+                    }
+                }
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:variable name="objectName"><xsl:choose>
+                    <xsl:when test="type/value = 'Raycaster3D::RaycastFromCameraCenter'"><xsl:value-of select="parameters[2]"/></xsl:when>
+                    <xsl:otherwise><xsl:value-of select="parameters[1]"/></xsl:otherwise>
+                </xsl:choose></xsl:variable>
+                <xsl:variable name="scopeLayout" select="ancestor::layouts[1] | /game/layouts[name=current()/ancestor::externalEvents[1]/associatedLayout]"/>
+                <xsl:variable name="object" select="($scopeLayout/objects[name=$objectName] | $scopeLayout/objectsGroups[name=$objectName] | /game/objects[name=$objectName] | /game/objectsGroups[name=$objectName])[1]"/>
+                private final GDInstruction instruction = new GDInstruction(this.globals, this.gameGlobals,
+                    this.gameGlobals.channelSoundArray, <xsl:call-template name="instructionParameters"/>)
+                    <xsl:variable name="conditionType" select="type/value"/>
+                    <xsl:if test="self::actions and $conditionType='Health::Health::SetHealth'">
+                        .withBehaviorExpression("Health::Health::SetHealth", GDExtensionGDNodes.getInstance().Health__Health__SetHealthGDNode)
+                        .withBehaviorExpression("<xsl:value-of select="concat(parameters[1],'.',parameters[2],'::Health')"/>", GDExtensionGDNodes.getInstance().Health__Health__HealthGDNode)
+                    </xsl:if>
+                    <xsl:if test="not(self::actions) and ancestor::layouts and /game/eventsFunctionsExtensions[name=substring-before($conditionType,'::')]/eventsBasedBehaviors[name=substring-before(substring-after($conditionType,'::'),'::')]/eventsFunctions[name=substring-after(substring-after($conditionType,'::'),'::') and (functionType='Condition' or functionType='ExpressionAndCondition') and not(.//actions[type/value='Wait'])]">
+                        .withBehaviorExpression("<xsl:value-of select="type/value"/>", GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type/value, ':', '_')"/>GDNode)
+                    </xsl:if>
+                    <xsl:if test="(type/value='Rotate' or type/value='SetAngle' or type/value='BuiltinCommonInstructions::CompareNumbers' or type/value='TextObject::String' or type/value='ModVarScene' or type/value='VarScene' or type/value='ModVarObjet') and parameters[contains(., '::')]">
+                        <xsl:variable name="arguments" select="parameters"/>
+                        <xsl:for-each select="$scopeLayout/objects/behaviors">
+                            <xsl:variable name="qualified" select="type"/>
+                            <xsl:variable name="prefix" select="concat(../name, '.', name, '::')"/>
+                            <xsl:for-each select="/game/eventsFunctionsExtensions[name=substring-before($qualified,'::')]/eventsBasedBehaviors[name=substring-after($qualified,'::')]/eventsFunctions[not(.//actions[type/value='Wait'])]">
+                                <xsl:variable name="method" select="name"/>
+                                <xsl:if test="$arguments[contains(.,concat($prefix,$method,'(')) or contains(.,concat($prefix,'this.gdUtil.',$method,'('))]">
+                                    .withBehaviorExpression("<xsl:value-of select="concat($prefix,$method)"/>", GDExtensionGDNodes.getInstance().<xsl:value-of select="translate($qualified, ':', '_')"/>__<xsl:value-of select="$method"/>GDNode)
+                                </xsl:if>
+                            </xsl:for-each>
+                        </xsl:for-each>
+                    </xsl:if>
+                    <xsl:if test="self::actions and (type/value='Tween::AddObjectPositionTween' or type/value='SetStringObjectVariable')">
+                        <xsl:for-each select="../conditions[type/value='StringObjectVariable' and parameters[1]=$objectName]">
+                            .withStringFilter("<xsl:value-of select="parameters[2]"/>", "<xsl:value-of select="parameters[3]" disable-output-escaping="yes"/>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[4]"/></xsl:call-template>", <xsl:value-of select="type/inverted='true'"/>)
+                        </xsl:for-each>
+                    </xsl:if>
+                    <xsl:if test="type/value='CollisionNP'">
+                        <xsl:variable name="secondName" select="parameters[2]"/>
+                        <xsl:variable name="secondObject" select="($scopeLayout/objects[name=$secondName] | $scopeLayout/objectsGroups[name=$secondName] | /game/objects[name=$secondName] | /game/objectsGroups[name=$secondName])[1]"/>
+                        <xsl:if test="$secondObject">.withCollisionSlot(<xsl:value-of select="count($secondObject/preceding::objects) + count($secondObject/preceding::objectsGroups)"/>)</xsl:if>
+                    </xsl:if>
+                    <xsl:if test="(type/value='PosX' or type/value='PosY') and contains(parameters[3], '.Point')">
+                        <xsl:variable name="pointObject" select="substring-before(parameters[3],'.Point')"/>
+                        <xsl:variable name="pointName" select="translate(substring-before(substring-after(parameters[3], 'globals.'), ')'), '&quot;', '')"/>
+                        <xsl:for-each select="($scopeLayout/objects[name=$pointObject]/animations/directions/sprites/points[name=$pointName])[1]">
+                            .withPoint(<xsl:value-of select="round(x)"/>, <xsl:value-of select="round(y)"/>)
+                        </xsl:for-each>
+                    </xsl:if>
+                    <xsl:if test="type/value='CollisionPoint' and contains(parameters[2], '.PointX(')">
+                        <xsl:variable name="pointObject" select="substring-before(parameters[2],'.PointX(')"/>
+                        <xsl:variable name="pointName" select="translate(substring-before(substring-after(parameters[2], 'globals.'), ')'), '&quot;', '')"/>
+                        <xsl:for-each select="($scopeLayout/objects[name=$pointObject]/animations/directions/sprites/points[name=$pointName])[1]">
+                            .withPoint(<xsl:value-of select="round(x)"/>, <xsl:value-of select="round(y)"/>)
+                        </xsl:for-each>
+                    </xsl:if>
+                    <xsl:if test="type/value='PickedInstancesCount' or parameters[contains(., 'PickedInstancesCount(')]">
+                        <xsl:for-each select="preceding-sibling::conditions[type/value='PosX' or type/value='PosY']">
+                            .withPositionFilter("<xsl:value-of select="parameters[1]"/>", <xsl:value-of select="type/value='PosX'"/>,
+                                "<xsl:value-of select="parameters[2]" disable-output-escaping="yes"/>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(parameters[3], '&#13;&#10;', '  ')"/></xsl:call-template>",
+                                <xsl:value-of select="type/inverted='true'"/>)
+                        </xsl:for-each>
+                    </xsl:if>
+                    <xsl:if test="type/value='StringObjectVariable' and ancestor::events/conditions[type/value='SourisSurObjet' and parameters[1]=current()/parameters[1]]">.withPointerFilter()</xsl:if>
+                    <xsl:for-each select="ancestor::events[conditions/type/value='PickNearest'][1]/conditions[type/value='PickNearest'][1]">
+                        .withNearestNode(<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>)
+                    </xsl:for-each>
+                    <xsl:if test="$object">.withObjectSlot(<xsl:value-of select="count($object/preceding::objects) + count($object/preceding::objectsGroups)"/>)</xsl:if>;
+
+                @Override
+                public boolean process() throws Exception {
+                    super.processStats();
+                    <xsl:choose>
+                        <xsl:when test="type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp'">
+                            return this.instruction.storage(this.abeClientInformation);
+                        </xsl:when>
+                        <xsl:when test="type/value='SendAsyncRequest' and type/await='true' and not(../events) and not(../actions[type/value='Create' or type/value='CreateByName']) and count(../actions[type/await='true'])=1">
+                            return this.instruction.executeAwaited(new GDNode[] {
+                                <xsl:for-each select="following-sibling::actions">this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>],</xsl:for-each>
+                            });
+                        </xsl:when>
+                        <xsl:otherwise>return this.instruction.execute();</xsl:otherwise>
+                    </xsl:choose>
+                }
+
+                @Override
+                public boolean processIndex(final int index) throws Exception {
+                    <xsl:choose>
+                        <xsl:when test="type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp' or type/value='SendAsyncRequest'">return this.process();</xsl:when>
+                        <xsl:otherwise>return this.instruction.executeIndex(index);</xsl:otherwise>
+                    </xsl:choose>
+                }
+
+                @Override
+                public boolean processGD(final GDGameLayer[] layers) throws Exception {
+                    <xsl:choose>
+                        <xsl:when test="type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp' or type/value='SendAsyncRequest'">return this.process();</xsl:when>
+                        <xsl:otherwise>return this.instruction.executePicked(layers);</xsl:otherwise>
+                    </xsl:choose>
+                }
+
+                @Override
+                public boolean processMotion(final MotionGestureEvent event, final MotionGestureInput previous) throws Exception {
+                    return this.process();
+                }
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <xsl:template name="instructionConditionGDNode">
+        <xsl:param name="layoutIndex"/>
+        <xsl:param name="forExtension"/>
+        <xsl:variable name="id" select="number(substring(generate-id(), 2) - 65536)"/>
+        <xsl:text>&#10;</xsl:text>
+        <xsl:if test="contains($forExtension, 'found')">public </xsl:if>final GDNode NODE_<xsl:value-of select="$id"/> = new GDNode(<xsl:value-of select="$id"/>) {
+            private final GDGameGlobals gameGlobals = GDGameGlobals.getInstance();
+            <xsl:if test="not(contains($forExtension, 'found'))">
+                private final GD<xsl:value-of select="$layoutIndex"/>SpecialAnimationGlobals globals = GD<xsl:value-of select="$layoutIndex"/>SpecialAnimationGlobals.getInstance();
+            </xsl:if>
+            <xsl:call-template name="instructionMethods">
+                <xsl:with-param name="forExtension" select="$forExtension"/>
+            </xsl:call-template>
+        };
+        <xsl:if test="not(contains($forExtension, 'found'))">
+            if (this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="$id"/>] != null) {
+                throw new IllegalStateException("Duplicate condition <xsl:value-of select="$id"/>");
+            }
+            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="$id"/>] = NODE_<xsl:value-of select="$id"/>;
+        </xsl:if>
+    </xsl:template>
+</xsl:stylesheet>

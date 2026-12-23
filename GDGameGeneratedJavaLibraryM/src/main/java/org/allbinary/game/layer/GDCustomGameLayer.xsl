@@ -24,7 +24,6 @@ Created By: Travis Berthelot
 
     <xsl:template match="/game">
 
-        <xsl:variable name="foundOtherViewPosition" ><xsl:for-each select="layouts" ><xsl:for-each select="objects" ><xsl:for-each select="behaviors" ><xsl:if test="type = 'PlatformBehavior::PlatformerObjectBehavior'" >found</xsl:if></xsl:for-each></xsl:for-each></xsl:for-each></xsl:variable>
         
         package org.allbinary.game.layer;
 
@@ -109,6 +108,9 @@ Created By: Travis Berthelot
         <xsl:for-each select="layouts" >
             <xsl:variable name="layoutIndex" select="position() - 1" />
         import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />LayoutUtil;
+            <xsl:if test="objects[name='Player'] and /game/layouts/objects/type='TileMap::TileMap'">
+        import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals;
+            </xsl:if>
         </xsl:for-each>
 
     <xsl:variable name="foundPathFindingBehavior" >
@@ -165,8 +167,7 @@ Created By: Travis Berthelot
         </xsl:if>
 
                 public class GDCustomGameLayer extends GDGameLayer 
-        implements <xsl:if test="contains($foundOtherViewPosition, 'found')" >GameKeyEventSourceInterface, org.allbinary.game.behavior.platformer.PlatformCharacterInterface </xsl:if>
-        <xsl:if test="not(contains($foundOtherViewPosition, 'found'))" >org.allbinary.game.behavior.topview.TopViewCharacterInterface </xsl:if>        
+        implements org.allbinary.game.behavior.topview.TopViewCharacterInterface
         <xsl:if test="contains($foundPathFindingBehavior, 'found')" >, CurrentGeographicMapCellPositionInterface, org.allbinary.game.layer.PathFindingLayerInterface </xsl:if>
                 {
                     private final BasicGeographicMapUtil basicGeographicMapUtil = BasicGeographicMapUtil.getInstance();
@@ -174,6 +175,9 @@ Created By: Travis Berthelot
                     private final GDBehaviorUtil gdBehaviorUtil = GDBehaviorUtil.getInstance();
                     private final GDUtil gdUtil = GDUtil.getInstance();
                     private final GDGameGlobals gameGlobals = GDGameGlobals.getInstance();
+                    <xsl:if test="/game/layouts/objects/type='TileMap::TileMap'">
+                    private BasicArrayList mapPlayers = new BasicArrayListD();
+                    </xsl:if>
                     private final GroupCommonFactory groupCommonFactory = GroupCommonFactory.getInstance();
 
                     private float scale;
@@ -220,9 +224,8 @@ Created By: Travis Berthelot
         <xsl:for-each select="layouts" >
             <xsl:variable name="layoutIndex" select="position() - 1" />
             <xsl:for-each select="objects" >                
-                <xsl:if test="not(contains($foundOtherViewPosition, 'found'))" >
-                <xsl:if test="type = 'TileMap::TileMap' or type = 'TiledSpriteObject::TiledSprite'" >found</xsl:if>
-                </xsl:if>
+                <!-- A tiled sprite repeats a texture and has no geographic map. -->
+                <xsl:if test="type = 'TileMap::TileMap'" >found</xsl:if>
             </xsl:for-each>
         </xsl:for-each>
         </xsl:variable>
@@ -236,65 +239,6 @@ Created By: Travis Berthelot
 
                 </xsl:if>
 
-        <xsl:for-each select="layouts" >
-            <xsl:variable name="layoutIndex" select="position() - 1" />
-            <xsl:for-each select="objects" >                
-
-                <xsl:for-each select="behaviors" >
-                //Behavior name=<xsl:value-of select="name" /> as <xsl:value-of select="type" />
-                    <xsl:if test="type = 'PlatformBehavior::PlatformerObjectBehavior'" >
-
-                        <xsl:if test="1" >
-    private PlayerGameInput playerGameInput;
-                        </xsl:if>
-                        
-                    private final int id = 0;
-                        
-                    protected final GameInputProcessor[] inputProcessorArray = new GameInputProcessor[InputFactory.getInstance().MAX];
-
-    protected final boolean isSingleKeyProcessing = 
-        Features.getInstance().isFeature(
-                InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS)
-            || Features.getInstance().isFeature(
-                    InputFeatureFactory.getInstance().SINGLE_KEY_PRESS);
-
-                    private final org.allbinary.game.behavior.platformer.InitialJumpBehavior initialJumpBehavior = new org.allbinary.game.behavior.platformer.InitialJumpBehavior() {
-                        public void process() {
-                            //SecondaryPlayerQueueFactory.getInstance().add(JumpSound.getInstance());
-                        }
-                    };
-
-                    protected final org.allbinary.game.behavior.platformer.GeographicMapPlatformGameLayerBehavior platformGameBehavior = 
-                        new org.allbinary.game.behavior.platformer.GeographicMapPlatformGameLayerBehavior(64, false, 6);
-                    protected final org.allbinary.game.behavior.platformer.PlatformCharacterBehavior platformCharacterBehavior = 
-                        <xsl:if test="1" >new org.allbinary.game.behavior.platformer.PlayerPlatformCharacterBehavior();</xsl:if>
-                        <xsl:if test="0" >new org.allbinary.game.behavior.platformer.NonPlayerPlatformCharacterBehavior();</xsl:if>
-
-                    protected final Rectangle[][] rectangleArrayOfArrays;
-
-<!--
-                    public boolean hasCollisionMask() {
-                        if(this.rectangleArrayOfArrays != null <xsl:text disable-output-escaping="yes" >&amp;&amp;</xsl:text> this.rectangleArrayOfArrays.length <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0 <xsl:text disable-output-escaping="yes" >&amp;&amp;</xsl:text> this.rectangleArrayOfArrays[0].length <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    }
--->
-
-                    protected BasicAccelerationProperties acceleration;
-
-    protected short angle = 0;
-    protected int lastDirectionKey = Canvas.RIGHT;
-    protected Direction direction = DirectionFactory.getInstance().RIGHT;
-    protected Direction lastDirection = direction;
-    
-    protected boolean directionChanged = false;
-                        
-                    </xsl:if>
-                </xsl:for-each>
-            </xsl:for-each>
-        </xsl:for-each>
 
                     public GDCustomGameLayer(
                         final int layoutIndex, 
@@ -314,21 +258,7 @@ Created By: Travis Berthelot
 
                         super(primitiveDrawing, gameLayerList, gameLayerDestroyedList, 
                             behaviorList, 
-        <xsl:for-each select="layouts" >
-            <xsl:variable name="layoutIndex" select="position() - 1" />
-
-            <xsl:for-each select="objects" >            
-                <xsl:for-each select="behaviors" >
-                //Behavior name=<xsl:value-of select="name" /> as <xsl:value-of select="type" />
-                    <xsl:if test="type = 'PlatformBehavior::PlatformerObjectBehavior'" >
-                            new VelocityProperties(<xsl:value-of select="number(maxSpeed) * 64" />, <xsl:value-of select="number(maxSpeed) * 64" />),
-                    </xsl:if>
-                </xsl:for-each>
-            </xsl:for-each>
-        </xsl:for-each>
-        <xsl:if test="not(contains($foundOtherViewPosition, 'found'))" >
                             new VelocityProperties(9600, 9600),
-        </xsl:if>
                             remoteInfo,
                             groupInterface,
                             gdName, 
@@ -336,31 +266,7 @@ Created By: Travis Berthelot
                             proceduralAnimationInterfaceFactoryInterfaceArray,
                             layerInfo, 
                             rectangleArrayOfArrays,
-        <xsl:for-each select="layouts" >
-            <xsl:variable name="layoutIndex" select="position() - 1" />
-
-            <xsl:for-each select="objects" >            
-                <xsl:for-each select="behaviors" >
-                //Behavior name=<xsl:value-of select="name" /> as <xsl:value-of select="type" />
-                    <xsl:if test="type = 'PlatformBehavior::PlatformerObjectBehavior'" >
-                        
-                        <xsl:if test="1" >
-                            new StaticTileLayerIntoPositionViewPosition(),
-                            //ViewPosition.getInstanceD(),
-                        </xsl:if>
-                        <xsl:if test="0" >
-                            new StaticTileLayerIntoPositionViewPosition(),
-                            //ViewPosition.getInstanceD(),
-                        </xsl:if>
-
-                    </xsl:if>
-                </xsl:for-each>
-            </xsl:for-each>
-        </xsl:for-each>
-        
-        <xsl:if test="not(contains($foundOtherViewPosition, 'found'))" >
                             ViewPosition.getInstanceD(),
-        </xsl:if>
                             gdObject, animationBehavior, resetAnimationBehavior);
 
                 <xsl:if test="contains($hasLayoutWithTileMapAndIsTopView, 'found')" >
@@ -428,27 +334,6 @@ Created By: Travis Berthelot
                     this.geographicMapCellPositionArea = new GeographicMapCellPositionArea(this);
                 </xsl:if>
 
-        <xsl:if test="contains($foundOtherViewPosition, 'found')" >
-                        StaticTileLayerIntoPositionViewPosition.layer = this;
-        </xsl:if>
-
-        <xsl:for-each select="layouts" >
-            <xsl:variable name="layoutIndex" select="position() - 1" />
-
-            <xsl:for-each select="objects" >            
-                <xsl:for-each select="behaviors" >
-                //Behavior name=<xsl:value-of select="name" /> as <xsl:value-of select="type" />
-                    <xsl:if test="type = 'PlatformBehavior::PlatformerObjectBehavior'" >
-                        
-                        this.acceleration = new BasicAccelerationProperties(
-                            <xsl:value-of select="number(acceleration) * 4" />,
-                            -<xsl:value-of select="number(acceleration) * 4" />
-                        );
-
-                    </xsl:if>
-                </xsl:for-each>
-            </xsl:for-each>
-        </xsl:for-each>
 
         <xsl:variable name="hasDraggableBehavior" >
         <xsl:for-each select="layouts" >
@@ -466,12 +351,6 @@ Created By: Travis Berthelot
         //this.logUtil.putF("isDraggable: " + isDraggable, this, this.commonStrings.CONSTRUCTOR);
         </xsl:if>
                 
-        <xsl:if test="not(contains($foundOtherViewPosition, 'found'))" >
-//                        this.acceleration = new BasicAccelerationProperties(
-//                            velocityInterface.getMaxForwardVelocity() / 12, 
-//                            -velocityInterface.getMaxReverseVelocity() / 12
-//                        );
-        </xsl:if>
 
             final Features features = Features.getInstance();
             final OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
@@ -508,7 +387,7 @@ Created By: Travis Berthelot
         this.setHeight(this.gdObject.height);
     }
 
-        <xsl:if test="not(contains($hasLayoutWithTileMapAndIsTopView, 'found') or contains($foundOtherViewPosition, 'found'))" >
+        <xsl:if test="not(contains($hasLayoutWithTileMapAndIsTopView, 'found'))">
     @Override
     public void upp()
     {
@@ -572,10 +451,10 @@ Created By: Travis Berthelot
 
             if(TempMovementBehaviorFactory.getInstance().movementBehavior == TempMapMovementBehavior.getInstance()) {
 
-            if(this.allBinaryGameLayerManagerP == AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER) {
+            if(this.allBinaryGameLayerManagerP == AllBinaryGameLayerManager.getNullInstance()) {
                 if(this.total <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> 5) {
                     this.total++;
-                    this.logUtil.putF(new StringMaker().append("0LayerManager was null: ").append(this.getName()).append(CommonSeps.getInstance().SPACE).appendint(this.gdObject.x).append(",").appendint(this.gdObject.y).append(" LayerManager: ").append(stringUtil.toString(this.allBinaryGameLayerManagerP)).toString(), this, "move");
+                    this.logUtil.putF(new StringMaker().append("0LayerManager was null: ").append(this.getName()).append(CommonSeps.getInstance().SPACE).appendint(this.gdObject.X()).append(",").appendint(this.gdObject.Y()).append(" LayerManager: ").append(stringUtil.toString(this.allBinaryGameLayerManagerP)).toString(), this, "move");
                 }
                 return;
             }
@@ -596,28 +475,28 @@ Created By: Travis Berthelot
                 if(this.gdObject.type == this.gameGlobals.TILEMAP__COLLISIONMASK) {
 
                 } else if(this.gdObject.type == this.gameGlobals.TILEMAP__TILEMAP) {
-                    if(<xsl:call-template name="globals" ><xsl:with-param name="name" >Player</xsl:with-param></xsl:call-template>.PlayerGDGameLayerList.size() <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
-                    final GDGameLayer player = (GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" >Player</xsl:with-param></xsl:call-template>.PlayerGDGameLayerList.get(0);
+                    if(this.mapPlayers.size() <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
+                    final GDGameLayer player = (GDGameLayer) this.mapPlayers.get(0);
                     //this.logUtil.put(new StringMaker().append("Move Map: ").append(this.getName()).toString(), this, "move");
                     
                     //basicGeographicMapUtil.move(geographicMapInterfaceArray, -x, -y);
                     basicGeographicMapUtil.setPosition(geographicMapInterfaceArray, x, y);
                     
-//                    if(this.topViewGameBehavior.move(geographicMapInterfaceArray, this.velocityInterface, player, this.gdObject.x, this.gdObject.y)) {
+//                    if(this.topViewGameBehavior.move(geographicMapInterfaceArray, this.velocityInterface, player, this.gdObject.x, this.gdObject.Y())) {
 //                        lastX = this.gdObject.x;
 //                        lastY = this.gdObject.y;
 //                    } else {
 //                        //this.gdObject.setX(lastX);
 //                        //this.gdObject.setY(lastY);
-//                        //this.logUtil.put(new StringMaker().append("Move Back?: ").append(this.gdObject.x).append(CommonSeps.getInstance().COMMA).append(this.gdObject.y).toString(), this, "move");
+//                        //this.logUtil.put(new StringMaker().append("Move Back?: ").append(this.gdObject.X()).append(CommonSeps.getInstance().COMMA).append(this.gdObject.Y()).toString(), this, "move");
 //                    }
                     }
                 } else {
-                    if(<xsl:call-template name="globals" ><xsl:with-param name="name" >Player</xsl:with-param></xsl:call-template>.PlayerGDGameLayerList.size() <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
-                    final GDGameLayer player = (GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" >Player</xsl:with-param></xsl:call-template>.PlayerGDGameLayerList.get(0);
+                    if(this.mapPlayers.size() <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
+                    final GDGameLayer player = (GDGameLayer) this.mapPlayers.get(0);
                     if(this == player) {
-                        //this.logUtil.put(new StringMaker().append("Player - Move Map: ").append(this.gdObject.x).append(",").append(this.gdObject.y).toString(), this, "move");
-                        //this.topViewGameBehavior.move(geographicMapInterfaceArray, this.velocityInterface, this, this.gdObject.x, this.gdObject.y);
+                        //this.logUtil.put(new StringMaker().append("Player - Move Map: ").append(this.gdObject.X()).append(",").append(this.gdObject.Y()).toString(), this, "move");
+                        //this.topViewGameBehavior.move(geographicMapInterfaceArray, this.velocityInterface, this, this.gdObject.x, this.gdObject.Y());
                     } else {
                         super.move();
                     }
@@ -625,7 +504,7 @@ Created By: Travis Berthelot
                 }
                 </xsl:if>
             } else {
-                //this.logUtil.put(new StringMaker().append("Map was null: ").append(this.getName()).append(CommonSeps.getInstance().SPACE).append(this.gdObject.x).append(",").append(this.gdObject.y).append(" LayerManager: ").append(this.allBinaryGameLayerManagerP).toString(), this, "move");
+                //this.logUtil.put(new StringMaker().append("Map was null: ").append(this.getName()).append(CommonSeps.getInstance().SPACE).append(this.gdObject.X()).append(",").append(this.gdObject.Y()).append(" LayerManager: ").append(this.allBinaryGameLayerManagerP).toString(), this, "move");
                 GeographicMapEventHandler.getInstance().addListener(this);
             }
 
@@ -650,8 +529,8 @@ Created By: Travis Berthelot
 
             if(TempMovementBehaviorFactory.getInstance().movementBehavior == TempMapMovementBehavior.getInstance()) {
 
-            if(this.allBinaryGameLayerManagerP == AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER) {
-                this.this.logUtil.putF(new StringMaker().append("1LayerManager was null: ").append(this.getName()).append(CommonSeps.getInstance().SPACE).appendint(this.gdObject.x).append(",").appendint(this.gdObject.y).append(" LayerManager: ").append(stringUtil.toString(this.allBinaryGameLayerManagerP)).toString(), this, "move");
+            if(this.allBinaryGameLayerManagerP == AllBinaryGameLayerManager.getNullInstance()) {
+                this.logUtil.putF(new StringMaker().append("1LayerManager was null: ").append(this.getName()).append(CommonSeps.getInstance().SPACE).appendint(this.gdObject.X()).append(",").appendint(this.gdObject.Y()).append(" LayerManager: ").append(stringUtil.toString(this.allBinaryGameLayerManagerP)).toString(), this, "move");
                 return;
             }
 
@@ -667,28 +546,28 @@ Created By: Travis Berthelot
                 if(this.gdObject.type == this.gameGlobals.TILEMAP__COLLISIONMASK) {
 
                 } else if(this.gdObject.type == this.gameGlobals.TILEMAP__TILEMAP) {
-                    if(<xsl:call-template name="globals" ><xsl:with-param name="name" >Player</xsl:with-param></xsl:call-template>.PlayerGDGameLayerList.size() <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
-                    final GDGameLayer player = (GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" >Player</xsl:with-param></xsl:call-template>.PlayerGDGameLayerList.get(0);
-                    //this.logUtil.put(new StringMaker().append("Move Map: ").append(this.gdObject.x).append(",").append(this.gdObject.y).toString(), this, "move2");
+                    if(this.mapPlayers.size() <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
+                    final GDGameLayer player = (GDGameLayer) this.mapPlayers.get(0);
+                    //this.logUtil.put(new StringMaker().append("Move Map: ").append(this.gdObject.X()).append(",").append(this.gdObject.Y()).toString(), this, "move2");
                     
                     //basicGeographicMapUtil.move(geographicMapInterfaceArray, -x, -y);
                     basicGeographicMapUtil.setPosition(geographicMapInterfaceArray, x, y);
 
-//                    if(this.topViewGameBehavior.move(geographicMapInterfaceArray, this.velocityInterface, player, this.gdObject.x, this.gdObject.y)) {
+//                    if(this.topViewGameBehavior.move(geographicMapInterfaceArray, this.velocityInterface, player, this.gdObject.x, this.gdObject.Y())) {
 //                        lastX = this.gdObject.x;
 //                        lastY = this.gdObject.y;
 //                    } else {
 //                        //this.gdObject.setX(lastX);
 //                        //this.gdObject.setY(lastY);
-//                        //this.logUtil.put(new StringMaker().append("Move Back?: ").append(this.gdObject.x).append(CommonSeps.getInstance().COMMA).append(this.gdObject.y).toString(), this, "move");
+//                        //this.logUtil.put(new StringMaker().append("Move Back?: ").append(this.gdObject.X()).append(CommonSeps.getInstance().COMMA).append(this.gdObject.Y()).toString(), this, "move");
 //                    }
                     }
                 } else {
-                    if(<xsl:call-template name="globals" ><xsl:with-param name="name" >Player</xsl:with-param></xsl:call-template>.PlayerGDGameLayerList.size() <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
-                    final GDGameLayer Player = (GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" >Player</xsl:with-param></xsl:call-template>.PlayerGDGameLayerList.get(0);
+                    if(this.mapPlayers.size() <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
+                    final GDGameLayer Player = (GDGameLayer) this.mapPlayers.get(0);
                     if(this == Player) {
-                        //this.logUtil.put(new StringMaker().append("Player - Move Map: ").append(this.gdObject.x).append(",").append(this.gdObject.y).toString(), this, "move2");
-                        //this.topViewGameBehavior.move(geographicMapInterfaceArray, this.velocityInterface, this, this.gdObject.x, this.gdObject.y);
+                        //this.logUtil.put(new StringMaker().append("Player - Move Map: ").append(this.gdObject.X()).append(",").append(this.gdObject.Y()).toString(), this, "move2");
+                        //this.topViewGameBehavior.move(geographicMapInterfaceArray, this.velocityInterface, this, this.gdObject.x, this.gdObject.Y());
                     } else {
                         super.move();
                     }
@@ -696,7 +575,7 @@ Created By: Travis Berthelot
                 }
                 </xsl:if>
             } else {
-                //this.logUtil.put(new StringMaker().append("Map was null: ").append(this.getName()).append(CommonSeps.getInstance().SPACE).append(this.gdObject.x).append(",").append(this.gdObject.y).append(" LayerManager: ").append(this.allBinaryGameLayerManagerP).toString(), this, "move2");
+                //this.logUtil.put(new StringMaker().append("Map was null: ").append(this.getName()).append(CommonSeps.getInstance().SPACE).append(this.gdObject.X()).append(",").append(this.gdObject.Y()).append(" LayerManager: ").append(this.allBinaryGameLayerManagerP).toString(), this, "move2");
                 GeographicMapEventHandler.getInstance().addListener(this);
             }
 
@@ -768,324 +647,6 @@ Created By: Travis Berthelot
     
         </xsl:if>
 
-        <xsl:for-each select="layouts" >
-            <xsl:variable name="layoutIndex" select="position() - 1" />
-                                
-            <xsl:for-each select="objects" >
-                
-                <xsl:for-each select="behaviors" >
-                //Behavior name=<xsl:value-of select="name" /> as <xsl:value-of select="type" /> - START
-                    <xsl:if test="type = 'PlatformBehavior::PlatformerObjectBehavior'" >
-
-    public void initInputProcessors() {
-        this.inputProcessorArray[Canvas.UP] = new SpecialUpGameInputProcessor(this);
-
-        this.inputProcessorArray[Canvas.KEY_NUM1] = new SpecialFireGameInputProcessor(this);
-
-        this.inputProcessorArray[Canvas.RIGHT] = new SpecialRightGameInputProcessor(this);
-
-        //-key == Canvas.LEFT
-        this.inputProcessorArray[Canvas.LEFT] = new SpecialLeftGameInputProcessor(this);
-
-        this.inputProcessorArray[Canvas.KEY_NUM0] = new Special1GameInputProcessor(this);
-
-        this.inputProcessorArray[Canvas.KEY_POUND] = new Special2GameInputProcessor(this);
-
-        /*
-       (key == Canvas.KEY_NUM5)
-       {
-       } else if (key == Canvas.KEY_NUM7)
-       {
-       } else if (key == Canvas.KEY_NUM9)
-       {
-       } else if ((key == Canvas.KEY_STAR || key == Canvas.KEY_NUM3))
-       {
-       }
-         */
-        GameInputProcessorUtil.init(this.inputProcessorArray);
-    }
-
-//    private int lastSize = -1;
-
-    public synchronized void processInput2(final AllBinaryLayerManager allbinaryLayerManager) throws Exception {
-        //this.workSpecialIndex = this.minSpecialIndex;
-
-        final BasicArrayList list = this.getGameKeyEventList();
-        final int size = list.size();
-//        if(size != lastSize) {
-//            this.logUtil.put(new StringMaker().append("Size: ").append(size).toString(), this, "processInput");
-//            lastSize = size;
-//        }
-
-        //if (this.isSingleKeyProcessing || this.timeHelper.isTime())
-        //{
-        int key = 0;
-        GameKeyEvent gameKeyEvent;
-
-        for (int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
-            gameKeyEvent = (GameKeyEvent) list.get(index);
-            key = gameKeyEvent.getKey();
-
-            inputProcessorArray[key].process(allbinaryLayerManager, gameKeyEvent);
-        }
-        //this.updateSpecialAnimation();
-//      }
-
-        //updateGDObject(this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
-        updateGDObject(1000);
-        VelocityUtil.reduceX(this.velocityInterface, 90, 100);
-    }
-                        
-    public void terrainEvent(final int dx, final int dy, final BasicGeographicMap[] geographicMapInterfaceArray,
-            final GeographicMapCellPosition geographicMapCellPosition) throws Exception {
-    }
-
-    public void terrainMove(final BasicGeographicMap[] geographicMapInterfaceArray, final GeographicMapCellType[] geographicMapCellTypeArray, final int dx, final int dy) {
-        this.platformCharacterBehavior.terrainMove(this, geographicMapInterfaceArray, dx, dy);
-    }
-   
-    public void terrainLand() {
-        //this.specialAnimationInterfaceArray[LEGS_ANIMATION].setFrame(STANDARD_FRAME);
-    }
-
-    public void move() {
-        try {
-            if(this.allBinaryGameLayerManagerP == AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER) {
-                this.logUtil.put(new StringMaker().append("2LayerManager was null: ").append(this.gdObject.x).append(",").append(this.gdObject.y).append(" LayerManager: ").append(this.allBinaryGameLayerManagerP).toString(), this, "move");
-                return;
-            }
-        
-            final GeographicMapCompositeInterface geographicMapCompositeInterface
-                    = (GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP;
-
-            final BasicGeographicMap[] geographicMapInterfaceArray
-                    = geographicMapCompositeInterface.getGeographicMapInterface();
-
-            if(geographicMapInterfaceArray != BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY) {
-                this.platformGameBehavior.move(geographicMapInterfaceArray, this.velocityInterface, this);
-            } else {
-                //this.logUtil.putF("Map was null, this, "move");
-            }
-
-        } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "move", e);
-        }
-    }
-
-    public void up()
-    {
-        //this.logUtil.putF("Jump", this, "processInput");
-
-        this.platformGameBehavior.up((VelocityProperties) this.velocityInterface, acceleration, initialJumpBehavior, 4);
-        
-    }    
-
-    public void upp() {
-        
-    }
-    
-    public void right()
-    {
-        try {
-            if(this.allBinaryGameLayerManagerP == AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER) {
-                this.logUtil.put(new StringMaker().append("3LayerManager was null: ").append(this.getName()).append(CommonSeps.getInstance().SPACE).append(this.gdObject.x).append(",").append(this.gdObject.y).append(" LayerManager: ").append(this.allBinaryGameLayerManagerP).toString(), this, "move");
-                return;
-            }
-        
-            final GeographicMapCompositeInterface geographicMapCompositeInterface
-                    = (GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP;
-
-            final BasicGeographicMap[] geographicMapInterfaceArray
-                    = geographicMapCompositeInterface.getGeographicMapInterface();
-
-            if(geographicMapInterfaceArray != BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY) {
-                this.platformGameBehavior.right(geographicMapInterfaceArray, this.velocityInterface, this);
-            }
-        } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "right", e);
-        }
-    }
-    
-   public void rightp()
-   {
-      this.velocityInterface.getVelocityXBasicDecimalP().add(-this.acceleration.getReverse());
-      this.velocityInterface.limitXYToForwardAndReverseMaxVelocity();
-
-      //this.logUtil.putF("Right: dx: " + this.velocityInterface.getVelocityXBasicDecimalP().getUnscaled(), this, "processInput");
-      
-      //this.getVelocityProperties().addVelocity(this.acceleration.getReverse(), 180);
-
-      this.angle = 0;
-      lastDirectionKey = Canvas.RIGHT;
-      
-   }
-
-   public void leftp()
-   {
-       this.velocityInterface.getVelocityXBasicDecimalP().add(this.acceleration.getReverse());
-       this.velocityInterface.limitXYToForwardAndReverseMaxVelocity();
-
-       //this.logUtil.putF("Left: dx: " + this.velocityInterface.getVelocityXBasicDecimalP().getUnscaled(), this, "processInput");
-
-       //this.getVelocityProperties().addVelocity(this.acceleration.getReverse(), 0);
-       //this.specialAnimationArray[this.specialIndex++] = LEFT;
-
-       this.angle = 180;
-       lastDirectionKey = Canvas.LEFT;
-
-    }
-    
-    public void left()
-    {
-        try {
-            if(this.allBinaryGameLayerManagerP == AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER) {
-                this.logUtil.put(new StringMaker().append("4LayerManager was null: ").append(this.getName()).append(CommonSeps.getInstance().SPACE).append(this.gdObject.x).append(",").append(this.gdObject.y).append(" LayerManager: ").append(this.allBinaryGameLayerManagerP).toString(), this, "move");
-                return;
-            }
-
-            final GeographicMapCompositeInterface geographicMapCompositeInterface
-                    = (GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP;
-
-            final BasicGeographicMap[] geographicMapInterfaceArray
-                    = geographicMapCompositeInterface.getGeographicMapInterface();
-
-            if(geographicMapInterfaceArray != BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY) {
-                this.platformGameBehavior.left(geographicMapInterfaceArray, this.velocityInterface, this);
-            }
-
-        } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "left", e);
-        }
-    }
-        
-   public void inputFrames()
-   {
-
-      this.platformGameBehavior.inputFrames(this.velocityInterface);
-
-      //TWB - Was this supposed to be remarked
-      //this.specialAnimationInterfaceArray[HEAD_ANIMATION].setFrame(this.direction.getFrameFactor());
-
-      // this.armAnimation();
-
-      final IndexedAnimationInterface indexedAnimationInterface = this.getIndexedAnimationInterface();
-      if (this.directionChanged <xsl:text disable-output-escaping="yes" >&amp;&amp;</xsl:text> !this.isReadyForExplosion())
-      {
-         indexedAnimationInterface.setFrame(this.direction.getFrameFactor());
-      }
-
-      /*
-       * int hatFrame = (int) this.absoluteXVelocity / hatReverseDenominator;
-       * int yHatFrame = (int)
-       * Math.abs(this.velocityInterface.getVelocityYBasicDecimalP().getUnscaled()) /
-       * hatReverseDenominator; hatFrame += yHatFrame;
-       * 
-       * if (hatFrame > TOTAL_HAT_FRAMES - 1) { hatFrame = TOTAL_HAT_FRAMES -
-       * 1; }
-       * this.specialAnimationInterfaceArray[HAT_ANIMATION].setFrame(hatFrame +
-       * (this.direction.getFrameFactor() * TOTAL_HAT_FRAMES));
-       */
-
-//      final IndexedAnimationInterface legsIndexedAnimationInterface =
-//         this.specialAnimationInterfaceArray[LEGS_ANIMATION];
-//
-//      if (this.platformGameBehavior.gravityActionIndex == 0  || this.platformGameBehavior.isFallingWithoutJumpAttempt)
-//      {
-//         int legDirectionIndex = this.direction.getFrameFactor() * TOTAL_LEG_FRAMES;
-//
-//         if (this.movedEnoughForMovement || this.directionChanged)
-//         {
-//            int nextFrame = this.runFrameSequence[legsIndexedAnimationInterface.getFrame()];
-//            legsIndexedAnimationInterface.setFrame(nextFrame + legDirectionIndex);
-//         }
-//         else if (!isMovingEnough)
-//         {
-//            this.specialAnimationInterfaceArray[LEGS_ANIMATION].setFrame(STANDARD_FRAME + legDirectionIndex);
-//         }
-//      }
-
-    }
-
-    public void armAnimation() {
-//        final int armsDirectionIndex = TOTAL_ARM_FRAMES * this.direction.getFrameFactor();
-//        if (this.platformGameBehavior.gravityActionIndex <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
-//            this.specialAnimationInterfaceArray[ARMS_ANIMATION].setFrame(JUMP_ARMS_FRAME + armsDirectionIndex);
-//        } else if (!this.movedEnoughForMovement) {
-//            this.specialAnimationInterfaceArray[ARMS_ANIMATION].setFrame(armsDirectionIndex);
-//        }
-    }
-
-    @Override
-    public void reset() throws Exception
-    {
-        //this.specialIndex = this.minSpecialIndex;
-
-        this.platformGameBehavior.land((VelocityProperties) this.velocityInterface);
-        this.velocityInterface.zero();
-
-        //this.initPosition();
-
-        //this.setAnimationInterface(this.getAnimationInterfaceFactoryInterface().getInstance());
-
-        //this.getIndexedAnimationInterface().setFrame(0);
-        //directionChanged = true;
-    }
-    
-    public int getSourceId() {
-        return id;
-    }
-    
-                        <xsl:if test="1" >
-                                    
-    public synchronized void processInput(final AllBinaryLayerManager allbinaryLayerManager) throws Exception
-    {
-        try
-        {
-            this.processInput2(allbinaryLayerManager);
-
-            if (isSingleKeyProcessing)
-            {
-                this.playerGameInput.clear();
-            }
-            else
-            {
-                this.playerGameInput.update();
-            }
-
-        }
-        catch (Exception e)
-        {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "processInput");
-            //this.logUtil.putF("Danger Danger Danger ^^^%%$*($)*@)!$", this, "processInput", e);
-        }
-
-    }
-
-    public PlayerGameInput getPlayerGameInput()
-    {
-        return this.playerGameInput;
-    }
-    
-    public boolean implmentsGameInputInterface()
-    {
-        return true;
-    }
-    
-                        </xsl:if>
-                        <xsl:if test="0" >
-        
-    public synchronized void processInput(final AllBinaryLayerManager allbinaryLayerManager) throws Exception
-    {
-        this.processInput2(allbinaryLayerManager);
-    }
-
-                        </xsl:if>
-
-                    </xsl:if>
-                    //Behavior name=<xsl:value-of select="name" /> as <xsl:value-of select="type" /> - END
-                </xsl:for-each>
-            </xsl:for-each>
-        </xsl:for-each>
 
     @Override
     public void setValue(final int value) {
@@ -1188,16 +749,16 @@ Created By: Travis Berthelot
     public void updateWaypointBehavior(final BasicGeographicMap geographicMapInterface) throws Exception {
 
         final ABHashtable hashtable = new ABHashtable();
-        this.hashtable.put(groupCommonFactory.ID, this.getGroupInterface());
-        this.hashtable.put(Layer.ID, this);
-        this.hashtable.put(AllBinaryGameLayerManager.ID, allBinaryGameLayerManagerP);
+        hashtable.put(groupCommonFactory.ID, this.getGroupInterface());
+        hashtable.put(Layer.ID, this);
+        hashtable.put(AllBinaryGameLayerManager.ID, allBinaryGameLayerManagerP);
         
         this.setWaypointBehavior(
                 new GDWaypointBehavior2(
                         this, 
                         (CollidableDestroyableDamageableLayer) 
                         waypointLayerInterfaceFactoryInterface.getNextInstance(
-                                this.hashtable, x, y, z))
+                                hashtable, x, y, z))
                 );
 
         this.updateWaypointBehavior2(geographicMapInterface);
@@ -1541,7 +1102,7 @@ Created By: Travis Berthelot
         //final AngleInfo angleInfo = ((RotationAnimation) this.indexedAnimationInterfaceArray[0]).getAngleInfo();
         //final int angle = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() - 270);
         
-        final int angle = gdObject.angle;
+        final int angle = gdObject.angleP;
         
         //final int angle = angleInfo.getAngle();
 
@@ -1744,16 +1305,24 @@ Created By: Travis Berthelot
     {
         //this.logUtil.put(this.getName(), this, "forward");
 
-        //TWB - temp hack for path finding to work
+        <xsl:choose>
+        <xsl:when test="/game/layouts[2]/objects[variables/name='speed'] or /game/layouts[2]/objectsGroups/variables[name='speed']">
         final org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies Enemies = (org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies) gdObject;
+        final int step = (int)Enemies.speed;
+        </xsl:when>
+        <xsl:otherwise>
+        final GDObject Enemies = this.gdObject;
+        final int step = Math.max(Math.abs(this.isMovingX()), Math.abs(this.isMovingY()));
+        </xsl:otherwise>
+        </xsl:choose>
         if (this.direction == 0) {
-            Enemies.setX(Enemies.x + -(Enemies.speed));
+            Enemies.setX(Enemies.X() + -(step));
         } else if (this.direction == 1) {
-            Enemies.setX(Enemies.x + (Enemies.speed));
+            Enemies.setX(Enemies.X() + (step));
         } else if (this.direction == 2) {
-            Enemies.setY(Enemies.y + -(Enemies.speed));
+            Enemies.setY(Enemies.Y() + -(step));
         } else if (this.direction == 3) {
-            Enemies.setY(Enemies.y + (Enemies.speed));
+            Enemies.setY(Enemies.Y() + (step));
         }
         this.updatePosition();
 
@@ -1776,9 +1345,11 @@ Created By: Travis Berthelot
         }
         //TWB - temp hack for path finding to work
         final org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies Enemies = (org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies) gdObject;
+        <xsl:if test="/game/variables[name='walkAnimationArray']">
         Enemies.direction = this.direction;
         final String animationName = gdObject.getAnimation(this.gdObject.ObjectName() + this.gameGlobals.walkAnimationArray[this.direction]);
-        if(gdObject.setAnimation(animationName)) this.resetAnimation();
+        if(gdObject.setAnimation(animationName)) { this.resetAnimation(); }
+        </xsl:if>
         
         this.updateAngle();
 
@@ -1801,9 +1372,11 @@ Created By: Travis Berthelot
         }
         //TWB - temp hack for path finding to work
         final org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies Enemies = (org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies) gdObject;
+        <xsl:if test="/game/variables[name='walkAnimationArray']">
         Enemies.direction = this.direction;
         final String animationName = gdObject.getAnimation(this.gdObject.ObjectName() + this.gameGlobals.walkAnimationArray[this.direction]);
-        if(gdObject.setAnimation(animationName)) this.resetAnimation();
+        if(gdObject.setAnimation(animationName)) { this.resetAnimation(); }
+        </xsl:if>
 
         this.updateAngle();
         
@@ -1830,28 +1403,17 @@ Created By: Travis Berthelot
             <xsl:variable name="layoutIndex" select="position() - 1" />
                         
             public void handleLayout<xsl:value-of select="$layoutIndex" />() {
+                <xsl:if test="/game/layouts/objects/type='TileMap::TileMap'">
+                    <xsl:choose>
+                        <xsl:when test="objects[name='Player']">
+                            this.mapPlayers = GD<xsl:value-of select="$layoutIndex"/>SpecialAnimationGlobals.getInstance().PlayerGDGameLayerList;
+                        </xsl:when>
+                        <xsl:when test="/game/objects[name='Player']">
+                            this.mapPlayers = this.gameGlobals.PlayerGDGameLayerList;
+                        </xsl:when>
+                    </xsl:choose>
+                </xsl:if>
 
-            <xsl:for-each select="objects" >
-
-                <xsl:for-each select="behaviors" >
-                //Behavior name=<xsl:value-of select="name" /> as <xsl:value-of select="type" />
-                    <xsl:if test="type = 'PlatformBehavior::PlatformerObjectBehavior'" >
-                        
-                        <xsl:if test="1" >
-                        this.playerGameInput = new PlayerGameInput(this.getGameKeyEventList(), 0);
-
-                        //if (allBinaryGameLayerManager.getGameInfo().getGameType() != GameTypeFactory.getInstance().BOT)
-                        //{   
-                            GameKeyEventHandler.getInstance().addListener(playerGameInput, playerGameInput.getPlayerInputId());
-                            //AllBinaryGameCanvas.addPlayerGameInput(((PlayerGameInputCompositeInterface) this.playerLayer).getPlayerGameInput());
-                        //}
-
-                        </xsl:if>
-
-                        this.initInputProcessors();               
-                    </xsl:if>
-                </xsl:for-each>
-            </xsl:for-each>
             
             }            
         </xsl:for-each>

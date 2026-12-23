@@ -47,7 +47,7 @@ Created By: Travis Berthelot
                     
                     //this.logUtil.putF(EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
 
-                    final int eSize = <xsl:value-of select="repeatExpression" />;
+                    final int eSize = <xsl:call-template name="repeatCount"/>;
                     for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> eSize; index++) {
                     
                     <xsl:variable name="foundSubProcessing" >
@@ -116,6 +116,11 @@ Created By: Travis Berthelot
                         //LinkedObjects::PickObjectsLinkedTo does not have process() logic
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process();
                             </xsl:when>
+                            <xsl:when test="type/value='AjoutHasard' and ancestor::layouts[1]/objects/name=parameters[2]">
+                                <xsl:variable name="randomName" select="parameters[2]"/>
+                                <xsl:variable name="visibility" select="preceding-sibling::conditions[type/value='Visible' and parameters[1]=$randomName][1]"/>
+                        if(this.globals.instructions.chooseRandom(this.globals.<xsl:value-of select="$randomName"/>GDGameLayerList, <xsl:choose><xsl:when test="$visibility/type/inverted='true'">-1</xsl:when><xsl:when test="$visibility">1</xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>)) {
+                            </xsl:when>
                             <xsl:otherwise>
                         if(this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process()) {
                             </xsl:otherwise>
@@ -133,7 +138,8 @@ Created By: Travis Berthelot
                         <xsl:if test="type != 'BuiltinCommonInstructions::Comment' and type != 'BuiltinCommonInstructions::Link'" >
                             //Event nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="type" /> <xsl:if test="target" > target=<xsl:value-of select="target" /></xsl:if>
                             //Events only - //Event - //<xsl:value-of select="type" /> - call
-                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process();
+                            <xsl:variable name="randomName" select="../conditions[type/value='AjoutHasard' and parameters[2]=ancestor::layouts[1]/objects/name]/parameters[2]"/>
+                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].<xsl:choose><xsl:when test="$randomName and actions and not(actions[parameters[1]!=$randomName]) and not(events)">processIndex(this.globals.instructions.randomIndex())</xsl:when><xsl:otherwise>process()</xsl:otherwise></xsl:choose>;
                         </xsl:if>
                         <xsl:if test="type = 'BuiltinCommonInstructions::Link'" >
                             //Event nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> position=<xsl:value-of select="position()" /> type=<xsl:value-of select="type" /> 
@@ -180,7 +186,7 @@ Created By: Travis Berthelot
                     
                     //this.logUtil.putF(EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
 
-                    final int eSize = <xsl:value-of select="repeatExpression" />;
+                    final int eSize = <xsl:call-template name="repeatCount"/>;
                     for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> eSize; index++) {
 
                     <xsl:for-each select="conditions" >
@@ -274,7 +280,7 @@ Created By: Travis Berthelot
 
                     //this.logUtil.putF(EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "motion", this, this.commonStrings.PROCESS);
 
-                    final int eSize = <xsl:value-of select="repeatExpression" />;
+                    final int eSize = <xsl:call-template name="repeatCount"/>;
                     for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> eSize; index++) {
 
                     <xsl:for-each select="conditions" >
@@ -347,7 +353,7 @@ Created By: Travis Berthelot
                         
                     //this.logUtil.putF(EVENT_AS_STRING_GD_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
 
-                    final int eSize = <xsl:value-of select="repeatExpression" />;
+                    final int eSize = <xsl:call-template name="repeatCount"/>;
                     for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> eSize; index++) {
 
                     <xsl:for-each select="conditions" >
@@ -420,7 +426,7 @@ Created By: Travis Berthelot
 
                     //this.logUtil.putF(EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "release, this, this.globals.PROCESS_RELEASE);
 
-                    final int eSize = <xsl:value-of select="repeatExpression" />;
+                    final int eSize = <xsl:call-template name="repeatCount"/>;
                     for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> eSize; index++) {
 
                     <xsl:for-each select="conditions" >
@@ -495,4 +501,19 @@ Created By: Travis Berthelot
 
     </xsl:template>
 
+    <xsl:template name="repeatCount">
+        <xsl:variable name="expression" select="normalize-space(repeatExpression)"/>
+        <xsl:if test="starts-with($expression, 'StartedTouchCount(') or starts-with($expression, 'Random(') or starts-with($expression, 'GlobalVariable(')">this.gdUtil.</xsl:if>
+        <xsl:choose>
+            <xsl:when test="contains($expression,'::') and /game/eventsFunctionsExtensions[name=substring-before($expression,'::')]/eventsFunctions[name=substring-before(substring-after($expression,'::'),'(') and functionType='Expression']">
+                this.globals.instructions.repeatExtensionCount(this.globals, this.gameGlobals,
+                    GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(substring-before($expression,'('),':','_')"/>GDNode,
+                    "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="substring($expression,string-length(substring-before($expression,'(')) + 2,string-length(substring-after($expression,'(')) - 1)"/></xsl:call-template>")
+            </xsl:when>
+            <xsl:when test="starts-with($expression, 'Variable(') or starts-with($expression, 'Inventory::Count(') or starts-with($expression, 'SceneInstancesCount(') or ancestor::layouts/objectsGroups/name=substring-before($expression,'.')">
+                this.globals.instructions.repeatCount(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$expression"/></xsl:call-template>")
+            </xsl:when>
+            <xsl:otherwise><xsl:value-of select="repeatExpression"/></xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
 </xsl:stylesheet>

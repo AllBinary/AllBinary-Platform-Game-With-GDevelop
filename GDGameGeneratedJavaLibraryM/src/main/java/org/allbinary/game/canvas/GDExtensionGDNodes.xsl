@@ -68,6 +68,16 @@ Created By: Travis Berthelot
                 import org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton;
                 import org.allbinary.game.layer.AllBinaryGameLayerManager;
                 import org.allbinary.game.layer.GDGameLayer;
+                import org.allbinary.TsUtil;
+                import org.allbinary.canvas.GameGlobalsFactory;
+                import org.allbinary.graphics.color.SmallBasicColorCacheFactory;
+                import org.allbinary.graphics.color.BasicColorUtil;
+                import org.allbinary.input.event.VirtualKeyboardEventHandler;
+                import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
+                import org.allbinary.time.GameTickTimeDelayHelper;
+                import org.allbinary.time.GameTickTimeDelayHelperFactory;
+                import org.allbinary.game.layer.behavior.GDBehaviorUtil;
+                import org.allbinary.game.layout.GDStrings;
                 import org.allbinary.game.layout.GDNode;
                 import org.allbinary.game.layout.GDObject;
                 import org.allbinary.game.layout.BaseGDNodeStats;
@@ -75,6 +85,7 @@ Created By: Travis Berthelot
                 import org.allbinary.game.layer.special.TempGameLayerUtil;
                 import org.allbinary.game.rand.MyRandomFactory;
                 import org.allbinary.input.motion.gesture.MotionGestureInput;
+                import org.allbinary.input.motion.gesture.TouchMotionGestureFactory;
                 import org.allbinary.input.motion.gesture.observer.MotionGestureEvent;
                 import org.allbinary.string.CommonStrings;
                 import org.allbinary.string.CommonSeps;
@@ -129,7 +140,7 @@ Created By: Travis Berthelot
                 <xsl:variable name="eventsFunctionsName" ><xsl:value-of select="name" /></xsl:variable>
                     <xsl:if test="$extensionName = 'TextInputVirtualKeyboard' or $extensionName = 'TouchScreen' or $extensionName = 'PanelSpriteSlider' or $extensionName = 'MirrorFillBarExtension' or $extensionName = 'SpriteMultitouchJoystick'" >//</xsl:if>public final GDNode <xsl:value-of select="$extensionName" />__<xsl:value-of select="$eventsFunctionsName" />GDNode;
             </xsl:for-each>
-            <xsl:for-each select="eventsBasedObjects" >
+            <xsl:for-each select="eventsBasedObjects | eventsBasedBehaviors[not(name = ../eventsBasedObjects/name)]" >
                 <xsl:variable name="eventsBasedObjectsName" ><xsl:value-of select="name" /></xsl:variable>
                 <xsl:for-each select="eventsFunctions" >
                     <xsl:variable name="eventsFunctionsName" ><xsl:value-of select="name" /></xsl:variable>
@@ -154,24 +165,42 @@ Created By: Travis Berthelot
                 //functionType=<xsl:value-of select="functionType" />
                 <xsl:if test="functionType = 'StringExpression'" >
                 //<xsl:for-each select="parameters" >type=<xsl:value-of select="type" /></xsl:for-each>
-                public String <xsl:value-of select="$eventsFunctionsName" />(<xsl:for-each select="parameters" ><xsl:if test="type = 'scenevar'" >String</xsl:if><xsl:text> </xsl:text><xsl:value-of select="type" /></xsl:for-each>) {
-                    return stringUtil.EMPTY_STRING;
+                public String <xsl:value-of select="$eventsFunctionsName" />(final Object... arguments) {
+                    final Object[] slots = new Object[arguments.length + 1];
+                    System.arraycopy(arguments, 0, slots, 1, arguments.length);
+                    final GDNode node = GDExtensionGDNodes.this.<xsl:value-of select="$extensionName"/>__<xsl:value-of select="$eventsFunctionsName"/>GDNode;
+                    node.processExtensionParams(slots, new int[slots.length], new long[slots.length], new float[slots.length]);
+                    return String.valueOf(node.getReturnValue());
                 }
                 </xsl:if>
                 </xsl:if>
             </xsl:for-each>
             <xsl:for-each select="eventsBasedObjects" >
                 <xsl:variable name="eventsBasedObjectsName" ><xsl:value-of select="name" /></xsl:variable>
+                <xsl:if test="$eventsBasedObjectsName=$extensionName and not($extensionName = 'TextInputVirtualKeyboard' or $extensionName = 'TouchScreen' or $extensionName = 'PanelSpriteSlider' or $extensionName = 'MirrorFillBarExtension' or $extensionName = 'SpriteMultitouchJoystick')">
+                <xsl:for-each select="eventsFunctions[functionType='ExpressionAndCondition' and expressionType/type='string']">
+                    <xsl:if test="not(../../eventsFunctions/name = name)">
+                    public String <xsl:value-of select="name"/>(final Object... arguments) {
+                        return this.<xsl:value-of select="$eventsBasedObjectsName"/>EventBasedObject.<xsl:value-of select="name"/>(arguments);
+                    }
+                    </xsl:if>
+                </xsl:for-each>
+                </xsl:if>
                 public class <xsl:value-of select="$eventsBasedObjectsName" />EventBasedObject {
                 <xsl:for-each select="eventsFunctions" >
                     <xsl:variable name="eventsFunctionsName" ><xsl:value-of select="name" /></xsl:variable>
                     <xsl:if test="not(functionType = 'Action' or functionType = 'Condition')" >
                     //functionType=<xsl:value-of select="functionType" />
-                    <xsl:if test="functionType = 'StringExpression'" >
-                        //<xsl:for-each select="parameters" >type=<xsl:value-of select="type" /></xsl:for-each>
-                        public <xsl:value-of select="expressionType" /><xsl:text> </xsl:text><xsl:value-of select="$eventsFunctionsName" />(<xsl:for-each select="parameters" ><xsl:if test="type = 'scenevar'" >String</xsl:if><xsl:text> </xsl:text><xsl:value-of select="type" /></xsl:for-each>) {
-                        return stringUtil.EMPTY_STRING;
-                    }
+                    <xsl:if test="not($extensionName = 'TextInputVirtualKeyboard' or $extensionName = 'TouchScreen' or $extensionName = 'PanelSpriteSlider' or $extensionName = 'MirrorFillBarExtension' or $extensionName = 'SpriteMultitouchJoystick')">
+                    <xsl:if test="functionType = 'StringExpression' or (functionType = 'ExpressionAndCondition' and expressionType/type = 'string')">
+                        public String <xsl:value-of select="$eventsFunctionsName" />(final Object... arguments) {
+                            final Object[] slots = new Object[arguments.length + 1];
+                            System.arraycopy(arguments, 0, slots, 1, arguments.length);
+                            final GDNode node = GDExtensionGDNodes.this.<xsl:value-of select="$extensionName"/>__<xsl:value-of select="$eventsBasedObjectsName"/>__<xsl:value-of select="$eventsFunctionsName"/>GDNode;
+                            node.processExtensionParams(slots, new int[slots.length], new long[slots.length], new float[slots.length]);
+                            return String.valueOf(node.getReturnValue());
+                        }
+                    </xsl:if>
                     </xsl:if>
                     </xsl:if>
                 </xsl:for-each>
@@ -196,7 +225,7 @@ Created By: Travis Berthelot
                 <xsl:variable name="eventsFunctionsName" ><xsl:value-of select="name" /></xsl:variable>
                         <xsl:if test="$extensionName = 'TextInputVirtualKeyboard' or $extensionName = 'TouchScreen' or $extensionName = 'PanelSpriteSlider' or $extensionName = 'MirrorFillBarExtension' or $extensionName = 'SpriteMultitouchJoystick'" >//</xsl:if>GDNode <xsl:value-of select="$extensionName" />__<xsl:value-of select="$eventsFunctionsName" />GDNode = null;
             </xsl:for-each>
-            <xsl:for-each select="eventsBasedObjects" >
+            <xsl:for-each select="eventsBasedObjects | eventsBasedBehaviors[not(name = ../eventsBasedObjects/name)]" >
                 <xsl:variable name="eventsBasedObjectsName" ><xsl:value-of select="name" /></xsl:variable>
                 <xsl:for-each select="eventsFunctions" >
                     <xsl:variable name="eventsFunctionsName" ><xsl:value-of select="name" /></xsl:variable>
@@ -230,7 +259,7 @@ Created By: Travis Berthelot
                 <xsl:variable name="eventsFunctionsName" ><xsl:value-of select="name" /></xsl:variable>
                         <xsl:if test="$extensionName = 'TextInputVirtualKeyboard' or $extensionName = 'TouchScreen' or $extensionName = 'PanelSpriteSlider' or $extensionName = 'MirrorFillBarExtension' or $extensionName = 'SpriteMultitouchJoystick'" >//</xsl:if>this.<xsl:value-of select="$extensionName" />__<xsl:value-of select="$eventsFunctionsName" />GDNode = <xsl:value-of select="$extensionName" />__<xsl:value-of select="$eventsFunctionsName" />GDNode;
             </xsl:for-each>
-            <xsl:for-each select="eventsBasedObjects" >
+            <xsl:for-each select="eventsBasedObjects | eventsBasedBehaviors[not(name = ../eventsBasedObjects/name)]" >
                 <xsl:variable name="eventsBasedObjectsName" ><xsl:value-of select="name" /></xsl:variable>
                 <xsl:for-each select="eventsFunctions" >
                     <xsl:variable name="eventsFunctionsName" ><xsl:value-of select="name" /></xsl:variable>
@@ -246,11 +275,13 @@ Created By: Travis Berthelot
             <xsl:variable name="extensionName" ><xsl:value-of select="name" /></xsl:variable>
             <xsl:if test="not($extensionName = 'TextInputVirtualKeyboard' or $extensionName = 'TouchScreen' or $extensionName = 'PanelSpriteSlider' or $extensionName = 'MirrorFillBarExtension' or $extensionName = 'SpriteMultitouchJoystick')" >
             <xsl:for-each select="eventsFunctions" >
-                <xsl:call-template name="eventsFunctions" />
+                <xsl:variable name="numeric"><xsl:call-template name="extensionUsesNumericBody"/></xsl:variable>
+                    <xsl:if test="$numeric != 'yes'"><xsl:call-template name="eventsFunctions" /></xsl:if>
             </xsl:for-each>
-            <xsl:for-each select="eventsBasedObjects" >
+            <xsl:for-each select="eventsBasedObjects | eventsBasedBehaviors[not(name = ../eventsBasedObjects/name)]" >
                 <xsl:for-each select="eventsFunctions" >
-                    <xsl:call-template name="eventsFunctions" />
+                    <xsl:variable name="numeric"><xsl:call-template name="extensionUsesNumericBody"/></xsl:variable>
+                    <xsl:if test="$numeric != 'yes'"><xsl:call-template name="eventsFunctions" /></xsl:if>
                 </xsl:for-each>
             </xsl:for-each>
             </xsl:if>

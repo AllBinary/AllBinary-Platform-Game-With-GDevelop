@@ -168,17 +168,22 @@ Created By: Travis Berthelot
                                                         <xsl:value-of select="$paramText" />
                                                     </xsl:with-param>
                                                     <xsl:with-param name="find" >Variable(<xsl:value-of select="$key" />)</xsl:with-param>
-                                                    <xsl:with-param name="replacementText" >Variable(<xsl:value-of select="$name" />.<xsl:value-of select="$key" />)</xsl:with-param>
+                                                    <xsl:with-param name="replacementText" >Variable(<xsl:value-of select="$name" />.<xsl:value-of select="$key" /><xsl:if test="$key = 'angle'">P</xsl:if>)</xsl:with-param>
                                                 </xsl:call-template>
                                             </xsl:if>
                                             <xsl:if test="string-length($key) = 0" >
                                                 //Text - 3
-                                                <xsl:value-of select="$paramText" />
+                                                <xsl:choose>
+                                                    <xsl:when test="contains($paramText, '.PointX(&quot;globals.') or contains($paramText, '.PointY(&quot;globals.')">
+                                                        <xsl:call-template name="createCoordinate"><xsl:with-param name="expression" select="translate($paramText,'&quot;','')"/></xsl:call-template>
+                                                    </xsl:when>
+                                                    <xsl:otherwise><xsl:if test="ancestor::layouts[1]/variables[type='number']/name=$paramText">this.globals.</xsl:if><xsl:value-of select="$paramText" /></xsl:otherwise>
+                                                </xsl:choose>
                                             </xsl:if>,<xsl:text> </xsl:text>
                                         </xsl:if>
                                         <xsl:if test="position() = last()" >
                                             //Text - 4
-                                            <xsl:value-of select="text()" />);
+                                            <xsl:choose><xsl:when test="string-length(normalize-space(.)) = 0">0</xsl:when><xsl:otherwise><xsl:value-of select="."/></xsl:otherwise></xsl:choose>);
                                         </xsl:if>
                                     </xsl:for-each>
 

@@ -1,0 +1,722 @@
+package org.allbinary.game.canvas;
+
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDPrimitiveDrawing;
+import org.allbinary.graphics.color.BasicColorFactory;
+import org.allbinary.game.layout.GDNode;
+import org.allbinary.util.BasicArrayList;
+
+/** Event-based extension wrapper with a fresh parameter and object scope on every invocation. */
+public class GDExtensionExpression extends GDNode {
+    private final GDGlobals game;
+    private final Object registry;
+    private final String[] names;
+    private Object result = 0;
+
+    public GDExtensionExpression(final int id, final GDGlobals game, final Object registry, final String[] names) {
+        super(id);
+        this.game = game;
+        this.names = names;
+        this.registry = registry;
+    }
+
+    @Override
+    public final boolean processExtensionParams(final Object[] objects, final int[] ints,
+            final long[] longs, final float[] floats) {
+        final Frame frame = new Frame(GDSceneGlobals.current(), this.game, this.registry);
+        if (objects != null && objects.length > 0 && objects[0] instanceof HashMap) {
+            for (final Map.Entry<?, ?> entry : ((HashMap<?, ?>) objects[0]).entrySet()) {
+                if (entry.getValue() instanceof GDGameLayer) { frame.bind(String.valueOf(entry.getKey()), entry.getValue()); }
+            }
+        }
+        for (int i = 1; i < this.names.length; i++) {
+            if (objects != null && i < objects.length && objects[i] != null) {
+                frame.bind(this.names[i], objects[i]);
+            } else if (ints != null && i < ints.length) {
+                frame.bind(this.names[i], ints[i]);
+            }
+        }
+        try {
+            if (objects != null && objects.length > 0 && objects[0] instanceof String[][]) {
+                for (final String[] entry : (String[][]) objects[0]) {
+                    frame.defaultValue(entry[0], entry[1], entry[2]);
+                }
+            }
+            this.evaluate(frame);
+            this.result = frame.hasReturn ? frame.returned : Double.valueOf(frame.result);
+            return true;
+        } catch (final Exception problem) {
+            throw new IllegalStateException(problem);
+        }
+    }
+
+    /** Dispatch scene action parameters to all selected instances of a behavior. */
+    public boolean processBehavior(final GDSceneGlobals scene, final String[] params,
+            final String[] types, final int index, final GDGameLayer[] picks) throws Exception {
+        final Frame frame = new Frame(scene, this.game, this.registry);
+        final ArrayList<GDGameLayer> layers = new ArrayList<>();
+        frame.context = picks;
+        frame.collect(params[0], layers);
+        for (int i = 0; i < layers.size(); i++) {
+            final GDGameLayer layer = layers.get(i);
+            if (index >= 0 && i != index) { continue; }
+            if (picks.length > 0 && !GDExtensionExpression.contains(picks, layer) && GDExtensionExpression.hasSelection(picks, layers)) { continue; }
+            final Object[] args = new Object[this.names.length];
+            args[1] = layer;
+            for (int p = 1; p < types.length && p < params.length; p++) {
+                if ("expression".equals(types[p])) {
+                    args[p + 1] = Double.valueOf(frame.number(params[p]));
+                } else {
+                    args[p + 1] = frame.text(params[p]);
+                }
+            }
+            this.processExtensionParams(args, new int[args.length], new long[args.length], new float[args.length]);
+        }
+        return true;
+    }
+
+    private static boolean contains(final GDGameLayer[] picks, final GDGameLayer layer) {
+        for (final GDGameLayer picked : picks) { if (picked == layer) { return true; } }
+        return false;
+    }
+
+    private static boolean hasSelection(final GDGameLayer[] picks, final ArrayList<GDGameLayer> layers) {
+        for (final GDGameLayer picked : picks) { if (layers.contains(picked)) { return true; } }
+        return false;
+    }
+
+    public void stepBehavior(final BasicArrayList layers, final String behavior, final String[][] defaults) {
+        for (int i = 0; i < layers.size(); i++) {
+            final GDGameLayer layer = (GDGameLayer) layers.get(i);
+            if (!GDSceneGlobals.current().instructions.enabled(layer, behavior)) { continue; }
+            final Object[] parameters = {defaults, layer, behavior};
+            this.processExtensionParams(parameters, new int[3], new long[3], new float[3]);
+        }
+    }
+
+    protected void evaluate(final Frame frame) throws Exception {
+        throw new UnsupportedOperationException("Missing expression body");
+    }
+
+    @Override
+    public final Object getReturnValue() {
+        return this.result;
+    }
+
+    public static final class Frame extends GDInstructionOperands {
+        private final HashMap<String, ArrayList<GDGameLayer>> groups = new HashMap<>();
+        private final HashMap<String, GDExtensionObjectList> factories = new HashMap<>();
+        private int iterationCount;
+
+        public boolean canContinue() {
+            if (++this.iterationCount > 1000000) { throw new IllegalStateException("Extension loop did not finish"); }
+            return true;
+        }
+
+        public int repetitions(final String expression) throws Exception {
+            return Math.max(0, (int) this.number(expression));
+        }
+
+        private String indexedPath(final String path) throws Exception {
+            int start = path.indexOf('[');
+            if (start < 0) { return path; }
+            final StringBuilder result = new StringBuilder(path.substring(0, start));
+            while (start >= 0) {
+                final int end = path.indexOf(']', start + 1);
+                if (end < 0) { throw new IllegalArgumentException(path); }
+                final String key = path.substring(start + 1, end);
+                if (key.contains("GetArgumentAsString(")) {
+                    result.append('.').append(this.text(key));
+                } else if (this.arguments.get(key) instanceof String) {
+                    result.append('.').append(this.arguments.get(key));
+                } else {
+                    result.append('.').append((int)this.number(key));
+                }
+                start = path.indexOf('[', end + 1);
+                result.append(path, end + 1, start < 0 ? path.length() : start);
+            }
+            return result.toString();
+        }
+        private double result;
+        private Object returned = 0;
+        private boolean hasReturn;
+
+        private final Object registry;
+
+        Frame(final GDSceneGlobals scene, final GDGlobals game, final Object registry) {
+            super(scene, game);
+            this.registry = registry;
+        }
+
+        private void bind(final String name, final Object value) {
+            final ArrayList<GDGameLayer> layers = new ArrayList<>();
+            if (value instanceof GDExtensionObjectList) {
+                final GDExtensionObjectList factory = (GDExtensionObjectList) value;
+                this.factories.put(name, factory);
+                this.bind(name, factory.instances);
+                return;
+            }
+            if (value instanceof BasicArrayList) {
+                final BasicArrayList group = (BasicArrayList) value;
+                for (int i = 0; i < group.size(); i++) {
+                    layers.add((GDGameLayer) group.get(i));
+                }
+            } else if (value instanceof GDGameLayer[]) {
+                for (final GDGameLayer layer : (GDGameLayer[]) value) {
+                    if (layer != null) { layers.add(layer); }
+                }
+            } else if (value instanceof GDGameLayer) {
+                layers.add((GDGameLayer) value);
+            } else {
+                this.arguments.put(name, value);
+                return;
+            }
+            this.groups.put(name, layers);
+            if (!layers.isEmpty()) { this.select(name, layers.get(0)); }
+        }
+
+        public ArrayList<GDGameLayer> layers(final String name) {
+            if (!this.groups.containsKey(name)) { throw new IllegalArgumentException("No object argument " + name); }
+            return this.groups.get(name);
+        }
+
+        public ArrayList<GDGameLayer> snapshot(final String name) {
+            // Creation and deletion inside a ForEach must not mutate its iterator.
+            return new ArrayList<>(this.layers(name));
+        }
+
+        public void select(final String name, final GDGameLayer layer) {
+            this.arguments.put(name, layer);
+        }
+
+        @Override
+        void collect(final String name, final ArrayList<GDGameLayer> list) throws Exception {
+            if (this.groups.containsKey(name)) {
+                list.clear();
+                if (this.arguments.get(name) instanceof GDGameLayer) {
+                    list.add((GDGameLayer) this.arguments.get(name));
+                }
+            } else {
+                super.collect(name, list);
+            }
+        }
+
+        @Override
+        int countInstances(final String name, final boolean picked) throws Exception {
+            if (this.groups.containsKey(name)) { return this.groups.get(name).size(); }
+            return super.countInstances(name, picked);
+        }
+
+        public ArrayList<String> childKeys(final String source) throws Exception {
+            final ArrayList<String> keys = new ArrayList<>();
+            final Object container = this.variables.get(this.scene,source);
+            if (container instanceof Map) {
+                for (final Object key : ((Map<?,?>)container).keySet()) { keys.add(String.valueOf(key)); }
+            } else if (container.getClass().isArray()) {
+                for (int i = 0; i < Array.getLength(container); i++) { keys.add(Integer.toString(i)); }
+            }
+            return keys;
+        }
+
+        public void bindChild(final String source, final String key, final String keyName, final String valueName) throws Exception {
+            final Object container = this.variables.get(this.scene,source);
+            final Object child = container instanceof Map ? ((Map<?,?>)container).get(key) : Array.get(container,Integer.parseInt(key));
+            if (!keyName.isEmpty()) { this.arguments.put(keyName,key); }
+            if (!valueName.isEmpty()) { this.arguments.put(valueName,child); }
+        }
+
+        public void setNoiseFrequency() {
+            final String name = this.extension + "/" + this.arguments.get("Name");
+            this.state.noiseFrequencies.put(name, Double.parseDouble(String.valueOf(this.arguments.get("Frequency"))));
+        }
+
+        public void readNoiseFrequency() {
+            final String name = this.extension + "/" + this.arguments.get("Name");
+            this.result = this.state.noiseFrequencies.getOrDefault(name,0.0);
+        }
+
+        public void assign(final String path, final String op, final String source) throws Exception {
+            this.assign(this.scene, this.indexedPath(path), op, source);
+        }
+
+        private void assign(final Object owner, final String path, final String op, final String source) throws Exception {
+            final double right = this.number(source);
+            if ("=".equals(op)) {
+                this.variables.set(owner, path, right);
+                return;
+            }
+            final double left = this.variables.has(owner, path) ? ((Number) this.variables.get(owner, path)).doubleValue() : 0;
+            switch (op) {
+                case "+": this.variables.set(owner, path, left + right); break;
+                case "-": this.variables.set(owner, path, left - right); break;
+                case "*": this.variables.set(owner, path, left * right); break;
+                case "/": this.variables.set(owner, path, left / right); break;
+                default: throw new IllegalArgumentException("Assignment " + op);
+            }
+        }
+
+        private String timer(final String[] params) throws Exception {
+            return System.identityHashCode(this.target(params[0])) + "/" + this.text(params[1]);
+        }
+
+        private Object dispatch(final String type, final String[] parameters) throws Exception {
+            final GDNode function = (GDNode) this.registry.getClass().getField(type.replace("::", "__") + "GDNode").get(this.registry);
+            // Free functions may receive the caller's object as a hidden scene argument.
+            final boolean callerSlot = function instanceof GDExtensionExpression && type.indexOf("::") == type.lastIndexOf("::")
+                    && parameters.length > ((GDExtensionExpression)function).names.length
+                    && this.arguments.get(parameters[0]) instanceof GDGameLayer;
+            final int start = parameters.length > 0 && (parameters[0].isEmpty() || callerSlot) ? 1 : 0;
+            final Object[] args = new Object[parameters.length + 1];
+            for (int i = start; i < parameters.length; i++) {
+                final String token = parameters[i];
+                final int dot = token.indexOf('.');
+                if (dot > 0 && this.arguments.get(token.substring(0,dot)) instanceof Map) {
+                    args[i - start + 1] = this.variables.get(this.arguments.get(token.substring(0,dot)),token.substring(dot+1));
+                } else if (this.arguments.containsKey(token)) {
+                    args[i - start + 1] = this.arguments.get(token);
+                } else if (token.contains("::")) {
+                    args[i - start + 1] = this.property(token.replace("::this.gdUtil.", "::"));
+                } else {
+                    args[i - start + 1] = this.text(token);
+                }
+            }
+            function.processExtensionParams(args, new int[args.length], new long[args.length], new float[args.length]);
+            return function.getReturnValue();
+        }
+
+        public boolean condition(final String type, final boolean inverted, final String[] parameters) throws Exception {
+            if ("CompareObjectTimer".equals(type)) {
+                return inverted != GDInstructionOperands.compare(this.state.timerSeconds(this.timer(parameters)),
+                        parameters[2], this.number(parameters[3]));
+            }
+            switch (type) {
+                case "VarObjet":
+                    final GDGameLayer layer = this.target(parameters[0]);
+                    final String path = this.indexedPath(parameters[1]);
+                    final Object current = this.variables.has(layer.gdObject, path) ? this.variables.get(layer.gdObject, path) : 0;
+                    return inverted != GDInstructionOperands.compare(((Number) current).doubleValue(), parameters[2], this.number(parameters[3]));
+                case "VariableChildExists2":
+                    if (this.arguments.containsKey(parameters[0])) {
+                        return inverted != this.variables.has(this.arguments.get(parameters[0]),this.text(parameters[1]));
+                    }
+                    break;
+                case "BooleanVariable":
+                    if (parameters[0].contains("[")) {
+                        return inverted != (Boolean.TRUE.equals(this.variables.get(this.scene,this.indexedPath(parameters[0]))) == this.truth(parameters[1]));
+                    }
+                    if (this.arguments.containsKey(parameters[0])) {
+                        return inverted != (this.truth(String.valueOf(this.arguments.get(parameters[0]))) == this.truth(parameters[1]));
+                    }
+                    if (this.hasBehaviorField(parameters[0])) {
+                        return inverted != (Boolean.TRUE.equals(this.behaviorField(parameters[0])) == this.truth(parameters[1]));
+                    }
+                    break;
+                case "StringVariable":
+                    if (this.arguments.containsKey(parameters[0]) || this.hasBehaviorField(parameters[0])) {
+                        final Object source = this.arguments.containsKey(parameters[0]) ? this.arguments.get(parameters[0]) : this.behaviorField(parameters[0]);
+                        return inverted != GDInstructionOperands.compare(String.valueOf(source).compareTo(this.text(parameters[2])), parameters[1], 0);
+                    }
+                    break;
+                case "CompareArgumentAsString":
+                    final String argument = String.valueOf(this.arguments.getOrDefault(this.text(parameters[0]), ""));
+                    return inverted != GDInstructionOperands.compare(argument.compareTo(this.text(parameters[2])), parameters[1], 0);
+                case "SceneVariableAsBoolean":
+                    return inverted != (Boolean.TRUE.equals(this.variables.get(this.scene, parameters[0])) == this.truth(parameters[1]));
+                case "DepartScene": return inverted != this.state.sceneStarted;
+                case "KeyFromTextPressed": return inverted != this.state.held(this.text(parameters[1]));
+                case "KeyFromTextReleased": return inverted != this.state.justReleased(this.text(parameters[1]));
+                case "CollisionNP": return inverted != this.collides(parameters[0], parameters[1]);
+                case "FlippableCapability::FlippableBehavior::FlippedY": case "FlippedY":
+                    return inverted != (this.target(parameters[0]).gdObject.scaleY < 0);
+                case "FlippableCapability::FlippableBehavior::FlippedX": case "FlippedX":
+                    return inverted != (this.target(parameters[0]).gdObject.scaleX < 0);
+                case "Distance":
+                    final double dx = this.number(parameters[0] + ".CenterX()") - this.number(parameters[1] + ".CenterX()");
+                    final double dy = this.number(parameters[0] + ".CenterY()") - this.number(parameters[1] + ".CenterY()");
+                    return inverted != (Math.hypot(dx, dy) <= this.number(parameters[2]));
+                case "ObjectVariableAsBoolean":
+                    final Object flag = this.variables.get(this.target(parameters[0]).gdObject, parameters[1]);
+                    return inverted != (Boolean.TRUE.equals(flag) == this.truth(parameters[2]));
+                case "PosX": case "PosY":
+                    final double position = this.number(parameters[0] + "." + type.substring(3) + "()");
+                    return inverted != GDInstructionOperands.compare(position, parameters[1], this.number(parameters[2]));
+                case "BoundingBoxCenterY": case "BoundingBoxTop": case "BoundingBoxBottom":
+                    return inverted != GDInstructionOperands.compare(
+                            GDInstructionOperands.property(this.target(parameters[0]).gdObject, type),
+                            parameters[1], this.number(parameters[2]));
+                case "PickedInstancesCount":
+                    return inverted != GDInstructionOperands.compare(this.layers(parameters[0]).size(), parameters[1], this.number(parameters[2]));
+                case "PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle":
+                    return inverted != this.scene.instructions.platforms.moving(this.target(parameters[0]));
+                case "PlatformBehavior::IsJumping":
+                    return inverted != this.state.platforms.jumping(this.target(parameters[0]));
+                case "GetArgumentAsBoolean":
+                    return inverted != this.truth(String.valueOf(this.arguments.get(GDInstructionOperands.unquote(parameters[0]))));
+                default: break;
+            }
+            if (type.equals("LayerVisible")) {
+                final GDGameLayer layer = this.target("Object");
+                return inverted != (layer.isVisible() && layer.gdObject.gdLayerName.equals(this.text(parameters[1])));
+            }
+            if (type.equals("Visible")) { return inverted != this.target(parameters[0]).isVisible(); }
+            if (type.equals("SourisX") || type.equals("SourisY")) {
+                final String layer = this.text(parameters[3]);
+                final double coordinate = type.equals("SourisX") ? this.util.MouseX() + this.state.cameraLeft(layer)
+                        : this.util.MouseY() + this.state.cameraTop(layer);
+                return inverted != GDInstructionOperands.compare(coordinate, parameters[1], this.number(parameters[2]));
+            }
+            if (type.equals("SourisBouton")) { return inverted != this.state.touchStarted; }
+            if (type.equals("Egal")) {
+                return inverted != GDInstructionOperands.compare(this.number(parameters[0]), parameters[1], this.number(parameters[2]));
+            }
+            final int property = type.lastIndexOf("::Property");
+            if (property > 0) {
+                final String name = this.propertyPath(String.valueOf(this.arguments.get(parameters[1])), type.substring(property + 10));
+                final Object value = this.variables.get(this.target(parameters[0]).gdObject, name);
+                if (parameters.length == 2) { return inverted != Boolean.TRUE.equals(value); }
+                if (value instanceof String) {
+                    return inverted != GDInstructionOperands.compare(((String) value).compareTo(this.text(parameters[3])), parameters[2], 0);
+                }
+                return inverted != GDInstructionOperands.compare(((Number) value).doubleValue(), parameters[2], this.number(parameters[3]));
+            }
+            if (type.startsWith(this.extension + "::")) {
+                return inverted != Boolean.TRUE.equals(this.dispatch(type, parameters));
+            }
+            if ("VarScene".equals(type)) {
+                final String path = this.indexedPath(parameters[0]);
+                final Object left = this.variables.has(this.scene, path) ? this.variables.get(this.scene, path) : 0;
+                return inverted != GDInstructionOperands.compare(((Number) left).doubleValue(), parameters[1], this.number(parameters[2]));
+            }
+            if ("Angle".equals(type)) {
+                final GDGameLayer layer = (GDGameLayer) this.arguments.get(parameters[0]);
+                return inverted != GDInstructionOperands.compare(layer.gdObject.Angle(), parameters[1], this.number(parameters[2]));
+            }
+            final GDInstruction instruction = new GDInstruction(this.scene, this.game, new BasicArrayList[0], type, inverted, parameters);
+            instruction.arguments.putAll(this.arguments);
+            return instruction.execute();
+        }
+
+        private boolean truth(final String value) {
+            return "true".equalsIgnoreCase(value) || "yes".equalsIgnoreCase(value) || "1".equals(value);
+        }
+
+        private boolean overlap(final GDGameLayer a, final GDGameLayer b) {
+            return a != b && a.gdObject.X() < b.gdObject.X2() && a.gdObject.X2() > b.gdObject.X()
+                    && a.gdObject.Y() < b.gdObject.Y2() && a.gdObject.Y2() > b.gdObject.Y();
+        }
+
+        private boolean collides(final String first, final String second) {
+            if (!this.arguments.containsKey(first)) { return false; }
+            final GDGameLayer a = this.target(first);
+            for (final GDGameLayer b : this.layers(second)) {
+                if (this.overlap(a, b)) { return true; }
+            }
+            return false;
+        }
+
+        private void separate(final GDGameLayer a, final GDGameLayer b) {
+            if (!this.overlap(a, b)) { return; }
+            final int left = b.gdObject.X() - a.gdObject.X2();
+            final int right = b.gdObject.X2() - a.gdObject.X();
+            final int top = b.gdObject.Y() - a.gdObject.Y2();
+            final int bottom = b.gdObject.Y2() - a.gdObject.Y();
+            final int dx = Math.abs(left) < Math.abs(right) ? left : right;
+            final int dy = Math.abs(top) < Math.abs(bottom) ? top : bottom;
+            final boolean horizontal = Math.abs(dx) < Math.abs(dy);
+            a.setPosition(a.gdObject.X() + (horizontal ? dx : 0), a.gdObject.Y() + (horizontal ? 0 : dy), a.getZP());
+            a.updateGDObject(0);
+        }
+
+        private GDGameLayer target(final String name) {
+            final Object value = this.arguments.get(name);
+            if (!(value instanceof GDGameLayer)) { throw new IllegalArgumentException("Missing object " + name); }
+            return (GDGameLayer) value;
+        }
+
+        private String propertyPath(final String behavior, final String property) {
+            return "__behavior." + behavior + "." + property;
+        }
+
+        public String extension = "";
+        private int opacity = 255;
+        private int outlineOpacity = 255;
+        private int outlineWidth;
+        private String fillColor = "255;255;255";
+        private String outlineColor = "0;0;0";
+
+        public void defaultValue(final String key, final String type, final String value) throws Exception {
+            final String path = this.propertyPath(String.valueOf(this.arguments.get("Behavior")), key);
+            final GDGameLayer owner = this.target("Object");
+            if (!this.variables.has(owner.gdObject, path)) {
+                final Object initial;
+                if (type.equals("Number")) {
+                    // Some numeric property defaults are serialized with a decimal comma.
+                    initial = value.isEmpty() ? 0.0 : Double.parseDouble(value.replace(',', '.'));
+                } else if (type.equals("Boolean")) {
+                    initial = Boolean.valueOf(value);
+                } else {
+                    initial = value;
+                }
+                this.variables.set(owner.gdObject, path, initial);
+            }
+        }
+
+        private String fieldPath(final String key) {
+            return this.propertyPath(String.valueOf(this.arguments.get("Behavior")), key);
+        }
+
+        private boolean hasBehaviorField(final String key) throws Exception {
+            return this.arguments.containsKey("Behavior") && this.arguments.get("Object") instanceof GDGameLayer
+                    && this.variables.has(this.target("Object").gdObject, this.fieldPath(key));
+        }
+
+        private Object behaviorField(final String key) throws Exception {
+            return this.variables.get(this.target("Object").gdObject, this.fieldPath(key));
+        }
+
+        private Object property(final String expression) throws Exception {
+            final int dot = expression.indexOf('.');
+            final int marker = expression.indexOf("::");
+            final String name = expression.substring(dot + 1, marker);
+            final String behavior = String.valueOf(this.arguments.getOrDefault(name, name));
+            final GDGameLayer owner = this.target(expression.substring(0, dot));
+            final String member = expression.substring(marker + 2, expression.length() - 2);
+            if (member.equals("MaxSpeed")) { return this.state.platforms.maximumSpeed(owner); }
+            if (member.startsWith("Property")) {
+                return this.variables.get(owner.gdObject, this.propertyPath(behavior, member.substring(8)));
+            }
+            final GDNode node = (GDNode) this.registry.getClass().getField(this.extension + "__" + behavior + "__" + member + "GDNode").get(this.registry);
+            node.processExtensionParams(new Object[]{this, owner, behavior}, new int[3], new long[3], new float[3]);
+            return node.getReturnValue();
+        }
+
+        @Override
+        double number(final String source) throws Exception {
+            final String expression = source.trim().replace("::this.gdUtil.", "::").replace("this.gdUtil.", "");
+            if (this.hasBehaviorField(expression) && this.behaviorField(expression) instanceof Number) {
+                return ((Number)this.behaviorField(expression)).doubleValue();
+            }
+            if (expression.startsWith("Inventories[")) {
+                return super.number(this.structurePath(expression));
+            }
+            if (expression.startsWith("round(") && expression.endsWith(")")) {
+                return Math.round(this.number(expression.substring(6, expression.length() - 1)));
+            }
+            if (expression.startsWith("RandomFloatInRange(") && expression.endsWith(")")) {
+                final String args = expression.substring(19, expression.length() - 1);
+                final int split = GDInstructionOperands.operator(args, ",");
+                return this.util.RandomFloatInRange(this.number(args.substring(0, split)), this.number(args.substring(split + 1)));
+            }
+            if (expression.startsWith("max(") && expression.endsWith(")")) {
+                final String args = expression.substring(4, expression.length() - 1);
+                final int split = GDInstructionOperands.operator(args, ",");
+                return Math.max(this.number(args.substring(0, split)), this.number(args.substring(split + 1)));
+            }
+            if (expression.indexOf("::") > 0 && expression.endsWith("()") && expression.indexOf('(') == expression.length() - 2
+                    && expression.indexOf('*') < 0 && expression.indexOf('/') < 0 && expression.indexOf('+') < 0 && expression.indexOf('-') < 0) {
+                return ((Number) this.property(expression)).doubleValue();
+            }
+            return super.number(expression);
+        }
+
+        private void paintColor(final GDPrimitiveDrawing drawing, final String color, final int alpha) {
+            final int first = color.indexOf(';');
+            final int last = color.lastIndexOf(';');
+            final int rgb = Integer.parseInt(color.substring(0, first)) * 65536
+                    + Integer.parseInt(color.substring(first + 1, last)) * 256 + Integer.parseInt(color.substring(last + 1));
+            drawing.addFillColor(BasicColorFactory.getInstance().createInstanceA(alpha << 24, rgb));
+        }
+
+        private void draw(final String kind, final String[] args) throws Exception {
+            final GDPrimitiveDrawing drawing = (GDPrimitiveDrawing) this.target(args[0]).primitiveDrawing;
+            switch (kind) {
+                case "FillOpacity": this.opacity = (int) this.number(args[2]); return;
+                case "OutlineOpacity": this.outlineOpacity = (int) this.number(args[2]); return;
+                case "OutlineSize": this.outlineWidth = (int) this.number(args[2]); return;
+                case "FillColor": this.fillColor = this.color(args[1]); return;
+                case "OutlineColor": this.outlineColor = this.color(args[1]); return;
+                case "Rectangle":
+                    final int x = (int) this.number(args[1]);
+                    final int y = (int) this.number(args[2]);
+                    final int right = (int) this.number(args[3]);
+                    final int bottom = (int) this.number(args[4]);
+                    final int border = this.outlineWidth;
+                    if (border > 0) {
+                        this.paintColor(drawing, this.outlineColor, this.outlineOpacity);
+                        drawing.addFillRectangle(x, y, right, bottom);
+                    }
+                    this.paintColor(drawing, this.fillColor, this.opacity);
+                    drawing.addFillRectangle(x + border, y + border, right - border, bottom - border);
+                    return;
+                case "Circle":
+                    final int cx = (int) this.number(args[1]);
+                    final int cy = (int) this.number(args[2]);
+                    final int radius = (int) this.number(args[3]);
+                    this.paintColor(drawing, this.fillColor, this.opacity);
+                    for (int row = -radius; row <= radius; row++) {
+                        final int chord = (int) Math.sqrt((double) radius * radius - (double) row * row);
+                        drawing.addFillRectangle(cx - chord, cy + row, cx + chord + 1, cy + row + 1);
+                    }
+                    return;
+                default: throw new UnsupportedOperationException("Primitive drawing " + kind);
+            }
+        }
+
+        private String color(final String arg) throws Exception {
+            return arg.contains("::") ? String.valueOf(this.property(arg.replace("::this.gdUtil.", "::"))) : this.text(arg);
+        }
+
+        public void action(final String type, final boolean inverted, final String[] parameters) throws Exception {
+            switch (type) {
+                case "TextObject::String":
+                case "SetX":
+                case "SetY":
+                    final String eventAction = type.equals("SetX") ? "MettreX" : type.equals("SetY") ? "MettreY" : type;
+                    final GDInstruction action = new GDInstruction(this.scene,this.game,new BasicArrayList[0],eventAction,false,parameters);
+                    action.arguments.putAll(this.arguments);
+                    action.execute();
+                    return;
+                case "SetNumberVariable":
+                    this.assign(parameters[0],parameters[1],parameters[2]);
+                    return;
+                case "SetBooleanVariable":
+                    if (this.hasBehaviorField(parameters[0])) {
+                        this.variables.set(this.target("Object").gdObject, this.fieldPath(parameters[0]), this.truth(parameters[1]));
+                        return;
+                    }
+                    break;
+                case "SetStringVariable":
+                    if (!this.hasBehaviorField(parameters[0]) && "=".equals(parameters[1])) {
+                        this.variables.set(this.scene,this.indexedPath(parameters[0]),this.text(parameters[2]));
+                        return;
+                    }
+                    if (this.hasBehaviorField(parameters[0])) {
+                        final String prefix = "+".equals(parameters[1]) ? String.valueOf(this.behaviorField(parameters[0])) : "";
+                        this.variables.set(this.target("Object").gdObject, this.fieldPath(parameters[0]), prefix + this.text(parameters[2]));
+                        return;
+                    }
+                    break;
+                case "CopyArgumentToVariable":
+                case "CopyArgumentToVariable2":
+                case "VariableRemoveChild":
+                    final String operation = "CopyArgumentToVariable".equals(type) ? "CopyArgumentToVariable2" : type;
+                    final GDInstruction instruction = new GDInstruction(this.scene, this.game, new BasicArrayList[0], operation, false, parameters);
+                    instruction.arguments.putAll(this.arguments);
+                    instruction.execute();
+                    return;
+                case "ResetObjectTimer": this.state.resetTimer(this.timer(parameters)); return;
+                case "RemoveObjectTimer": this.state.removeTimer(this.timer(parameters)); return;
+                case "SetReturnBoolean":
+                    this.returned = this.truth(parameters[0]);
+                    this.hasReturn = true;
+                    return;
+                case "SetReturnString":
+                    this.returned = this.text(parameters[0]);
+                    this.hasReturn = true;
+                    return;
+                case "EnableEffect": case "SetEffectStringParameter":
+                    final GDInstruction effect = new GDInstruction(this.scene, this.game, new BasicArrayList[0], type, false, parameters);
+                    effect.arguments.putAll(this.arguments);
+                    effect.execute();
+                    return;
+                case "SetSceneVariableAsBoolean":
+                    this.variables.set(this.scene, this.indexedPath(parameters[0]), this.truth(parameters[1]));
+                    return;
+                case "Create":
+                    final String name = parameters[1];
+                    if (!this.factories.containsKey(name)) { throw new IllegalArgumentException("No creation binding for " + name); }
+                    final GDGameLayer created = this.factories.get(name).create(this.state, (int) this.number(parameters[2]),
+                            (int) this.number(parameters[3]), this.text(parameters[4]));
+                    this.layers(name).add(created);
+                    this.select(name, created);
+                    return;
+                case "ChangeWidth": case "ChangeHeight":
+                    final GDGameLayer target = this.target(parameters[0]);
+                    final int size = (int) this.number(parameters[2]);
+                    if (!"=".equals(parameters[1])) { throw new UnsupportedOperationException(type + " " + parameters[1]); }
+                    target.gdObject.updateSize(type.equals("ChangeWidth") ? size : target.gdObject.width,
+                            type.equals("ChangeHeight") ? size : target.gdObject.height);
+                    target.updateSize();
+                    return;
+                case "Delete":
+                    for (final GDGameLayer object : this.layers(parameters[0])) {
+                        if (!object.isDestroyed()) { object.setDestroyed(true); }
+                    }
+                    this.layers(parameters[0]).clear();
+                    this.arguments.remove(parameters[0]);
+                    return;
+                case "PlatformBehavior::SimulateRightKey": case "PlatformBehavior::SimulateLeftKey":
+                    this.state.platforms.control(this.target(parameters[0]), type.endsWith("RightKey") ? "Right" : "Left");
+                    return;
+                case "PlatformBehavior::MaxSpeed":
+                    this.state.platforms.setMaximumSpeed(this.target(parameters[0]), this.number(parameters[3]));
+                    return;
+                case "PlatformBehavior::IgnoreDefaultControls":
+                    this.state.platforms.ignoreControls(this.target(parameters[0]), this.truth(parameters[2]));
+                    return;
+                case "PlatformBehavior::ChangePlatformType":
+                    this.state.platforms.jumpThrough(this.target(parameters[0]), "Jumpthru".equals(this.text(parameters[2])));
+                    return;
+                case "SetObjectVariableAsBoolean":
+                    this.variables.set(this.target(parameters[0]).gdObject, parameters[1], this.truth(parameters[2]));
+                    return;
+                case "SeparateFromObjects":
+                    for (final GDGameLayer other : this.layers(parameters[1])) { this.separate(this.target(parameters[0]), other); }
+                    return;
+                case "SetNumberObjectVariable":
+                case "ModVarObjet":
+                    this.assign(this.target(parameters[0]).gdObject, parameters[1], parameters[2], parameters[3]);
+                    return;
+                default: break;
+            }
+            if (type.startsWith("PrimitiveDrawing::")) {
+                this.draw(type.substring("PrimitiveDrawing::".length()), parameters);
+                return;
+            }
+            if (type.equals("Montre") || type.equals("Cache")) {
+                this.target(parameters[0]).setVisible(type.equals("Montre"));
+                return;
+            }
+            final int separator = type.lastIndexOf("::");
+            if (separator > 0) {
+                final String member = type.substring(separator + 2);
+                if (member.startsWith("SetProperty") && parameters.length == 3) {
+                    final String behavior = String.valueOf(this.arguments.getOrDefault(parameters[1], parameters[1]));
+                    final String path = this.propertyPath(behavior, member.substring("SetProperty".length()));
+                    this.variables.set(this.target(parameters[0]).gdObject, path, this.truth(parameters[2]));
+                    return;
+                }
+                if (member.startsWith("SetProperty") && parameters.length == 4 && "=".equals(parameters[2])) {
+                    final String behavior = String.valueOf(this.arguments.getOrDefault(parameters[1], parameters[1]));
+                    final String path = this.propertyPath(behavior, member.substring("SetProperty".length()));
+                    final Object owner = this.target(parameters[0]).gdObject;
+                    if (this.variables.get(owner, path) instanceof String) {
+                        this.variables.set(owner, path, this.text(parameters[3]));
+                    } else {
+                        this.variables.set(owner, path, this.number(parameters[3]));
+                    }
+                    return;
+                }
+                if (parameters.length >= 4 && parameters[2].equals("=")) {
+                    final GDNode node = (GDNode) this.registry.getClass().getField(type.replace("::", "__") + "GDNode").get(this.registry);
+                    final Object[] objects = {this, this.target(parameters[0]), parameters[1], Double.valueOf(this.number(parameters[3]))};
+                    node.processExtensionParams(objects, new int[4], new long[4], new float[4]);
+                    return;
+                }
+            }
+            if (type.startsWith(this.extension + "::")) {
+                this.dispatch(type, parameters);
+                return;
+            }
+            throw new UnsupportedOperationException("Extension action " + type);
+        }
+
+        public void setResult(final String expression) throws Exception {
+            this.result = this.number(expression);
+        }
+    }
+}

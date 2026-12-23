@@ -61,9 +61,15 @@ Created By: Travis Berthelot
                     <xsl:for-each select="../externalLayouts" >
             <xsl:if test="number(position() - 1) =
                 <GD_EXTERNAL_LAYOUT_INDEX>" >
-                <xsl:variable name="externalLayoutIndex" select="number(position() - 2)" />
+                <xsl:variable name="externalLayoutIndex" select="count(preceding-sibling::externalLayouts)" />
                         <xsl:if test="$layoutName = associatedLayout" >
-                <xsl:variable name="createInstanceIndex" select="<GD_CREATE_INSTANCE_INDEX>" />
+                <xsl:variable name="firstPlacement" select="<GD_CREATE_INSTANCE_INDEX>"/>
+                        <xsl:variable name="batchSize" select="<GD_EXTERNAL_BATCH_SIZE>"/>
+                        <xsl:for-each select="instances[position() &gt; $firstPlacement and position() &lt;= $firstPlacement + $batchSize]">
+                        <xsl:variable name="placement" select="."/>
+                        <xsl:variable name="createInstanceIndex" select="$firstPlacement + position() - 1"/>
+                        <xsl:if test="position() != 1"><xsl:text>//GD_EXTERNAL_PLACEMENT_BOUNDARY&#10;</xsl:text></xsl:if>
+                        <xsl:for-each select="..">
 
                             //externalLayouts - externalLayoutsGDNodes
 
@@ -89,6 +95,7 @@ Created By: Travis Berthelot
                 import org.allbinary.game.layout.BaseGDNodeStats;
                 import org.allbinary.game.layout.GDNodeStatsFactory;
                 import org.allbinary.game.layout.GDNode;
+                import org.allbinary.game.layout.GDInitialVariables;
                 import org.allbinary.game.layer.special.TempGameLayerUtil;
                 import org.allbinary.game.rand.MyRandomFactory;
                 import org.allbinary.string.CommonStrings;
@@ -129,7 +136,9 @@ Created By: Travis Berthelot
                     //private final GDExtensionGDNodes gdExtensionGDNodes = GDExtensionGDNodes.getInstance();
                     
                     private final GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals globals = GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals.getInstance();
-                    //private final GDGlobalsGDObjectsFactory gdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory.getInstance();
+                    private final GDGlobalsGDObjectsFactory gdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory.getInstance();
+                    private final GDGlobalsGDResources globalResources = GDGlobalsGDResources.getInstance();
+                    private final GDGlobalSpecialAnimationImageResources globalImageResources = GDGlobalSpecialAnimationImageResources.getInstance();
                     private final GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory gdObjectsFactory = GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.getInstance();
 
                     //private final String CREATE_INSTANCES = "createInstances";
@@ -151,6 +160,7 @@ Created By: Travis Berthelot
                     </xsl:call-template>
                                         
                         <xsl:call-template name="createInstance" >
+                        <xsl:with-param name="selectedPlacement" select="$placement"/>
                             <xsl:with-param name="layoutIndex" >
                                 <xsl:value-of select="$layoutIndex" />
                             </xsl:with-param>
@@ -166,6 +176,8 @@ Created By: Travis Berthelot
 
                     }
                 }
+                        </xsl:for-each>
+                        </xsl:for-each>
                         </xsl:if>
                         </xsl:if>
                     </xsl:for-each>

@@ -115,7 +115,7 @@ public class GDUtil
 
     public virtual string VariableString(object anyType)
     {
-        return anyType.ToString();
+        return JavaText.toString(anyType);
     }
 
     public virtual int VariableString(int value)
@@ -275,7 +275,7 @@ public class GDUtil
 
     public virtual int mod(int value, int mod)
     {
-        return value % mod;
+        return JavaOps.rem(value, mod);
     }
 
     public virtual int round(int value)
@@ -295,12 +295,12 @@ public class GDUtil
 
     public virtual int abs(int value)
     {
-        return Math.Abs(value);
+        return JavaOps.abs(value);
     }
 
     public virtual float abs(float value)
     {
-        return Math.Abs(value);
+        return JavaOps.abs(value);
     }
 
     public virtual double log2(int value)
@@ -370,7 +370,7 @@ public class GDUtil
 
     public virtual float ToNumber(string @string)
     {
-        return float.Parse(@string);
+        return JavaOps.parseFloat(@string);
     }
 
     public virtual int StrLength(string @string)
@@ -380,7 +380,7 @@ public class GDUtil
 
     public virtual int StrFind(string @string, string key)
     {
-        return @string.IndexOf(key);
+        return @string.indexOf(key);
     }
 
     public virtual string StrReplaceAll(string @string, string find, string replace)

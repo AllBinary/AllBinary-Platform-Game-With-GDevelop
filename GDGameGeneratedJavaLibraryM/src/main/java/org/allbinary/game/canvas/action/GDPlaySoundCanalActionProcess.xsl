@@ -32,33 +32,25 @@ Created By: Travis Berthelot
                     
                         //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
 
-                        <xsl:variable name="fileName" ><xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:call-template name="after-lastIndexOf"><xsl:with-param name="string" ><xsl:value-of select="text()" /></xsl:with-param><xsl:with-param name="char" >/</xsl:with-param></xsl:call-template></xsl:if></xsl:for-each></xsl:variable>
-                        <xsl:variable name="fileName2" ><xsl:value-of select="translate(substring-before($fileName, '.'), '_', ' ')" /></xsl:variable>
-                        <xsl:variable name="fileName3" ><xsl:call-template name="camelcase" ><xsl:with-param name="text" ><xsl:value-of select="$fileName2" /></xsl:with-param></xsl:call-template></xsl:variable>
-                        <xsl:variable name="fileName4" ><xsl:value-of select="translate($fileName3, ' ', '')" /></xsl:variable>
+                        <xsl:variable name="fileName4"><xsl:call-template name="soundClassStem"/></xsl:variable>
 
                         <xsl:variable name="loop" ><xsl:for-each select="parameters" ><xsl:if test="position() = 4" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
                         <xsl:variable name="volume" ><xsl:for-each select="parameters" ><xsl:if test="position() = 5" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
                         try {
                         
                             final Sound sound = <xsl:if test="not($fileName4 = 'Select' or $fileName4 = 'Error')" >GD</xsl:if><xsl:value-of select="$fileName4" />Sound.getInstance();
-                            final PlayerComposite player = (PlayerComposite) sound.getPlayerP();
+                            final PlayerComposite player = this.gameGlobals.prepareAudio(sound);
 
-                            int leftVolume = 100;
-                            int rightVolume = 100;
-                            <xsl:if test="string-length($volume) > 0 and (number($volume) = $volume or contains($volume, 'Variable'))" >
-                            final int volume = <xsl:value-of select="$volume" />;
-                            //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + volume, this, this.commonStrings.PROCESS);
-                            leftVolume = volume;
-                            rightVolume = volume;
-                            player.setVolume(leftVolume, rightVolume);
-                            </xsl:if>
+                            <xsl:call-template name="playbackVolume"><xsl:with-param name="volume" select="$volume"/></xsl:call-template>
 
-                            if(!this.gameGlobals.channelSoundArray[<xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each>].contains(sound)) {
-                                this.gameGlobals.channelSoundArray[<xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each>].add(sound);
+                            final int soundChannelIndex = <xsl:call-template name="channelIndexExpression"><xsl:with-param name="expression" select="parameters[3]"/></xsl:call-template>;
+                            if(!this.gameGlobals.channelList(this.gameGlobals.channelSoundArray,soundChannelIndex).contains(sound)) {
+                                this.gameGlobals.channelList(this.gameGlobals.channelSoundArray,soundChannelIndex).add(sound);
                             }
 
-                            player.start();
+                            // Explicit channel playback must start even before the first game tick.
+                            player.getPlayerP().start();
+                            this.gameGlobals.trackSound(soundChannelIndex, player, leftVolume);
 
                         } catch(Exception e) {
                             this.logUtil.put(this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS, e);
@@ -123,4 +115,19 @@ Created By: Travis Berthelot
                         }
     </xsl:template>
 
+    <xsl:template name="channelIndexExpression">
+        <xsl:param name="expression"/>
+        <xsl:variable name="owner" select="substring-before($expression,'::')"/>
+        <xsl:variable name="function" select="substring-before(substring-after($expression,'::'), '(')"/>
+        <xsl:variable name="method"><xsl:choose>
+            <xsl:when test="starts-with($function,'this.gdUtil.')"><xsl:value-of select="substring-after($function,'this.gdUtil.')"/></xsl:when>
+            <xsl:otherwise><xsl:value-of select="$function"/></xsl:otherwise>
+        </xsl:choose></xsl:variable>
+        <xsl:choose>
+            <xsl:when test="contains($expression,'(&quot;') and /game/eventsFunctionsExtensions[name=$owner]/eventsFunctions[name=$method and functionType='Expression']">
+                this.gameGlobals.channelIndex(GDExtensionGDNodes.getInstance().<xsl:value-of select="$owner"/>__<xsl:value-of select="$method"/>GDNode, <xsl:value-of select="substring-before(substring-after($expression,'('),')')" disable-output-escaping="yes"/>)
+            </xsl:when>
+            <xsl:otherwise><xsl:value-of select="$expression" disable-output-escaping="yes"/></xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
 </xsl:stylesheet>

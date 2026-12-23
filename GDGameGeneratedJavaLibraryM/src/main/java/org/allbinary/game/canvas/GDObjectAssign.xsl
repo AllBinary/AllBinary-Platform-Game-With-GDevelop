@@ -180,10 +180,11 @@ Created By: Travis Berthelot
                     <xsl:choose>
                         <xsl:when test="type = 'PanelSpriteSlider::PanelSpriteSlider'" >, GDSliderAnimationBehaviorFactory.getInstance()</xsl:when>
                         <xsl:when test="type = 'TextInput::TextInputObject'" >, GDTextInputAnimationBehaviorFactory.getInstance()</xsl:when>
-                        <xsl:when test="type = 'TextObject::Text'" >, GDAnimationBehaviorBaseFactory.getInstance()</xsl:when>
+                        <xsl:when test="type = 'TextObject::Text' or type = 'TiledSpriteObject::TiledSprite' or type = 'ParticleSystem::ParticleEmitter' or type = 'TileMap::TileMap' or type = 'TileMap::CollisionMask' or type = 'TileMap::SimpleTileMap' or type = 'Scene3D::Cube3DObject' or type = 'Scene3D::Model3DObject'" >, GDAnimationBehaviorBaseFactory.getInstance()</xsl:when>
                         <xsl:when test="contains(name, 'btn_')" ><xsl:if test="type = 'SpriteMultitouchJoystick::SpriteMultitouchJoystick'" >, GDSoftJoystickAnimationBehaviorBaseFactory.getInstance()</xsl:if><xsl:if test="not(type = 'SpriteMultitouchJoystick::SpriteMultitouchJoystick')" >, GDAnimationBehaviorBaseFactory.getInstance()</xsl:if></xsl:when>
                         <xsl:when test="contains($hasMoreThanOneImageOrRotationDisabled, 'found')" >, <xsl:if test="contains($threedExclusionsFound, 'found')" >GDIndividualAnimationBehaviorFactory.getInstance()</xsl:if><xsl:if test="not(contains($threedExclusionsFound, 'found'))" >isThreed ? GDRotationBehaviorFactory.getInstance() : GDIndividualAnimationBehaviorFactory.getInstance()</xsl:if></xsl:when>
                         <xsl:when test="type = 'Sprite'" >, GDRotationBehaviorFactory.getInstance()</xsl:when>
+                        <xsl:when test="/game/eventsFunctionsExtensions[name=substring-before(current()/type,'::')]/eventsBasedObjects[name=substring-after(current()/type,'::')]">, GDAnimationBehaviorBaseFactory.getInstance()</xsl:when>
                         <xsl:otherwise>
                             //Otherwise - objectsProperties - <xsl:value-of select="type" />
                         </xsl:otherwise>
@@ -292,7 +293,8 @@ Created By: Travis Berthelot
                     this.<xsl:value-of select="name" />AnimationInterfaceFactoryInterfaceArray,
                     this.<xsl:value-of select="name" />ProceduralAnimationInterfaceFactoryInterfaceArray,
                     this.<xsl:value-of select="name" />LayerInfo,
-                    this.<xsl:value-of select="name" />RectangleArrayOfArrays);
+                    this.<xsl:value-of select="name" />RectangleArrayOfArrays,
+                    GDAnimationBehaviorBaseFactory.getInstance());
 
                 //<xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.add(<xsl:value-of select="name" />GDGameLayer);
 
@@ -333,7 +335,7 @@ Created By: Travis Berthelot
             <xsl:for-each select="layouts" >
                 <xsl:variable name="layoutIndex2" select="position() - 1" />
                 <xsl:if test="number($layoutIndex2) = $layoutIndex" >
-                    <xsl:for-each select="objectsGroups" >
+                    <xsl:for-each select="objectsGroups[objects/name = $layerName][1]">
                         <xsl:variable name="groupName"><xsl:value-of select="name" /></xsl:variable>
                         <xsl:for-each select="objects" >
                             <xsl:if test="name = $layerName" >

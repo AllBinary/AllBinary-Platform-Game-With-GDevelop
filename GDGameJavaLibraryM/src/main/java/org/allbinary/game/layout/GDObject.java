@@ -59,6 +59,7 @@ public class GDObject
     public int yP;
 
     public int zOrder;
+    public String gdLayerName = "";
     
     public float rotationP;
     public float rotationZP;
@@ -121,6 +122,10 @@ public class GDObject
 
     }
 
+    public void set(final String unknown, final double x, final double y, final int zOrder) {
+        this.set(unknown, (int)x, (int)y, zOrder);
+    }
+
     public void set(final String unknown, final int x, final int y, final int zOrder) {
         this.xP = x;
         this.yP = y;
@@ -140,9 +145,32 @@ public class GDObject
         this.halfHeight = height / 2;
     }
 
+    public boolean hasEffect(final String name) {
+        return false;
+    }
+
+    public boolean usesMultipleDirections() {
+        return false;
+    }
+
+    public int Direction() { return this.directionOrAngle(); }
+
+    public int Animation() { return this.animation; }
+
+    public int directionOrAngle() {
+        final int angle = this.Angle();
+        if (this.usesMultipleDirections()) {
+            final int normalized = ((angle % 360) + 360) % 360;
+            return ((normalized + 22) / 45) % 8;
+        }
+        return angle;
+    }
+
     public int ForceAngle() {
         return this.forceAngle;
     }
+
+    public int animationFrameCount() { return 0; }
 
     public String getAnimationFromIndex(final int index) {
         return StringUtil.getInstance().EMPTY_STRING;
@@ -211,6 +239,22 @@ public class GDObject
     public int Y() {
         return this.yP;
     }
+
+    public int AngleToPosition(final int x, final int y) {
+        return (int) Math.round(Math.toDegrees(Math.atan2(y - this.CenterY(), x - this.CenterX())));
+    }
+
+    public int BoundingBoxTop() { return this.Y(); }
+
+    public int BoundingBoxRight() { return this.X2(); }
+
+    public float ScaleX() { return this.scaleX; }
+
+    public float ScaleY() { return this.scaleY; }
+
+    public int CenterX() { return this.X() + this.width / 2; }
+
+    public int CenterY() { return this.Y() + this.height / 2; }
 
     public int X2() {
         return this.xP + this.width;

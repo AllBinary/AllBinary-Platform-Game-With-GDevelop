@@ -53,10 +53,11 @@ public class GDXslTemplates
         this.gdToolStrings.GD_EXTERNAL_LAYOUT_INDEX,
         this.gdToolStrings.GD_CREATE_INSTANCE_INDEX,
         this.gdToolStrings.GD_NODE_IDS,
+        this.gdToolStrings.GD_EXTERNAL_BATCH_SIZE,
     };
 
     //The node id list is text so it is not a number in an expression
-    private final boolean[] NUMBER_ARRAY = {true, true, true, false};
+    private final boolean[] NUMBER_ARRAY = {true, true, true, false, true};
 
     private final String XSL_PREFIX = "xsl:";
     private final String XSL_TEXT_START = "<xsl:text";

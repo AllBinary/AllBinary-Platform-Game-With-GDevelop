@@ -1,0 +1,199 @@
+package org.allbinary.game.canvas;
+
+import junit.framework.TestCase;
+import org.allbinary.animation.AnimationInterfaceFactoryInterface;
+import org.allbinary.animation.BasicAnimationInterfaceFactoryInterface;
+import org.allbinary.animation.IndexedAnimation;
+import org.allbinary.animation.IndexedAnimationBehavior;
+import org.allbinary.animation.NullAnimationFactory;
+import org.allbinary.game.identification.Group;
+import org.allbinary.game.layer.GDAnimationBehaviorBase;
+import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDIndividualAnimationBehavior;
+import org.allbinary.game.layer.GDIndividualAnimationBehaviorTest.PopAnimation;
+import org.allbinary.game.layout.GDObject;
+import org.allbinary.game.multiplayer.layer.RemoteInfo;
+import org.allbinary.game.physics.velocity.VelocityProperties;
+import org.allbinary.graphics.PointFactory;
+import org.allbinary.graphics.Rectangle;
+import org.allbinary.util.BasicArrayList;
+import org.allbinary.util.BasicArrayListD;
+import org.allbinary.view.ViewPosition;
+
+public final class GDInstructionPickingTest extends TestCase {
+    public static final class Scene extends GDSceneGlobals {
+        public final BasicArrayList TargetGDGameLayerList = new BasicArrayListD();
+        public double hitX = -1;
+        public double hitY = -1;
+    }
+
+    final Scene scene = new Scene();
+    private final GDGlobals game = new GDGlobals();
+
+    GDGameLayer layer(final int x) throws Exception {
+        return this.layer(x, new IndexedAnimation(new IndexedAnimationBehavior(1, 100)) {});
+    }
+
+    private GDGameLayer layer(final int x, final IndexedAnimation animation) throws Exception {
+        final GDObject object = new GDObject(10, 10, "Target", "Sprite") {
+            @Override
+            public String getAnimationFromIndex(final int index) {
+                return index == 0 ? "Flying" : "Pop";
+            }
+
+            @Override
+            public String getAnimation(final String animationName) {
+                return animationName;
+            }
+
+            @Override
+            public boolean setAnimation(final String animationName) {
+                this.animation = "Pop".equals(animationName) ? 1 : 0;
+                return true;
+            }
+
+            @Override
+            public boolean hasEffect(final String name) {
+                return "Glow".equals(name);
+            }
+        };
+        object.set("", x, 0, 0);
+        final GDAnimationBehaviorBase behavior = new GDAnimationBehaviorBase() {
+            @Override
+            public IndexedAnimation[] init(final GDObject target, final AnimationInterfaceFactoryInterface[] factories) {
+                return new IndexedAnimation[] {animation, new PopAnimation(false)};
+            }
+        };
+        final GDGameLayer layer = new GDGameLayer(NullAnimationFactory.getFactoryInstance().getInstance(0),
+                this.scene.TargetGDGameLayerList, new BasicArrayListD(), new BasicArrayListD(), new VelocityProperties(100, 100),
+                RemoteInfo.REMOTE_INFO, new Group[0], "Target", new AnimationInterfaceFactoryInterface[0],
+                new BasicAnimationInterfaceFactoryInterface[0], new Rectangle(PointFactory.getInstance().ZERO_ZERO, 10, 10),
+                new Rectangle[0][0], ViewPosition.getInstanceD(), object, behavior, false);
+        this.scene.TargetGDGameLayerList.add(layer);
+        return layer;
+    }
+
+    private GDInstruction node(final String name, final boolean inverted, final String... args) {
+        return new GDInstruction(this.scene, this.game, new BasicArrayList[0], name, inverted, args).withObjectSlot(1);
+    }
+
+    public void testAnimationEnded2OnPickedLayer() throws Exception {
+        final PopAnimation pop = new PopAnimation(false);
+        final GDGameLayer layer = this.layer(0, pop);
+        final GDGameLayer[] picked = new GDGameLayer[2];
+        picked[1] = layer;
+        final GDInstruction ended = this.node("AnimationEnded2", false, "Target");
+        final GDInstruction inverted = this.node("AnimationEnded2", true, "Target");
+        final IndexedAnimation[] frames = {pop};
+        final GDIndividualAnimationBehavior animation = GDIndividualAnimationBehavior.getInstance();
+        animation.animate(layer.gdObject, frames, 300);
+        assertEquals(2, pop.getFrame());
+        assertFalse(ended.executePicked(picked));
+        assertTrue(inverted.executePicked(picked));
+        animation.animate(layer.gdObject, frames, 149);
+        assertFalse(ended.execute());
+        animation.animate(layer.gdObject, frames, 1);
+        assertTrue(ended.executePicked(picked));
+        assertFalse(inverted.executePicked(picked));
+    }
+
+    public void testViewRayClipsRangeAndDepth() {
+        final GDInstructionState state = this.scene.instructions;
+        state.setViewRay(0, 10, 12, 1, 0, 0);
+        assertEquals(50.0,GDInstruction.boxHit(state,100,50,0,60,20,0,20),1e-9);
+        assertTrue(Double.isNaN(GDInstruction.boxHit(state,49,50,0,60,20,0,20)));
+        assertTrue(Double.isNaN(GDInstruction.boxHit(state,100,50,0,60,20,20,5)));
+        state.setViewRay(0,10,70,1,0,-1);
+        assertEquals(50.0 * Math.sqrt(2.0),GDInstruction.boxHit(state,100,50,0,60,20,0,20),1e-9);
+    }
+
+    public void testLinkPreplacedLayersOnlyOnce() throws Exception {
+        final GDGameLayer first = this.layer(10);
+        final GDGameLayer second = this.layer(40);
+        final GDInstruction link = this.node("LinkedObjects::LinkObjects",false,"","Target","Target");
+        assertTrue(link.execute());
+        assertTrue(link.execute());
+        assertEquals(1,first.linkedGDGameLayerList.size());
+        assertSame(second,first.linkedGDGameLayerList.get(0));
+        assertEquals(1,second.linkedGDGameLayerList.size());
+        assertSame(first,second.linkedGDGameLayerList.get(0));
+    }
+
+    public void testReleasedPointerFiltersOverlappingEventBranches() throws Exception {
+        this.layer(10);
+        this.layer(50);
+        this.scene.instructions.startTouch(7,PointFactory.getInstance().createXY(55,5));
+        this.scene.instructions.moveTouch(7,PointFactory.getInstance().createXY(55,5),true);
+        final GDInstruction selected = this.node("AnimationName",false,"Target","\"Flying\"").withPointerFilter();
+        assertFalse(selected.executeIndex(0));
+        assertTrue(selected.executeIndex(1));
+        this.scene.instructions.finishFrame();
+        assertFalse(this.scene.instructions.hasPointerInput());
+    }
+
+    public void testReleaseHitsOnlyOneInstance() throws Exception {
+        final GDGameLayer first = this.layer(10);
+        final GDGameLayer second = this.layer(50);
+        final GDGameLayer third = this.layer(90);
+        final BasicArrayList targets = this.scene.TargetGDGameLayerList;
+        final GDInstructionState state = this.scene.instructions;
+        assertEquals(-1, state.pickAt(targets, 35, 5));
+        final int hit = state.pickAt(targets, 55, 5);
+        assertEquals(1, hit);
+        final GDInstruction flying = this.node("AnimationName", false, "Target", "\"Flying\"");
+        assertTrue(flying.executeIndex(hit));
+        this.node("SetAnimationName", false, "Target", "\"Pop\"").executeIndex(hit);
+        assertFalse(flying.executeIndex(hit));
+        assertEquals(0, first.gdObject.animation);
+        assertEquals(1, second.gdObject.animation);
+        assertEquals(0, third.gdObject.animation);
+        this.layer(50);
+        assertEquals(3, state.pickAt(targets, 55, 5));
+    }
+
+    public void testEffectState() throws Exception {
+        final GDGameLayer layer = this.layer(10);
+        final Object original = layer.gdObject.basicColor;
+        final GDInstruction enabled = this.node("IsEffectEnabled", false, "Target", "\"Glow\"");
+        assertTrue(enabled.execute());
+        assertFalse(this.node("IsEffectEnabled", false, "Target", "\"Unknown\"").execute());
+        this.node("SetEffectStringParameter", false, "Target", "\"Glow\"", "\"color\"", "\"#00ff00\"").execute();
+        assertNotSame(original, layer.gdObject.basicColor);
+        this.node("EnableEffect", false, "Target", "\"Glow\"", "").execute();
+        assertFalse(enabled.execute());
+        assertSame(original, layer.gdObject.basicColor);
+        this.node("EnableEffect", false, "Target", "\"Glow\"", "oui").execute();
+        assertTrue(enabled.execute());
+        assertNotSame(original, layer.gdObject.basicColor);
+        this.scene.instructions.reset();
+        assertSame(original, layer.gdObject.basicColor);
+    }
+
+    public void testRaycastSelection() throws Exception {
+        final GDGameLayer far = this.layer(60);
+        final GDGameLayer near = this.layer(20);
+        final GDGameLayer[] picks = new GDGameLayer[2];
+        assertTrue(this.node("RaycastToPosition", false, "Target", "0", "5", "100", "5", "hitX", "hitY", "").executePicked(picks));
+        assertSame(near, picks[1]);
+        assertEquals(20.0, this.scene.hitX, 0.0);
+        assertEquals(5.0, this.scene.hitY, 0.0);
+        final GDGameLayer[] other = new GDGameLayer[2];
+        assertTrue(this.node("RaycastToPosition", true, "Target", "0", "5", "100", "5", "hitX", "hitY", "").executePicked(other));
+        assertSame(far, other[1]);
+        assertEquals(70.0, this.scene.hitX, 0.0);
+        assertFalse(this.node("RaycastToPosition", true, "Target", "0", "40", "100", "40", "hitX", "hitY", "").executePicked(other));
+        assertEquals(70.0, this.scene.hitX, 0.0);
+    }
+
+    public void testPickingSlotAndIndex() throws Exception {
+        final GDGameLayer first = this.layer(10);
+        final GDGameLayer second = this.layer(30);
+        final GDGameLayer[] picks = {first, second};
+        assertTrue(this.node("CenterX", false, "Target", "=", "35").executePicked(picks));
+        assertSame(first, picks[0]);
+        assertTrue(this.node("PickedInstancesCount", false, "Target", "=", "1").executePicked(picks));
+        assertTrue(this.node("PickedInstancesCount", false, "Target", "=", "2").execute());
+        assertTrue(this.node("RaycastToPosition", false, "Target", "0", "5", "50", "5", "hitX", "hitY", "").executeIndex(1));
+        assertEquals(30.0, this.scene.hitX, 0.0);
+    }
+}

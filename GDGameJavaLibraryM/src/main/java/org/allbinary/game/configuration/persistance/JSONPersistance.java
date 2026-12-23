@@ -39,6 +39,21 @@ public class JSONPersistance extends BasicPersitance
         super(recordId);
     }
         
+    @Override
+    public String getRecordId(final AbeClientInformationInterface client) {
+        return JSONPersistance.recordName(super.getRecordId(client));
+    }
+
+    // MIDP stores have a 32-character limit. MicroEmulator opens by the supplied
+    // name but writes by the shortened name inside its store. Bound both up front.
+    static String recordName(final String fullName) {
+        if (fullName.length() <= 32) {
+            return fullName;
+        }
+        final String suffix = Integer.toHexString(fullName.hashCode());
+        return fullName.substring(0, 31 - suffix.length()) + "_" + suffix;
+    }
+
     public void loadAll(final AbeClientInformationInterface abeClientInformation) throws Exception
     {
         this.loadAll(abeClientInformation, 1);
@@ -101,9 +116,22 @@ public class JSONPersistance extends BasicPersitance
         //final byte[] savedGameBytes = byteArrayOutputStream.toString().getBytes();
         final byte[] savedGameBytes = byteArrayOutputStream.toByteArray();
 
-        recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length);
-
-        recordStore.closeRecordStore();
+        // Reads return the first record, so update it in place when the storage already exists.
+        try {
+            final RecordEnumeration records = recordStore.enumerateRecords(
+                    NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, false);
+            try {
+                if (records.hasNextElement()) {
+                    recordStore.setRecord(records.nextRecordId(), savedGameBytes, 0, savedGameBytes.length);
+                } else {
+                    recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length);
+                }
+            } finally {
+                records.destroy();
+            }
+        } finally {
+            recordStore.closeRecordStore();
+        }
     }
 
     public String getJSONAsString() {

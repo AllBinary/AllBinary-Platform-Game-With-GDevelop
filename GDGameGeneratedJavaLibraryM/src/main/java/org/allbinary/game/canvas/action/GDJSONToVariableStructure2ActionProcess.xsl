@@ -43,7 +43,7 @@ Created By: Travis Berthelot
                         if(<xsl:value-of select="$withGetJSONType" /> == 1) {
                         </xsl:if>
 
-                            final JSONTokener jsonTokener = new JSONTokener(<xsl:value-of select="$firstParametersAsString" />);
+                            final JSONTokener jsonTokener = new JSONTokener(<xsl:if test="ancestor::layouts[1]/variables/name=$firstParametersAsString">this.globals.</xsl:if><xsl:value-of select="$firstParametersAsString" />);
 
                             final JSONObject jsonObject = (JSONObject) jsonTokener.nextValue();
                             this.globals.<xsl:value-of select="$variableName" />JSONObject = jsonObject;
@@ -67,7 +67,7 @@ Created By: Travis Berthelot
                         <xsl:if test="contains($withGetJSONType, 'ToJSON')" >
                         } else if(<xsl:value-of select="$withGetJSONType" /> == 2) { 
 
-                            final JSONTokener jsonTokener = new JSONTokener(<xsl:value-of select="$firstParametersAsString" />);
+                            final JSONTokener jsonTokener = new JSONTokener(<xsl:if test="ancestor::layouts[1]/variables/name=$firstParametersAsString">this.globals.</xsl:if><xsl:value-of select="$firstParametersAsString" />);
 
                             final JSONArray jsonArray = (JSONArray) jsonTokener.nextValue();
                             this.globals.<xsl:value-of select="$variableName" />JSONArray = jsonArray;

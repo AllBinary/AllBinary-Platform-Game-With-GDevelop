@@ -68,7 +68,25 @@ Created By: Travis Berthelot
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "released", this, this.commonStrings.PROCESS);
 
                             <xsl:for-each select=".." >
+                                <xsl:variable name="cursor" select="conditions[(type/value = 'SourisSurObjet' or type/value = 'IsCursorOnObject') and not(type/inverted = 'true')]"/>
+                                <xsl:variable name="pickedName" select="$cursor[1]/parameters[1]"/>
+                                <xsl:variable name="singleTarget" select="count($cursor) = 1 and not(key('objectsGroupsByName', string($pickedName)))"/>
+                                <xsl:if test="$singleTarget">
+                                final GPoint point = motionGestureEvent.getCurrentPoint();
+                                final int hitIndex = this.globals.instructions.pickAt(
+                                    <xsl:call-template name="globals"><xsl:with-param name="name" select="$pickedName"/></xsl:call-template>.<xsl:value-of select="$pickedName"/>GDGameLayerList,
+                                    point.getX(), point.getY());
+                                if (hitIndex == -1) { return false; }
+                                <!-- Each release starts a new edge. The per-frame evaluation may already have visited Once. -->
+                                <xsl:for-each select="conditions[type/value = 'BuiltinCommonInstructions::Once']">
+                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>].reset();
+                                </xsl:for-each>
+                                <xsl:for-each select="conditions[not(type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased' or type/value = 'SourisSurObjet' or type/value = 'IsCursorOnObject')]">
+                                if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>].<xsl:choose><xsl:when test="parameters[1] = $pickedName">processIndex(hitIndex)</xsl:when><xsl:otherwise>process()</xsl:otherwise></xsl:choose>) { return false; }
+                                </xsl:for-each>
+                                </xsl:if>
                                 <xsl:call-template name="actionsProcessing" >
+                                    <xsl:with-param name="pickedObject" select="$pickedName[$singleTarget]"/>
                                     <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                                     <xsl:with-param name="methodCall" >processMotion(motionGestureEvent, lastMotionGestureInput)</xsl:with-param>
                                 </xsl:call-template>

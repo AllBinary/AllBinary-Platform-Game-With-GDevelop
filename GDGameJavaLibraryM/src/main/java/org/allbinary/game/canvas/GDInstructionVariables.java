@@ -1,0 +1,224 @@
+package org.allbinary.game.canvas;
+
+import java.lang.reflect.Array;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.WeakHashMap;
+import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.util.BasicArrayList;
+
+/** Bind dynamic GDevelop variable paths to public fields on generated objects.
+ * Members added at runtime have no generated field and live with their owner. */
+final class GDInstructionVariables {
+    private final WeakHashMap<Object, HashMap<String, Object>> dynamic = new WeakHashMap<>();
+    private final HashMap<Class<?>, HashMap<String, Field>> fields = new HashMap<>();
+    private final Object removed = new Object();
+
+    void reset() {
+        this.dynamic.clear();
+    }
+
+    private Field field(final Object owner, final String key) {
+        final Class<?> type = owner.getClass();
+        if (!this.fields.containsKey(type)) {
+            final HashMap<String, Field> names = new HashMap<>();
+            for (final Field field : type.getFields()) {
+                if (!Modifier.isStatic(field.getModifiers())) {
+                    names.put(field.getName(), field);
+                }
+            }
+            this.fields.put(type, names);
+        }
+        if (!key.isEmpty() && Character.isDigit(key.charAt(0))) { return this.fields.get(type).get("_" + key); }
+        return this.fields.get(type).get(key);
+    }
+
+    Object get(final Object owner, final String path) throws Exception {
+        final int dot = path.indexOf('.');
+        if (dot > 0) {
+            return this.get(this.get(owner, path.substring(0, dot)), path.substring(dot + 1));
+        }
+        if (owner instanceof Map) {
+            return ((Map<?, ?>) owner).get(path);
+        }
+        if (this.dynamic.containsKey(owner) && this.dynamic.get(owner).containsKey(path)) {
+            return this.dynamic.get(owner).get(path);
+        }
+        final Field field = this.field(owner, path);
+        if (field == null) {
+            return this.removed;
+        }
+        return field.get(owner);
+    }
+
+    boolean has(final Object owner, final String path) throws Exception {
+        if (path.indexOf('.') > 0) {
+            final int dot = path.indexOf('.');
+            return this.has(owner, path.substring(0, dot)) && this.has(this.get(owner, path.substring(0, dot)), path.substring(dot + 1));
+        }
+        final Object value = this.get(owner, path);
+        return value != this.removed && value != null;
+    }
+
+    private static Object convert(final Class<?> type, final Object value) {
+        if (type == String.class) {
+            return value.toString();
+        }
+        if (value instanceof Number) {
+            final Number number = (Number) value;
+            if (type == Integer.TYPE) { return number.intValue(); }
+            if (type == Long.TYPE) { return number.longValue(); }
+            if (type == Float.TYPE) { return number.floatValue(); }
+            if (type == Double.TYPE) { return number.doubleValue(); }
+            if (type == Short.TYPE) { return number.shortValue(); }
+        }
+        return value;
+    }
+
+    @SuppressWarnings("unchecked")
+    void set(final Object owner, final String path, final Object value) throws Exception {
+        if (path.isEmpty()) { return; }
+        final int dot = path.indexOf('.');
+        if (dot > 0) {
+            final String name = path.substring(0, dot);
+            if (!this.has(owner, name)) {
+                this.set(owner, name, new HashMap<String, Object>());
+            }
+            this.set(this.get(owner, name), path.substring(dot + 1), value);
+            return;
+        }
+        if (owner instanceof Map) {
+            final Map<String, Object> values = (Map<String, Object>) owner;
+            if (value == this.removed) {
+                values.remove(path);
+            } else {
+                values.put(path, value);
+            }
+            return;
+        }
+        final Field field = this.field(owner, path);
+        if (field != null && value != this.removed && !Modifier.isFinal(field.getModifiers())
+                && (!field.getType().isPrimitive() || !(value instanceof String))
+                && (!value.getClass().isArray() || field.getType().isAssignableFrom(value.getClass()))) {
+            field.set(owner, GDInstructionVariables.convert(field.getType(), value));
+            if (this.dynamic.containsKey(owner)) { this.dynamic.get(owner).remove(path); }
+        } else {
+            if (!this.dynamic.containsKey(owner)) { this.dynamic.put(owner, new HashMap<String, Object>()); }
+            this.dynamic.get(owner).put(path, value);
+        }
+    }
+
+    void appendAll(final Object owner, final String source, final String name) throws Exception {
+        final Object array = this.get(owner,source);
+        final Object target = this.get(owner,name);
+        final int start = Array.getLength(target);
+        final int size = Array.getLength(array);
+        final Object result = Array.newInstance(target.getClass().getComponentType(),start+size);
+        System.arraycopy(target,0,result,0,start);
+        for (int i = 0; i < size; i++) {
+            final Object value = Array.get(array,i);
+            if (value instanceof String[]) { Array.set(result,start+i,((String[])value).clone()); }
+            else { Array.set(result,start+i,value); }
+        }
+        this.set(owner,name,result);
+    }
+
+    void reorder(final Object owner, final String name, final boolean shuffle) throws Exception {
+        final Object array = this.get(owner,name);
+        for (int i = Array.getLength(array)-1; i > 0; i--) {
+            if (shuffle) {
+                final int pick = (int)(Math.random()*(i+1));
+                final Object value = Array.get(array,i);
+                Array.set(array,i,Array.get(array,pick));
+                Array.set(array,pick,value);
+            } else {
+                int minimum = i;
+                for (int j = 0; j < i; j++) {
+                    if (Double.parseDouble(Array.get(array,j).toString()) < Double.parseDouble(Array.get(array,minimum).toString())) { minimum = j; }
+                }
+                final Object value = Array.get(array,i);
+                Array.set(array,i,Array.get(array,minimum));
+                Array.set(array,minimum,value);
+            }
+        }
+    }
+
+    void pushString(final Object owner, final String path, final String value) throws Exception {
+        final Object current = this.get(owner, path);
+        final int size = current != null && current.getClass().isArray() ? Array.getLength(current) : 0;
+        final String[] result = new String[size + 1];
+        for (int index = 0; index < size; index++) {
+            result[index] = String.valueOf(Array.get(current, index));
+        }
+        result[size] = value;
+        this.set(owner, path, result);
+    }
+
+    void removeChild(final Object owner, final String path, final String child) throws Exception {
+        if (this.has(owner, path)) { this.set(this.get(owner, path), child, this.removed); }
+    }
+
+    int count(final Object owner, final String name) throws Exception {
+        if (!this.has(owner, name)) { return 0; }
+        final Object value = this.get(owner, name);
+        if (value.getClass().isArray()) { return Array.getLength(value); }
+        if (value instanceof Map) { return ((Map<?, ?>) value).size(); }
+        if (value instanceof ArrayList) { return ((ArrayList<?>) value).size(); }
+        if (value instanceof BasicArrayList) { return ((BasicArrayList) value).size(); }
+        if (value instanceof Number || value instanceof String || value instanceof Boolean) { return 0; }
+        int count = 0;
+        for (final Field field : value.getClass().getDeclaredFields()) {
+            if (Modifier.isPublic(field.getModifiers()) && !Modifier.isStatic(field.getModifiers()) && this.has(value, field.getName())) { count++; }
+        }
+        return count;
+    }
+
+    void resize(final Object owner, final String name, final int index, final double number, final boolean push) throws Exception {
+        if (!this.has(owner, name)) {
+            if (push) { this.set(owner, name, new double[] {number}); }
+            return;
+        }
+        final Object array = this.get(owner, name);
+        final int size = this.count(owner, name);
+        if (!push && (index < 0 || index >= size)) { return; }
+        if (array instanceof BasicArrayList) {
+            final BasicArrayList list = (BasicArrayList) array;
+            if (push) { list.add(Double.valueOf(number)); } else { list.remove(index); }
+            return;
+        }
+        final Class<?> type = array.getClass().getComponentType();
+        if (type == null) { throw new IllegalArgumentException("Expected array " + name); }
+        final Object result = Array.newInstance(type, push ? size + 1 : size - 1);
+        if (push) {
+            System.arraycopy(array, 0, result, 0, size);
+            Array.set(result, size, GDInstructionVariables.convert(type, number));
+        } else {
+            System.arraycopy(array, 0, result, 0, index);
+            System.arraycopy(array, index + 1, result, index, size - index - 1);
+        }
+        this.set(owner, name, result);
+    }
+
+    void collect(final Object owner, final String object, final ArrayList<GDGameLayer> layers) throws Exception {
+        final String list = object + "GDGameLayerList";
+        if (this.has(owner, list)) {
+            this.collectList((BasicArrayList) this.get(owner, list), layers);
+        } else if (this.has(owner, list + "OfList")) {
+            this.collectList((BasicArrayList) this.get(owner, list + "OfList"), layers);
+        }
+    }
+
+    private void collectList(final BasicArrayList list, final ArrayList<GDGameLayer> layers) {
+        for (int index = 0; index < list.size(); index++) {
+            final Object element = list.get(index);
+            if (element instanceof GDGameLayer) {
+                layers.add((GDGameLayer) element);
+            } else if (element instanceof BasicArrayList) {
+                this.collectList((BasicArrayList) element, layers);
+            }
+        }
+    }
+}

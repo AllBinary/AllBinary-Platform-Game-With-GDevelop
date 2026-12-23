@@ -143,36 +143,14 @@ Created By: Travis Berthelot
                     PrimitiveIntUtil.getArrayInstance(),
                     //)
                     <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getWidth() / <xsl:value-of select="count(directions/sprites)" />, <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getHeight()
-                                <xsl:for-each select=".." >
-                                    <xsl:for-each select=".." >
-                                    <xsl:variable name="hasInstance" ><xsl:for-each select="instances" ><xsl:if test="name = $name" >found</xsl:if></xsl:for-each></xsl:variable>
-                                    <xsl:if test="not(contains($hasInstance, 'found'))" >
-                                        //No instance available - probably should not set instance values here anyways.
-                                        , 0, 0
-                                    </xsl:if>
-                                    <xsl:for-each select="instances" >
-                                        <xsl:if test="name = $name" >
-                                            <xsl:if test="contains(name, 'btn_')" >
-                                                //btn_ - found
-                                                -<xsl:value-of select="$name" />ImageArray[0].getWidth(), -<xsl:value-of select="$name" />ImageArray[0].getHeight()
-                                            </xsl:if>
-                                            <xsl:if test="not(contains(name, 'btn_'))" >
-                                                //btn_ - not
-                                                <xsl:if test="height = 0 or width = 0 or not(height) or not(width)" >
-                                                    <xsl:if test="contains($hasOriginPointX, 'found')" >
-                                                        //-<xsl:value-of select="$name" />ImageArray[0].getWidth(), -<xsl:value-of select="$name" />ImageArray[0].getHeight()
-                                                        , 0, 0
-                                                    </xsl:if>
-                                                </xsl:if>
-                                                <xsl:if test="height != 0 and width != 0" >
-                                                    //-(<xsl:value-of select="width" /> / 2), -(<xsl:value-of select="height" /> / 2)
-                                                    , 0, 0
-                                                </xsl:if>
-                                            </xsl:if>
-                                        </xsl:if>
-                                    </xsl:for-each>
-                                </xsl:for-each>
-                                </xsl:for-each>
+                                <!-- One offset pair per animation. Sprite instances without an explicit
+                     size use the same zero offsets as those with a custom size. -->
+                    <xsl:choose>
+                        <xsl:when test="contains($name, 'btn_') and ../../instances[name = $name]">
+                            , -<xsl:value-of select="$name"/>ImageArray[0].getWidth(), -<xsl:value-of select="$name"/>ImageArray[0].getHeight()
+                        </xsl:when>
+                        <xsl:otherwise>, 0, 0</xsl:otherwise>
+                    </xsl:choose>
                     //angleIncrement
                     </xsl:if>
                     <xsl:if test="not(contains($hasMoreThanOneImageOrRotationDisabled, 'found'))" >
@@ -186,7 +164,7 @@ Created By: Travis Berthelot
                     angleIncrement
                     </xsl:if>
                     <xsl:for-each select="directions" >,
-                    new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="timeBetweenFrames * 1000" />)
+                    new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="round(timeBetweenFrames * 1000)" />)
                     </xsl:for-each>
                     <xsl:if test="not(contains($hasMoreThanOneImageOrRotationDisabled, 'found'))" >, true</xsl:if>)
                     <xsl:if test="$name = 'DialogBox'" >{
@@ -234,20 +212,20 @@ Created By: Travis Berthelot
                 final Rectangle <xsl:value-of select="name" />LayerInfo = new Rectangle(
                                 this.pointFactory.createXY(
                                 <xsl:if test="animations/directions/sprites/originPoint/x != 0" >
-                                (<xsl:value-of select="animations/directions/sprites/originPoint/x" /> * 36 / 25) - (<xsl:value-of select="animations/directions/sprites/originPoint/x" />), 
+                                (<xsl:value-of select="round(animations/directions/sprites/originPoint/x)" /> * 36 / 25) - (<xsl:value-of select="round(animations/directions/sprites/originPoint/x)" />),
                                 </xsl:if>
                                 <xsl:if test="animations/directions/sprites/originPoint/x = 0" >
                                 0, 
                                 </xsl:if>
                                 <xsl:if test="animations/directions/sprites/originPoint/y != 0" >
-                                (<xsl:value-of select="animations/directions/sprites/originPoint/y" /> * 36 / 25) - (<xsl:value-of select="animations/directions/sprites/originPoint/y" />)
+                                (<xsl:value-of select="round(animations/directions/sprites/originPoint/y)" /> * 36 / 25) - (<xsl:value-of select="round(animations/directions/sprites/originPoint/y)" />)
                                 </xsl:if>
                                 <xsl:if test="animations/directions/sprites/originPoint/y = 0" >
                                 0
                                 </xsl:if>
                                 ),
-                                <xsl:if test="not(animations/directions/sprites/originPoint) or animations/directions/sprites/originPoint/x = 0" >//</xsl:if>(int) (<xsl:value-of select="animations/directions/sprites/originPoint/x" /> * animationScale), (int) (<xsl:value-of select="animations/directions/sprites/originPoint/y" /> * animationScale)
-                                //old - <xsl:for-each select=".." ><xsl:for-each select="instances" ><xsl:if test="name = $name" ><xsl:if test="height = 0 or width = 0 or not(height) or not(width)" ><xsl:if test="animations/directions/sprites/originPoint/x = 0" ><xsl:value-of select="$name" />ImageArray[0].getWidth(), <xsl:value-of select="$name" />ImageArray[0].getHeight()</xsl:if></xsl:if><xsl:if test="height != 0 and width != 0" ><xsl:value-of select="width" />, <xsl:value-of select="height" /></xsl:if></xsl:if></xsl:for-each></xsl:for-each>
+                                <xsl:if test="not(animations/directions/sprites/originPoint) or animations/directions/sprites/originPoint/x = 0" >//</xsl:if>(int) (<xsl:value-of select="round(animations/directions/sprites/originPoint/x)" /> * animationScale), (int) (<xsl:value-of select="round(animations/directions/sprites/originPoint/y)" /> * animationScale)
+                                //old - <xsl:for-each select=".." ><xsl:for-each select="instances" ><xsl:if test="name = $name" ><xsl:if test="height = 0 or width = 0 or not(height) or not(width)" ><xsl:if test="animations/directions/sprites/originPoint/x = 0" ><xsl:value-of select="$name" />ImageArray[0].getWidth(), <xsl:value-of select="$name" />ImageArray[0].getHeight()</xsl:if></xsl:if><xsl:if test="height != 0 and width != 0 and contains($hasOriginPointX, 'found')" ><xsl:value-of select="width" />, <xsl:value-of select="height" /></xsl:if></xsl:if></xsl:for-each></xsl:for-each>
                                 <!--
                                 -->
                                 <xsl:for-each select=".." >
@@ -258,7 +236,7 @@ Created By: Travis Berthelot
                                         <xsl:value-of select="$name" />ImageArray[0].getHeight(), <xsl:value-of select="$name" />ImageArray[0].getHeight()
                                         </xsl:if>
                                     </xsl:if>
-                                    <xsl:for-each select="instances" >
+                                    <xsl:for-each select="instances[name = $name][1]" >
                                         <xsl:if test="name = $name" >
                                         <xsl:if test="not(preceding-sibling::instances[name = $name])" >
                                             <xsl:if test="contains(name, 'btn_')" >
@@ -272,7 +250,7 @@ Created By: Travis Berthelot
                                                         <xsl:value-of select="$name" />ImageArray[0].getWidth(), <xsl:value-of select="$name" />ImageArray[0].getHeight()
                                                     </xsl:if>
                                                 </xsl:if>
-                                                <xsl:if test="height != 0 and width != 0" >
+                                                <xsl:if test="height != 0 and width != 0 and contains($hasOriginPointX, 'found')" >
                                                     <xsl:value-of select="width" />, <xsl:value-of select="height" />
                                                 </xsl:if>
                                             </xsl:if>
@@ -615,7 +593,7 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$name" />ImageArray[0].getHeight(),
                         angleIncrement,
                         AnimationBehaviorFactory.getInstance()
-                        //new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="timeBetweenFrames * 1000" />)
+                        //new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="round(timeBetweenFrames * 1000)" />)
                     , true)
                     ,
                     </xsl:for-each>
@@ -655,13 +633,13 @@ Created By: Travis Berthelot
                         (<xsl:value-of select="$name" />ImageArray[0].getHeight() - <xsl:value-of select="$name" />ImageArray[4].getHeight()) / 2,
                         angleIncrement,
                         AnimationBehaviorFactory.getInstance()
-                        //new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="timeBetweenFrames * 1000" />)
+                        //new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="round(timeBetweenFrames * 1000)" />)
                     , true)
                     ,
                     </xsl:for-each>
                     <xsl:for-each select="Label" >
                     //Label
-                    new CustomTextAnimationFactory(stringUtil.EMPTY_STRING, <xsl:value-of select="$name" />TextAnimationSize, AnimationBehaviorFactory.getInstance()) {
+                    new CustomTextAnimationFactory("", <xsl:value-of select="$name" />TextAnimationSize, AnimationBehaviorFactory.getInstance()) {
                     
                         public void setInitialScale(final ScaleProperties scaleProperties) {
                             //super.setInitialScale(scaleProperties);
@@ -761,8 +739,8 @@ Created By: Travis Berthelot
 
                 final AnimationInterfaceFactoryInterface[] <xsl:value-of select="name" />AnimationInterfaceFactoryInterfaceArray = new AnimationInterfaceFactoryInterface[] {
                     new CustomTextAnimationFactory(
-                        <xsl:if test="$multilineString = ''" >stringUtil.EMPTY_STRING</xsl:if>
-                        <xsl:if test="$multilineString = '&quot;&quot;'" >stringUtil.EMPTY_STRING</xsl:if>
+                        <xsl:if test="$multilineString = ''" >""</xsl:if>
+                        <xsl:if test="$multilineString = '&quot;&quot;'" >""</xsl:if>
                         <xsl:if test="not($multilineString = '' or $multilineString = '&quot;&quot;') and not(contains($multilineString, '.append('))" >"<xsl:value-of select="$multilineString" />"</xsl:if>
                         <xsl:if test="not($multilineString = '' or $multilineString = '&quot;&quot;') and contains($multilineString, '.append(')" >new StringMaker().append("<xsl:value-of select="$multilineString" />").toString()</xsl:if>
                         , 

@@ -41,9 +41,9 @@ public class GDAnimationBehaviorBase
         for (int index = 0; index < size; index++) {
             try {
                 initIndexedAnimationInterfaceArray[index] = ((IndexedAnimation) animationInterfaceFactoryInterfaceArray[index].getInstance(gdObject.GetHashCode()));
-            } catch (Exception e) {
+            } catch (Exception e) when (e.isException()) {
                 CommonStrings commonStrings = CommonStrings.getInstance();
-                this.logUtil.put(new StringMaker().append(animationInterfaceFactoryInterfaceArray[index].ToString()).append(" index: ").appendint(index).ToString(), this, commonStrings.CONSTRUCTOR, e);
+                this.logUtil.put(new StringMaker().append(JavaText.toString(animationInterfaceFactoryInterfaceArray[index])).append(" index: ").appendint(index).ToString(), this, commonStrings.CONSTRUCTOR, e);
                 this.logUtil.put(gdObject.ToString(), this, commonStrings.CONSTRUCTOR, e);
             }
         }

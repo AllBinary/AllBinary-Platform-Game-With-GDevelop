@@ -24,7 +24,7 @@ Created By: Travis Berthelot
             <xsl:for-each select="actions" >
                 <xsl:if test="type/value = 'ModVarScene'" >
                     <xsl:variable name="parametersOne" ><xsl:for-each select="parameters" ><xsl:if test="position() = 1" ><xsl:value-of select="text()" />,</xsl:if></xsl:for-each></xsl:variable>
-                    <xsl:if test="not(contains($variables, $parametersOne))" >
+                    <xsl:if test="not(contains($variables, $parametersOne)) and not(contains(parameters[1], '[')) and not(contains(parameters[1], '.'))" >
                     <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
                     <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
 
@@ -66,7 +66,7 @@ Created By: Travis Berthelot
             <xsl:for-each select="actions" >
                 <xsl:if test="type/value = 'SetNumberVariable'" >
                     <xsl:variable name="parametersOne" ><xsl:for-each select="parameters" ><xsl:if test="position() = 1" ><xsl:value-of select="text()" />,</xsl:if></xsl:for-each></xsl:variable>
-                    <xsl:if test="not(contains($variables, $parametersOne))" >
+                    <xsl:if test="not(contains($variables, $parametersOne)) and not(contains(parameters[1], '[')) and not(contains(parameters[1], '.'))" >
                     <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
                     <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
 

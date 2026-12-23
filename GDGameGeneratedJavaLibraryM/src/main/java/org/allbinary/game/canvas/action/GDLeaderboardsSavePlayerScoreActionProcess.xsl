@@ -60,7 +60,7 @@ Created By: Travis Berthelot
                                 final String name = <xsl:value-of select="$param4" />;
                                 </xsl:if>
                                 <xsl:if test="$beforeFourthParam = ''" >
-                                final String name = null;
+                                final String name = "";
                                 </xsl:if>
                                 
                                 final ABToGBUtil abToGBUtil = ABToGBUtil.getInstance();
@@ -68,74 +68,9 @@ Created By: Travis Berthelot
                                 
                                 this.logUtil.putF(new StringMaker().append(this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />).append(name).toString(), this, this.commonStrings.PROCESS);
                                 
-                                class SaveHighScoreRunnable implements Runnable {
-
-                                    public void run() {
-                                        try {
-
-                                final GameInfo gameInfo = abCanvas.getLayerManager().getGameInfo();
-                                if(name != null <xsl:text disable-output-escaping="yes" >&amp;&amp;</xsl:text> name.length() <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
-                                    final long score = <xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each>;
-                                    this.logUtil.putF(new StringMaker().append(this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />).append(" Submitting and Fetching leaderboard(s): ").appendlong(score).toString(), this, this.commonStrings.RUN);
-                                    
-                                    HighScoreNamePersistanceSingleton.getInstance().save(abeClientInformation, gameInfo, name);
-                                    
-                                    final BasicHighScoresFactory basicHighScoresFactory = new BasicHighScoresFactory(abeClientInformation, GDGameSoftwareInfo.getInstance());
-                                    
-                                    class SaveHighScoresResultsListener implements HighScoresResultsListener {
-                                        public void setHighScoresArray(final HighScores[] highScoresArray) {
-                                            try {
-                                            final HighScoresHelperBase highScoresHelperBase = new HighScoresHelperBase();
-                                            this.gameGlobals.highScoresHelper.setHighScoresArray(highScoresArray);
-                                            final HighScore highScore = abCanvas.createHighScore(score);
-                                            final HighScoreUtil highScoreUtil = new HighScoreUtil(basicHighScoresFactory, highScoresHelperBase, abeClientInformation, gameInfo, abCanvas.getCustomCommandListener(), name, highScore);
-                                            highScoreUtil.update(name);
-                                            highScoreUtil.saveHighScore();
-                                            highScoreUtil.submit(abCanvas);
-                                            //this.logUtil.putF("saved highscores", this, this.commonStrings.PROCESS);
-                                            this.globals.highscoreSubmissionComplete = true;
-                                            } catch(Exception e) {
-                                                this.logUtil.put(this.commonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS, e);
-                                            }
-                                        }
-                                    };
-                                    
-                                    final HighScoresResultsListener highScoresResultsListener = new SaveHighScoresResultsListener();
-                                    
-                                    basicHighScoresFactory.fetchHighScores(gameInfo, highScoresResultsListener);
-                                    
-                                } else {
-                                    this.logUtil.putF(new StringMaker().append(this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />).append(" Fetching leaderboard(s): ").appendlong(<xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each>).toString(), this, this.commonStrings.RUN);
-                                    
-                                    final BasicHighScoresFactory basicHighScoresFactory = new BasicHighScoresFactory(abeClientInformation, GDGameSoftwareInfo.getInstance());
-                                    
-                                    class SaveHighScoresResultsListener2 implements HighScoresResultsListener {
-                                        public void setHighScoresArray(final HighScores[] highScoresArray) {
-                                            try {
-                                                final HighScoresHelperBase highScoresHelperBase = new HighScoresHelperBase();
-                                                this.gameGlobals.highScoresHelper.setHighScoresArray(highScoresArray);
-                                                final HighScore highScore = abCanvas.createHighScore(<xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each>);
-                                                final HighScoreUtil highScoreUtil = new HighScoreUtil(basicHighScoresFactory, highScoresHelperBase, abeClientInformation, gameInfo, abCanvas.getCustomCommandListener(), name, highScore);
-                                                //this.logUtil.putF("set highscores", this, this.commonStrings.PROCESS);
-                                                this.globals.highscoreSubmissionComplete = true;
-                                            } catch(Exception e) {
-                                                this.logUtil.put(this.commonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS, e);
-                                            }
-                                        }
-                                    };
-                                    
-                                    final HighScoresResultsListener highScoresResultsListener = new SaveHighScoresResultsListener2();
-                                                                        
-                                    basicHighScoresFactory.fetchHighScores(gameInfo, highScoresResultsListener);                                    
-                                }
-    
-                                        } catch (Exception e) {
-                                            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
-                                        }
-                                    }
-                                }
-
-                                SecondaryThreadPool.getInstance().runTask(new SaveHighScoreRunnable());
+                                <xsl:call-template name="submitOrFetchScore">
+                                    <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                                </xsl:call-template>
 
                                 <xsl:call-template name="listEndings" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param></xsl:call-template>
 
@@ -194,82 +129,14 @@ Created By: Travis Berthelot
                                 final String name = <xsl:value-of select="$param4" />;
                                 </xsl:if>
                                 <xsl:if test="$beforeFourthParam = ''" >
-                                final String name = null;
+                                final String name = "";
                                 </xsl:if>
                                                                 
                                 this.logUtil.putF(new StringMaker().append(this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />).append(name).toString(), this, this.commonStrings.PROCESS);
                                                                 
-                                class SaveHighScoreRunnable implements Runnable {
-
-                                    public void run() {
-                                        try {
-
-                                final GameInfo gameInfo = abCanvas.getLayerManager().getGameInfo();
-                                
-                                if(name != null <xsl:text disable-output-escaping="yes" >&amp;&amp;</xsl:text> name.length() <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {
-                                    final long score = <xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each>;
-                                    this.logUtil.putF(new StringMaker().append(this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />).append(" Submitting and Fetching leaderboard(s): ").appendlong(score).toString(), this, this.commonStrings.RUN);
-
-                                    HighScoreNamePersistanceSingleton.getInstance().save(abeClientInformation, gameInfo, name);
-                                    
-                                    final BasicHighScoresFactory basicHighScoresFactory = new BasicHighScoresFactory(abeClientInformation, GDGameSoftwareInfo.getInstance());
-                                    
-                                    class SaveHighScoresResultsListener3 implements HighScoresResultsListener {
-                                        public void setHighScoresArray(final HighScores[] highScoresArray) {
-                                            try {
-                                            final HighScoresHelperBase highScoresHelperBase = new HighScoresHelperBase();
-                                            this.gameGlobals.highScoresHelper.setHighScoresArray(highScoresArray);
-                                            final HighScore highScore = abCanvas.createHighScore(score);
-                                            final HighScoreUtil highScoreUtil = new HighScoreUtil(basicHighScoresFactory, highScoresHelperBase, abeClientInformation, gameInfo, abCanvas.getCustomCommandListener(), name, highScore);
-                                            highScoreUtil.update(name);
-                                            highScoreUtil.saveHighScore();
-                                            highScoreUtil.submit(abCanvas);
-                                            //this.logUtil.putF("saved highscores", this, this.commonStrings.PROCESS);
-                                            this.globals.highscoreSubmissionComplete = true;
-                                            } catch(Exception e) {
-                                                this.logUtil.put(this.commonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS, e);
-                                            }
-                                        }
-                                    };
-
-                                    final HighScoresResultsListener highScoresResultsListener = new SaveHighScoresResultsListener3();
-                                    
-                                    basicHighScoresFactory.fetchHighScores(gameInfo, highScoresResultsListener);
-
-                                } else {
-                                    this.logUtil.putF(new StringMaker().append(this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />).append(" Fetching leaderboard(s): ").appendlong(<xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each>).toString(), this, this.commonStrings.RUN);
-                                    
-                                    final BasicHighScoresFactory basicHighScoresFactory = new BasicHighScoresFactory(abeClientInformation, GDGameSoftwareInfo.getInstance());
-                                    
-                                    public SaveHighScoresResultsListener4 implements HighScoresResultsListener {
-                                        public void setHighScoresArray(final HighScores[] highScoresArray) {
-                                            try {
-                                                final HighScoresHelperBase highScoresHelperBase = new HighScoresHelperBase();
-                                                this.gameGlobals.highScoresHelper.setHighScoresArray(highScoresArray);
-                                                final HighScore highScore = abCanvas.createHighScore(<xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each>);
-                                                final HighScoreUtil highScoreUtil = new HighScoreUtil(basicHighScoresFactory, highScoresHelperBase, abeClientInformation, gameInfo, abCanvas.getCustomCommandListener(), name, highScore);
-                                                //this.logUtil.putF("set highscores", this, this.commonStrings.PROCESS);
-                                                this.globals.highscoreSubmissionComplete = true;
-                                            } catch(Exception e) {
-                                                this.logUtil.put(this.commonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS, e);
-                                            }
-                                        }
-                                    };
-
-                                    final HighScoresResultsListener highScoresResultsListener = new SaveHighScoresResultsListener4();
-                                                                        
-                                    basicHighScoresFactory.fetchHighScores(gameInfo, highScoresResultsListener);                                    
-
-                                }
-                               
-    
-                                        } catch (Exception e) {
-                                            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
-                                        }
-                                    }
-                                }
-
-                                SecondaryThreadPool.getInstance().runTask(new SaveHighScoreRunnable());
+                                <xsl:call-template name="submitOrFetchScore">
+                                    <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                                </xsl:call-template>
               
                                 <xsl:call-template name="listEndings" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param></xsl:call-template>
 
@@ -306,4 +173,53 @@ Created By: Travis Berthelot
                         }        
     </xsl:template>
 
+    <xsl:template name="submitOrFetchScore">
+        <xsl:param name="layoutIndex"/>
+        final long score = (long) (<xsl:choose><xsl:when test="ancestor::layouts[1]/variables/name=parameters[3]">this.globals.</xsl:when><xsl:when test="/game/variables/name=parameters[3]">this.gameGlobals.</xsl:when></xsl:choose><xsl:value-of select="parameters[3]" />);
+        final AbeClientInformationInterface client = this.abeClientInformation;
+        final String actionLabel = this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
+        class SaveHighScoreRunnable implements Runnable {
+            private final LogUtil logUtil = LogUtil.getInstance();
+            private final CommonStrings commonStrings = CommonStrings.getInstance();
+
+            @Override
+            public void run() {
+                try {
+                    final GameInfo gameInfo = abCanvas.getLayerManager().getGameInfo();
+                    final boolean submit = name != null <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> name.length() != 0;
+                    if (submit) {
+                        HighScoreNamePersistanceSingleton.getInstance().save(client, gameInfo, name);
+                    }
+                    final BasicHighScoresFactory factory = new BasicHighScoresFactory(client, GDGameSoftwareInfo.getInstance());
+                    class SaveHighScoresResultsListener implements HighScoresResultsListener {
+                        private final LogUtil logUtil = LogUtil.getInstance();
+                        private final CommonStrings commonStrings = CommonStrings.getInstance();
+                        private final GDGameGlobals gameGlobals = GDGameGlobals.getInstance();
+                        private final GD<xsl:value-of select="$layoutIndex"/>SpecialAnimationGlobals globals = GD<xsl:value-of select="$layoutIndex"/>SpecialAnimationGlobals.getInstance();
+
+                        @Override
+                        public void setHighScoresArray(final HighScores[] scores) {
+                            try {
+                                this.gameGlobals.highScoresHelper.setHighScoresArray(scores);
+                                if (submit) {
+                                    final HighScore highScore = abCanvas.createHighScore(score);
+                                    final HighScoreUtil highScoreUtil = new HighScoreUtil(factory, this.gameGlobals.highScoresHelper, client, gameInfo, abCanvas.getCustomCommandListener(), name, highScore);
+                                    highScoreUtil.update(name);
+                                    highScoreUtil.saveHighScore();
+                                    highScoreUtil.submit(abCanvas);
+                                }
+                                this.globals.highscoreSubmissionComplete = true;
+                            } catch (final Exception e) {
+                                this.logUtil.put(this.commonStrings.EXCEPTION_LABEL + actionLabel, this, this.commonStrings.PROCESS, e);
+                            }
+                        }
+                    }
+                    factory.fetchHighScores(gameInfo, new SaveHighScoresResultsListener());
+                } catch (final Exception e) {
+                    this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
+                }
+            }
+        }
+        SecondaryThreadPool.getInstance().runTask(new SaveHighScoreRunnable());
+    </xsl:template>
 </xsl:stylesheet>

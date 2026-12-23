@@ -59,7 +59,7 @@ public class GDInstructionMetadata
 
     public virtual GDInstructionMetadata addParameter(string type, string description, string optionalObjectType, bool parameterIsOptional)
     {
-        string supplementaryInformation = ((this.parameterFactory.isObject(type) || this.parameterFactory.isBehavior(type)) ? (((optionalObjectType.Length == 0) ? this.stringUtil.EMPTY_STRING : this.extensionNamespace + optionalObjectType)) : optionalObjectType);
+        string supplementaryInformation = ((this.parameterFactory.isObject(type) || this.parameterFactory.isBehavior(type)) ? (((optionalObjectType.Length == 0) ? this.stringUtil.EMPTY_STRING : JavaText.of(this.extensionNamespace) + JavaText.of(optionalObjectType))) : optionalObjectType);
         GDParameterMetadata parameterMetadata = new GDParameterMetadata(type, supplementaryInformation, parameterIsOptional, description, false);
         this.parameterList.add(parameterMetadata);
         return this;
@@ -81,27 +81,27 @@ public class GDInstructionMetadata
         int valueParamIndex = this.parameterList.size() - 1;
         if (this.objectInstruction || this.behaviorInstruction) {
             System.Text.StringBuilder stringBuilder_swtLocal1 = new System.Text.StringBuilder();
-            stringBuilder_swtLocal1.Append(this.sentence);
-            stringBuilder_swtLocal1.Append(GDInstructionMetadata._OF_PARAM0_);
-            stringBuilder_swtLocal1.Append(GDInstructionMetadata._PARAM);
-            stringBuilder_swtLocal1.Append(operatorParamIndex);
-            stringBuilder_swtLocal1.Append(this.commonSeps.UNDERSCORE);
-            stringBuilder_swtLocal1.Append(this.commonSeps.SPACE);
-            stringBuilder_swtLocal1.Append(GDInstructionMetadata._PARAM);
-            stringBuilder_swtLocal1.Append(valueParamIndex);
-            stringBuilder_swtLocal1.Append(this.commonSeps.UNDERSCORE);
+            stringBuilder_swtLocal1.append(this.sentence);
+            stringBuilder_swtLocal1.append(GDInstructionMetadata._OF_PARAM0_);
+            stringBuilder_swtLocal1.append(GDInstructionMetadata._PARAM);
+            stringBuilder_swtLocal1.append(operatorParamIndex);
+            stringBuilder_swtLocal1.append(this.commonSeps.UNDERSCORE);
+            stringBuilder_swtLocal1.append(this.commonSeps.SPACE);
+            stringBuilder_swtLocal1.append(GDInstructionMetadata._PARAM);
+            stringBuilder_swtLocal1.append(valueParamIndex);
+            stringBuilder_swtLocal1.append(this.commonSeps.UNDERSCORE);
             this.sentence = stringBuilder_swtLocal1.ToString();
         } else {
             System.Text.StringBuilder stringBuilder_swtLocal0 = new System.Text.StringBuilder();
-            stringBuilder_swtLocal0.Append(this.sentence);
-            stringBuilder_swtLocal0.Append(this.commonSeps.SPACE);
-            stringBuilder_swtLocal0.Append(GDInstructionMetadata._PARAM);
-            stringBuilder_swtLocal0.Append(operatorParamIndex);
-            stringBuilder_swtLocal0.Append(this.commonSeps.UNDERSCORE);
-            stringBuilder_swtLocal0.Append(this.commonSeps.SPACE);
-            stringBuilder_swtLocal0.Append(GDInstructionMetadata._PARAM);
-            stringBuilder_swtLocal0.Append(valueParamIndex);
-            stringBuilder_swtLocal0.Append(this.commonSeps.UNDERSCORE);
+            stringBuilder_swtLocal0.append(this.sentence);
+            stringBuilder_swtLocal0.append(this.commonSeps.SPACE);
+            stringBuilder_swtLocal0.append(GDInstructionMetadata._PARAM);
+            stringBuilder_swtLocal0.append(operatorParamIndex);
+            stringBuilder_swtLocal0.append(this.commonSeps.UNDERSCORE);
+            stringBuilder_swtLocal0.append(this.commonSeps.SPACE);
+            stringBuilder_swtLocal0.append(GDInstructionMetadata._PARAM);
+            stringBuilder_swtLocal0.append(valueParamIndex);
+            stringBuilder_swtLocal0.append(this.commonSeps.UNDERSCORE);
             this.sentence = stringBuilder_swtLocal0.ToString();
         }
         return this;
@@ -141,28 +141,28 @@ public class GDInstructionMetadata
         if (this.objectInstruction || this.behaviorInstruction) {
             System.Text.StringBuilder stringBuilder_swtLocal3 = new System.Text.StringBuilder();
             stringBuilder_swtLocal3.Append("Change ");
-            stringBuilder_swtLocal3.Append(this.sentence);
+            stringBuilder_swtLocal3.append(this.sentence);
             stringBuilder_swtLocal3.Append(" of _PARAM0_: ");
-            stringBuilder_swtLocal3.Append(GDInstructionMetadata._PARAM);
-            stringBuilder_swtLocal3.Append(operatorParamIndex);
-            stringBuilder_swtLocal3.Append(this.commonSeps.UNDERSCORE);
-            stringBuilder_swtLocal3.Append(this.commonSeps.SPACE);
-            stringBuilder_swtLocal3.Append(GDInstructionMetadata._PARAM);
-            stringBuilder_swtLocal3.Append(valueParamIndex);
-            stringBuilder_swtLocal3.Append(this.commonSeps.UNDERSCORE);
+            stringBuilder_swtLocal3.append(GDInstructionMetadata._PARAM);
+            stringBuilder_swtLocal3.append(operatorParamIndex);
+            stringBuilder_swtLocal3.append(this.commonSeps.UNDERSCORE);
+            stringBuilder_swtLocal3.append(this.commonSeps.SPACE);
+            stringBuilder_swtLocal3.append(GDInstructionMetadata._PARAM);
+            stringBuilder_swtLocal3.append(valueParamIndex);
+            stringBuilder_swtLocal3.append(this.commonSeps.UNDERSCORE);
             this.sentence = stringBuilder_swtLocal3.ToString();
         } else {
             System.Text.StringBuilder stringBuilder_swtLocal2 = new System.Text.StringBuilder();
             stringBuilder_swtLocal2.Append("Change ");
-            stringBuilder_swtLocal2.Append(this.sentence);
+            stringBuilder_swtLocal2.append(this.sentence);
             stringBuilder_swtLocal2.Append(": ");
-            stringBuilder_swtLocal2.Append(GDInstructionMetadata._PARAM);
-            stringBuilder_swtLocal2.Append(operatorParamIndex);
-            stringBuilder_swtLocal2.Append(this.commonSeps.UNDERSCORE);
-            stringBuilder_swtLocal2.Append(this.commonSeps.SPACE);
-            stringBuilder_swtLocal2.Append(GDInstructionMetadata._PARAM);
-            stringBuilder_swtLocal2.Append(valueParamIndex);
-            stringBuilder_swtLocal2.Append(this.commonSeps.UNDERSCORE);
+            stringBuilder_swtLocal2.append(GDInstructionMetadata._PARAM);
+            stringBuilder_swtLocal2.append(operatorParamIndex);
+            stringBuilder_swtLocal2.append(this.commonSeps.UNDERSCORE);
+            stringBuilder_swtLocal2.append(this.commonSeps.SPACE);
+            stringBuilder_swtLocal2.append(GDInstructionMetadata._PARAM);
+            stringBuilder_swtLocal2.append(valueParamIndex);
+            stringBuilder_swtLocal2.append(this.commonSeps.UNDERSCORE);
             this.sentence = stringBuilder_swtLocal2.ToString();
         }
         return this;

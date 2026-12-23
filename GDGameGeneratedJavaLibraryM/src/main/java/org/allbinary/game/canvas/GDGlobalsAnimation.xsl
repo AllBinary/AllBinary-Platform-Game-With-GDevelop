@@ -105,6 +105,7 @@ Created By: Travis Berthelot
                         
                         private final GDUtil gdUtil = GDUtil.getInstance();
                         private final GDGameGlobals gameGlobals = GDGameGlobals.getInstance();
+                        private final Graphics graphics = new Graphics();
                         private final GDExtensionGDNodes gdExtensionGDNodes = GDExtensionGDNodes.getInstance();
                 
                         //layers=<xsl:for-each select="layers" ><xsl:value-of select="name" />,</xsl:for-each>
@@ -146,9 +147,9 @@ Created By: Travis Berthelot
                                //Behavior name=<xsl:value-of select="name" /> as <xsl:value-of select="type" /> extraBorder=<xsl:value-of select="extraBorder" />
                                <xsl:if test="type = 'DestroyOutsideBehavior::DestroyOutside'" >
                                //this.logUtil.putF("Behavior objectName=<xsl:value-of select="$objectName" /> name=<xsl:value-of select="name" /> as <xsl:value-of select="type" /> extraBorder=<xsl:value-of select="extraBorder" />: check", this, this.commonStrings.PROCESS);
-                               if(this.globals.destroyOutsideBehavior.process(this.globals.<xsl:value-of select="$objectName" />GDGameLayerList, index, this.globals.graphics)) {
+                               if(this.gameGlobals.destroyOutsideBehavior.process(this.gameGlobals.<xsl:value-of select="$objectName" />GDGameLayerList, index, this.graphics)) {
                                    //this.logUtil.putF("Behavior objectName=<xsl:value-of select="$objectName" /> name=<xsl:value-of select="name" /> as <xsl:value-of select="type" /> extraBorder=<xsl:value-of select="extraBorder" />: remove", this, this.commonStrings.PROCESS);
-                                   removeList.add(this.globals.<xsl:value-of select="$objectName" />GDGameLayerList.get(index));
+                                   removeList.add(this.gameGlobals.<xsl:value-of select="$objectName" />GDGameLayerList.get(index));
                                }
                                </xsl:if>
                            </xsl:for-each>
@@ -225,7 +226,7 @@ Created By: Travis Berthelot
                             //TextObject::Text - //Rectangle 1
                             final Rectangle <xsl:value-of select="name" />Rectangle = new Rectangle(
                                 pointFactory.createXY(<xsl:value-of select="name" />X, <xsl:value-of select="name" />Y),
-                                <xsl:value-of select="name" />GDobject.Width(this.globals.graphics) * scale, <xsl:value-of select="name" />GDobject.Height(this.globals.graphics) * scale);
+                                <xsl:value-of select="name" />GDobject.Width(this.graphics) * scale, <xsl:value-of select="name" />GDobject.Height(this.graphics) * scale);
                             <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />RectangleList.add(<xsl:value-of select="name" />Rectangle);
                         }
                         </xsl:if>

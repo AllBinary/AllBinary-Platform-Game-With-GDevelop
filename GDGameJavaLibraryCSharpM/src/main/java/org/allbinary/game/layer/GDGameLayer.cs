@@ -56,17 +56,17 @@ namespace org.allbinary.game.layer;
 
 public class GDGameLayer : MultiPlayerGameLayer
 {
-    public readonly StringUtil stringUtil = StringUtil.getInstance();
-    public readonly FrameUtil frameUtil = FrameUtil.getInstance();
+    public readonly StringUtil stringUtil;
+    public readonly FrameUtil frameUtil;
     private const string HACK_ANIMATION_NAME = "ttack";
-    private readonly ScaleFactorFactory scaleFactorFactory = ScaleFactorFactory.getInstance();
+    private readonly ScaleFactorFactory scaleFactorFactory;
     public readonly int SCALE_FACTOR;
     public readonly int SCALE_FACTOR2;
     public readonly int quarterWidth;
     public readonly int quarterHeight;
     public readonly CombatBaseBehavior combatBaseBehaviorP;
     public readonly IndexedAnimation[] initIndexedAnimationInterfaceArrayP;
-    public IndexedAnimation[] indexedAnimationInterfaceArrayP = NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_ARRAY;
+    public IndexedAnimation[] indexedAnimationInterfaceArrayP;
     private readonly ResetAnimationBehavior resetAnimationBehavior = null;
     public readonly VelocityProperties velocityInterface;
     public long realX = 0L;
@@ -76,10 +76,10 @@ public class GDGameLayer : MultiPlayerGameLayer
     public readonly BasicArrayList gameLayerDestroyedList;
     public readonly BasicArrayList behaviorList;
     public readonly Rectangle[][] rectangleArrayOfArrays;
-    public readonly BasicArrayList linkedGDGameLayerList = new BasicArrayListD();
+    public readonly BasicArrayList linkedGDGameLayerList;
     public GDObject gdObject;
     public Animation primitiveDrawing;
-    public ScalableBaseProcessor scalableProcessor = ScalableBaseProcessor.getInstance();
+    public ScalableBaseProcessor scalableProcessor;
     public class MoveProcessor : Processor
     {
         private readonly GDGameLayer outer;
@@ -119,7 +119,7 @@ public class GDGameLayer : MultiPlayerGameLayer
     }
     public Processor moveProcessor;
     public Processor processor;
-    public VelocityBehaviorBase velocityBehavior = DragVelocityBehavior.instance;
+    public VelocityBehaviorBase velocityBehavior;
     //    private float lastScaleY = 1;
     public class GDTextChangeListener : TextChangeListener
     {
@@ -141,12 +141,19 @@ public class GDGameLayer : MultiPlayerGameLayer
     private TextChangeListener textChangeListener;
     public GDGameLayer(Animation primitiveDrawing, BasicArrayList gameLayerList, BasicArrayList gameLayerDestroyedList, BasicArrayList behaviorList, VelocityProperties velocityInterface, RemoteInfo remoteInfo, Group[] groupInterface, string gdName, AnimationInterfaceFactoryInterface[] animationInterfaceFactoryInterfaceArray, BasicAnimationInterfaceFactoryInterface[] proceduralAnimationInterfaceFactoryInterfaceArray, Rectangle layerInfo, Rectangle[][] rectangleArrayOfArrays, ViewPosition viewPosition, GDObject gdObject, GDAnimationBehaviorBase animationBehavior, bool rotationAdjustment) : base(remoteInfo, groupInterface, gdName, layerInfo, viewPosition)
     {
+        this.stringUtil = StringUtil.getInstance();
+        this.frameUtil = FrameUtil.getInstance();
+        this.scaleFactorFactory = ScaleFactorFactory.getInstance();
         this.SCALE_FACTOR = this.scaleFactorFactory.DEFAULT_SCALE_FACTOR;
         this.SCALE_FACTOR2 = this.SCALE_FACTOR * 2;
         this.quarterWidth = (this.getHalfWidth() >> 1) - 1;
         this.quarterHeight = (this.getHalfHeight() >> 1) - 1;
+        this.indexedAnimationInterfaceArrayP = NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_ARRAY;
+        this.linkedGDGameLayerList = new BasicArrayListD();
+        this.scalableProcessor = ScalableBaseProcessor.getInstance();
         this.moveProcessor = new MoveProcessor(this, this);
         this.processor = this.moveProcessor;
+        this.velocityBehavior = DragVelocityBehavior.instance;
         this.textChangeListener = new GDTextChangeListener(this, this);
         // Constructor invocation emitted in the initializer.
         this.primitiveDrawing = primitiveDrawing;
@@ -165,7 +172,7 @@ public class GDGameLayer : MultiPlayerGameLayer
             scaleProperties.scaleY = this.gdObject.initScaleY * this.gdObject.customScale;
             scaleProperties.scaleWidth = this.gdObject.Width(NullGraphics.NULL_GRAPHICS);
             scaleProperties.scaleHeight = this.gdObject.Height(NullGraphics.NULL_GRAPHICS);
-            if (animationName != StringUtil.getInstance().EMPTY_STRING && animationName.IndexOf(GDGameLayer.HACK_ANIMATION_NAME) >= 0) {
+            if (animationName != StringUtil.getInstance().EMPTY_STRING && animationName.indexOf(GDGameLayer.HACK_ANIMATION_NAME) >= 0) {
                 scaleProperties.shouldScale = true;
             }
             animationInterfaceFactoryInterfaceArray[index].setInitialScale(scaleProperties);
@@ -295,19 +302,19 @@ public class GDGameLayer : MultiPlayerGameLayer
         this.realX = this.realX + velocityX;
         this.realY = this.realY + velocityY;
         int scaleFactorValue = this.scaleFactorFactory.DEFAULT_SCALE_VALUE;
-        int x = unchecked(((int) (this.realX / unchecked(((long) scaleFactorValue)))));
-        int y = unchecked(((int) (this.realY / unchecked(((long) scaleFactorValue)))));
+        int x = unchecked(((int) (JavaOps.div(this.realX, unchecked(((long) scaleFactorValue))))));
+        int y = unchecked(((int) (JavaOps.div(this.realY, unchecked(((long) scaleFactorValue))))));
         base.setPosition(x, y, this.z);
     }
 
     public virtual int isMovingX()
     {
-        return ((int) (this.velocityInterface.getVelocityXBasicDecimalP().getScaled() / this.SCALE_FACTOR));
+        return ((int) (JavaOps.div(this.velocityInterface.getVelocityXBasicDecimalP().getScaled(), this.SCALE_FACTOR)));
     }
 
     public virtual int isMovingY()
     {
-        return ((int) (this.velocityInterface.getVelocityYBasicDecimalP().getScaled() / this.SCALE_FACTOR));
+        return ((int) (JavaOps.div(this.velocityInterface.getVelocityYBasicDecimalP().getScaled(), this.SCALE_FACTOR)));
     }
 
     public override void setPosition(int x, int y, int z)
@@ -322,10 +329,10 @@ public class GDGameLayer : MultiPlayerGameLayer
     {
         short adjustedAngle = ((short) angle);
         while (unchecked(((int) adjustedAngle)) > 359) {
-            adjustedAngle = unchecked(((short) (adjustedAngle - 360)));
+            adjustedAngle -= unchecked((short) (360));
         }
         while (unchecked(((int) adjustedAngle)) < 0) {
-            adjustedAngle = unchecked(((short) (adjustedAngle + 360)));
+            adjustedAngle += unchecked((short) (360));
         }
         this.gdObject.forceAngle = unchecked(((int) adjustedAngle));
         this.velocityInterface.setVelocityi(((long) length) * unchecked(((long) this.SCALE_FACTOR2)), unchecked(((int) adjustedAngle)), 0);
@@ -434,7 +441,7 @@ public class GDGameLayer : MultiPlayerGameLayer
             this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintXY(graphics, x, y);
             this.primitiveDrawing.paintXY(graphics, x, y);
             this.paintDebug(graphics);
-        } catch (Exception e) {
+        } catch (Exception e) when (e.isException()) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "paint", e);
         }
     }
@@ -448,7 +455,7 @@ public class GDGameLayer : MultiPlayerGameLayer
             int z = viewPosition.getZ();
             this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintThreedXYZ(graphics, x, y, z);
             this.primitiveDrawing.paintThreedXYZ(graphics, x, y, z);
-        } catch (Exception e) {
+        } catch (Exception e) when (e.isException()) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "paintThreed", e);
         }
     }

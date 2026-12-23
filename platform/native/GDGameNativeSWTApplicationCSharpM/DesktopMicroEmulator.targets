@@ -2,10 +2,16 @@
   <ItemGroup>
     <_LegacyMidpReference Include="@(ProjectReference->WithMetadataValue('Filename', 'microemu-midp-for-polyglotCSharp'));@(ProjectReference->WithMetadataValue('Filename', 'microemu-midpCSharp'))" />
     <_LegacyCldcReference Include="@(ProjectReference->WithMetadataValue('Filename', 'microemu-cldc-for-polyglotCSharp'));@(ProjectReference->WithMetadataValue('Filename', 'microemu-cldcCSharp'))" />
+    <!-- A project that uses the 2.0.4 MIDP through the LegacyMIDP extern alias (ImageSwtJ2SEJavaLibraryCSharp SpriteFactory)
+         keeps the alias on the desktop MIDP, since here every project uses the desktop MIDP types. -->
+    <_LegacyMidpAlias Include="@(_LegacyMidpReference->WithMetadataValue('Aliases', 'LegacyMIDP'))" />
     <ProjectReference Remove="@(_LegacyMidpReference);@(_LegacyCldcReference)" />
     <ProjectReference Include="$(MicroEmulatorDesktopRoot)microemulator\microemu-midpCSharp\microemu-midpCSharp.csproj"
-                      Condition="'@(_LegacyMidpReference)' != ''"
+                      Condition="'@(_LegacyMidpReference)' != '' And '@(_LegacyMidpAlias)' == ''"
                       GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(MicroEmulatorDesktopRoot)microemulator\microemu-midpCSharp\microemu-midpCSharp.csproj"
+                      Condition="'@(_LegacyMidpAlias)' != ''"
+                      GlobalPropertiesToRemove="OutputPath" Aliases="global,LegacyMIDP" />
     <!-- CLDC provides its own null connector in the desktop runtime. -->
     <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'microemu-javase-nullCSharp'))"
                       Condition="'$(MSBuildProjectName)' == 'microemu-cldcCSharp'" />
@@ -16,6 +22,10 @@
     <ProjectReference Update="@(ProjectReference->WithMetadataValue('Filename', 'OpenGLESBaseJavaLibraryCSharp'))" Aliases="OpenGLESBase" Condition="'$(MSBuildProjectName)' == 'J2SEForJ2MEJavaLibraryCSharp'" />
   </ItemGroup>
 
+  <!-- The canvases and the MIDlet override methods that only the desktop MIDP declares -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'GameJ2MELibraryCSharp' Or '$(MSBuildProjectName)' == 'PreGameJ2MEJavaLibraryCSharp'">
+    <DefineConstants>$(DefineConstants);ALLBINARY_DESKTOP_DISPLAYABLE</DefineConstants>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(MSBuildProjectName)' == 'microemu-midpCSharp' Or '$(MSBuildProjectName)' == 'GDGameJ2SEWithSWTCSharp' Or '$(MSBuildProjectName)' == 'GDGameNativeSWTApplicationCSharp'">
     <DefineConstants>$(DefineConstants);ALLBINARY_DESKTOP_MIDP</DefineConstants>
   </PropertyGroup>

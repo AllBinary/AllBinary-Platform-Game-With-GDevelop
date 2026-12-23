@@ -18,6 +18,10 @@ Created By: Travis Berthelot
 
     <xsl:import href="./condition/GDCollisionNPConditionGDNode.xsl" />
 
+    <!-- Keep a document-order snapshot for computing object slots across sibling events. -->
+    <xsl:variable name="gdSlotGroups" select="//objectsGroups"/>
+    <xsl:variable name="gdSlotObjects" select="//objects"/>
+
     <xsl:template name="firstParamFound" >
         <xsl:param name="nodeId" />
         
@@ -255,7 +259,8 @@ Created By: Travis Berthelot
                 </xsl:if>
             </xsl:variable>
                 
-                <xsl:if test="contains($hasChildNode, 'found')" >
+                <!-- All collision conditions pass the same layer array to this method. -->
+                <xsl:if test="contains($hasChildNode, 'found') and not(preceding-sibling::conditions[type/value = 'CollisionNP' or type/value = 'Collision'])" >
                 //From parent CollisionNP - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />]
                 //totalRecursions=<xsl:value-of select="$totalRecursions" />
                 <xsl:if test="string-length($callEnding) != 0" ><xsl:text>&#10;</xsl:text>@Override</xsl:if>
@@ -508,7 +513,7 @@ Created By: Travis Berthelot
                                     <xsl:variable name="id" ><xsl:for-each select="../objects" ><xsl:if test="name = $name" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:if></xsl:for-each></xsl:variable>
                                     //Parent - Object - found - //id=<xsl:value-of select="$id" /> for <xsl:value-of select="$name" /> offset=<xsl:value-of select="$offset" /> readOffset=<xsl:value-of select="$readOffset" />
                                     <xsl:if test="contains($includeList, 'found')" ><xsl:text>&#10;</xsl:text>final BasicArrayList <xsl:value-of select="name" />GDGameLayerList = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList;</xsl:if>
-                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset + $readOffset" />];
+                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count($gdSlotGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count($gdSlotObjects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset + $readOffset" />];
                                     <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$name" /></xsl:variable>
                                     final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$name" /><xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.gdObject;
 
@@ -524,7 +529,7 @@ Created By: Travis Berthelot
                                     for(int index<xsl:if test="$loopIndex > 0" ><xsl:value-of select="$loopIndex" /></xsl:if>G<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>Sibling = 0; index<xsl:if test="$loopIndex > 0" ><xsl:value-of select="$loopIndex" /></xsl:if>G<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>Sibling <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size<xsl:if test="$loopIndex > 0" ><xsl:value-of select="$loopIndex" /></xsl:if>G<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>Sibling; index<xsl:if test="$loopIndex > 0" ><xsl:value-of select="$loopIndex" /></xsl:if>G<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>Sibling++) {
                                     final BasicArrayList <xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (BasicArrayList) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerListOfList.get(index<xsl:if test="$loopIndex > 0" ><xsl:value-of select="$loopIndex" /></xsl:if>G<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>Sibling);
                                     </xsl:if>
-                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset + $readOffset" />];
+                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count($gdSlotGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count($gdSlotObjects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset + $readOffset" />];
                                     <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$name" /></xsl:variable>
                                     final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$name" /><xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.gdObject;
                                 </xsl:if>
@@ -539,7 +544,7 @@ Created By: Travis Berthelot
                                     <xsl:variable name="id" ><xsl:for-each select="../objects" ><xsl:if test="name = $name" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:if></xsl:for-each></xsl:variable>
                                     //Parent - Globals - Object - found - //id=<xsl:value-of select="$id" /> for <xsl:value-of select="$name" /> offset=<xsl:value-of select="$offset" /> readOffset=<xsl:value-of select="$readOffset" />
                                     <xsl:if test="contains($includeList, 'found')" ><xsl:text>&#10;</xsl:text>final BasicArrayList <xsl:value-of select="name" />GDGameLayerList = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList;</xsl:if>
-                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset + $readOffset" />];
+                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count($gdSlotGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count($gdSlotObjects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset + $readOffset" />];
                                     <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$name" /></xsl:variable>
                                     final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$name" /><xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.gdObject;
 
@@ -555,7 +560,7 @@ Created By: Travis Berthelot
                                     for(int indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>Sibling = 0; indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>Sibling <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> sizeG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>Sibling; indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>Sibling++) {
                                     final BasicArrayList <xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (BasicArrayList) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerListOfList.get(indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>Sibling);
                                     </xsl:if>
-                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset + $readOffset" />];
+                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count($gdSlotGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count($gdSlotObjects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset + $readOffset" />];
                                     <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$name" /></xsl:variable>
                                     final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$name" /><xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.gdObject;
                                 </xsl:if>
@@ -606,17 +611,17 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)" >
+                                <xsl:if test="contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)" >
                                     <xsl:variable name="name" select="name" />
                                     <xsl:variable name="id" ><xsl:for-each select="../objects" ><xsl:if test="name = $name" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:if></xsl:for-each></xsl:variable>
 <!--
-                                    //params=<xsl:value-of select="$params" /> name_dot=<xsl:value-of select="$name_dot" /> name_sep=<xsl:value-of select="$name_sep" /> <xsl:value-of select="contains($params, $name_dot) or contains($params, $name_layer_dot)" /> <xsl:value-of select="contains($params, $name_sep)" />
+                                    //params=<xsl:value-of select="$params" /> name_dot=<xsl:value-of select="$name_dot" /> name_sep=<xsl:value-of select="$name_sep" /> <xsl:value-of select="contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot))" /> <xsl:value-of select="contains($params, $name_sep)" />
                                     //<xsl:for-each select="//objects" ><xsl:value-of select="name" />=<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:for-each>
-                                    //g=<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id])" /> o=<xsl:value-of select="count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id])" />
+                                    //g=<xsl:value-of select="count($gdSlotGroups[number(substring(generate-id(), 2) - 65536) &lt; $id])" /> o=<xsl:value-of select="count($gdSlotObjects[number(substring(generate-id(), 2) - 65536) &lt; $id])" />
 -->
                                     //Sibling - Object - found - //id=<xsl:value-of select="$id" /> for <xsl:value-of select="$name" /> offset=<xsl:value-of select="$offset" />
                                     <xsl:if test="contains($includeList, 'found')" ><xsl:text>&#10;</xsl:text>final BasicArrayList <xsl:value-of select="name" />GDGameLayerList = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList;</xsl:if>
-                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset" />];
+                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count($gdSlotGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count($gdSlotObjects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset" />];
                                     <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$name" /></xsl:variable>
                                     final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$name" /><xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.gdObject;
 
@@ -627,7 +632,7 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)" >
+                                <xsl:if test="contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)" >
                                     <xsl:variable name="name" select="name" />
                                     <xsl:variable name="id" ><xsl:for-each select="../objectsGroups" ><xsl:if test="name = $name" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:if></xsl:for-each></xsl:variable>
                                     //Sibling - ObjectGroup - found - //id=<xsl:value-of select="$id" /> for <xsl:value-of select="$name" /> offset=<xsl:value-of select="$offset" />
@@ -636,7 +641,7 @@ Created By: Travis Berthelot
                                     for(int indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = 0; indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> sizeG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>; indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>++) {
                                     final BasicArrayList <xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (BasicArrayList) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerListOfList.get(indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>);
                                     </xsl:if>
-                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset" />];
+                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count($gdSlotGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count($gdSlotObjects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset" />];
                                     <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$name" /></xsl:variable>
                                     final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$name" /><xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.gdObject;
                                 </xsl:if>
@@ -650,12 +655,12 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)" >
+                                <xsl:if test="contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)" >
                                     <xsl:variable name="name" select="name" />
                                     <xsl:variable name="id" ><xsl:for-each select="../objects" ><xsl:if test="name = $name" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:if></xsl:for-each></xsl:variable>
                                     //Sibling - Globals - Object - found - //id=<xsl:value-of select="$id" /> for <xsl:value-of select="$name" /> offset=<xsl:value-of select="$offset" />
                                     <xsl:if test="contains($includeList, 'found')" ><xsl:text>&#10;</xsl:text>final BasicArrayList <xsl:value-of select="name" />GDGameLayerList = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList;</xsl:if>
-                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset" />];
+                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count($gdSlotGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count($gdSlotObjects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset" />];
                                     <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$name" /></xsl:variable>
                                     final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$name" /><xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.gdObject;
 
@@ -666,7 +671,7 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)" >
+                                <xsl:if test="contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)" >
                                     <xsl:variable name="name" select="name" />
                                     <xsl:variable name="id" ><xsl:for-each select="../objectsGroups" ><xsl:if test="name = $name" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:if></xsl:for-each></xsl:variable>
                                     //Sibling - Globals - ObjectGroup - found - //id=<xsl:value-of select="$id" /> for <xsl:value-of select="$name" /> offset=<xsl:value-of select="$offset" />
@@ -675,7 +680,7 @@ Created By: Travis Berthelot
                                     for(int indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = 0; indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> sizeG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>; indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>++) {
                                     final BasicArrayList <xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (BasicArrayList) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerListOfList.get(indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>);
                                     </xsl:if>
-                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset" />];
+                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = gameLayerArray[<xsl:value-of select="count($gdSlotGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count($gdSlotObjects[number(substring(generate-id(), 2) - 65536) &lt; $id]) + $offset" />];
                                     <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$name" /></xsl:variable>
                                     final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$name" /><xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.gdObject;
                                 </xsl:if>
@@ -699,7 +704,7 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)" >
+                                <xsl:if test="contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)" >
                                     <xsl:variable name="name" select="name" />
                                     <xsl:variable name="id" ><xsl:for-each select="../objectsGroups" ><xsl:if test="name = $name" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:if></xsl:for-each></xsl:variable>
                                     //Sibling - ObjectGroup - found - //id=<xsl:value-of select="$id" /> for <xsl:value-of select="$name" /> offset=<xsl:value-of select="$offset" />
@@ -717,7 +722,7 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)" >
+                                <xsl:if test="contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)" >
                                     <xsl:variable name="name" select="name" />
                                     <xsl:variable name="id" ><xsl:for-each select="../objectsGroups" ><xsl:if test="name = $name" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:if></xsl:for-each></xsl:variable>
                                     //Sibling - Globals - ObjectGroup - found - //id=<xsl:value-of select="$id" /> for <xsl:value-of select="$name" /> offset=<xsl:value-of select="$offset" />
@@ -741,14 +746,14 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="(contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep))" >//<xsl:value-of select="name" />,</xsl:if>
+                                <xsl:if test="(contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep))" >//<xsl:value-of select="name" />,</xsl:if>
                             </xsl:for-each>
                             <xsl:for-each select="objectsGroups" >
                                 <xsl:variable name="name_dot" ><xsl:value-of select="name" />.</xsl:variable>
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="(contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep))" >//<xsl:value-of select="name" />,</xsl:if>
+                                <xsl:if test="(contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep))" >//<xsl:value-of select="name" />,</xsl:if>
                             </xsl:for-each>
                             </xsl:if>
                             </xsl:for-each>
@@ -759,14 +764,14 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="(contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep))" >//<xsl:value-of select="name" />,</xsl:if>
+                                <xsl:if test="(contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep))" >//<xsl:value-of select="name" />,</xsl:if>
                             </xsl:for-each>
                             <xsl:for-each select="objectsGroups" >
                                 <xsl:variable name="name_dot" ><xsl:value-of select="name" />.</xsl:variable>
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="(contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep))" >//<xsl:value-of select="name" />,</xsl:if>
+                                <xsl:if test="(contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep))" >//<xsl:value-of select="name" />,</xsl:if>
                             </xsl:for-each>
                             </xsl:for-each>
 
@@ -887,6 +892,7 @@ Created By: Travis Berthelot
         <xsl:param name="offset" />
         <xsl:param name="offsetRequestForOtherParam" />
         <xsl:param name="includeList" />
+        <xsl:variable name="repeatedPick" select="ancestor::events[type='BuiltinCommonInstructions::Repeat'][1]/conditions[type/value='AjoutHasard']/parameters[2]"/>
         
                     <xsl:variable name="hasForEachProcessGD" >
                         <xsl:call-template name="hasBuiltinCommonInstructionsForEachToProcessGD" >
@@ -1137,15 +1143,15 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="(contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
+                                <xsl:if test="(contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
                                     <xsl:variable name="name" select="name" />
                                     <xsl:variable name="id" ><xsl:for-each select="../objects" ><xsl:if test="name = $name" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:if></xsl:for-each></xsl:variable>
                                     //List - //Object - found - //id=<xsl:value-of select="$id" /> for <xsl:value-of select="$name" /> 
                                     <xsl:variable name="offset" ><xsl:if test="contains($offsetRequestForOtherParam, 'found') and contains($offsetRequestForOtherParam, name)" ><xsl:value-of select="count(//objectsGroups) + count(//objects)" /></xsl:if></xsl:variable>
-                                    final BasicArrayList <xsl:value-of select="name" />GDGameLayerList = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList;
-                                    if(<xsl:value-of select="name" />GDGameLayerList.size() == 0) { return false; } //this.logUtil.putF("<xsl:value-of select="name" /> List was 0 so returning", this, this.commonStrings.PROCESS); 
+                                    final BasicArrayList <xsl:value-of select="name" />GDGameLayerList<xsl:value-of select="$offset"/> = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList;
+                                    if(<xsl:value-of select="name" />GDGameLayerList<xsl:value-of select="$offset"/>.size() == 0) { return false; }
 
-                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (GDGameLayer) <xsl:value-of select="name" />GDGameLayerList.get(0);
+                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (GDGameLayer) <xsl:value-of select="name" />GDGameLayerList<xsl:value-of select="$offset"/>.get(<xsl:choose><xsl:when test="$repeatedPick=name">this.globals.instructions.randomIndex()</xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>);
                                     <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$name" /></xsl:variable>
                                     final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$name" /><xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.gdObject;
                                 </xsl:if>
@@ -1155,15 +1161,15 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="(contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
+                                <xsl:if test="(contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
                                     <xsl:variable name="name" select="name" />
                                     <xsl:variable name="id" ><xsl:for-each select="../objectsGroups" ><xsl:if test="name = $name" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:if></xsl:for-each></xsl:variable>
-<!--                                    //params=<xsl:value-of select="$params" /> name_dot=<xsl:value-of select="$name_dot" /> name_sep=<xsl:value-of select="$name_sep" /> <xsl:value-of select="contains($params, $name_dot) or contains($params, $name_layer_dot)" /> <xsl:value-of select="contains($params, $name_sep)" />-->
+<!--                                    //params=<xsl:value-of select="$params" /> name_dot=<xsl:value-of select="$name_dot" /> name_sep=<xsl:value-of select="$name_sep" /> <xsl:value-of select="contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot))" /> <xsl:value-of select="contains($params, $name_sep)" />-->
                                     //List - //ObjectGroup - found - //id=<xsl:value-of select="$id" /> for <xsl:value-of select="$name" /> 
                                     <xsl:variable name="offset" ><xsl:if test="contains($offsetRequestForOtherParam, 'found') and contains($offsetRequestForOtherParam, name)" ><xsl:value-of select="count(//objectsGroups) + count(//objects)" /></xsl:if></xsl:variable>
-                                    final int sizeG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerListOfList.size();
-                                    for(int indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = 0; indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> sizeG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>; indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>++) {
-                                    final BasicArrayList <xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (BasicArrayList) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerListOfList.get(indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>);
+                                    final int sizeG<xsl:value-of select="$id"/>_<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerListOfList.size();
+                                    for(int indexG<xsl:value-of select="$id"/>_<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = 0; indexG<xsl:value-of select="$id"/>_<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> sizeG<xsl:value-of select="$id"/>_<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>; indexG<xsl:value-of select="$id"/>_<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>++) {
+                                    final BasicArrayList <xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (BasicArrayList) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerListOfList.get(indexG<xsl:value-of select="$id"/>_<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>);
                                     if(<xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.size() == 0) { return false; } //this.logUtil.putF("<xsl:value-of select="name" /> List was 0 so returning", this, this.commonStrings.PROCESS); 
                                     
                                     final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (GDGameLayer) <xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.get(0);
@@ -1180,13 +1186,13 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="(contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
+                                <xsl:if test="(contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
                                     <xsl:variable name="name" select="name" />
                                     <xsl:variable name="id" ><xsl:for-each select="../objects" ><xsl:if test="name = $name" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:if></xsl:for-each></xsl:variable>
                                     //Globals - //List - //Object - found - //id=<xsl:value-of select="$id" /> for <xsl:value-of select="$name" />
                                     <xsl:variable name="offset" ><xsl:if test="contains($offsetRequestForOtherParam, 'found') and contains($offsetRequestForOtherParam, name)" ><xsl:value-of select="count(//objectsGroups) + count(//objects)" /></xsl:if></xsl:variable>
-                                    final BasicArrayList <xsl:value-of select="name" />GDGameLayerList = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList;
-                                    if(<xsl:value-of select="name" />GDGameLayerList.size() == 0) { return false; } //this.logUtil.putF("<xsl:value-of select="name" /> List was 0 so returning", this, this.commonStrings.PROCESS); 
+                                    final BasicArrayList <xsl:value-of select="name" />GDGameLayerList<xsl:value-of select="$offset"/> = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList;
+                                    if(<xsl:value-of select="name" />GDGameLayerList<xsl:value-of select="$offset"/>.size() == 0) { return false; }
                                     
                                     final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.get(0);
                                     <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$name" /></xsl:variable>
@@ -1198,7 +1204,7 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="(contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
+                                <xsl:if test="(contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
                                     <xsl:variable name="name" select="name" />
                                     <xsl:variable name="id" ><xsl:for-each select="../objectsGroups" ><xsl:if test="name = $name" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:if></xsl:for-each></xsl:variable>
                                     //Globals - //List - //ObjectGroup - found - //id=<xsl:value-of select="$id" /> for <xsl:value-of select="$name" />
@@ -1464,7 +1470,7 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="(contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
+                                <xsl:if test="(contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
                                 </xsl:if>
                             </xsl:for-each>
                             <xsl:for-each select="objectsGroups" >
@@ -1472,7 +1478,7 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="(contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
+                                <xsl:if test="(contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
                                      } //ObjectGroup - END - from Layout Group List - //<xsl:value-of select="name" />
                                 </xsl:if>
                             </xsl:for-each>
@@ -1485,7 +1491,7 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="(contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
+                                <xsl:if test="(contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
                                 </xsl:if>
                             </xsl:for-each>
                             <xsl:for-each select="objectsGroups" >
@@ -1493,7 +1499,7 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="(contains($params, $name_dot) or contains($params, $name_layer_dot) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
+                                <xsl:if test="(contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)) and not((contains($paramsMappedFromSiblings, $name_sep)) or (contains($paramsMappedFromParents, $name_sep)))" >
                                      } //ObjectGroup - END - from Global Group List - //<xsl:value-of select="name" />
                                 </xsl:if>
                             </xsl:for-each>
@@ -2336,36 +2342,17 @@ Created By: Travis Berthelot
                 
     </xsl:template>
 
-    <xsl:template name="createWithParam" >
-        <xsl:param name="totalRecursions" />
-        <xsl:param name="nodeId" />
-        <xsl:param name="params" />
-        
-        <xsl:for-each select=".." >
-<!--            <xsl:if test="events[type = 'BuiltinCommonInstructions::Standard']" >-->
-                <xsl:variable name="parentNodeId" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:variable>
-            <xsl:variable name="hasChildNode" >
-                <xsl:if test="$parentNodeId != $nodeId" >
-                <xsl:call-template name="hasChildNode" >
-                    <xsl:with-param name="childNodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param>
-                </xsl:call-template>
-                </xsl:if>
-            </xsl:variable>
-                <xsl:for-each select="actions" >
-                    <xsl:if test="type/value = 'Create' or type/value = 'CreateByName'" >
-                <xsl:if test="contains($hasChildNode, 'found')" ><xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:if test="contains($params, text())" >found</xsl:if></xsl:if></xsl:for-each></xsl:if>
-                    </xsl:if>
-                </xsl:for-each>
-<!--            </xsl:if>-->
-            
-            <xsl:call-template name="createWithParam" >
-                <xsl:with-param name="totalRecursions" ><xsl:value-of select="$totalRecursions + 1" /></xsl:with-param>
-                <xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param>
-                <xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param>
+    <xsl:template name="createWithParam">
+        <xsl:param name="totalRecursions"/>
+        <xsl:param name="nodeId"/>
+        <xsl:param name="params"/>
+        <!-- Only parents with a matching creation can contribute. Avoid scanning
+             every descendant of the scene and project for every instruction. -->
+        <xsl:for-each select="ancestor::*[actions[type/value = 'Create' or type/value = 'CreateByName']/parameters[2][contains($params, text())]]">
+            <xsl:call-template name="hasChildNode">
+                <xsl:with-param name="childNodeId" select="$nodeId"/>
             </xsl:call-template>
-
         </xsl:for-each>
-                
     </xsl:template>
 
     <xsl:template name="hasLinkedObjectsPickObjectsLinkedToProcessGD" >

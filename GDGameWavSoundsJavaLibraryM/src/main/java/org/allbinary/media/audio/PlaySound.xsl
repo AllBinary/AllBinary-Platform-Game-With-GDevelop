@@ -166,7 +166,8 @@ Created By: Travis Berthelot
                 <xsl:variable name="typeValue" select="type/value" />
                 <xsl:variable name="param" ><xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
 <!--                //Action - <xsl:value-of select="$typeValue" />-->
-                <xsl:if test="$param = $file" >
+                <!-- Actions may use the resource name while the file includes a directory. -->
+                <xsl:if test="$param = $file or /game/resources/resources[file = $file]/name = $param">
                 
                 <xsl:if test="$musicOrSound = 'music'" >
                 <xsl:if test="$typeValue = 'PlayMusic'" >

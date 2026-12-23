@@ -39,7 +39,7 @@ Created By: Travis Berthelot
                         <xsl:variable name="param3" ><xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:call-template name="addGlobalsForVariables" ><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="text" ><xsl:value-of select="text()" /></xsl:with-param></xsl:call-template></xsl:if></xsl:for-each></xsl:variable>
                         <xsl:variable name="param3WithoutQuotes" ><xsl:value-of select="translate($param3, $quote, '')" /></xsl:variable>
                         <xsl:variable name="param3Updated" ><xsl:value-of select="translate(translate(translate(translate(translate($param3WithoutQuotes, '=', 'equal'), '+', 'plus'), '-', 'minus'), '*', 'multiply'), '/', 'divide')" /></xsl:variable>
-                        <xsl:variable name="param3AsFinalString" >__<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(translate($param3Updated, '.', '_'), ')', '_'), '(', '_')" /></xsl:with-param></xsl:call-template></xsl:variable>
+                        <xsl:variable name="param3AsFinalString">textValue_<xsl:value-of select="$nodeId"/></xsl:variable>
 
                         <xsl:variable name="objectInParam0" ><xsl:value-of select="substring-before($param3, '.')" /></xsl:variable>
                         <xsl:variable name="objectInParam" ><xsl:if test="not(contains($objectInParam0, '(globals') or contains($objectInParam0, '(gameGlobals'))" ><xsl:value-of select="$objectInParam0" /></xsl:if></xsl:variable>

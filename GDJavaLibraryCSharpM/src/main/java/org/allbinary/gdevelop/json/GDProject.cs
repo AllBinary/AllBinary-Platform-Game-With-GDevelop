@@ -75,27 +75,27 @@ public class GDProject
             objectJSONObject = objectJSONArray.getJSONObject(index_swtLocal0);
             this.objectList.add(objectFactory.create(objectJSONObject));
         }
-        this.logUtil.putF(this.OBJECTS + this.objectList.size(), this, this.LOAD);
+        this.logUtil.putF(JavaText.of(this.OBJECTS) + this.objectList.size(), this, this.LOAD);
         JSONArray variableJSONArray = gameAsConfiguration.getJSONArray(gdProjectStrings.VARIABLES);
         size = variableJSONArray.length();
         for (int index_swtLocal1 = 0; index_swtLocal1 < size; index_swtLocal1++) {
             this.variableList.add(new GDVariable(variableJSONArray.getJSONObject(index_swtLocal1)));
         }
-        this.logUtil.putF(this.VARIABLES + this.variableList.size(), this, this.LOAD);
+        this.logUtil.putF(JavaText.of(this.VARIABLES) + this.variableList.size(), this, this.LOAD);
         JSONArray layoutsJSONArray = gameAsConfiguration.getJSONArray(gdProjectStrings.LAYOUTS);
         size = layoutsJSONArray.length();
         for (int index_swtLocal2 = 0; index_swtLocal2 < size; index_swtLocal2++) {
             objectJSONObject = layoutsJSONArray.getJSONObject(index_swtLocal2);
             this.layoutList.add(new GDLayout(objectJSONObject));
         }
-        this.logUtil.putF(this.LAYOUTS + this.layoutList.size(), this, this.LOAD);
+        this.logUtil.putF(JavaText.of(this.LAYOUTS) + this.layoutList.size(), this, this.LOAD);
         JSONArray externalLayoutsJSONArray = gameAsConfiguration.getJSONArray(gdProjectStrings.EXTERNAL_LAYOUTS);
         size = externalLayoutsJSONArray.length();
         for (int index_swtLocal3 = 0; index_swtLocal3 < size; index_swtLocal3++) {
             objectJSONObject = externalLayoutsJSONArray.getJSONObject(index_swtLocal3);
             this.externalLayoutList.add(new GDExternalLayout(objectJSONObject));
         }
-        this.logUtil.putF(this.EXTERNAL_LAYOUT + this.externalLayoutList.size(), this, this.LOAD);
+        this.logUtil.putF(JavaText.of(this.EXTERNAL_LAYOUT) + this.externalLayoutList.size(), this, this.LOAD);
     }
 
 }

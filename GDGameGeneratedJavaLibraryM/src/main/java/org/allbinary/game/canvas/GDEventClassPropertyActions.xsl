@@ -58,18 +58,18 @@ Created By: Travis Berthelot
             public Object[] <xsl:value-of select="name" /> = new Object[7];
             </xsl:if>
             <xsl:if test="type = 'boolean'" >
-            public boolean <xsl:value-of select="name" /> = <xsl:value-of select="value" />;
+            public boolean <xsl:if test="string-length(name) and contains('0123456789',substring(name,1,1))">_</xsl:if><xsl:value-of select="name" /> = <xsl:value-of select="value" />;
             </xsl:if>
             <xsl:if test="type = 'string'" >
             <xsl:if test="not(number(value) = value)" >
             public String <xsl:value-of select="name" /> = <xsl:if test="string-length(value) = 0" >stringUtil.EMPTY_STRING</xsl:if><xsl:if test="string-length(value) > 0" >"<xsl:value-of select="value" />"</xsl:if>;
             </xsl:if>
             <xsl:if test="number(value) = value" >
-            public int <xsl:value-of select="name" /> = <xsl:value-of select="value" />;
+            public <xsl:choose><xsl:when test="number(value) != floor(number(value))">double</xsl:when><xsl:otherwise>int</xsl:otherwise></xsl:choose><xsl:text> </xsl:text><xsl:if test="string-length(name) and contains('0123456789',substring(name,1,1))">_</xsl:if><xsl:value-of select="name" /> = <xsl:value-of select="value" />;
             </xsl:if>
             </xsl:if>
             <xsl:if test="type = 'number'" >
-            public int <xsl:value-of select="name" /> = <xsl:value-of select="value" />;
+            public <xsl:choose><xsl:when test="number(value) != floor(number(value))">double</xsl:when><xsl:otherwise>int</xsl:otherwise></xsl:choose><xsl:text> </xsl:text><xsl:if test="string-length(name) and contains('0123456789',substring(name,1,1))">_</xsl:if><xsl:value-of select="name" /> = <xsl:value-of select="value" />;
             </xsl:if>
 
         </xsl:for-each>
@@ -80,8 +80,9 @@ Created By: Travis Berthelot
         <xsl:param name="totalRecursions" />
         
             <xsl:key name="uniqueValues" match="name" use="." />
-            <xsl:for-each select="//children/name[count(. | key('uniqueValues', .)[1]) = 1]" >
-                <xsl:if test="string-length(text()) > 0" >
+            <xsl:for-each select="//children/name[not(. = preceding::children/name)]" >
+                <!-- Structure keys can be numeric or contain spaces. Only legal identifiers can be Java constants. -->
+                <xsl:if test="string-length(text()) > 0 and not(contains('0123456789',substring(.,1,1))) and not(string-length(translate(.,'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$','')))" >
             public final String <xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="text()" /></xsl:with-param></xsl:call-template> = "<xsl:value-of select="text()" />";
                 </xsl:if>
             </xsl:for-each>
@@ -111,24 +112,24 @@ Created By: Travis Berthelot
         //name=<xsl:value-of select="$name" /> - //hasJSONUsage=<xsl:value-of select="$hasJSONUsage" />
         <xsl:if test="contains($hasJSONUsage, 'found')" >
         public int getJSONType() {
-            if(<xsl:value-of select="$name" />JSONArray != this.nullUtil.NULL_OBJECT) {
+            if(<xsl:value-of select="$name" />JSONArray != NullUtil.getInstance().NULL_OBJECT) {
                 return 2;
-            } else if(<xsl:value-of select="$name" />JSONObject != this.nullUtil.NULL_OBJECT) {
+            } else if(<xsl:value-of select="$name" />JSONObject != NullUtil.getInstance().NULL_OBJECT) {
                 return 1;
             } else {
-                this.logUtil.putF("Not JSONArray or JSONObject", this, "getJSONType()");
+                LogUtil.getInstance().putF("Not JSONArray or JSONObject", this, "getJSONType()");
                 return -1;
             }    
         }
 
         public String toJSONAsString() {
-            if(<xsl:value-of select="$name" />JSONArray != this.nullUtil.NULL_OBJECT) {
-                return this.<xsl:value-of select="$name" />JSONArray.toString();
-            } else if(<xsl:value-of select="$name" />JSONObject != this.nullUtil.NULL_OBJECT) {
-                return this.<xsl:value-of select="$name" />JSONObject.toString();
+            if(<xsl:value-of select="$name" />JSONArray != NullUtil.getInstance().NULL_OBJECT) {
+                return <xsl:value-of select="$name" />JSONArray.toString();
+            } else if(<xsl:value-of select="$name" />JSONObject != NullUtil.getInstance().NULL_OBJECT) {
+                return <xsl:value-of select="$name" />JSONObject.toString();
             } else {
-                this.logUtil.putF("Not JSONArray or JSONObject", this, "toJSONAsString");
-                return this.<xsl:value-of select="$name" />JSONObject.toString();
+                LogUtil.getInstance().putF("Not JSONArray or JSONObject", this, "toJSONAsString");
+                return <xsl:value-of select="$name" />JSONObject.toString();
             }    
         }
         </xsl:if>

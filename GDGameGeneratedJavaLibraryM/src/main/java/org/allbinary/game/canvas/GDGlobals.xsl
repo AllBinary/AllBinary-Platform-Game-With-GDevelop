@@ -64,6 +64,7 @@ Created By: Travis Berthelot
 
                 import org.json.me.JSONArray;
                 import org.json.me.JSONObject;
+                import org.allbinary.game.configuration.persistance.GDStructure;
                 import org.json.me.JSONTokener;
 
                 import org.allbinary.AndroidUtil;
@@ -112,7 +113,33 @@ Created By: Travis Berthelot
                 import org.allbinary.TsUtil;
 
                 //GameGlobals name=<xsl:value-of select="properties/name" />
-                public class GDGameGlobals extends GDGlobals
+                <!-- Count the complete document in order, including slots occupied by extensions.
+                     Keep large generated constructors below the JVM method size limit. -->
+                <xsl:variable name="indexedNodes" select="//externalEvents | //externalLayouts | //events | //conditions | //subInstructions | //whileConditions | //actions | //actions/parameters"/>
+                <xsl:variable name="total"><xsl:call-template name="generateGDNodeTotal"/></xsl:variable>
+                <xsl:variable name="batch" select="4096"/>
+                <xsl:text>&#10;</xsl:text>
+                <xsl:for-each select="$indexedNodes">
+                    <xsl:if test="(position() - 1) mod $batch = 0">
+                        <xsl:variable name="part" select="floor((position() - 1) div $batch)"/>
+                        class GDNodeSlots<xsl:value-of select="$part"/> extends <xsl:choose>
+                            <xsl:when test="$part = 0">GDGlobals</xsl:when>
+                            <xsl:otherwise>GDNodeSlots<xsl:value-of select="$part - 1"/></xsl:otherwise>
+                        </xsl:choose> {
+                    </xsl:if>
+                    <xsl:if test="self::externalEvents or self::externalLayouts or ancestor::layouts or ancestor::externalEvents or ancestor::externalLayouts">
+                                <xsl:choose>
+                                    <xsl:when test="self::parameters">final int PARAM_NODE_</xsl:when>
+                                    <xsl:otherwise>public final int NODE_</xsl:otherwise>
+                                </xsl:choose>
+                                <xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/> = <xsl:value-of select="position() - 1"/>;<xsl:text>&#10;</xsl:text>
+                            </xsl:if>
+                    <xsl:if test="position() mod $batch = 0 or position() = number($total)">}<xsl:text>&#10;</xsl:text></xsl:if>
+                </xsl:for-each>
+                public class GDGameGlobals extends <xsl:choose>
+                    <xsl:when test="$total = 0">GDGlobals</xsl:when>
+                    <xsl:otherwise>GDNodeSlots<xsl:value-of select="floor(($total - 1) div $batch)"/></xsl:otherwise>
+                </xsl:choose>
                 {
 
                     private static final GDGameGlobals instance = new GDGameGlobals();
@@ -134,6 +161,7 @@ Created By: Travis Berthelot
                     protected final LogUtil logUtil = LogUtil.getInstance();
                     
                     private final StringUtil stringUtil = StringUtil.getInstance();
+                    private final PointFactory pointFactory = PointFactory.getInstance();
                     private final BasicColorUtil basicColorUtil = BasicColorUtil.getInstance();
                     private final SmallBasicColorCacheFactory smallBasicColorCacheFactory = SmallBasicColorCacheFactory.getInstance();
                                           
@@ -149,32 +177,7 @@ Created By: Travis Berthelot
                             </xsl:if>
                         </xsl:for-each>
 
-                    <xsl:for-each select="externalEvents" >
-                        //Count - //ExternalEvents - START
-                        <xsl:call-template name="generateIndexToNodeIdMapping2" >
-                            <xsl:with-param name="totalRecursion" >0</xsl:with-param>
-                        </xsl:call-template>
-                        //Count - //ExternalEvents - END
-                    </xsl:for-each>
-
-                    <xsl:for-each select="externalLayouts" >
-                        //Count - //ExternalLayouts - START
-                        <xsl:call-template name="generateIndexToNodeIdMapping2" >
-                            <xsl:with-param name="totalRecursion" >0</xsl:with-param>
-                        </xsl:call-template>
-                        //Count - //ExternalLayouts - END
-                    </xsl:for-each>
-
-                    <xsl:for-each select="layouts" >
-                        //Count - //layouts - <xsl:value-of select="position()" /> - START
-                        <xsl:call-template name="generateIndexToNodeIdMapping" >
-                            <xsl:with-param name="totalRecursion" >0</xsl:with-param>
-                        </xsl:call-template>
-                        //Count - //layouts - <xsl:value-of select="position()" /> - END
-                    </xsl:for-each>
-
-                    <xsl:variable name="total" ><xsl:call-template name="generateGDNodeTotal" ></xsl:call-template></xsl:variable>
-                        private final int MAX_NODES = <xsl:value-of select="$total" />;
+                    private final int MAX_NODES = <xsl:value-of select="$total" />;
                         public final GDNode[] nodeArray = new GDNode[this.MAX_NODES];
 
                         public final BasicArrayList[] channelSoundArray = new BasicArrayList[16];
@@ -208,8 +211,8 @@ Created By: Travis Berthelot
                         </xsl:if>
                         
                         <xsl:for-each select="animations" >
-                            <xsl:variable name="animationName" ><xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(name, ' ', '_'), '&quot;', '')" /></xsl:with-param></xsl:call-template></xsl:variable>
-                            <xsl:if test="string-length($animationName)" >
+                            <xsl:variable name="animationName"><xsl:call-template name="javaAnimationConstant"/></xsl:variable>
+                            <xsl:if test="string-length($animationName) and not(name = preceding-sibling::animations/name) and not(name = ../preceding-sibling::objects/animations/name)" >
                         public final String <xsl:value-of select="$animationName" /> = "<xsl:value-of select="name" />";
                             </xsl:if>
                         </xsl:for-each>
@@ -295,6 +298,9 @@ Created By: Travis Berthelot
                     <xsl:text>&#10;</xsl:text>
 
                     //variables - START
+                    <xsl:call-template name="variablesStructures">
+                        <xsl:with-param name="layoutName" select="''"/>
+                    </xsl:call-template>
                     <xsl:call-template name="variables" />
                     //variables - END
 
@@ -327,7 +333,7 @@ Created By: Travis Berthelot
 
         final CommonStrings commonStrings = CommonStrings.getInstance();
         final StringMaker stringMaker = new StringMaker();
-        this.this.logUtil.putF(stringMaker.append("PlatformerMap: RandomDungeon: ").appendboolean(this.RandomDungeon).toString(), this, this.commonStrings.PROCESS);
+        this.logUtil.putF(stringMaker.append("PlatformerMap: RandomDungeon: ").appendboolean(this.RandomDungeon).toString(), this, this.commonStrings.PROCESS);
 
                                 </xsl:if>
                             </xsl:if>

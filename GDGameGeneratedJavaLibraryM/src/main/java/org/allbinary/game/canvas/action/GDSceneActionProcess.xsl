@@ -61,7 +61,19 @@ Created By: Travis Berthelot
                                     PathFindingThreadPool.getInstance().clear();
                                     final ABToGBUtil abToGBUtil = ABToGBUtil.getInstance();
                                     final MyCanvas abCanvas = (MyCanvas) abToGBUtil.abCanvas;
-                                    <xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:if test="contains(text(), '(')" >//Invalid Scene - </xsl:if></xsl:if></xsl:for-each>abCanvas.getCustomCommandListener().commandAction(GDGameCommandFactory.getInstance().<xsl:value-of select="$command" />_GD_LAYOUT, ProgressCanvasFactory.getInstance());
+                                    <xsl:choose>
+                                        <xsl:when test="starts-with(parameters[2], 'this.gdUtil.GlobalVariableString(')">
+                                            final String targetLayout = <xsl:value-of select="parameters[2]"/>;
+                                            <xsl:for-each select="/game/layouts">
+                                            if ("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>".equals(targetLayout)) {
+                                                abCanvas.getCustomCommandListener().commandAction(GDGameCommandFactory.getInstance().<xsl:call-template name="upper-case"><xsl:with-param name="text" select="translate(name, ' ', '_')"/></xsl:call-template>_GD_LAYOUT, ProgressCanvasFactory.getInstance());
+                                            }
+                                            </xsl:for-each>
+                                        </xsl:when>
+                                        <xsl:otherwise>
+                                            <xsl:if test="contains(parameters[2], '(')">//Invalid Scene - </xsl:if>abCanvas.getCustomCommandListener().commandAction(GDGameCommandFactory.getInstance().<xsl:value-of select="translate($command, ' ', '_')" />_GD_LAYOUT, ProgressCanvasFactory.getInstance());
+                                        </xsl:otherwise>
+                                    </xsl:choose>
 <!--                                    <xsl:for-each select="parameters" ><xsl:if test="position() = 2" ><xsl:if test="contains(text(), '(')" >//Invalid Scene - </xsl:if></xsl:if></xsl:for-each>abCanvas.getCustomCommandListener().commandAction(<xsl:if test="$command = 'RESUME'" >MyCommandsFactory.getInstance().RESUME_COMMAND</xsl:if><xsl:if test="$command != 'RESUME'" >GDGameCommandFactory.getInstance().<xsl:value-of select="$command" />_GD_LAYOUT</xsl:if>, ProgressCanvasFactory.getInstance());-->
                                 }
 

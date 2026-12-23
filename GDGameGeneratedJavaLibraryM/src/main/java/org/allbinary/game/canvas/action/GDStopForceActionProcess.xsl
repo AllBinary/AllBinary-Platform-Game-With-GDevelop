@@ -88,7 +88,8 @@ Created By: Travis Berthelot
                 </xsl:call-template>
 
                             this.gameGlobals.tempGameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id])" />] = <xsl:value-of select="$name" />GDGameLayer;
-                            this.processGD(this.gameGlobals.tempGameLayerArray);
+                            <xsl:value-of select="$name" />GDGameLayer.StopForce();
+                            <xsl:value-of select="$name" />GDGameLayer.updateGDObject(this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
 
                             return true;
 

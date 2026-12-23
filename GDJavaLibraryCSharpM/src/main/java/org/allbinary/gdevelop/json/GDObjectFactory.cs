@@ -30,11 +30,11 @@ public class GDObjectFactory
     {
         GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
         string type = jsonObject.getString(gdProjectStrings.TYPE);
-        if (string.CompareOrdinal(type, this.SPRITE) == 0) {
+        if (type.compareTo(this.SPRITE) == 0) {
             return new GDSpriteObject(this.SPRITE, jsonObject);
-        } else if (string.CompareOrdinal(type, this.PARTICLE_SYSTEM_PARTICLE_EMITTER) == 0) {
+        } else if (type.compareTo(this.PARTICLE_SYSTEM_PARTICLE_EMITTER) == 0) {
             return new GDParticleSystemParticleEmitterObject(this.PARTICLE_SYSTEM_PARTICLE_EMITTER, jsonObject);
-        } else if (string.CompareOrdinal(type, this.TILE_MAP) == 0) {
+        } else if (type.compareTo(this.TILE_MAP) == 0) {
             return new GDTileMapObject(this.TILE_MAP, jsonObject);
         } else {
             return new GDObject(type, jsonObject);

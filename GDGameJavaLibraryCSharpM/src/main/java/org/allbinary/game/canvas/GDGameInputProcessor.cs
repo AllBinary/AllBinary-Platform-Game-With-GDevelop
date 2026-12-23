@@ -80,7 +80,7 @@ public class GDGameInputProcessor
     {
         try {
             this.playerGameInput.update();
-        } catch (Exception e) {
+        } catch (Exception e) when (e.isException()) {
             CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.putF(commonStrings.EXCEPTION, this, this.gameInputStrings.PROCESS_INPUT);
         }

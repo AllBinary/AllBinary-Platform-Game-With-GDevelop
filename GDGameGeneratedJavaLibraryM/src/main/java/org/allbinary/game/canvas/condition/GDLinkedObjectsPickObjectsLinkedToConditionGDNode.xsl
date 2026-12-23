@@ -67,7 +67,17 @@ Created By: Travis Berthelot
 
                         //Using Offset as Object/Group could be the same as the first param.
 <!--                        <xsl:variable name="params" ><xsl:for-each select="parameters" >//<xsl:value-of select="translate(translate(text(), '&#10;', ''), '\&#34;', '')" />,</xsl:for-each></xsl:variable>-->
+                        <xsl:choose>
+                        <xsl:when test="../conditions[type/value = 'AjoutObjConcern' and parameters[2]=$param2] or (string-length($id2) > 0 and not(ancestor::events[type='BuiltinCommonInstructions::ForEach']))">
+                            final BasicArrayList candidates = <xsl:call-template name="globals"><xsl:with-param name="name" select="$param3"/></xsl:call-template>.<xsl:value-of select="$param3"/>GDGameLayerList;
+                            if (candidates.size() == 0) { return false; }
+                            final GDGameLayer selected = gameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id2]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id2])"/>];
+                            final GDGameLayer <xsl:value-of select="$param3"/>GDGameLayer = selected != null <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> candidates.contains(selected) ? selected : (GDGameLayer)candidates.get(0);
+                        </xsl:when>
+                        <xsl:otherwise>
                         <xsl:call-template name="siblingOrParentOrList" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$param3" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param><xsl:with-param name="offsetRequestForOtherParam" >found<xsl:value-of select="$param3" /></xsl:with-param></xsl:call-template>
+                        </xsl:otherwise>
+                        </xsl:choose>
 
                             gameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id2]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id2]) + (count(//objectsGroups) + count(//objects))" />] = <xsl:value-of select="$param3" />GDGameLayer;
 
@@ -116,7 +126,9 @@ Created By: Travis Berthelot
                                     }
                                 }
 
-                        <xsl:call-template name="listEndings" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$param3" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param><xsl:with-param name="offsetRequestForOtherParam" >found<xsl:value-of select="$param3" /></xsl:with-param></xsl:call-template>
+                        <xsl:if test="not(../conditions[type/value = 'AjoutObjConcern' and parameters[2]=$param2])"><xsl:call-template name="listEndings" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$param3" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param><xsl:with-param name="offsetRequestForOtherParam" >found<xsl:value-of select="$param3" /></xsl:with-param></xsl:call-template></xsl:if>
+
+
 
                         } catch(Exception e) {
                             this.logUtil.put(this.commonStrings.EXCEPTION_LABEL + this.CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS, e);

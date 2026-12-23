@@ -30,8 +30,8 @@ namespace org.allbinary.game.layer;
 
 public class GDRotationBehavior : GDAnimationBehaviorBase
 {
-    public readonly FrameUtil frameUtil = FrameUtil.getInstance();
-    public RotationAnimation[] rotationAnimationInterfaceArrayP = NullRotationAnimationFactory.getFactoryInstance().NULL_ROTATION_ANIMATION_ARRAY;
+    public readonly FrameUtil frameUtil;
+    public RotationAnimation[] rotationAnimationInterfaceArrayP;
     public override IndexedAnimation[] init(GDObject gdObject, AnimationInterfaceFactoryInterface[] animationInterfaceFactoryInterfaceArray)
     {
         int size = animationInterfaceFactoryInterfaceArray.Length;
@@ -39,9 +39,9 @@ public class GDRotationBehavior : GDAnimationBehaviorBase
         for (int index = 0; index < size; index++) {
             try {
                 initIndexedAnimationInterfaceArray[index] = ((RotationAnimation) animationInterfaceFactoryInterfaceArray[index].getInstance(0));
-            } catch (Exception e) {
+            } catch (Exception e) when (e.isException()) {
                 CommonStrings commonStrings = CommonStrings.getInstance();
-                this.logUtil.put(new StringMaker().append(animationInterfaceFactoryInterfaceArray[index].ToString()).append(" index: ").appendint(index).ToString(), this, commonStrings.CONSTRUCTOR, e);
+                this.logUtil.put(new StringMaker().append(JavaText.toString(animationInterfaceFactoryInterfaceArray[index])).append(" index: ").appendint(index).ToString(), this, commonStrings.CONSTRUCTOR, e);
                 this.logUtil.put(gdObject.ToString(), this, commonStrings.CONSTRUCTOR, e);
             }
         }
@@ -92,6 +92,12 @@ public class GDRotationBehavior : GDAnimationBehaviorBase
     {
         RotationAnimation rotationAnimation = this.rotationAnimationInterfaceArrayP[gdObject.animation];
         stringBuffer.append(GraphicsStrings.getInstance().ANGLE).appendint(((int) rotationAnimation.getAngleInfoP().getAngle()));
+    }
+
+    public GDRotationBehavior()
+    {
+        this.frameUtil = FrameUtil.getInstance();
+        this.rotationAnimationInterfaceArrayP = NullRotationAnimationFactory.getFactoryInstance().NULL_ROTATION_ANIMATION_ARRAY;
     }
 
 }

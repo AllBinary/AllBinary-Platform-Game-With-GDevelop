@@ -97,7 +97,9 @@ Created By: Travis Berthelot
                     <xsl:if test="contains($hasQualifyingParentConditions, 'found')">
                     <xsl:variable name="name" ><xsl:for-each select="parameters" ><xsl:if test="position() = 1" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
                     //ModVarSceneTxt
+                    <xsl:if test="not(ancestor::layouts/variables/name = $name or /game/layouts[name = current()/ancestor::externalEvents/associatedLayout]/variables/name = $name)">
                     public String <xsl:value-of select="$name" /> = StringUtil.getInstance().EMPTY_STRING;
+                    </xsl:if>
                     </xsl:if>
                 </xsl:if>
                 
@@ -110,41 +112,11 @@ Created By: Travis Berthelot
                 <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
                 <xsl:if test="$typeValue = 'Timer'" >
                     //Condition nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="$typeValue" /> parameters=<xsl:value-of select="$parametersAsString" />
-                    <xsl:if test="not(preceding::conditions[parameters[3]/text() = current()/parameters[3]/text()] and preceding::conditions[type/value = current()/type/value])" >
+                    <xsl:if test="not(preceding::conditions[type/value = 'Timer' and parameters[3] = current()/parameters[3] and generate-id(ancestor::layouts[1]) = generate-id(current()/ancestor::layouts[1])])" >
                     public TimeDelayHelper <xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="translate(text(), '&quot;', '')" /></xsl:if></xsl:for-each>TimeDelayHelper = new TimeDelayHelper(<xsl:for-each select="parameters" ><xsl:if test="position() = 2" >(int) (1000 * <xsl:value-of select="text()" />)</xsl:if></xsl:for-each>);
                     </xsl:if>
                 </xsl:if>
-                <xsl:if test="$typeValue = 'ObjectTimer'" >
-                    //This should probably go under each GObject instance
-                    <xsl:variable name="paramOne" ><xsl:for-each select="parameters" ><xsl:if test="position() = 1" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
-                    <xsl:variable name="paramThree0" ><xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
-                    <xsl:variable name="paramThree2" ><xsl:call-template name="string-replace-all" ><xsl:with-param name="text" ><xsl:value-of select="$paramThree0" /></xsl:with-param><xsl:with-param name="find" ><xsl:value-of select="$paramOne" /></xsl:with-param><xsl:with-param name="replacementText" >((GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$paramOne" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="paramOne" />) gameLayer.gdObject)</xsl:with-param></xsl:call-template></xsl:variable>
-                    <xsl:variable name="paramThree3" ><xsl:call-template name="string-replace-all" ><xsl:with-param name="text" ><xsl:value-of select="$paramThree2" /></xsl:with-param><xsl:with-param name="find" >Variable(</xsl:with-param><xsl:with-param name="replacementText" ></xsl:with-param></xsl:call-template></xsl:variable>
-                    <xsl:variable name="paramThree" ><xsl:value-of select="substring($paramThree3, 0, string-length($paramThree3))" /></xsl:variable>
-                    
-                    public float[] <xsl:value-of select="$paramOne" />PortionElapsedTotalArray = new float[10];
-                    public final BasicArrayList <xsl:value-of select="$paramOne" />ObjectTimeDelayHelperList = new BasicArrayListD();
-
-                    public float ObjectTimerElapsedTime(final int index, final String name) {
-                        final GDGameLayer gameLayer = (GDGameLayer) <xsl:value-of select="$paramOne" />GDGameLayerList.get(index);
-                        final float max = <xsl:value-of select="$paramThree" />;
-                    
-                        if(<xsl:value-of select="$paramOne" />PortionElapsedTotalArray[index] <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> max) {
-                            //final float elapsed = ((TimeDelayHelper) this.<xsl:value-of select="$paramOne" />ObjectTimeDelayHelperList.get(index)).getElapsed(lastStartTime);
-                            final float elapsed = this.timeDelta;
-                            <xsl:value-of select="$paramOne" />PortionElapsedTotalArray[index] += elapsed / 1000;
-                        
-                            //this.logUtil.put(new StringMaker().append("<xsl:value-of select="$paramOne" />PortionElapsedTotal: ").append(<xsl:value-of select="$paramOne" />PortionElapsedTotalArray[index]).append(" max: ").append(max).toString(), this, this.commonStrings.PROCESS);
-                            if(<xsl:value-of select="$paramOne" />PortionElapsedTotalArray[index] <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> max) {
-                                this.logUtil.put(new StringMaker().appendint(index).append("<xsl:value-of select="$paramOne" />PortionElapsedTotal: ").append(<xsl:value-of select="$paramOne" />PortionElapsedTotalArray[index]).append(" max: ").append(max).toString(), this, this.commonStrings.PROCESS);
-                                <xsl:value-of select="$paramOne" />PortionElapsedTotalArray[index] = max;
-                                ((TimeDelayHelper) this.<xsl:value-of select="$paramOne" />ObjectTimeDelayHelperList.get(index)).delay = Integer.MAX_VALUE;
-                            }
-                        }
-
-                        return this.<xsl:value-of select="$paramOne" />PortionElapsedTotalArray[index];
-                    }
-                </xsl:if>
+                <!-- Per-instance timers are held by GDInstructionState. -->
                 <xsl:if test="$typeValue = 'MouseButtonReleased'" >
                     //GDNode - //MouseButtonReleased - eventListener
                     //public EventListenerInterface eventListenerInterface_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> = ;

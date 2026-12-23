@@ -104,6 +104,12 @@ import org.allbinary.game.layout.GDConfig;
         <xsl:for-each select="layouts" >
             <xsl:variable name="layoutIndex" select="position() - 1" />
             <xsl:variable name="layoutName" select="name" />
+            <xsl:variable name="layoutWords">
+                <xsl:call-template name="camelcase">
+                    <xsl:with-param name="text" select="translate($layoutName, '_', ' ')"/>
+                </xsl:call-template>
+            </xsl:variable>
+            <xsl:variable name="layoutClassName" select="translate($layoutWords, ' ', '')"/>
             <xsl:if test="number($layoutIndex) = <GD_CURRENT_INDEX>" >
 
                 <xsl:variable name="hasOneOrMoreTileMaps" >
@@ -124,6 +130,12 @@ import org.allbinary.game.layout.GDConfig;
                 </xsl:variable>
 
                 <xsl:value-of select="$tileMapGenerator" />
+                <xsl:if test="contains($hasOneOrMoreTileMaps, 'found') and not(contains($tileMapGenerator, 'TileMapGenerator') or contains($tileMapGenerator, 'DungeonGenerator'))">
+import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
+import org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBaseFactory;
+import org.allbinary.media.graphics.geography.map.racetrack.AllBinaryTiledLayerFactoryInterface;
+import org.allbinary.game.map.GDTiledLayerFactory;
+                </xsl:if>
                 <xsl:if test="contains($tileMapGenerator, 'TileMapGenerator')" >
 import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
 import org.allbinary.game.behavior.topview.placement.TileMapPlacementVisitor;
@@ -173,7 +185,7 @@ import org.allbinary.game.map.GDTiledLayerFactory;
 import org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory;
     </xsl:if>
 
-public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements LayerInterfaceVisitor
+public class GDGame<xsl:value-of select="$layoutClassName" />LevelBuilder implements LayerInterfaceVisitor
 {
     protected final LogUtil logUtil = LogUtil.getInstance();
     private final CommonStrings commonStrings = CommonStrings.getInstance();
@@ -199,7 +211,7 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
         //new GeologicalGeographicMapCellPositionFactoryInitVisitor();
     </xsl:if>
         
-    public GDGame<xsl:value-of select="$layoutName" />LevelBuilder(final AllBinaryGameLayerManager layerManager)
+    public GDGame<xsl:value-of select="$layoutClassName" />LevelBuilder(final AllBinaryGameLayerManager layerManager)
     		throws Exception
     {
     	this.layerManager = layerManager;
@@ -249,8 +261,8 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
                     </xsl:if>
                     <xsl:if test="content/generator = 'DungeonGenerator'" >
         //"generator": "DungeonGenerator",
-        if(!this.gameGlobals.RandomDungeon) {
-            final GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" /> platformerMap = ((GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" />) ((GDGameLayer) this.globals.<xsl:value-of select="name" />GDGameLayerList.get(0)).gdObject);
+        if(!gameGlobals.RandomDungeon) {
+            final GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" /> platformerMap = ((GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" />) ((GDGameLayer) globals.<xsl:value-of select="name" />GDGameLayerList.get(0)).gdObject);
             final int size = platformerMap.placementIntArray.length;
             for (int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
                 platformerMap.placementXIntArray[index] *= 2;
@@ -266,14 +278,14 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
             final int[][] mapData = dungeonGenerator.generate();
             generatedWidth = mapData.length;
             generatedHeight = mapData[0].length;
-            final byte[] data = tiledJSONUtil.generateJSONAsString(mapData, gameGlobals.tileWidth, this.gameGlobals.tileHeight).getBytes();
+            final byte[] data = tiledJSONUtil.generateJSONAsString(mapData, gameGlobals.tileWidth, gameGlobals.tileHeight).getBytes();
             tileMapInputStream2 = new ByteArrayInputStream(data);
         }
                     </xsl:if>
                     <xsl:if test="content/generator = 'SameSizeGenerator'" >
         //"generator": "SameSizeGenerator",
-        if(!this.gameGlobals.RandomDungeon) {
-            final GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" /> platformerMap = ((GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" />) ((GDGameLayer) this.globals.<xsl:value-of select="name" />GDGameLayerList.get(0)).gdObject);
+        if(!gameGlobals.RandomDungeon) {
+            final GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" /> platformerMap = ((GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" />) ((GDGameLayer) globals.<xsl:value-of select="name" />GDGameLayerList.get(0)).gdObject);
             final int size = platformerMap.placementIntArray.length;
             for (int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
                 platformerMap.placementXIntArray[index] *= 2;
@@ -291,7 +303,7 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
                 new org.allbinary.game.behavior.topview.placement.PropsTileMapPlacementVisitor();
             tileMapPlacementVisitor.visit(lastMap, mapData);
 
-            final byte[] data = tiledJSONUtil.generateJSONAsString(mapData, gameGlobals.tileWidth, this.gameGlobals.tileHeight).getBytes();
+            final byte[] data = tiledJSONUtil.generateJSONAsString(mapData, gameGlobals.tileWidth, gameGlobals.tileHeight).getBytes();
             tileMapInputStream2 = new ByteArrayInputStream(data);
         }
                     </xsl:if>
@@ -346,8 +358,13 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
         return map;
         } catch(Exception e) {
         this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
-        this.gameGlobals.RandomDungeon = false;
-        return this.create<xsl:value-of select="name" />TiledMap(lastMap, tileSetImageHeightArray);
+        <xsl:if test="/game/variables[name='RandomDungeon'] and content/generator">
+        if (gameGlobals.RandomDungeon) {
+            gameGlobals.RandomDungeon = false;
+            return this.create<xsl:value-of select="name" />TiledMap(lastMap, tileSetImageHeightArray);
+        }
+        </xsl:if>
+        throw new IllegalStateException("Unable to load <xsl:value-of select="name"/> tilemap", e);
         }
     }
             </xsl:if>
@@ -411,7 +428,7 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
 
         //this.logUtil.put("Loading Tiled Map Asset: <xsl:value-of select="name" />", this, this.commonStrings.PROCESS);
                 
-        final Image[] <xsl:value-of select="name" />ImageArray = (Image[]) imageCache.getHashtableP().get(this.specialAnimationResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_IMAGE_ARRAY_NAME);
+        final Image[] <xsl:value-of select="name" />ImageArray = (Image[]) imageCache.getHashtableP().get(specialAnimationResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_IMAGE_ARRAY_NAME);
         
         <xsl:variable name="imageWithExtension" select="content/tilemapAtlasImage" />
         <xsl:if test="$imageWithExtension" >
@@ -419,7 +436,7 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
         final int resourceIndex = imageCache.getIndex(gdResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="$image" /></xsl:with-param></xsl:call-template>);
         </xsl:if>
         <xsl:if test="not($imageWithExtension)" >
-        final int resourceIndex = imageCache.getIndex(this.specialAnimationResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_IMAGE_ARRAY_NAME);
+        final int resourceIndex = imageCache.getIndex(specialAnimationResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_IMAGE_ARRAY_NAME);
         </xsl:if>
         final int[] tileSetImageHeightArray = new int[] { GDLazyResources.getInstance().imageResourceHeightArray[resourceIndex] };
 
@@ -455,6 +472,9 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
 
         final int size3 = map.getLayers().size();
         for(int layerIndex = 0; layerIndex <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size3; layerIndex++) {
+            <xsl:if test="content/displayMode='index' and content/layerIndex">
+            if (map.getLayer(layerIndex).getId() != <xsl:value-of select="number(content/layerIndex)"/>) { continue; }
+            </xsl:if>
             final TileSet tileSet = (TileSet) map.getTileSets().get(0);
             final ABHashtable tileTypeToTileIdsMap = TileSetToGeographicMapUtil.getInstance().convert(tileSet);
             
@@ -476,7 +496,7 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
             }
 
             final TileLayer tileLayer = ((TileLayer) map.getLayer(layerIndex));
-            final BasicColor color = COLORS[geographicMapList.size()];
+            final BasicColor color = COLORS[geographicMapList.size() % COLORS.length];
             
             final AllBinaryTiledLayerFactoryInterface allBinaryTwodThreedTiledLayerFactory = new GDTiledLayerFactory(tileLayer, cellTypeMapping, map, tileSetImage, color);
 
@@ -497,7 +517,7 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
                 </xsl:if>
                 <xsl:if test="contains($tileMapGenerator, 'DungeonGenerator')" >
         final GDGameGlobals gameGlobals = GDGameGlobals.getInstance();
-        if(this.gameGlobals.RandomDungeon) {
+        if(gameGlobals.RandomDungeon) {
             this.setStartPoint(geographicMapInterfaceArray);
         }
                 </xsl:if>
@@ -622,7 +642,7 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
         //this.logUtil.put("Find Start Position", this, this.commonStrings.PROCESS);
 
         final GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals globals = GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals.getInstance();
-        final GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" /> platformerMap = ((GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" />) ((GDGameLayer) this.globals.<xsl:value-of select="name" />GDGameLayerList.get(0)).gdObject);
+        final GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" /> platformerMap = ((GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" />) ((GDGameLayer) globals.<xsl:value-of select="name" />GDGameLayerList.get(0)).gdObject);
         int placementTotal = 0;
         int placementTotal1 = 0;
         int placementTotal2 = 0;
@@ -851,7 +871,7 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
         this.logUtil.putF("placementTotal2: " + placementTotal2, this, this.commonStrings.PROCESS);
         this.logUtil.putF("placementTotal1: " + placementTotal1, this, this.commonStrings.PROCESS);
         this.logUtil.putF("placementTotal: " + placementTotal, this, this.commonStrings.PROCESS);
-        this.globals.placementMax = placementTotal - 2;
+        globals.placementMax = placementTotal - 2;
     }
 
 //    private int lastWidthUsed = 0;
@@ -905,7 +925,7 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
 
         final GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals globals = GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals.getInstance();
 
-        final GDCustomGameLayer <xsl:value-of select="name" />GDGameLayer = (GDCustomGameLayer) this.globals.<xsl:value-of select="name" />GDGameLayerList.get(0);
+        final GDCustomGameLayer <xsl:value-of select="name" />GDGameLayer = (GDCustomGameLayer) globals.<xsl:value-of select="name" />GDGameLayerList.get(0);
         final GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" /> platformerMap = (GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" />) <xsl:value-of select="name" />GDGameLayer.gdObject;
         //final GDObject Wall = (GDObject) ((GDGameLayer) globals.WallGDGameLayerList.get(0)).gdObject;
         //final GDGameLayer wallGDGameLayer = (GDGameLayer) globals.WallGDGameLayerList.get(0);
@@ -971,7 +991,7 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
 
         final GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals globals = GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals.getInstance();
 
-        final GDCustomGameLayer <xsl:value-of select="name" />GDGameLayer = (GDCustomGameLayer) this.globals.<xsl:value-of select="name" />GDGameLayerList.get(0);
+        final GDCustomGameLayer <xsl:value-of select="name" />GDGameLayer = (GDCustomGameLayer) globals.<xsl:value-of select="name" />GDGameLayerList.get(0);
         final GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" /> platformerMap = (GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" />) <xsl:value-of select="name" />GDGameLayer.gdObject;
         //final GDObject Wall = (GDObject) ((GDGameLayer) globals.WallGDGameLayerList.get(0)).gdObject;
         //final GDGameLayer wallGDGameLayer = (GDGameLayer) globals.WallGDGameLayerList.get(0);

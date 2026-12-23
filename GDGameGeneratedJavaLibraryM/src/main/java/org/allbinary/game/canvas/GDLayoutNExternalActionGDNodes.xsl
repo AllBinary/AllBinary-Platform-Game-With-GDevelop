@@ -85,13 +85,22 @@ Created By: Travis Berthelot
                 import org.allbinary.animation.special.SpecialAnimation;
                 import org.allbinary.canvas.GameGlobalsFactory;
                 import org.allbinary.game.canvas.ABToGBUtil;
+                import org.allbinary.graphics.displayable.MyCanvas;
                 import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />LayoutUtil;
                 import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory;
                 import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGDResources;
                 import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals;
                 import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />SpecialAnimationImageResources;
                 import org.allbinary.game.canvas.GDExtensionGDNodes;
+                import org.allbinary.TsUtil;
+                import org.allbinary.game.GDGameCommandFactory;
+                import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory;
                 import org.allbinary.game.canvas.GDGameGlobals;
+                import org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer;
+                import org.allbinary.game.layout.GDStrings;
+                import org.allbinary.input.event.VirtualKeyboardEventHandler;
+                import org.allbinary.game.canvas.GDInstruction;
+                import org.allbinary.game.canvas.GDExtensionExpression;
                 import org.allbinary.game.canvas.GDGameSoftwareInfo;
                 import org.allbinary.game.canvas.GDGlobalsGDObjectsFactory;
                 import org.allbinary.game.canvas.GDGlobalsGDResources;
@@ -101,6 +110,7 @@ Created By: Travis Berthelot
                 import org.allbinary.game.layer.GDRectOnlyPrimitiveDrawing;
                 import org.allbinary.game.layer.GDPrimitiveDrawingLinesOnly;
                 import org.allbinary.game.layout.GDNode;
+                import org.allbinary.game.layer.special.GDConditionWithGroupActions;
                 import org.allbinary.game.layer.special.TempGameLayerUtil;
                 import org.allbinary.game.layout.GDObject;
                 import org.allbinary.game.layer.AllBinaryGameLayerManager;
@@ -145,6 +155,16 @@ Created By: Travis Berthelot
                 import org.allbinary.runtime.GetJsAtRuntime;
                 </xsl:if>
                 import org.allbinary.time.TimeDelayHelper;
+
+                <xsl:for-each select="../externalEvents[associatedLayout = $layoutName]">
+                    <xsl:call-template name="actionGDNodesImports">
+                        <xsl:with-param name="caller" select="'externalEventsCreateAssignGDObject'"/>
+                        <xsl:with-param name="totalRecursions" select="0"/>
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="selectedNodeIds" select="$selectedNodeIds"/>
+                        <xsl:with-param name="thisNodeIndex" select="-1"/>
+                    </xsl:call-template>
+                </xsl:for-each>
                 import org.allbinary.game.layout.GDUtil;
 
                 <xsl:variable name="selectedNodeIdSet" select="substring(substring($selectedNodeIds, string-length($selectedNodeIds) - 1), 1, 1)" />
@@ -231,4 +251,5 @@ Created By: Travis Berthelot
 
     <xsl:key name="objectsGroupsByName" match="objectsGroups" use="name" />
 
+    <xsl:include href="../GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDIndexedChildNode.xsl"/>
 </xsl:stylesheet>

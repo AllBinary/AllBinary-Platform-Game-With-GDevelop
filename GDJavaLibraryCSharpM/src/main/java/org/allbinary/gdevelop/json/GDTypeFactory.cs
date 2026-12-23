@@ -27,15 +27,15 @@ public class GDTypeFactory
     public readonly string ARRAY = "Array";
     public virtual string get(string type)
     {
-        if (string.CompareOrdinal(this.STRING, type) == 0) {
+        if (this.STRING.compareTo(type) == 0) {
             return this.STRING;
-        } else if (string.CompareOrdinal(this.NUMBER, type) == 0) {
+        } else if (this.NUMBER.compareTo(type) == 0) {
             return this.NUMBER;
-        } else if (string.CompareOrdinal(this.BOOLEAN, type) == 0) {
+        } else if (this.BOOLEAN.compareTo(type) == 0) {
             return this.BOOLEAN;
-        } else if (string.CompareOrdinal(this.STRUCTURE, type) == 0) {
+        } else if (this.STRUCTURE.compareTo(type) == 0) {
             return this.STRUCTURE;
-        } else if (string.CompareOrdinal(this.ARRAY, type) == 0) {
+        } else if (this.ARRAY.compareTo(type) == 0) {
             return this.ARRAY;
         }
         return StringUtil.getInstance().NULL_STRING;
@@ -43,11 +43,11 @@ public class GDTypeFactory
 
     public virtual bool isPrimitive(string type)
     {
-        if (this.STRING == type) {
+        if ((object) this.STRING == (object) type) {
             return true;
-        } else if (this.NUMBER == type) {
+        } else if ((object) this.NUMBER == (object) type) {
             return true;
-        } else if (this.BOOLEAN == type) {
+        } else if ((object) this.BOOLEAN == (object) type) {
             return true;
         }
         return false;

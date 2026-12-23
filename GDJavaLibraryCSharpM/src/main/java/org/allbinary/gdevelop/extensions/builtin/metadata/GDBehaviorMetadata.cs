@@ -56,7 +56,7 @@ public class GDBehaviorMetadata
 
     public virtual GDInstructionMetadata addCondition(string name, string fullname, string description, string sentence, string group, string icon, string smallicon)
     {
-        string nameWithNamespace = ((this.extensionNamespace.Length == 0) ? name : this.extensionNamespace + name);
+        string nameWithNamespace = ((this.extensionNamespace.Length == 0) ? name : JavaText.of(this.extensionNamespace) + JavaText.of(name));
         GDInstructionMetadata instructionMetadata = new GDInstructionMetadata(this.extensionNamespace, nameWithNamespace, fullname, description, sentence, group, icon, smallicon);
         this.conditionInstructionMetadataList.add(instructionMetadata);
         return instructionMetadata;
@@ -64,7 +64,7 @@ public class GDBehaviorMetadata
 
     public virtual GDInstructionMetadata addAction(string name, string fullname, string description, string sentence, string group, string icon, string smallicon)
     {
-        string nameWithNamespace = ((this.extensionNamespace.Length == 0) ? name : this.extensionNamespace + name);
+        string nameWithNamespace = ((this.extensionNamespace.Length == 0) ? name : JavaText.of(this.extensionNamespace) + JavaText.of(name));
         GDInstructionMetadata instructionMetadata = new GDInstructionMetadata(this.extensionNamespace, nameWithNamespace, fullname, description, sentence, group, icon, smallicon);
         this.actionInstructionMetadataList.add(instructionMetadata);
         return instructionMetadata;
@@ -104,7 +104,7 @@ public class GDBehaviorMetadata
     {
         GDExpressionMetadata expression = ((type == this.parameterFactory.NUMBER) ? this.addExpression(name, fullname, new System.Text.StringBuilder().append(GDBehaviorMetadata.RETURN_).append(descriptionSubject).append(this.commonSeps.PERIOD).ToString(), group, icon) : this.addStrExpression(name, fullname, new System.Text.StringBuilder().append(GDBehaviorMetadata.RETURN_).append(descriptionSubject).append(this.commonSeps.PERIOD).ToString(), group, icon));
         GDInstructionMetadata conditionInstructionMetadata = this.addScopedCondition(name, fullname, new System.Text.StringBuilder().append(GDBehaviorMetadata.COMPARE_).append(descriptionSubject).append(this.commonSeps.PERIOD).ToString(), sentenceName, group, icon, icon);
-        GDInstructionMetadata actionInstructionMetadata = this.addScopedAction("Set" + name, fullname, new System.Text.StringBuilder().append(GDBehaviorMetadata.COMPARE_).append(descriptionSubject).append(this.commonSeps.PERIOD).ToString(), sentenceName, group, icon, icon);
+        GDInstructionMetadata actionInstructionMetadata = this.addScopedAction("Set" + JavaText.of(name), fullname, new System.Text.StringBuilder().append(GDBehaviorMetadata.COMPARE_).append(descriptionSubject).append(this.commonSeps.PERIOD).ToString(), sentenceName, group, icon, icon);
         return new GDMultipleInstructionMetadata(expression, conditionInstructionMetadata, actionInstructionMetadata);
     }
 

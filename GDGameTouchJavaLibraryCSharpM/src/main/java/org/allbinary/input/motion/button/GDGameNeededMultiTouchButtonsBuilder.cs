@@ -65,7 +65,7 @@ public class GDGameNeededMultiTouchButtonsBuilder : BaseTouchInput
             list.add(SPECIAL3);
             list.add(SPECIAL4);
             return list;
-        } catch (Exception e) {
+        } catch (Exception e) when (e.isException()) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.GET_LIST, e);
             return BasicArrayListUtil.getInstance().getImmutableInstance();
         }

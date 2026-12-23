@@ -89,7 +89,10 @@ Created By: Travis Berthelot
                 import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGDResources;
                 import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals;
                 import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />SpecialAnimationImageResources;
+                import org.allbinary.game.canvas.GDGlobalSpecialAnimationImageResources;
                 import org.allbinary.game.canvas.GDGameGlobals;
+                import org.allbinary.game.canvas.GDInstruction;
+                import org.allbinary.game.canvas.GDExtensionExpression;
                 import org.allbinary.game.canvas.GDGameSoftwareInfo;
                 import org.allbinary.game.canvas.GDGlobalsGDObjectsFactory;
                 import org.allbinary.game.canvas.GDGlobalsGDResources;
@@ -233,7 +236,7 @@ Created By: Travis Berthelot
 
                         private final AbeClientInformationInterface abeClientInformation = (AbeClientInformationInterface) GDGameSoftwareInfo.TEMP_HACK_CLIENT_INFORMATION;
                     
-                        //private final GDGlobalSpecialAnimationImageResources globalImageResources = GDGlobalSpecialAnimationImageResources.getInstanceOrCreate();
+                        private final GDGlobalSpecialAnimationImageResources globalImageResources = GDGlobalSpecialAnimationImageResources.getInstance();
                                                                 
         <xsl:call-template name="scaleProperty" >
             <xsl:with-param name="layoutIndex" >
@@ -284,4 +287,5 @@ Created By: Travis Berthelot
 
     <xsl:key name="objectsGroupsByName" match="objectsGroups" use="name" />
 
+    <xsl:include href="../GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDIndexedChildNode.xsl"/>
 </xsl:stylesheet>

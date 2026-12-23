@@ -105,6 +105,12 @@ import org.allbinary.game.layout.GDConfig;
         <xsl:for-each select="layouts" >
             <xsl:variable name="layoutIndex" select="position() - 1" />
             <xsl:variable name="layoutName" select="name" />
+            <xsl:variable name="layoutWords">
+                <xsl:call-template name="camelcase">
+                    <xsl:with-param name="text" select="translate($layoutName, '_', ' ')"/>
+                </xsl:call-template>
+            </xsl:variable>
+            <xsl:variable name="layoutClassName" select="translate($layoutWords, ' ', '')"/>
             <xsl:if test="number($layoutIndex) = <GD_CURRENT_INDEX>" >
 
                 <xsl:variable name="hasOneOrMoreTileMaps" >
@@ -171,7 +177,7 @@ import org.allbinary.game.map.GDTiledLayerFactory;
 import org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory;
     </xsl:if>
 
-public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements LayerInterfaceVisitor
+public class GDGame<xsl:value-of select="$layoutClassName" />LevelBuilder implements LayerInterfaceVisitor
 {
     protected final LogUtil logUtil = LogUtil.getInstance();
     
@@ -198,7 +204,7 @@ public class GDGame<xsl:value-of select="$layoutName" />LevelBuilder implements 
         //new GeologicalGeographicMapCellPositionFactoryInitVisitor();
     </xsl:if>
         
-    public GDGame<xsl:value-of select="$layoutName" />LevelBuilder(final AllBinaryGameLayerManager layerManager)
+    public GDGame<xsl:value-of select="$layoutClassName" />LevelBuilder(final AllBinaryGameLayerManager layerManager)
     		throws Exception
     {
     	this.layerManager = layerManager;

@@ -25,7 +25,7 @@ public class GDGamePCClientInformation : AbeClientInformation
 {
     public static readonly GDGamePCClientInformation instance = new GDGamePCClientInformation();
     private const string PC_DESC = "PC";
-    public GDGamePCClientInformation() : base(GDGameSoftwareInfo.getInstance().getName() + GDGamePCClientInformation.PC_DESC, GDGameSoftwareInfo.getInstance().getVersion(), GDGameSoftwareInfo.getInstance().getName() + GDGamePCClientInformation.PC_DESC + CommonSeps.getInstance().SPACE + GDGameSoftwareInfo.getInstance().getVersion(), GDGameSoftwareInfo.getInstance().toShortString())
+    public GDGamePCClientInformation() : base(JavaText.of(GDGameSoftwareInfo.getInstance().getName()) + JavaText.of(GDGamePCClientInformation.PC_DESC), GDGameSoftwareInfo.getInstance().getVersion(), JavaText.of(GDGameSoftwareInfo.getInstance().getName()) + JavaText.of(GDGamePCClientInformation.PC_DESC) + JavaText.of(CommonSeps.getInstance().SPACE) + JavaText.of(GDGameSoftwareInfo.getInstance().getVersion()), GDGameSoftwareInfo.getInstance().toShortString())
     {
         // Constructor invocation emitted in the initializer.
     }

@@ -31,6 +31,7 @@ Created By: Travis Berthelot
                         super.processStats();
 
                         this.logUtil.putF(this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
+                        final MyCanvas canvas = (MyCanvas) ABToGBUtil.getInstance().abCanvas;
                         canvas.getCustomCommandListener().commandAction(GameCommandsFactory.getInstance().EXIT_COMMAND, ProgressCanvasFactory.getInstance());
                                                 
                         return true;

@@ -32,7 +32,11 @@ Created By: Travis Berthelot
                     
                         //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
 
-                        <xsl:for-each select="parameters" ><xsl:if test="position() = 2" >this.globals.<xsl:value-of select="translate(text(), '&quot;', '')" />TimeDelayHelper.setStartTime(this.gdUtil.globalsGameTickTimeDelayHelper.lastStartTime);</xsl:if></xsl:for-each>
+                        <xsl:variable name="timer" select="parameters[2]"/>
+                        this.globals.instructions.resetTimer("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate($timer, '&quot;', '')"/></xsl:call-template>");
+                        <xsl:if test="//conditions[type/value = 'Timer' and parameters[3] = $timer]">
+                        this.globals.<xsl:value-of select="translate($timer, '&quot;', '')"/>TimeDelayHelper.setStartTime(this.gdUtil.globalsGameTickTimeDelayHelper.lastStartTime);
+                        </xsl:if>
 
                         return true;
                     }

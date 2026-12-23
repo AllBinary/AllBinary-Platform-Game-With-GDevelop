@@ -72,11 +72,20 @@ namespace org.allbinary.game.canvas;
 
 public class GDGameGameCanvas : AllBinaryGameCanvas
 {
-    private readonly int WAIT = GameSpeed.getInstance().getDelay();
+    private readonly int WAIT;
     private readonly int portion = 4;
     private readonly AbeClientInformationInterface abeClientInformation;
     public GDGameGameCanvas(AbeClientInformationInterface abeClientInformation, CommandListener commandListener, AllBinaryGameLayerManager allBinaryGameLayerManager) : base(commandListener, allBinaryGameLayerManager, new BasicHighScoresFactory(abeClientInformation, GDGameSoftwareInfo.getInstance()), new GDGameStaticInitializerFactory(), false)
     {
+        this.WAIT = GameSpeed.getInstance().getDelay();
+        this.gamePerformanceInitUpdatePaintable = new GamePerformanceInitUpdatePaintable();
+        this.gyroOrientationSensor = GyroSensorFactory.getInstance();
+        this.accelerometerOrientationSensor = AccelerometerSensorFactory.getInstance();
+        this.playerTimeDelayHelper = new TimeDelayHelper(2000);
+        this.primaryPlayerQueue = PrimaryPlayerQueueFactory.getInstance();
+        this.secondaryPlayerQueue = SecondaryPlayerQueueFactory.getInstance();
+        this.features = Features.getInstance();
+        this.soundGameFeature = GameFeatureFactory.getInstance().SOUND;
         // Constructor invocation emitted in the initializer.
         this.abeClientInformation = abeClientInformation;
     }
@@ -128,7 +137,7 @@ public class GDGameGameCanvas : AllBinaryGameCanvas
             } else {
                 progressCanvas.addNormalPortion(4, "Skipping Configurable");
             }
-        } catch (Exception e) {
+        } catch (Exception e) when (e.isException()) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "initConfigurable", e);
         }
     }
@@ -169,7 +178,7 @@ public class GDGameGameCanvas : AllBinaryGameCanvas
                 progressCanvas.addNormalPortion(this.portion, "Initializing Game");
             }
             this.buildGameInit(false);
-        } catch (Exception e) {
+        } catch (Exception e) when (e.isException()) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "_init", e);
         }
     }
@@ -219,9 +228,9 @@ public class GDGameGameCanvas : AllBinaryGameCanvas
         }
     }
 
-    private readonly GamePerformanceInitUpdatePaintable gamePerformanceInitUpdatePaintable = new GamePerformanceInitUpdatePaintable();
-    private readonly AllBinaryOrientationSensor gyroOrientationSensor = GyroSensorFactory.getInstance();
-    private readonly AllBinaryOrientationSensor accelerometerOrientationSensor = AccelerometerSensorFactory.getInstance();
+    private readonly GamePerformanceInitUpdatePaintable gamePerformanceInitUpdatePaintable;
+    private readonly AllBinaryOrientationSensor gyroOrientationSensor;
+    private readonly AllBinaryOrientationSensor accelerometerOrientationSensor;
     public override void draw(Graphics graphics)
     {
         this.clear(graphics);
@@ -238,11 +247,11 @@ public class GDGameGameCanvas : AllBinaryGameCanvas
         this.getTouchPaintableP().paint(graphics);
     }
 
-    private TimeDelayHelper playerTimeDelayHelper = new TimeDelayHelper(2000);
-    private readonly PlayerQueue primaryPlayerQueue = PrimaryPlayerQueueFactory.getInstance();
-    private readonly PlayerQueue secondaryPlayerQueue = SecondaryPlayerQueueFactory.getInstance();
-    private readonly Features features = Features.getInstance();
-    private readonly GameFeature soundGameFeature = GameFeatureFactory.getInstance().SOUND;
+    private TimeDelayHelper playerTimeDelayHelper;
+    private readonly PlayerQueue primaryPlayerQueue;
+    private readonly PlayerQueue secondaryPlayerQueue;
+    private readonly Features features;
+    private readonly GameFeature soundGameFeature;
     // throws Exception
     public override void processGame()
     {

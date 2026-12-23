@@ -66,6 +66,11 @@ Created By: Travis Berthelot
                 import org.allbinary.util.BasicArrayList;
                 import org.allbinary.util.BasicArrayListD;
 
+                <xsl:call-template name="playsoundImports">
+                    <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                    <xsl:with-param name="musicOrSound" select="'music'"/>
+                </xsl:call-template>
+
                 //Layout name=<xsl:value-of select="$layoutName" />
                 public class GD<xsl:value-of select="$layoutIndex" />GameMusicFactory
                 {

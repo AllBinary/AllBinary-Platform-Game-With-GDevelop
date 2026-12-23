@@ -49,7 +49,7 @@ public class GDThreedBehavior : GDTwodBehavior
         if (unchecked(((int) angleAdjustment)) != 0) {
             gdObject.angleP = ((short) (gdObject.angleP + angleAdjustment));
             this.setRotationZ(gdObject, angleAdjustment);
-            this.rotationRemainderZ -= ((float) angleAdjustment);
+            this.rotationRemainderZ -= angleAdjustment;
         } else {
         }
     }

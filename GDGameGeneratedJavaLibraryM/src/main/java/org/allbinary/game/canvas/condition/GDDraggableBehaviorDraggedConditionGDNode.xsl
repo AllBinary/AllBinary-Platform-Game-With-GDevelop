@@ -90,8 +90,8 @@ Created By: Travis Berthelot
                                     <xsl:value-of select="$gdObjectName" /><xsl:text> = </xsl:text>(<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$gdObjectName" />GDGameLayer.gdObject;
                                     //<xsl:value-of select="$gdObjectName" />.setX(MouseX() - (<xsl:value-of select="$gdObjectName" />.width / 2));
                                     //<xsl:value-of select="$gdObjectName" />.setY(MouseY() - (<xsl:value-of select="$gdObjectName" />.height / 2));
-                                    <xsl:value-of select="$gdObjectName" />.setX(MouseX());
-                                    <xsl:value-of select="$gdObjectName" />.setY(MouseY());
+                                    <xsl:value-of select="$gdObjectName" />.setX(this.gdUtil.MouseX());
+                                    <xsl:value-of select="$gdObjectName" />.setY(this.gdUtil.MouseY());
                                     
                                     return true;
                                 } //else {
@@ -137,8 +137,8 @@ Created By: Travis Berthelot
                                     
                                     //<xsl:value-of select="$gdObjectName" />.setX(MouseX() - (<xsl:value-of select="$gdObjectName" />.width / 2));
                                     //<xsl:value-of select="$gdObjectName" />.setY(MouseY() - (<xsl:value-of select="$gdObjectName" />.height / 2));
-                                    <xsl:value-of select="$gdObjectName" />.setX(MouseX());
-                                    <xsl:value-of select="$gdObjectName" />.setY(MouseY());
+                                    <xsl:value-of select="$gdObjectName" />.setX(this.gdUtil.MouseX());
+                                    <xsl:value-of select="$gdObjectName" />.setY(this.gdUtil.MouseY());
 
                                     return true;
                                 } //else {

@@ -52,7 +52,7 @@ public class GDLayer
         this.isVisible = isVisible;
         
         boolean isLightingLayer;
-        if(jsonObject.has(gdProjectStrings.VISIBILITY)) {
+        if (jsonObject.has(gdProjectStrings.IS_LIGHTING_LAYER)) {
             isLightingLayer = jsonObject.getBoolean(gdProjectStrings.IS_LIGHTING_LAYER);
         } else {
             isLightingLayer = false;

@@ -39,12 +39,12 @@ public class GDContent
         
         int levelIndex = 0;
         if(jsonObject.has(projectStrings.LEVEL_INDEX)) {
-            jsonObject.getInt(projectStrings.LEVEL_INDEX);
+            levelIndex = jsonObject.getInt(projectStrings.LEVEL_INDEX);
         }
         this.levelIndex = levelIndex;
 
-        this.animationSpeedScale = jsonObject.getNumber(projectStrings.ANIMATION_SPEED_SCALE);
-        this.animationFps = jsonObject.getNumber(projectStrings.ANIMATION_FPS);
+        this.animationSpeedScale = Double.valueOf(jsonObject.getDouble(projectStrings.ANIMATION_SPEED_SCALE));
+        this.animationFps = Double.valueOf(jsonObject.getDouble(projectStrings.ANIMATION_FPS));
         
     }
 

@@ -181,6 +181,11 @@ Created By: Travis Berthelot
             
                     final float scale = GDConfig.getInstance().getScaleThreed(GD<xsl:value-of select="$layoutIndex" />LayoutUtil.getInstance().scale);
 
+                    final Features features = Features.getInstance();
+                    final OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
+                    final boolean isThreed = features.isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D)
+                            || features.isFeature(openGLFeatureFactory.OPENGL_3D);
+
                     this.animationInterfaceFactoryInterfaceFactory.init(<xsl:value-of select="$layoutIndex" />);
                                         
                     <xsl:call-template name="objectsAssign" >

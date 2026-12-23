@@ -1,0 +1,747 @@
+package org.allbinary.game.canvas;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import javax.microedition.lcdui.Canvas;
+import org.allbinary.game.configuration.persistance.JSONPersistance;
+import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layout.GDNode;
+import org.allbinary.graphics.GPoint;
+import org.allbinary.math.RectangleCollisionUtil;
+import org.allbinary.util.BasicArrayList;
+import org.allbinary.game.layer.AllBinaryGameLayerManager;
+import org.allbinary.graphics.color.BasicColor;
+import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
+import org.json.me.JSONObject;
+import org.json.me.JSONTokener;
+
+/** Mutable state shared by the instruction nodes of one scene. */
+public final class GDInstructionState {
+    public AllBinaryGameLayerManager layerManager = AllBinaryGameLayerManager.getNullInstance();
+    final GDInstructionVariables variables = new GDInstructionVariables();
+    final HashMap<String, Double> layerTimeScale = new HashMap<>();
+    final HashMap<String, Integer> cameraX = new HashMap<>();
+    final HashMap<String, Integer> cameraY = new HashMap<>();
+
+    public int cameraLeft(final String layer) {
+        return this.cameraX.getOrDefault(layer, 0);
+    }
+
+    public int cameraTop(final String layer) {
+        return this.cameraY.getOrDefault(layer, 0);
+    }
+
+    final WeakHashMap<GDGameLayer, BasicColor> originalColors = new WeakHashMap<>();
+    final WeakHashMap<GDGameLayer, HashMap<String, String>> effects = new WeakHashMap<>();
+    private final HashMap<String, JSONObject> storage = new HashMap<>();
+    private final HashSet<Integer> down = new HashSet<>();
+    private final HashSet<Integer> pressed = new HashSet<>();
+    private final HashSet<Integer> released = new HashSet<>();
+    boolean sceneStarted;
+    private final ArrayList<Fade> fades = new ArrayList<>();
+    private final ConcurrentLinkedQueue<Response> responses = new ConcurrentLinkedQueue<>();
+    private boolean opened;
+    public boolean resumed;
+    public boolean touchStarted;
+    private final ArrayList<Integer> touchStarts = new ArrayList<>();
+    private final HashSet<Integer> touchEnds = new HashSet<>();
+    private final HashMap<Integer, GPoint> touchPoints = new HashMap<>();
+    public final HashMap<String, String> structureStrings = new HashMap<>();
+    String clickedObject = "";
+    private final HashMap<Integer, GPoint> pressedPoints = new HashMap<>();
+    private final ArrayList<GPoint> clickStarts = new ArrayList<>();
+    private final ArrayList<GPoint> clickEnds = new ArrayList<>();
+
+    private boolean inside(final GDGameLayer layer, final GPoint point) {
+        return RectangleCollisionUtil.getInstance().isInside(layer.getXP(), layer.getYP(), layer.getX2(), layer.getY2(),
+                point.getX(), point.getY());
+    }
+
+    private final WeakHashMap<GDGameLayer, HashSet<String>> disabledBehaviors = new WeakHashMap<>();
+
+    void enableBehavior(final GDGameLayer layer, final String behavior, final boolean enabled) {
+        if (enabled) {
+            if (this.disabledBehaviors.containsKey(layer)) { this.disabledBehaviors.get(layer).remove(behavior); }
+        } else {
+            if (!this.disabledBehaviors.containsKey(layer)) { this.disabledBehaviors.put(layer, new HashSet<String>()); }
+            this.disabledBehaviors.get(layer).add(behavior);
+        }
+    }
+
+    boolean enabled(final GDGameLayer layer, final String behavior) {
+        return !this.disabledBehaviors.containsKey(layer) || !this.disabledBehaviors.get(layer).contains(behavior);
+    }
+
+    private long pressNumber;
+    public long pressNumber() { return this.pressNumber; }
+    boolean touchBeganOnSide(final boolean left, final int width) {
+        for (final Integer id : this.touchStarts) {
+            if (this.pressedPoints.containsKey(id) && (this.pressedPoints.get(id).getX() < width / 2) == left) { return true; }
+        }
+        return false;
+    }
+
+    boolean pointerDown() { return !this.pressedPoints.isEmpty(); }
+
+    private int randomIndex;
+
+    public int randomIndex() { return this.randomIndex; }
+
+    public boolean chooseRandom(final BasicArrayList layers, final int visibility) throws Exception {
+        int count = 0;
+        this.randomIndex = 0;
+        for (int index = 0; index < layers.size(); index++) {
+            final GDGameLayer layer = (GDGameLayer)layers.get(index);
+            if (layer.isDestroyed() || (visibility != 0 && (visibility > 0) != layer.isVisible())) { continue; }
+            count++;
+            if (Math.random() * count < 1) { this.randomIndex = index; }
+        }
+        return count > 0;
+    }
+
+    public boolean pressingAny(final BasicArrayList objects) {
+        for (int i = 0; i < objects.size(); i++) {
+            if (this.pressing((GDGameLayer) objects.get(i))) { return true; }
+        }
+        return false;
+    }
+
+    boolean hasPointerInput() {
+        return !this.pressedPoints.isEmpty() || !this.clickEnds.isEmpty();
+    }
+
+    boolean pressing(final GDGameLayer layer) {
+        for (final Integer id : this.pressedPoints.keySet()) {
+            if (this.inside(layer, this.pressedPoints.get(id)) && this.inside(layer, this.touchPoints.get(id))) { return true; }
+        }
+        return false;
+    }
+
+    boolean overPointer(final GDGameLayer layer, final int x, final int y) {
+        for (final GPoint point : this.clickEnds) {
+            if (this.inside(layer, point)) { return true; }
+        }
+        if (!this.clickEnds.isEmpty()) { return false; }
+        return this.hovered(layer, x, y);
+    }
+
+    boolean hovered(final GDGameLayer layer, final int x, final int y) {
+        for (final GPoint point : this.touchPoints.values()) {
+            if (this.inside(layer, point)) { return true; }
+        }
+        return RectangleCollisionUtil.getInstance().isInside(layer.getXP(), layer.getYP(), layer.getX2(), layer.getY2(), x, y);
+    }
+
+    boolean clicked(final GDGameLayer layer) {
+        for (int i = 0; i < this.clickEnds.size(); i++) {
+            if (this.inside(layer, this.clickStarts.get(i)) && this.inside(layer, this.clickEnds.get(i))) {
+                this.clickedObject = layer.gdObject.name;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    final HashMap<String, Double> eventNumbers = new HashMap<>();
+
+    public void startTouch(final int id, final GPoint point) {
+        this.pressNumber++;
+        this.touchStarted = true;
+        this.touchStarts.add(id);
+        this.pressedPoints.put(id, point);
+        this.touchPoints.put(id, point);
+    }
+
+    public void moveTouch(final int id, final GPoint point, final boolean ended) {
+        if (this.touchPoints.containsKey(id)) {
+            final GPoint previous = this.touchPoints.get(id);
+            this.pointerDeltaX += point.getX() - previous.getX();
+            this.pointerDeltaY += point.getY() - previous.getY();
+        }
+        if (ended) {
+            this.touchEnds.add(id);
+            if (this.pressedPoints.containsKey(id)) {
+                this.clickStarts.add(this.pressedPoints.remove(id));
+                this.clickEnds.add(point);
+            }
+            this.touchPoints.remove(id);
+        } else if (this.touchPoints.containsKey(id)) {
+            this.touchPoints.put(id, point);
+        }
+    }
+
+    public int startedTouches() { return this.touchStarts.size(); }
+
+    boolean hasPointer(final int id) { return this.touchPoints.containsKey(id); }
+
+    public int startedId(final int index) {
+        if (index < 0 || index >= this.touchStarts.size()) { return -1; }
+        return this.touchStarts.get(index);
+    }
+
+    public boolean hasTouchEnded() { return !this.touchEnds.isEmpty(); }
+
+    public boolean ended(final int id) { return this.touchEnds.contains(id); }
+
+    public int touchCoordinate(final int id, final boolean horizontal) {
+        if (!this.touchPoints.containsKey(id)) { return 0; }
+        final GPoint point = this.touchPoints.get(id);
+        return horizontal ? point.getX() : point.getY();
+    }
+    final WeakHashMap<GDGameLayer,Double> sliderValues = new WeakHashMap<>();
+    private int sampledX;
+    private int sampledY;
+    private int sampledColor;
+    private boolean sampled;
+
+    // The SWT display image is optional. Keep its classes out of the mobile runtime.
+    int channel(final String function, final int x, final int y) throws Exception {
+        if (!this.sampled || this.sampledX != x || this.sampledY != y) {
+            final Object device = Class.forName("org.microemu.device.DeviceFactory").getMethod("getDevice").invoke(null);
+            final Object display = device.getClass().getMethod("getDeviceDisplay").invoke(device);
+            final Object frame = display.getClass().getMethod("getDisplayImage").invoke(display);
+            final Object image = frame.getClass().getField("image").get(frame);
+            final Object data = image.getClass().getMethod("getImageData").invoke(image);
+            final Class<?> type = data.getClass();
+            if (x < 0 || y < 0 || x >= type.getField("width").getInt(data) || y >= type.getField("height").getInt(data)) {
+                return 0;
+            }
+            final int pixel = (Integer)type.getMethod("getPixel",Integer.TYPE,Integer.TYPE).invoke(data,x,y);
+            final Object palette = type.getField("palette").get(data);
+            final Object rgb = palette.getClass().getMethod("getRGB",Integer.TYPE).invoke(palette,pixel);
+            final int alpha = (Integer)type.getMethod("getAlpha",Integer.TYPE,Integer.TYPE).invoke(data,x,y);
+            this.sampledColor = (alpha << 24) | (rgb.getClass().getField("red").getInt(rgb) << 16)
+                    | (rgb.getClass().getField("green").getInt(rgb) << 8) | rgb.getClass().getField("blue").getInt(rgb);
+            this.sampledX = x;
+            this.sampledY = y;
+            this.sampled = true;
+        }
+        final int shift = function.endsWith("Alpha") ? 24 : function.endsWith("Red") ? 16 : function.endsWith("Green") ? 8 : 0;
+        return (this.sampledColor >>> shift) & 255;
+    }
+
+    final HashMap<String,Double> noiseFrequencies = new HashMap<>();
+    double rayX;
+    double rayY;
+    double rayZ;
+    double rayDX;
+    double rayDY;
+    double rayDZ;
+    double intersectionY;
+    boolean hasViewRay;
+
+    public void setViewRay(final double x, final double y, final double z,
+            final double dx, final double dy, final double dz) {
+        final double length = Math.sqrt(dx*dx + dy*dy + dz*dz);
+        if (!(length > 0) || !Double.isFinite(length)) { throw new IllegalArgumentException("Invalid view direction"); }
+        this.rayX = x;
+        this.rayY = y;
+        this.rayZ = z;
+        this.rayDX = dx / length;
+        this.rayDY = dy / length;
+        this.rayDZ = dz / length;
+        this.hasViewRay = true;
+    }
+
+    double cameraPitch;
+    double cameraYaw;
+    int pointerDeltaX;
+    int pointerDeltaY;
+    public double timeScale = 1;
+    private volatile long sceneMillis;
+    private final WeakHashMap<GDGameLayer, HashMap<String, Long>> objectTimers = new WeakHashMap<>();
+
+    void resetObjectTimer(final GDGameLayer layer, final String name) {
+        if (!this.objectTimers.containsKey(layer)) { this.objectTimers.put(layer, new HashMap<String, Long>()); }
+        this.objectTimers.get(layer).put(name, this.sceneMillis);
+    }
+
+    double objectSeconds(final GDGameLayer layer, final String name) {
+        if (!this.objectTimers.containsKey(layer) || !this.objectTimers.get(layer).containsKey(name)) {
+            this.resetObjectTimer(layer, name);
+        }
+        return (this.sceneMillis - this.objectTimers.get(layer).get(name)) * 0.001;
+    }
+    final GDPositionTweens tweens = new GDPositionTweens();
+
+    long sceneTime() { return this.sceneMillis; }
+    private final ArrayList<DeferredCall> deferred = new ArrayList<>();
+
+    private static final class DeferredCall {
+        final long due;
+        final Runnable action;
+
+        DeferredCall(final long due, final Runnable action) {
+            this.due = due;
+            this.action = action;
+        }
+    }
+
+    /** Resume after elapsed scene time, excluding pauses and respecting the scene scale. */
+    public synchronized void afterSeconds(final double seconds, final Runnable action) {
+        this.deferred.add(new DeferredCall(this.sceneMillis + Math.max(0L, Math.round(seconds * 1000)), action));
+    }
+
+    public void afterSeconds(final double seconds, final GDNode action) {
+        this.afterSeconds(seconds, new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    action.process();
+                } catch (final Exception failure) {
+                    throw new IllegalStateException(failure);
+                }
+            }
+        });
+    }
+
+    private void resumeDueCalls() {
+        final ArrayList<DeferredCall> ready;
+        synchronized (this) {
+            if (this.deferred.isEmpty()) { return; }
+            ready = new ArrayList<>();
+            for (int i = 0; i < this.deferred.size();) {
+                if (this.deferred.get(i).due <= this.sceneMillis) {
+                    ready.add(this.deferred.remove(i));
+                } else {
+                    i++;
+                }
+            }
+        }
+        for (final DeferredCall call : ready) { call.action.run(); }
+    }
+    private final HashMap<String, Long> timerStarts = new HashMap<>();
+
+    private final HashMap<String, Long> pausedTimers = new HashMap<>();
+
+    void removeTimer(final String timer) {
+        this.timerStarts.remove(timer);
+        this.pausedTimers.remove(timer);
+    }
+
+    void pauseTimer(final String timer, final boolean paused) {
+        if (paused) {
+            this.pausedTimers.putIfAbsent(timer, this.sceneMillis);
+        } else if (this.pausedTimers.containsKey(timer)) {
+            final long duration = this.sceneMillis - this.pausedTimers.remove(timer);
+            this.timerStarts.put(timer, this.timerStarts.getOrDefault(timer, 0L) + duration);
+        }
+    }
+
+    public void resetTimer(final String timer) {
+        this.pausedTimers.remove(timer);
+        this.timerStarts.put(timer, this.sceneMillis);
+    }
+
+    double timerSeconds(final String timer) {
+        return (this.pausedTimers.getOrDefault(timer, this.sceneMillis) - this.timerStarts.getOrDefault(timer, 0L)) * 0.001;
+    }
+
+    private double sceneRemainder;
+    private final HashMap<String, Double> layerRemainders = new HashMap<>();
+    private final HashMap<String, Long> layerDeltas = new HashMap<>();
+
+    // Compute once per tick so every object on a layer advances by the same amount.
+    public long beginFrame(final long elapsed) {
+        this.sampled = false;
+        this.layerDeltas.clear();
+        final double scaled = elapsed * this.timeScale + this.sceneRemainder;
+        final long delta = (long) scaled;
+        this.sceneRemainder = scaled - delta;
+        this.sceneMillis += delta;
+        return delta;
+    }
+
+    public long layerDelta(final String layer, final long elapsed) {
+        if (!this.layerTimeScale.containsKey(layer)) { return elapsed; }
+        if (!this.layerDeltas.containsKey(layer)) {
+            final double scaled = elapsed * this.layerTimeScale.get(layer) + this.layerRemainders.getOrDefault(layer, 0.0);
+            final long delta = (long) scaled;
+            this.layerRemainders.put(layer, scaled - delta);
+            this.layerDeltas.put(layer, delta);
+        }
+        return this.layerDeltas.get(layer);
+    }
+    private int generation;
+
+    public void open() {
+        this.sceneStarted = !this.opened;
+        this.resumed = this.opened;
+        this.opened = true;
+    }
+
+    public final GDPlatformMotion platforms = new GDPlatformMotion();
+
+    public void reset() {
+        this.noiseFrequencies.clear();
+        this.cameraPitch = 0;
+        this.cameraYaw = 0;
+        this.hasViewRay = false;
+        this.sliderValues.clear();
+        this.sampled = false;
+        this.disabledBehaviors.clear();
+        this.platforms.reset();
+        this.generation++;
+        this.opened = false;
+        this.resumed = false;
+        this.touchStarted = false;
+        this.touchStarts.clear();
+        this.touchEnds.clear();
+        this.eventNumbers.clear();
+        this.clickStarts.clear();
+        this.clickEnds.clear();
+        this.clickedObject = "";
+        this.timeScale = 1;
+        this.touchPoints.clear();
+        this.down.clear();
+        this.pressed.clear();
+        this.released.clear();
+        this.sceneStarted = false;
+        for (final GDGameLayer layer : this.originalColors.keySet()) {
+            layer.gdObject.basicColor = this.originalColors.get(layer);
+            layer.setBasicColor(layer.gdObject.basicColor);
+        }
+        this.originalColors.clear();
+        this.effects.clear();
+        this.cameraX.clear();
+        this.cameraY.clear();
+        this.tweens.clear();
+        this.layerTimeScale.clear();
+        this.layerDeltas.clear();
+        this.layerRemainders.clear();
+        this.sceneRemainder = 0;
+        this.sceneMillis = 0;
+        synchronized (this) { this.deferred.clear(); }
+        this.timerStarts.clear();
+        this.pausedTimers.clear();
+        this.pressedPoints.clear();
+        this.objectTimers.clear();
+        this.storage.clear();
+        this.fades.clear();
+        this.responses.clear();
+        this.variables.reset();
+    }
+
+    private int lastPressedCode;
+    private boolean keySeen;
+
+    String lastPressedKey() {
+        if (!this.keySeen) { return ""; }
+        if (ABToGBUtil.getInstance().abCanvas != null) {
+            try {
+                return ABToGBUtil.getInstance().abCanvas.getKeyName(this.lastPressedCode);
+            } catch (final IllegalArgumentException unmapped) {
+                // Fall back to the character reported by the platform.
+            }
+        }
+        return String.valueOf((char)this.lastPressedCode);
+    }
+
+    private final HashMap<Integer,String> controllerNames = new HashMap<>();
+    private final HashMap<Integer,HashMap<String,String>> controllerButtons = new HashMap<>();
+
+    public void gamepadButton(final int player, final String controller, final String layout, final String button) {
+        this.controllerNames.put(player,controller);
+        if (!this.controllerButtons.containsKey(player)) { this.controllerButtons.put(player,new HashMap<>()); }
+        this.controllerButtons.get(player).put(layout,button);
+    }
+
+    public void disconnectGamepad(final int player) {
+        this.controllerNames.remove(player);
+        this.controllerButtons.remove(player);
+    }
+
+    String gamepadType(final int player) { return this.controllerNames.getOrDefault(player,""); }
+
+    String lastGamepadButton(final int player, final String layout) {
+        if (!this.controllerButtons.containsKey(player)) { return ""; }
+        return this.controllerButtons.get(player).getOrDefault(layout,"");
+    }
+
+    public void key(final int code, final boolean held) {
+        if (held) {
+            if (this.down.add(code)) {
+                this.pressed.add(code);
+                this.lastPressedCode = code;
+                this.keySeen = true;
+            }
+        } else {
+            if (this.down.remove(code)) { this.released.add(code); }
+        }
+    }
+
+    boolean justPressed(final String name) {
+        return this.hasKey(this.pressed, name);
+    }
+
+    boolean held(final String name) {
+        return this.hasKey(this.down, name);
+    }
+
+    boolean anyKeyReleased() { return !this.released.isEmpty(); }
+
+    boolean justReleased(final String name) {
+        return this.hasKey(this.released, name);
+    }
+
+    private boolean hasKey(final HashSet<Integer> keys, final String name) {
+        if ("Space".equalsIgnoreCase(name)) { return keys.contains(32); }
+        if ("Up".equalsIgnoreCase(name)) { return keys.contains(Canvas.UP); }
+        if ("Down".equalsIgnoreCase(name)) { return keys.contains(Canvas.DOWN); }
+        if ("Left".equalsIgnoreCase(name)) { return keys.contains(Canvas.LEFT); }
+        if ("Right".equalsIgnoreCase(name)) { return keys.contains(Canvas.RIGHT); }
+        if ("Return".equalsIgnoreCase(name) || "Fire".equalsIgnoreCase(name)) { return keys.contains(Canvas.KEY_NUM0); }
+        for (final Integer code : keys) {
+            if (name.length() == 1 && Character.toLowerCase((char) code.intValue()) == Character.toLowerCase(name.charAt(0))) {
+                return true;
+            }
+            try {
+                if (ABToGBUtil.getInstance().abCanvas != null && name.equalsIgnoreCase(ABToGBUtil.getInstance().abCanvas.getKeyName(code))) { return true; }
+            } catch (final IllegalArgumentException unmapped) {
+                // Some platforms have no label for a physical key.
+            }
+        }
+        return false;
+    }
+
+    /** Return one foreground instance, preferring the most recent on equal Z. */
+    public int pickAt(final BasicArrayList layers, final int x, final int y) throws Exception {
+        final RectangleCollisionUtil rectangles = RectangleCollisionUtil.getInstance();
+        int selected = -1;
+        int top = Integer.MIN_VALUE;
+        for (int i = layers.size() - 1; i >= 0; i--) {
+            final GDGameLayer layer = (GDGameLayer) layers.get(i);
+            if ((selected < 0 || layer.getZP() > top) && !layer.isDestroyed()
+                    && rectangles.isInside(layer.getXP(), layer.getYP(), layer.getX2(), layer.getY2(), x, y)) {
+                selected = i;
+                top = layer.getZP();
+            }
+        }
+        return selected;
+    }
+
+    final HashMap<Integer, GDGameLayer> nearestByNode = new HashMap<>();
+
+    public void finishFrame() {
+        this.pointerDeltaX = 0;
+        this.pointerDeltaY = 0;
+        this.nearestByNode.clear();
+        this.touchStarted = false;
+        this.touchStarts.clear();
+        this.touchEnds.clear();
+        this.eventNumbers.clear();
+        this.clickStarts.clear();
+        this.clickEnds.clear();
+        this.clickedObject = "";
+        this.resumed = false;
+        this.pressed.clear();
+        this.released.clear();
+        this.sceneStarted = false;
+    }
+
+    public int eventNumber(final String key) { return this.eventNumbers.getOrDefault(key, 0.0).intValue(); }
+
+    public int structureNumber(final String array, final String index, final String key) {
+        final String path = array + "[" + this.eventNumber(index) + "]." + key;
+        return (int) Double.parseDouble(this.structureStrings.getOrDefault(path, "0"));
+    }
+
+    public String readText(final GDSceneGlobals scene, final GDGlobals game, final String expression) throws Exception {
+        return new GDInstructionOperands(scene,game).text(expression);
+    }
+
+    public int readNumber(final GDSceneGlobals scene, final GDGlobals game, final String expression) throws Exception {
+        return (int)new GDInstructionOperands(scene, game).number(expression);
+    }
+
+    public int repeatExtensionCount(final GDSceneGlobals scene, final GDGlobals game, final GDNode expression,
+            final String argument) throws Exception {
+        final GDInstructionOperands operands = new GDInstructionOperands(scene,game);
+        final Object[] args = argument.isEmpty() ? new Object[1] : new Object[]{"",operands.number(argument)};
+        expression.processExtensionParams(args,new int[args.length],new long[args.length],new float[args.length]);
+        return ((Number)expression.getReturnValue()).intValue();
+    }
+
+    public int repeatCount(final GDSceneGlobals scene, final GDGlobals game, final String expression) throws Exception {
+        return (int) new GDInstructionOperands(scene, game).number(expression);
+    }
+
+    public void update(final GDSceneGlobals scene) throws Exception {
+        this.resumeDueCalls();
+        this.tweens.update(this.sceneMillis);
+        final long now = System.currentTimeMillis();
+        for (int i = this.fades.size() - 1; i >= 0; i--) {
+            if (this.fades.get(i).step(now)) { this.fades.remove(i); }
+        }
+        Response response;
+        while ((response = this.responses.poll()) != null) {
+            if (response.generation == this.generation) {
+                this.variables.set(scene, response.destination, response.body);
+                for (final GDNode action : response.continuation) {
+                    action.process();
+                }
+            }
+        }
+    }
+
+    private static final class Fade {
+        private final GDGlobals game;
+        private final int index;
+        private final GDGlobals.Channel channel;
+        private final int initial;
+        private final int target;
+        private final long start = System.currentTimeMillis();
+        private final long duration;
+
+        Fade(final GDGlobals game, final int index, final int target, final long duration) {
+            this.game = game;
+            this.index = index;
+            this.channel = game.musicChannels.get(index);
+            this.initial = this.channel.volume;
+            this.target = Math.max(0, Math.min(100, target));
+            this.duration = duration;
+        }
+
+        boolean step(final long now) {
+            if (this.game.musicChannels.get(this.index) != this.channel) { return true; }
+            final double ratio = this.duration <= 0 ? 1 : Math.min(1, Math.max(0, now - this.start) / (double) this.duration);
+            final int volume = (int) Math.round(this.initial + (this.target - this.initial) * ratio);
+            this.channel.player.setVolume(volume, volume);
+            this.channel.volume = volume;
+            this.channel.volumeFraction = 0;
+            return ratio >= 1;
+        }
+    }
+
+    void channel(final GDGlobals game, final int index, final String action, final int volume, final double seconds) throws Exception {
+        if ("FadeMusicVolume".equals(action)) {
+            if (!game.musicChannels.containsKey(index)) { return; }
+            for (int j = this.fades.size() - 1; j >= 0; j--) {
+                if (this.fades.get(j).index == index) { this.fades.remove(j); }
+            }
+            final Fade fade = new Fade(game, index, volume, (long) (seconds * 1000));
+            if (!fade.step(System.currentTimeMillis())) { this.fades.add(fade); }
+            return;
+        }
+        final GDGlobals.Channel sound = game.soundChannels.get(index);
+        if (sound == null) { return; }
+        if ("PauseSoundCanal".equals(action)) {
+            if (!sound.paused) {
+                sound.player.stop();
+                sound.paused = true;
+            }
+        } else if (sound.paused) {
+            final long pausedAt = sound.player.getMediaTime();
+            if (pausedAt > 0) {
+                // A resume must not be throttled like a new, rapidly repeated sound.
+                sound.player.setMediaTime(pausedAt);
+                sound.player.getPlayerP().start();
+            } else {
+                sound.player.start();
+            }
+            sound.paused = false;
+        }
+    }
+
+    HashMap<String, String> effects(final GDGameLayer layer) {
+        if (!this.effects.containsKey(layer)) { this.effects.put(layer, new HashMap<String, String>()); }
+        return this.effects.get(layer);
+    }
+
+    void unloadStorage(final String name) {
+        this.storage.remove(name);
+    }
+
+    void storeValue(final String name, final JSONObject record, final String path, final Object value,
+            final AbeClientInformationInterface client) throws Exception {
+        JSONObject parent = record;
+        int begin = 0;
+        int slash = path.indexOf('/');
+        while (slash >= 0) {
+            final String key = path.substring(begin, slash);
+            if (!parent.has(key)) { parent.put(key, new JSONObject()); }
+            parent = parent.getJSONObject(key);
+            begin = slash + 1;
+            slash = path.indexOf('/', begin);
+        }
+        final String key = path.substring(begin);
+        if (!parent.has(key) || !(parent.get(key) instanceof JSONObject)) { parent.put(key, new JSONObject()); }
+        parent.getJSONObject(key).put("value", value);
+        new JSONPersistance(name).save(client, record.toString());
+        this.refreshStorage(name, record);
+    }
+
+    public void refreshStorage(final String name, final JSONObject record) {
+        if (this.storage.containsKey(name)) { this.storage.put(name, record); }
+    }
+
+    JSONObject load(final String name, final AbeClientInformationInterface client, final boolean cache) throws Exception {
+        if (!cache && this.storage.containsKey(name)) { return this.storage.get(name); }
+        final JSONPersistance persistence = new JSONPersistance(name);
+        persistence.loadAll(client);
+        final String json = persistence.getJSONAsString();
+        final JSONObject result = json.isEmpty() ? new JSONObject() : (JSONObject) new JSONTokener(json).nextValue();
+        if (cache) { this.storage.put(name, result); }
+        return result;
+    }
+
+    private static final class Response {
+        final int generation;
+        final String destination;
+        final String body;
+
+        final GDNode[] continuation;
+
+        Response(final int generation, final String destination, final String body, final GDNode[] continuation) {
+            this.continuation = continuation;
+            this.generation = generation;
+            this.destination = destination;
+            this.body = body;
+        }
+    }
+
+    void request(final String url, final String body, final String method, final String contentType,
+            final String result, final String error, final GDNode[] continuation) {
+        final int token = this.generation;
+        final Thread worker = new Thread(new Runnable() {
+            public void run() {
+                try {
+                    final HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+                    try {
+                        connection.setConnectTimeout(10000);
+                        connection.setReadTimeout(15000);
+                        connection.setRequestMethod(method.isEmpty() ? "GET" : method);
+                        connection.setRequestProperty("Content-Type", contentType.isEmpty() ? "application/x-www-form-urlencoded" : contentType);
+                        if (!body.isEmpty() && !"GET".equalsIgnoreCase(connection.getRequestMethod())) {
+                            connection.setDoOutput(true);
+                            try (final OutputStream output = connection.getOutputStream()) {
+                                output.write(body.getBytes("UTF-8"));
+                            }
+                        }
+                        try (final InputStream input = connection.getInputStream()) {
+                            final ByteArrayOutputStream data = new ByteArrayOutputStream();
+                            final byte[] buffer = new byte[4096];
+                            int length;
+                            while ((length = input.read(buffer)) != -1) { data.write(buffer, 0, length); }
+                            GDInstructionState.this.responses.add(new Response(token, result, data.toString("UTF-8"), continuation));
+                        }
+                    } finally {
+                        connection.disconnect();
+                    }
+                } catch (final Exception problem) {
+                    GDInstructionState.this.responses.add(new Response(token, error, problem.toString(), continuation));
+                }
+            }
+        }, "GD request");
+        worker.setDaemon(true);
+        worker.start();
+    }
+}

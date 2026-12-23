@@ -98,7 +98,7 @@ Created By: Travis Berthelot
                                 }
                             };
 
-                            if(this.globals.inputProcessorArray[<xsl:call-template name="generateCanvasKeyFromGDNameHack" ><xsl:with-param name="key" select="parameters[2]" /></xsl:call-template>] != null) {
+                            if(this.globals.inputProcessorArray[<xsl:call-template name="generateCanvasKeyFromGDNameHack" ><xsl:with-param name="key" select="parameters[2]" /></xsl:call-template>] instanceof GDRGameInputProcessor) {
                                 final GDRGameInputProcessor gameInputProcessor2 = (GDRGameInputProcessor) this.globals.inputProcessorArray[<xsl:call-template name="generateCanvasKeyFromGDNameHack" ><xsl:with-param name="key" select="parameters[2]" /></xsl:call-template>];
                                 gameInputProcessor2.releasedGameInputProcessor = gameInputProcessor;
                             } else {
