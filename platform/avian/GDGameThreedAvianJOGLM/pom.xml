@@ -44,6 +44,13 @@
     </properties>
 
     <dependencies>
+        <dependency>
+            <groupId>org.allbinary.game.gd</groupId>
+            <artifactId>GDGameScene3DJOGLJavaLibrary</artifactId>
+            <!-- Game Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- Game Version End -->
+        </dependency>
 
         <dependency>
             <groupId>org.allbinary</groupId>
@@ -638,7 +645,7 @@
                             <goal>unpack-dependencies</goal>
                         </goals>
                         <configuration>
-                            <excludeArtifactIds>BouncyCastleDESJavaLibrary</excludeArtifactIds>
+                            <excludeArtifactIds>BouncyCastleDESJavaLibrary,GDGameScene3DJOGLJavaLibrary</excludeArtifactIds>
 <!--                            ,org.eclipse.swt.win32.win32.x86_64-->
                             <classifier>sources</classifier>
                             <failOnMissingClassifierArtifact>false</failOnMissingClassifierArtifact>

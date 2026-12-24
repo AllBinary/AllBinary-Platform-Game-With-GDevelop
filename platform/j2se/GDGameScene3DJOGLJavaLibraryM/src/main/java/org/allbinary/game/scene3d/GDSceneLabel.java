@@ -1,0 +1,68 @@
+package org.allbinary.game.scene3d;
+
+import com.jogamp.opengl.GL;
+import com.jogamp.opengl.GL2;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.nio.ByteBuffer;
+
+/** A text layer generated from the project's font and text properties. */
+final class GDSceneLabel {
+    final String name;
+    final double x;
+    final double y;
+    private final Font font;
+    private final Color tint;
+    final BufferedImage bitmap;
+    private String text="";
+    private boolean changed;
+    boolean centered;
+
+    GDSceneLabel(final String name,final double x,final double y,final String font,final double size,final String color,final String value) throws Exception {
+        this.name=name;
+        this.x=x;
+        this.y=y;
+        this.font=Font.createFont(Font.TRUETYPE_FONT,new ByteArrayInputStream(GDGlbMesh.bytes(font))).deriveFont((float)size);
+        final float[] rgb=GDLighting3D.color(color);
+        this.tint=new Color(rgb[0],rgb[1],rgb[2]);
+        this.bitmap=new BufferedImage((int)Math.ceil(size*16),(int)Math.ceil(size*1.75),BufferedImage.TYPE_INT_ARGB);
+        this.update(value);
+    }
+
+    void update(final String value) {
+        if (this.text.equals(value)) { return; }
+        this.text=value;
+        final Graphics2D graphics=this.bitmap.createGraphics();
+        try {
+            graphics.setBackground(new Color(0,0,0,0));
+            graphics.clearRect(0,0,this.bitmap.getWidth(),this.bitmap.getHeight());
+            graphics.setFont(this.font);
+            graphics.setColor(this.tint);
+            graphics.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+            final int left=this.centered?(this.bitmap.getWidth()-graphics.getFontMetrics().stringWidth(this.text))/2:0;
+            graphics.drawString(this.text,left,graphics.getFontMetrics().getAscent());
+            this.changed=true;
+        } finally { graphics.dispose(); }
+    }
+
+    void refresh(final GL2 gl,final int texture) {
+        if (!this.changed) { return; }
+        final int w=this.bitmap.getWidth();
+        final int h=this.bitmap.getHeight();
+        final ByteBuffer bytes=ByteBuffer.allocateDirect(w*h*4);
+        for (int y=0;y<h;y++) {
+            for (int x=0;x<w;x++) {
+                final int argb=this.bitmap.getRGB(x,y);
+                bytes.put((byte)(argb>>16)).put((byte)(argb>>8)).put((byte)argb).put((byte)(argb>>24));
+            }
+        }
+        bytes.rewind();
+        gl.glBindTexture(GL.GL_TEXTURE_2D,texture);
+        gl.glTexSubImage2D(GL.GL_TEXTURE_2D,0,0,0,w,h,GL.GL_RGBA,GL.GL_UNSIGNED_BYTE,bytes);
+        this.changed=false;
+    }
+}

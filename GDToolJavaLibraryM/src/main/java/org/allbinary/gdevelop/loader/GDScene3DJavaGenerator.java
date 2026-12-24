@@ -658,14 +658,14 @@ public final class GDScene3DJavaGenerator {
     public void generate() throws IOException {
         final GDPaths paths=GDPaths.getInstance();
         final Path source=Paths.get(paths.GAME_JSON_PATH).toAbsolutePath().normalize();
-        final Path application=source.getParent().resolve("platformx/j2se/GDGameThreedJ2SEWithSWTJOGLFastBuildApplicationM/src/main");
+        final Path sceneLibrary=source.getParent().resolve("platform/j2se/GDGameScene3DJOGLJavaLibraryM/src/main");
         final JSONObject game=new JSONObject(new String(Files.readAllBytes(source),StandardCharsets.UTF_8));
         this.extensions=rows(game,"eventsFunctionsExtensions");
         final JSONArray scenes=game.getJSONArray("layouts");
         final JSONObject scene=game.getJSONArray("layouts").getJSONObject(0);
         final JSONObject properties=game.getJSONObject("properties");
         final JSONObject layer=named(scene.getJSONArray("layers"),"");
-        this.loadAssets(game,paths,application.resolve("resources/gdscene3d"));
+        this.loadAssets(game,paths,sceneLibrary.resolve("resources/gdscene3d"));
         final StringBuilder code=new StringBuilder("package org.allbinary.game.scene3d;\n\npublic final class GDScene3DProject extends GDJoglScene {\n    public GDScene3DProject() throws Exception {\n");
         code.append("        this.title=").append(literal(properties.getString("name"))).append(";\n");
         code.append("        this.width=").append(properties.getInt("windowWidth")).append(";\n");
@@ -727,7 +727,7 @@ public final class GDScene3DJavaGenerator {
         code.append("    }\n    @Override protected void dropped(final Piece picked) {\n").append(this.drop);
         code.append("    }\n    @Override protected void completed(final Piece picked, final String key) {\n").append(this.done);
         code.append("    }\n}\n");
-        final Path target=application.resolve("java/org/allbinary/game/scene3d/GDScene3DProject.java");
+        final Path target=sceneLibrary.resolve("java/org/allbinary/game/scene3d/GDScene3DProject.java");
         Files.createDirectories(target.getParent());
         Files.write(target,code.toString().getBytes(StandardCharsets.UTF_8));
         System.out.println("Generated JOGL project " + target + " instances=" + scene.getJSONArray("instances").length());

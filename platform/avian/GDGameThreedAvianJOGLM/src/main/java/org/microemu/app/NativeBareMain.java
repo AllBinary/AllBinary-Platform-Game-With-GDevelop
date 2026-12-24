@@ -13,6 +13,8 @@
  */
 package org.microemu.app;
 
+import org.allbinary.game.scene3d.GDScene3DLauncher;
+
 import java.nio.ByteOrder;
 
 import org.allbinary.device.OpenGLESGraphicsCompositeFactory;
@@ -34,6 +36,9 @@ public class NativeBareMain {
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
     public static void main(final String args[]) {
+        if (GDScene3DLauncher.openIfEnabled()) {
+            return;
+        }
         
         if(ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN) {
             System.out.println("ByteOrder:BIG_ENDIAN");
