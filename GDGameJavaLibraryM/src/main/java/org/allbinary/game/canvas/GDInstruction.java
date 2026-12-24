@@ -941,7 +941,7 @@ public final class GDInstruction extends GDInstructionOperands {
         if (this.type.equals("RaycastToPosition") || this.type.equals("Raycast")) {
             return this.raycast(picked);
         }
-        final boolean action = this.type.equals("ObjectSpawner::ObjectSpawner::SetSpawnerCapacity")
+        final boolean action = this.type.startsWith("Flash::Flash") || this.type.equals("ObjectSpawner::ObjectSpawner::SetSpawnerCapacity")
                 || this.type.equals("ObjectSpawner::ObjectSpawner::SetSpawnPeriod")
                 || this.type.equals("ObjectSpawner::ObjectSpawner::SpawnObject")
                 || this.type.startsWith("PrimitiveDrawing::") || (this.type.startsWith("Physics2::Add") && this.type.contains("Joint"))
@@ -954,8 +954,8 @@ public final class GDInstruction extends GDInstructionOperands {
                 || this.type.equals("ResetObjectTimer") || this.type.equals("SetNumberObjectVariable") || this.type.equals("Tween::AddObjectOpacityTween") || this.type.equals("Tween::AddObjectAngleTween") || this.type.equals("Tween::AddObjectPositionTween") || this.type.equals("Tween::AddObjectPositionXTween") || this.type.equals("Tween::AddObjectPositionYTween")
                 || this.type.equals("SetCenter") || this.type.equals("SetCenterX") || this.type.equals("SetCenterY")
                 || this.type.equals("FlippableCapability::FlippableBehavior::FlipX") || this.type.equals("SpriteMultitouchJoystick::SpriteMultitouchJoystick::TeleportAndPress")
-                || this.type.equals("SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl") || this.type.equals("ActivateBehavior") || this.type.equals("PlatformBehavior::SimulateLeftKey")
-                || this.type.equals("PlatformBehavior::SimulateRightKey") || this.type.equals("PlatformBehavior::SimulateJumpKey") || this.type.equals("TextContainerCapability::TextContainerBehavior::SetValue") || this.type.equals("TextObject::String") || this.type.equals("EnableEffect") || this.type.equals("SetEffectStringParameter") || this.type.equals("SetEffectDoubleParameter")
+                || this.type.equals("SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl") || this.type.equals("ActivateBehavior") || this.type.startsWith("TopDownMovementBehavior::Simulate") || this.type.equals("PlatformBehavior::SimulateLeftKey")
+                || this.type.equals("PlatformBehavior::SimulateRightKey") || this.type.equals("PlatformBehavior::SimulateJumpKey") || this.type.equals("TextContainerCapability::TextContainerBehavior::SetValue") || this.type.equals("TextInput::TextInputObject::SetText") || this.type.equals("TextObject::String") || this.type.equals("EnableEffect") || this.type.equals("SetEffectStringParameter") || this.type.equals("SetEffectDoubleParameter")
                 || this.type.equals("SetStringObjectVariable") || this.type.equals("SetBooleanObjectVariable")
                 || this.type.equals("ToggleObjectVariableAsBoolean") || this.type.equals("PushStringToObjectVariable") || this.type.equals("PushNumberToObjectVariable")
                 || this.type.equals("PlatformBehavior::SetCanJump") || this.type.equals("PlatformBehavior::SimulateControl")
@@ -975,8 +975,8 @@ public final class GDInstruction extends GDInstructionOperands {
                 || this.type.equals("DraggablePhysics::DraggablePhysics::ReleaseDrag") || this.type.equals("PanelSpriteSlider::PanelSpriteSlider::SetValue")
                 || this.type.equals("DraggableSliderControl::DraggableSliderControl::SetValue")
                 || this.type.equals("BitmapText::SetTint") || this.type.equals("BitmapText::BitmapTextObject::SetText")
-                || this.type.equals("ChangeColor") || this.type.equals("Opacity") || this.type.equals("Rotate") || this.type.equals("RotateTowardPosition") || this.type.equals("TourneVersPos") || this.type.equals("MultitouchJoystick::MultitouchJoystick::ActivateJoystick") || this.type.equals("RotateTowardAngle")
-                || this.type.equals("TiledSpriteObject::XOffset") || this.type.equals("TiledSpriteObject::YOffset")
+                || this.type.equals("ScalableCapability::ScalableBehavior::SetValue") || this.type.equals("ChangeColor") || this.type.equals("Opacity") || this.type.equals("Rotate") || this.type.equals("RotateTowardPosition") || this.type.equals("TourneVersPos") || this.type.equals("MultitouchJoystick::MultitouchJoystick::ActivateJoystick") || this.type.equals("RotateTowardAngle")
+                || this.type.equals("TiledUnitsBar::TiledUnitsBar::SetValue") || this.type.equals("TiledSpriteObject::XOffset") || this.type.equals("TiledSpriteObject::YOffset")
                 || this.type.equals("SeparateFromObjects") || this.type.equals("AddForceTowardPosition") || this.type.equals("PathfindingBehavior::MaxSpeed") || this.type.equals("PathfindingBehavior::SetDestination")
                 || this.type.equals("DrawPathfinding::DrawPathfinding::DrawPathfinding") || this.type.equals("SetAngle") || this.type.equals("Arreter") || this.type.equals("ClearForces") || this.type.equals("ChangeSprite") || this.type.equals("ChangeAnimation") || this.type.equals("SetAnimationName") || this.type.equals("AnimatableCapability::AnimatableBehavior::SetIndex");
         final int end = this.selection.size();
@@ -1189,6 +1189,21 @@ public final class GDInstruction extends GDInstructionOperands {
     }
 
     private void change(final GDGameLayer layer) throws Exception {
+        if (this.type.startsWith("Flash::Flash")) {
+            final String kind = this.type.substring(7, this.type.lastIndexOf("::"));
+            final GDFlash flash = this.state.flash(layer, this.p(1), kind, 0.1);
+            if (this.type.endsWith("::Stop")) {
+                flash.stop(layer, this.state);
+            } else if (this.type.endsWith("::SetHalfPeriodTime")) {
+                flash.period(this.adjusted(flash.period(), 2));
+            } else if (this.type.endsWith("::Flash")) {
+                final boolean opacity = kind.equals("FlashOpacity");
+                flash.start(layer, this.state, this.n(opacity ? 3 : 2),
+                        kind.equals("FlashColor") ? this.util.createTint(GDInstruction.tintColor(this.s(3))) : layer.gdObject.basicColor,
+                        opacity ? this.n(4) : 0, kind.equals("FlashEffect") ? this.s(3) : "");
+            }
+            return;
+        }
         switch (this.type) {
             case "ObjectSpawner::ObjectSpawner::SetSpawnerCapacity":
                 final GDObjectSpawner owner=this.state.spawner(layer);
@@ -1328,6 +1343,11 @@ public final class GDInstruction extends GDInstructionOperands {
                     this.state.enableBehavior(layer, "Joystick", true);
                 }
                 break;
+            case "TopDownMovementBehavior::SimulateLeftKey": this.state.topDown.control(layer, "Left"); break;
+            case "TopDownMovementBehavior::SimulateRightKey": this.state.topDown.control(layer, "Right"); break;
+            case "TopDownMovementBehavior::SimulateUpKey": this.state.topDown.control(layer, "Up"); break;
+            case "TopDownMovementBehavior::SimulateDownKey": this.state.topDown.control(layer, "Down"); break;
+            case "TopDownMovementBehavior::SimulateControl": this.state.topDown.control(layer, this.s(2)); break;
             case "PlatformBehavior::SimulateLeftKey": this.state.platforms.control(layer, "Left"); break;
             case "PlatformBehavior::SimulateRightKey": this.state.platforms.control(layer, "Right"); break;
             case "PlatformBehavior::SimulateJumpKey": this.state.platforms.control(layer, "Jump"); break;
@@ -1390,6 +1410,7 @@ public final class GDInstruction extends GDInstructionOperands {
             case "TextContainerCapability::TextContainerBehavior::SetValue":
                 layer.setText(this.s(3));
                 break;
+            case "TextInput::TextInputObject::SetText":
             case "TextObject::String":
                 layer.setText("+".equals(this.p(1)) ? layer.Text() + this.s(2) : this.s(2));
                 break;
@@ -1491,8 +1512,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 if ("1".equals(this.p(3))) {
                     this.state.eventForces.setVelocity(layer,forceX,forceY);
                 } else {
-                    layer.setPosition(layer.getXP() + (int) (forceX * this.util.TimeDelta()),
-                            layer.getYP() + (int) (forceY * this.util.TimeDelta()), layer.getZP());
+                    this.state.eventForces.impulseXY(layer, forceX, forceY, this.util.globalsGameTickTimeDelayHelper.timeDelta);
                 }
                 break;
             case "ResetObjectTimer": this.state.resetObjectTimer(layer, this.s(1)); break;
@@ -1513,6 +1533,9 @@ public final class GDInstruction extends GDInstructionOperands {
                 final double angleDistance = Math.IEEEremainder(this.n(1)-fromAngle,360);
                 final double turnLimit = this.n(2)==0 ? 180 : Math.abs(this.n(2))*this.util.TimeDelta();
                 layer.gdObject.setAngle((short)Math.round(fromAngle+Math.max(-turnLimit,Math.min(turnLimit,angleDistance))),layer);
+                break;
+            case "TiledUnitsBar::TiledUnitsBar::SetValue":
+                layer.setUnits(this.n(2));
                 break;
             case "TiledSpriteObject::XOffset":
                 layer.textureOffsetX = this.adjusted(layer.textureOffsetX,1);
@@ -1596,8 +1619,15 @@ public final class GDInstruction extends GDInstructionOperands {
                 layer.gdObject.opacity = (float) Math.max(0, Math.min(255, opacity));
                 layer.updateGDObject(this.util.globalsGameTickTimeDelayHelper.timeDelta);
                 break;
+            case "ScalableCapability::ScalableBehavior::SetValue":
+                final float scale = (float)this.adjusted(layer.gdObject.scaleX, 2);
+                layer.gdObject.scaleX = scale;
+                layer.gdObject.scaleY = scale;
+                layer.setScalable();
+                layer.updateGDObject(this.util.globalsGameTickTimeDelayHelper.timeDelta);
+                break;
             case "Rotate":
-                layer.gdObject.setAngle((short)Math.round(layer.gdObject.Angle() + this.n(1) * this.util.TimeDelta()), layer);
+                this.state.eventForces.rotate(layer, this.n(1) * this.util.TimeDelta());
                 break;
             case "SetAngle":
                 final double delta = this.n(2);
@@ -1632,7 +1662,7 @@ public final class GDInstruction extends GDInstructionOperands {
 
     // The shared renderer supports sprite tinting. Other string parameters remain
     // associated with the named effect for renderers that consume them.
-    private static int tintColor(final String color) {
+    static int tintColor(final String color) {
         if (color.length() == 7 && color.startsWith("#")) {
             return 0xff000000 | Integer.parseInt(color.substring(1), 16);
         }

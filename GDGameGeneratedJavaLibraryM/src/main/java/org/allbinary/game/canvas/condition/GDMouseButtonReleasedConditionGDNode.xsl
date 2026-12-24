@@ -77,6 +77,8 @@ Created By: Travis Berthelot
                                     <xsl:call-template name="globals"><xsl:with-param name="name" select="$pickedName"/></xsl:call-template>.<xsl:value-of select="$pickedName"/>GDGameLayerList,
                                     point.getX(), point.getY());
                                 if (hitIndex == -1) { return false; }
+                                final BasicArrayList hitList = <xsl:call-template name="globals"><xsl:with-param name="name" select="$pickedName"/></xsl:call-template>.<xsl:value-of select="$pickedName"/>GDGameLayerList;
+                                final GDGameLayer hitLayer = (GDGameLayer) hitList.get(hitIndex);
                                 <!-- Each release starts a new edge. The per-frame evaluation may already have visited Once. -->
                                 <xsl:for-each select="conditions[type/value = 'BuiltinCommonInstructions::Once']">
                                 this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>].reset();
@@ -95,7 +97,14 @@ Created By: Travis Berthelot
                                     <xsl:if test="type != 'BuiltinCommonInstructions::Comment' and type != 'BuiltinCommonInstructions::Link'" >
                             //Event nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> position=<xsl:value-of select="position()" /> type=<xsl:value-of select="type" /> 
                             <xsl:if test="target" > target=<xsl:value-of select="target" /></xsl:if> disable=<xsl:value-of select="disabled" />
-                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput);
+                            <xsl:choose>
+                                <xsl:when test="$singleTarget and type='BuiltinCommonInstructions::Standard' and conditions[parameters[1]=$pickedName and (type/value='AnimatableCapability::AnimatableBehavior::Name' or type/value='AnimationName')] and not(actions[type/value='Delete' and parameters[1]!=$pickedName])">
+                                    if (!hitLayer.isDestroyed() <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> hitIndex <xsl:text disable-output-escaping="yes">&lt;</xsl:text> hitList.size() <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> hitList.get(hitIndex) == hitLayer) {
+                                        this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processIndex(hitIndex);
+                                    }
+                                </xsl:when>
+                                <xsl:otherwise>this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput);</xsl:otherwise>
+                            </xsl:choose>
                                     </xsl:if>
                                     <xsl:if test="type = 'BuiltinCommonInstructions::Link'" >
                             //Event nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> position=<xsl:value-of select="position()" /> type=<xsl:value-of select="type" /> 

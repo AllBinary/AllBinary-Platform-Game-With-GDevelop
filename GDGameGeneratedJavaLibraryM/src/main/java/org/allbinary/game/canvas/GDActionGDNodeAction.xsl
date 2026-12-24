@@ -465,16 +465,18 @@ Created By: Travis Berthelot
                     <xsl:when test="(($typeValue = 'ChangeAnimation' or $typeValue = 'ModVarScene') and ../conditions[type/value='Animation'] and ../conditions[type/value='IsCursorOnObject'] and ancestor::events/conditions[type/value='MouseButtonReleased'])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="($typeValue='ActivateBehavior' and parameters[2]='Anchor') or $typeValue='TiledSpriteObject::XOffset' or $typeValue='TiledSpriteObject::YOffset' or $typeValue='MultitouchJoystick::MultitouchJoystick::ActivateJoystick' or $typeValue='RotateTowardAngle' or ($typeValue='AddForceAL' and parameters[contains(.,'::this.gdUtil.Joystick')])">
+                    <xsl:when test="($typeValue='ActivateBehavior' and parameters[2]='Anchor') or starts-with($typeValue,'TopDownMovementBehavior::Simulate') or $typeValue='TextInput::TextInputObject::SetText' or $typeValue='TiledUnitsBar::TiledUnitsBar::SetValue' or $typeValue='TiledSpriteObject::XOffset' or $typeValue='TiledSpriteObject::YOffset' or $typeValue='MultitouchJoystick::MultitouchJoystick::ActivateJoystick' or $typeValue='RotateTowardAngle' or ($typeValue='AddForceAL' and parameters[contains(.,'::this.gdUtil.Joystick')])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="$typeValue='SpriteToggleSwitch::SpriteToggleSwitch::SetChecked' or $typeValue='DraggablePhysics::DraggablePhysics::SetMaxForce' or
+                    <xsl:when test="(starts-with($typeValue,'Flash::Flash') and (substring-after(substring-after($typeValue,'::'),'::')='Flash' or contains($typeValue,'::Stop') or contains($typeValue,'::SetHalfPeriodTime'))) or $typeValue='SpriteToggleSwitch::SpriteToggleSwitch::SetChecked' or $typeValue='DraggablePhysics::DraggablePhysics::SetMaxForce' or
                                 $typeValue='DraggablePhysics::DraggablePhysics::SetMouseButton' or
                                 $typeValue='DraggablePhysics::DraggablePhysics::SetFrequency' or
                                 $typeValue='DraggablePhysics::DraggablePhysics::SetDamping' or $typeValue='DraggablePhysics::DraggablePhysics::ReleaseDrag'">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="$typeValue = 'RotateTowardPosition' or $typeValue = 'TourneVersPos' or $typeValue = 'AddForceTowardPosition' or (($typeValue = 'MettreX' or $typeValue = 'MettreY') and contains(parameters[3], '.Variable('))">
+                    <xsl:when test="(($typeValue='Rotate' or $typeValue='SetAngle' or $typeValue='ScalableCapability::ScalableBehavior::SetValue') and key('objectsGroupsByName', string(parameters[1]))) or
+                                    ($typeValue='AddForceAL' and ancestor::layouts[1]/variables[contains(current()/parameters[3], concat(' ',name))]) or
+                                    $typeValue = 'RotateTowardPosition' or $typeValue = 'TourneVersPos' or $typeValue = 'AddForceTowardPosition' or (($typeValue = 'MettreX' or $typeValue = 'MettreY') and contains(parameters[3], '.Variable('))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="$typeValue='SpriteMultitouchJoystick::SpriteMultitouchJoystick::TeleportAndPress' or

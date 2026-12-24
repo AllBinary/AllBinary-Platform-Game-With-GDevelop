@@ -20,6 +20,84 @@ public final class GDWorldImage {
         this.height = this.source.getHeight();
     }
 
+    private GDWorldImage(final Image image) {
+        this.source = image;
+        this.width = image.getWidth();
+        this.height = image.getHeight();
+    }
+
+    public GDWorldImage filter(final String type, final int amount, final int color) {
+        final int[] pixels = new int[this.width * this.height];
+        final int[] result = new int[pixels.length];
+        this.source.getRGB(pixels, 0, this.width, 0, 0, this.width, this.height);
+        final int size = Math.max(1, Math.min(amount, Math.max(this.width, this.height)));
+        final boolean pixelate = type.equals("Pixelate");
+        for (int y = 0; y < this.height; y++) {
+            for (int x = 0; x < this.width; x++) {
+                final int index = y * this.width + x;
+                if (pixelate) {
+                    final int sx = Math.min(this.width - 1, x / size * size + size / 2);
+                    final int sy = Math.min(this.height - 1, y / size * size + size / 2);
+                    result[index] = pixels[sy * this.width + sx];
+                } else {
+                    result[index] = pixels[index];
+                    if ((pixels[index] >>> 24) > 0) { continue; }
+                    for (int row = Math.max(0, y-size); row <= Math.min(this.height-1, y+size); row++) {
+                        for (int col = Math.max(0, x-size); col <= Math.min(this.width-1, x+size); col++) {
+                            if ((col-x)*(col-x)+(row-y)*(row-y) <= size*size && (pixels[row*this.width+col] >>> 24) > 0) {
+                                result[index] = color;
+                                break;
+                            }
+                        }
+                        if (result[index] == color) { break; }
+                    }
+                }
+            }
+        }
+        return new GDWorldImage(Image.createRGBImage(result, this.width, this.height, true));
+    }
+
+    private static int panelCoordinate(final int position, final int span, final int sourceSpan,
+            final int start, final int end, final boolean tiled) {
+        final int first = Math.max(0, Math.min(start, Math.min(sourceSpan, span)));
+        final int last = Math.max(0, Math.min(end, Math.min(sourceSpan, span) - first));
+        if (position < first) { return position; }
+        if (position >= span - last) { return sourceSpan - (span - position); }
+        final int center = sourceSpan - first - last;
+        if (center <= 0) { return Math.min(first, sourceSpan - 1); }
+        return first + (tiled ? (position - first) % center : (position - first) * center / (span - first - last));
+    }
+
+    private int[] panelPixels = new int[0];
+    private int panelWidth;
+    private int panelHeight;
+    private int[] panelBorders = new int[0];
+    private boolean tiledPanel;
+
+    public void panel(final Graphics graphics, final int x, final int y, final int w, final int h,
+            final int[] borders, final boolean tiled) {
+        if (w <= 0 || h <= 0 || (long)w*h > 4194304L) { return; }
+        if (this.panelWidth != w || this.panelHeight != h || this.panelBorders != borders || this.tiledPanel != tiled) {
+            if (this.original.length == 0) {
+                this.original = new int[this.width * this.height];
+                this.source.getRGB(this.original, 0, this.width, 0, 0, this.width, this.height);
+            }
+            if (this.panelPixels.length != w*h) { this.panelPixels = new int[w*h]; }
+            for (int row = 0; row < h; row++) {
+                final int sy = GDWorldImage.panelCoordinate(row, h, this.height, borders[1], borders[3], tiled);
+                for (int col = 0; col < w; col++) {
+                    final int sx = GDWorldImage.panelCoordinate(col, w, this.width, borders[0], borders[2], tiled);
+                    this.panelPixels[row*w + col] = this.original[sy*this.width + sx];
+                }
+            }
+            this.panelWidth = w;
+            this.panelHeight = h;
+            this.panelBorders = borders;
+            this.tiledPanel = tiled;
+        }
+        graphics.drawRGB(this.panelPixels, 0, w, x, y, w, h, true);
+    }
+
     public void tile(final Graphics graphics, final int x, final int y, final int w, final int h,
             final int offsetX, final int offsetY) {
         final int left = Math.max(x,graphics.getClipX());

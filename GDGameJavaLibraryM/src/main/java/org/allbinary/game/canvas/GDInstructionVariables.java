@@ -172,6 +172,19 @@ final class GDInstructionVariables {
         if (this.has(owner, path)) { this.set(this.get(owner, path), child, this.removed); }
     }
 
+    String[] structureKeys(final Object structure, final String[] declared) throws Exception {
+        final ArrayList<String> names = new ArrayList<>();
+        for (final String name : declared) {
+            if (this.has(structure, name)) { names.add(name); }
+        }
+        if (this.dynamic.containsKey(structure)) {
+            for (final String name : this.dynamic.get(structure).keySet()) {
+                if (!names.contains(name) && this.has(structure, name)) { names.add(name); }
+            }
+        }
+        return names.toArray(new String[0]);
+    }
+
     int count(final Object owner, final String name) throws Exception {
         if (!this.has(owner, name)) { return 0; }
         final Object value = this.get(owner, name);

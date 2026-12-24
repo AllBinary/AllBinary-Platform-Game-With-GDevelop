@@ -55,6 +55,14 @@ Created By: Travis Berthelot
                         </xsl:if>
 
                             final int size = gdGameLayerRemoveList.size();
+                            <xsl:if test="not(contains($hasObjectGroup2, 'found')) and ../conditions[type/value='KeyPressed'] and not(../conditions[parameters[1]=$name]) and not(ancestor::events[position() &gt; 1]/conditions[parameters[1]=$name]) and (ancestor::layouts[1]/objects[name=$name] or /game/objects[name=$name])">
+                            if (size == 0) {
+                                final BasicArrayList candidates = <xsl:call-template name="globals"><xsl:with-param name="name" select="$name"/></xsl:call-template>.<xsl:value-of select="$name"/>GDGameLayerList;
+                                for (int index = candidates.size() - 1; index != -1; index--) {
+                                    this.processIndex(index);
+                                }
+                            }
+                            </xsl:if>
                             GDGameLayer <xsl:value-of select="$name" />GDGameLayer;
                             for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
 

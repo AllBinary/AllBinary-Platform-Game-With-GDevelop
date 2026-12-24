@@ -51,7 +51,7 @@ Created By: Travis Berthelot
                     final ABToGBUtil abToGBUtil = ABToGBUtil.getInstance();
                     final AllBinaryGameLayerManager allBinaryGameLayerManager = abToGBUtil.allBinaryGameLayerManager;
                     
-                    <xsl:for-each select="$selectedPlacement" >
+                    <xsl:for-each select="$selectedPlacement[not(ancestor::layouts) or name=ancestor::layouts[1]/objects/name or name=/game/objects/name]" >
                         <xsl:if test="self::instances" >
                         <xsl:variable name="nodeIdAsString" >nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> </xsl:variable>
                         <xsl:variable name="name" select="name" />
@@ -181,6 +181,15 @@ Created By: Travis Berthelot
                         scale, scale,     
                         GDConditionWithGroupActions.NULL_GD_CONDITION_WITH_GROUP_ACTIONS); //<xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDConditionWithGroupActions);
                         <xsl:value-of select="name" />GDGameLayer.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
+                        <xsl:variable name="initialInput" select="(ancestor::layouts[1]/objects[name=current()/name and type='TextInput::TextInputObject'] | /game/objects[name=current()/name and type='TextInput::TextInputObject'])/content/initialValue"/>
+                        <xsl:if test="string-length($initialInput) &gt; 0">
+                        <xsl:value-of select="name"/>GDGameLayer.setText("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$initialInput"/></xsl:call-template>");
+                        </xsl:if>
+                        <xsl:variable name="initialAnimation" select="numberProperties[name='animation']/value"/>
+                        <xsl:variable name="sprite" select="ancestor::layouts[1]/objects[name=current()/name and type='Sprite'] | /game/objects[name=current()/name and type='Sprite']"/>
+                        <xsl:if test="$initialAnimation &gt; 0 and $initialAnimation &lt; count($sprite/animations)">
+                        <xsl:value-of select="name" />.animation = <xsl:value-of select="floor($initialAnimation)"/>;
+                        </xsl:if>
                         //this.logUtil.putF("<xsl:value-of select="$nodeIdAsString" /> for <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.add(<xsl:value-of select="name" />GDGameLayer); at: 0", this, this.commonStrings.PROCESS);
                         <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.add(<xsl:value-of select="name" />GDGameLayer);
                         this.globals.<xsl:value-of select="name" />GDInstanceGDGameLayerList.add(<xsl:value-of select="name" />GDGameLayer);

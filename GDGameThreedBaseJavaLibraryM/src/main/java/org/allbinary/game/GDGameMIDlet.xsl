@@ -44,6 +44,7 @@ import org.allbinary.game.canvas.GDGameInputMappingHelpPaintable;
 import org.allbinary.game.canvas.GDGameSoftwareInfo;
 import org.allbinary.game.commands.GameCommandsFactory;
 import org.allbinary.game.layer.GDGameLayerManager;
+<xsl:if test="properties/freeType" >import org.allbinary.game.layer.freetype.GDGameFreeTypeFonts;</xsl:if>
 import org.allbinary.media.audio.GDGameSoundsFactory;
 
 import org.allbinary.string.CommonStrings;
@@ -99,6 +100,12 @@ public class GDGameMIDlet extends
    public GDGameMIDlet(final ClientInformationFactory clientInformationFactory)
    {
        super(clientInformationFactory, LicenseLoadingTypeFactory.getIntance().OTHER, new LicensedDemoSetupFactory(), new LicenseCheckRunnableFactory());
+<xsl:for-each select="properties/freeType" >
+       GDGameFreeTypeFonts.getInstance().install(
+           new String[] {<xsl:for-each select="fonts" >"<xsl:value-of select="name" />", </xsl:for-each>},
+           new String[] {<xsl:for-each select="fonts" >"/<xsl:value-of select="file" />", </xsl:for-each>},
+           <xsl:if test="sizePercent" ><xsl:value-of select="sizePercent" /></xsl:if><xsl:if test="not(sizePercent)" >100</xsl:if>);
+</xsl:for-each>
        //this.setSaveGameForm(SaveGameForm.getInstance(this, "Save Game"));
        
        //com.sun.lwuit.Display.init(this);

@@ -265,6 +265,15 @@ public final class GDInstructionState {
         return -1;
     }
 
+    public void updateInputFocus(final GDGameLayer layer) {
+        if (!this.clickEnds.isEmpty()) {
+            final int last = this.clickEnds.size() - 1;
+            final boolean focused = layer.isVisible() && layer.sceneLayerVisible &&
+                    this.inside(layer, this.clickStarts.get(last)) && this.inside(layer, this.clickEnds.get(last));
+            layer.getDimensionalBehavior().getAnimationBehavior().setFocus(focused);
+        }
+    }
+
     boolean clicked(final GDGameLayer layer) {
         for (int i = 0; i < this.clickEnds.size(); i++) {
             if (this.inside(layer, this.clickStarts.get(i)) && this.inside(layer, this.clickEnds.get(i))) {
@@ -550,6 +559,32 @@ public final class GDInstructionState {
 
     public final GDTopDownMotion topDown = new GDTopDownMotion();
     public final GDPathMotion paths = new GDPathMotion();
+    private final WeakHashMap<GDGameLayer, HashMap<String, GDFlash>> flashes = new WeakHashMap<>();
+
+    GDFlash flash(final GDGameLayer layer, final String behavior, final String kind, final double period) {
+        if (!this.flashes.containsKey(layer)) { this.flashes.put(layer, new HashMap<>()); }
+        final HashMap<String, GDFlash> group = this.flashes.get(layer);
+        if (!group.containsKey(behavior)) { group.put(behavior, new GDFlash(kind, period)); }
+        return group.get(behavior);
+    }
+
+    public void updateFlash(final GDGameLayer layer, final String behavior, final String kind,
+            final double period, final long delta) throws Exception {
+        this.flash(layer, behavior, kind, period).step(layer, this, delta);
+    }
+
+    public String[] structureKeys(final Object structure, final String[] declared) throws Exception {
+        return this.variables.structureKeys(structure, declared);
+    }
+
+    public boolean bindChild(final GDSceneGlobals scene, final Object structure, final String key,
+            final String keyVariable, final String valueVariable) throws Exception {
+        if (!this.variables.has(structure, key)) { return false; }
+        this.variables.set(scene, keyVariable, key);
+        this.variables.set(scene, valueVariable, this.variables.get(structure, key));
+        return true;
+    }
+
     public final GDPlatformMotion platforms = new GDPlatformMotion();
     private final ArrayList<GDPhysicsWorld> worlds = new ArrayList<>(1);
 
@@ -579,6 +614,21 @@ public final class GDInstructionState {
             this.worldImages.put(resource,new GDWorldImage[]{new GDWorldImage(resource)});
         }
         return this.worldImages.get(resource);
+    }
+
+    public void spriteEffect(final GDGameLayer layer, final String resource, final String name,
+            final String type, final double size, final String color) throws Exception {
+        final GDWorldImage[] base = this.worldImage(resource);
+        if (!Boolean.parseBoolean(this.effects(layer).getOrDefault(name, "false"))) {
+            layer.worldImage = base;
+            return;
+        }
+        final String key = resource + "/" + type + "/" + size + "/" + color;
+        if (!this.worldImages.containsKey(key)) {
+            this.worldImages.put(key, new GDWorldImage[]{base[0].filter(type, (int)Math.round(size),
+                    GDInstruction.tintColor(color))});
+        }
+        layer.worldImage = this.worldImages.get(key);
     }
 
     private final HashMap<String,double[]> followedViews = new HashMap<>();
@@ -633,6 +683,7 @@ public final class GDInstructionState {
         this.disabledBehaviors.clear();
         this.topDown.reset();
         this.paths.clear();
+        this.flashes.clear();
         this.platforms.reset();
         this.worlds.clear();
         this.generation++;

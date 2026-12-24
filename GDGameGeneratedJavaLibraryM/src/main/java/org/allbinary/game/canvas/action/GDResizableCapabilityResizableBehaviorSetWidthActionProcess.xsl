@@ -71,7 +71,7 @@ Created By: Travis Berthelot
                                     <xsl:value-of select="$paramOne" />GDGameLayer = (GDGameLayer) <xsl:value-of select="$paramOne" />GDGameLayerList.get(index);
                                     <xsl:value-of select="$paramOne" /> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$paramOne" />GDGameLayer.gdObject;
 
-                                    <xsl:value-of select="$paramOne" />.updateSize(<xsl:value-of select="$paramFour" />, <xsl:value-of select="$paramOne" />.height);
+                                    <xsl:value-of select="$paramOne" />.updateSize((int) (<xsl:value-of select="$paramFour" />), <xsl:value-of select="$paramOne" />.height);
                                     <xsl:value-of select="$paramOne" />GDGameLayer.updateSize();
                                     <xsl:value-of select="$paramOne" />GDGameLayer.setScalable();
                                     <xsl:value-of select="$paramOne" />GDGameLayer.updateGDObject(this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
@@ -117,7 +117,7 @@ Created By: Travis Berthelot
                                 final GDGameLayer <xsl:value-of select="$paramOne" />GDGameLayer = (GDGameLayer) <xsl:value-of select="$paramOne" />GDGameLayerList.get(index);
                                 final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$paramOne" /> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$paramOne" />GDGameLayer.gdObject;
                                 
-                                <xsl:value-of select="$paramOne" />.updateSize(<xsl:value-of select="$paramFour" />, <xsl:value-of select="$paramOne" />.height);
+                                <xsl:value-of select="$paramOne" />.updateSize((int) (<xsl:value-of select="$paramFour" />), <xsl:value-of select="$paramOne" />.height);
                                 <xsl:value-of select="$paramOne" />GDGameLayer.updateSize();
                                 <xsl:value-of select="$paramOne" />GDGameLayer.setScalable();
                                 <xsl:value-of select="$paramOne" />GDGameLayer.updateGDObject(this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
@@ -160,7 +160,7 @@ Created By: Travis Berthelot
                         <xsl:variable name="params" ><xsl:for-each select="parameters" >//<xsl:value-of select="translate(translate(text(), '&#10;', ''), '\&#34;', '')" />,</xsl:for-each></xsl:variable>
                         <xsl:call-template name="siblingOrParentOrList" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param></xsl:call-template>
                         
-                        <xsl:value-of select="$paramOne" />.updateSize(<xsl:value-of select="$paramFour" />, <xsl:value-of select="$paramOne" />.height);
+                        <xsl:value-of select="$paramOne" />.updateSize((int) (<xsl:value-of select="$paramFour" />), <xsl:value-of select="$paramOne" />.height);
                         <xsl:value-of select="$paramOne" />GDGameLayer.updateSize();
                         <xsl:value-of select="$paramOne" />GDGameLayer.setScalable();
                         <xsl:value-of select="$paramOne" />GDGameLayer.updateGDObject(this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);

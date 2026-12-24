@@ -42,7 +42,37 @@ final class GDSliderVariants {
         }
     }
 
+    private void resolveUnits(final JSONObject scope, final JSONObject definition) throws Exception {
+        final JSONArray objects = scope.optJSONArray("objects");
+        if (objects == null) { return; }
+        for (int index = 0; index < objects.length(); index++) {
+            final JSONObject bar = objects.getJSONObject(index);
+            if (!"TiledUnitsBar::TiledUnitsBar".equals(bar.optString("type"))) { continue; }
+            final JSONObject variant = GDSliderVariants.named(definition.optJSONArray("variants"), bar.optString("variant"));
+            final JSONObject fill = GDSliderVariants.named(variant.optJSONArray("objects"), "FillBar");
+            final JSONObject placement = GDSliderVariants.named(variant.optJSONArray("instances"), "FillBar");
+            if (fill.optString("texture").isEmpty() || !placement.has("width")) { continue; }
+            final JSONObject content = bar.optJSONObject("content");
+            final int width = content != null && content.has("UnitWidth") ? content.getInt("UnitWidth") : fill.getInt("width");
+            if (width <= 0) { continue; }
+            bar.put("type","TiledSpriteObject::TiledSprite");
+            bar.put("texture",fill.getString("texture"));
+            bar.put("width",placement.getInt("width"));
+            bar.put("height",placement.getInt("height"));
+            bar.put("gdUnitWidth",width);
+        }
+    }
+
     void prepare(final JSONObject game) throws Exception {
+        final JSONObject units = GDSliderVariants.named(game.optJSONArray("eventsFunctionsExtensions"),"TiledUnitsBar");
+        if (units.has("eventsBasedObjects")) {
+            final JSONObject definition = GDSliderVariants.named(units.getJSONArray("eventsBasedObjects"),"TiledUnitsBar");
+            this.resolveUnits(game,definition);
+            final JSONArray scenes = game.getJSONArray("layouts");
+            for (int index = 0; index < scenes.length(); index++) {
+                this.resolveUnits(scenes.getJSONObject(index),definition);
+            }
+        }
         final JSONObject extension = GDSliderVariants.named(game.optJSONArray("eventsFunctionsExtensions"),"PanelSpriteSlider");
         final JSONObject object = GDSliderVariants.named(extension.optJSONArray("eventsBasedObjects"),"PanelSpriteSlider");
         if (!object.has("objects")) { return; }

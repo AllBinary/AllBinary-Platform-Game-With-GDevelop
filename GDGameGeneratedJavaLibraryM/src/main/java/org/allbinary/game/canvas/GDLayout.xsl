@@ -541,8 +541,21 @@ Created By: Travis Berthelot
                                <xsl:if test="scrollAtlas">
                                this.globals.instructions.updateScroll(gameLayer);
                                </xsl:if>
+                               <xsl:if test="type='TextInput::TextInputObject'">
+                               this.globals.instructions.updateInputFocus(gameLayer);
+                               </xsl:if>
                                final long layerDelta = this.globals.instructions.layerDelta(gameLayer.gdObject.gdLayerName,
                                        this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
+                               <xsl:for-each select="behaviors[starts-with(type,'Flash::')]">
+                               this.globals.instructions.updateFlash(gameLayer, "<xsl:value-of select="name"/>", "<xsl:value-of select="substring-after(type,'Flash::')"/>", <xsl:choose><xsl:when test="HalfPeriodTime"><xsl:value-of select="HalfPeriodTime"/></xsl:when><xsl:otherwise>0.1</xsl:otherwise></xsl:choose>, layerDelta);
+                               </xsl:for-each>
+                               <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and behaviors[type='Flash::FlashEffect'] and count(effects)=1">
+                               <xsl:for-each select="effects[effectType='Outline' or effectType='Pixelate']">
+                               this.globals.instructions.spriteEffect(gameLayer, "<xsl:value-of select="../animations/directions/sprites/image"/>", "<xsl:value-of select="name"/>", "<xsl:value-of select="effectType"/>",
+                                   <xsl:choose><xsl:when test="doubleParameters/size"><xsl:value-of select="doubleParameters/size"/></xsl:when><xsl:when test="doubleParameters/thickness"><xsl:value-of select="doubleParameters/thickness"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>,
+                                   "<xsl:choose><xsl:when test="stringParameters/color"><xsl:value-of select="stringParameters/color"/></xsl:when><xsl:otherwise>255;255;255</xsl:otherwise></xsl:choose>");
+                               </xsl:for-each>
+                               </xsl:if>
                                if (layerDelta != 0 || (this.globals.instructions.timeScale == 1 <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> this.globals.instructions.layerTimeScale.isEmpty())) {
                                    <xsl:if test="/game//actions/type/value='ZoomCamera'">
                                    gameLayer.viewZoom = this.globals.instructions.cameraZoom(gameLayer.gdObject.gdLayerName);
@@ -554,8 +567,15 @@ Created By: Travis Berthelot
                                    <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and (../objects/behaviors[type='SmoothCamera::SmoothCamera'] or behaviors[type='DraggablePhysics::DraggablePhysics']) and not(gdBitmap)">
                                    gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
                                    </xsl:if>
+                                   <xsl:if test="type='PanelSpriteObject::PanelSprite' and string-length(texture)>0">
+                                   gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="texture"/>");
+                                   gameLayer.configurePanel(<xsl:choose><xsl:when test="leftMargin"><xsl:value-of select="leftMargin"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="topMargin"><xsl:value-of select="topMargin"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="rightMargin"><xsl:value-of select="rightMargin"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="bottomMargin"><xsl:value-of select="bottomMargin"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="tiled"><xsl:value-of select="tiled"/></xsl:when><xsl:otherwise>false</xsl:otherwise></xsl:choose>);
+                                   </xsl:if>
                                    <xsl:if test="type='TiledSpriteObject::TiledSprite' and string-length(texture)>0">
                                    gameLayer.tiledImage = true;
+                                   <xsl:if test="gdUnitWidth">
+                                   gameLayer.configureUnits(<xsl:value-of select="gdUnitWidth"/>, <xsl:value-of select="width"/>, <xsl:value-of select="height"/>);
+                                   </xsl:if>
                                    gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="texture"/>");
                                    </xsl:if>
                                    <xsl:if test="gdToggle">

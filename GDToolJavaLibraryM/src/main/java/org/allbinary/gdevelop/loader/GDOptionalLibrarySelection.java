@@ -46,6 +46,11 @@ public class GDOptionalLibrarySelection
     private final String WORLD = "world";
     private final String TYPE = "type";
 
+    private final String FREE_TYPE = "freeType";
+
+    //The library for properties/freeType
+    private final GDOptionalLibrary FREE_TYPE_LIBRARY = new GDOptionalLibrary(this.GROUP_ID, "GDGameOpenGLFreeTypeJavaLibrary", this.VERSION, "GDGameOpenGLFreeTypeJavaLibraryM");
+
     //The library for each properties/cameras/world/type
     private final Hashtable<String, GDOptionalLibrary> worldHashtable = new Hashtable<String, GDOptionalLibrary>();
 
@@ -60,6 +65,9 @@ public class GDOptionalLibrarySelection
         final BasicArrayList list = new BasicArrayListD();
         final JSONObject propertiesJSONObject = gameAsConfigurationJSONObject.getJSONObject(this.gdProjectStrings.PROPERTIES);
         this.addWorlds(propertiesJSONObject.optJSONArray(this.CAMERAS), list);
+        if (propertiesJSONObject.optJSONObject(this.FREE_TYPE) != null) {
+            list.add(this.FREE_TYPE_LIBRARY);
+        }
         return list;
     }
 

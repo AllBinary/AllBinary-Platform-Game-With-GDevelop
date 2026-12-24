@@ -134,6 +134,31 @@ public class GDGameLayer
     public GDPathMotion pathOverlay = GDPathMotion.EMPTY;
     private static final GDWorldImage[] NO_WORLD_IMAGE = new GDWorldImage[0];
     public boolean tiledImage;
+    private int unitWidth;
+    private int fullWidth;
+
+    public void configureUnits(final int unitWidth, final int width, final int height) {
+        if (this.unitWidth == 0) {
+            this.unitWidth = unitWidth;
+            this.fullWidth = width;
+            this.gdObject.updateSize(width,height);
+        }
+    }
+
+    public void setUnits(final double value) {
+        if (this.unitWidth > 0) {
+            this.gdObject.updateSize((int)Math.max(0, Math.min(this.fullWidth, value*this.unitWidth)), this.gdObject.height);
+        }
+    }
+    private int[] panelMargins = new int[0];
+    private boolean panelTiled;
+
+    public void configurePanel(final int left, final int top, final int right, final int bottom, final boolean tiled) {
+        if (this.panelMargins.length == 0) {
+            this.panelMargins = new int[]{left, top, right, bottom};
+            this.panelTiled = tiled;
+        }
+    }
     public double textureOffsetX;
     public double textureOffsetY;
     public GDWorldImage[] worldImage = GDGameLayer.NO_WORLD_IMAGE;
@@ -777,7 +802,9 @@ public class GDGameLayer
                 if (this.styledText != GDRichText.NONE && this.styledText.paint(graphics,this,x,y)) {
                     this.primitiveDrawing.paintXY(graphics,x,y);
                 } else if (this.worldImage.length>0) {
-                    if (this.tiledImage) {
+                    if (this.panelMargins.length > 0) {
+                        this.worldImage[0].panel(graphics, x, y, this.gdObject.width, this.gdObject.height, this.panelMargins, this.panelTiled);
+                    } else if (this.tiledImage) {
                         this.worldImage[0].tile(graphics,x,y,this.gdObject.width,this.gdObject.height,
                                 (int)Math.floor(this.textureOffsetX),(int)Math.floor(this.textureOffsetY));
                     } else {

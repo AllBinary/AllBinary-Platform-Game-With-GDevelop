@@ -73,6 +73,60 @@ public final class GDInstructionPickingTest extends TestCase {
         return layer;
     }
 
+    public void testSubpixelEventForce() throws Exception {
+        final GDGameLayer actor = this.layer(0);
+        final GDEventForces forces = this.scene.instructions.eventForces;
+        for (int tick = 0; tick < 10; tick++) {
+            forces.impulseXY(actor, -25, 50, 8);
+        }
+        assertEquals(-2, actor.getXP());
+        assertEquals(4, actor.getYP());
+        assertEquals(actor.getXP(), actor.gdObject.X());
+        assertEquals(actor.getYP(), actor.gdObject.Y());
+    }
+
+    public void testStructureChildBindings() throws Exception {
+        final GDInstructionState state = this.scene.instructions;
+        final Object structure = new Object();
+        state.variables.set(structure, "second", false);
+        state.variables.set(structure, "first", true);
+        state.variables.set(structure, "extra", true);
+        final String[] keys = state.structureKeys(structure, new String[]{"first", "removed", "second"});
+        assertEquals(3, keys.length);
+        assertEquals("first", keys[0]);
+        assertEquals("second", keys[1]);
+        assertEquals("extra", keys[2]);
+        assertFalse(state.bindChild(this.scene, structure, "removed", "childKey", "childValue"));
+        assertTrue(state.bindChild(this.scene, structure, keys[0], "childKey", "childValue"));
+        assertEquals("first", state.variables.get(this.scene, "childKey"));
+        assertEquals(Boolean.TRUE, state.variables.get(this.scene, "childValue"));
+    }
+
+    public void testFlashDurationAndStopArePerInstance() throws Exception {
+        final GDGameLayer first = this.layer(0);
+        final GDGameLayer second = this.layer(15);
+        final GDInstructionState state = this.scene.instructions;
+        first.setVisible(true);
+        second.setVisible(false);
+        final GDFlash one = state.flash(first, "Blink", "Flash", 0.2);
+        final GDFlash two = state.flash(second, "Blink", "Flash", 0.5);
+        one.start(first, state, 1, first.gdObject.basicColor, 0, "");
+        two.start(second, state, 0, second.gdObject.basicColor, 0, "");
+        assertFalse(first.isVisible());
+        assertTrue(second.isVisible());
+        state.updateFlash(first, "Blink", "Flash", 0.2, 200);
+        assertTrue(first.isVisible());
+        state.updateFlash(first, "Blink", "Flash", 0.2, 200);
+        assertFalse(first.isVisible());
+        state.updateFlash(first, "Blink", "Flash", 0.2, 600);
+        assertTrue(first.isVisible());
+        assertFalse(one.running());
+        assertTrue(two.running());
+        two.stop(second, state);
+        assertFalse(second.isVisible());
+        assertFalse(two.running());
+    }
+
     public void testCoyoteJumpWindow() throws Exception {
         final GDPlatformMotion motion = this.scene.instructions.platforms;
         final GDGameLayer floor = this.layer(0);

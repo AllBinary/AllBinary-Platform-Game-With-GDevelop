@@ -122,7 +122,7 @@ Created By: Travis Berthelot
                 public final String[] <xsl:value-of select="$name" />ResourceArray;
                 </xsl:if>
 
-                <xsl:if test="type = 'TileMap::TileMap' or type = 'TiledSpriteObject::TiledSprite'" >
+                <xsl:if test="type = 'TileMap::TileMap' or (type = 'TiledSpriteObject::TiledSprite' or type = 'PanelSpriteObject::PanelSprite')" >
                 public final String[] <xsl:value-of select="$name" />ResourceArray;
                 </xsl:if>
                 <xsl:if test="type = 'TileMap::TileMap'" >
@@ -179,7 +179,7 @@ Created By: Travis Berthelot
                 <xsl:for-each select="behaviors" ><xsl:if test="type = 'MirrorFillBarExtension::MirrorFillBarBehavior'" >found</xsl:if></xsl:for-each>
                 </xsl:variable>
                 
-            <xsl:if test="type = 'Sprite' or type = 'SpriteMultitouchJoystick::SpriteMultitouchJoystick' or type = 'ParticleSystem::ParticleEmitter' or type = 'TileMap::TileMap' or type = 'TiledSpriteObject::TiledSprite' or type = 'PanelSpriteSlider::PanelSpriteSlider'" >
+            <xsl:if test="type = 'Sprite' or type = 'SpriteMultitouchJoystick::SpriteMultitouchJoystick' or type = 'ParticleSystem::ParticleEmitter' or type = 'TileMap::TileMap' or (type = 'TiledSpriteObject::TiledSprite' or type = 'PanelSpriteObject::PanelSprite') or type = 'PanelSpriteSlider::PanelSpriteSlider'" >
                 //type found
                 <xsl:variable name="stringValue" select="string" />
                 //Animation Total: <xsl:value-of select="count(animations)" />
@@ -285,7 +285,7 @@ Created By: Travis Berthelot
                 </xsl:if>
                 };
                 </xsl:if>
-                <xsl:if test="type = 'TiledSpriteObject::TiledSprite'" >
+                <xsl:if test="(type = 'TiledSpriteObject::TiledSprite' or type = 'PanelSpriteObject::PanelSprite')" >
                 this.<xsl:value-of select="name" />ResourceArray = new String[] {
                 <xsl:for-each select="texture" >
                     //TiledSpriteObject::TiledSprite - texture

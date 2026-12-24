@@ -196,11 +196,25 @@ Created By: Travis Berthelot
 
                     </xsl:if>
                     <xsl:if test="not(contains($hasJsonObjects, 'found'))" >
+                    <xsl:variable name="structure" select="ancestor::layouts[1]/variables[name=current()/iterableVariableName and type='structure']"/>
+                    <xsl:choose>
+                    <xsl:when test="$structure">
+                    final String[] childKeys = this.globals.instructions.structureKeys(
+                        this.globals.<xsl:value-of select="iterableVariableName"/>, new String[]{
+                            <xsl:for-each select="$structure/children">"<xsl:value-of select="name"/>",</xsl:for-each>
+                        });
+                    for (final String childKey : childKeys) {
+                        if (!this.globals.instructions.bindChild(this.globals, this.globals.<xsl:value-of select="iterableVariableName"/>,
+                                childKey, "<xsl:value-of select="keyIteratorVariableName"/>", "<xsl:value-of select="valueIteratorVariableName"/>")) { continue; }
+                    </xsl:when>
+                    <xsl:otherwise>
                     //Array
                     final int size = <xsl:call-template name="addGlobals" ><xsl:with-param name="text" ><xsl:value-of select="iterableVariableName/text()" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>.length;
                     for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
                     
                         <xsl:call-template name="addGlobals" ><xsl:with-param name="text" ><xsl:value-of select="valueIteratorVariableName/text()" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template> = <xsl:call-template name="addGlobals" ><xsl:with-param name="text" ><xsl:value-of select="iterableVariableName/text()" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>[index];
+                    </xsl:otherwise>
+                    </xsl:choose>
 
                     <xsl:for-each select="conditions" >
                         <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
