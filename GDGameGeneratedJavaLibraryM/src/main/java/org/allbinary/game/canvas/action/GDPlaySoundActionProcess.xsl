@@ -47,7 +47,7 @@ Created By: Travis Berthelot
                             //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + volume, this, this.commonStrings.PROCESS);
                             leftVolume = volume;
                             rightVolume = volume;
-                            player.setVolume(leftVolume, rightVolume);
+                            this.gameGlobals.setPlaybackVolume(player,leftVolume);
                             </xsl:if>
                             player.start();
 

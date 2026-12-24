@@ -84,6 +84,14 @@ public final class GDPlatformMotion {
         this.body(layer).paused = !active;
     }
 
+    public void defaultControls(final GDGameLayer layer, final GDInstructionState state) {
+        final Body body = this.body(layer);
+        if (body.ignoreControls || body.paused) { return; }
+        if (state.held("Left")) { this.control(layer,"Left"); }
+        if (state.held("Right")) { this.control(layer,"Right"); }
+        if (state.justPressed("Space") || state.justPressed("Up")) { this.control(layer,"Jump"); }
+    }
+
     void control(final GDGameLayer layer, final String command) {
         final Body body = this.body(layer);
         if ("Jump".equalsIgnoreCase(command)) { body.jump = true; }

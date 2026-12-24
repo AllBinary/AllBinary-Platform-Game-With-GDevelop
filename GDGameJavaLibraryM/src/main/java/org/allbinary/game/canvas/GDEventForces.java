@@ -1,0 +1,72 @@
+package org.allbinary.game.canvas;
+
+import java.util.WeakHashMap;
+import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.util.BasicArrayList;
+
+/** Permanent polar forces applied from event-defined projectile behaviors, in scene pixels/second. */
+public final class GDEventForces {
+    private static final class Motion {
+        double vx;
+        double vy;
+        double xFraction;
+        double yFraction;
+    }
+
+    private final WeakHashMap<GDGameLayer, Motion> motions = new WeakHashMap<>();
+
+    void add(final GDGameLayer layer, final double degrees, final double speed) {
+        if (!this.motions.containsKey(layer)) { this.motions.put(layer, new Motion()); }
+        final Motion motion = this.motions.get(layer);
+        motion.vx += Math.cos(Math.toRadians(degrees)) * speed;
+        motion.vy += Math.sin(Math.toRadians(degrees)) * speed;
+    }
+
+    double speed(final GDGameLayer layer) {
+        if (!this.motions.containsKey(layer)) { return 0; }
+        final Motion motion = this.motions.get(layer);
+        return Math.hypot(motion.vx, motion.vy);
+    }
+
+    double angle(final GDGameLayer layer) {
+        if (!this.motions.containsKey(layer)) { return layer.gdObject.ForceAngle(); }
+        final Motion motion = this.motions.get(layer);
+        return (360 + Math.toDegrees(Math.atan2(motion.vy,motion.vx))) % 360;
+    }
+
+    void stop(final GDGameLayer layer) {
+        this.motions.remove(layer);
+        layer.StopForce();
+    }
+
+    void impulse(final GDGameLayer layer, final double degrees, final double speed, final long elapsed) throws Exception {
+        if (elapsed <= 0 || layer.isDestroyed()) { return; }
+        if (!this.motions.containsKey(layer)) { this.motions.put(layer,new Motion()); }
+        final Motion motion = this.motions.get(layer);
+        final double distance = speed * elapsed / 1000.0;
+        this.advance(layer, motion, Math.cos(Math.toRadians(degrees))*distance, Math.sin(Math.toRadians(degrees))*distance, elapsed);
+    }
+
+    private void advance(final GDGameLayer layer, final Motion motion, final double x, final double y, final long elapsed) {
+        motion.xFraction += x;
+        motion.yFraction += y;
+        final int dx = (int)Math.round(motion.xFraction);
+        final int dy = (int)Math.round(motion.yFraction);
+        motion.xFraction -= dx;
+        motion.yFraction -= dy;
+        layer.setPosition(layer.getXP()+dx, layer.getYP()+dy, layer.getZP());
+        layer.updateGDObject(elapsed);
+    }
+
+    public void step(final BasicArrayList layers, final long elapsed) throws Exception {
+        if (elapsed <= 0) { return; }
+        for (int i = 0; i < layers.size(); i++) {
+            final GDGameLayer layer = (GDGameLayer)layers.get(i);
+            if (!this.motions.containsKey(layer) || layer.isDestroyed()) { continue; }
+            final Motion motion = this.motions.get(layer);
+            this.advance(layer, motion, motion.vx * elapsed / 1000.0, motion.vy * elapsed / 1000.0, elapsed);
+        }
+    }
+
+    void reset() { this.motions.clear(); }
+}

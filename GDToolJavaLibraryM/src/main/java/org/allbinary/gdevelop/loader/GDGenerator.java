@@ -48,6 +48,10 @@ public class GDGenerator {
      */
     public static void main(String[] args) throws Exception {
         GDPaths.init(args);
+        if (Boolean.getBoolean("gd.scene3d.java")) {
+            new GDScene3DJavaGenerator().generate();
+            return;
+        }
         final boolean[] finished = new boolean[9];
         new GDGenerator().process(finished);
     }

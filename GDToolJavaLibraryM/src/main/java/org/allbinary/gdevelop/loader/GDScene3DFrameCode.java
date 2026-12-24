@@ -1,0 +1,368 @@
+package org.allbinary.gdevelop.loader;
+
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/** Translate scalar frame expressions to Java while generating the JOGL application. */
+final class GDScene3DFrameCode {
+    private final String source;
+    private int index;
+
+    private GDScene3DFrameCode(final String expression) { this.source=expression; }
+
+    private static String literal(final String value) { return JSONObject.quote(value); }
+
+    private static String reference(final String name) { return "this.first(" + literal(name) + ")"; }
+
+    private void space() {
+        while (this.index<this.source.length() && Character.isWhitespace(this.source.charAt(this.index))) { this.index++; }
+    }
+
+    private boolean take(final char ch) {
+        this.space();
+        if (this.index<this.source.length() && this.source.charAt(this.index)==ch) { this.index++; return true; }
+        return false;
+    }
+
+    private String parse(final int priority) {
+        String term=this.atom();
+        while (true) {
+            this.space();
+            if (this.index==this.source.length()) { break; }
+            final char symbol=this.source.charAt(this.index);
+            final int rank=symbol=='+' || symbol=='-' ? 1 : symbol=='*' || symbol=='/' ? 2 : 0;
+            if (rank<=priority) { break; }
+            this.index++;
+            term="(" + term + " " + symbol + " " + this.parse(rank) + ")";
+        }
+        return term;
+    }
+
+    private String atom() {
+        if (this.take('-')) { return "(-" + this.atom()+")"; }
+        if (this.take('(')) {
+            final String value=this.parse(0);
+            if (!this.take(')')) { throw new IllegalArgumentException(this.source); }
+            return value;
+        }
+        if (this.take('"')) {
+            final int begin=this.index;
+            final int end=this.source.indexOf('"',begin);
+            if (end<0) { throw new IllegalArgumentException(this.source); }
+            this.index=end+1;
+            return literal(this.source.substring(begin,end));
+        }
+        final int start=this.index;
+        while (this.index<this.source.length()) {
+            final char ch=this.source.charAt(this.index);
+            if (!(Character.isJavaIdentifierPart(ch) || ch=='.' || ch==':')) { break; }
+            this.index++;
+        }
+        if (start==this.index) { throw new IllegalArgumentException(this.source); }
+        final String name=this.source.substring(start,this.index);
+        if (Character.isDigit(name.charAt(0))) { return Double.toString(Double.parseDouble(name)); }
+        final int dot=name.indexOf('.');
+        if (!this.take('(')) {
+            if (dot<0) { return "this.variable("+literal(name)+")"; }
+            return reference(name.substring(0,dot))+".variables.getOrDefault("+literal(name.substring(dot+1))+",0.0)";
+        }
+        if (name.equals("SceneInstancesCount")) {
+            final int end=this.source.indexOf(')',this.index);
+            if (end<0) { throw new IllegalArgumentException(this.source); }
+            final String group=this.source.substring(this.index,end).trim();
+            this.index=end+1;
+            return "this.count("+literal(group)+")";
+        }
+        final ArrayList<String> args=new ArrayList<>();
+        if (!this.take(')')) {
+            do { args.add(this.parse(0)); } while (this.take(','));
+            if (!this.take(')')) { throw new IllegalArgumentException(this.source); }
+        }
+        switch (name) {
+            case "min": case "max": return "Math."+name+"("+String.join(",",args)+")";
+            case "lerp": return "this.lerp("+String.join(",",args)+")";
+            case "RandomFloatInRange": return "this.lerp("+args.get(0)+","+args.get(1)+",Math.random())";
+            case "SceneWindowWidth": return "this.width";
+            case "SceneWindowHeight": return "this.height";
+            case "MousePointerLock::MovementX": return "this.deltaX";
+            case "MousePointerLock::MovementY": return "this.deltaY";
+            case "clamp": return "Math.max("+args.get(1)+",Math.min("+args.get(2)+","+args.get(0)+"))";
+            case "TimeDelta": return "seconds";
+            case "TimeFromStart": return "this.timeFromStart()";
+            case "floor": return "Math.floor("+args.get(0)+")";
+            case "CursorX": return "this.cursorX";
+            case "CursorY": return "this.cursorY";
+            case "SpriteMultitouchJoystick::StickForceX": case "SpriteMultitouchJoystick::StickForceY":
+                return "this.stick("+args.get(1)+")."+(name.endsWith("X")?"dx":"dy");
+            default:
+                if (dot>=0) {
+                    final String owner=reference(name.substring(0,dot));
+                    switch (name.substring(dot+1)) {
+                        case "BoundingBoxRight": return "("+owner+".x+"+owner+".width)";
+                        case "Width": return "this.marker("+literal(name.substring(0,dot))+").width";
+                        case "Height": return "this.marker("+literal(name.substring(0,dot))+").height";
+                        case "CenterX": return "this.centerX("+literal(name.substring(0,dot))+")";
+                        case "CenterY": return "this.centerY("+literal(name.substring(0,dot))+")";
+                        case "Animation::Name": return "this.marker("+literal(name.substring(0,dot))+").animation";
+                        case "X": return "this.objectX("+literal(name.substring(0,dot))+")";
+                        case "Y": return "this.objectY("+literal(name.substring(0,dot))+")";
+                        case "Object3D::CenterZ": return "("+owner+".z + "+owner+".depth/2)";
+                        case "Object3D::Z": return owner+".z";
+                        case "Angle": return owner+".angle";
+                        case "Object3D::RotationX": return owner+".rotationX";
+                        case "Object3D::RotationY": return owner+".rotationY";
+                        case "ThirdPersonCamera::Distance": return owner+".distance";
+                        default: break;
+                    }
+                }
+                throw new IllegalArgumentException(this.source);
+        }
+    }
+
+    static String expression(final String value) {
+        final GDScene3DFrameCode parser=new GDScene3DFrameCode(value);
+        final String result=parser.parse(0);
+        if (parser.index!=value.length()) { throw new IllegalArgumentException(value); }
+        return result;
+    }
+
+    private static String comparison(final String operator) {
+        switch (operator) {
+            case "=": return " == ";
+            case "<": case ">": case "<=": case ">=": case "!=": return " "+operator+" ";
+            default: throw new IllegalArgumentException(operator);
+        }
+    }
+
+    private static String conditions(final JSONArray list, final String join) {
+        final ArrayList<String> tests=new ArrayList<>();
+        for (int i=0;i<list.length();i++) {
+            final JSONObject op=list.getJSONObject(i);
+            final JSONObject type=op.getJSONObject("type");
+            final String name=type.getString("value");
+            final JSONArray p=op.getJSONArray("parameters");
+            final String test;
+            switch (name) {
+                case "PickAllInstances": continue;
+                case "PosX":
+                    if (!"<".equals(p.getString(1))) { throw new IllegalArgumentException(op.toString()); }
+                    test="this.leftOf("+literal(p.getString(0))+","+expression(p.getString(2))+")";
+                    break;
+                case "PickedInstancesCount":
+                    test="this.pickedCount("+literal(p.getString(0))+")"+comparison(p.getString(1))+expression(p.getString(2));
+                    break;
+                case "ButtonStates::ButtonFSM::IsPressed": test="this.heldButton("+literal(p.getString(0))+")"; break;
+                case "BuiltinCommonInstructions::Once": continue;
+                case "Toolbar::Toolbar::SelectedTool":
+                    test=("!=".equals(p.getString(1))?"!":"")+"this.tool("+literal(p.getString(0))+").equals("+expression(p.getString(2))+")";
+                    break;
+                case "SceneInstancesCount": test="this.count("+literal(p.getString(1))+")"+comparison(p.getString(2))+expression(p.getString(3)); break;
+                case "NumberVariable": test="this.variable("+literal(p.getString(0))+")"+comparison(p.getString(1))+expression(p.getString(2)); break;
+                case "CompareTimer": test="this.timer("+expression(p.getString(1))+")"+comparison(p.getString(2))+expression(p.getString(3)); break;
+                case "MouseButtonFromTextReleased":
+                    test=p.getString(1).contains("Right") ? "this.releasedRight" : "this.releasedLeft";
+                    break;
+                case "MousePointerLock::isPointerLocked": test="this.pointerLocked"; break;
+                case "LayerVisible": test="this.visibleLayer("+expression(p.getString(1))+")"; break;
+                case "ButtonStates::ButtonFSM::IsClicked": test="this.clickName.equals("+literal(p.getString(0))+")"; break;
+                case "TwoChoicesDialogBoxes::TwoChoicesDialogBox::IsYesClicked":
+                case "TwoChoicesDialogBoxes::TwoChoicesDialogBox::IsNoClicked":
+                    test="this.dialogChoice("+literal(p.getString(0))+","+(name.endsWith("IsYesClicked")?0:1)+")";
+                    break;
+                case "PickNearest":
+                    test="this.nearest("+literal(p.getString(0))+","+expression(p.getString(1))+","+expression(p.getString(2))+")";
+                    break;
+                case "MouseButtonFromTextPressed":
+                    if (!"\"Left\"".equals(p.getString(1))) { throw new IllegalArgumentException(op.toString()); }
+                    test="this.pressed";
+                    break;
+                case "BuiltinCommonInstructions::Not":
+                    final JSONArray checks=op.getJSONArray("subInstructions");
+                    if (checks.length()==2 && "PosX".equals(checks.getJSONObject(0).getJSONObject("type").getString("value"))
+                            && "PosY".equals(checks.getJSONObject(1).getJSONObject("type").getString("value"))) {
+                        final JSONArray x=checks.getJSONObject(0).getJSONArray("parameters");
+                        final JSONArray y=checks.getJSONObject(1).getJSONArray("parameters");
+                        if (!x.getString(0).equals(y.getString(0)) || !x.getString(1).equals("=") || !y.getString(1).equals("=")) {
+                            throw new IllegalArgumentException("Mismatched position pick");
+                        }
+                        test="!this.occupied("+literal(x.getString(0))+","+expression(x.getString(2))+","+expression(y.getString(2))+")";
+                    } else { test="!("+conditions(checks," && ")+")"; }
+                    break;
+                case "Visible": test="this.marker("+literal(p.getString(0))+").visible"; break;
+                case "IsCursorOnObject": test="this.overButton("+literal(p.getString(0))+")"; break;
+                case "CollisionNP": test="this.overlaps("+literal(p.getString(0))+","+literal(p.getString(1))+")"; break;
+                case "BuiltinCommonInstructions::Or":
+                    test=conditions(op.getJSONArray("subInstructions")," || ");
+                    break;
+                case "KeyFromTextPressed":
+                    test="this.key("+expression(p.getString(1))+")";
+                    break;
+                case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsDirectionPushed4Way":
+                    test="this.stick("+literal(p.getString(0))+").points("+expression(p.getString(1))+")";
+                    break;
+                case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::StickForceX":
+                case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::StickForceY":
+                    test="this.stick("+literal(p.getString(0))+")."+(name.endsWith("X")?"dx":"dy")
+                            +comparison(p.getString(1))+expression(p.getString(2));
+                    break;
+                case "Scene3D::Base3DBehavior::Z":
+                    test=reference(p.getString(0))+".z"+comparison(p.getString(2))+expression(p.getString(3));
+                    break;
+                default: throw new IllegalArgumentException("Unsupported frame condition "+name);
+            }
+            tests.add((type.optBoolean("inverted",false) ? "!" : "")+"("+test+")");
+        }
+        return String.join(join,tests);
+    }
+
+    static void emit(final StringBuilder code, final JSONObject event, final GDScene3DJavaGenerator generator) {
+        final String eventType=event.getString("type");
+        if (eventType.endsWith("::Comment") || event.optBoolean("disabled",false)) { return; }
+        if (eventType.endsWith("::Group")) {
+            final JSONArray children=event.getJSONArray("events");
+            for (int i=0;i<children.length();i++) { GDScene3DFrameCode.emit(code,children.getJSONObject(i),generator); }
+            return;
+        }
+        final boolean loop=eventType.endsWith("::ForEach");
+        if (loop) {
+            final String suffix=String.valueOf(code.length());
+            code.append("        for (int i").append(suffix).append("=this.count(").append(literal(event.getString("object")))
+                    .append("); i").append(suffix).append(">0; i").append(suffix).append("--) {\n");
+        }
+        final JSONArray criteria=event.getJSONArray("conditions");
+        String tests=conditions(criteria," && ");
+        for (int c=0;c<criteria.length();c++) {
+            if (criteria.getJSONObject(c).getJSONObject("type").getString("value").endsWith("::Once")) {
+                tests="this.once("+code.length()+","+(tests.isEmpty()?"true":tests)+")";
+            }
+        }
+        if (!tests.isEmpty()) { code.append("        if (").append(tests).append(") {\n"); }
+        final JSONArray actions=event.getJSONArray("actions");
+        for (int i=0;i<actions.length();i++) {
+            final JSONObject op=actions.getJSONObject(i);
+            final String name=op.getJSONObject("type").getString("value");
+            final JSONArray p=op.getJSONArray("parameters");
+            final String owner=reference(p.getString(0));
+            final String statement;
+            switch (name) {
+                case "PlatformBehavior::SimulateRightKey": statement=owner+".wantsRight=true"; break;
+                case "PlatformBehavior::SimulateJumpKey": statement=owner+".wantsJump=true"; break;
+                case "ChangeTimeScale": statement="this.clockScale="+expression(p.getString(1)); break;
+                case "CameraShake::ShakeCamera": statement="this.shakeUntil=this.timeFromStart()+"+expression(p.getString(1)); break;
+                case "ShakeObject3D::ShakeModel3D::Shake": statement=owner+".shakeUntil=this.timeFromStart()+"+expression(p.getString(2)); break;
+                case "Wait":
+                    if (i+1>=actions.length() || !"Scene".equals(actions.getJSONObject(i+1).getJSONObject("type").getString("value"))
+                            || !"CurrentSceneName()".equals(actions.getJSONObject(i+1).getJSONArray("parameters").getString(1))) {
+                        throw new IllegalArgumentException("Expected a delayed scene restart");
+                    }
+                    statement="this.restartAfter("+expression(p.getString(0))+")";
+                    i++;
+                    break;
+                case "SetX":
+                    if (!"=".equals(p.getString(1))) { throw new IllegalArgumentException(name); }
+                    statement="this.setX("+literal(p.getString(0))+","+expression(p.getString(2))+")";
+                    break;
+                case "TiledSpriteObject::XOffset": statement="this.backgroundOffset="+expression(p.getString(2)); break;
+                case "Toolbar::Toolbar::SetSelectedTool":
+                    statement="this.tool("+literal(p.getString(0))+","+expression(p.getString(2))+")";
+                    break;
+                case "Hide": case "Show": statement="this.visible("+literal(p.getString(0))+","+name.equals("Show")+")"; break;
+                case "SetNumberVariable":
+                    final String variable=literal(p.getString(0));
+                    final String operation=p.getString(1);
+                    if (!(operation.equals("=") || operation.equals("+") || operation.equals("-"))) { throw new IllegalArgumentException(op.toString()); }
+                    statement="this.numbers.put("+variable+",(double)("+(!operation.equals("=")?"this.variable("+variable+")"+operation:"")
+                            +"("+expression(p.getString(2))+")))";
+                    break;
+                case "TextContainerCapability::TextContainerBehavior::SetValue":
+                    final String source=p.getString(3);
+                    if (source.startsWith("ToString(") && source.endsWith(")")) {
+                        statement="this.label("+literal(p.getString(0))+",\"\","+expression(source.substring(9,source.length()-1))+")";
+                        break;
+                    }
+                    final int separator=source.indexOf('+');
+                    if (separator<0) { throw new IllegalArgumentException(source); }
+                    statement="this.label("+literal(p.getString(0))+","+expression(source.substring(0,separator).trim())+","
+                            +expression(source.substring(separator+1).trim())+")";
+                    break;
+                case "ThirdPersonCamera::LookFromDistanceAtPosition": statement=orbit(p); break;
+                case "MousePointerLock::RequestPointerLock": statement="this.pointerLocked=true"; break;
+                case "MousePointerLock::ExitPointerLock": statement="this.pointerLocked=false"; break;
+                case "ResetTimer": statement="this.resetTimer("+expression(p.getString(1))+")"; break;
+                case "HexagonalGrid::SnapObjectToFlatToppedHexagonalGrid":
+                    statement="this.snapHex("+literal(p.getString(1))+","+expression(p.getString(2))+","+expression(p.getString(3))
+                            +","+expression(p.getString(4))+","+expression(p.getString(5))+")";
+                    break;
+                case "SeparateFromObjects":
+                    statement="this.separate("+literal(p.getString(0))+","+literal(p.getString(1))+")";
+                    break;
+                case "ActivateBehavior":
+                    if (!"TopDownMovement".equals(p.getString(1))) { throw new IllegalArgumentException(op.toString()); }
+                    statement=owner+".enabled="+p.getString(2).equals("yes");
+                    break;
+                case "ShowLayer": case "HideLayer":
+                    statement="this.openLayer("+expression(p.getString(1))+","+name.equals("ShowLayer")+")";
+                    break;
+                case "Delete":
+                    statement="this.deletePicked("+literal(p.getString(0))+")";
+                    break;
+                case "Create":
+                    statement="this.createObject("+literal(p.getString(1))+","+expression(p.getString(2))+","+expression(p.getString(3))+")";
+                    break;
+                case "Scene3D::Base3DBehavior::SetCenterZ":
+                    statement="this.emitterHeight("+literal(p.getString(0))+","+expression(p.getString(3))+")";
+                    break;
+                case "SetXY":
+                    if (!"=".equals(p.getString(1)) || !"=".equals(p.getString(3))) { throw new IllegalArgumentException(name); }
+                    statement="this.position("+literal(p.getString(0))+","+expression(p.getString(2))+","+expression(p.getString(4))+")";
+                    break;
+                case "SnapToGrid::SnapObjectToVirtualGrid":
+                    statement="this.marker("+literal(p.getString(1))+").snap("+expression(p.getString(2))+","
+                            +expression(p.getString(3))+","+expression(p.getString(4))+","+expression(p.getString(5))+")";
+                    break;
+                case "CreateByName":
+                    statement="this.create("+literal(p.getString(1))+","+expression(p.getString(2))+","
+                            +expression(p.getString(3))+","+expression(p.getString(4))+")";
+                    break;
+                case "PlaySound":
+                    statement="this.sound("+generator.asset(p.getString(1))+","+expression(p.getString(3))+","
+                            +(p.getString(4).startsWith("RandomWithStep(") ? GDScene3DJavaGenerator.number(p.getString(4),"") : expression(p.getString(4)))+")";
+                    break;
+                case "AddForceAL":
+                    if (!p.optString(3).isEmpty()) { throw new IllegalArgumentException("Permanent polar force"); }
+                    statement=owner+".force("+expression(p.getString(1))+","+expression(p.getString(2))+",seconds)";
+                    break;
+                case "Rotate": statement=owner+".angle += ("+expression(p.getString(1))+") * seconds"; break;
+                case "SetNumberObjectVariable":
+                    if (!"=".equals(p.getString(2))) { throw new IllegalArgumentException(name); }
+                    statement=owner+".variables.put("+literal(p.getString(1))+","+expression(p.getString(3))+")";
+                    break;
+                case "ThirdPersonCamera::ThirdPersonCamera::SetDistance":
+                case "Scene3D::Base3DBehavior::SetZ":
+                case "Scene3D::Base3DBehavior::SetRotationX":
+                case "Scene3D::Base3DBehavior::SetRotationY":
+                    if (!"=".equals(p.getString(2))) { throw new IllegalArgumentException(name); }
+                    final String property=name.endsWith("SetDistance")?"distance":name.endsWith("SetZ")?"z":name.endsWith("X")?"rotationX":"rotationY";
+                    statement=owner+"."+property+" = "+expression(p.getString(3));
+                    break;
+                default: throw new IllegalArgumentException("Unsupported frame action "+name);
+            }
+            code.append(tests.isEmpty()?"        ":"            ").append(statement).append(";\n");
+        }
+        if (event.has("events")) {
+            final JSONArray children=event.getJSONArray("events");
+            for (int i=0;i<children.length();i++) {
+                final JSONObject child=children.getJSONObject(i);
+                GDScene3DFrameCode.emit(code,child,generator);
+            }
+        }
+        if (!tests.isEmpty()) { code.append("        }\n"); }
+        if (loop) { code.append("        }\n"); }
+    }
+
+    static String orbit(final JSONArray p) {
+        return "this.orbit("+expression(p.getString(1))+","+expression(p.getString(2))+","+expression(p.getString(3))
+                +","+expression(p.getString(4))+","+expression(p.getString(5))+")";
+    }
+}

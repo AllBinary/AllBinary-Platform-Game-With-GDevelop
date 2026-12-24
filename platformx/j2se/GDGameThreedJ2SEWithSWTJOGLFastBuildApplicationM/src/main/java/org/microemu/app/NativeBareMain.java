@@ -35,6 +35,15 @@ public class NativeBareMain {
 
 
     public static void main(final String args[]) {
+        if (Boolean.getBoolean("gd.scene3d.java")) {
+            try {
+                final Class<?> project = Class.forName("org.allbinary.game.scene3d.GDScene3DProject");
+                project.getMethod("open").invoke(project.getDeclaredConstructor().newInstance());
+                return;
+            } catch (final ReflectiveOperationException failure) {
+                throw new IllegalStateException("Generate the native Scene3D project before launching", failure);
+            }
+        }
         
         if(ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN) {
             System.out.println("ByteOrder:BIG_ENDIAN");

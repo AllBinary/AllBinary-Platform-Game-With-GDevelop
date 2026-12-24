@@ -95,6 +95,57 @@ Created By: Travis Berthelot
                     <xsl:variable name="deleteObject" select="(ancestor::layouts[1]/objects[name=$deleteName] | /game/objects[name=$deleteName])[1]"/>
                     <xsl:variable name="animationDelete" select="$deleteObject and count(actions)=1 and not(events) and conditions[type/value='AnimationEnded2'] and not(conditions[not((type/value='AnimationName' or type/value='AnimationEnded2') and parameters[1]=$deleteName)])"/>
                     <xsl:choose>
+                        <xsl:when test="conditions[type/value='SourisBouton' or type/value='SourisSurObjet' or type/value='MouseButtonReleased'] and (.//actions[starts-with(type/value,'Physics2::')] or (ancestor::layouts/objects/behaviors/type='Physics2::Physics2Behavior' and conditions[type/value='MouseButtonReleased'])) and not(conditions[type/value='BuiltinCommonInstructions::Once'])">
+                    if (<xsl:for-each select="conditions">
+                        <xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>
+                        this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>].process()</xsl:for-each>) {
+                        <xsl:call-template name="actionsProcessing"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="methodCall">process()</xsl:with-param></xsl:call-template>
+                        <xsl:for-each select="events[type != 'BuiltinCommonInstructions::Comment' and not(disabled='true')]">
+                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process();
+                        </xsl:for-each>
+                    }
+                        </xsl:when>
+                        <xsl:when test="count(actions)=1 and not(events) and actions[type/value='AddForceVers' or (type/value='AddForceAL' and parameters[4]!='1')] and conditions[type/value='KeyPressed' or type/value='AnyKeyPressed']">
+                    if (<xsl:for-each select="conditions">
+                        <xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>
+                        this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>].process()</xsl:for-each>) {
+                        this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(actions[1]),2)-65536)"/>].process();
+                    }
+                        </xsl:when>
+                        <xsl:when test="conditions[type/value='KeyPressed'] and conditions[type/value='BuiltinCommonInstructions::Once'] and not(conditions[not(type/value='KeyPressed' or type/value='MouseButtonPressed' or type/value='BuiltinCommonInstructions::Once')]) and not(events) and actions and not(actions[not(type/value='Hide' or type/value='Show' or starts-with(type/value,'BBText::'))])">
+                        if (this.globals.instructions.firstMatch(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>, <xsl:for-each select="conditions[type/value!='BuiltinCommonInstructions::Once']">
+                            <xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>
+                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()</xsl:for-each>)) {
+                            <xsl:call-template name="actionsProcessing"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="methodCall">process()</xsl:with-param></xsl:call-template>
+                        }
+                        </xsl:when>
+                        <xsl:when test="count(conditions)=2 and conditions[type/value='KeyFromTextPressed' and contains(parameters[2],'VariableString(')] and conditions[type/value='BuiltinCommonInstructions::Once'] and not(events)">
+                        if (this.globals.instructions.firstMatch(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,
+                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(conditions[type/value='KeyFromTextPressed']),2)-65536)"/>].process())) {
+                            <xsl:call-template name="actionsProcessing"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="methodCall">process()</xsl:with-param></xsl:call-template>
+                        }
+                        </xsl:when>
+                        <xsl:when test="count(conditions)=1 and conditions[type/value='KeyFromTextPressed' and contains(parameters[2],'VariableString(')] and not(events)">
+                        if (this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(conditions[1]),2)-65536)"/>].process()) {
+                            <xsl:call-template name="actionsProcessing">
+                                <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                                <xsl:with-param name="methodCall" select="'process()'"/>
+                            </xsl:call-template>
+                        }
+                    </xsl:when>
+                    <xsl:when test="events and not(actions) and conditions[type/value='KeyPressed'] and not(conditions[type/value!='KeyPressed' and type/value!='SourisBouton']) and ancestor::layouts/objects/behaviors/type='PlatformBehavior::PlatformerObjectBehavior'">
+                    // Poll composed held-input events on each game tick, including negated keys.
+                    if (<xsl:for-each select="conditions">
+                        <xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>
+                        this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>].process()</xsl:for-each>) {
+                        <xsl:for-each select="events[type != 'BuiltinCommonInstructions::Comment' and not(disabled='true')]">
+                            <xsl:choose>
+                                <xsl:when test="type='BuiltinCommonInstructions::Link'">this.globals.<xsl:value-of select="target"/>GDNode.process();</xsl:when>
+                                <xsl:otherwise>this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process();</xsl:otherwise>
+                            </xsl:choose>
+                        </xsl:for-each>
+                    }
+                        </xsl:when>
                         <xsl:when test="$animationDelete or ($positionUpdate and $deleteObject)">
                     // Test every predicate against the same instance. Destruction can remove it immediately.
                     final BasicArrayList candidates = <xsl:call-template name="globals"><xsl:with-param name="name" select="$deleteName"/></xsl:call-template>.<xsl:value-of select="$deleteName"/>GDGameLayerList;
@@ -313,6 +364,14 @@ Created By: Travis Berthelot
                     //this.logUtil.putF(EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "motion", this, this.commonStrings.PROCESS);
 
                     <xsl:choose>
+                        <xsl:when test="conditions[type/value='KeyPressed'] and conditions[type/value='BuiltinCommonInstructions::Once'] and not(conditions[not(type/value='KeyPressed' or type/value='MouseButtonPressed' or type/value='BuiltinCommonInstructions::Once')]) and not(events) and actions and not(actions[not(type/value='Hide' or type/value='Show' or starts-with(type/value,'BBText::'))])">return false;</xsl:when>
+                        <xsl:when test="count(conditions)=1 and conditions[type/value='KeyFromTextPressed' and contains(parameters[2],'VariableString(')] and not(events)">
+                            return false;
+                        </xsl:when>
+                    <xsl:when test="events and not(actions) and conditions[type/value='KeyPressed'] and not(conditions[type/value!='KeyPressed' and type/value!='SourisBouton']) and ancestor::layouts/objects/behaviors/type='PlatformBehavior::PlatformerObjectBehavior'">
+                    // The game tick polls this branch once. A gesture callback only updates input state.
+                    return false;
+                        </xsl:when>
                         <xsl:when test="$animationDelete or ($positionUpdate and $deleteObject)">
                     return this.process();
                         </xsl:when>

@@ -41,6 +41,10 @@ final class GDInstructionVariables {
         if (dot > 0) {
             return this.get(this.get(owner, path.substring(0, dot)), path.substring(dot + 1));
         }
+        if (owner.getClass().isArray() && !path.isEmpty() && Character.isDigit(path.charAt(0))) {
+            final int index = Integer.parseInt(path);
+            if (index >= 0 && index < Array.getLength(owner)) { return Array.get(owner,index); }
+        }
         if (owner instanceof Map) {
             return ((Map<?, ?>) owner).get(path);
         }
@@ -89,6 +93,13 @@ final class GDInstructionVariables {
             }
             this.set(this.get(owner, name), path.substring(dot + 1), value);
             return;
+        }
+        if (owner.getClass().isArray() && Character.isDigit(path.charAt(0)) && value != this.removed) {
+            final int index = Integer.parseInt(path);
+            if (index >= 0 && index < Array.getLength(owner)) {
+                Array.set(owner,index,GDInstructionVariables.convert(owner.getClass().getComponentType(),value));
+                return;
+            }
         }
         if (owner instanceof Map) {
             final Map<String, Object> values = (Map<String, Object>) owner;

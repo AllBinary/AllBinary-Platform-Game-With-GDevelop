@@ -44,8 +44,10 @@ Created By: Travis Berthelot
                         private final String CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> = "<xsl:value-of select="translate($conditionAsString, $quote, ' ')" />";
 
                     <xsl:variable name="pressObject" select="../conditions[type/value='SourisSurObjet' or type/value='IsCursorOnObject']/parameters[1]"/>
+                    <xsl:variable name="heldObject" select="not(contains($forExtension,'found')) and count(../conditions)=2 and ancestor::layouts[1]/objects/name=$pressObject and not(../conditions[type/inverted='true'])"/>
                     <xsl:variable name="directPress" select="not(contains($forExtension,'found')) and count(../conditions)=3 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and ancestor::layouts[1]/objects/name=$pressObject"/>
-                    <xsl:if test="$directPress">
+                    <xsl:variable name="pressOnce" select="not(contains($forExtension,'found')) and count(../conditions)=2 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and ../actions[type/value='PathfindingBehavior::SetDestination']"/>
+                    <xsl:if test="$directPress or $pressOnce">
                     private long previousPress = -1;
                     </xsl:if>
                     //mouseButtonPressedConditionGDNode - action
@@ -54,6 +56,14 @@ Created By: Travis Berthelot
                     @Override
                     public boolean process() throws Exception {
                         super.processStats();
+                        <xsl:if test="$pressOnce">
+                            if (!this.globals.instructions.pointerDown("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")
+                                    || this.previousPress == this.globals.instructions.pressNumber()) { return false; }
+                            this.previousPress = this.globals.instructions.pressNumber();
+                        </xsl:if>
+                        <xsl:if test="$heldObject">
+                            if (!this.globals.instructions.pressingAny(this.globals.<xsl:value-of select="$pressObject"/>GDGameLayerList)) { return false; }
+                        </xsl:if>
                         <xsl:if test="$directPress">
                             if (this.previousPress == this.globals.instructions.pressNumber()
                                     || !this.globals.instructions.pressingAny(this.globals.<xsl:value-of select="$pressObject"/>GDGameLayerList)) { return false; }
@@ -88,6 +98,14 @@ Created By: Travis Berthelot
 
                     public boolean processMotion(final MotionGestureEvent motionGestureEvent, final MotionGestureInput lastMotionGestureInput) throws Exception {
                         super.processMotionStats(motionGestureEvent);
+                        <xsl:if test="$pressOnce">
+                            if (!this.globals.instructions.pointerDown("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")
+                                    || this.previousPress == this.globals.instructions.pressNumber()) { return false; }
+                            this.previousPress = this.globals.instructions.pressNumber();
+                        </xsl:if>
+                        <xsl:if test="$heldObject">
+                            if (!this.globals.instructions.pressingAny(this.globals.<xsl:value-of select="$pressObject"/>GDGameLayerList)) { return false; }
+                        </xsl:if>
                         <xsl:if test="$directPress">
                             if (this.previousPress == this.globals.instructions.pressNumber()
                                     || !this.globals.instructions.pressingAny(this.globals.<xsl:value-of select="$pressObject"/>GDGameLayerList)) { return false; }

@@ -502,7 +502,7 @@ Created By: Travis Berthelot
                 </xsl:if>
                 //this.validateSprites(animationInterfaceFactoryInterfaceFactory.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_IMAGE_ARRAY_NAME, <xsl:value-of select="name" />ResourceArray, <xsl:value-of select="name" />ImageArray);
                 hashTable.put(this.animationInterfaceFactoryInterfaceFactory.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_IMAGE_ARRAY_NAME, this.<xsl:value-of select="name" />ImageArray);
-                <xsl:choose><xsl:when test="$texturelessEmitter">this.<xsl:value-of select="$name"/>Rectangle = new Rectangle(pointFactory.ZERO_ZERO, 0, 0);</xsl:when><xsl:otherwise>this.<xsl:value-of select="$name" />Rectangle = new Rectangle(pointFactory.ZERO_ZERO, this.<xsl:value-of select="name" />ImageArray[0].getWidth(), this.<xsl:value-of select="name" />ImageArray[0].getHeight());</xsl:otherwise></xsl:choose>
+                <xsl:choose><xsl:when test="$texturelessEmitter">this.<xsl:value-of select="$name"/>Rectangle = new Rectangle(pointFactory.ZERO_ZERO, 0, 0);</xsl:when><xsl:otherwise>this.<xsl:value-of select="$name" />Rectangle = new Rectangle(pointFactory.ZERO_ZERO, this.<xsl:value-of select="name" />ImageArray[0].getWidth()<xsl:if test="count(animations[1]/directions)>1 and count(animations[1]/directions/sprites)>1"> / <xsl:value-of select="count(animations[1]/directions/sprites)"/></xsl:if>, this.<xsl:value-of select="name" />ImageArray[0].getHeight());</xsl:otherwise></xsl:choose>
 
             </xsl:if>
 

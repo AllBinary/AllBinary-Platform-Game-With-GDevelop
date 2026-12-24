@@ -141,7 +141,7 @@ Created By: Travis Berthelot
                         </xsl:if>
                     </xsl:for-each>
 
-                        if(<xsl:if test="$inverted = 'true'" >!</xsl:if>gameLayer2.getCollidableInferface().isCollision(gameLayer2, gameLayer)) {
+                        if(<xsl:if test="$inverted = 'true'" >!</xsl:if>GDInstruction.intersects(gameLayer2, gameLayer)) {
 
                             if(gameLayer2.isDestroyed()) {
                                this.logUtil.putF(this.CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + " Collision not allowed is already destroyed", this, this.commonStrings.PROCESS);
@@ -254,7 +254,7 @@ Created By: Travis Berthelot
                         </xsl:if>
                     </xsl:for-each>
 
-                        if(<xsl:if test="$inverted = 'true'" >!</xsl:if>gameLayer2.getCollidableInferface().isCollision(gameLayer2, gameLayer)) {
+                        if(<xsl:if test="$inverted = 'true'" >!</xsl:if>GDInstruction.intersects(gameLayer2, gameLayer)) {
 
                             if(gameLayer2.isDestroyed()) {
                                this.logUtil.putF(this.CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + " Collision not allowed is already destroyed", this, this.commonStrings.PROCESS);
@@ -327,7 +327,7 @@ Created By: Travis Berthelot
                         </xsl:if>
                         
 
-                        if(<xsl:if test="$inverted = 'true'" >!</xsl:if><xsl:value-of select="$name" />GDGameLayer<xsl:value-of select="count(//objectsGroups) + count(//objects)" />.getCollidableInferface().isCollision(<xsl:value-of select="$name" />GDGameLayer<xsl:value-of select="count(//objectsGroups) + count(//objects)" />, <xsl:value-of select="$name2" />GDGameLayer)) {
+                        if(<xsl:if test="$inverted = 'true'" >!</xsl:if>GDInstruction.intersects(<xsl:value-of select="$name" />GDGameLayer<xsl:value-of select="count(//objectsGroups) + count(//objects)" />, <xsl:value-of select="$name2" />GDGameLayer)) {
 
                             if(<xsl:value-of select="$name" />GDGameLayer<xsl:value-of select="count(//objectsGroups) + count(//objects)" />.isDestroyed()) {
                                this.logUtil.putF(this.CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + " GD Collision not allowed is already destroyed", this, this.commonStrings.PROCESS);

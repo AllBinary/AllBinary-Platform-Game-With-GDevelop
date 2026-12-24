@@ -102,6 +102,7 @@ Created By: Travis Berthelot
                 import org.allbinary.game.canvas.GDInstruction;
                 import org.allbinary.game.canvas.GDGlobals;
                 import org.allbinary.game.canvas.GDExtensionExpression;
+                import org.allbinary.game.canvas.GDExtensionObjectList;
                 import org.allbinary.game.canvas.GDGameSoftwareInfo;
                 import org.allbinary.game.canvas.GDGlobalsGDObjectsFactory;
                 import org.allbinary.game.canvas.GDGlobalsGDResources;

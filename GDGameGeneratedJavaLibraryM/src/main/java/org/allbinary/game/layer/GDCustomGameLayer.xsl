@@ -1344,8 +1344,8 @@ Created By: Travis Berthelot
             this.direction = 0;
         }
         //TWB - temp hack for path finding to work
-        final org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies Enemies = (org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies) gdObject;
         <xsl:if test="/game/variables[name='walkAnimationArray']">
+        final org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies Enemies = (org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies) gdObject;
         Enemies.direction = this.direction;
         final String animationName = gdObject.getAnimation(this.gdObject.ObjectName() + this.gameGlobals.walkAnimationArray[this.direction]);
         if(gdObject.setAnimation(animationName)) { this.resetAnimation(); }
@@ -1371,8 +1371,8 @@ Created By: Travis Berthelot
             this.direction = 1;
         }
         //TWB - temp hack for path finding to work
-        final org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies Enemies = (org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies) gdObject;
         <xsl:if test="/game/variables[name='walkAnimationArray']">
+        final org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies Enemies = (org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies) gdObject;
         Enemies.direction = this.direction;
         final String animationName = gdObject.getAnimation(this.gdObject.ObjectName() + this.gameGlobals.walkAnimationArray[this.direction]);
         if(gdObject.setAnimation(animationName)) { this.resetAnimation(); }
@@ -1383,7 +1383,7 @@ Created By: Travis Berthelot
     }
     
     public void updateAngle() {
-        final org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies Enemies = (org.allbinary.game.canvas.GD1GDObjectsFactory.Enemies) gdObject;
+        final GDObject Enemies = this.gdObject;
         final AngleFactory angleFactory = AngleFactory.getInstance();
         if (this.direction == 0) {
             Enemies.setAngle(angleFactory.LEFT.getValue(), this);

@@ -79,6 +79,9 @@ Created By: Travis Berthelot
                 import org.allbinary.game.layer.behavior.GDBehaviorUtil;
                 import org.allbinary.game.layout.GDStrings;
                 import org.allbinary.game.layout.GDNode;
+                import org.allbinary.game.GDGameCommandFactory;
+                import org.allbinary.graphics.displayable.MyCanvas;
+                import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory;
                 import org.allbinary.game.layout.GDObject;
                 import org.allbinary.game.layout.BaseGDNodeStats;
                 import org.allbinary.game.layout.GDNodeStatsFactory;

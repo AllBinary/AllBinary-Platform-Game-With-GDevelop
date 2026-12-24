@@ -6,8 +6,11 @@ import java.util.Map;
 import java.util.ArrayList;
 import org.allbinary.game.layer.AllBinaryGameLayerManager;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDRichText;
 import org.allbinary.game.layer.SoftJoystickInterface;
 import org.allbinary.game.layout.GDNode;
+import org.allbinary.game.layout.GDScreenshot;
+import org.allbinary.game.layout.GDPointer;
 import org.allbinary.game.layout.GDObject;
 import org.allbinary.input.motion.button.TouchScreenFactory;
 import org.allbinary.graphics.color.BasicColorUtil;
@@ -229,14 +232,18 @@ public final class GDInstruction extends GDInstructionOperands {
     }
 
     private double adjusted(final double original) throws Exception {
-        final double delta = this.n(3);
-        switch (this.p(2)) {
+        return this.adjusted(original,2);
+    }
+
+    private double adjusted(final double original, final int operator) throws Exception {
+        final double delta = this.n(operator+1);
+        switch (this.p(operator)) {
             case "+": return original + delta;
             case "-": return original - delta;
             case "*": return original * delta;
             case "/": return delta == 0 ? original : original / delta;
             case "=": return delta;
-            default: throw new IllegalArgumentException("Music channel operator " + this.p(2));
+            default: throw new IllegalArgumentException("Audio operator " + this.p(operator));
         }
     }
 
@@ -255,7 +262,7 @@ public final class GDInstruction extends GDInstructionOperands {
             final double volume = Math.max(0, Math.min(100, this.adjusted(music.volume + music.volumeFraction)));
             final int rounded = (int) Math.round(volume);
             if (rounded != music.volume) {
-                music.player.setVolume(rounded, rounded);
+                music.setVolume(rounded);
             }
             music.volume = rounded;
             music.volumeFraction = volume - rounded;
@@ -366,6 +373,19 @@ public final class GDInstruction extends GDInstructionOperands {
                 this.state.request(this.s(0), this.s(1), this.s(2), this.s(3), this.p(4), this.p(5), new GDNode[0]);
                 return true;
             case "UnloadFile": this.state.unloadStorage(this.s(0)); return true;
+            case "SpatialSound::SetSoundPosition":
+                this.game.positionSound((int)this.n(1),this.n(2),this.n(3),this.n(4));
+                return true;
+            case "SpatialSound::SetListenerPosition":
+                this.game.moveListener(this.n(0),this.n(1),this.n(2));
+                return true;
+            case "SetGlobalVariableAsBoolean":
+                this.variables.set(this.game,name,Boolean.parseBoolean(this.p(1)));
+                return true;
+            case "SetGlobalVolume": case "ModGlobalVolume":
+                this.game.setMasterVolume(this.adjusted(this.game.masterVolume(),1));
+                return true;
+            case "SetMusicChannelVolume":
             case "ModVolumeMusicCanal": case "ModPitchMusicChannel":
             case "ModPlayingOffsetMusicChannel": case "ModPlayingOffsetSoundChannel": return this.adjustAudioChannel();
             case "SoundChannelPlayingOffset": case "MusicChannelPlayingOffset":
@@ -380,15 +400,23 @@ public final class GDInstruction extends GDInstructionOperands {
             case "UnloadAllAudio":
                 this.game.unloadAllAudio(this.channels);
                 return true;
+            case "MusicPlaying": return this.inverted != this.game.musicPlaying((int)this.n(1));
+            case "MusicPaused": return this.inverted != this.game.musicPaused((int)this.n(1));
+            case "MusicChannelVolume":
             case "MusicCanalVolume":
                 final GDGlobals.Channel music = this.game.musicChannels.get((int) this.n(1));
                 return this.inverted != this.matches(music == null ? 0 : music.volume + music.volumeFraction, 2);
+            case "Screenshot::TakeScreenshot":
+                GDScreenshot.getInstance().save(this.s(1));
+                return true;
             case "SetWindowTitle": ABToGBUtil.getInstance().abCanvas.setTitle(this.s(1)); return true;
             case "SetAdaptGameResolutionAtRuntime":
                 this.util.setAdaptResolution("yes".equals(this.p(1)) || "oui".equals(this.p(1)) || Boolean.parseBoolean(this.p(1)),
                         this.parameters.length >= 4 ? (int) this.n(2) : 0, this.parameters.length >= 4 ? (int) this.n(3) : 0);
                 return true;
             case "SetGameResolutionResizeMode": this.util.setResizeMode(this.s(1)); return true;
+            case "HideCursor": case "CacheSouris": GDPointer.getInstance().setVisible(false); return true;
+            case "ShowCursor": case "MontreSouris": GDPointer.getInstance().setVisible(true); return true;
             case "IsMouseInsideCanvas": return this.inverted != this.util.mouseInsideCanvas();
             case "CameraBorderLeft": return this.inverted != this.matches(this.state.cameraLeft(this.s(1)), 3);
             case "CameraBorderTop": return this.inverted != this.matches(this.state.cameraTop(this.s(1)), 3);
@@ -413,8 +441,12 @@ public final class GDInstruction extends GDInstructionOperands {
                 this.state.cameraAngles.put(angleLayer, angleValue);
                 return true;
             case "SetGameResolutionSize": this.util.setResolution((int) this.n(1), (int) this.n(2)); return true;
+            case "ZoomCamera": this.state.setCameraZoom(this.s(2),this.n(1)); return true;
+            case "SetCameraCenterX": return this.moveCamera(true);
+            case "SetCameraCenterY": return this.moveCamera(false);
             case "ClampCamera": this.clampCamera(); return true;
             case "DragCameraWithPointer::DragCameraWithPointer": this.dragCamera(); return true;
+            case "PauseMusicChannel": case "ResumeMusicChannel":
             case "RePlaySoundCanal": case "PauseSoundCanal": case "FadeMusicVolume": case "FadeSoundVolume":
                 final int channel = (int) this.n(1);
                 if (channel >= 0) {
@@ -508,9 +540,19 @@ public final class GDInstruction extends GDInstructionOperands {
                 return this.inverted != this.state.held(this.s(2));
             case "KeyFromTextPressed":
             case "KeyPressed": return this.inverted != this.state.held(this.s(1));
-            case "MouseButtonPressed": return this.inverted != this.state.pointerDown();
+            case "ResetTimer": this.state.resetTimer(this.s(1)); return true;
+            case "SourisBouton":
+            case "MouseButtonPressed": return this.inverted != this.state.pointerDown(this.s(1));
+            case "AnyKeyPressed": return this.inverted != this.state.anyKeyPressed();
+            case "NbObjet": return this.inverted != this.matches(this.countInstances(name,false),1);
             case "KeyReleased": return this.inverted != this.state.justReleased(this.s(1));
-            case "MouseButtonReleased": return this.inverted != this.state.hasTouchEnded();
+            case "MouseButtonReleased": return this.inverted != this.state.pointerReleased(this.s(1));
+            case "Physics2::MouseJointTarget":
+                this.state.physics().target((int)this.n(2),this.n(3),this.n(4));
+                return true;
+            case "Physics2::Remove joint":
+                this.state.physics().remove((int)this.n(2));
+                return true;
             case "HasAnyTouchStarted": return this.inverted != this.state.touchStarted;
             case "KeyFromTextJustPressed": return this.inverted != this.state.justPressed(this.s(1));
             case "SetBooleanVariable":
@@ -639,6 +681,20 @@ public final class GDInstruction extends GDInstructionOperands {
         return this;
     }
 
+    public static boolean intersects(final GDGameLayer first, final GDGameLayer second) throws Exception {
+        if (first == second || first.isDestroyed() || second.isDestroyed()) { return false; }
+        final GDObject a = first.gdObject;
+        final GDObject b = second.gdObject;
+        if (a.width > 0 && b.width > 0 && a.height > 0 && b.height > 0 &&
+                (GDInstructionOperands.property(a,"BoundingBoxRight") < GDInstructionOperands.property(b,"BoundingBoxLeft")
+                || GDInstructionOperands.property(b,"BoundingBoxRight") < GDInstructionOperands.property(a,"BoundingBoxLeft")
+                || GDInstructionOperands.property(a,"BoundingBoxBottom") < GDInstructionOperands.property(b,"BoundingBoxTop")
+                || GDInstructionOperands.property(b,"BoundingBoxBottom") < GDInstructionOperands.property(a,"BoundingBoxTop"))) {
+            return false;
+        }
+        return first.getCollidableInferface().isCollision(first, second);
+    }
+
     private boolean colliding(final GDGameLayer[] picked) throws Exception {
         final ArrayList<GDGameLayer> candidates = new ArrayList<>();
         this.collect(this.p(1), candidates);
@@ -646,7 +702,7 @@ public final class GDInstruction extends GDInstructionOperands {
             if (first.isDestroyed()) { continue; }
             for (final GDGameLayer second : candidates) {
                 if (first == second || second.isDestroyed()) { continue; }
-                if (first.getCollidableInferface().isCollision(first, second)) {
+                if (GDInstruction.intersects(first, second)) {
                     if (this.inverted) { return false; }
                     this.pick(picked, first);
                     if (this.collisionSlot >= 0 && this.collisionSlot < picked.length) { picked[this.collisionSlot] = second; }
@@ -782,8 +838,10 @@ public final class GDInstruction extends GDInstructionOperands {
         if (this.type.equals("RaycastToPosition")) {
             return this.raycast(picked);
         }
-        final boolean action = this.type.equals("ModVarObjet") || this.type.equals("OpacityCapability::OpacityBehavior::SetValue")
-                || this.type.equals("ResetObjectTimer") || this.type.equals("SetNumberObjectVariable") || this.type.equals("Tween::AddObjectAngleTween") || this.type.equals("Tween::AddObjectPositionTween") || this.type.equals("Tween::AddObjectPositionXTween") || this.type.equals("Tween::AddObjectPositionYTween")
+        final boolean action = this.type.equals("Physics2::AddMouseJoint") || this.type.equals("Physics2::AddRevoluteJoint")
+                || this.type.equals("Physics2::SetDynamic") || this.type.equals("Physics2::ApplyForceTowardPosition")
+                || this.type.equals("ModVarObjet") || this.type.equals("OpacityCapability::OpacityBehavior::SetValue")
+                || this.type.equals("ResetObjectTimer") || this.type.equals("SetNumberObjectVariable") || this.type.equals("Tween::AddObjectOpacityTween") || this.type.equals("Tween::AddObjectAngleTween") || this.type.equals("Tween::AddObjectPositionTween") || this.type.equals("Tween::AddObjectPositionXTween") || this.type.equals("Tween::AddObjectPositionYTween")
                 || this.type.equals("SetCenter") || this.type.equals("SetCenterX") || this.type.equals("SetCenterY")
                 || this.type.equals("FlippableCapability::FlippableBehavior::FlipX") || this.type.equals("SpriteMultitouchJoystick::SpriteMultitouchJoystick::TeleportAndPress")
                 || this.type.equals("SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl") || this.type.equals("ActivateBehavior") || this.type.equals("PlatformBehavior::SimulateLeftKey")
@@ -792,13 +850,18 @@ public final class GDInstruction extends GDInstructionOperands {
                 || this.type.equals("ToggleObjectVariableAsBoolean") || this.type.equals("PushStringToObjectVariable") || this.type.equals("PushNumberToObjectVariable")
                 || this.type.equals("PlatformBehavior::SetCanJump") || this.type.equals("PlatformBehavior::SimulateControl")
                 || this.type.equals("SetX") || this.type.equals("SetY")
-                || this.type.equals("MettreXY") || this.type.equals("MettreX") || this.type.equals("MettreY")
-                || this.type.equals("Health::Health::SetHealth") || this.type.equals("AddForceAL") || this.type.equals("AddForceXY") || this.type.equals("ChangeScale") || this.type.equals("ChangePlan")
+                || this.type.equals("BBText::SetWrappingWidth") || this.type.equals("BBText::SetColor")
+                || this.type.equals("ChangeScaleWidth") || this.type.equals("SetXY") || this.type.equals("MettreXY") || this.type.equals("MettreX") || this.type.equals("MettreY")
+                || this.type.equals("Health::Health::SetHealth") || this.type.equals("AddForceVers") || this.type.equals("AddForceAL") || this.type.equals("AddForceXY") || this.type.equals("ChangeScale") || this.type.equals("ChangePlan")
                 || this.type.equals("AnimatableCapability::AnimatableBehavior::SetSpeedScale")
+                || this.type.equals("ChangeAnimationSpeedScale") || this.type.equals("PlatformBehavior::MaxSpeed") || this.type.equals("FlipX")
                 || this.type.equals("AnimatableCapability::AnimatableBehavior::SetName")
                 || this.type.startsWith("Bounce::Bounce::BounceOff")
+                || this.type.equals("PanelSpriteSlider::PanelSpriteSlider::SetValue")
                 || this.type.equals("DraggableSliderControl::DraggableSliderControl::SetValue")
-                || this.type.equals("ChangeColor") || this.type.equals("Opacity") || this.type.equals("Rotate") || this.type.equals("RotateTowardPosition") || this.type.equals("SetAngle") || this.type.equals("Arreter") || this.type.equals("ClearForces") || this.type.equals("ChangeSprite") || this.type.equals("ChangeAnimation") || this.type.equals("SetAnimationName") || this.type.equals("AnimatableCapability::AnimatableBehavior::SetIndex");
+                || this.type.equals("BitmapText::SetTint") || this.type.equals("BitmapText::BitmapTextObject::SetText")
+                || this.type.equals("ChangeColor") || this.type.equals("Opacity") || this.type.equals("Rotate") || this.type.equals("RotateTowardPosition") || this.type.equals("PathfindingBehavior::MaxSpeed") || this.type.equals("PathfindingBehavior::SetDestination")
+                || this.type.equals("DrawPathfinding::DrawPathfinding::DrawPathfinding") || this.type.equals("SetAngle") || this.type.equals("Arreter") || this.type.equals("ClearForces") || this.type.equals("ChangeSprite") || this.type.equals("ChangeAnimation") || this.type.equals("SetAnimationName") || this.type.equals("AnimatableCapability::AnimatableBehavior::SetIndex");
         final int end = this.selection.size();
         for (this.selected = 0; this.selected < end; this.selected++) {
             final GDGameLayer layer = this.selection.get(this.selected);
@@ -844,7 +907,10 @@ public final class GDInstruction extends GDInstructionOperands {
                 return layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() != 0
                         || layer.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() != 0;
             case "Plan": return this.matches(object.zOrder,1);
+            case "PathfindingBehavior::Speed": return this.matches(this.state.paths.speed(layer),2);
+            case "PathfindingBehavior::PathFound": return this.state.paths.found(layer);
             case "ScaleWidth": return this.matches(object.scaleX,1);
+            case "BBText::IsWrappingWidth": return this.matches(layer.textStyle().wrap,1);
             case "TextObject::Opacity": return this.matches(object.opacity, 1);
             case "PosX": return this.matches(object.X(), 1);
             case "PosY": return this.matches(object.Y(), 1);
@@ -884,6 +950,10 @@ public final class GDInstruction extends GDInstructionOperands {
             case "PanelSpriteButton::PanelSpriteButton::IsPressed":
             case "ButtonStates::ButtonFSM::IsPressed": return this.state.pressing(layer);
             case "FlippableCapability::FlippableBehavior::FlippedX": return object.scaleX < 0;
+            case "Physics2::Collision":
+                final ArrayList<GDGameLayer> colliders = new ArrayList<>();
+                this.collect(this.p(2),colliders);
+                return this.state.physics().touching(layer,colliders);
             case "CollisionPoint": return this.state.platforms.contains(layer, (int) this.n(1), (int) this.n(2));
             case "AnimatableCapability::AnimatableBehavior::Name":
                 return GDInstructionOperands.compare(object.getAnimationFromIndex(object.animation).compareTo(this.s(3)), this.p(2), 0);
@@ -948,11 +1018,53 @@ public final class GDInstruction extends GDInstructionOperands {
         }
     }
 
+    private double speedValue(final double current, final int operator) throws Exception {
+        final double operand = this.n(operator + 1);
+        switch (this.p(operator)) {
+            case "+": return current + operand;
+            case "-": return current - operand;
+            case "*": return current * operand;
+            case "/": return operand == 0 ? current : current / operand;
+            default: return operand;
+        }
+    }
+
     private void change(final GDGameLayer layer) throws Exception {
         switch (this.type) {
+            case "FlipX":
+                final boolean legacyFlip = "yes".equals(this.p(1)) || "oui".equals(this.p(1)) || Boolean.parseBoolean(this.p(1));
+                layer.gdObject.scaleX = Math.abs(layer.gdObject.scaleX) * (legacyFlip ? -1 : 1);
+                break;
             case "FlippableCapability::FlippableBehavior::FlipX":
                 final boolean flip = "yes".equals(this.p(2)) || "oui".equals(this.p(2)) || Boolean.parseBoolean(this.p(2));
                 layer.gdObject.scaleX = Math.abs(layer.gdObject.scaleX) * (flip ? -1 : 1);
+                break;
+            case "Physics2::AddMouseJoint":
+                final int handle = this.state.physics().mouse(layer,this.n(2),this.n(3),this.p(4).isEmpty()?500:this.n(4),
+                        this.p(5).isEmpty()?10:this.n(5),this.p(6).isEmpty()?1:this.n(6));
+                if (!this.p(7).isEmpty()) { this.variables.set(this.scene,this.p(7),handle); }
+                break;
+            case "Physics2::AddRevoluteJoint":
+                if (!this.state.physics().ready()) {
+                    this.state.afterSeconds(0,new Runnable() {
+                        @Override
+                        public void run() {
+                            try {
+                                GDInstruction.this.execute();
+                            } catch (final Exception error) {
+                                throw new IllegalStateException(error);
+                            }
+                        }
+                    });
+                    break;
+                }
+                final int joint = this.state.physics().pivot(layer,this.n(2),this.n(3),"yes".equals(this.p(4)),this.n(5),
+                        this.n(6),this.n(7),"yes".equals(this.p(8)),this.n(9),this.n(10));
+                if (!this.p(11).isEmpty()) { this.variables.set(this.scene,this.p(11),joint); }
+                break;
+            case "Physics2::SetDynamic": this.state.physics().dynamic(layer); break;
+            case "Physics2::ApplyForceTowardPosition":
+                this.state.physics().force(layer,this.n(2),this.n(3),this.n(4),this.n(5),this.n(6));
                 break;
             case "ActivateBehavior":
                 final boolean enabled = "yes".equals(this.p(2)) || "oui".equals(this.p(2)) || Boolean.parseBoolean(this.p(2));
@@ -978,6 +1090,10 @@ public final class GDInstruction extends GDInstructionOperands {
             case "PlatformBehavior::SimulateLeftKey": this.state.platforms.control(layer, "Left"); break;
             case "PlatformBehavior::SimulateRightKey": this.state.platforms.control(layer, "Right"); break;
             case "PlatformBehavior::SimulateJumpKey": this.state.platforms.control(layer, "Jump"); break;
+            case "Tween::AddObjectOpacityTween":
+                this.state.tweens.startOpacity(layer, this.s(2), this.n(3), this.s(4), this.state.sceneTime(),
+                        (long)this.n(5), "yes".equals(this.p(6)) || "oui".equals(this.p(6)) || Boolean.parseBoolean(this.p(6)));
+                break;
             case "Tween::AddObjectAngleTween":
                 this.state.tweens.startAngle(layer, this.s(2), this.n(3), this.s(4),
                         this.state.sceneTime(), (long)this.n(5), "yes".equals(this.p(6)) || "oui".equals(this.p(6)));
@@ -996,8 +1112,12 @@ public final class GDInstruction extends GDInstructionOperands {
                 layer.setPosition(x, y, layer.getZP());
                 layer.updateGDObject(0);
                 break;
+            case "PlatformBehavior::MaxSpeed":
+                this.state.platforms.setMaximumSpeed(layer, this.speedValue(this.state.platforms.maximumSpeed(layer), 2));
+                break;
+            case "ChangeAnimationSpeedScale":
             case "AnimatableCapability::AnimatableBehavior::SetSpeedScale":
-                layer.gdObject.timeScale = (float) this.n(3);
+                layer.gdObject.timeScale = (float)this.speedValue(layer.gdObject.timeScale, "ChangeAnimationSpeedScale".equals(this.type) ? 1 : 2);
                 break;
             case "ChangeSprite":
                 layer.getIndexedAnimationInterface().setFrame((int)this.n(2));
@@ -1034,6 +1154,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 break;
             case "PlatformBehavior::SetCanJump": this.state.platforms.allowJump(layer); break;
             case "PlatformBehavior::SimulateControl": this.state.platforms.control(layer, this.s(2)); break;
+            case "SetXY":
             case "MettreXY":
                 final int nextX = (int)this.n(2);
                 final int nextY = (int)this.n(4);
@@ -1076,6 +1197,14 @@ public final class GDInstruction extends GDInstructionOperands {
             case "Bounce::Bounce::BounceOff": case "Bounce::Bounce::BounceOffHorizontally": case "Bounce::Bounce::BounceOffVertically":
                 this.bounce(layer);
                 break;
+            case "BBText::SetWrappingWidth":
+                layer.textStyle().wrap = Math.max(0,(int)this.adjusted(layer.textStyle().wrap,1));
+                break;
+            case "BBText::SetColor": layer.textStyle().color = GDRichText.rgb(this.s(1)); break;
+            case "ChangeScaleWidth":
+                layer.gdObject.scaleX = (float)Math.max(0,this.adjusted(layer.gdObject.scaleX,1));
+                layer.updateSize();
+                break;
             case "ChangeScale":
                 final float scaleValue = (float)this.n(2);
                 layer.gdObject.scaleX = scaleValue;
@@ -1092,8 +1221,24 @@ public final class GDInstruction extends GDInstructionOperands {
                 final Object[] healthArgs = {"", layer, this.p(1), this.n(2)};
                 this.behaviorExpressions.get(this.type).processExtensionParams(healthArgs, new int[4], new long[4], new float[4]);
                 break;
+            case "AddForceVers":
+                final ArrayList<GDGameLayer> destinations = new ArrayList<>();
+                this.collect(this.p(1), destinations);
+                if (destinations.isEmpty()) { break; }
+                final GDObject target = destinations.get(0).gdObject;
+                final double heading = Math.toDegrees(Math.atan2(target.CenterY()-layer.gdObject.CenterY(),target.CenterX()-layer.gdObject.CenterX()));
+                if (this.n(3) == 0) {
+                    this.state.eventForces.impulse(layer,heading,this.n(2),this.util.globalsGameTickTimeDelayHelper.timeDelta);
+                } else {
+                    layer.AddForceUsingPolarCoordinates(heading,this.n(2),this.n(3));
+                }
+                break;
             case "AddForceAL":
-                layer.AddForceUsingPolarCoordinates(this.p(1).contains("RandomFloatInRange(") ? this.n(1) : layer.linearVelocityAngle(),this.n(2),this.n(3));
+                if (this.n(3) == 0 && !this.p(1).contains("LinearVelocityAngle(")) {
+                    this.state.eventForces.impulse(layer,this.n(1),this.n(2),this.util.globalsGameTickTimeDelayHelper.timeDelta);
+                } else {
+                    layer.AddForceUsingPolarCoordinates(this.p(1).contains("RandomFloatInRange(") ? this.n(1) : layer.linearVelocityAngle(),this.n(2),this.n(3));
+                }
                 break;
             case "AddForceXY":
                 final double forceX = this.n(1);
@@ -1106,6 +1251,15 @@ public final class GDInstruction extends GDInstructionOperands {
                 }
                 break;
             case "ResetObjectTimer": this.state.resetObjectTimer(layer, this.s(1)); break;
+            case "DrawPathfinding::DrawPathfinding::DrawPathfinding":
+                layer.pathOverlay = this.state.paths;
+                break;
+            case "PathfindingBehavior::MaxSpeed":
+                this.state.paths.setSpeedLimit(layer,this.adjusted(this.state.paths.limit(layer),2));
+                break;
+            case "PathfindingBehavior::SetDestination":
+                this.state.paths.destination(layer,(int)this.n(3),(int)this.n(4));
+                break;
             case "RotateTowardPosition":
                 final double dx = this.n(1) - layer.gdObject.X() - layer.gdObject.width * 0.5;
                 final double dy = this.n(2) - layer.gdObject.Y() - layer.gdObject.height * 0.5;
@@ -1118,8 +1272,17 @@ public final class GDInstruction extends GDInstructionOperands {
                     layer.gdObject.setAngle((short)Math.round(angle), layer);
                 }
                 break;
+            case "PanelSpriteSlider::PanelSpriteSlider::SetValue":
+                this.state.panelControls.set(layer, this.n(2));
+                break;
             case "DraggableSliderControl::DraggableSliderControl::SetValue":
                 this.state.sliderValues.put(layer,this.n(2));
+                break;
+            case "BitmapText::SetTint":
+                layer.bitmapText.setTint(GDInstruction.tintColor(this.s(1)));
+                break;
+            case "BitmapText::BitmapTextObject::SetText":
+                layer.bitmapText.setText(("+".equals(this.p(1)) ? layer.bitmapText.text() : "") + this.s(2));
                 break;
             case "ChangeColor":
                 layer.gdObject.basicColor = this.util.createTint(GDInstruction.tintColor(this.s(1)));
@@ -1219,8 +1382,8 @@ public final class GDInstruction extends GDInstructionOperands {
 
     @Override
     double expressionProperty(final GDObject object, final String name) {
-        // AllBinary stores camera-relative layer positions. Clamp limits must be scene coordinates.
-        if ("ClampCamera".equals(this.type)) {
+        // Camera limits and targets are scene coordinates. Layers store display positions.
+        if ("ClampCamera".equals(this.type) || "SetCameraCenterX".equals(this.type) || "SetCameraCenterY".equals(this.type)) {
             if ("X".equals(name)) { return object.X() + this.state.cameraLeft(object.gdLayerName); }
             if ("Y".equals(name)) { return object.Y() + this.state.cameraTop(object.gdLayerName); }
         }

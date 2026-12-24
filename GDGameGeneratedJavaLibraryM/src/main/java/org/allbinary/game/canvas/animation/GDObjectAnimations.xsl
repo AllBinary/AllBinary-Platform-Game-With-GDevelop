@@ -75,7 +75,8 @@ Created By: Travis Berthelot
                     <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getHeight(),
                     angleIncrement
                     </xsl:if>
-                    <xsl:for-each select="directions" >,
+                    <!-- One timing factory per packed animation strip. -->
+                    <xsl:for-each select="directions[1]" >,
                     new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="round(timeBetweenFrames * 1000)" />)
                     </xsl:for-each>
                     )

@@ -131,6 +131,11 @@ Created By: Travis Berthelot
             </xsl:for-each>
             <xsl:for-each select="actions">
                 <xsl:choose>
+                    <xsl:when test="type/value='Scene' and /game/layouts/name=translate(current()/parameters[2],'&quot;','')">
+                        <xsl:variable name="target" select="translate(parameters[2], '&quot;', '')"/>
+                        ((MyCanvas)ABToGBUtil.getInstance().abCanvas).getCustomCommandListener().commandAction(
+                            GDGameCommandFactory.getInstance().<xsl:value-of select="translate($target,'abcdefghijklmnopqrstuvwxyz ','ABCDEFGHIJKLMNOPQRSTUVWXYZ_')"/>_GD_LAYOUT,
+                            ProgressCanvasFactory.getInstance()</xsl:when>
                     <xsl:when test="type/value = 'SetReturnNumber'">frame.setResult(</xsl:when>
                     <xsl:when test="type/value = 'ModVarScene'">frame.assign(</xsl:when>
                     <xsl:otherwise>frame.action(<xsl:call-template name="instructionParameters"/></xsl:otherwise>
@@ -150,7 +155,7 @@ Created By: Travis Berthelot
         <xsl:variable name="arrayInstruction" select=".//actions[type/value='CopyVariableToArgument' or type/value='CopyVariableToArgument2' or type/value='SceneVariableRemoveAt' or type/value='GlobalVariablePushString' or type/value='GlobalVariableRemoveAt' or type/value='PushStringToObjectVariable'] or .//conditions[type/value='SceneVariableChildCount']"/>
         <xsl:variable name="argumentBoolean" select=".//conditions[type/value='CompareArgumentAsString'] and not(.//actions[not(type/value='SetObjectVariableAsBoolean')])"/>
         <xsl:variable name="layerArguments" select="parameters[type='layer'] and .//actions[type/value='SetCameraX' or type/value='SetCameraY']"/>
-        <xsl:if test="not(.//actions[type/value='Wait']) and ($arrayInstruction or $argumentBoolean or $layerArguments or .//actions/parameters[contains(., 'GetArgumentAsString(')] or ../eventsFunctions[.//events[type='BuiltinCommonInstructions::ForEachChildVariable']] or ../sceneVariables[name='Layers' and type='structure'] or .//conditions[parameters[contains(., 'ArrayTools::this.gdUtil.IndexOf(')]] or ../sceneVariables[type='structure' and name='Inventories'] or .//actions[type/value = 'SetReturnString'] or ../eventsBasedBehaviors or ../eventsFunctions[.//events[type = 'BuiltinCommonInstructions::ForEach' or type = 'BuiltinCommonInstructions::While']] or ../self::eventsBasedBehaviors or ../self::eventsBasedObjects[eventsFunctions/functionType = 'ActionWithOperator' or eventsFunctions//conditions[contains(type/value,'::SwitchFSM::')]] or
+        <xsl:if test="not(.//actions[type/value='Wait']) and ((count(parameters)=1 and parameters[type='objectList' and supplementaryInformation='TextObject::Text'] and .//actions[type/value='TextObject::String']) or $arrayInstruction or $argumentBoolean or $layerArguments or .//actions/parameters[contains(., 'GetArgumentAsString(')] or ../eventsFunctions[.//events[type='BuiltinCommonInstructions::ForEachChildVariable']] or ../sceneVariables[name='Layers' and type='structure'] or .//conditions[parameters[contains(., 'ArrayTools::this.gdUtil.IndexOf(')]] or ../sceneVariables[type='structure' and name='Inventories'] or .//actions[type/value = 'SetReturnString'] or ../eventsBasedBehaviors or ../eventsFunctions[.//events[type = 'BuiltinCommonInstructions::ForEach' or type = 'BuiltinCommonInstructions::While']] or ../self::eventsBasedBehaviors or ../self::eventsBasedObjects[eventsFunctions/functionType = 'ActionWithOperator' or eventsFunctions//conditions[contains(type/value,'::SwitchFSM::')]] or
             (.//actions[type/value = 'SetReturnNumber'] and
             not(.//actions[not(type/value = 'SetReturnNumber' or type/value = 'ModVarScene')]) and
             not(.//conditions[not(type/value = 'Width' or type/value = 'Height' or type/value = 'Angle' or type/value = 'VarScene')]) and

@@ -1,0 +1,234 @@
+package org.allbinary.game.canvas;
+
+import javax.microedition.lcdui.Graphics;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.PriorityQueue;
+import java.util.WeakHashMap;
+import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layout.GDObject;
+import org.allbinary.util.BasicArrayList;
+
+/** Cell paths with rectangular obstacle costs, in layer coordinates. */
+public final class GDPathMotion {
+    private static final class Obstacle {
+        final BasicArrayList objects;
+        final double cost;
+        Obstacle(final BasicArrayList objects, final double cost) {
+            this.objects = objects;
+            this.cost = cost;
+        }
+    }
+
+    private static final class Node implements Comparable<Node> {
+        final int id;
+        final double score;
+        Node(final int id, final double score) {
+            this.id = id;
+            this.score = score;
+        }
+        @Override
+        public int compareTo(final Node other) { return Double.compare(this.score,other.score); }
+    }
+
+    private static final class Route {
+        final ArrayList<int[]> points = new ArrayList<>();
+        double x;
+        double y;
+        double speed;
+        double angle;
+        int targetX;
+        int targetY;
+        int next;
+        boolean pending = true;
+        Route(final GDObject object, final int x, final int y) {
+            this.x = object.X();
+            this.y = object.Y();
+            this.angle = object.Angle();
+            this.targetX = x;
+            this.targetY = y;
+        }
+    }
+
+    public double speed(final GDGameLayer layer) {
+        final Route route = this.routes.get(layer);
+        return route == null ? 0.0 : route.speed;
+    }
+
+    public boolean found(final GDGameLayer layer) {
+        final Route route = this.routes.get(layer);
+        return route != null && !route.pending && !route.points.isEmpty();
+    }
+
+    public void paint(final GDGameLayer layer, final Graphics graphics, final int x, final int y) {
+        final Route route = this.routes.get(layer);
+        if (route == null || route.pending) { return; }
+        final int previous = graphics.getColor();
+        graphics.setColor(0x4a4a4a);
+        int startX = x+layer.gdObject.width/2;
+        int startY = y+layer.gdObject.height/2;
+        for (int index=route.next;index<route.points.size();index++) {
+            final int[] node = route.points.get(index);
+            final int nextX = x+node[0]-layer.gdObject.X()+layer.gdObject.width/2;
+            final int nextY = y+node[1]-layer.gdObject.Y()+layer.gdObject.height/2;
+            graphics.drawLine(startX,startY,nextX,nextY);
+            graphics.drawLine(startX,startY+1,nextX,nextY+1);
+            startX = nextX;
+            startY = nextY;
+        }
+        graphics.setColor(previous);
+    }
+
+    public static final GDPathMotion EMPTY = new GDPathMotion();
+    private final ArrayList<Obstacle> obstacles = new ArrayList<>();
+    private final WeakHashMap<GDGameLayer,Double> speedLimits = new WeakHashMap<>();
+
+    public double limit(final GDGameLayer layer) { return this.speedLimits.getOrDefault(layer,0.0); }
+    public void setSpeedLimit(final GDGameLayer layer, final double limit) { this.speedLimits.put(layer,Math.max(0,limit)); }
+
+    private final WeakHashMap<GDGameLayer,int[]> grids = new WeakHashMap<>();
+    private final WeakHashMap<GDGameLayer,Route> routes = new WeakHashMap<>();
+
+    public void clear() {
+        this.obstacles.clear();
+        this.speedLimits.clear();
+        this.grids.clear();
+        this.routes.clear();
+    }
+
+    public void beginFrame() { this.obstacles.clear(); }
+
+    public void obstacles(final BasicArrayList objects, final boolean blocked, final double cost) {
+        this.obstacles.add(new Obstacle(objects,blocked ? -1 : Math.max(1,cost)));
+    }
+
+    public void destination(final GDGameLayer layer, final int x, final int y) throws Exception {
+        final Route previous = this.routes.get(layer);
+        if (previous != null && previous.targetX == x && previous.targetY == y) { return; }
+        final Route route = new Route(layer.gdObject,x,y);
+        this.routes.put(layer,route);
+        final int[] grid = this.grids.get(layer);
+        if (grid != null) {
+            this.plan(route,layer.gdObject,grid[0],grid[1],grid[2]!=0,grid[3],grid[4],grid[5]);
+        }
+    }
+
+    private double cost(final int x, final int y, final int borderX, final int borderY) throws Exception {
+        double rate = 1;
+        for (final Obstacle set : this.obstacles) {
+            for (int i=0;i<set.objects.size();i++) {
+                final GDGameLayer obstacle = (GDGameLayer)set.objects.get(i);
+                if (obstacle.isDestroyed()) { continue; }
+                final GDObject obj = obstacle.gdObject;
+                if (x >= obj.X()-borderX && x < obj.X()+obj.width+borderX && y >= obj.Y()-borderY && y < obj.Y()+obj.height+borderY) {
+                    if (set.cost < 0) { return -1; }
+                    rate = Math.max(rate,set.cost);
+                }
+            }
+        }
+        return rate;
+    }
+
+    private void plan(final Route route, final GDObject obj, final int width, final int height, final boolean diagonal,
+            final int border, final int offsetX, final int offsetY) throws Exception {
+        route.pending = false;
+        final int halfWidth = obj.width/2;
+        final int halfHeight = obj.height/2;
+        final int borderX = halfWidth+border;
+        final int borderY = halfHeight+border;
+        final int sx = Math.floorDiv(obj.CenterX()-offsetX,width);
+        final int sy = Math.floorDiv(obj.CenterY()-offsetY,height);
+        final int tx = Math.floorDiv(route.targetX+halfWidth-offsetX,width);
+        final int ty = Math.floorDiv(route.targetY+halfHeight-offsetY,height);
+        final int left = Math.min(sx,tx)-32;
+        final int top = Math.min(sy,ty)-32;
+        final int cols = Math.abs(tx-sx)+65;
+        final int rows = Math.abs(ty-sy)+65;
+        if (cols<1 || rows<1 || (long)cols*rows>1000000) { return; }
+        final int size = cols*rows;
+        final int start = (sy-top)*cols + sx-left;
+        final int end = (ty-top)*cols + tx-left;
+        final double[] distances = new double[size];
+        final int[] parent = new int[size];
+        final boolean[] visited = new boolean[size];
+        final PriorityQueue<Node> queue = new PriorityQueue<>();
+        queue.add(new Node(start,0));
+        while (!queue.isEmpty()) {
+            final int id = queue.remove().id;
+            if (visited[id]) { continue; }
+            visited[id] = true;
+            if (id == end) { break; }
+            final int x = id%cols;
+            final int y = id/cols;
+            for (int dy=-1;dy<=1;dy++) {
+                for (int dx=-1;dx<=1;dx++) {
+                    if ((!diagonal && dx*dy != 0) || x+dx<0 || x+dx>=cols || y+dy<0 || y+dy>=rows) { continue; }
+                    final int next = id+dx+dy*cols;
+                    if (visited[next]) { continue; }
+                    final int px = offsetX+(x+dx+left)*width+width/2;
+                    final int py = offsetY+(y+dy+top)*height+height/2;
+                    final double cost = this.cost(px,py,borderX,borderY);
+                    if (cost<0 || (dx*dy!=0 && (this.cost(px-dx*width,py,borderX,borderY)<0 || this.cost(px,py-dy*height,borderX,borderY)<0))) { continue; }
+                    final double d = distances[id]+Math.hypot(dx*width,dy*height)*cost;
+                    if (distances[next]!=0 && distances[next]<=d) { continue; }
+                    distances[next] = d;
+                    parent[next] = id;
+                    queue.add(new Node(next,d+Math.hypot((tx-x-dx-left)*width,(ty-y-dy-top)*height)));
+                }
+            }
+        }
+        if (!visited[end]) { return; }
+        route.points.add(new int[]{route.targetX,route.targetY});
+        if (end != start) {
+            for (int v=parent[end];v!=start;v=parent[v]) {
+                route.points.add(new int[]{offsetX+(v%cols+left)*width+width/2-halfWidth,
+                        offsetY+(v/cols+top)*height+height/2-halfHeight});
+            }
+        }
+        Collections.reverse(route.points);
+    }
+
+    public void step(final GDGameLayer layer, final long milliseconds, final int cellWidth, final int cellHeight, final boolean diagonal,
+            final double speed, final double acceleration, final boolean rotate, final double rotationSpeed, final double offset,
+            final int border, final int offsetX, final int offsetY) throws Exception {
+        final Route route = this.routes.get(layer);
+        if (!this.grids.containsKey(layer)) {
+            this.grids.put(layer,new int[]{Math.max(1,cellWidth),Math.max(1,cellHeight),diagonal ? 1 : 0,border,offsetX,offsetY});
+        }
+        if (route == null || milliseconds<=0) { return; }
+        final GDObject obj = layer.gdObject;
+        if (route.pending) { this.plan(route,obj,Math.max(1,cellWidth),Math.max(1,cellHeight),diagonal,border,offsetX,offsetY); }
+        final double seconds = milliseconds*0.001;
+        final double limitSpeed = this.speedLimits.getOrDefault(layer,speed);
+        route.speed = acceleration>0 ? Math.min(limitSpeed,route.speed+acceleration*seconds) : limitSpeed;
+        double remaining = route.speed*seconds;
+        while (route.next<route.points.size() && remaining>0) {
+            final int[] point = route.points.get(route.next);
+            final double dx = point[0]-route.x;
+            final double dy = point[1]-route.y;
+            final double distance = Math.hypot(dx,dy);
+            if (rotate && distance>0) {
+                final double turn = Math.IEEEremainder(Math.toDegrees(Math.atan2(dy,dx))+offset-route.angle,360);
+                final double limit = rotationSpeed*seconds;
+                route.angle += Math.max(-limit,Math.min(turn,limit));
+                obj.setAngle((short)Math.round(route.angle),layer);
+            }
+            if (distance<=remaining) {
+                route.x = point[0];
+                route.y = point[1];
+                remaining -= distance;
+                route.next++;
+            } else {
+                route.x += dx*remaining/distance;
+                route.y += dy*remaining/distance;
+                break;
+            }
+        }
+        if (!route.points.isEmpty()) {
+            obj.setX((int)Math.round(route.x));
+            obj.setY((int)Math.round(route.y));
+            layer.updatePosition();
+        }
+        if (route.next>=route.points.size()) { this.routes.remove(layer); }
+    }
+}

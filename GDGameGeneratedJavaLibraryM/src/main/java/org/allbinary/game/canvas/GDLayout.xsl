@@ -42,6 +42,7 @@ Created By: Travis Berthelot
     <xsl:import href="../GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDEventProcess.xsl" />
     <xsl:import href="../GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/PaintDebugButtons.xsl" />
     
+    <xsl:import href="../GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDPhysicsBindings.xsl"/>
     <xsl:output method="html" indent="yes" />
 
     <xsl:template name="resetRectForPrimitiveDrawingDrawer" >
@@ -361,7 +362,12 @@ Created By: Travis Berthelot
 
                         try {
 
-                        this.gdUtil.globalsGameTickTimeDelayHelper.loop();
+                        // During display initialization the first tick may still have the zero timestamp.
+                        if (this.gdUtil.globalsGameTickTimeDelayHelper.lastStartTime <xsl:text disable-output-escaping="yes">&gt;</xsl:text> 0L) {
+                            this.gdUtil.globalsGameTickTimeDelayHelper.loop();
+                        } else {
+                            this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta = 0L;
+                        }
                         this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta = this.globals.instructions.beginFrame(
                                 this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
 
@@ -390,13 +396,29 @@ Created By: Travis Berthelot
                     //PrimitiveDrawing::Drawer - clearBetweenFrames - END
 
                         this.globals.activate();
+                        <xsl:call-template name="physicsBindings"/>
                         this.globals.instructions.update(this.globals);
+                    // Publish motion to the event sheet before post-event cleanup.
+                    <xsl:for-each select="objects[behaviors/type='AdvancedProjectile::AdvancedProjectile']">
+                        this.globals.instructions.eventForces.step(this.globals.<xsl:value-of select="name"/>GDGameLayerList, this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
+                    </xsl:for-each>
                         <xsl:for-each select="objects/behaviors">
                             <xsl:variable name="behavior" select="."/>
                             <xsl:variable name="extensionName" select="substring-before(type, '::')"/>
                             <xsl:variable name="behaviorName" select="substring-after(type, '::')"/>
                             <xsl:variable name="definition" select="/game/eventsFunctionsExtensions[name=$extensionName]/eventsBasedBehaviors[name=$behaviorName]"/>
-                            <xsl:if test="$definition/eventsFunctions/parameters/type = 'objectEffectName' and $definition/eventsFunctions/name='doStepPreEvents'">
+                            <xsl:if test="type='FireBullet::FireBullet' and $definition/eventsFunctions/name='onCreated'">
+                        ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__onCreatedGDNode)
+                                .initializeBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
+                                <xsl:for-each select="$definition/propertyDescriptors">
+                                    <xsl:variable name="property" select="name"/>
+                                    <xsl:if test="$behavior/*[name()=$property]">
+                                        {"<xsl:value-of select="name"/>", "<xsl:value-of select="type"/>", "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$behavior/*[name()=$property]"/></xsl:call-template>"},
+                                    </xsl:if>
+                                </xsl:for-each>
+                                });
+                            </xsl:if>
+                            <xsl:if test="($definition/eventsFunctions/parameters/type = 'objectEffectName' or type='FireBullet::FireBullet') and $definition/eventsFunctions/name='doStepPreEvents'">
                         ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__doStepPreEventsGDNode)
                                 .stepBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
                                 <xsl:for-each select="$definition/propertyDescriptors">
@@ -409,6 +431,13 @@ Created By: Travis Berthelot
                             </xsl:if>
                         </xsl:for-each>
                         this.processMotionEvents();
+                        <xsl:for-each select="objects[type='PanelSpriteSlider::PanelSpriteSlider']">
+                        this.globals.instructions.panelControls.update(this.globals.instructions, this.globals.<xsl:value-of select="name"/>GDGameLayerList,
+                            <xsl:choose><xsl:when test="content/MinValue"><xsl:value-of select="content/MinValue"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="content/MaxValue"><xsl:value-of select="content/MaxValue"/></xsl:when><xsl:otherwise>100</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="content/StepSize"><xsl:value-of select="content/StepSize"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="content/InitialValue"><xsl:value-of select="content/InitialValue"/></xsl:when><xsl:otherwise>50</xsl:otherwise></xsl:choose>);
+                        </xsl:for-each>
 
                         this.gdNodes.process();
 
@@ -421,13 +450,16 @@ Created By: Travis Berthelot
                         </xsl:with-param>
                     </xsl:call-template>
                     //eventsProcess - END
+                    <xsl:if test="objects/behaviors[type='Physics2::Physics2Behavior'] or /game/objects/behaviors[type='Physics2::Physics2Behavior']">
+                        this.globals.instructions.physics().step(this.globals.instructions, this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
+                    </xsl:if>
                     <xsl:for-each select="objects/behaviors">
                         <xsl:variable name="behavior" select="."/>
                         <xsl:variable name="extensionName" select="substring-before(type, '::')"/>
                         <xsl:variable name="behaviorName" select="substring-after(type, '::')"/>
                         <xsl:variable name="definition" select="/game/eventsFunctionsExtensions[name=$extensionName]/eventsBasedBehaviors[name=$behaviorName]"/>
                         <xsl:variable name="post" select="$definition/eventsFunctions[name='doStepPostEvents']"/>
-                        <xsl:if test="$post//actions and not($post//actions[type/value!='SetStringVariable']) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
+                        <xsl:if test="$post//actions and (type='AdvancedProjectile::AdvancedProjectile' or not($post//actions[type/value!='SetStringVariable'])) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
                         ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__doStepPostEventsGDNode)
                             .stepBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
                             <xsl:for-each select="$definition/propertyDescriptors">
@@ -439,6 +471,13 @@ Created By: Travis Berthelot
                             });
                         </xsl:if>
                     </xsl:for-each>
+                        <xsl:if test="objects/behaviors/type='PathfindingBehavior::PathfindingBehavior' or /game/objects/behaviors/type='PathfindingBehavior::PathfindingBehavior'">
+                        this.globals.instructions.paths.beginFrame();
+                        <xsl:for-each select="objects/behaviors[type='PathfindingBehavior::PathfindingObstacleBehavior'] | /game/objects/behaviors[type='PathfindingBehavior::PathfindingObstacleBehavior']">
+                        this.globals.instructions.paths.obstacles(this.<xsl:choose><xsl:when test="../../self::game">gameGlobals</xsl:when><xsl:otherwise>globals</xsl:otherwise></xsl:choose>.<xsl:value-of select="../name"/>GDGameLayerList,
+                            <xsl:value-of select="not(impassable='false')"/>, <xsl:choose><xsl:when test="cost"><xsl:value-of select="cost"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>);
+                        </xsl:for-each>
+                        </xsl:if>
                     <xsl:if test="objects/behaviors[type = 'PlatformBehavior::PlatformerObjectBehavior']">
                         this.globals.instructions.platforms.beginFrame();
                         <xsl:for-each select="/game/objects[behaviors/type = 'PlatformBehavior::PlatformBehavior']">
@@ -494,8 +533,32 @@ Created By: Travis Berthelot
                                final long layerDelta = this.globals.instructions.layerDelta(gameLayer.gdObject.gdLayerName,
                                        this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
                                if (layerDelta != 0 || (this.globals.instructions.timeScale == 1 <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> this.globals.instructions.layerTimeScale.isEmpty())) {
+                                   <xsl:if test="/game//actions/type/value='ZoomCamera'">
+                                   gameLayer.viewZoom = this.globals.instructions.cameraZoom(gameLayer.gdObject.gdLayerName);
+                                   </xsl:if>
+                                   <xsl:for-each select="gdBitmap">
+                                   gameLayer.initBitmapText("<xsl:value-of select="atlas"/>","<xsl:value-of select="metrics"/>",
+                                           <xsl:value-of select="scale"/>,<xsl:value-of select="wrap"/>,<xsl:value-of select="tint"/>,"<xsl:value-of select="initial"/>");
+                                   </xsl:for-each>
                                    gameLayer.process(layerDelta);
+                                   <xsl:for-each select="behaviors[type='PathfindingBehavior::PathfindingBehavior']">
+                                   this.globals.instructions.paths.step(gameLayer,layerDelta,
+                                       <xsl:choose><xsl:when test="cellWidth"><xsl:value-of select="cellWidth"/></xsl:when><xsl:otherwise>20</xsl:otherwise></xsl:choose>,
+                                       <xsl:choose><xsl:when test="cellHeight"><xsl:value-of select="cellHeight"/></xsl:when><xsl:otherwise>20</xsl:otherwise></xsl:choose>,
+                                       <xsl:choose><xsl:when test="allowDiagonals"><xsl:value-of select="allowDiagonals"/></xsl:when><xsl:otherwise>true</xsl:otherwise></xsl:choose>,
+                                       <xsl:choose><xsl:when test="maxSpeed"><xsl:value-of select="maxSpeed"/></xsl:when><xsl:otherwise>200</xsl:otherwise></xsl:choose>,
+                                       <xsl:choose><xsl:when test="acceleration"><xsl:value-of select="acceleration"/></xsl:when><xsl:otherwise>400</xsl:otherwise></xsl:choose>,
+                                       <xsl:choose><xsl:when test="rotateObject"><xsl:value-of select="rotateObject"/></xsl:when><xsl:otherwise>true</xsl:otherwise></xsl:choose>,
+                                       <xsl:choose><xsl:when test="angularMaxSpeed"><xsl:value-of select="angularMaxSpeed"/></xsl:when><xsl:otherwise>180</xsl:otherwise></xsl:choose>,
+                                       <xsl:choose><xsl:when test="angleOffset"><xsl:value-of select="angleOffset"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                                       <xsl:choose><xsl:when test="extraBorder"><xsl:value-of select="extraBorder"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                                       <xsl:choose><xsl:when test="gridOffsetX"><xsl:value-of select="gridOffsetX"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                                       <xsl:choose><xsl:when test="gridOffsetY"><xsl:value-of select="gridOffsetY"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>);
+                                   </xsl:for-each>
                                    <xsl:for-each select="behaviors[type = 'PlatformBehavior::PlatformerObjectBehavior']">
+                                   <xsl:if test="not(ignoreDefaultControls='true')">
+                                   this.globals.instructions.platforms.defaultControls(gameLayer, this.globals.instructions);
+                                   </xsl:if>
                                    this.globals.instructions.platforms.step(gameLayer, layerDelta,
                 <xsl:choose><xsl:when test="gravity"><xsl:value-of select="gravity"/></xsl:when><xsl:otherwise>1000</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
                 <xsl:choose><xsl:when test="maxFallingSpeed"><xsl:value-of select="maxFallingSpeed"/></xsl:when><xsl:otherwise>700</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
@@ -514,7 +577,8 @@ Created By: Travis Berthelot
                         } catch(Exception e) {
                             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
                         } finally {
-                            this.gdUtil.globalsGameTickTimeDelayHelper.lastStartTime = this.gameTickTimeDelayHelper.startTime;
+                            this.gdUtil.globalsGameTickTimeDelayHelper.lastStartTime = this.gameTickTimeDelayHelper.startTime <xsl:text disable-output-escaping="yes">&gt;</xsl:text> 0L
+                                    ? this.gameTickTimeDelayHelper.startTime : System.currentTimeMillis();
                             this.globals.instructions.finishFrame();
                         }
                         

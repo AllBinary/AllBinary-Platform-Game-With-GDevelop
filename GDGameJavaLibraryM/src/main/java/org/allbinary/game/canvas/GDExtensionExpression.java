@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDRichText;
 import org.allbinary.game.layer.GDPrimitiveDrawing;
 import org.allbinary.graphics.color.BasicColorFactory;
 import org.allbinary.game.layout.GDNode;
@@ -56,7 +57,7 @@ public class GDExtensionExpression extends GDNode {
 
     /** Dispatch scene action parameters to all selected instances of a behavior. */
     public boolean processBehavior(final GDSceneGlobals scene, final String[] params,
-            final String[] types, final int index, final GDGameLayer[] picks) throws Exception {
+            final String[] types, final int index, final GDGameLayer[] picks, final GDExtensionObjectList... factories) throws Exception {
         final Frame frame = new Frame(scene, this.game, this.registry);
         final ArrayList<GDGameLayer> layers = new ArrayList<>();
         frame.context = picks;
@@ -68,11 +69,16 @@ public class GDExtensionExpression extends GDNode {
             final Object[] args = new Object[this.names.length];
             args[1] = layer;
             for (int p = 1; p < types.length && p < params.length; p++) {
-                if ("expression".equals(types[p])) {
+                if ("objectListOrEmptyIfJustDeclared".equals(types[p]) && factories.length > 0) {
+                    args[p + 1] = factories[0];
+                } else if ("expression".equals(types[p])) {
                     args[p + 1] = Double.valueOf(frame.number(params[p]));
                 } else {
                     args[p + 1] = frame.text(params[p]);
                 }
+            }
+            if (args.length == types.length + 2 && "Value".equals(this.names[this.names.length-1]) && params.length > types.length+1) {
+                args[args.length-1] = frame.number(params[types.length+1]);
             }
             this.processExtensionParams(args, new int[args.length], new long[args.length], new float[args.length]);
         }
@@ -87,6 +93,18 @@ public class GDExtensionExpression extends GDNode {
     private static boolean hasSelection(final GDGameLayer[] picks, final ArrayList<GDGameLayer> layers) {
         for (final GDGameLayer picked : picks) { if (layers.contains(picked)) { return true; } }
         return false;
+    }
+
+    public void initializeBehavior(final BasicArrayList layers, final String behavior, final String[][] defaults) throws Exception {
+        final GDInstructionVariables variables = GDSceneGlobals.current().instructions.variables;
+        final String initialized = "__behavior." + behavior + ".__initialized";
+        for (int i = 0; i < layers.size(); i++) {
+            final GDGameLayer layer = (GDGameLayer) layers.get(i);
+            if (variables.has(layer.gdObject,initialized)) { continue; }
+            final Object[] parameters = {defaults, layer, behavior};
+            this.processExtensionParams(parameters, new int[3], new long[3], new float[3]);
+            variables.set(layer.gdObject,initialized,true);
+        }
     }
 
     public void stepBehavior(final BasicArrayList layers, final String behavior, final String[][] defaults) {
@@ -144,6 +162,7 @@ public class GDExtensionExpression extends GDNode {
         private double result;
         private Object returned = 0;
         private boolean hasReturn;
+        private boolean receiverDeleted;
 
         private final Object registry;
 
@@ -274,7 +293,9 @@ public class GDExtensionExpression extends GDNode {
             for (int i = start; i < parameters.length; i++) {
                 final String token = parameters[i];
                 final int dot = token.indexOf('.');
-                if (dot > 0 && this.arguments.get(token.substring(0,dot)) instanceof Map) {
+                if (this.factories.containsKey(token)) {
+                    args[i-start+1] = this.factories.get(token);
+                } else if (dot > 0 && this.arguments.get(token.substring(0,dot)) instanceof Map) {
                     args[i - start + 1] = this.variables.get(this.arguments.get(token.substring(0,dot)),token.substring(dot+1));
                 } else if (this.arguments.containsKey(token)) {
                     args[i - start + 1] = this.arguments.get(token);
@@ -289,16 +310,27 @@ public class GDExtensionExpression extends GDNode {
         }
 
         public boolean condition(final String type, final boolean inverted, final String[] parameters) throws Exception {
+            if (this.receiverDeleted) { return false; }
             if ("CompareObjectTimer".equals(type)) {
                 return inverted != GDInstructionOperands.compare(this.state.timerSeconds(this.timer(parameters)),
                         parameters[2], this.number(parameters[3]));
             }
             switch (type) {
+                case "NumberVariable": case "BuiltinCommonInstructions::CompareNumbers":
+                    return inverted != GDInstructionOperands.compare(this.number(parameters[0]), parameters[1], this.number(parameters[2]));
+                case "BehaviorActivated":
+                    return inverted != this.state.enabled(this.target(parameters[0]),String.valueOf(this.arguments.getOrDefault(parameters[1],parameters[1])));
+                case "Vitesse":
+                    return inverted != GDInstructionOperands.compare(this.state.eventForces.speed(this.target(parameters[0])), parameters[1], this.number(parameters[2]));
+                case "MouseButtonPressed": return inverted != this.state.pointerDown();
+                case "IsCursorOnObject": return inverted != this.state.hovered(this.target(parameters[0]),this.util.MouseX(),this.util.MouseY());
                 case "VarObjet":
                     final GDGameLayer layer = this.target(parameters[0]);
                     final String path = this.indexedPath(parameters[1]);
                     final Object current = this.variables.has(layer.gdObject, path) ? this.variables.get(layer.gdObject, path) : 0;
-                    return inverted != GDInstructionOperands.compare(((Number) current).doubleValue(), parameters[2], this.number(parameters[3]));
+                    final String numericText = String.valueOf(current).trim();
+                    final double number = numericText.isEmpty() ? 0 : Double.parseDouble(numericText);
+                    return inverted != GDInstructionOperands.compare(number, parameters[2], this.number(parameters[3]));
                 case "VariableChildExists2":
                     if (this.arguments.containsKey(parameters[0])) {
                         return inverted != this.variables.has(this.arguments.get(parameters[0]),this.text(parameters[1]));
@@ -575,7 +607,28 @@ public class GDExtensionExpression extends GDNode {
         }
 
         public void action(final String type, final boolean inverted, final String[] parameters) throws Exception {
+            if (this.receiverDeleted) { return; }
             switch (type) {
+                case "TextObject::ChangeColor":
+                    this.target(parameters[0]).textStyle().color = GDRichText.rgb(this.text(parameters[1]));
+                    return;
+                case "TextObject::ShowShadow":
+                    this.target(parameters[0]).textStyle().shadow = "yes".equals(parameters[1]) || Boolean.parseBoolean(parameters[1]);
+                    return;
+                case "TextObject::SetOutline":
+                    final GDRichText outline = this.target(parameters[0]).textStyle();
+                    outline.outline = GDRichText.rgb(this.text(parameters[1]));
+                    outline.outlineWidth = (int)this.number(parameters[2]);
+                    return;
+                case "TextObject::SetShadow":
+                    final GDRichText shadow = this.target(parameters[0]).textStyle();
+                    shadow.shadowColor = GDRichText.rgb(this.text(parameters[1]));
+                    shadow.distance = (int)this.number(parameters[3]);
+                    shadow.direction = this.number(parameters[4]);
+                    return;
+                case "TextObject::Text::SetFontSize":
+                    this.target(parameters[0]).textStyle().size = Math.max(1,(int)this.number(parameters[2]));
+                    return;
                 case "TextObject::String":
                 case "SetX":
                 case "SetY":
@@ -584,7 +637,21 @@ public class GDExtensionExpression extends GDNode {
                     action.arguments.putAll(this.arguments);
                     action.execute();
                     return;
+                case "SetAngle":
+                    final GDGameLayer rotated = this.target(parameters[0]);
+                    rotated.gdObject.setAngle((short)Math.round(this.number(parameters[2])), rotated);
+                    return;
+                case "AddForceAL":
+                    this.state.eventForces.add(this.target(parameters[0]),this.number(parameters[1]),this.number(parameters[2]));
+                    return;
+                case "Arreter":
+                    this.state.eventForces.stop(this.target(parameters[0]));
+                    return;
                 case "SetNumberVariable":
+                    if (this.hasBehaviorField(parameters[0])) {
+                        this.assign(this.target("Object").gdObject,this.fieldPath(parameters[0]),parameters[1],parameters[2]);
+                        return;
+                    }
                     this.assign(parameters[0],parameters[1],parameters[2]);
                     return;
                 case "SetBooleanVariable":
@@ -660,6 +727,9 @@ public class GDExtensionExpression extends GDNode {
                         if (!object.isDestroyed()) { object.setDestroyed(true); }
                     }
                     this.layers(parameters[0]).clear();
+                    if ("Object".equals(parameters[0]) && this.arguments.containsKey("Behavior")) {
+                        this.receiverDeleted = true;
+                    }
                     this.arguments.remove(parameters[0]);
                     return;
                 case "PlatformBehavior::SimulateRightKey": case "PlatformBehavior::SimulateLeftKey":

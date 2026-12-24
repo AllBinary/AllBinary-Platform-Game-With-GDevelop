@@ -33,6 +33,9 @@ Created By: Travis Berthelot
 
                         //BuiltinCommonInstructions::Once - only
                         private boolean firstTime = true;
+                        <xsl:if test="not(contains($forExtension,'found')) and preceding-sibling::conditions">
+                        private long previousFrame = -2;
+                        </xsl:if>
                     
                     <xsl:variable name="conditionAsString" >Condition nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="type/value" /> parameters=<xsl:value-of select="$parametersAsString" /></xsl:variable>
                         private final String CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> = "<xsl:value-of select="translate($conditionAsString, $quote, ' ')" />";
@@ -48,7 +51,13 @@ Created By: Travis Berthelot
                         @Override
                         public boolean process() throws Exception {
                         
-                            if(!firstTime) {
+                            <xsl:if test="not(contains($forExtension,'found')) and preceding-sibling::conditions">
+                            // Re-arm when earlier conditions skipped this node for a whole frame.
+                            final long frame = GD<xsl:value-of select="$layoutIndex"/>SpecialAnimationGlobals.getInstance().instructions.frameIndex();
+                            if (frame <xsl:text disable-output-escaping="yes">&gt;</xsl:text> this.previousFrame + 1) { this.firstTime = true; }
+                            this.previousFrame = frame;
+                            </xsl:if>
+                            if(!this.firstTime) {
                                 return false;
                             }
 

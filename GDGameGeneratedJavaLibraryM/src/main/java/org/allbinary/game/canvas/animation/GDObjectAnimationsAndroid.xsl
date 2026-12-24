@@ -609,7 +609,7 @@ Created By: Travis Berthelot
                     ,
                         <xsl:if test="not(contains($hasMirrorFillBarBehavior, 'found'))" >
                     //MirrorFillBarExtension::MirrorFillBarBehavior
-                    new NullRotationAnimationFactory(),
+                    NullRotationAnimationFactory.getFactoryInstance(),
                         </xsl:if>
                         <xsl:for-each select="../../behaviors" >
                             <xsl:if test="type = 'MirrorFillBarExtension::MirrorFillBarBehavior'" >
@@ -629,7 +629,7 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$name" />ImageArray[4],
                         <xsl:value-of select="$name" />ImageArray[4].getWidth(),
                         <xsl:value-of select="$name" />ImageArray[4].getHeight(),
-                        (<xsl:value-of select="$name" />ImageArray[0].getWidth() - <xsl:value-of select="$name" />ImageArray[2].getWidth()) / 2,
+                        (<xsl:value-of select="$name" />ImageArray[0].getWidth() - <xsl:value-of select="$name" />ImageArray[1].getWidth()) / 2,
                         (<xsl:value-of select="$name" />ImageArray[0].getHeight() - <xsl:value-of select="$name" />ImageArray[4].getHeight()) / 2,
                         angleIncrement,
                         AnimationBehaviorFactory.getInstance()

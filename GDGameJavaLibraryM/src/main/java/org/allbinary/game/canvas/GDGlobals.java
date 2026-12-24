@@ -39,16 +39,80 @@ public class GDGlobals {
     public String[] highScoresNameArray = new String[0];
     public long[] highScoresLongArray = new long[0];
     // Sound and music channels have separate identifiers and persist across scenes.
-    static final class Channel {
+    final class Channel {
         final PlayerComposite player;
         int volume;
         double volumeFraction;
         boolean paused;
+        boolean spatial;
+        double x;
+        double y;
+        double z;
+
+        void setVolume(final int volume) {
+            this.volume = volume;
+            if (!this.spatial) {
+                GDGlobals.this.setPlaybackVolume(this.player, volume);
+                return;
+            }
+            final double dx = this.x - GDGlobals.this.listenerX;
+            final double dy = this.y - GDGlobals.this.listenerY;
+            final double dz = this.z - GDGlobals.this.listenerZ;
+            final double distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            final double horizontal = Math.hypot(dx, dz);
+            final double pan = horizontal == 0 ? 0 : dx / horizontal;
+            final double level = volume * GDGlobals.this.masterVolume / (100 * Math.max(1, distance));
+            final double angle = (pan + 1) * Math.PI / 4;
+            this.player.setVolume((int)Math.round(level * Math.cos(angle)), (int)Math.round(level * Math.sin(angle)));
+        }
 
         Channel(final PlayerComposite player, final int volume) {
             this.player = player;
             this.volume = volume;
         }
+    }
+
+    private double masterVolume = 100;
+    private double listenerX;
+    private double listenerY;
+    private double listenerZ;
+    // SceneJustBegins may position a channel before the first frame starts its sound.
+    private final HashMap<Integer,double[]> pendingSoundPositions = new HashMap<>();
+
+    public void positionSound(final int index, final double x, final double y, final double z) {
+        final Channel sound = this.soundChannels.get(index);
+        if (sound == null) {
+            this.pendingSoundPositions.put(index,new double[]{x,y,z});
+            return;
+        }
+        sound.spatial = true;
+        sound.x = x;
+        sound.y = y;
+        sound.z = z;
+        sound.setVolume(sound.volume);
+    }
+
+    public void moveListener(final double x, final double y, final double z) {
+        if (this.listenerX == x && this.listenerY == y && this.listenerZ == z) { return; }
+        this.listenerX = x;
+        this.listenerY = y;
+        this.listenerZ = z;
+        for (final Channel sound : this.soundChannels.values()) {
+            if (sound.spatial) { sound.setVolume(sound.volume); }
+        }
+    }
+
+    public double masterVolume() { return this.masterVolume; }
+
+    public void setPlaybackVolume(final PlayerComposite player, final int requested) {
+        final int level = (int)Math.round(requested * this.masterVolume / 100);
+        player.setVolume(level,level);
+    }
+
+    public void setMasterVolume(final double value) {
+        this.masterVolume = Math.max(0,Math.min(100,value));
+        for (final Channel channel : this.soundChannels.values()) { channel.setVolume(channel.volume); }
+        for (final Channel channel : this.musicChannels.values()) { channel.setVolume(channel.volume); }
     }
 
     final HashMap<Integer, Channel> soundChannels = new HashMap<>();
@@ -75,6 +139,7 @@ public class GDGlobals {
             this.unloadAudio(sound);
         }
         this.musicChannels.clear();
+        this.pendingSoundPositions.clear();
         this.soundChannels.clear();
         this.extraChannels.clear();
         for (final BasicArrayList list : channels) {
@@ -94,6 +159,16 @@ public class GDGlobals {
         player.deallocate();
         player.close();
         sound.setPlayerP(NoPlayer.NO_PLAYER);
+    }
+
+    public boolean musicPaused(final int index) {
+        final Channel music = this.musicChannels.get(index);
+        return music != null && music.paused;
+    }
+
+    public boolean musicPlaying(final int index) {
+        final Channel music = this.musicChannels.get(index);
+        return music != null && !music.paused && music.player.getState()==Player.STARTED;
     }
 
     public boolean soundPaused(final int index) {
@@ -146,6 +221,8 @@ public class GDGlobals {
 
     public void trackSound(final int index, final PlayerComposite player, final int volume) {
         this.soundChannels.put(index, new Channel(player, volume));
+        final double[] pending = this.pendingSoundPositions.remove(index);
+        if (pending != null) { this.positionSound(index,pending[0],pending[1],pending[2]); }
     }
 
     public void trackMusic(final int index, final PlayerComposite player, final int volume) {

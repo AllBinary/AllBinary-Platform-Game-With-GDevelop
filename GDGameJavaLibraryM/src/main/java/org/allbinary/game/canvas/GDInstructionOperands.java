@@ -1,5 +1,6 @@
 package org.allbinary.game.canvas;
 
+import org.allbinary.logic.io.file.FileSystem;
 import java.lang.reflect.Array;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -168,6 +169,7 @@ class GDInstructionOperands {
 
     static double property(final GDObject object, final String name) {
         switch (name) {
+            case "Opacity": return object.opacity;
             case "Width": return object.width;
             case "Height": return object.height;
             case "X": return object.X();
@@ -179,6 +181,7 @@ class GDInstructionOperands {
             case "BoundingBoxRight": return object.X() + object.width * 0.5 + GDInstructionOperands.halfExtent(object, true);
             case "BoundingBoxBottom": return object.Y() + object.height * 0.5 + GDInstructionOperands.halfExtent(object, false);
             case "Animation": return object.animation;
+            case "AnimationSpeedScale": return object.timeScale;
             case "ZOrder": return object.zOrder;
             case "Direction": return object.directionOrAngle();
             case "ScaleX": return object.scaleX;
@@ -247,6 +250,18 @@ class GDInstructionOperands {
     }
 
     private String variableText(final Object owner, final String path) throws Exception {
+        final int open = path.indexOf('[');
+        if (open > 0 && path.endsWith("]") && !path.contains("][")) {
+            final String base = path.substring(0,open);
+            if (this.variables.has(owner,base)) {
+                final Object array = this.variables.get(owner,base);
+                if (array.getClass().isArray()) {
+                    final int index = (int)this.number(path.substring(open+1,path.length()-1));
+                    if (index < 0 || index >= Array.getLength(array)) { return ""; }
+                    return GDInstructionOperands.stringValue(Array.get(array,index));
+                }
+            }
+        }
         if (!this.variables.has(owner, path)) { return ""; }
         return GDInstructionOperands.stringValue(this.variables.get(owner, path));
     }
@@ -287,7 +302,10 @@ class GDInstructionOperands {
             final int end = path.indexOf(']', open);
             if (end == -1) { return path; }
             final String identifier = path.substring(open + 1, end);
-            if (this.arguments.containsKey(identifier)) {
+            final String base = path.substring(0,open);
+            if (start==0 && this.variables.has(this.scene,base) && this.variables.get(this.scene,base).getClass().isArray()) {
+                result.append(base).append('.').append((int)this.number(identifier));
+            } else if (this.arguments.containsKey(identifier)) {
                 result.append(path, start, open).append('.').append(this.arguments.get(identifier));
             } else if (identifier.startsWith("\"") || identifier.endsWith(")")) {
                 result.append(path, start, open).append('.').append(this.text(identifier));
@@ -320,6 +338,10 @@ class GDInstructionOperands {
             final String arg = expression.substring(open + 1, expression.length() - 1).trim();
             switch (function) {
                 case "": return this.text(arg);
+                case "FileSystem.DesktopPath": case "FileSystem::DesktopPath": case "FileSystem::this.gdUtil.DesktopPath":
+                    return FileSystem.DesktopPath();
+                case "FileSystem.PathDelimiter": case "FileSystem::PathDelimiter": case "FileSystem::this.gdUtil.PathDelimiter":
+                    return String.valueOf(FileSystem.PathDelimiter());
                 case "LastPressedKey": return this.state.lastPressedKey();
                 case "NewLine": return "\n";
                 case "GetArgumentAsString": return GDInstructionOperands.stringValue(this.arguments.getOrDefault(GDInstructionOperands.unquote(arg), ""));
@@ -494,8 +516,12 @@ class GDInstructionOperands {
                 case "GetArgumentAsNumber": return Double.parseDouble(this.arguments.getOrDefault(GDInstructionOperands.unquote(arg), 0).toString());
                 case "SceneWindowWidth": case "CameraWidth": return this.util.SceneWindowWidth();
                 case "SceneWindowHeight": case "CameraHeight": return this.util.SceneWindowHeight();
-                case "MouseX": case "CursorX": return this.util.MouseX();
-                case "MouseY": case "CursorY": return this.util.MouseY();
+                case "MouseX": case "CursorX":
+                    final double centerX = this.util.SceneWindowWidth()/2.0;
+                    return centerX + (this.util.MouseX() - centerX) / this.state.cameraZoom(this.cameraLayer(arg));
+                case "MouseY": case "CursorY":
+                    final double centerY = this.util.SceneWindowHeight()/2.0;
+                    return centerY + (this.util.MouseY() - centerY) / this.state.cameraZoom(this.cameraLayer(arg));
                 case "min": case "max":
                     final int divider = GDInstructionOperands.operator(arg, ",");
                     final double lhs = this.number(arg.substring(0, divider));
@@ -551,6 +577,7 @@ class GDInstructionOperands {
                 case "AngleDifference":
                     final int angleSeparator = GDInstructionOperands.operator(arg, ",");
                     return Math.IEEEremainder(this.number(arg.substring(0, angleSeparator)) - this.number(arg.substring(angleSeparator + 1)), 360.0);
+                case "exp": return Math.exp(this.number(arg));
                 case "abs": return Math.abs(this.number(arg));
                 case "MousePointerLock::this.gdUtil.MovementX": return this.state.pointerDeltaX;
                 case "MousePointerLock::this.gdUtil.MovementY": return this.state.pointerDeltaY;
@@ -565,6 +592,7 @@ class GDInstructionOperands {
                 case "MusicChannelPlayingOffset":
                     final GDGlobals.Channel music = this.game.musicChannels.get((int) this.number(arg));
                     return music == null ? 0 : music.player.getMediaTime() / 1000000.0;
+                case "TimeFromStart": return this.state.sceneTime() * 0.001;
                 case "TimeScale": return this.state.timeScale;
                 case "LayerTimeScale": return this.state.layerTimeScale.getOrDefault(this.text(arg), 1.0);
                 case "Time": if (arg.equals("\"timestamp\"")) { return System.currentTimeMillis(); } break;
@@ -621,6 +649,16 @@ class GDInstructionOperands {
                                 && !method.startsWith("Physics2::this.gdUtil.LinearVelocity")) {
                             return this.behaviorValue(layer, function, arg);
                         }
+                        if (method.equals("ForceLength")) { return this.state.eventForces.speed(layer); }
+                        if (method.equals("ForceAngle")) { return this.state.eventForces.angle(layer); }
+                        if (method.equals("ObjectTimerElapsedTime")) {
+                            return this.state.timerSeconds(System.identityHashCode(layer) + "/" + this.text(arg));
+                        }
+                        if (method.equals("AngleToPosition")) {
+                            final int angleSeparatorForPoint = GDInstructionOperands.operator(arg,",");
+                            return Math.toDegrees(Math.atan2(this.number(arg.substring(angleSeparatorForPoint+1)) - layer.gdObject.CenterY(),
+                                    this.number(arg.substring(0,angleSeparatorForPoint)) - layer.gdObject.CenterX()));
+                        }
                         if (method.equals("VariableChildCount")) {
                             return this.variables.count(layer.gdObject, GDInstructionOperands.path(arg));
                         }
@@ -635,11 +673,13 @@ class GDInstructionOperands {
                             final GDObject target = this.other.get(0).gdObject;
                             return Math.hypot(target.CenterX() - layer.gdObject.CenterX(),target.CenterY() - layer.gdObject.CenterY());
                         }
+                        if ("Value".equals(method) || "this.gdUtil.Value".equals(method)) { return this.state.panelControls.get(layer); }
                         if ("DraggableSliderControl::this.gdUtil.Value".equals(method)) {
                             return this.state.sliderValues.getOrDefault(layer,0.0);
                         }
                         if ("PointX".equals(method)) {
-                            return layer.getXP() + (layer.gdObject.scaleX < 0 ? layer.gdObject.width - this.pointOffsetX : this.pointOffsetX);
+                            final int offset = Math.round(Math.abs(layer.gdObject.scaleX) * this.pointOffsetX);
+                            return layer.getXP() + (layer.gdObject.scaleX < 0 ? layer.gdObject.width - offset : offset);
                         }
                         if ("PointY".equals(method)) { return layer.getYP() + this.pointOffsetY; }
                         return this.expressionProperty(layer.gdObject, method);

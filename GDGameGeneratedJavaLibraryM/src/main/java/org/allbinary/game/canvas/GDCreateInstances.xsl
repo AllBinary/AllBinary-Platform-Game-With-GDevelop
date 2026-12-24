@@ -191,6 +191,18 @@ Created By: Travis Berthelot
                         <xsl:variable name="gameLayer" ><xsl:value-of select="name" />GDGameLayer</xsl:variable>
                         //this.logUtil.putF("<xsl:value-of select="$gameLayer" />.gdObject.zOrder" + <xsl:value-of select="$gameLayer" />.gdObject.zOrder, this, this.commonStrings.PROCESS);
                         //this.logUtil.putF("<xsl:value-of select="$gameLayer" />.getZ()" + <xsl:value-of select="$gameLayer" />.getZ(), this, this.commonStrings.PROCESS);
+                        <xsl:variable name="initialLabel" select="(../objects[name=$name and type='TextObject::Text']/string | /game/objects[name=$name and type='TextObject::Text' and not(name=current()/../objects/name)]/string)[1]"/>
+                        <xsl:variable name="bb" select="$initialLabel/.."/>
+                        <xsl:if test="$bb/bbText='true'">
+                        <xsl:value-of select="$gameLayer"/>.textStyle().configure("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$bb/content/fontFamily"/></xsl:call-template>", "<xsl:value-of select="$bb/content/align"/>",
+                            <xsl:value-of select="$bb/characterSize"/>, <xsl:value-of select="$bb/bbColor"/>, <xsl:choose><xsl:when test="$bb/content/wordWrap='true' and number(width)>0"><xsl:value-of select="round(width)"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>);
+                        <xsl:value-of select="$gameLayer"/>.gdObject.opacity = <xsl:value-of select="$bb/bbOpacity"/>;
+                        </xsl:if>
+                        <xsl:if test="string-length($initialLabel) > 0">
+                        if (<xsl:value-of select="$gameLayer"/>.Text().length() == 0) {
+                            <xsl:value-of select="$gameLayer"/>.setText("<xsl:call-template name="initialTextLiteral"><xsl:with-param name="text" select="translate($initialLabel,'&#13;','')"/></xsl:call-template>");
+                        }
+                        </xsl:if>
                         allBinaryGameLayerManager.insert(<xsl:value-of select="name" />GDGameLayer);
 
                         <!-- Camera updates are driven by scene events, not per-instance display listeners. -->
@@ -206,4 +218,17 @@ Created By: Travis Berthelot
                     //instances create - END
     </xsl:template>
 
+    <xsl:template name="initialTextLiteral">
+        <xsl:param name="text"/>
+        <xsl:choose>
+            <xsl:when test="contains($text,'&#10;')">
+                <xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="substring-before($text,'&#10;')"/></xsl:call-template>
+                <xsl:text>\n</xsl:text>
+                <xsl:call-template name="initialTextLiteral"><xsl:with-param name="text" select="substring-after($text,'&#10;')"/></xsl:call-template>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$text"/></xsl:call-template>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
 </xsl:stylesheet>

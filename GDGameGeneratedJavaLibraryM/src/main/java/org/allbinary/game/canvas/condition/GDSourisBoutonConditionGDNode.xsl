@@ -33,6 +33,15 @@ Created By: Travis Berthelot
                     //sourisBoutonConditionGDNode - //Condition - //SourisBouton - GDNode
                     <xsl:if test="contains($forExtension, 'found')" >public </xsl:if>final GDNode NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> = new GDNode(<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />) {
                         private final TouchMotionGestureFactory touchMotionGestureFactory = TouchMotionGestureFactory.getInstance();
+                        <xsl:variable name="singlePress" select="not(contains($forExtension,'found')) and count(../conditions)=2 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and not(type/inverted='true')"/>
+                        <xsl:if test="$singlePress">
+                        private long previousPress;
+                        private boolean acceptPress() {
+                            if (this.previousPress == this.globals.instructions.pressNumber() || !this.globals.instructions.pointerDown("<xsl:value-of select="parameters[2]"/>")) { return false; }
+                            this.previousPress = this.globals.instructions.pressNumber();
+                            return true;
+                        }
+                        </xsl:if>
                         private final GDUtil gdUtil = GDUtil.getInstance();
                         private final GDGameGlobals gameGlobals = GDGameGlobals.getInstance();
                         <xsl:if test="string(number($layoutIndex)) != 'NaN'" >
@@ -48,6 +57,7 @@ Created By: Travis Berthelot
                         @Override
                         public boolean process() throws Exception {
                             super.processStats();
+                            <xsl:if test="$singlePress">if (!this.acceptPress()) { return false; }</xsl:if>
 
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
                             <xsl:for-each select=".." >
@@ -80,6 +90,7 @@ Created By: Travis Berthelot
 
                         public boolean processMotion(final MotionGestureEvent motionGestureEvent, final MotionGestureInput lastMotionGestureInput) throws Exception {
                             super.processMotionStats(motionGestureEvent);
+                            <xsl:if test="$singlePress">if (!this.acceptPress()) { return false; }</xsl:if>
 
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
 

@@ -1,0 +1,133 @@
+package org.allbinary.game.layer;
+
+import java.util.HashMap;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
+
+/** Single-page bitmap fonts. Layout uses BMFont advance and offset metrics. */
+public final class GDBitmapText {
+    public static final GDBitmapText EMPTY = new GDBitmapText();
+    private final HashMap<Integer,int[]> glyphs = new HashMap<>();
+    private int lineHeight;
+    private int wrap;
+    private int atlasWidth;
+    private double scale;
+    private int[] atlas = new int[0];
+    private int[] pixels = new int[0];
+    private int[] mask = new int[0];
+    private int width;
+    private int height;
+    private int tint;
+    private String text = "";
+    private boolean recolor = true;
+
+    private GDBitmapText() {
+    }
+
+    public GDBitmapText(final String asset, final String metrics, final double scale, final int wrap,
+            final int tint, final String initial) throws Exception {
+        final Image image = Image.createImage("/" + asset);
+        this.atlasWidth = image.getWidth();
+        this.atlas = new int[this.atlasWidth*image.getHeight()];
+        image.getRGB(this.atlas,0,this.atlasWidth,0,0,this.atlasWidth,image.getHeight());
+        this.scale = scale;
+        this.wrap = wrap;
+        this.tint = tint;
+        final String[] fields = metrics.split(",");
+        this.lineHeight = Integer.parseInt(fields[0]);
+        for (int i=1;i+7<fields.length;i+=8) {
+            final int[] glyph = new int[7];
+            for (int k=0;k<7;k++) { glyph[k] = Integer.parseInt(fields[i+k+1]); }
+            this.glyphs.put(Integer.parseInt(fields[i]),glyph);
+        }
+        final StringBuilder value = new StringBuilder();
+        if (!initial.isEmpty()) {
+            for (final String code : initial.split(",")) { value.append((char)Integer.parseInt(code)); }
+        }
+        this.setText(value.toString());
+    }
+
+    public String text() { return this.text; }
+    public int tint() { return this.tint; }
+    public int width() { return this.width; }
+    public int height() { return this.height; }
+
+    public void setTint(final int color) {
+        if (this != GDBitmapText.EMPTY && this.tint != color) {
+            this.tint = color;
+            this.recolor = true;
+        }
+    }
+
+    private int wordWidth(final int start) {
+        int length = 0;
+        for (int i=start;i<this.text.length() && !Character.isWhitespace(this.text.charAt(i));i++) {
+            final int[] glyph = this.glyphs.get((int)this.text.charAt(i));
+            if (glyph != null) { length += glyph[6]; }
+        }
+        return length;
+    }
+
+    public void setText(final String value) {
+        if (this == GDBitmapText.EMPTY || this.text.equals(value)) { return; }
+        this.text = value;
+        int maxWidth = 0;
+        for (int pass=0;pass<2;pass++) {
+            int x = 0;
+            int y = 0;
+            for (int i=0;i<value.length();i++) {
+                final char letter = value.charAt(i);
+                if (letter == '\n') {
+                    x = 0;
+                    y += this.lineHeight;
+                    continue;
+                }
+                final int[] glyph = this.glyphs.get((int)letter);
+                if (glyph == null) { continue; }
+                if (this.wrap>0 && x>0 && i>0 && Character.isWhitespace(value.charAt(i-1))
+                        && (x+this.wordWidth(i))*this.scale>this.wrap) {
+                    x = 0;
+                    y += this.lineHeight;
+                }
+                if (pass==1) { this.drawGlyph(glyph,x+glyph[4],y+glyph[5]); }
+                maxWidth = Math.max(maxWidth,x+glyph[4]+glyph[2]);
+                x += glyph[6];
+            }
+            if (pass==0) {
+                this.width = Math.max(1,(int)Math.ceil(maxWidth*this.scale));
+                this.height = Math.max(1,(int)Math.ceil((y+this.lineHeight)*this.scale));
+                this.mask = new int[this.width*this.height];
+                this.pixels = new int[this.mask.length];
+            }
+        }
+        this.recolor = true;
+    }
+
+    private void drawGlyph(final int[] glyph, final int dx, final int dy) {
+        final int left = (int)Math.round(dx*this.scale);
+        final int top = (int)Math.round(dy*this.scale);
+        for (int y=0;y<glyph[3]*this.scale && top+y<this.height;y++) {
+            if (top+y<0) { continue; }
+            for (int x=0;x<glyph[2]*this.scale && left+x<this.width;x++) {
+                if (left+x<0) { continue; }
+                final int pixel = this.atlas[(glyph[1]+(int)(y/this.scale))*this.atlasWidth+glyph[0]+(int)(x/this.scale)];
+                if ((pixel>>>24)!=0) { this.mask[(top+y)*this.width+left+x] = pixel; }
+            }
+        }
+    }
+
+    public void paint(final Graphics graphics, final int x, final int y) {
+        if (this.pixels.length==0) { return; }
+        if (this.recolor) {
+            for (int i=0;i<this.mask.length;i++) {
+                final int pixel = this.mask[i];
+                final int red = ((pixel>>>16)&255)*((this.tint>>>16)&255)/255;
+                final int green = ((pixel>>>8)&255)*((this.tint>>>8)&255)/255;
+                final int blue = (pixel&255)*(this.tint&255)/255;
+                this.pixels[i] = (pixel&0xff000000) | (red<<16) | (green<<8) | blue;
+            }
+            this.recolor = false;
+        }
+        graphics.drawRGB(this.pixels,0,this.width,x,y,this.width,this.height,true);
+    }
+}

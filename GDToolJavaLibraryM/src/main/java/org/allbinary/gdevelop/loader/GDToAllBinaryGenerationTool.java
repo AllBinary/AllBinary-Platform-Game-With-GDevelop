@@ -227,6 +227,7 @@ public class GDToAllBinaryGenerationTool
         GDToAllBinaryGenerationTool.filterEventTrees(gameAsConfigurationJSONObject.optJSONArray("layouts"));
         GDToAllBinaryGenerationTool.filterEventTrees(gameAsConfigurationJSONObject.optJSONArray("externalEvents"));
         this.prepareExternalEventSymbols(gameAsConfigurationJSONObject);
+        new GDSliderVariants().prepare(gameAsConfigurationJSONObject);
         gdProject.load(gameAsConfigurationJSONObject);
         GDResourceSelection.getInstance().indexFirstFrames(gameAsConfigurationJSONObject);
         this.xmlConversionHack(gameAsConfigurationJSONObject);
@@ -342,6 +343,26 @@ public class GDToAllBinaryGenerationTool
         this.logUtil.putF(this.OBJECTS + size, this, this.commonStrings.PROCESS);
         for (int index = 0; index < size; index++) {
             final JSONObject object = objects.getJSONObject(index);
+            if ("BBText::BBText".equals(object.optString("type")) && object.has(this.gdProjectStrings.CONTENT)) {
+                final JSONObject style = object.getJSONObject(this.gdProjectStrings.CONTENT);
+                final int color = Integer.parseInt(style.optString("color","#000000").substring(1),16);
+                final JSONObject rgb = new JSONObject();
+                rgb.put("r",(color >> 16) & 255);
+                rgb.put("g",(color >> 8) & 255);
+                rgb.put("b",color & 255);
+                object.put("type","TextObject::Text");
+                object.put("bbText",true);
+                object.put("bbColor",color);
+                object.put("bbOpacity",style.optInt("opacity",255));
+                object.put("characterSize",style.optInt("fontSize",24));
+                object.put("color",rgb);
+                object.put("font","");
+                object.put("bold",false);
+                object.put("italic",false);
+                object.put("underlined",false);
+                object.put("smoothed",true);
+                object.put("string",style.optString("text",""));
+            }
             if (object.has(this.gdProjectStrings.CONTENT)) {
                 this.logUtil.putF(this.CONTENT_REMOVE + index, this, this.commonStrings.PROCESS);
                 final Object content = object.remove(this.gdProjectStrings.CONTENT);

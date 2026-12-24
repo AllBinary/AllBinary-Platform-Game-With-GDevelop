@@ -288,7 +288,10 @@ Created By: Travis Berthelot
                         </xsl:choose>;
                         </xsl:for-each>
             </xsl:when>
-            <xsl:when test="$extensionNameAndExtensionFunction = 'SpriteMasking::Mask' and ancestor::layouts[1]/objects/name=parameters[3]">
+            <xsl:when test="/game/eventsFunctionsExtensions[name=substring-before($extensionNameAndExtensionFunction,'::')]/eventsFunctions[name=substring-after($extensionNameAndExtensionFunction,'::') and count(parameters)=1 and parameters[type='objectList' and supplementaryInformation='TextObject::Text'] and .//actions[type/value='TextObject::String']]">
+                            objectArray[1] = <xsl:choose><xsl:when test="string-length($objectOverride)>0"><xsl:value-of select="$objectOverride"/></xsl:when><xsl:otherwise>gameLayer</xsl:otherwise></xsl:choose>;
+                            </xsl:when>
+                            <xsl:when test="$extensionNameAndExtensionFunction = 'SpriteMasking::Mask' and ancestor::layouts[1]/objects/name=parameters[3]">
                             objectArray[1] = <xsl:choose><xsl:when test="string-length($objectOverride) > 0"><xsl:value-of select="$objectOverride"/></xsl:when><xsl:otherwise>gameLayer</xsl:otherwise></xsl:choose>;
                             final BasicArrayList maskLayers = this.globals.<xsl:value-of select="parameters[3]"/>GDGameLayerList;
                             if (maskLayers.size() == 0) { return false; }

@@ -51,7 +51,7 @@ Created By: Travis Berthelot
                             <xsl:choose>
                                 <xsl:when test="type/value='PlayMusicOnChannel'">
                             this.gameGlobals.stopMusicChannel(soundChannelIndex);
-                            player.setLoopCount(<xsl:choose><xsl:when test="parameters[4]='yes' or parameters[4]='true'">-1</xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>);
+                            player.setLoopCount(<xsl:choose><xsl:when test="parameters[4]='yes' or parameters[4]='true'">-1</xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>);
                             this.gameGlobals.trackMusic(soundChannelIndex, player, leftVolume);
                             player.getPlayerP().start();
                                 </xsl:when>

@@ -15,6 +15,7 @@ import javax.microedition.lcdui.Canvas;
 import org.allbinary.game.configuration.persistance.JSONPersistance;
 import org.allbinary.game.layer.GDGameLayer;
 import org.allbinary.game.layout.GDNode;
+import org.allbinary.game.layout.GDPointer;
 import org.allbinary.graphics.GPoint;
 import org.allbinary.math.RectangleCollisionUtil;
 import org.allbinary.util.BasicArrayList;
@@ -29,6 +30,16 @@ public final class GDInstructionState {
     public AllBinaryGameLayerManager layerManager = AllBinaryGameLayerManager.getNullInstance();
     final GDInstructionVariables variables = new GDInstructionVariables();
     final HashMap<String, Double> layerTimeScale = new HashMap<>();
+    private final HashMap<String, Double> cameraZooms = new HashMap<>();
+
+    public double cameraZoom(final String layer) {
+        return this.cameraZooms.getOrDefault(layer,1.0);
+    }
+
+    public void setCameraZoom(final String layer, final double zoom) {
+        if (zoom > 0 && Double.isFinite(zoom)) { this.cameraZooms.put(layer,zoom); }
+    }
+
     final HashMap<String, Double> cameraAngles = new HashMap<>();
     final HashMap<String, Integer> cameraX = new HashMap<>();
     final HashMap<String, Integer> cameraY = new HashMap<>();
@@ -50,6 +61,14 @@ public final class GDInstructionState {
     boolean sceneStarted;
     private final ArrayList<Fade> fades = new ArrayList<>();
     private final ConcurrentLinkedQueue<Response> responses = new ConcurrentLinkedQueue<>();
+    private final HashSet<Integer> heldEvents = new HashSet<>();
+
+    public boolean firstMatch(final int event, final boolean active) {
+        if (active) { return this.heldEvents.add(event); }
+        this.heldEvents.remove(event);
+        return false;
+    }
+
     private boolean opened;
     public boolean resumed;
     public boolean touchStarted;
@@ -80,6 +99,13 @@ public final class GDInstructionState {
 
     boolean enabled(final GDGameLayer layer, final String behavior) {
         return !this.disabledBehaviors.containsKey(layer) || !this.disabledBehaviors.get(layer).contains(behavior);
+    }
+
+    private int pressedButton = 1;
+
+    public boolean pointerDown(final String name) {
+        final int code = "Right".equalsIgnoreCase(name) ? 3 : "Middle".equalsIgnoreCase(name) ? 2 : 1;
+        return this.pointerDown() && this.pressedButton == code;
     }
 
     private long pressNumber;
@@ -120,6 +146,18 @@ public final class GDInstructionState {
         return !this.pressedPoints.isEmpty() || !this.clickEnds.isEmpty();
     }
 
+    public final GDPanelControls panelControls = new GDPanelControls();
+    public final GDEventForces eventForces = new GDEventForces();
+
+    int pressingX(final GDGameLayer layer) {
+        for (final Integer id : this.pressedPoints.keySet()) {
+            if (this.inside(layer, this.pressedPoints.get(id)) && this.touchPoints.containsKey(id)) {
+                return this.touchPoints.get(id).getX();
+            }
+        }
+        return layer.getXP();
+    }
+
     boolean pressing(final GDGameLayer layer) {
         for (final Integer id : this.pressedPoints.keySet()) {
             if (this.inside(layer, this.pressedPoints.get(id)) && this.inside(layer, this.touchPoints.get(id))) { return true; }
@@ -155,6 +193,7 @@ public final class GDInstructionState {
     final HashMap<String, Double> eventNumbers = new HashMap<>();
 
     public void startTouch(final int id, final GPoint point) {
+        this.pressedButton = GDPointer.getInstance().latestButton();
         this.pressNumber++;
         this.touchStarted = true;
         this.touchStarts.add(id);
@@ -352,7 +391,12 @@ public final class GDInstructionState {
     private final HashMap<String, Long> layerDeltas = new HashMap<>();
 
     // Compute once per tick so every object on a layer advances by the same amount.
+    private long frameIndex;
+
+    public long frameIndex() { return this.frameIndex; }
+
     public long beginFrame(final long elapsed) {
+        this.frameIndex++;
         this.sampled = false;
         this.layerDeltas.clear();
         final double scaled = elapsed * this.timeScale + this.sceneRemainder;
@@ -375,22 +419,41 @@ public final class GDInstructionState {
     private int generation;
 
     public void open() {
+        GDPointer.getInstance().watchButtons();
         this.sceneStarted = !this.opened;
         this.resumed = this.opened;
         this.opened = true;
     }
 
+    public final GDPathMotion paths = new GDPathMotion();
     public final GDPlatformMotion platforms = new GDPlatformMotion();
+    private final ArrayList<GDPhysicsWorld> worlds = new ArrayList<>(1);
+
+    public GDPhysicsWorld physics() {
+        if (this.worlds.isEmpty()) { this.worlds.add(new GDPhysicsWorld()); }
+        return this.worlds.get(0);
+    }
+
+    int pointerX() { return this.touchPoints.isEmpty() ? 0 : this.touchPoints.values().iterator().next().getX(); }
+    int pointerY() { return this.touchPoints.isEmpty() ? 0 : this.touchPoints.values().iterator().next().getY(); }
+    boolean pointerReleased(final String button) {
+        final int code = "Right".equalsIgnoreCase(button) ? 3 : "Middle".equalsIgnoreCase(button) ? 2 : 1;
+        return this.hasTouchEnded() && this.pressedButton == code;
+    }
 
     public void reset() {
         this.noiseFrequencies.clear();
         this.cameraPitch = 0;
         this.cameraYaw = 0;
         this.hasViewRay = false;
+        this.panelControls.reset();
+        this.eventForces.reset();
         this.sliderValues.clear();
         this.sampled = false;
         this.disabledBehaviors.clear();
+        this.paths.clear();
         this.platforms.reset();
+        this.worlds.clear();
         this.generation++;
         this.opened = false;
         this.resumed = false;
@@ -404,6 +467,7 @@ public final class GDInstructionState {
         this.timeScale = 1;
         this.touchPoints.clear();
         this.down.clear();
+        this.heldEvents.clear();
         this.pressed.clear();
         this.released.clear();
         this.sceneStarted = false;
@@ -413,6 +477,7 @@ public final class GDInstructionState {
         }
         this.originalColors.clear();
         this.effects.clear();
+        this.cameraZooms.clear();
         this.cameraAngles.clear();
         this.cameraX.clear();
         this.cameraY.clear();
@@ -438,6 +503,12 @@ public final class GDInstructionState {
 
     String lastPressedKey() {
         if (!this.keySeen) { return ""; }
+        // Game actions use control codes that SWT would otherwise display as control characters.
+        if (this.lastPressedCode == Canvas.UP) { return "Up"; }
+        if (this.lastPressedCode == Canvas.DOWN) { return "Down"; }
+        if (this.lastPressedCode == Canvas.LEFT) { return "Left"; }
+        if (this.lastPressedCode == Canvas.RIGHT) { return "Right"; }
+        if (this.lastPressedCode == 32) { return "Space"; }
         if (ABToGBUtil.getInstance().abCanvas != null) {
             try {
                 return ABToGBUtil.getInstance().abCanvas.getKeyName(this.lastPressedCode);
@@ -488,6 +559,8 @@ public final class GDInstructionState {
     boolean held(final String name) {
         return this.hasKey(this.down, name);
     }
+
+    boolean anyKeyPressed() { return !this.down.isEmpty(); }
 
     boolean anyKeyReleased() { return !this.released.isEmpty(); }
 
@@ -625,8 +698,7 @@ public final class GDInstructionState {
             if (this.channels.get(this.index) != this.channel) { return true; }
             final double ratio = this.duration <= 0 ? 1 : Math.min(1, Math.max(0, now - this.start) / (double) this.duration);
             final int volume = (int) Math.round(this.initial + (this.target - this.initial) * ratio);
-            this.channel.player.setVolume(volume, volume);
-            this.channel.volume = volume;
+            this.channel.setVolume(volume);
             this.channel.volumeFraction = 0;
             return ratio >= 1;
         }
@@ -645,9 +717,10 @@ public final class GDInstructionState {
             if (!fade.step(System.currentTimeMillis())) { this.fades.add(fade); }
             return;
         }
-        final GDGlobals.Channel sound = game.soundChannels.get(index);
+        final boolean music = "PauseMusicChannel".equals(action) || "ResumeMusicChannel".equals(action);
+        final GDGlobals.Channel sound = (music ? game.musicChannels : game.soundChannels).get(index);
         if (sound == null) { return; }
-        if ("PauseSoundCanal".equals(action)) {
+        if ("PauseSoundCanal".equals(action) || "PauseMusicChannel".equals(action)) {
             if (!sound.paused) {
                 sound.player.stop();
                 sound.paused = true;

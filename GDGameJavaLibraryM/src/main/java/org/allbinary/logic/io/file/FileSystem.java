@@ -13,6 +13,8 @@
  */
 package org.allbinary.logic.io.file;
 
+import java.io.File;
+
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.io.path.AbPathData;
 import org.allbinary.logic.string.StringMaker;
@@ -85,6 +87,10 @@ public class FileSystem {
             return path + FilePathData.getInstance().SEPARATORCHAR;
         }
         return path;
+    }
+
+    public static String DesktopPath() {
+        return new File(System.getProperty("user.home"), "Desktop").getPath();
     }
 
     public static String UserHomePath() {

@@ -142,6 +142,10 @@ Created By: Travis Berthelot
                         @Override
                         public boolean process() throws Exception {
                             super.processStats();
+                            if ("true".equals(System.getProperty("allbinary.test.blockExternalLaunch"))
+                                    || "true".equals(System.getProperty("allbinary.test.mute"))) {
+                                return false;
+                            }
 
                             <xsl:if test="type/value = 'LaunchFile'" >
                             <xsl:for-each select="parameters" >

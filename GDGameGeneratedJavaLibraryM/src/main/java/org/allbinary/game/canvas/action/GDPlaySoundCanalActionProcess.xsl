@@ -49,6 +49,7 @@ Created By: Travis Berthelot
                             }
 
                             <xsl:call-template name="channelPitch"/>
+                            player.setLoopCount(<xsl:choose><xsl:when test="$loop='yes' or $loop='true'">-1</xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>);
                             // Explicit channel playback must start even before the first game tick.
                             player.getPlayerP().start();
                             this.gameGlobals.trackSound(soundChannelIndex, player, leftVolume);

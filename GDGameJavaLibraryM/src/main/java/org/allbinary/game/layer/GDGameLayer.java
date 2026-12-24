@@ -15,6 +15,7 @@ package org.allbinary.game.layer;
 
 import javax.microedition.khronos.opengles.GL;
 import javax.microedition.lcdui.Graphics;
+import org.allbinary.game.canvas.GDPathMotion;
 import javax.microedition.lcdui.NullGraphics;
 
 import org.allbinary.animation.Animation;
@@ -101,6 +102,28 @@ public class GDGameLayer
 
     public final BasicArrayList linkedGDGameLayerList = new BasicArrayListD();    
 
+    public GDBitmapText bitmapText = GDBitmapText.EMPTY;
+    private GDRichText styledText = GDRichText.NONE;
+
+    public GDRichText textStyle() {
+        if (this.styledText == GDRichText.NONE) { this.styledText = new GDRichText(); }
+        return this.styledText;
+    }
+
+    public void setTextGeometry(final int width, final int height) {
+        this.gdObject.updateSize(width,height);
+        this.setWidth(width);
+        this.setHeight(height);
+    }
+    public void initBitmapText(final String image, final String metrics, final double scale, final int wrap,
+            final int tint, final String initial) throws Exception {
+        if (this.bitmapText == GDBitmapText.EMPTY) {
+            this.bitmapText = new GDBitmapText(image,metrics,scale,wrap,tint,initial);
+        }
+    }
+
+    public GDPathMotion pathOverlay = GDPathMotion.EMPTY;
+    public double viewZoom = 1.0;
     public GDObject gdObject;
 
     public Animation primitiveDrawing;
@@ -703,13 +726,26 @@ public class GDGameLayer
 //            }
 
             //for (int index = 0; index < SIZE; index++) {
-            this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintXY(graphics, x, y);
-            //}
-
-            this.primitiveDrawing.paintXY(graphics, x, y);
+            final double zoom = this.viewZoom;
+            final GDCameraProjection projection = GDCameraProjection.getInstance();
+            if (zoom != 1.0) { projection.transform(graphics,zoom); }
+            try {
+                if (this.pathOverlay != GDPathMotion.EMPTY) { this.pathOverlay.paint(this,graphics,x,y); }
+                if (this.styledText != GDRichText.NONE && this.styledText.paint(graphics,this,x,y)) {
+                    this.primitiveDrawing.paintXY(graphics,x,y);
+                } else if (this.bitmapText == GDBitmapText.EMPTY) {
+                    this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintXY(graphics, x, y);
+                    this.primitiveDrawing.paintXY(graphics, x, y);
+                } else {
+                    this.bitmapText.paint(graphics,x,y);
+                }
+            } finally {
+                if (zoom != 1.0) { projection.transform(graphics,1.0); }
+            }
             
             //this.paintPoints(graphics);
-            this.paintDebug(graphics);
+            // A bitmap font's atlas dimensions are unrelated to the visible text.
+            if (this.bitmapText == GDBitmapText.EMPTY) { this.paintDebug(graphics); }
             
             //if(this.gdObject instanceof GD1GDObjectsFactory.Icons) graphics.drawString(Integer.toString(((GD1GDObjectsFactory.Icons)this.gdObject).itemIndex), x, y, 0);
         }

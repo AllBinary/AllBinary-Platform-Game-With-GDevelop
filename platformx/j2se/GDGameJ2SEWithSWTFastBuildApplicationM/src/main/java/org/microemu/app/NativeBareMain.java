@@ -13,6 +13,11 @@
  */
 package org.microemu.app;
 
+import org.allbinary.game.init.GDSwtPointer;
+import org.allbinary.game.init.GDSwtCameraProjection;
+import org.allbinary.game.layer.GDCameraProjection;
+import org.allbinary.game.layout.GDPointer;
+
 /**
  *
  * @author User
@@ -21,6 +26,8 @@ public class NativeBareMain {
 
     public static void main(final String args[]) {
         //BareMain.main2(args, "GDGameMIDlet", "/gd_icon.ico", 1366, 768, false, false);
+        GDPointer.install(new GDSwtPointer());
+        GDCameraProjection.install(new GDSwtCameraProjection());
         BareMain.main2(args, "GDGameMIDlet", "/gd_icon.ico", 1280, 720, false, false);
     }
 

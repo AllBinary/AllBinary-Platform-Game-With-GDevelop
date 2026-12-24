@@ -79,7 +79,7 @@ Created By: Travis Berthelot
 
                             final Sound sound = <xsl:if test="not($fileName4 = 'Select' or $fileName4 = 'Error')" >GD</xsl:if><xsl:value-of select="$fileName4" />Sound.getInstance();
                             <xsl:choose>
-                            <xsl:when test="type/value = 'PreloadMusic'">
+                            <xsl:when test="type/value = 'PreloadMusic' or type/value = 'PreloadSound'">
                                 this.gameGlobals.prepareAudio(sound).prefetch();
                             </xsl:when>
                             <xsl:when test="type/value = 'UnloadSound'">
@@ -177,6 +177,6 @@ Created By: Travis Berthelot
         </xsl:variable>
                             final int leftVolume = Math.max(0, Math.min(100, (int) (<xsl:value-of select="$level"/>)));
                             final int rightVolume = leftVolume;
-                            player.setVolume(leftVolume, rightVolume);
+                            this.gameGlobals.setPlaybackVolume(player,leftVolume);
     </xsl:template>
 </xsl:stylesheet>

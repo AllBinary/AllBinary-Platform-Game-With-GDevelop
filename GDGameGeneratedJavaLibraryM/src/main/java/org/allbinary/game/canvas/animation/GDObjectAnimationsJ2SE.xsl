@@ -169,7 +169,8 @@ Created By: Travis Berthelot
                     <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getHeight(),
                     angleIncrement
                     </xsl:if>
-                    <xsl:for-each select="directions" >,
+                    <!-- One timing factory per packed animation strip. -->
+                    <xsl:for-each select="directions[1]" >,
                     new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="round(timeBetweenFrames * 1000)" />)
                     </xsl:for-each>
                     <xsl:if test="not(contains($hasMoreThanOneImageOrRotationDisabled, 'found'))" >, true</xsl:if>)
@@ -618,7 +619,7 @@ Created By: Travis Berthelot
                     ,
                         <xsl:if test="not(contains($hasMirrorFillBarBehavior, 'found'))" >
                     //MirrorFillBarExtension::MirrorFillBarBehavior
-                    new NullRotationAnimationFactory(),
+                    NullRotationAnimationFactory.getFactoryInstance(),
                         </xsl:if>
                         <xsl:for-each select="../../behaviors" >
                             <xsl:if test="type = 'MirrorFillBarExtension::MirrorFillBarBehavior'" >
@@ -638,7 +639,7 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$name" />ImageArray[4],
                         <xsl:value-of select="$name" />ImageArray[4].getWidth(),
                         <xsl:value-of select="$name" />ImageArray[4].getHeight(),
-                        (<xsl:value-of select="$name" />ImageArray[0].getWidth() - <xsl:value-of select="$name" />ImageArray[2].getWidth()) / 2,
+                        (<xsl:value-of select="$name" />ImageArray[0].getWidth() - <xsl:value-of select="$name" />ImageArray[1].getWidth()) / 2,
                         (<xsl:value-of select="$name" />ImageArray[0].getHeight() - <xsl:value-of select="$name" />ImageArray[4].getHeight()) / 2,
                         angleIncrement,
                         AnimationBehaviorFactory.getInstance()
@@ -872,7 +873,7 @@ Created By: Travis Berthelot
                     )
                     ,
 <!--                        <xsl:if test="not(contains($hasMirrorFillBarBehavior, 'found'))" >
-                    new NullRotationAnimationFactory(),
+                    NullRotationAnimationFactory.getFactoryInstance(),
                         </xsl:if>
                         <xsl:for-each select="../../behaviors" >
                             <xsl:if test="type = 'MirrorFillBarExtension::MirrorFillBarBehavior'" >
@@ -893,7 +894,7 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$name" />ImageArray[4],
                         <xsl:value-of select="$name" />ImageArray[4].getWidth(),
                         <xsl:value-of select="$name" />ImageArray[4].getHeight(),
-                        (<xsl:value-of select="$name" />ImageArray[0].getWidth() - <xsl:value-of select="$name" />ImageArray[2].getWidth()) / 2,
+                        (<xsl:value-of select="$name" />ImageArray[0].getWidth() - <xsl:value-of select="$name" />ImageArray[1].getWidth()) / 2,
                         (<xsl:value-of select="$name" />ImageArray[0].getHeight() - <xsl:value-of select="$name" />ImageArray[4].getHeight()) / 2,
                         angleIncrement,
                         AnimationBehaviorFactory.getInstance()

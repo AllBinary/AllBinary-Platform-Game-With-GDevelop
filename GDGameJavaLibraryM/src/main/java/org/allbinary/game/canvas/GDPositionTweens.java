@@ -13,6 +13,8 @@ final class GDPositionTweens {
         final boolean horizontal;
         double distance;
         boolean angular;
+        boolean alpha;
+        float initialOpacity;
         int initialAngle;
         final String easing;
         final long start;
@@ -41,6 +43,8 @@ final class GDPositionTweens {
             if ("easeOutCubic".equals(this.easing)) {
                 final double inverse = 1 - t;
                 progress = 1 - inverse * inverse * inverse;
+            } else if ("easeInCirc".equals(this.easing)) {
+                progress = 1 - Math.sqrt(Math.max(0,1 - t * t));
             } else if ("easeInCubic".equals(this.easing)) {
                 progress = t * t * t;
             } else {
@@ -52,7 +56,10 @@ final class GDPositionTweens {
             final int otherAmount = (int)Math.round(this.otherDistance * progress);
             final int otherDelta = otherAmount - this.otherAdvanced;
             this.otherAdvanced = otherAmount;
-            if (this.angular) {
+            if (this.alpha) {
+                this.layer.gdObject.opacity = (float)(this.initialOpacity + this.distance * progress);
+                this.layer.updateGDObject(0);
+            } else if (this.angular) {
                 if (delta != 0) {
                     this.layer.gdObject.setAngle((short)(this.initialAngle + amount), this.layer);
                 }
@@ -78,6 +85,15 @@ final class GDPositionTweens {
     void start(final GDGameLayer layer, final String name, final boolean horizontal, final double target,
             final String easing, final long now, final long duration, final boolean destroy) throws Exception {
         this.schedule(new Transition(layer, name, horizontal, target, easing, now, duration, destroy));
+    }
+
+    void startOpacity(final GDGameLayer layer, final String name, final double target,
+            final String easing, final long now, final long duration, final boolean destroy) throws Exception {
+        final Transition transition = new Transition(layer,name,true,layer.getXP(),easing,now,duration,destroy);
+        transition.alpha = true;
+        transition.initialOpacity = layer.gdObject.opacity;
+        transition.distance = Math.max(0, Math.min(255,target)) - transition.initialOpacity;
+        this.schedule(transition);
     }
 
     void startAngle(final GDGameLayer layer, final String name, final double target,
