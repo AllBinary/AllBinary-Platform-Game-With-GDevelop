@@ -30,6 +30,10 @@ public class DestroyOutsideBehavior extends GDBehavior {
     @Override
     public boolean process(final BasicArrayList gameLayerList, final int index, final Graphics graphics) {
 
+        return this.process(gameLayerList, index, graphics, 0);
+    }
+
+    public boolean process(final BasicArrayList gameLayerList, final int index, final Graphics graphics, final double border) {
         final GDGameLayer gameLayer = (GDGameLayer) gameLayerList.get(index);
         final GDObject gdObject = gameLayer.gdObject;
 
@@ -37,22 +41,22 @@ public class DestroyOutsideBehavior extends GDBehavior {
             return false;
         }
 
-        if(gdObject.xP > this.SceneWindowWidth() + gdObject.Width(graphics)) {
+        if(gdObject.xP > this.SceneWindowWidth() + gdObject.Width(graphics) + border) {
             return true;
         }
 
-        if(gdObject.yP > this.SceneWindowHeight() + gdObject.Width(graphics)) {
+        if(gdObject.yP > this.SceneWindowHeight() + gdObject.Height(graphics) + border) {
             return true;
         }
 
-        if(gdObject.yP < -gdObject.Width(graphics)) {
+        if(gdObject.yP + gdObject.Height(graphics) < -border) {
             return true;
         }
 
-        if(gdObject.xP < -gdObject.Height(graphics)) {
+        if(gdObject.xP + gdObject.Width(graphics) < -border) {
             return true;
         }
-        
+
         return false;
     }
 

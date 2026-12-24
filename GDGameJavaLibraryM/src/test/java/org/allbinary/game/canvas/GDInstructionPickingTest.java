@@ -227,7 +227,17 @@ public final class GDInstructionPickingTest extends TestCase {
         assertFalse(cleanup.process(targets, 0, null));
         layer.gdObject.set("", 50, -20, 0);
         assertTrue(cleanup.process(targets, 0, null));
-        layer.gdObject.set("", 50, 1541, 0);
+        layer.gdObject.set("", 985, 100, 0);
+        assertFalse(cleanup.process(targets, 0, null));
+        layer.gdObject.set("", 986, 100, 0);
+        assertTrue(cleanup.process(targets, 0, null));
+        layer.gdObject.set("", 1985, 100, 0);
+        assertFalse(cleanup.process(targets, 0, null, 1000));
+        layer.gdObject.set("", 1986, 100, 0);
+        assertTrue(cleanup.process(targets, 0, null, 1000));
+        layer.gdObject.set("", 50, 1550, 0);
+        assertFalse(cleanup.process(targets, 0, null, 1000));
+        layer.gdObject.set("", 50, 1551, 0);
         assertTrue(cleanup.process(targets, 0, null, 1000));
     }
 
