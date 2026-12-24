@@ -234,7 +234,7 @@ public class GDToAllBinaryGenerationTool
 
         stringMaker.delete(0, stringMaker.length());
         final String xml = stringMaker.append("<game>").append(XML.toString(gameAsConfigurationJSONObject)).append("<variables><value>movement_angle</value><value>angle</value></variables></game>\n").toString();
-        final String formattedXml = XmlUnicodeReplacer.sanitize(XmlDocumentHelper.getInstance().format(xml));
+        final String formattedXml = XmlUnicodeReplacer.sanitize(XmlUnicodeReplacer.preserveTextLiterals(XmlDocumentHelper.getInstance().format(xml)));
         final String fixQuotes = formattedXml.replace("\"", "&quot;").replace("'", "&apos;")
                 .replace("contentx>", "content>").replace(">assets\\", ">").replace(">assets/", ">")
                 .replace("\u00b0", "deg");

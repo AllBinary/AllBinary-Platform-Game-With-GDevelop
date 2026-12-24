@@ -363,8 +363,22 @@ Created By: Travis Berthelot
                                         </xsl:otherwise>
                                     </xsl:choose>
                 final Rectangle <xsl:value-of select="$name" /><xsl:value-of select="$animationName" /><xsl:value-of select="$position" />CollisionMask = new Rectangle(
+                                <xsl:choose>
+                                <xsl:when test="count(array)&gt;4 and count(../../sprites)=1 and $sized and not(ancestor::layouts[1]/instances[name=$name and (width!=$sized/width or height!=$sized/height)])">
+                                    <xsl:variable name="minx"><xsl:for-each select="array"><xsl:sort select="x" data-type="number" order="ascending"/><xsl:if test="position()=1"><xsl:value-of select="x"/></xsl:if></xsl:for-each></xsl:variable>
+                                    <xsl:variable name="maxx"><xsl:for-each select="array"><xsl:sort select="x" data-type="number" order="descending"/><xsl:if test="position()=1"><xsl:value-of select="x"/></xsl:if></xsl:for-each></xsl:variable>
+                                    <xsl:variable name="miny"><xsl:for-each select="array"><xsl:sort select="y" data-type="number" order="ascending"/><xsl:if test="position()=1"><xsl:value-of select="y"/></xsl:if></xsl:for-each></xsl:variable>
+                                    <xsl:variable name="maxy"><xsl:for-each select="array"><xsl:sort select="y" data-type="number" order="descending"/><xsl:if test="position()=1"><xsl:value-of select="y"/></xsl:if></xsl:for-each></xsl:variable>
+                                    this.pointFactory.createXY((int)(<xsl:value-of select="$minx"/> * <xsl:value-of select="$name"/>LayerInfo.getWidth() / (double)<xsl:value-of select="$name"/>ImageArray[0].getWidth()),
+                                        (int)(<xsl:value-of select="$miny"/> * <xsl:value-of select="$name"/>LayerInfo.getHeight() / (double)<xsl:value-of select="$name"/>ImageArray[0].getHeight())),
+                                    (int)(<xsl:value-of select="$maxx - $minx"/> * <xsl:value-of select="$name"/>LayerInfo.getWidth() / (double)<xsl:value-of select="$name"/>ImageArray[0].getWidth()),
+                                    (int)(<xsl:value-of select="$maxy - $miny"/> * <xsl:value-of select="$name"/>LayerInfo.getHeight() / (double)<xsl:value-of select="$name"/>ImageArray[0].getHeight())
+                                </xsl:when>
+                                <xsl:otherwise>
                                 this.pointFactory.createXY((int) (<xsl:value-of select="array[1]/x" /> * maskScaleX), (int) (<xsl:value-of select="array[1]/y" /> * maskScaleY)),
                                     (int) ((<xsl:value-of select="array[3]/x" /> - <xsl:value-of select="array[1]/x" />) * maskScaleX), (int) ((<xsl:value-of select="array[4]/y" /> - <xsl:value-of select="array[1]/y" />) * maskScaleY)
+                                </xsl:otherwise>
+                                </xsl:choose>
                                 );
                                 
 //                this.logUtil.putF("Rectangle: " + <xsl:value-of select="$name" /><xsl:value-of select="$animationName" /><xsl:value-of select="$position" />CollisionMask, this, this.commonStrings.PROCESS);

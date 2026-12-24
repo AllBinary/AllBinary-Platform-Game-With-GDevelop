@@ -194,6 +194,12 @@ Created By: Travis Berthelot
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
+                <xsl:when test="$typeValue='Checkbox::Checkbox::IsChecked' and ancestor::layouts//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera']">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$typeValue='MouseButtonPressed' and
                         (../conditions[type/value='CompareTimer' or type/value='CompareObjectTimer'] or ../actions[type/value='FireBullet::FireBullet::FireTowardPosition'] or
                          (self::conditions and ../conditions[last()][type/value='BuiltinCommonInstructions::Or']))">
@@ -225,6 +231,12 @@ Created By: Travis Berthelot
                 </xsl:when>
                 <xsl:when test="$typeValue='ObjectTimerPaused' or ($typeValue='VarObjet' and contains(parameters[4],'.Variable(') and ../actions/parameters[contains(.,'.ObjectTimerElapsedTime(')]) or
                             (($typeValue='IsCursorOnObject' or $typeValue='SourisSurObjet') and ../actions[type/value='UnPauseObjectTimer' or type/value='PauseObjectTimer'])">
+                    <xsl:call-template name="instructionConditionGDNode">
+                       <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                       <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="($typeValue='CollisionNP' and ../actions[type/value='Sticker::Sticker::Stick']) or $typeValue='Sticker::IsStuck' or $typeValue='Sticker::Sticker::IsStuck' or ($typeValue='KeyReleased' and (parameters[2]='Back' or parameters[2]='Delete') and ../conditions[type/value='PickRandomInstance'])">
                     <xsl:call-template name="instructionConditionGDNode">
                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                        <xsl:with-param name="forExtension" select="$forExtension"/>
@@ -273,7 +285,7 @@ Created By: Travis Berthelot
                                 $typeValue = 'ObjectVariableAsBoolean' or $typeValue = 'MouseX' or $typeValue = 'MouseY' or
                                 $typeValue = 'FlippableCapability::FlippableBehavior::FlippedX' or $typeValue = 'AnimatableCapability::AnimatableBehavior::Name' or
                                 $typeValue = 'ButtonStates::ButtonFSM::IsPressed' or $typeValue = 'CollisionPoint' or
-                                $typeValue = 'AnimationName' or $typeValue = 'CompareTimer' or
+                                $typeValue = 'AnimationName' or $typeValue = 'CompareTimer' or $typeValue='RepeatEveryXSeconds::Repeat' or
                                 $typeValue = 'TextInput::TextInputObject::Focused' or
                                 $typeValue = 'TextInput::TextInputObject::Text' or
                                 $typeValue = 'VarObjetTxt' or $typeValue = 'StringObjectVariable' or

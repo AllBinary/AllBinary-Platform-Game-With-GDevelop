@@ -343,6 +343,33 @@ class GDInstructionOperands {
         return this.variables.has(owner, field) ? this.variableText(owner, field) : "";
     }
 
+    private String choose(final String argument) throws Exception {
+        final String[] choices=this.text(argument).split(",",-1);
+        return choices[this.util.Random(choices.length-1)];
+    }
+
+    // The original extension accepts a leading decimal (including a signed exponent) like parseFloat.
+    private static double parseChoice(final String raw) {
+        final String value=raw.trim();
+        int index=value.startsWith("+") || value.startsWith("-") ? 1 : 0;
+        final int start=index;
+        while (index<value.length() && value.charAt(index)>='0' && value.charAt(index)<='9') { index++; }
+        int digits=index-start;
+        if (index<value.length() && value.charAt(index)=='.') {
+            index++;
+            while (index<value.length() && value.charAt(index)>='0' && value.charAt(index)<='9') { index++; digits++; }
+        }
+        if (digits==0) { return Double.NaN; }
+        if (index<value.length() && (value.charAt(index)=='E' || value.charAt(index)=='e')) {
+            final int exp=index++;
+            if (index<value.length() && (value.charAt(index)=='-' || value.charAt(index)=='+')) { index++; }
+            final int after=index;
+            while (index<value.length() && value.charAt(index)>='0' && value.charAt(index)<='9') { index++; }
+            if (index==after) { index=exp; }
+        }
+        return Double.parseDouble(value.substring(0,index));
+    }
+
     String text(final String value) throws Exception {
         final String expression = GDInstructionOperands.term(value);
         if (expression.isEmpty() || expression.equals("EMPTY_STRING")) { return ""; }
@@ -364,6 +391,7 @@ class GDInstructionOperands {
                 case "GetArgumentAsString": return GDInstructionOperands.stringValue(this.arguments.getOrDefault(GDInstructionOperands.unquote(arg), ""));
                 case "VariableString": return this.variableText(this.scope(arg), arg.contains("][") ? this.structurePath(arg) : GDInstructionOperands.path(arg));
                 case "GlobalVariableString": return this.variableText(this.game, GDInstructionOperands.path(arg));
+                case "Choose::RandomString": case "Choose::this.gdUtil.RandomString": return this.choose(arg);
                 case "ArrayTools::Join": case "ArrayTools::this.gdUtil.Join":
                     final int comma = GDInstructionOperands.operator(arg, ",");
                     final String source = arg.substring(0, comma).trim();
@@ -614,6 +642,8 @@ class GDInstructionOperands {
                     final double precision = Math.pow(10,this.number(arg.substring(roundSeparator+1)));
                     return Math.floor(this.number(arg.substring(0,roundSeparator))*precision+0.5)/precision;
                 case "round": return Math.floor(this.number(arg) + 0.5);
+                case "Choose::RandomNumber": case "Choose::this.gdUtil.RandomNumber":
+                    return GDInstructionOperands.parseChoice(this.choose(arg));
                 case "RandomWithStep":
                     final int stepSeparator = GDInstructionOperands.operator(arg, ",");
                     final int limitSeparator = GDInstructionOperands.operator(arg.substring(0, stepSeparator), ",");
@@ -649,6 +679,7 @@ class GDInstructionOperands {
                 case "TimeScale": return this.state.timeScale;
                 case "LayerTimeScale": return this.state.layerTimeScale.getOrDefault(this.text(arg), 1.0);
                 case "Time": if (arg.equals("\"timestamp\"")) { return System.currentTimeMillis(); } break;
+                case "CameraZoom": return this.state.cameraZoom(this.cameraLayer(arg));
                 case "CameraX": case "CameraCenterX": return this.state.cameraLeft(this.cameraLayer(arg)) + this.util.SceneWindowWidth() / 2.0;
                 case "CameraY": case "CameraCenterY": return this.state.cameraTop(this.cameraLayer(arg)) + this.util.SceneWindowHeight() / 2.0;
                 case "CameraRotation": case "VueRotation": case "CameraAngle":
@@ -726,6 +757,12 @@ class GDInstructionOperands {
                         if (method.equals("ForceAngle")) { return this.state.eventForces.angle(layer); }
                         if (method.equals("ObjectTimerElapsedTime")) {
                             return this.state.readObjectTimer(layer,this.text(arg));
+                        }
+                        if (method.equals("AngleToObject")) {
+                            this.collect(arg.trim(),this.other);
+                            if (this.other.isEmpty()) { return 0; }
+                            final GDObject center = this.sourceLayer(this.other).gdObject;
+                            return Math.toDegrees(Math.atan2(center.CenterY()-layer.gdObject.CenterY(),center.CenterX()-layer.gdObject.CenterX()));
                         }
                         if (method.equals("AngleToPosition")) {
                             final int angleSeparatorForPoint = GDInstructionOperands.operator(arg,",");

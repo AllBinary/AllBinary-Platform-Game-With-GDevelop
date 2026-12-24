@@ -83,6 +83,48 @@ public class XmlUnicodeReplacer {
         
     }
 
+    /** Preserve quoted text, but leave resource identifiers and Java symbols on the normal sanitation path. */
+    public static String preserveTextLiterals(final String xml) {
+        final StringBuilder result=new StringBuilder();
+        int previous=0;
+        int cursor=0;
+        while (true) {
+            final int start=xml.indexOf("<parameters>",cursor);
+            if (start<0) { break; }
+            final int content=start+"<parameters>".length();
+            final int end=xml.indexOf('<',content);
+            if (end<0) { break; }
+            cursor=end;
+            if (!xml.startsWith("</parameters>",end)) { continue; }
+            int first=content;
+            while (first<end && xml.charAt(first)<128) { first++; }
+            if (first==end) { continue; }
+            final int typeStart=xml.lastIndexOf("<value>",start);
+            final int typeEnd=xml.lastIndexOf("</value>",start);
+            final String type=typeStart<0 || typeEnd<=typeStart || typeEnd-typeStart>128 ? ""
+                    : xml.substring(typeStart+"<value>".length(),typeEnd);
+            if (!"TextObject::String".equals(type) && !"TextContainerCapability::TextContainerBehavior::SetValue".equals(type)
+                    && !"BBText::SetBBText".equals(type) && !"BitmapText::BitmapTextObject::SetText".equals(type)
+                    && !"SetStringVariable".equals(type) && !"SetStringObjectVariable".equals(type)
+                    && !xml.substring(content,end).contains("Choose::RandomString(")) { continue; }
+            boolean literal=false;
+            boolean escaped=false;
+            for (int index=content;index<end;index++) {
+                final int code=xml.codePointAt(index);
+                final boolean encoded=xml.startsWith("&quot;",index);
+                if (!escaped && (code=='"' || encoded)) { literal=!literal; }
+                if (encoded) { index+="&quot;".length()-1; }
+                if (literal && code>=128 && (code<0xd800 || code>=0xe000 && code<=0xfffd || code>=0x10000)) {
+                    result.append(xml,previous,index).append("&#").append(code).append(';');
+                    index+=Character.charCount(code)-1;
+                    previous=index+1;
+                }
+                escaped=code=='\\' && !escaped;
+            }
+        }
+        return previous==0 ? xml : result.append(xml,previous,xml.length()).toString();
+    }
+
     public static String sanitize(final String content) {
 
         final List<String> positions = XmlUnicodeReplacer.findNonAsciiPositions(content, 20);

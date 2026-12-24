@@ -726,10 +726,18 @@ Created By: Travis Berthelot
             </xsl:call-template>
         </xsl:if>
     </xsl:template>
-    <!-- A new base-layer object starts above the placed objects on a baked map. -->
+    <!-- Place new base-layer objects above the background and existing base objects. -->
     <xsl:template name="createdBaseDepth">
         <xsl:choose>
-            <xsl:when test="normalize-space(translate(.,'&quot;',''))='' and ancestor::layouts/objects[bakedTileMap='true']">
+            <xsl:when test="translate(.,'&quot;','')='Background' and ancestor::layouts[1]/layers[1]/name='Background'">
+                <xsl:variable name="back" select="ancestor::layouts[1]/instances[layer='Background' and number(zOrder)=number(zOrder)]"/>
+                <xsl:for-each select="$back">
+                    <xsl:sort select="zOrder" data-type="number" order="descending"/>
+                    <xsl:if test="position()=1"><xsl:value-of select="1+number(zOrder)"/></xsl:if>
+                </xsl:for-each>
+                <xsl:if test="not($back)">1</xsl:if>
+            </xsl:when>
+            <xsl:when test="normalize-space(translate(.,'&quot;',''))='' and (ancestor::layouts/objects[bakedTileMap='true'] or ancestor::layouts[1]/layers[1]/name='Background')">
                 <xsl:variable name="base" select="ancestor::layouts[1]/instances[not(string(layer)) and number(zOrder)=number(zOrder)]"/>
                 <xsl:for-each select="$base">
                     <xsl:sort select="zOrder" data-type="number" order="descending"/>

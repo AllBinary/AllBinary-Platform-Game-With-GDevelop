@@ -419,6 +419,12 @@ Created By: Travis Berthelot
                     //PrimitiveDrawing::Drawer - clearBetweenFrames - END
 
                         this.globals.activate();
+                        <xsl:for-each select="objects/behaviors[type='SineMovement::SineMovement' and CenterPointX and CenterPointY and HorizontalDistance and VerticalDistance and HorizontalSpeed and VerticalSpeed and SineProgressX and SineProgressY]">
+                            this.globals.instructions.sineMotion(this.globals.<xsl:value-of select="../name"/>GDGameLayerList,"<xsl:value-of select="name"/>",
+                                <xsl:value-of select="CenterPointX"/>, <xsl:value-of select="CenterPointY"/>, <xsl:value-of select="HorizontalDistance"/>, <xsl:value-of select="VerticalDistance"/>,
+                                <xsl:value-of select="HorizontalSpeed"/>, <xsl:value-of select="VerticalSpeed"/>, <xsl:value-of select="SineProgressX"/>, <xsl:value-of select="SineProgressY"/>,
+                                this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
+                        </xsl:for-each>
                         <xsl:if test="objects/behaviors[type='Sticker::Sticker'] or /game/objects/behaviors[type='Sticker::Sticker']">
                         // Apply attachments before Physics2 reads the kinematic transforms.
                         this.globals.instructions.updateAttachments();
@@ -624,7 +630,7 @@ Created By: Travis Berthelot
                                </xsl:for-each>
                                </xsl:if>
                                if (layerDelta != 0 || (this.globals.instructions.timeScale == 1 <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> this.globals.instructions.layerTimeScale.isEmpty())) {
-                                   <xsl:if test="/game//actions/type/value='ZoomCamera'">
+                                   <xsl:if test="/game//actions/type/value='ZoomCamera' or /game//actions/type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera'">
                                    gameLayer.viewZoom = this.globals.instructions.cameraZoom(gameLayer.gdObject.gdLayerName);
                                    </xsl:if>
                                    <xsl:for-each select="gdBitmap">
@@ -648,6 +654,15 @@ Created By: Travis Berthelot
                                    gameLayer.viewOriginY = <xsl:value-of select="round($origin/y - $ownerOrigin/y)"/>;
                                        </xsl:if>
                                    </xsl:if>
+                                   <xsl:if test="type='Sprite' and animations and not(animations[count(directions/sprites)!=1]) and ../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera']">
+                                   switch (gameLayer.gdObject.animation) {
+                                       <xsl:for-each select="animations">
+                                       case <xsl:value-of select="position()-1"/>:
+                                           gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="directions/sprites/image"/>");
+                                           break;
+                                       </xsl:for-each>
+                                   }
+                                   </xsl:if>
                                    <xsl:if test="type='PanelSpriteObject::PanelSprite' and string-length(texture)>0">
                                    gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="texture"/>");
                                    gameLayer.configurePanel(<xsl:choose><xsl:when test="leftMargin"><xsl:value-of select="leftMargin"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="topMargin"><xsl:value-of select="topMargin"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="rightMargin"><xsl:value-of select="rightMargin"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="bottomMargin"><xsl:value-of select="bottomMargin"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="tiled"><xsl:value-of select="tiled"/></xsl:when><xsl:otherwise>false</xsl:otherwise></xsl:choose>);
@@ -661,6 +676,9 @@ Created By: Travis Berthelot
                                    </xsl:if>
                                    <xsl:if test="gdToggle">
                                    this.globals.instructions.updateSwitch(gameLayer,<xsl:value-of select="gdToggle='true'"/>);
+                                   </xsl:if>
+                                   <xsl:if test="type='PrimitiveDrawing::Drawer' and ../events//actions[type/value='PrimitiveDrawing::Rectangle' and parameters[1]=current()/name] and ../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera'] and outlineColor/r">
+                                   gameLayer.control().outline = <xsl:value-of select="outlineColor/r*65536 + outlineColor/g*256 + outlineColor/b"/>;
                                    </xsl:if>
                                    gameLayer.process(layerDelta);
                                    <xsl:for-each select="behaviors[type='TopDownMovementBehavior::TopDownMovementBehavior' and (not(viewpoint) or viewpoint='TopDown')]">

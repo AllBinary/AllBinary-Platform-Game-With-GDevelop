@@ -14,6 +14,8 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import javax.microedition.lcdui.Canvas;
 import org.allbinary.game.configuration.persistance.JSONPersistance;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDViewControl;
+import org.allbinary.game.layout.GDUtil;
 import org.allbinary.game.layout.GDObject;
 import org.allbinary.game.layer.GDWorldImage;
 import org.allbinary.game.layer.GDButtonEffect;
@@ -400,17 +402,43 @@ public final class GDInstructionState {
 
     final HashMap<String, Double> eventNumbers = new HashMap<>();
 
+    private int groupCoordinate(final GDGameLayer layer, final int pixel, final boolean horizontal) {
+        final String name = layer.gdObject.gdLayerName;
+        if (!this.groupCamera || !this.followedViews.containsKey(name)) { return pixel; }
+        final GDUtil util = GDUtil.getInstance();
+        final int center = (horizontal ? util.SceneWindowWidth() : util.SceneWindowHeight()) / 2;
+        return this.projectedOrigin(name,horizontal) + center + (int)Math.round((pixel-center)/this.cameraZoom(name));
+    }
+
+    public boolean overNamedObjects(final GDSceneGlobals scene, final GDGlobals game, final String name, final GPoint point) throws Exception {
+        final ArrayList<GDGameLayer> members = new ArrayList<>();
+        this.variables.collect(scene,name,members);
+        if (members.isEmpty()) { this.variables.collect(game,name,members); }
+        for (final GDGameLayer item : members) {
+            if (item.isDestroyed() || !item.isVisible() || !this.layerVisible(item.gdObject.gdLayerName)) { continue; }
+            final int x = this.groupCoordinate(item,point.getX(),true);
+            final int y = this.groupCoordinate(item,point.getY(),false);
+            if (item.viewControl != GDViewControl.EMPTY) {
+                if (item.viewControl.contains(x-item.getXP(),y-item.getYP())) { return true; }
+            } else if (x>=item.getXP() && x<item.getX2() && y>=item.getYP() && y<item.getY2()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean groupCamera;
     private static final class Drag {
         final GDGameLayer layer;
         final String behavior;
         final int offsetX;
         final int offsetY;
 
-        Drag(final GDGameLayer layer, final String behavior, final GPoint point) {
+        Drag(final GDGameLayer layer, final String behavior, final int x, final int y) {
             this.layer = layer;
             this.behavior = behavior;
-            this.offsetX = point.getX() - layer.getXP();
-            this.offsetY = point.getY() - layer.getYP();
+            this.offsetX = x - layer.getXP();
+            this.offsetY = y - layer.getYP();
         }
     }
 
@@ -438,12 +466,13 @@ public final class GDInstructionState {
         for (final Drag active : this.drags.values()) {
             if (active.layer == layer) { return; }
         }
-        this.drags.put(id,new Drag(layer,behavior,point));
+        this.drags.put(id,new Drag(layer,behavior,this.groupCoordinate(layer,point.getX(),true),this.groupCoordinate(layer,point.getY(),false)));
     }
 
-    public void startTouch(final int id, final GPoint point) {
+    public void startTouch(final int id, final GPoint point) throws Exception {
         this.drags.remove(id);
         this.pressedButton = GDPointer.getInstance().latestButton();
+        if (this.pressedButton==1) { this.controlInput(id,point,true,false); }
         this.pressNumber++;
         this.touchStarted = true;
         if (this.pressedButton==1) { this.swipe.begin(id,point,this.sceneMillis); }
@@ -453,11 +482,13 @@ public final class GDInstructionState {
     }
 
     public void moveTouch(final int id, final GPoint point, final boolean ended) throws Exception {
+        this.controlInput(id,point,false,ended);
         this.swipe.move(id,point,ended,this.sceneMillis,this.frameIndex);
         if (this.drags.containsKey(id)) {
             final Drag drag = this.drags.get(id);
             if (!drag.layer.isDestroyed() && this.enabled(drag.layer,drag.behavior)) {
-                drag.layer.setPosition(point.getX()-drag.offsetX,point.getY()-drag.offsetY,drag.layer.getZP());
+                drag.layer.setPosition(this.groupCoordinate(drag.layer,point.getX(),true)-drag.offsetX,
+                        this.groupCoordinate(drag.layer,point.getY(),false)-drag.offsetY,drag.layer.getZP());
                 drag.layer.updateGDObject(0);
                 if (ended) { this.dropped.add(drag.layer); }
             } else {
@@ -555,6 +586,35 @@ public final class GDInstructionState {
         return horizontal ? point.getX() : point.getY();
     }
     final WeakHashMap<GDGameLayer,Double> sliderValues = new WeakHashMap<>();
+    private final ArrayList<GDGameLayer> viewControls = new ArrayList<>();
+    private final HashMap<Integer,GDGameLayer> controlPointers = new HashMap<>();
+
+    boolean hasViewControl(final GDGameLayer layer) {
+        return this.viewControls.contains(layer);
+    }
+
+    public void addViewControl(final GDGameLayer layer) {
+        if (!this.viewControls.contains(layer)) { this.viewControls.add(layer); }
+    }
+
+    private void controlInput(final int id, final GPoint point, final boolean press, final boolean ended) throws Exception {
+        if (press) {
+            this.controlPointers.remove(id);
+            for (final GDGameLayer control : this.viewControls) {
+                if (control.isVisible() && !control.isDestroyed() && this.layerVisible(control.gdObject.gdLayerName)
+                        && control.viewControl.contains(point.getX()-control.getXP(),point.getY()-control.getYP())) {
+                    this.controlPointers.put(id,control);
+                    break;
+                }
+            }
+        }
+        if (this.controlPointers.containsKey(id)) {
+            final GDGameLayer control = this.controlPointers.get(id);
+            control.viewControl.input(point.getX()-control.getXP(),press);
+            this.sliderValues.put(control,control.viewControl.value());
+            if (ended) { this.controlPointers.remove(id); }
+        }
+    }
     private int sampledX;
     private int sampledY;
     private int sampledColor;
@@ -750,6 +810,13 @@ public final class GDInstructionState {
         this.timerStarts.put(timer, this.sceneMillis);
     }
 
+    boolean repeatEvery(final String timer, final double interval) {
+        this.timerStarts.putIfAbsent(timer,this.sceneMillis);
+        if (this.timerSeconds(timer)<interval) { return false; }
+        this.resetTimer(timer);
+        return true;
+    }
+
     double timerSeconds(final String timer) {
         return (this.pausedTimers.getOrDefault(timer, this.sceneMillis) - this.timerStarts.getOrDefault(timer, 0L)) * 0.001;
     }
@@ -769,6 +836,7 @@ public final class GDInstructionState {
 
     public long beginFrame(final long elapsed, final int minimumFPS) {
         this.frameIndex++;
+        for (final GDGameLayer control : this.viewControls) { control.viewControl.beginFrame(); }
         this.sampled = false;
         this.layerDeltas.clear();
         // Match GDevelop's time manager before applying scene and layer scales.
@@ -915,6 +983,19 @@ public final class GDInstructionState {
         this.projectView(name, (int)Math.round(view[0]), (int)Math.round(view[1]));
     }
 
+    void easeView(final String name, final double left, final double top, final double targetZoom, final double ratio) {
+        this.groupCamera = true;
+        if (!this.followedViews.containsKey(name)) {
+            this.followedViews.put(name,new double[]{this.cameraLeft(name),this.cameraTop(name)});
+        }
+        final double[] view = this.followedViews.get(name);
+        view[0] += (left-view[0])*ratio;
+        view[1] += (top-view[1])*ratio;
+        this.projectView(name,(int)Math.round(view[0]),(int)Math.round(view[1]));
+        final double zoom = this.cameraZoom(name);
+        this.setCameraZoom(name,zoom+(targetZoom-zoom)*ratio);
+    }
+
     void centerWorldView(final String name, final int x, final int y) {
         if (!this.followedViews.containsKey(name)) { this.followedViews.put(name, new double[2]); }
         final double[] view = this.followedViews.get(name);
@@ -940,6 +1021,7 @@ public final class GDInstructionState {
 
     public void reset() {
         this.attachments.clear();
+        this.oscillations.clear();
         this.swipe.enabled = false;
         this.swipe.active = false;
         this.swipe.endFrame = -1;
@@ -948,6 +1030,7 @@ public final class GDInstructionState {
         this.swipe.x = this.swipe.lastX = 0;
         this.swipe.y = this.swipe.lastY = 0;
         this.swipe.layer = "";
+        this.groupCamera = false;
         this.followedViews.clear();
         this.followLimits.clear();
         this.worldImages.clear();
@@ -961,6 +1044,8 @@ public final class GDInstructionState {
         this.stickAngles.clear();
         this.eventForces.reset();
         this.sliderValues.clear();
+        this.controlPointers.clear();
+        this.viewControls.clear();
         this.sampled = false;
         this.disabledBehaviors.clear();
         this.topDown.reset();
@@ -1094,6 +1179,8 @@ public final class GDInstructionState {
     private boolean hasKey(final HashSet<Integer> keys, final String name) {
         if ("LShift".equalsIgnoreCase(name)) { return keys.contains(16); }
         if ("LControl".equalsIgnoreCase(name)) { return keys.contains(17); }
+        if ("Back".equalsIgnoreCase(name) || "Backspace".equalsIgnoreCase(name)) { return keys.contains(8); }
+        if ("Delete".equalsIgnoreCase(name)) { return keys.contains(127); }
         if ("Space".equalsIgnoreCase(name)) { return keys.contains(32); }
         if ("Up".equalsIgnoreCase(name)) { return keys.contains(Canvas.UP); }
         if ("Down".equalsIgnoreCase(name)) { return keys.contains(Canvas.DOWN); }
@@ -1148,7 +1235,8 @@ public final class GDInstructionState {
         for (int i = layers.size() - 1; i >= 0; i--) {
             final GDGameLayer layer = (GDGameLayer) layers.get(i);
             if (this.layerVisible(layer.gdObject.gdLayerName) && (selected < 0 || layer.getZP() > top) && !layer.isDestroyed()
-                    && rectangles.isInside(layer.getXP(), layer.getYP(), layer.getX2(), layer.getY2(), x, y)) {
+                    && rectangles.isInside(layer.getXP(), layer.getYP(), layer.getX2(), layer.getY2(),
+                        this.groupCoordinate(layer,x,true), this.groupCoordinate(layer,y,false))) {
                 selected = i;
                 top = layer.getZP();
             }
@@ -1223,16 +1311,51 @@ public final class GDInstructionState {
         return (int) new GDInstructionOperands(scene, game).number(expression);
     }
 
+    private final WeakHashMap<GDGameLayer,double[]> oscillations = new WeakHashMap<>();
+
+    public void sineMotion(final BasicArrayList layers, final String behavior, final double x, final double y,
+            final double horizontal, final double vertical, final double speedX, final double speedY,
+            final double phaseX, final double phaseY, final long elapsed) throws Exception {
+        for (int i=0; i<layers.size(); i++) {
+            final GDGameLayer layer = (GDGameLayer)layers.get(i);
+            if (layer.isDestroyed() || !this.enabled(layer,behavior)) { continue; }
+            if (!this.oscillations.containsKey(layer)) {
+                final boolean initial = x==0 && y==0;
+                this.oscillations.put(layer,new double[]{initial ? layer.gdObject.X() : x,
+                        initial ? layer.gdObject.Y() : y, phaseX, phaseY});
+            }
+            final double[] location = this.oscillations.get(layer);
+            final int left = horizontal==0 ? layer.gdObject.X() : (int)Math.round(location[0]+Math.cos(Math.toRadians(location[2]))*horizontal);
+            final int top = vertical==0 ? layer.gdObject.Y() : (int)Math.round(location[1]+Math.sin(Math.toRadians(location[3]))*vertical);
+            layer.setPosition(left,top,layer.getZP());
+            layer.updateGDObject(0);
+            location[2] = (location[2]+speedX*elapsed*0.001)%360;
+            location[3] = (location[3]+speedY*elapsed*0.001)%360;
+        }
+    }
+
+    boolean attached(final GDGameLayer child, final GDGameLayer base) throws Exception {
+        return this.attachments.containsKey(child) && this.attachments.get(child).base==base && !base.isDestroyed();
+    }
+
     private static final class Attachment {
         final GDGameLayer base;
         final int dx;
         final int dy;
         final int start;
         final int offset;
+        final float baseX;
+        final float baseY;
+        float lastX;
+        float lastY;
 
         Attachment(final GDGameLayer child, final GDGameLayer base) {
             this.base = base;
             this.start = base.gdObject.Angle();
+            this.baseX = Math.max(0.0001f,Math.abs(base.gdObject.scaleX));
+            this.baseY = Math.max(0.0001f,Math.abs(base.gdObject.scaleY));
+            this.lastX = this.baseX;
+            this.lastY = this.baseY;
             this.offset = child.gdObject.Angle()-this.start;
             this.dx = child.gdObject.CenterX()-base.gdObject.CenterX();
             this.dy = child.gdObject.CenterY()-base.gdObject.CenterY();
@@ -1243,8 +1366,19 @@ public final class GDInstructionState {
             final double radians = Math.toRadians(angle-this.start);
             final double cos = Math.cos(radians);
             final double sin = Math.sin(radians);
-            child.setPosition(this.base.gdObject.CenterX()+(int)Math.round(this.dx*cos-this.dy*sin)-child.gdObject.width/2,
-                    this.base.gdObject.CenterY()+(int)Math.round(this.dx*sin+this.dy*cos)-child.gdObject.height/2,child.getZP());
+            final float sx = Math.max(0.0001f,Math.abs(this.base.gdObject.scaleX));
+            final float sy = Math.max(0.0001f,Math.abs(this.base.gdObject.scaleY));
+            final double dx = this.dx*sx/this.baseX;
+            final double dy = this.dy*sy/this.baseY;
+            if (sx != this.lastX || sy != this.lastY) {
+                child.gdObject.scaleX *= sx/this.lastX;
+                child.gdObject.scaleY *= sy/this.lastY;
+                child.updateSize();
+                this.lastX = sx;
+                this.lastY = sy;
+            }
+            child.setPosition(this.base.gdObject.CenterX()+(int)Math.round(dx*cos-dy*sin)-child.gdObject.width/2,
+                    this.base.gdObject.CenterY()+(int)Math.round(dx*sin+dy*cos)-child.gdObject.height/2,child.getZP());
             child.gdObject.setAngle((short)(angle+this.offset),child);
             child.updateGDObject(0);
         }

@@ -17,7 +17,7 @@ Created By: Travis Berthelot
 
     <xsl:import href="../GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDNodeIdXml.xsl" />
     
-    <xsl:output method="html" indent="yes" />
+    <xsl:output method="xml" encoding="UTF-8" omit-xml-declaration="yes" indent="no" />
 
     <xsl:template match="/game">
 

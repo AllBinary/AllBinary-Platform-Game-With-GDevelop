@@ -131,7 +131,7 @@ Created By: Travis Berthelot
                     //Create - Instances - //zOrder - <xsl:value-of select="zOrder" />
                     //layer=<xsl:value-of select="layer" /> (Base Layer is emtpy)
                     <xsl:choose>
-                        <xsl:when test="contains(layer, 'Below') or contains(layer, 'touch')"><xsl:value-of select="zOrder"/></xsl:when>
+                        <xsl:when test="contains(layer, 'Below') or contains(layer, 'touch') or (layer='Background' and ../layers[1]/name=layer)"><xsl:value-of select="zOrder"/></xsl:when>
                         <xsl:when test="contains(layer, 'Above')"><xsl:value-of select="zOrder + 400"/></xsl:when>
                         <xsl:when test="contains(layer, 'Overlay') or contains(layer, 'UI') or contains(layer, 'gui')"><xsl:value-of select="zOrder + 600"/></xsl:when>
                         <xsl:when test="contains(layer, 'Top')"><xsl:value-of select="zOrder + 800"/></xsl:when>
@@ -227,6 +227,17 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$gameLayer"/>.initField(this.gdUtil.SceneWindowWidth(), this.gdUtil.SceneWindowHeight(), <xsl:value-of select="CellWidth"/>, <xsl:value-of select="CellHeight"/>);
                         <xsl:value-of select="$gameLayer"/>.field.setFill(<xsl:value-of select="../fillColor/r"/>,<xsl:value-of select="../fillColor/g"/>,<xsl:value-of select="../fillColor/b"/>,<xsl:value-of select="../fillOpacity"/>);
                         </xsl:for-each>
+                        <xsl:if test="../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera']">
+                        <xsl:for-each select="../objects[name=$name]/behaviors[type='DraggableSliderControl::DraggableSliderControl']">
+                        <xsl:value-of select="$gameLayer"/>.control().slider(<xsl:value-of select="TrackWidth"/>,<xsl:value-of select="TrackHeight"/>,<xsl:value-of select="ThumbWidth"/>,<xsl:choose><xsl:when test="contains(ThumbColor,';')"><xsl:value-of select="$gameLayer"/>.control().parseColor("<xsl:value-of select="normalize-space(ThumbColor)"/>")</xsl:when><xsl:otherwise>0x1877d3</xsl:otherwise></xsl:choose>,
+                                <xsl:value-of select="sum(ValueMin)"/>,<xsl:choose><xsl:when test="ValueMax"><xsl:value-of select="ValueMax"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>,<xsl:value-of select="sum(TickSpacing)"/>,<xsl:value-of select="sum(Value)"/>);
+                        this.globals.instructions.addViewControl(<xsl:value-of select="$gameLayer"/>);
+                        </xsl:for-each>
+                        <xsl:for-each select="../objects[name=$name]/behaviors[type='Checkbox::Checkbox']">
+                        <xsl:value-of select="$gameLayer"/>.control().checkbox(<xsl:value-of select="SideLength"/>,<xsl:choose><xsl:when test="contains(PrimaryColor,';')"><xsl:value-of select="$gameLayer"/>.control().parseColor("<xsl:value-of select="normalize-space(PrimaryColor)"/>")</xsl:when><xsl:otherwise>0x1877d3</xsl:otherwise></xsl:choose>,<xsl:value-of select="Checked='true'"/>);
+                        this.globals.instructions.addViewControl(<xsl:value-of select="$gameLayer"/>);
+                        </xsl:for-each>
+                        </xsl:if>
                         <xsl:for-each select="../objects[name=$name and barMaximum]">
                         <xsl:value-of select="$gameLayer"/>.initResourceBar(<xsl:value-of select="barMaximum"/>, <xsl:value-of select="barInitial"/>);
                         </xsl:for-each>
@@ -250,7 +261,7 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$gameLayer"/>.initScrollView("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="scrollAtlas"/></xsl:call-template>",<xsl:value-of select="scrollWidth"/>,<xsl:value-of select="scrollHeight"/>,<xsl:value-of select="scrollTrack"/>,<xsl:value-of select="scrollThumb"/>);
                         </xsl:for-each>
                         <xsl:variable name="bb" select="$initialLabel/.."/>
-                        <xsl:if test="not($bb/bbText='true') and contains($initialLabel,'&#10;') and not(string($bb/font)) and $bb/characterSize &gt; 0 and $bb/color/r and $bb/color/g and $bb/color/b">
+                        <xsl:if test="not($bb/bbText='true') and (contains($initialLabel,'&#10;') or ../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera']) and not(string($bb/font)) and $bb/characterSize &gt; 0 and $bb/color/r and $bb/color/g and $bb/color/b">
                         <xsl:value-of select="$gameLayer"/>.textStyle().size = <xsl:value-of select="round($bb/characterSize)"/>;
                         <xsl:value-of select="$gameLayer"/>.textStyle().color = <xsl:value-of select="$bb/color/r * 65536 + $bb/color/g * 256 + $bb/color/b"/>;
                         </xsl:if>

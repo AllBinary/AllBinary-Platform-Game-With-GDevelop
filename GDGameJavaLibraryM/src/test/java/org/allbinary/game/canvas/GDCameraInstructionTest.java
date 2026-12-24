@@ -2,6 +2,7 @@ package org.allbinary.game.canvas;
 
 import junit.framework.TestCase;
 import org.allbinary.game.layout.GDUtil;
+import org.allbinary.game.layer.GDViewControl;
 import org.allbinary.util.BasicArrayList;
 
 public final class GDCameraInstructionTest extends TestCase {
@@ -10,6 +11,39 @@ public final class GDCameraInstructionTest extends TestCase {
 
     private GDInstruction action(final String type, final String... parameters) {
         return new GDInstruction(this.scene, this.game, new BasicArrayList[0], type, false, parameters);
+    }
+
+    public void testCopyCameraAndFractionalFollow() throws Exception {
+        final GDInstructionState state = this.scene.instructions;
+        state.easeView("", 300, -80, 0.5, 0.25);
+        assertEquals(75, state.cameraLeft(""));
+        assertEquals(-20, state.cameraTop(""));
+        assertEquals(0.875, state.cameraZoom(""), 0.00001);
+        this.action("CopyCameraSettings::CopyCameraSettings","","\"\"","","\"Ocean\"","","","","","").execute();
+        assertEquals(75, state.cameraLeft("Ocean"));
+        assertEquals(-20, state.cameraTop("Ocean"));
+        assertEquals(0.875, state.cameraZoom("Ocean"),0.00001);
+        state.easeView("", 300, -80, 0.5, 1);
+        this.action("CopyCameraSettings::CopyCameraSettings","","\"\"","","\"Ocean\"","","no","yes","no","").execute();
+        assertEquals(75, state.cameraLeft("Ocean"));
+        assertEquals(-80, state.cameraTop("Ocean"));
+        assertEquals(0.875, state.cameraZoom("Ocean"),0.00001);
+    }
+
+    public void testZoomSliderTicksAndBounds() {
+        final GDViewControl slider = new GDViewControl();
+        slider.slider(200,4,20,0x1877d3,0,4,0.1,1);
+        slider.input(24,true);
+        assertEquals(0.5, slider.value(),0.0001);
+        slider.input(-15,false);
+        assertEquals(0.0, slider.value(),0.0001);
+        slider.input(250,false);
+        assertEquals(4.0, slider.value(),0.0001);
+        final GDViewControl check = new GDViewControl();
+        check.checkbox(24,0x1877d3,true);
+        check.input(12,true);
+        check.input(12,false);
+        assertFalse(check.checked());
     }
 
     public void testLayerAngleAndBorders() throws Exception {

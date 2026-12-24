@@ -73,6 +73,12 @@ Created By: Travis Berthelot
                             if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()) { return false; }
                             </xsl:for-each>
                             </xsl:if>
+                            <xsl:if test="ancestor::layouts//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera']">
+                            if (!this.globals.instructions.pointerReleased("<xsl:value-of select="translate(parameters[2],'&quot;','')"/>")) { return false; }
+                            <xsl:for-each select="../conditions[type/value='BuiltinCommonInstructions::Not' and count(subInstructions)=1]/subInstructions[type/value='IsCursorOnObject']">
+                            if (this.globals.instructions.overNamedObjects(this.globals,this.gameGlobals,"<xsl:value-of select="parameters[1]"/>",motionGestureEvent.getCurrentPoint())) { return false; }
+                            </xsl:for-each>
+                            </xsl:if>
                             <xsl:if test="../conditions[type/value='CollisionPoint'] and ancestor::layouts">
                             if (!this.globals.instructions.pointerReleased("<xsl:value-of select="parameters[2]"/>")) { return false; }
                             <xsl:for-each select="../conditions[type/value='CollisionPoint' or type/value='ObjectStack::Contains' or type/value='ObjectStack::HasOnTop' or type/value='ObjectStack::ContainsAt' or type/value='ObjectStack::ContainsBetween']">

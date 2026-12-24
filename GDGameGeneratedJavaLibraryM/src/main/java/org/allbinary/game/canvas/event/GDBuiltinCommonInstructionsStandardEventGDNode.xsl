@@ -168,6 +168,13 @@ Created By: Travis Berthelot
                             <xsl:call-template name="actionsProcessing"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="methodCall">process()</xsl:with-param></xsl:call-template>
                         }
                     </xsl:when>
+                    <xsl:when test="conditions[type/value='KeyReleased' and (parameters[2]='Back' or parameters[2]='Delete')] and conditions[type/value='PickRandomInstance'] and not(events)">
+                        if (<xsl:for-each select="conditions">
+                            <xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>
+                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()</xsl:for-each>) {
+                            <xsl:call-template name="actionsProcessing"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="methodCall">process()</xsl:with-param></xsl:call-template>
+                        }
+                    </xsl:when>
                     <xsl:when test="$pressedDelete">
                         final BasicArrayList pressedCandidates = <xsl:call-template name="globals"><xsl:with-param name="name" select="$deleteName"/></xsl:call-template>.<xsl:value-of select="$deleteName"/>GDGameLayerList;
                         boolean hit = false;

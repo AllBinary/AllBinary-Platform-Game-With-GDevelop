@@ -116,20 +116,44 @@ public final class GDWorldImage {
         return this.translucent[0];
     }
 
+    private Image[] repeated = new Image[0];
+
+    private Image repeatedTile() {
+        if (this.repeated.length == 0) {
+            // A whole number of repeats preserves the texture phase when scrolling.
+            final int width = 256/this.width*this.width;
+            final int height = 256/this.height*this.height;
+            final int[] sourcePixels = new int[this.width*this.height];
+            this.source.getRGB(sourcePixels,0,this.width,0,0,this.width,this.height);
+            final int[] pixels = new int[width*height];
+            for (int y=0; y<height; y++) {
+                for (int x=0; x<width; x+=this.width) {
+                    System.arraycopy(sourcePixels,(y%this.height)*this.width,pixels,y*width+x,this.width);
+                }
+            }
+            this.repeated = new Image[]{Image.createRGBImage(pixels,width,height,true)};
+        }
+        return this.repeated[0];
+    }
+
     public void tile(final Graphics graphics, final int x, final int y, final int w, final int h,
             final int offsetX, final int offsetY, final int opacity) {
         if (opacity <= 0) { return; }
-        final Image tile = this.tileImage(opacity);
+        final boolean repeat = opacity >= 255 && this.width>0 && this.height>0 && this.width<=128 && this.height<=128
+                && (long)w*h > 256L*256;
+        final Image tile = repeat ? this.repeatedTile() : this.tileImage(opacity);
+        final int tileWidth = tile.getWidth();
+        final int tileHeight = tile.getHeight();
         final int left = Math.max(x,graphics.getClipX());
         final int top = Math.max(y,graphics.getClipY());
         final int right = Math.min(x+w,graphics.getClipX()+graphics.getClipWidth());
         final int bottom = Math.min(y+h,graphics.getClipY()+graphics.getClipHeight());
         for (int row=top;row<bottom;) {
-            final int sy = Math.floorMod(row-y+offsetY,this.height);
-            final int rows = Math.min(this.height-sy,bottom-row);
+            final int sy = Math.floorMod(row-y+offsetY,tileHeight);
+            final int rows = Math.min(tileHeight-sy,bottom-row);
             for (int col=left;col<right;) {
-                final int sx = Math.floorMod(col-x+offsetX,this.width);
-                final int columns = Math.min(this.width-sx,right-col);
+                final int sx = Math.floorMod(col-x+offsetX,tileWidth);
+                final int columns = Math.min(tileWidth-sx,right-col);
                 graphics.drawRegion(tile,sx,sy,columns,rows,0,col,row,Graphics.LEFT|Graphics.TOP);
                 col += columns;
             }

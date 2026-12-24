@@ -13,7 +13,7 @@ import java.nio.ByteBuffer;
 /** A text layer generated from the project's font and text properties. */
 final class GDSceneLabel {
     final String name;
-    final double x;
+    double x;
     final double y;
     private final Font font;
     private final Color tint;
@@ -44,6 +44,16 @@ final class GDSceneLabel {
         this.update(value);
     }
 
+    void centerAt(final double x) {
+        this.x=x;
+        if (!this.centered) {
+            this.centered=true;
+            final String value=this.text;
+            this.text="";
+            this.update(value);
+        }
+    }
+
     void update(final String value) {
         if (this.text.equals(value)) { return; }
         this.text=value;
@@ -54,7 +64,8 @@ final class GDSceneLabel {
             if (this.bitmapFonts.length>0) {
                 int baseline=0;
                 for (final String line : value.split("\n",-1)) {
-                    this.bitmapFonts[0].text(graphics,line,0,baseline,this.bitmapScale);
+                    final int left=this.centered ? (this.bitmap.getWidth()-this.bitmapFonts[0].measure(line,this.bitmapScale))/2 : 0;
+                    this.bitmapFonts[0].text(graphics,line,left,baseline,this.bitmapScale);
                     baseline+=24*this.bitmapScale;
                 }
                 this.changed=true;

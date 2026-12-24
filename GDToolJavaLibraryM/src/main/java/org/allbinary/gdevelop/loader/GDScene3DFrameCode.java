@@ -149,6 +149,9 @@ final class GDScene3DFrameCode {
             case "clamp": return "Math.max("+args.get(1)+",Math.min("+args.get(2)+","+args.get(0)+"))";
             case "TimeDelta": return "seconds";
             case "TimeFromStart": return "this.timeFromStart()";
+            case "TimerElapsedTime": return "this.timer("+args.get(0)+")";
+            case "ScreenWidth": return "this.width";
+            case "ceil": return "Math.ceil("+args.get(0)+")";
             case "floor": return "Math.floor("+args.get(0)+")";
             case "CursorX": return "this.cursorX";
             case "CursorY": return "this.cursorY";
@@ -172,7 +175,7 @@ final class GDScene3DFrameCode {
                         case "Y": return "this.objectY("+literal(name.substring(0,dot))+")";
                         case "Object3D::CenterZ": return owner+".centerZ()";
                         case "Object3D::Depth": return owner+".depth";
-                        case "Object3D::Z": return owner+".z";
+                        case "Z": case "Object3D::Z": return owner+".z";
                         case "Angle": return owner+".angle";
                         case "RotationX": return owner+".rotationX";
                         case "ThirdPersonCamera::ElevationAngleOffset": return "this.elevationOffset";
@@ -252,6 +255,8 @@ final class GDScene3DFrameCode {
                     test=("!=".equals(p.getString(1))?"!":"")+"this.tool("+literal(p.getString(0))+").equals("+expression(p.getString(2))+")";
                     break;
                 case "SceneInstancesCount": test="this.count("+literal(p.getString(1))+")"+comparison(p.getString(2))+expression(p.getString(3)); break;
+                case "PosY": test=reference(p.getString(0))+".y"+comparison(p.getString(1))+expression(p.getString(2)); break;
+                case "CenterY": test="this.centerY("+literal(p.getString(0))+")"+comparison(p.getString(1))+expression(p.getString(2)); break;
                 case "SceneJustBegins": test="this.firstFrame"; break;
                 case "DoubleClick::HasSimpleClicked": test="this.releasedLeft"; break;
                 case "RTSUnitSelection::IsSelected":
@@ -420,7 +425,7 @@ final class GDScene3DFrameCode {
         for (int i=0;i<criteria.length();i++) {
             final JSONObject condition=criteria.getJSONObject(i);
             final String type=condition.getJSONObject("type").getString("value");
-            if ("StringObjectVariable".equals(type) || "BooleanObjectVariable".equals(type) || "NumberObjectVariable".equals(type)) {
+            if ("PosY".equals(type) || "StringObjectVariable".equals(type) || "BooleanObjectVariable".equals(type) || "NumberObjectVariable".equals(type)) {
                 filter=condition.getJSONArray("parameters").getString(0);
                 break;
             }
@@ -538,6 +543,27 @@ final class GDScene3DFrameCode {
                     statement="this.restartAfter("+expression(p.getString(0))+")";
                     i++;
                     break;
+                case "SetY":
+                    if (!"=".equals(p.getString(1))) { throw new IllegalArgumentException(name); }
+                    statement=owner+".y="+expression(p.getString(2)); break;
+                case "SetCenterX":
+                    if (!"=".equals(p.getString(1))) { throw new IllegalArgumentException(name); }
+                    statement="this.centerLabel("+literal(p.getString(0))+","+expression(p.getString(2))+")"; break;
+                case "CenterCameraOnObject":
+                    statement="this.centerOverlay("+literal(p.getString(1))+")"; break;
+                case "Tween::TweenBehavior::AddObjectAngleTween2":
+                    statement=owner+".turn("+expression(p.getString(3))+","+expression(p.getString(5))+",this.timeFromStart())"; break;
+                case "Tween::AddObjectPositionZTween2":
+                    statement=owner+".tweenZ("+expression(p.getString(3))+","+expression(p.getString(4))+","+expression(p.getString(5))+","+expression(p.getString(6))+")"; break;
+                case "Tween::TweenBehavior::AddObjectOpacityTween2":
+                    statement="this.fadeText("+literal(p.getString(0))+","+expression(p.getString(5))+")"; break;
+                case "ShakeObject::ShakeObject_PositionAngle::ShakeObject_PositionAngle":
+                case "ShakeObject::ShakeObject_PositionAngleScale::ShakeObject_PositionAngleScale":
+                    statement="this.shakeOverlay("+literal(p.getString(0))+","+expression(p.getString(2))+","+expression(p.getString(3))+","+expression(p.getString(4))+")"; break;
+                case "AddForceXY":
+                    if (!"1".equals(p.getString(3))) { throw new IllegalArgumentException(name); }
+                    statement="for (final Piece unit : this.matching("+literal(p.getString(0))+")) { unit.persistentX+="+expression(p.getString(1))
+                            +"; unit.persistentY+="+expression(p.getString(2))+"; }"; break;
                 case "SetX":
                     if (!"=".equals(p.getString(1))) { throw new IllegalArgumentException(name); }
                     statement="this.setX("+literal(p.getString(0))+","+expression(p.getString(2))+")";
@@ -664,7 +690,7 @@ final class GDScene3DFrameCode {
                     break;
                 case "Create":
                     statement="this.createObject("+literal(p.getString(1))+","+expression(p.getString(2))+","+expression(p.getString(3))+")";
-                    if (!p.optString(4).isEmpty()) {
+                    if (!p.optString(4).isEmpty() && !generator.isText(p.getString(1))) {
                         code.append("        ").append(statement).append("; this.last().layer=").append(expression(p.getString(4))).append(";\n");
                         continue;
                     }
@@ -694,7 +720,7 @@ final class GDScene3DFrameCode {
                     break;
                 case "PlaySound":
                     statement="this.sound("+generator.asset(p.getString(1))+","+expression(p.getString(3))+","
-                            +(p.getString(4).startsWith("RandomWithStep(") ? GDScene3DJavaGenerator.number(p.getString(4),"") : expression(p.getString(4)))+")";
+                            +(p.optString(4).isEmpty() ? "1" : expression(p.getString(4)))+")";
                     break;
                 case "ClearForces":
                     statement="this.clearForces("+literal(p.getString(0))+")"; break;

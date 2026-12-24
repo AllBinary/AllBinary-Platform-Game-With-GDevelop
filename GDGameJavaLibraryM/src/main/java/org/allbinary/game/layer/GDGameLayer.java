@@ -118,6 +118,13 @@ public class GDGameLayer
     }
     private double score;
 
+    public GDViewControl viewControl = GDViewControl.EMPTY;
+
+    public GDViewControl control() {
+        if (this.viewControl == GDViewControl.EMPTY) { this.viewControl = new GDViewControl(); }
+        return this.viewControl;
+    }
+
     public GDMarchingField field = GDMarchingField.EMPTY;
     public GDMarchingField fieldMask = GDMarchingField.EMPTY;
 
@@ -898,6 +905,7 @@ public class GDGameLayer
                     return;
                 }
                 if (this.pathOverlay != GDPathMotion.EMPTY) { this.pathOverlay.paint(this,graphics,x,y); }
+                if (this.viewControl != GDViewControl.EMPTY) { this.viewControl.paint(graphics,x,y); return; }
                 if (this.abilities!=GDAbilityBar.EMPTY) { this.abilities.paint(graphics,x,y); return; }
                 if (this.buttonEffect!=GDButtonEffect.EMPTY && this.buttonEffect.paint(graphics,x,y)) { return; }
                 if (this.scrollView != GDScrollView.EMPTY) {

@@ -333,6 +333,13 @@ Created By: Travis Berthelot
                             ($typeValue='ResetTimer' and ancestor::layouts//actions/parameters[contains(.,'TimerElapsedTime(')])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
+                    <xsl:when test="$typeValue='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera' or
+                         $typeValue='CopyCameraSettings::CopyCameraSettings' or $typeValue='TravelToRandomPositions::TravelToRandomPositions' or
+                         ($typeValue='TextObject::String' and (contains(parameters[3],'CameraCenterX(') or contains(parameters[3],'CameraCenterY(') or contains(parameters[3],'CameraZoom('))) or
+                         (ancestor::layouts//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera'] and
+                          ($typeValue='SetZOrder' or $typeValue='PrimitiveDrawing::OutlineSize' or $typeValue='PrimitiveDrawing::Rectangle' or $typeValue='Checkbox::Checkbox::SetChecked'))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="$typeValue='Reflection::Reflect' and ancestor::layouts/objects/name=parameters[2]">
                         <xsl:variable name="object" select="parameters[2]"/>
                         private final GDInstruction reflection = new GDInstruction(this.globals,this.gameGlobals,
@@ -398,6 +405,11 @@ Created By: Travis Berthelot
                     <xsl:when test="$typeValue='PauseObjectTimer' or $typeValue='UnPauseObjectTimer' or
                                   (($typeValue='ChangeColor' or $typeValue='ChangeScale') and ../conditions[type/value='ObjectTimer' and parameters[1]=current()/parameters[1]]) or
                                   ($typeValue='ModVarObjet' and parameters[3]='=' and contains(parameters[4],'/') and ancestor::layouts[1]//conditions[type/value='ObjectTimer' and contains(parameters[3],current()/parameters[2])])">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue='SetZOrder' and ../conditions[type/value='CollisionNP'] and ../actions[type/value='Sticker::Sticker::Stick']) or
+                            ($typeValue='ChangeScale' and parameters[2]='=' and contains(parameters[3],'cos(')) or
+                            ($typeValue='Delete' and ../conditions[type/value='PickRandomInstance'] and ../conditions[type/value='KeyReleased'])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="contains('|Sticker::Sticker::Stick|SwipeGesture::EnableSwipeDetection|SwipeGesture::SetLayer|SwipeGesture::DrawSwipe|SetObjectVariableAsBoolean|',concat('|',$typeValue,'|')) or
@@ -608,7 +620,7 @@ Created By: Travis Berthelot
                         (($typeValue='Rotate' or $typeValue='ChangeScale' or $typeValue='ChangeColor') and ../conditions[starts-with(type/value,'ButtonStates::ButtonFSM::Is') and parameters[1]=current()/parameters[1]])">
                     <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                 </xsl:when>
-                <xsl:when test="(($typeValue='TextObject::String' or $typeValue='ModVarSceneTxt') and parameters[2]='=' and contains(parameters[3],'.VariableString(')) or ($typeValue='ChangeColor' and contains(parameters[2],'.VariableString('))">
+                <xsl:when test="(($typeValue='TextObject::String' or $typeValue='ModVarSceneTxt') and parameters[2]='=' and (contains(parameters[3],'.VariableString(') or contains(parameters[3],'Choose::'))) or ($typeValue='ChangeColor' and contains(parameters[2],'.VariableString('))">
                     <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                 </xsl:when>
                 <xsl:when test="$typeValue='ShowLayer' or $typeValue='HideLayer'">
