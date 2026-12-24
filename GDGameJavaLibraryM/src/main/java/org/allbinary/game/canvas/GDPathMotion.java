@@ -41,6 +41,7 @@ public final class GDPathMotion {
         int targetY;
         int next;
         boolean pending = true;
+        boolean failedRefresh;
         Route(final GDObject object, final int x, final int y) {
             this.x = object.X();
             this.y = object.Y();
@@ -57,7 +58,7 @@ public final class GDPathMotion {
 
     public boolean found(final GDGameLayer layer) {
         final Route route = this.routes.get(layer);
-        return route != null && !route.pending && !route.points.isEmpty();
+        return route != null && !route.pending && !route.failedRefresh && !route.points.isEmpty();
     }
 
     public void paint(final GDGameLayer layer, final Graphics graphics, final int x, final int y) {
@@ -104,12 +105,29 @@ public final class GDPathMotion {
 
     public void destination(final GDGameLayer layer, final int x, final int y) throws Exception {
         final Route previous = this.routes.get(layer);
-        if (previous != null && previous.targetX == x && previous.targetY == y) { return; }
+        if (previous != null && previous.targetX == x && previous.targetY == y) {
+            previous.failedRefresh = false;
+            return;
+        }
         final Route route = new Route(layer.gdObject,x,y);
+        // A moving target may change each frame. Replan from the fractional position
+        // without discarding acceleration, unless the actor was moved separately.
+        if (previous != null && Math.round(previous.x) == layer.gdObject.X() && Math.round(previous.y) == layer.gdObject.Y()) {
+            route.x = previous.x;
+            route.y = previous.y;
+            route.speed = previous.speed;
+            route.angle = previous.angle;
+        }
         this.routes.put(layer,route);
         final int[] grid = this.grids.get(layer);
         if (grid != null) {
             this.plan(route,layer.gdObject,grid[0],grid[1],grid[2]!=0,grid[3],grid[4],grid[5]);
+            // GDevelop reports a failed search but keeps following the last valid path.
+            if (route.points.isEmpty() && previous != null && previous.next < previous.points.size()
+                    && Math.round(previous.x) == layer.gdObject.X() && Math.round(previous.y) == layer.gdObject.Y()) {
+                previous.failedRefresh = true;
+                this.routes.put(layer,previous);
+            }
         }
     }
 
@@ -140,6 +158,9 @@ public final class GDPathMotion {
         final int sy = Math.floorDiv(obj.CenterY()-offsetY,height);
         final int tx = Math.floorDiv(route.targetX+halfWidth-offsetX,width);
         final int ty = Math.floorDiv(route.targetY+halfHeight-offsetY,height);
+        if ((sx != tx || sy != ty) && this.cost(offsetX+tx*width+width/2,offsetY+ty*height+height/2,borderX,borderY) < 0) {
+            return;
+        }
         final int left = Math.min(sx,tx)-32;
         final int top = Math.min(sy,ty)-32;
         final int cols = Math.abs(tx-sx)+65;

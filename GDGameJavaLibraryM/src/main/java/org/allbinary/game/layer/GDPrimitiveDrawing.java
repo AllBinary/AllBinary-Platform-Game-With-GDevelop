@@ -14,6 +14,7 @@
 package org.allbinary.game.layer;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import javax.microedition.lcdui.Graphics;
 
 import org.allbinary.animation.Animation;
@@ -58,14 +59,64 @@ public class GDPrimitiveDrawing extends Animation {
         int fill;
         int outline;
         int thickness;
+        int opacity;
         boolean circle;
+        private int[] pixels = new int[0];
+
+        private void paintFill(final Graphics graphics, final int ax, final int ay, final int bx, final int by) {
+            if (this.opacity == 0 || this.fill < 0) { return; }
+            final int radius = this.circle ? this.size : (this.size+1)/2;
+            final int left = Math.max(graphics.getClipX(),Math.min(ax,bx)-radius);
+            final int top = Math.max(graphics.getClipY(),Math.min(ay,by)-radius);
+            final int right = Math.min(graphics.getClipX()+graphics.getClipWidth(),Math.max(ax,bx)+radius+1);
+            final int bottom = Math.min(graphics.getClipY()+graphics.getClipHeight(),Math.max(ay,by)+radius+1);
+            final int width = right-left;
+            final int height = bottom-top;
+            if (width<=0 || height<=0) { return; }
+            if (this.pixels.length < width*height) { this.pixels = new int[width*height]; }
+            Arrays.fill(this.pixels,0,width*height,0);
+            this.raster(this.pixels,left,top,width,height,ax-this.x1,ay-this.y1);
+            graphics.drawRGB(this.pixels,0,width,left,top,width,height,true);
+        }
+
+        private void raster(final int[] buffer, final int minX, final int minY, final int width, final int height,
+                final int originX, final int originY) {
+            if (this.opacity == 0 || this.fill < 0) { return; }
+            final int ax = originX+this.x1;
+            final int ay = originY+this.y1;
+            final int bx = this.circle ? ax : originX+this.x2;
+            final int by = this.circle ? ay : originY+this.y2;
+            final int radius = this.circle ? this.size : (this.size+1)/2;
+            final int left = Math.max(minX,Math.min(ax,bx)-radius);
+            final int top = Math.max(minY,Math.min(ay,by)-radius);
+            final int right = Math.min(minX+width,Math.max(ax,bx)+radius+1);
+            final int bottom = Math.min(minY+height,Math.max(ay,by)+radius+1);
+            final int color = (this.opacity<<24) | (this.fill & 0xffffff);
+            final double dx = bx-ax;
+            final double dy = by-ay;
+            final double length = dx*dx+dy*dy;
+            final double extent = this.circle ? this.size : this.size*0.5;
+            for (int row=top; row<bottom; row++) {
+                int index = (row-minY)*width+left-minX;
+                for (int col=left; col<right; col++) {
+                    final double t = length==0 ? 0 : Math.max(0,Math.min(1,((col-ax)*dx+(row-ay)*dy)/length));
+                    final double x = col-ax-t*dx;
+                    final double y = row-ay-t*dy;
+                    if (x*x+y*y<=extent*extent) { buffer[index] = GDPrimitiveDrawing.over(color,buffer[index]); }
+                    index++;
+                }
+            }
+        }
 
         @Override
         public void paintXY(final Graphics graphics, final int x, final int y) {
             final int ax = x+this.x1;
             final int ay = y+this.y1;
+            if (this.opacity < 255) {
+                this.paintFill(graphics,ax,ay,this.circle ? ax : x+this.x2,this.circle ? ay : y+this.y2);
+            }
             if (this.circle) {
-                if (this.fill >= 0) {
+                if (this.fill >= 0 && this.opacity == 255) {
                     graphics.setColor(this.fill);
                     graphics.fillArc(ax-this.size,ay-this.size,2*this.size,2*this.size,0,360);
                 }
@@ -83,6 +134,7 @@ public class GDPrimitiveDrawing extends Animation {
             final boolean horizontal = Math.abs(bx-ax) >= Math.abs(by-ay);
             final int first = -(this.size/2);
             for (int index=-this.thickness; index<this.size+this.thickness; index++) {
+                if (index>=0 && index<this.size && this.opacity<255) { continue; }
                 final int color = index<0 || index>=this.size ? this.outline : this.fill;
                 if (color<0) { continue; }
                 graphics.setColor(color);
@@ -93,6 +145,57 @@ public class GDPrimitiveDrawing extends Animation {
         }
     }
 
+    private int[] composite = new int[0];
+
+    private static int over(final int foreground, final int background) {
+        final int front = foreground >>> 24;
+        final int back = (background >>> 24)*(255-front)/255;
+        if (back == 0) { return foreground; }
+        final int alpha = front+back;
+        int result = alpha << 24;
+        for (int shift=0; shift<=16; shift+=8) {
+            final int channel = ((foreground>>shift & 255)*front + (background>>shift & 255)*back)/alpha;
+            result |= channel << shift;
+        }
+        return result;
+    }
+
+    private int paintStrokes(final Graphics graphics, final BasicArrayList list, final int start, final int x, final int y) {
+        int end = start;
+        int left = Integer.MAX_VALUE;
+        int top = Integer.MAX_VALUE;
+        int right = Integer.MIN_VALUE;
+        int bottom = Integer.MIN_VALUE;
+        while (end<list.size() && list.get(end) instanceof Stroke) {
+            final Stroke stroke = (Stroke)list.get(end);
+            if (stroke.opacity==255 || stroke.thickness>0) { break; }
+            final int radius = stroke.circle ? stroke.size : (stroke.size+1)/2;
+            final int bx = stroke.circle ? stroke.x1 : stroke.x2;
+            final int by = stroke.circle ? stroke.y1 : stroke.y2;
+            left = Math.min(left,x+Math.min(stroke.x1,bx)-radius);
+            right = Math.max(right,x+Math.max(stroke.x1,bx)+radius+1);
+            top = Math.min(top,y+Math.min(stroke.y1,by)-radius);
+            bottom = Math.max(bottom,y+Math.max(stroke.y1,by)+radius+1);
+            end++;
+        }
+        if (end <= start+1) { return start; }
+        left = Math.max(left,graphics.getClipX());
+        top = Math.max(top,graphics.getClipY());
+        right = Math.min(right,graphics.getClipX()+graphics.getClipWidth());
+        bottom = Math.min(bottom,graphics.getClipY()+graphics.getClipHeight());
+        final int width = right-left;
+        final int height = bottom-top;
+        if (width<=0 || height<=0) { return end; }
+        if (this.composite.length < width*height) { this.composite = new int[width*height]; }
+        Arrays.fill(this.composite,0,width*height,0);
+        for (int i=start; i<end; i++) {
+            final Stroke stroke = (Stroke)list.get(i);
+            stroke.raster(this.composite,left,top,width,height,x,y);
+        }
+        graphics.drawRGB(this.composite,0,width,left,top,width,height,true);
+        return end;
+    }
+
     private int fill = 0xffffff;
     private int outline;
     private final ArrayList<Stroke> strokes = new ArrayList<>();
@@ -100,6 +203,7 @@ public class GDPrimitiveDrawing extends Animation {
     private int nextStroke;
     public boolean absolute;
     public boolean filled = true;
+    public int fillOpacity = 255;
     public int outlineSize = 1;
 
     public void color(final boolean changeFill, final int value) {
@@ -119,6 +223,7 @@ public class GDPrimitiveDrawing extends Animation {
         stroke.y2 = endY;
         stroke.size = Math.max(1,size);
         stroke.fill = this.filled ? this.fill : -1;
+        stroke.opacity = this.fillOpacity;
         stroke.outline = this.outline;
         stroke.thickness = this.outlineSize;
         this.animationListArray[this.circularIndexUtil.getIndex()].add(stroke);
@@ -194,6 +299,13 @@ public class GDPrimitiveDrawing extends Animation {
 //        }
 
         for (int index = 0; index < size; index++) {
+            if (animationList.get(index) instanceof Stroke) {
+                final int end = this.paintStrokes(graphics,animationList,index,x,y);
+                if (end>index) {
+                    index = end-1;
+                    continue;
+                }
+            }
             ((Animation) animationList.get(index)).paintXY(graphics, x, y);
         }
     }

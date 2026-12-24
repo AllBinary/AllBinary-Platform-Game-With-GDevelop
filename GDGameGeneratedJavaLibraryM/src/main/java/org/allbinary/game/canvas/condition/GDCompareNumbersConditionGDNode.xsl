@@ -162,7 +162,11 @@ Created By: Travis Berthelot
                             
                             //Map from object array with action params
                             
-                            if(intArray[2] == -1) {
+                            if(intArray[2] == -3) {
+                                return intArray[1] <xsl:text disable-output-escaping="yes">&lt;=</xsl:text> intArray[3];
+                            } else if(intArray[2] == 3) {
+                                return intArray[1] <xsl:text disable-output-escaping="yes">&gt;=</xsl:text> intArray[3];
+                            } else if(intArray[2] == -1) {
                                 if(intArray[1] <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> intArray[3]) {
                                     return true;
                                 } else {

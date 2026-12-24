@@ -712,6 +712,9 @@ Created By: Travis Berthelot
         <xsl:param name="expression"/>
         <xsl:variable name="token" select="substring-before(concat($expression, ' '), ' ')"/>
         <xsl:choose>
+            <xsl:when test="substring-after($token,'.')='PointX(globals.Center)' or substring-after($token,'.')='PointY(globals.Center)'">
+                <xsl:value-of select="substring-before($token,'.')"/>.Center<xsl:value-of select="substring(substring-after($token,'.Point'),1,1)"/>()
+            </xsl:when>
             <xsl:when test="ancestor::events/variables[type='number']/name=$token">this.globals.instructions.eventNumber("<xsl:value-of select="$token"/>")</xsl:when>
             <xsl:when test="contains($token,'].') and ancestor::layouts[1]/variables[type='array']/name=substring-before($token,'[')">this.globals.instructions.structureNumber("<xsl:value-of select="substring-before($token,'[')"/>", "<xsl:value-of select="substring-before(substring-after($token,'['),']')"/>", "<xsl:value-of select="substring-after($token,'].')"/>")</xsl:when>
             <xsl:otherwise><xsl:if test="ancestor::layouts[1]/variables[type='number']/name=$token">this.globals.</xsl:if><xsl:value-of select="$token"/></xsl:otherwise>

@@ -4,8 +4,6 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
 import javax.imageio.ImageIO;
 
 /** Build the dialogue texture from the source bitmap font and nine-slice panels. */
@@ -17,8 +15,7 @@ final class GDChoiceDialog {
     final int width;
     final int height;
     final BufferedImage image;
-    private final HashMap<Integer,HashMap<String,Integer>> glyphs=new HashMap<>();
-    private final BufferedImage font;
+    private final GDSceneBitmapFont glyphs;
     private final int[] yes;
     private final int[] no;
     int choice=-1;
@@ -41,33 +38,9 @@ final class GDChoiceDialog {
         }
     }
 
-    private int measure(final String text,final int scale) {
-        int width=0;
-        for (final char c:text.toCharArray()) {
-            final HashMap<String,Integer> glyph=this.glyphs.get((int)c);
-            if (glyph!=null) { width+=glyph.get("xadvance")*scale; }
-        }
-        return width;
-    }
-
-    private void text(final Graphics2D graphics,final String value,int x,final int y,final int scale) {
-        for (final char c : value.toCharArray()) {
-            final HashMap<String,Integer> glyph=this.glyphs.get((int)c);
-            if (glyph==null) { continue; }
-            final int u=glyph.get("x");
-            final int v=glyph.get("y");
-            final int left=x+glyph.get("xoffset")*scale;
-            final int top=y+glyph.get("yoffset")*scale;
-            final int w=glyph.get("width");
-            final int h=glyph.get("height");
-            graphics.drawImage(this.font,left,top,left+w*scale,top+h*scale,u,v,u+w,v+h,null);
-            x+=glyph.get("xadvance")*scale;
-        }
-    }
-
     private void button(final Graphics2D graphics,final BufferedImage border,final int[] box,final String label) {
         GDChoiceDialog.panel(graphics,border,box[0],box[1],box[2],box[3],10);
-        this.text(graphics,label,box[0]+(box[2]-this.measure(label,1))/2,box[1]+(box[3]-21)/2,1);
+        this.glyphs.text(graphics,label,box[0]+(box[2]-this.glyphs.measure(label,1))/2,box[1]+(box[3]-21)/2,1);
     }
 
     GDChoiceDialog(final String name,final String layer, final int x,final int y,final int width,final int height,
@@ -81,23 +54,12 @@ final class GDChoiceDialog {
         this.height=height;
         this.yes=positive;
         this.no=negative;
-        this.font=GDChoiceDialog.texture(font);
-        final String data=new String(GDGlbMesh.bytes(descriptor),StandardCharsets.UTF_8);
-        for (final String line : data.split("\n")) {
-            if (!line.startsWith("char ")) { continue; }
-            final HashMap<String,Integer> item=new HashMap<>();
-            for (final String pair : line.trim().split(" +")) {
-                final int separator=pair.indexOf('=');
-                if (separator<1) { continue; }
-                item.put(pair.substring(0,separator),(int)Math.round(Double.parseDouble(pair.substring(separator+1))));
-            }
-            this.glyphs.put(item.get("id"),item);
-        }
+        this.glyphs=new GDSceneBitmapFont(descriptor,font);
         this.image=new BufferedImage(width,height,BufferedImage.TYPE_INT_ARGB);
         final Graphics2D graphics=this.image.createGraphics();
         try {
             GDChoiceDialog.panel(graphics,GDChoiceDialog.texture(background),0,0,width,height,margin);
-            this.text(graphics,message,margin+2,margin,scale);
+            this.glyphs.text(graphics,message,margin+2,margin,scale);
             final BufferedImage border=GDChoiceDialog.texture(buttonArt);
             this.button(graphics,border,this.yes,yes);
             this.button(graphics,border,this.no,no);

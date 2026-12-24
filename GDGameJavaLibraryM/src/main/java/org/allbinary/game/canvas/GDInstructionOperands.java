@@ -471,7 +471,7 @@ class GDInstructionOperands {
         return expression;
     }
 
-    private double numericVariable(final Object scope, final String path) throws Exception {
+    double numericVariable(final Object scope, final String path) throws Exception {
         if (!this.variables.has(scope, path)) { return 0; }
         final Object value = this.variables.get(scope, path);
         if (value instanceof Number) { return ((Number) value).doubleValue(); }
@@ -530,6 +530,7 @@ class GDInstructionOperands {
                 case "StrLength": return this.text(arg).length();
                 case "DistanceBetweenPositions": return this.betweenPositions(arg, true);
                 case "ToRad": return Math.toRadians(this.number(arg));
+                case "ToDeg": return Math.toDegrees(this.number(arg));
                 case "cos": return Math.cos(this.number(arg));
                 case "sign": return Math.signum(this.number(arg));
                 case "sin": return Math.sin(this.number(arg));
@@ -720,10 +721,11 @@ class GDInstructionOperands {
                                 && !method.startsWith("Physics2::this.gdUtil.LinearVelocity")) {
                             return this.behaviorValue(layer, function, arg);
                         }
+                        if (method.equals("Charges") || method.equals("this.gdUtil.Charges")) { return layer.abilities.charges(this.text(arg)); }
                         if (method.equals("ForceLength")) { return this.state.eventForces.speed(layer); }
                         if (method.equals("ForceAngle")) { return this.state.eventForces.angle(layer); }
                         if (method.equals("ObjectTimerElapsedTime")) {
-                            return this.state.timerSeconds(System.identityHashCode(layer) + "/" + this.text(arg));
+                            return this.state.readObjectTimer(layer,this.text(arg));
                         }
                         if (method.equals("AngleToPosition")) {
                             final int angleSeparatorForPoint = GDInstructionOperands.operator(arg,",");

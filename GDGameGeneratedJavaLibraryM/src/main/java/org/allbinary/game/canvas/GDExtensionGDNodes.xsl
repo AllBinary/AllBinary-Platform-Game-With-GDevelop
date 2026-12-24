@@ -137,7 +137,7 @@ Created By: Travis Berthelot
                     private final GDGameGlobals gameGlobals = GDGameGlobals.getInstance();
                     private final BaseGDNodeStats gdNodeStatsFactory = GDNodeStatsFactory.getInstance();
                 
-        <xsl:for-each select="eventsFunctionsExtensions" >
+        <xsl:for-each select="eventsFunctionsExtensions[not(name='AbilityBar' and nativeAbilityBar='true')]" >
             <xsl:variable name="extensionName" ><xsl:value-of select="name" /></xsl:variable>
             <xsl:for-each select="eventsFunctions" >
                 <xsl:variable name="eventsFunctionsName" ><xsl:value-of select="name" /></xsl:variable>
@@ -158,7 +158,7 @@ Created By: Travis Berthelot
             </xsl:for-each>
         </xsl:for-each>
 
-        <xsl:for-each select="eventsFunctionsExtensions" >
+        <xsl:for-each select="eventsFunctionsExtensions[not(name='AbilityBar' and nativeAbilityBar='true')]" >
             <xsl:variable name="extensionName" ><xsl:value-of select="name" /></xsl:variable>
             //Map calls to extensions
             public class <xsl:value-of select="$extensionName" /> {
@@ -222,7 +222,7 @@ Created By: Travis Berthelot
 
                         super(AnimationBehavior.getInstance());
 
-        <xsl:for-each select="eventsFunctionsExtensions" >
+        <xsl:for-each select="eventsFunctionsExtensions[not(name='AbilityBar' and nativeAbilityBar='true')]" >
             <xsl:variable name="extensionName" ><xsl:value-of select="name" /></xsl:variable>
             <xsl:for-each select="eventsFunctions" >
                 <xsl:variable name="eventsFunctionsName" ><xsl:value-of select="name" /></xsl:variable>
@@ -242,7 +242,7 @@ Created By: Travis Berthelot
                         
                             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
 
-                            <xsl:for-each select="eventsFunctionsExtensions" >
+                            <xsl:for-each select="eventsFunctionsExtensions[not(name='AbilityBar' and nativeAbilityBar='true')]" >
                                 <xsl:variable name="extensionName" ><xsl:value-of select="name" /></xsl:variable>
                             //eventsFunctionsExtensions - //extensionNames - <xsl:value-of select="$extensionName" /> <xsl:if test="$extensionName = 'TextInputVirtualKeyboard' or $extensionName = 'TouchScreen' or $extensionName = 'PanelSpriteSlider' or $extensionName = 'MirrorFillBarExtension' or $extensionName = 'SpriteMultitouchJoystick'" >- excluded</xsl:if>
                                 <xsl:if test="not($extensionName = 'TextInputVirtualKeyboard' or $extensionName = 'TouchScreen' or $extensionName = 'PanelSpriteSlider' or $extensionName = 'MirrorFillBarExtension' or $extensionName = 'SpriteMultitouchJoystick')" >
@@ -256,7 +256,7 @@ Created By: Travis Berthelot
                             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
                         }
 
-        <xsl:for-each select="eventsFunctionsExtensions" >
+        <xsl:for-each select="eventsFunctionsExtensions[not(name='AbilityBar' and nativeAbilityBar='true')]" >
             <xsl:variable name="extensionName" ><xsl:value-of select="name" /></xsl:variable>
             <xsl:for-each select="eventsFunctions" >
                 <xsl:variable name="eventsFunctionsName" ><xsl:value-of select="name" /></xsl:variable>
@@ -274,7 +274,7 @@ Created By: Travis Berthelot
 
                     }
 
-        <xsl:for-each select="eventsFunctionsExtensions" >
+        <xsl:for-each select="eventsFunctionsExtensions[not(name='AbilityBar' and nativeAbilityBar='true')]" >
             <xsl:variable name="extensionName" ><xsl:value-of select="name" /></xsl:variable>
             <xsl:if test="not($extensionName = 'TextInputVirtualKeyboard' or $extensionName = 'TouchScreen' or $extensionName = 'PanelSpriteSlider' or $extensionName = 'MirrorFillBarExtension' or $extensionName = 'SpriteMultitouchJoystick')" >
             <xsl:for-each select="eventsFunctions" >

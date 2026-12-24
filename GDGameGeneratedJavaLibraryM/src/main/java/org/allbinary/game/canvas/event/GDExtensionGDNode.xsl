@@ -285,7 +285,7 @@ Created By: Travis Berthelot
                         //conditions - //parameters - //type=<xsl:value-of select="$type" />
                         <xsl:choose>
                             <xsl:when test="../type/value = 'BuiltinCommonInstructions::CompareNumbers'" >
-                        mappedIntArray[<xsl:value-of select="position()" />] = <xsl:if test="position() = 2" ><xsl:if test="$param = '!='" >-2</xsl:if><xsl:if test="$param = '&lt;'" >-1</xsl:if><xsl:if test="$param = '='" >0</xsl:if><xsl:if test="$param = '&gt;'" >1</xsl:if></xsl:if><xsl:if test="position() != 2" ><xsl:value-of select="$param" /></xsl:if>;
+                        mappedIntArray[<xsl:value-of select="position()" />] = <xsl:if test="position() = 2" ><xsl:if test="$param = '&lt;='" >-3</xsl:if><xsl:if test="$param = '&gt;='" >3</xsl:if><xsl:if test="$param = '!='" >-2</xsl:if><xsl:if test="$param = '&lt;'" >-1</xsl:if><xsl:if test="$param = '='" >0</xsl:if><xsl:if test="$param = '&gt;'" >1</xsl:if></xsl:if><xsl:if test="position() != 2" ><xsl:value-of select="$param" /></xsl:if>;
                             </xsl:when>
                             <xsl:when test="$type = 'objectList'" >
                         mappedObjectArray[<xsl:value-of select="position()" />] = <xsl:value-of select="$param" />GameLayer;

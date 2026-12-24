@@ -415,6 +415,16 @@ public final class GDInstructionState {
     }
 
     private final HashMap<Integer,Drag> drags = new HashMap<>();
+    private final HashSet<GDGameLayer> dropped = new HashSet<>();
+
+    boolean dragging(final GDGameLayer layer, final String behavior) {
+        for (final Drag drag : this.drags.values()) {
+            if (drag.layer == layer && behavior.equals(drag.behavior)) { return true; }
+        }
+        return false;
+    }
+
+    boolean dropped(final GDGameLayer layer) { return this.dropped.contains(layer); }
 
     public void beginDrag(final int id, final BasicArrayList candidates, final String behavior,
             final double originX, final double originY) throws Exception {
@@ -449,6 +459,7 @@ public final class GDInstructionState {
             if (!drag.layer.isDestroyed() && this.enabled(drag.layer,drag.behavior)) {
                 drag.layer.setPosition(point.getX()-drag.offsetX,point.getY()-drag.offsetY,drag.layer.getZP());
                 drag.layer.updateGDObject(0);
+                if (ended) { this.dropped.add(drag.layer); }
             } else {
                 this.drags.remove(id);
             }
@@ -490,6 +501,22 @@ public final class GDInstructionState {
     public GDObjectSpawner spawner(final GDGameLayer layer) {
         if (!this.spawners.containsKey(layer)) { this.spawners.put(layer,new GDObjectSpawner()); }
         return this.spawners.get(layer);
+    }
+
+    public void updateAbilities(final GDGameLayer layer) throws Exception {
+        layer.abilities.begin(this.sceneTime());
+        if (layer.isDestroyed() || !layer.sceneLayerVisible || !layer.isVisible()) { return; }
+        if (layer.abilities.keys()) {
+            for (int index=0;index<layer.abilities.count();index++) {
+                final String key=layer.abilities.key(index);
+                if (!key.isEmpty()) { layer.abilities.input(index,this.held(key),this.justPressed(key)); }
+            }
+        }
+        for (int index=0;index<this.clickStarts.size();index++) {
+            final GPoint down=this.clickStarts.get(index);
+            final GPoint up=this.clickEnds.get(index);
+            layer.abilities.click(down.getX()-layer.getXP(),down.getY()-layer.getYP(),up.getX()-layer.getXP(),up.getY()-layer.getYP());
+        }
     }
 
     public void updateScroll(final GDGameLayer layer) throws Exception {
@@ -588,11 +615,61 @@ public final class GDInstructionState {
     int pointerDeltaY;
     public double timeScale = 1;
     private volatile long sceneMillis;
-    private final WeakHashMap<GDObject, HashMap<String, Long>> objectTimers = new WeakHashMap<>();
+    private static final class ObjectTimer {
+        long start;
+        long pausedAt = -1;
+
+        ObjectTimer(final long now) { this.start = now; }
+
+        long elapsed(final long now) {
+            return (this.pausedAt < 0 ? now : this.pausedAt)-this.start;
+        }
+    }
+
+    private final WeakHashMap<GDObject, HashMap<String,ObjectTimer>> objectTimers = new WeakHashMap<>();
+
+    private ObjectTimer objectTimer(final GDGameLayer layer, final String name) {
+        if (!this.objectTimers.containsKey(layer.gdObject)) { this.objectTimers.put(layer.gdObject,new HashMap<String,ObjectTimer>()); }
+        final HashMap<String,ObjectTimer> clocks = this.objectTimers.get(layer.gdObject);
+        if (!clocks.containsKey(name)) { clocks.put(name,new ObjectTimer(this.sceneMillis)); }
+        return clocks.get(name);
+    }
 
     void resetObjectTimer(final GDGameLayer layer, final String name) {
-        if (!this.objectTimers.containsKey(layer.gdObject)) { this.objectTimers.put(layer.gdObject, new HashMap<String, Long>()); }
-        this.objectTimers.get(layer.gdObject).put(name, this.sceneMillis);
+        final ObjectTimer clock = this.objectTimer(layer,name);
+        clock.start = this.sceneMillis;
+        if (clock.pausedAt >= 0) { clock.pausedAt = clock.start; }
+    }
+
+    void pauseObjectTimer(final GDGameLayer layer, final String name, final boolean paused) {
+        final ObjectTimer clock = this.objectTimer(layer,name);
+        if (paused && clock.pausedAt < 0) {
+            clock.pausedAt = this.sceneMillis;
+        } else if (!paused && clock.pausedAt >= 0) {
+            clock.start += this.sceneMillis-clock.pausedAt;
+            clock.pausedAt = -1;
+        }
+    }
+
+    private boolean hasObjectTimer(final GDGameLayer layer, final String name) {
+        return this.objectTimers.containsKey(layer.gdObject) && this.objectTimers.get(layer.gdObject).containsKey(name);
+    }
+
+    boolean objectTimerPaused(final GDGameLayer layer, final String name) {
+        return this.hasObjectTimer(layer,name) && this.objectTimers.get(layer.gdObject).get(name).pausedAt>=0;
+    }
+
+    boolean objectTimerReached(final GDGameLayer layer, final String name, final double seconds) {
+        // The legacy condition creates a missing timer and reports false on that first check.
+        if (!this.hasObjectTimer(layer,name)) {
+            this.resetObjectTimer(layer,name);
+            return false;
+        }
+        return this.objectSeconds(layer,name)>=seconds;
+    }
+
+    double readObjectTimer(final GDGameLayer layer, final String name) {
+        return this.hasObjectTimer(layer,name) ? this.objectSeconds(layer,name) : 0;
     }
 
     void removeObjectTimer(final GDGameLayer layer, final String name) {
@@ -600,10 +677,7 @@ public final class GDInstructionState {
     }
 
     double objectSeconds(final GDGameLayer layer, final String name) {
-        if (!this.objectTimers.containsKey(layer.gdObject) || !this.objectTimers.get(layer.gdObject).containsKey(name)) {
-            this.resetObjectTimer(layer, name);
-        }
-        return (this.sceneMillis - this.objectTimers.get(layer.gdObject).get(name)) * 0.001;
+        return this.objectTimer(layer,name).elapsed(this.sceneMillis)*0.001;
     }
     final GDPositionTweens tweens = new GDPositionTweens();
 
@@ -905,6 +979,7 @@ public final class GDInstructionState {
         this.touchStarted = false;
         this.touchStarts.clear();
         this.touchEnds.clear();
+        this.dropped.clear();
         this.eventNumbers.clear();
         this.clickStarts.clear();
         this.clickEnds.clear();
@@ -1105,6 +1180,7 @@ public final class GDInstructionState {
         this.touchStarted = false;
         this.touchStarts.clear();
         this.touchEnds.clear();
+        this.dropped.clear();
         this.eventNumbers.clear();
         this.clickStarts.clear();
         this.clickEnds.clear();

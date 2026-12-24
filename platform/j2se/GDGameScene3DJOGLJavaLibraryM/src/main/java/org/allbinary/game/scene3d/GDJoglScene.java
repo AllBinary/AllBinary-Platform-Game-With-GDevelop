@@ -62,7 +62,8 @@ public class GDJoglScene implements GLEventListener {
         double modelRotationX;
         boolean eyeSource;
         boolean centeredZ;
-        double centerZ() { return this.centeredZ ? this.z : this.z+this.depth/2; }
+        boolean centerAtOrigin;
+        public double centerZ() { return this.centeredZ || this.centerAtOrigin ? this.z : this.z+this.depth/2; }
         boolean solid;
         boolean transparent;
         boolean front=true;
@@ -108,7 +109,13 @@ public class GDJoglScene implements GLEventListener {
         final HashMap<String,String> initialStrings=new HashMap<>();
         boolean barrier;
         boolean fixedRotation;
-        public String text(final String key) { return this.strings.getOrDefault(key,this.initialStrings.getOrDefault(key,"")); }
+        public String text(final String key) {
+            if (this.variables.containsKey(key)) {
+                final double value=this.variables.get(key);
+                return value==Math.rint(value) ? Long.toString((long)value) : Double.toString(value);
+            }
+            return this.strings.getOrDefault(key,this.initialStrings.getOrDefault(key,""));
+        }
         final HashMap<String,double[]> points=new HashMap<>();
         double point(final String key,final boolean horizontal) {
             final double[] point=this.points.get(key);
@@ -287,13 +294,45 @@ public class GDJoglScene implements GLEventListener {
         this.first(name).brightness=amount;
         this.lightChanges++;
     }
+    protected boolean clickFlipped;
+    private final HashMap<String,Double> intensities=new HashMap<>();
+    private final HashMap<String,double[]> filters=new HashMap<>();
+    private final HashSet<String> activeFilters=new HashSet<>();
+    private ByteBuffer noise=ByteBuffer.allocateDirect(0);
+
+    protected void registerIllumination(final String name,final String type,final double intensity) {
+        this.effects.put(name,type);
+        this.intensities.put(name,intensity);
+    }
+    protected void registerFilter(final String name,final String type,final double noise,final double size,final double glow,final boolean enabled) {
+        this.effects.put(name,type);
+        this.filters.put(name,new double[]{noise,size,glow});
+        this.effect(name,enabled);
+    }
+    public boolean filterActive(final String name) { return this.activeFilters.contains(name); }
+    public String labelText(final String name) { return this.labels.get(name).text; }
+    protected String textValue(final String name) {
+        if (this.strings.containsKey(name)) { return this.strings.get(name); }
+        return this.displayNumber(this.variable(name));
+    }
+    protected double modulo(final double x,final double y) { return x-y*Math.floor(x/y); }
+    protected boolean overlapPair(final Piece a,final Piece b) {
+        return a!=b && Math.abs(GDJoglScene.centerX(a)-GDJoglScene.centerX(b))<(a.width+b.width)/2
+                && Math.abs(GDJoglScene.centerY(a)-GDJoglScene.centerY(b))<(a.height+b.height)/2;
+    }
+
     protected void effect(final String name,final boolean enabled) {
         final String type=this.effects.getOrDefault(name,"");
-        if ("Scene3D::LinearFog".equals(type)) { this.linearFog=enabled; }
+        if (this.filters.containsKey(name)) {
+            if (enabled) { this.activeFilters.add(name); }
+            else { this.activeFilters.remove(name); }
+        }
+        else if ("Scene3D::DirectionalLight".equals(type)) { this.direct=enabled ? this.intensities.get(name) : 0; }
+        else if ("Scene3D::LinearFog".equals(type)) { this.linearFog=enabled; }
         else if ("Scene3D::ExponentialFog".equals(type)) { this.exponentialFog=enabled; }
         else if ("Scene3D::HemisphereLight".equals(type)) {
             if (!enabled && this.ambient>0) { this.hemisphere=this.ambient; }
-            this.ambient=enabled ? this.hemisphere : 0;
+            this.ambient=enabled ? this.intensities.getOrDefault(name,this.hemisphere) : 0;
         } else { System.out.println("Layer effect not found: "+name); }
     }
     protected void baseLayer(final String name) {
@@ -404,6 +443,23 @@ public class GDJoglScene implements GLEventListener {
     protected GDSceneGridPath navigator(final Piece actor) {
         return this.navigation.computeIfAbsent(actor,key -> new GDSceneGridPath(this,key));
     }
+    protected boolean inRange(final String name,final String other,final double radius,final boolean beforeNearest) {
+        if (this.count(other)==0) { return false; }
+        final double x=this.centerX(other);
+        final double y=this.centerY(other);
+        if (!beforeNearest && this.selection.containsKey(name)) { return this.separation(name,other)<=radius; }
+        for (final Piece candidate : this.pieces) {
+            if (candidate.matches(name) && Math.hypot(GDJoglScene.centerX(candidate)-x,GDJoglScene.centerY(candidate)-y)<=radius) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    protected double directionTo(final Piece source,final double x,final double y) {
+        return Math.toDegrees(Math.atan2(y-GDJoglScene.centerY(source),x-GDJoglScene.centerX(source)));
+    }
+
     protected double separation(final String a,final String b) {
         return Math.hypot(this.centerX(a)-this.centerX(b),this.centerY(a)-this.centerY(b));
     }
@@ -893,6 +949,15 @@ public class GDJoglScene implements GLEventListener {
         else { this.first(name).z=z; }
     }
 
+    protected void setCenterZ(final String name,final double z) {
+        if (this.emitters.containsKey(name)) { this.emitterHeight(name,z); return; }
+        for (final Piece piece : this.pieces) {
+            if (piece.matches(name) && (!this.selection.containsKey(name) || this.selection.get(name)==piece)) {
+                piece.z+=z-piece.centerZ();
+            }
+        }
+    }
+
     protected void emitterHeight(final String name,final double z) {
         this.emitters.get(name).centerZ=z;
         for (final Particle particle : this.particles) {
@@ -1089,6 +1154,9 @@ public class GDJoglScene implements GLEventListener {
         double y;
         boolean outlined;
         boolean interactive=true;
+        boolean flippedX;
+        int order;
+        String hover="";
         boolean visible=true;
         boolean jumpControl;
         String checked="";
@@ -1155,6 +1223,8 @@ public class GDJoglScene implements GLEventListener {
         final Piece type=this.templates.get(animation);
         if (type==null || !type.matches(group)) { throw new IllegalArgumentException("No model template "+animation+" for "+group); }
         this.add(new Piece(type.name,type.asset,type.groups,type.model,type.draggable,type.repeat,x,y,0,type.width,type.height,type.depth,type.angle,type.rotationY));
+        this.last().centerAtOrigin=type.centerAtOrigin;
+        this.last().centeredZ=type.centeredZ;
         this.last().modelRotationX=type.modelRotationX;
         this.last().modelRotationZ=type.modelRotationZ;
         this.last().originX=type.originX;
@@ -1225,6 +1295,10 @@ public class GDJoglScene implements GLEventListener {
         final BufferedImage image=this.images.get(button.image);
         gl.glPushMatrix();
         gl.glTranslated(button.x,button.y,0);
+        if (button.flippedX) {
+            gl.glTranslated(button.width>0 ? button.width : image.getWidth(),0,0);
+            gl.glScaled(-1,1,1);
+        }
         gl.glScaled(button.width>0?button.width/image.getWidth():1,button.height>0?button.height/image.getHeight():1,1);
         final double x=-button.originX;
         final double y=-button.originY;
@@ -1241,7 +1315,9 @@ public class GDJoglScene implements GLEventListener {
             gl.glColor4f(1,1,1,1);
         }
         final String imageName=!button.checked.isEmpty() && this.tool(button.name).equals(button.animation)?button.checked:button.image;
-        this.overlay(gl,imageName,x+image.getWidth()/2.0,y+image.getHeight()/2.0);
+        final int over=this.hitButton();
+        final boolean focused=over>=0 && this.buttons.get(over)==button && !button.hover.isEmpty();
+        this.overlay(gl,focused ? button.hover : imageName,x+image.getWidth()/2.0,y+image.getHeight()/2.0);
         gl.glPopMatrix();
     }
 
@@ -1252,6 +1328,14 @@ public class GDJoglScene implements GLEventListener {
     }
 
     private void cube(final GL2 gl,final Piece p) {
+        // A camera inside an opaque convex box sees only its back faces.
+        if (!p.transparent && p.rotationX==0 && p.rotationY==0 && this.cameraZ>p.z && this.cameraZ<p.z+p.depth) {
+            final double a=Math.toRadians(p.angle);
+            final double dx=this.cameraX-GDJoglScene.centerX(p);
+            final double dy=this.cameraY-GDJoglScene.centerY(p);
+            if (Math.abs(dx*Math.cos(a)+dy*Math.sin(a))<p.width/2
+                    && Math.abs(dy*Math.cos(a)-dx*Math.sin(a))<p.height/2) { return; }
+        }
         final double w=p.width;
         final double h=p.height;
         final double z=p.depth;
@@ -1529,6 +1613,35 @@ public class GDJoglScene implements GLEventListener {
     protected double pointerOnLayerX() { return this.pointerX*this.width/(double)this.screenWidth; }
     protected double pointerOnLayerY() { return this.pointerY*this.height/(double)this.screenHeight; }
 
+    private void transitionOverlay(final GL2 gl) {
+        if (this.activeFilters.isEmpty()) { return; }
+        double intensity=0;
+        double dark=0;
+        int scale=1;
+        for (final String name : this.activeFilters) {
+            final double[] values=this.filters.get(name);
+            if (values[0]>0) { intensity=values[0]; scale=Math.max(1,(int)values[1]); }
+            dark+=values[2];
+        }
+        final int w=(this.screenWidth+scale-1)/scale;
+        final int h=(this.screenHeight+scale-1)/scale;
+        if (this.noise.capacity()<4*w*h) { this.noise=ByteBuffer.allocateDirect(4*w*h); }
+        this.noise.clear();
+        final int alpha=(int)(255*Math.min(1,0.65*intensity+0.1*dark));
+        final ThreadLocalRandom random=ThreadLocalRandom.current();
+        for (int i=0;i<w*h;i++) {
+            final byte level=(byte)(random.nextInt(256)*intensity/(1+dark*0.25));
+            this.noise.put(level).put(level).put(level).put((byte)alpha);
+        }
+        this.noise.flip();
+        gl.glDisable(GL.GL_TEXTURE_2D);
+        gl.glWindowPos2i(0,0);
+        gl.glPixelZoom(scale,scale);
+        gl.glDrawPixels(w,h,GL.GL_RGBA,GL.GL_UNSIGNED_BYTE,this.noise);
+        gl.glPixelZoom(1,1);
+        gl.glEnable(GL.GL_TEXTURE_2D);
+    }
+
     private void controls(final GL2 gl) {
         gl.glMatrixMode(GL2.GL_PROJECTION);
         gl.glLoadIdentity();
@@ -1566,6 +1679,7 @@ public class GDJoglScene implements GLEventListener {
         gl.glColor4f(1,1,1,1);
         for (final Button button : this.buttons) { if (button.visible) { this.drawButton(gl,button); } }
         this.renderLabels(gl);
+        this.transitionOverlay(gl);
         for (final Stick stick : this.sticks) {
             if (!stick.visible) { continue; }
             this.overlay(gl,stick.base,stick.x,stick.y);
@@ -1668,6 +1782,7 @@ public class GDJoglScene implements GLEventListener {
                     this.tool(chosen.name,this.tool(chosen.name).equals(chosen.animation) ? "None" : chosen.animation);
                 }
                 this.clickName=chosen.name;
+                this.clickFlipped=chosen.flippedX;
                 this.clicked(this.buttons.get(this.pressedButton));
             }
             for (final GDChoiceDialog dialog : this.dialogs) {
@@ -1751,6 +1866,7 @@ public class GDJoglScene implements GLEventListener {
         this.start();
         this.initialCameraX=this.cameraX;
         this.initialCameraY=this.cameraY;
+        this.buttons.sort((a,b) -> Integer.compare(a.order,b.order));
         this.events.save();
         final Display display=new Display();
         try {
@@ -1805,6 +1921,7 @@ public class GDJoglScene implements GLEventListener {
             for (final Button button : this.buttons) {
                 assets.add(button.image);
                 if (!button.checked.isEmpty()) { assets.add(button.checked); }
+                if (!button.hover.isEmpty()) { assets.add(button.hover); }
             }
             for (final GDSceneLabel label : this.labels.values()) { assets.add(label.name); this.images.put(label.name,label.bitmap); }
             for (final Marker marker : this.markers.values()) { assets.addAll(marker.frames.values()); }

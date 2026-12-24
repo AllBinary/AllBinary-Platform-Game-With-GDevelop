@@ -186,6 +186,14 @@ Created By: Travis Berthelot
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
+                <xsl:when test="($typeValue='NbObjet' and ancestor::events/conditions[type/value='Raycast' or type/value='RaycastToPosition']) or
+                        (($typeValue='VarObjet' or $typeValue='LinkedObjects::PickObjectsLinkedTo') and
+                         (../conditions[type/value='LinkedObjects::PickObjectsLinkedTo'] or ../actions[type/value='PathfindingBehavior::SetDestination']))">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$typeValue='MouseButtonPressed' and
                         (../conditions[type/value='CompareTimer' or type/value='CompareObjectTimer'] or ../actions[type/value='FireBullet::FireBullet::FireTowardPosition'] or
                          (self::conditions and ../conditions[last()][type/value='BuiltinCommonInstructions::Or']))">
@@ -207,6 +215,19 @@ Created By: Travis Berthelot
                     <xsl:call-template name="instructionConditionGDNode">
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                         <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="($typeValue='DraggableBehavior::Dragged' or $typeValue='DraggableBehavior::Dropped') and ancestor::layouts[1]/objectsGroups/name=parameters[1]">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="$typeValue='ObjectTimerPaused' or ($typeValue='VarObjet' and contains(parameters[4],'.Variable(') and ../actions/parameters[contains(.,'.ObjectTimerElapsedTime(')]) or
+                            (($typeValue='IsCursorOnObject' or $typeValue='SourisSurObjet') and ../actions[type/value='UnPauseObjectTimer' or type/value='PauseObjectTimer'])">
+                    <xsl:call-template name="instructionConditionGDNode">
+                       <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                       <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
                 <xsl:when test="$typeValue='HasNoForces' or
@@ -248,7 +269,7 @@ Created By: Travis Berthelot
                                 or $typeValue = 'MouseButtonPressed' or $typeValue = 'SourisSurObjet' or $typeValue = 'IsCursorOnObject')) or
                                 $typeValue = 'TouchX' or $typeValue = 'TouchY' or $typeValue = 'HasTouchEnded' or
                                 $typeValue = 'SystemInfo::HasTouchScreen' or $typeValue = 'SystemInfo::IsPreview' or
-                                ($typeValue='ScoreCounter::ScoreCounter::Score' and ancestor::layouts/objects[scoreAtlas]/name=parameters[1]) or $typeValue = 'Tween::HasFinished' or $typeValue = 'Tween::IsPlaying' or $typeValue = 'Egal' or
+                                ($typeValue='AbilityBar::AbilityBar::WasTriggered' and ancestor::layouts/objects[abilityAtlas]/name=parameters[1]) or ($typeValue='ScoreCounter::ScoreCounter::Score' and ancestor::layouts/objects[scoreAtlas]/name=parameters[1]) or $typeValue = 'Tween::HasFinished' or $typeValue = 'Tween::IsPlaying' or $typeValue = 'Egal' or
                                 $typeValue = 'ObjectVariableAsBoolean' or $typeValue = 'MouseX' or $typeValue = 'MouseY' or
                                 $typeValue = 'FlippableCapability::FlippableBehavior::FlippedX' or $typeValue = 'AnimatableCapability::AnimatableBehavior::Name' or
                                 $typeValue = 'ButtonStates::ButtonFSM::IsPressed' or $typeValue = 'CollisionPoint' or

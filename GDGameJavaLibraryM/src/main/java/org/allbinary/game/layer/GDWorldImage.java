@@ -148,10 +148,25 @@ public final class GDWorldImage {
         }
     }
 
+    private int lastTint=0xffffffff;
+
+    private static int tint(final int pixel, final int tint) {
+        if (tint==0xffffffff) { return pixel; }
+        final int alpha=(pixel>>>24)*(tint>>>24)/255;
+        final int red=(pixel>>16&255)*(tint>>16&255)/255;
+        final int green=(pixel>>8&255)*(tint>>8&255)/255;
+        final int blue=(pixel&255)*(tint&255)/255;
+        return alpha<<24 | red<<16 | green<<8 | blue;
+    }
+
     public void draw(final Graphics graphics, final int x, final int y, final int angle, final int w, final int h) {
+        this.draw(graphics,x,y,angle,w,h,0xffffffff);
+    }
+
+    public void draw(final Graphics graphics, final int x, final int y, final int angle, final int w, final int h, final int tint) {
         if (w<=0 || h<=0) { return; }
         final int heading = Math.floorMod(angle,360);
-        if ((heading == 0 && w==this.width && h==this.height) || (long)w*h>1048576) {
+        if ((tint==0xffffffff && heading == 0 && w==this.width && h==this.height) || (long)w*h>1048576) {
             final int left = Math.max(x,graphics.getClipX());
             final int top = Math.max(y,graphics.getClipY());
             final int right = Math.min(x+this.width,graphics.getClipX()+graphics.getClipWidth());
@@ -161,33 +176,35 @@ public final class GDWorldImage {
             }
             return;
         }
-        final int side = (int)Math.ceil(Math.hypot(w,h));
-        final int drawX = x+(w-side)/2;
-        final int drawY = y+(h-side)/2;
-        if (drawX+side<=graphics.getClipX() || drawY+side<=graphics.getClipY()
+        final int columns=heading==0 ? w : (int)Math.ceil(Math.hypot(w,h));
+        final int rows=heading==0 ? h : columns;
+        final int drawX=x+(w-columns)/2;
+        final int drawY=y+(h-rows)/2;
+        if (drawX+columns<=graphics.getClipX() || drawY+rows<=graphics.getClipY()
                 || drawX>=graphics.getClipX()+graphics.getClipWidth() || drawY>=graphics.getClipY()+graphics.getClipHeight()) { return; }
         if (this.original.length==0) {
             this.original = new int[this.width*this.height];
             this.source.getRGB(this.original,0,this.width,0,0,this.width,this.height);
         }
-        if (this.rotated.length!=side*side) { this.rotated = new int[side*side]; }
-        if (this.lastAngle!=heading || this.lastWidth!=w || this.lastHeight!=h) {
+        if (this.rotated.length!=columns*rows) { this.rotated = new int[columns*rows]; }
+        if (this.lastAngle!=heading || this.lastWidth!=w || this.lastHeight!=h || this.lastTint!=tint) {
             final double cos = Math.cos(Math.toRadians(heading));
             final double sin = Math.sin(Math.toRadians(heading));
-            for (int row=0;row<side;row++) {
-                final double dy = row+0.5-side*0.5;
-                for (int col=0;col<side;col++) {
-                    final double dx = col+0.5-side*0.5;
+            for (int row=0;row<rows;row++) {
+                final double dy = row+0.5-rows*0.5;
+                for (int col=0;col<columns;col++) {
+                    final double dx = col+0.5-columns*0.5;
                     final int sx = (int)Math.floor(this.width*0.5+(cos*dx+sin*dy)*this.width/w);
                     final int sy = (int)Math.floor(this.height*0.5+(-sin*dx+cos*dy)*this.height/h);
-                    this.rotated[row*side+col] = sx<0 || sy<0 || sx>=this.width || sy>=this.height
-                            ? 0 : this.original[sy*this.width+sx];
+                    this.rotated[row*columns+col] = sx<0 || sy<0 || sx>=this.width || sy>=this.height
+                            ? 0 : GDWorldImage.tint(this.original[sy*this.width+sx],tint);
                 }
             }
             this.lastWidth=w;
             this.lastHeight=h;
             this.lastAngle=heading;
+            this.lastTint=tint;
         }
-        graphics.drawRGB(this.rotated,0,side,drawX,drawY,side,side,true);
+        graphics.drawRGB(this.rotated,0,columns,drawX,drawY,columns,rows,true);
     }
 }

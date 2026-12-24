@@ -192,6 +192,10 @@ Created By: Travis Berthelot
                         </xsl:if>
                         //this.logUtil.putF("<xsl:value-of select="$nodeIdAsString" /> for <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.add(<xsl:value-of select="name" />GDGameLayer); at: 0", this, this.commonStrings.PROCESS);
                         <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.add(<xsl:value-of select="name" />GDGameLayer);
+                        <xsl:variable name="rayGroup" select="../objectsGroups[name=../events//conditions[type/value='Raycast']/parameters[1]]"/>
+                        <xsl:if test="$sprite and number(angle)=number(angle) and number(angle)!=0 and $rayGroup/objects/name=name">
+                        <xsl:value-of select="name"/>.setAngle((short)<xsl:value-of select="round(angle)"/>,<xsl:value-of select="name"/>GDGameLayer);
+                        </xsl:if>
                         <xsl:value-of select="name" />GDGameLayer.rememberPlacement();
                         this.globals.<xsl:value-of select="name" />GDInstanceGDGameLayerList.add(<xsl:value-of select="name" />GDGameLayer);
 
@@ -233,6 +237,12 @@ Created By: Travis Berthelot
                             </xsl:for-each>
                         };
                         </xsl:for-each>
+                        <xsl:for-each select="../objects[name=$name and abilityAtlas]">
+                        <xsl:value-of select="$gameLayer"/>.initAbilityBar("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="abilityAtlas"/></xsl:call-template>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="abilityIcons"/></xsl:call-template>",
+                                <xsl:value-of select="abilityWidth"/>,<xsl:value-of select="abilityHeight"/>,<xsl:value-of select="abilityX"/>,<xsl:value-of select="abilityY"/>,
+                                <xsl:value-of select="abilitySize"/>,<xsl:value-of select="abilitySpacing"/>,<xsl:value-of select="abilityVertical"/>,<xsl:value-of select="abilityKeys"/>);
+                        </xsl:for-each>
                         <xsl:for-each select="../objects[name=$name and scoreAtlas]">
                         <xsl:value-of select="$gameLayer"/>.initScore("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="scoreAtlas"/></xsl:call-template>","<xsl:value-of select="scoreMetrics"/>",<xsl:value-of select="scoreWidth"/>,<xsl:value-of select="scoreHeight"/>,<xsl:value-of select="scoreColor"/>,<xsl:value-of select="initialScore"/>);
                         </xsl:for-each>
@@ -240,6 +250,10 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$gameLayer"/>.initScrollView("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="scrollAtlas"/></xsl:call-template>",<xsl:value-of select="scrollWidth"/>,<xsl:value-of select="scrollHeight"/>,<xsl:value-of select="scrollTrack"/>,<xsl:value-of select="scrollThumb"/>);
                         </xsl:for-each>
                         <xsl:variable name="bb" select="$initialLabel/.."/>
+                        <xsl:if test="not($bb/bbText='true') and contains($initialLabel,'&#10;') and not(string($bb/font)) and $bb/characterSize &gt; 0 and $bb/color/r and $bb/color/g and $bb/color/b">
+                        <xsl:value-of select="$gameLayer"/>.textStyle().size = <xsl:value-of select="round($bb/characterSize)"/>;
+                        <xsl:value-of select="$gameLayer"/>.textStyle().color = <xsl:value-of select="$bb/color/r * 65536 + $bb/color/g * 256 + $bb/color/b"/>;
+                        </xsl:if>
                         <xsl:if test="$bb/bbText='true'">
                         <xsl:value-of select="$gameLayer"/>.textStyle().configure("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$bb/content/fontFamily"/></xsl:call-template>", "<xsl:value-of select="$bb/content/align"/>",
                             <xsl:value-of select="$bb/characterSize"/>, <xsl:value-of select="$bb/bbColor"/>, <xsl:choose><xsl:when test="$bb/content/wordWrap='true' and number(width)>0"><xsl:value-of select="round(width)"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>);

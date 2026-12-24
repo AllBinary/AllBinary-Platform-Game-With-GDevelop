@@ -18,7 +18,9 @@ final class GDSceneLabel {
     private final Font font;
     private final Color tint;
     final BufferedImage bitmap;
-    private String text="";
+    String text="";
+    private GDSceneBitmapFont[] bitmapFonts=new GDSceneBitmapFont[0];
+    private int bitmapScale=1;
     private boolean changed;
     boolean centered;
     String layer="";
@@ -34,6 +36,14 @@ final class GDSceneLabel {
         this.update(value);
     }
 
+    GDSceneLabel(final String name,final double x,final double y,final String descriptor,final String atlas,
+            final int scale,final String color,final String value) throws Exception {
+        this(name,x,y,"",24.0*scale,color,"");
+        this.bitmapFonts=new GDSceneBitmapFont[]{new GDSceneBitmapFont(descriptor,atlas)};
+        this.bitmapScale=scale;
+        this.update(value);
+    }
+
     void update(final String value) {
         if (this.text.equals(value)) { return; }
         this.text=value;
@@ -41,6 +51,15 @@ final class GDSceneLabel {
         try {
             graphics.setBackground(new Color(0,0,0,0));
             graphics.clearRect(0,0,this.bitmap.getWidth(),this.bitmap.getHeight());
+            if (this.bitmapFonts.length>0) {
+                int baseline=0;
+                for (final String line : value.split("\n",-1)) {
+                    this.bitmapFonts[0].text(graphics,line,0,baseline,this.bitmapScale);
+                    baseline+=24*this.bitmapScale;
+                }
+                this.changed=true;
+                return;
+            }
             graphics.setFont(this.font);
             graphics.setColor(this.tint);
             graphics.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,RenderingHints.VALUE_TEXT_ANTIALIAS_ON);

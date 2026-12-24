@@ -107,6 +107,15 @@ public class GDGameLayer
     public int[] tileSurfaces=GDGameLayer.NO_TILE_SURFACES;
 
     public GDBitmapText bitmapText = GDBitmapText.EMPTY;
+    public GDAbilityBar abilities=GDAbilityBar.EMPTY;
+
+    public void initAbilityBar(final String atlas, final String names, final int width, final int height,
+            final int x, final int y, final int size, final int spacing, final boolean vertical, final boolean keys) throws Exception {
+        this.abilities=new GDAbilityBar(atlas,names,width,height,x,y,size,spacing,vertical,keys);
+        this.gdObject.updateSize(width,height);
+        this.setWidth(width);
+        this.setHeight(height);
+    }
     private double score;
 
     public GDMarchingField field = GDMarchingField.EMPTY;
@@ -889,6 +898,7 @@ public class GDGameLayer
                     return;
                 }
                 if (this.pathOverlay != GDPathMotion.EMPTY) { this.pathOverlay.paint(this,graphics,x,y); }
+                if (this.abilities!=GDAbilityBar.EMPTY) { this.abilities.paint(graphics,x,y); return; }
                 if (this.buttonEffect!=GDButtonEffect.EMPTY && this.buttonEffect.paint(graphics,x,y)) { return; }
                 if (this.scrollView != GDScrollView.EMPTY) {
                     this.scrollView.paint(graphics,x,y);
@@ -903,7 +913,11 @@ public class GDGameLayer
                         this.worldImage[0].tile(graphics,x,y,this.gdObject.width,this.gdObject.height,
                                 (int)Math.floor(this.textureOffsetX),(int)Math.floor(this.textureOffsetY),(int)this.gdObject.opacity);
                     } else {
-                        this.worldImage[0].draw(graphics,x,y,this.gdObject.Angle(),this.gdObject.width,this.gdObject.height);
+                        final int rgb=this.gdObject.basicColor==BasicColorFactory.getInstance().NULL_COLOR
+                                ? 0xffffff : this.gdObject.basicColor.intValue() & 0xffffff;
+                        final int opacity=Math.max(0,Math.min(255,(int)this.gdObject.opacity));
+                        this.worldImage[0].draw(graphics,x,y,this.gdObject.Angle(),this.gdObject.width,this.gdObject.height,
+                                opacity<<24 | rgb);
                     }
                 } else if (this.bitmapText == GDBitmapText.EMPTY) {
                     this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintXY(spriteGraphics, x, y);

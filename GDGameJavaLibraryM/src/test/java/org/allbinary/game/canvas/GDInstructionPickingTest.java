@@ -334,6 +334,9 @@ public final class GDInstructionPickingTest extends TestCase {
         assertEquals(0,player.getXP());
         motion.destination(player,90,0);
         assertTrue(motion.found(player));
+        motion.destination(player,40,0);
+        assertFalse(motion.found(player));
+        // The unsuccessful refresh leaves the previous detour active.
         int detour = 0;
         for (int step=0;step<80;step++) {
             motion.step(player,25,10,10,true,100,1000,false,0,0,0,0,0);
@@ -497,6 +500,38 @@ public final class GDInstructionPickingTest extends TestCase {
             }
         }
         return false;
+    }
+
+    public void testRaycastAgainstPolygonEdges() {
+        final double[] triangle = {0,0, 80,40, 0,80};
+        assertEquals(0.1, GDInstruction.hitPolygon(triangle,-10,20,100,0,false),0.0001);
+        assertEquals(0.5, GDInstruction.hitPolygon(triangle,-10,20,100,0,true),0.0001);
+        assertTrue(Double.isNaN(GDInstruction.hitPolygon(triangle,75,5,0,15,false)));
+        assertTrue(Double.isNaN(GDInstruction.hitPolygon(triangle,20,20,0,0,true)));
+    }
+
+    public void testRaycastDoesNotReusePreviousHit() throws Exception {
+        final GDGameLayer first = this.layer(20);
+        final GDGameLayer second = this.layer(65);
+        final GDGameLayer[] picked = {second};
+        final GDInstruction ray = this.node("Raycast",false,"Target","0","5","0","100","hitX","hitY","")
+                .withObjectSlot(0).withInstanceFilters(17,new int[0]);
+        assertTrue(ray.executePicked(picked));
+        assertSame(first,picked[0]);
+        first.gdObject.setY(30);
+        assertTrue(ray.executePicked(picked));
+        assertSame(second,picked[0]);
+    }
+
+    public void testDestinationRefreshRetainsAcceleration() throws Exception {
+        final GDGameLayer actor = this.layer(10);
+        final GDPathMotion paths = this.scene.instructions.paths;
+        for (int frame=0; frame<60; frame++) {
+            paths.destination(actor,200+frame%2,0);
+            paths.step(actor,16,30,30,true,50,50,true,180,0,0,0,0);
+        }
+        assertTrue(actor.gdObject.X()>25);
+        assertTrue(paths.speed(actor)>40);
     }
 
     public void testPointSelectionReplacesAnEarlierTarget() throws Exception {

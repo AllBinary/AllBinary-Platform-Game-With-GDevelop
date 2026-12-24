@@ -163,7 +163,12 @@ Created By: Travis Berthelot
                         </xsl:for-each>
                     }
                         </xsl:when>
-                        <xsl:when test="$pressedDelete">
+                        <xsl:when test="count(conditions)=1 and conditions[type/value='IsCursorOnObject' or type/value='SourisSurObjet'] and actions[type/value='UnPauseObjectTimer' or type/value='PauseObjectTimer'] and not(events)">
+                        if (this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(conditions[1]),2)-65536)"/>].process()) {
+                            <xsl:call-template name="actionsProcessing"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="methodCall">process()</xsl:with-param></xsl:call-template>
+                        }
+                    </xsl:when>
+                    <xsl:when test="$pressedDelete">
                         final BasicArrayList pressedCandidates = <xsl:call-template name="globals"><xsl:with-param name="name" select="$deleteName"/></xsl:call-template>.<xsl:value-of select="$deleteName"/>GDGameLayerList;
                         boolean hit = false;
                         for (int i = pressedCandidates.size()-1; i <xsl:text disable-output-escaping="yes">&gt;=</xsl:text> 0; i--) {

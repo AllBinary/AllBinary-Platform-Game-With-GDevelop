@@ -458,6 +458,12 @@ Created By: Travis Berthelot
                             </xsl:if>
                         </xsl:for-each>
                         this.processMotionEvents();
+                        <xsl:for-each select="objects[abilityAtlas]">
+                        for (int slotBar=0;slotBar<xsl:text disable-output-escaping="yes">&lt;</xsl:text>this.globals.<xsl:value-of select="name"/>GDGameLayerList.size();slotBar++) {
+                            this.globals.instructions.updateAbilities((GDGameLayer)this.globals.<xsl:value-of select="name"/>GDGameLayerList.get(slotBar));
+                        }
+                        </xsl:for-each>
+
                         <xsl:for-each select="objects[type='PanelSpriteSlider::PanelSpriteSlider']">
                         this.globals.instructions.panelControls.update(this.globals.instructions, this.globals.<xsl:value-of select="name"/>GDGameLayerList,
                             <xsl:choose><xsl:when test="content/MinValue"><xsl:value-of select="content/MinValue"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
@@ -625,8 +631,22 @@ Created By: Travis Berthelot
                                    gameLayer.initBitmapText("<xsl:value-of select="atlas"/>","<xsl:value-of select="metrics"/>",
                                            <xsl:value-of select="scale"/>,<xsl:value-of select="wrap"/>,<xsl:value-of select="tint"/>,"<xsl:value-of select="initial"/>");
                                    </xsl:for-each>
-                                   <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and (../objects/behaviors[type='SmoothCamera::SmoothCamera'] or behaviors[type='DraggablePhysics::DraggablePhysics'] or (../objects[bakedTileMap='true'] and not(fixedPanelSize))) and not(gdBitmap)">
+                                   <xsl:variable name="tintTargets" select="../events//actions[type/value='ChangeColor']/parameters[1] | /game/externalEvents[associatedLayout=current()/../name]//actions[type/value='ChangeColor']/parameters[1]"/>
+                                   <xsl:variable name="tintGroups" select="(../objectsGroups | /game/objectsGroups)[name=$tintTargets]/objects/name"/>
+                                   <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and (name=$tintTargets or name=$tintGroups or ../objects/behaviors[type='SmoothCamera::SmoothCamera'] or behaviors[type='DraggablePhysics::DraggablePhysics'] or (../objects[bakedTileMap='true'] and not(fixedPanelSize)) or name=../events//actions[type/value='TourneVersPos']/parameters[1]) and not(gdBitmap)">
                                    gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
+                                   </xsl:if>
+                                   <!-- Keep a linked single-frame overlay aligned with its owner's origin. -->
+                                   <xsl:variable name="overlayLink" select="../events//conditions[type/value='LinkedObjects::PickObjectsLinkedTo' and parameters[2]=current()/name and ../actions[type/value='SetXY' and parameters[1]=current()/name]][1]"/>
+                                   <xsl:if test="$overlayLink and type='Sprite' and count(animations/directions/sprites)=1 and ../events//actions[type/value='Opacity' and parameters[1]=current()/name]">
+                                       <xsl:variable name="ownerOrigin" select="../objects[name=$overlayLink/parameters[3]]/animations[1]/directions[1]/sprites[1]/originPoint"/>
+                                       <xsl:variable name="origin" select="animations/directions/sprites/originPoint"/>
+                                       <xsl:if test="$ownerOrigin/x and $ownerOrigin/y and $origin/x and $origin/y">
+                                   gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
+                                   gameLayer.tiledImage = true;
+                                   gameLayer.viewOriginX = <xsl:value-of select="round($origin/x - $ownerOrigin/x)"/>;
+                                   gameLayer.viewOriginY = <xsl:value-of select="round($origin/y - $ownerOrigin/y)"/>;
+                                       </xsl:if>
                                    </xsl:if>
                                    <xsl:if test="type='PanelSpriteObject::PanelSprite' and string-length(texture)>0">
                                    gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="texture"/>");

@@ -15,6 +15,11 @@ public final class GDInstructionOperandsTest extends TestCase {
         assertEquals(1.0, this.operands.number("RandomInRange(1,1+round(clamp(0,0,4)))"), 0.0);
     }
 
+    public void testRaycastHeadingInDegrees() throws Exception {
+        assertEquals(135.0,this.operands.number("this.gdUtil.ToDeg(this.gdUtil.atan2(2 - 1, 1 - 2))"),0.0001);
+        assertEquals(-90.0,this.operands.number("ToDeg(ToRad(-90))"),0.0001);
+    }
+
     public void testLengthOfTextExpressions() throws Exception {
         assertEquals(0.0, this.operands.number("StrLength(\"\")"), 0.0);
         assertEquals(4.0, this.operands.number("this.gdUtil.StrLength(\"a\" + NewLine() + \"bc\")"), 0.0);
