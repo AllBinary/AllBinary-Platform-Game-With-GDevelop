@@ -781,4 +781,24 @@
         </xsl:call-template>
     </xsl:template>
 
+    <!-- For platforms without reflection, like a browser -->
+    <xsl:template name="variablesByName" >
+                    @Override
+                    public Object getVariableByName(final String name) {
+                        <xsl:for-each select="variables[(type = 'number' or type = 'string' or type = 'boolean') and not(contains(name, ' '))]" >
+                        if(name.equals("<xsl:value-of select="name" />")) { return this.<xsl:value-of select="name" />; }
+                        </xsl:for-each>
+                        return GDVariableNameUtil.getInstance().NOT_FOUND;
+                    }
+
+                    @Override
+                    public boolean setVariableByName(final String name, final Object value) {
+                        final GDVariableNameUtil gdVariableNameUtil = GDVariableNameUtil.getInstance();
+                        <xsl:for-each select="variables[(type = 'number' or type = 'string' or type = 'boolean') and not(contains(name, ' '))]" >
+                        if(name.equals("<xsl:value-of select="name" />")) { this.<xsl:value-of select="name" /> = gdVariableNameUtil.convert(this.<xsl:value-of select="name" />, value); return true; }
+                        </xsl:for-each>
+                        return false;
+                    }
+    </xsl:template>
+
 </xsl:stylesheet>

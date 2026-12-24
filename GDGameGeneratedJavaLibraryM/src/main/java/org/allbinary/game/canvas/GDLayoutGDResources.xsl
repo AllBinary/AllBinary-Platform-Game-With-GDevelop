@@ -179,7 +179,7 @@ Created By: Travis Berthelot
                         
                             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
             
-                    final float scale = GDConfig.getInstance().getScaleThreed(GD<xsl:value-of select="$layoutIndex" />LayoutUtil.getInstance().scale);
+                    final float scale = GDConfig.getInstance().<xsl:if test="/game/properties/freeType" >getTextScale</xsl:if><xsl:if test="not(/game/properties/freeType)" >getScaleThreed</xsl:if>(GD<xsl:value-of select="$layoutIndex" />LayoutUtil.getInstance().scale);
 
                     final Features features = Features.getInstance();
                     final OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();

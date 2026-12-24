@@ -14,6 +14,7 @@
 package org.allbinary.game.layer.freetype;
 
 import org.allbinary.data.resource.ResourceUtil;
+import org.allbinary.game.layout.GDConfig;
 import org.allbinary.graphics.font.freetype.FreeTypeFont;
 import org.allbinary.graphics.font.freetype.FreeTypeFontFactory;
 import org.allbinary.graphics.opengles.freetype.OpenGLESFreeType;
@@ -54,6 +55,7 @@ public class GDGameFreeTypeFonts
             }
             freeTypeFontFactory.setSizePercent(sizePercent);
             OpenGLESFreeType.install();
+            GDConfig.getInstance().setExactText(true);
             GDFreeTypeRichText.install();
         } catch (Exception e) {
             this.logUtil.put(CommonStrings.getInstance().EXCEPTION, this, this.INSTALL, e);

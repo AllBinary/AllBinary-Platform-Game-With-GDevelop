@@ -86,6 +86,31 @@ public class GDConfig {
         }
     }
 
+    //A game with it follows each finger on its own, and only a real touch screen counts as one.
+    private boolean fingerControls;
+
+    public void setFingerControls(final boolean fingerControls) {
+        this.fingerControls = fingerControls;
+    }
+
+    public boolean isFingerControls() {
+        return this.fingerControls;
+    }
+
+    //The font that draws the text is measured as well, so no scale is needed.
+    private boolean exactText;
+
+    public void setExactText(final boolean exactText) {
+        this.exactText = exactText;
+    }
+
+    /**
+     * @return what the measured width of a text is divided by
+     */
+    public float getTextScale(final float layoutScale) {
+        return this.exactText ? 1.0f : this.getScaleThreed(layoutScale);
+    }
+
     public float getScaleThreed(float layoutScale) {
 
         final Features features = Features.getInstance();

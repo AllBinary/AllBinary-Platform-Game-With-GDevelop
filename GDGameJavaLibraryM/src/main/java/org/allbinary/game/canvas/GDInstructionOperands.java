@@ -4,7 +4,6 @@ import org.allbinary.logic.io.file.FileSystem;
 import java.lang.reflect.Array;
 import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.Locale;
 import java.util.HashMap;
 import org.allbinary.game.layer.GDGameLayer;
 import org.allbinary.game.layout.GDObject;
@@ -125,6 +124,9 @@ class GDInstructionOperands {
         }
         this.variables.collect(this.scene, name, list);
         if (list.isEmpty()) { this.variables.collect(this.game, name, list); }
+        if (list.isEmpty() && this.state.layerListMap.containsKey(name)) {
+            this.variables.collectList(this.state.layerListMap.get(name), list);
+        }
     }
 
     Object owner(final String path) throws Exception {
@@ -370,6 +372,11 @@ class GDInstructionOperands {
         return Double.parseDouble(value.substring(0,index));
     }
 
+    private String digits(final long value, final int size) {
+        final String text = Long.toString(value);
+        return text.length() < size ? "000".substring(0,size - text.length()) + text : text;
+    }
+
     String text(final String value) throws Exception {
         final String expression = GDInstructionOperands.term(value);
         if (expression.isEmpty() || expression.equals("EMPTY_STRING")) { return ""; }
@@ -415,8 +422,8 @@ class GDInstructionOperands {
                     return NumberFormat.getNumberInstance().format(this.number(arg));
                 case "TimeFormatter::this.gdUtil.SecondsToHHMMSS000":
                     final long millis = Math.floorMod((long)(this.number(arg) * 1000),86400000L);
-                    final String clock = String.format(Locale.ROOT,"%02d:%02d:%02d.%03d",millis / 3600000,
-                            millis / 60000 % 60,millis / 1000 % 60,millis % 1000);
+                    final String clock = this.digits(millis / 3600000,2) + ":" + this.digits(millis / 60000 % 60,2) + ":"
+                            + this.digits(millis / 1000 % 60,2) + "." + this.digits(millis % 1000,3);
                     return millis < 3600000 ? clock.substring(3) : clock;
                 case "PlayerAuthentication::this.gdUtil.Username":
                     // The offline desktop session has no authenticated GDevelop player.

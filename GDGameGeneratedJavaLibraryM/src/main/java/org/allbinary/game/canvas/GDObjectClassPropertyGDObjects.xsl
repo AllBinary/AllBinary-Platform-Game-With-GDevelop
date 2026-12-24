@@ -572,6 +572,10 @@ Created By: Travis Berthelot
             
                     <xsl:if test="type = 'SpriteMultitouchJoystick::SpriteMultitouchJoystick'" >
 
+                        <!-- A game without the extension itself uses its default dead zone -->
+                        <xsl:if test="/game/properties/fingerControls = 'true' and not(//eventsFunctionsExtensions[name = 'SpriteMultitouchJoystick']/eventsBasedObjects/objects/behaviors)" >
+                    private float deadZoneRadius = 0.4f / 2;
+                        </xsl:if>
                         <xsl:for-each select="//eventsFunctionsExtensions" >
                         
                             <xsl:if test="name = 'SpriteMultitouchJoystick'" >

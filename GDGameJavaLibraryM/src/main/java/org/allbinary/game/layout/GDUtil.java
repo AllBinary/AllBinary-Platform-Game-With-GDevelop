@@ -106,6 +106,14 @@ public class GDUtil {
         return this.resolutionWidth > 0 ? this.resolutionWidth : physical;
     }
 
+    /**
+     * @return the height of the window as a share of the height the game was made for
+     */
+    public float getWindowHeightScale(final int designHeight) {
+        final int height = this.gameTickDisplayInfoSingleton.getLastHeight();
+        return height > 0 ? ((float) height) / designHeight : 1.0f;
+    }
+
     public int SceneWindowHeight() {
         final int physical = this.gameTickDisplayInfoSingleton.getLastHeight();
         final int other = this.gameTickDisplayInfoSingleton.getLastWidth();

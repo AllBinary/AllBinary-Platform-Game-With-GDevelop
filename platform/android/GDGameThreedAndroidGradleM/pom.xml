@@ -410,6 +410,12 @@
             <artifactId>microemu-android-ab</artifactId>
             <version>3.0.0-SNAPSHOT</version>
         </dependency>
+        <!-- RateControl for the pitch of sounds; the Android MicroEmu has only VolumeControl and ToneControl -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-jsr-135</artifactId>
+            <version>2.0.4</version>
+        </dependency>
 
 <!--
 Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:2.0.2:compile (default-compile) on project GDGameAndroidApplication: Compilation failure: Compilation failure:
@@ -476,6 +482,8 @@ NoTransitionAnimationJavaLibrary
                         <configuration>
                             <classifier>sources</classifier>
                             <failOnMissingClassifierArtifact>false</failOnMissingClassifierArtifact>
+                            <!-- Copies for the browser that Android can not compile -->
+                            <excludes>org/jbox2d/gwtemul/**</excludes>
                             <!--
                             <outputDirectory>${project.build.directory}/sources</outputDirectory>
                             -->

@@ -145,7 +145,7 @@ Created By: Travis Berthelot
                 public class GDGameGlobals extends <xsl:choose>
                     <xsl:when test="$total = 0">GDGlobals</xsl:when>
                     <xsl:otherwise>GDNodeSlots<xsl:value-of select="floor(($total - 1) div $batch)"/></xsl:otherwise>
-                </xsl:choose>
+                </xsl:choose><xsl:if test="/game/properties/variablesByName = 'true'" > implements GDVariableNames</xsl:if>
                 {
 
                     private static final GDGameGlobals instance = new GDGameGlobals();
@@ -319,6 +319,7 @@ Created By: Travis Berthelot
                         <xsl:with-param name="layoutName" select="''"/>
                     </xsl:call-template>
                     <xsl:call-template name="variables" />
+                    <xsl:if test="/game/properties/variablesByName = 'true'" ><xsl:call-template name="variablesByName" /></xsl:if>
                     //variables - END
 
                     <xsl:text>&#10;</xsl:text>
@@ -327,7 +328,8 @@ Created By: Travis Berthelot
 
                     private final LayerManagerEventListener layerManagerEventListener;
                                      
-                    private GDGameGlobals() {
+                    private GDGameGlobals() {<xsl:if test="/game/properties/fingerControls = 'true'" >
+                        GDConfig.getInstance().setFingerControls(true);</xsl:if>
                     
                         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
 

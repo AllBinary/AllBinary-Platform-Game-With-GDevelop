@@ -269,6 +269,11 @@ Created By: Travis Berthelot
                                 if(motionGestureEvent.getId() == <xsl:value-of select="name" />.getId()) {
                                     <xsl:value-of select="name" />.setId(-1);
                                     <xsl:value-of select="name" />.setPoint(pointFactory.ZERO_ZERO);
+                                    <xsl:if test="/game/properties/fingerControls = 'true'" >
+                                    <xsl:value-of select="name" />.setStickForceX(0);
+                                    <xsl:value-of select="name" />.setStickForceY(0);
+                                    gameLayer.getDimensionalBehavior().getAnimationBehavior().set(gameLayer, <xsl:value-of select="name" />);
+                                    </xsl:if>
                                 }
                             }
                             </xsl:if>
@@ -286,9 +291,23 @@ Created By: Travis Berthelot
                             for(int index2 = 0; index2 <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> this.globals.<xsl:value-of select="name" />GDGameLayerList.size(); index2++) {
                                 //SpriteMultitouchJoystick::SpriteMultitouchJoystick
                                 final GDGameLayer gameLayer = (GDGameLayer) this.globals.<xsl:value-of select="name" />GDGameLayerList.get(index2);
+                                <xsl:if test="/game/properties/fingerControls = 'true'" >
+                                GPoint point = motionGestureEvent.getCurrentPoint();
+                                final GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" /><xsl:text> </xsl:text><xsl:value-of select="name" /> = (GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" />) gameLayer.gdObject;
+                                final boolean isInside = this.rectangleCollisionUtil.isInside(gameLayer.getXP(), gameLayer.getYP() - 2, gameLayer.getX2(), gameLayer.getY2() + 2, point.getX(), point.getY());
+                                //Only the finger that went down on a free joystick moves it, also when it leaves the picture
+                                final boolean isHeld = <xsl:value-of select="name" />.getPoint() != pointFactory.ZERO_ZERO <xsl:text disable-output-escaping="yes" >&amp;&amp;</xsl:text> <xsl:value-of select="name" />.getId() == motionGestureEvent.getId();
+                                final boolean isTaken = isInside <xsl:text disable-output-escaping="yes" >&amp;&amp;</xsl:text> motionGestureInput == this.touchMotionGestureFactory.PRESSED <xsl:text disable-output-escaping="yes" >&amp;&amp;</xsl:text> <xsl:value-of select="name" />.getPoint() == pointFactory.ZERO_ZERO;
+                                if (motionGestureInput != this.touchMotionGestureFactory.RELEASED <xsl:text disable-output-escaping="yes" >&amp;&amp;</xsl:text> (isTaken || isHeld)) {
+                                    if (!isInside) {
+                                        point = pointFactory.createXY(Math.max(gameLayer.getXP(), Math.min(gameLayer.getX2(), point.getX())), Math.max(gameLayer.getYP(), Math.min(gameLayer.getY2(), point.getY())));
+                                    }
+                                </xsl:if>
+                                <xsl:if test="not(/game/properties/fingerControls = 'true')" >
                                 final GPoint point = motionGestureEvent.getCurrentPoint();
                                 if (this.rectangleCollisionUtil.isInside(gameLayer.getXP(), gameLayer.getYP() - 2, gameLayer.getX2(), gameLayer.getY2() + 2, point.getX(), point.getY())) {
                                     final GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" /><xsl:text> </xsl:text><xsl:value-of select="name" /> = (GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" />) gameLayer.gdObject;
+                                </xsl:if>
 
                                     <xsl:value-of select="name" />.setId(motionGestureEvent.getId());
                                     <xsl:value-of select="name" />.setPoint(point);

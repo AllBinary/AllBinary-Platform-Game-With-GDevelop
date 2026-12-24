@@ -35,7 +35,9 @@ import org.allbinary.graphics.displayable.DisplayInfoSingleton;
 import org.allbinary.graphics.threed.OpenGLRatioProcessor;
 import org.allbinary.graphics.threed.OpenGLPortraitRatioProcessor;
 import org.allbinary.graphics.threed.SWTJOGLProcessor;
-import org.allbinary.logic.communication.log.LogUtil;
+<xsl:for-each select="//cameras/world[skills]" ><xsl:if test="position() = 1" >import org.allbinary.graphics.threed.world.WorldHunter;
+import org.allbinary.graphics.threed.world.WorldWalker;
+</xsl:if></xsl:for-each>import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.util.BasicArrayList;
@@ -222,6 +224,27 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
         }
         </xsl:if>
         </xsl:for-each>
+        <xsl:if test="season" >
+        @Override
+        protected int getSeason() {
+            return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="season" />;
+        }
+        </xsl:if>
+        <xsl:if test="weather" >
+        @Override
+        protected int getWeather() {
+            return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="weather" />;
+        }
+        </xsl:if>
+        <xsl:for-each select="skills" >
+        //Percent and seconds
+        @Override
+        protected void updateSkills(final WorldWalker worldWalker, final WorldHunter worldHunter) {
+            final GD<GD_CURRENT_INDEX>SpecialAnimationGlobals globals = GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate();
+            worldWalker.setShares(globals.<xsl:value-of select="run" /> / 100f<xsl:if test="weatherRun" > * globals.<xsl:value-of select="weatherRun" /> / 100f</xsl:if>, globals.<xsl:value-of select="climb" /> / 100f<xsl:if test="weatherClimb" > * globals.<xsl:value-of select="weatherClimb" /> / 100f</xsl:if>, globals.<xsl:value-of select="turn" /> / 100f, globals.<xsl:value-of select="leap" /> / 100f, globals.<xsl:value-of select="fall" /> / 100f);
+            worldHunter.setMore(globals.<xsl:value-of select="patience" /><xsl:if test="weatherPatience" > + globals.<xsl:value-of select="weatherPatience" /></xsl:if>, globals.<xsl:value-of select="rest" />);
+        }
+        </xsl:for-each>
         <xsl:for-each select="hunter" >
         @Override
         protected void setHunting(final boolean isHunting) {
@@ -242,7 +265,39 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             this.addHunter("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="speed" />, <xsl:value-of select="diveSpeed" />, <xsl:value-of select="patience" />, <xsl:value-of select="rest" />);
         </xsl:for-each>
         <xsl:for-each select="models" >
-            this.addModel(new GDGameWorldModel(<xsl:value-of select="scale" />, <xsl:value-of select="height" />) {
+            this.addModel(new GDGameWorldModel(<xsl:value-of select="scale" />, <xsl:value-of select="height" /><xsl:if test="pointer" >, true</xsl:if>) {
+                <xsl:if test="pointer" >
+                //The scene variable has meters
+                @Override
+                public float getReach() {
+                    return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="pointer" /> * 100;
+                }
+                </xsl:if>
+                <xsl:if test="size" >
+                //The scene variable has percent
+                @Override
+                public float getSize() {
+                    return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="size" /> / 100f;
+                }
+                </xsl:if>
+                <xsl:if test="halo" >
+                @Override
+                public boolean isHalo() {
+                    return <xsl:value-of select="halo" />;
+                }
+                </xsl:if>
+                <xsl:if test="room" >
+                @Override
+                public float getRoom() {
+                    return <xsl:value-of select="room" />;
+                }
+                </xsl:if>
+                <xsl:if test="guide" >
+                @Override
+                public int getGuide() {
+                    return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="guide" />;
+                }
+                </xsl:if>
                 @Override
                 public BasicArrayList getLayerList() {
                     return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="object" />GDGameLayerList;

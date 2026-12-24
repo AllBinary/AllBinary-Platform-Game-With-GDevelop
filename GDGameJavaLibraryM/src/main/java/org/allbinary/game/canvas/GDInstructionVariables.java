@@ -4,6 +4,7 @@ import java.lang.reflect.Array;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -57,6 +58,10 @@ final class GDInstructionVariables {
         }
         final Field field = this.field(owner, path);
         if (field == null) {
+            if (owner instanceof GDVariableNames) {
+                final Object value = ((GDVariableNames) owner).getVariableByName(path);
+                if (value != GDVariableNameUtil.getInstance().NOT_FOUND) { return value; }
+            }
             return this.removed;
         }
         return field.get(owner);
@@ -115,6 +120,10 @@ final class GDInstructionVariables {
             return;
         }
         final Field field = this.field(owner, path);
+        if (field == null && value != this.removed && owner instanceof GDVariableNames
+                && ((GDVariableNames) owner).setVariableByName(path, value)) {
+            return;
+        }
         if (field != null && value != this.removed && !Modifier.isFinal(field.getModifiers())
                 && (!field.getType().isPrimitive() || !(value instanceof String))
                 && (!value.getClass().isArray() || field.getType().isAssignableFrom(value.getClass()))) {
@@ -135,7 +144,7 @@ final class GDInstructionVariables {
         System.arraycopy(target,0,result,0,start);
         for (int i = 0; i < size; i++) {
             final Object value = Array.get(array,i);
-            if (value instanceof String[]) { Array.set(result,start+i,((String[])value).clone()); }
+            if (value instanceof String[]) { Array.set(result,start+i,Arrays.copyOf((String[])value, ((String[])value).length)); }
             else { Array.set(result,start+i,value); }
         }
         this.set(owner,name,result);
@@ -253,7 +262,7 @@ final class GDInstructionVariables {
         }
     }
 
-    private void collectList(final BasicArrayList list, final ArrayList<GDGameLayer> layers) {
+    void collectList(final BasicArrayList list, final ArrayList<GDGameLayer> layers) {
         for (int index = 0; index < list.size(); index++) {
             final Object element = list.get(index);
             if (element instanceof GDGameLayer) {

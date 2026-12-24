@@ -12,8 +12,10 @@ import org.allbinary.game.layer.SoftJoystickInterface;
 import org.allbinary.game.layout.GDNode;
 import org.allbinary.game.layout.GDScreenshot;
 import org.allbinary.game.layout.GDPointer;
+import org.allbinary.game.layout.GDConfig;
 import org.allbinary.game.layout.GDObject;
 import org.allbinary.input.motion.button.TouchScreenFactory;
+import org.allbinary.input.motion.button.TouchScreenTypesFactory;
 import org.allbinary.graphics.color.BasicColorUtil;
 import org.allbinary.graphics.color.SmallBasicColorCacheFactory;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
@@ -643,7 +645,11 @@ public final class GDInstruction extends GDInstructionOperands {
                 return this.inverted != this.matches(this.state.touchCoordinate((int)this.n(1), horizontal)
                         + (horizontal ? this.state.cameraLeft(this.s(4)) : this.state.cameraTop(this.s(4))), 2);
             case "HasTouchEnded": return this.inverted != this.state.ended((int)this.n(1));
-            case "SystemInfo::HasTouchScreen": return this.inverted != TouchScreenFactory.getInstance().isTouch();
+            case "SystemInfo::HasTouchScreen":
+                //A desktop build says that it can be touched, but only a real touch screen has a type
+                final TouchScreenFactory touchScreenFactory = TouchScreenFactory.getInstance();
+                return this.inverted != (touchScreenFactory.isTouch() && (!GDConfig.getInstance().isFingerControls()
+                        || touchScreenFactory.getTouchScreenType() != TouchScreenTypesFactory.getInstance().NOTOUCH));
             case "SystemInfo::IsPreview": return this.inverted;
             case "AnyKeyReleased": return this.inverted != this.state.anyKeyReleased();
             case "SpriteMultitouchJoystick::HasTouchStartedOnScreenSide":
@@ -1412,12 +1418,19 @@ public final class GDInstruction extends GDInstructionOperands {
             case "AnimatableCapability::AnimatableBehavior::Index": return this.matches(object.animation, 2);
             case "OpacityCapability::OpacityBehavior::Value": return this.matches(object.opacity, 2);
             case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsDirectionPushed4Way":
+            case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsDirectionPushed8Way":
                 if (!(object instanceof SoftJoystickInterface) || !this.state.pointerDown()) { return false; }
                 final SoftJoystickInterface stick = (SoftJoystickInterface)object;
                 if (!this.state.hasPointer(stick.getId())) { return false; }
                 final double stickX = stick.StickForceX();
                 final double stickY = stick.StickForceY();
                 if (Math.max(Math.abs(stickX),Math.abs(stickY))<0.1) { return false; }
+                if (this.type.endsWith("8Way")) {
+                    //Each direction is 45 degrees wide: tan(22.5) is 0.4142
+                    final String vertical = Math.abs(stickY)>0.4142*Math.abs(stickX) ? (stickY<0 ? "Down" : "Up") : "";
+                    final String horizontal = Math.abs(stickX)>0.4142*Math.abs(stickY) ? (stickX<0 ? "Left" : "Right") : "";
+                    return (vertical + horizontal).equalsIgnoreCase(this.s(1));
+                }
                 final String pushed = Math.abs(stickX)>Math.abs(stickY)
                         ? (stickX<0 ? "Left" : "Right") : (stickY<0 ? "Down" : "Up");
                 return pushed.equalsIgnoreCase(this.s(1));

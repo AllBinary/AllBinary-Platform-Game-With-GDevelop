@@ -365,7 +365,7 @@ Created By: Travis Berthelot
             
             if(layoutIndex == <xsl:value-of select="$layoutIndex" />) {
                 this.handleLayout<xsl:value-of select="$layoutIndex" />();
-                this.scale = GDConfig.getInstance().getScaleThreed(GD<xsl:value-of select="$layoutIndex" />LayoutUtil.getInstance().scale);
+                this.scale = GDConfig.getInstance().<xsl:if test="/game/properties/freeType" >getTextScale</xsl:if><xsl:if test="not(/game/properties/freeType)" >getScaleThreed</xsl:if>(GD<xsl:value-of select="$layoutIndex" />LayoutUtil.getInstance().scale);
             }
         </xsl:for-each>
 

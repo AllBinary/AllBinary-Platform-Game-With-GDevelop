@@ -60,6 +60,19 @@ public class GDGameForestWorld extends GDGameWorld
     private static final float HUNTER_LOOK = 13;
 
     private static final float STANDING = 12;
+    //A pointer keeps its size on the screen from the first distance to the second
+    private static final float POINTER_NEAR = 250;
+    private static final float POINTER_FAR = 1500;
+    private static final float POINTER_TURN = 2;
+    private static final float POINTER_BEAT = 4;
+    private static final float POINTER_LIGHT = 3;
+    //With this reach or more a pointer is twice as large
+    private static final float POINTER_REACH = 3000;
+    //The guide over the walker, tilted so that ahead is up on the screen and behind is down
+    private static final float GUIDE_HEIGHT = 34;
+    private static final float GUIDE_SCALE = .8f;
+    private static final float GUIDE_TILT = .7f;
+    private static final float FULL_TURN = (float) (Math.PI * 2);
     //The feet can not go faster than this
     private static final float MAX_RATE = 3;
 
@@ -83,6 +96,8 @@ public class GDGameForestWorld extends GDGameWorld
     private ActorRig hunterRig;
     private boolean isLoaded;
     private boolean isPlaced;
+private int debugCount;
+    private float pointerSeconds;
 
     protected GDGameForestWorld()
     {
@@ -140,6 +155,29 @@ public class GDGameForestWorld extends GDGameWorld
     }
 
     /**
+     * @return a season of ForestWorldRenderer
+     */
+    protected int getSeason()
+    {
+        return 0;
+    }
+
+    /**
+     * @return a weather of ForestWorldRenderer
+     */
+    protected int getWeather()
+    {
+        return 0;
+    }
+
+    /**
+     * Sets what the walker has learned from scene variables
+     */
+    protected void updateSkills(final WorldWalker worldWalker, final WorldHunter worldHunter)
+    {
+    }
+
+    /**
      * Load the animals with addWalker, addHunter and addModel
      */
     protected void load() throws Exception
@@ -171,12 +209,25 @@ public class GDGameForestWorld extends GDGameWorld
     protected void addModel(final GDGameWorldModel model, final String mesh, final String texture, final int total) throws Exception
     {
         final MeshData meshData = new ObjMeshReader(this.worldResources).read(mesh, 0);
-        final ActorPart[] partArray = new ActorPart[total];
-        for (int index = 0; index < total; index++) {
+        //A pointer has one more, the guide
+        final int size = model.pointer ? total + 1 : total;
+        final ActorPart[] partArray = new ActorPart[size];
+        for (int index = 0; index < size; index++) {
             partArray[index] = new ActorPart(meshData);
             partArray[index].setVisible(false);
+            if (model.pointer || model.isHalo()) {
+                final float[] tintArray = partArray[index].getTintArray();
+                for (int color = 0; color < 3; color++) {
+                    tintArray[color] *= POINTER_LIGHT;
+                }
+            }
         }
         model.partArray = partArray;
+        if (model.pointer) {
+            model.partArray = new ActorPart[total];
+            System.arraycopy(partArray, 0, model.partArray, 0, total);
+            model.guidePart = partArray[total];
+        }
         this.modelList.add(model);
         this.actorList.add(new Actor(texture, partArray));
     }
@@ -195,6 +246,9 @@ public class GDGameForestWorld extends GDGameWorld
             this.isLoaded = true;
         }
         this.isPlaced = false;
+        for (int index = 0; index < this.modelList.size(); index++) {
+            this.modelList.get(index).isPlaced = false;
+        }
         this.forestWorldRenderer.setActors(this.actorList);
         this.forestWorldRenderer.setDemo(this.isDemo());
         WorldRendererFactory.getInstance().select(FOREST);
@@ -203,10 +257,17 @@ public class GDGameForestWorld extends GDGameWorld
     @Override
     public void processTick(final float seconds)
     {
+        this.forestWorldRenderer.setSeason(this.getSeason());
+        this.forestWorldRenderer.setWeather(this.getWeather());
         this.moveWalker(seconds);
+        //Whole turns and beats, so nothing jumps
+        this.pointerSeconds = (this.pointerSeconds + seconds) % FULL_TURN;
         final int size = this.modelList.size();
         for (int index = 0; index < size; index++) {
             this.placeModels(this.modelList.get(index));
+            if (this.modelList.get(index).pointer) {
+                this.placeGuide(this.modelList.get(index));
+            }
         }
     }
 
@@ -226,6 +287,9 @@ public class GDGameForestWorld extends GDGameWorld
             }
         }
 
+        if (this.worldHunter != null) {
+            this.updateSkills(this.worldWalker, this.worldHunter);
+        }
         this.worldWalker.move(seconds, this.getForward(), this.getTurn(), this.isLeap());
 
         gdGameLayer.gdObject.setX(Math.round(-this.worldWalker.getX()));
@@ -298,9 +362,33 @@ public class GDGameForestWorld extends GDGameWorld
         return clipSpeed == 0 ? 1 : Math.max(-MAX_RATE, Math.min(MAX_RATE, speed / clipSpeed));
     }
 
+    /**
+     * The places of the trees are not the same on every platform, so a scene can not know the clear ones.
+     */
+    private void clearPlaces(final GDGameWorldModel model, final BasicArrayList layerList)
+    {
+        final int size = layerList.size();
+        if (model.isPlaced || size == 0) {
+            return;
+        }
+        model.isPlaced = true;
+        if (model.getRoom() > 0) {
+            final float[] placeArray = new float[2];
+            for (int index = 0; index < size; index++) {
+                final GDGameLayer gdGameLayer = (GDGameLayer) layerList.get(index);
+                this.forestWorld.findClearPlace(-gdGameLayer.getXP(), -gdGameLayer.getYP(), model.getRoom(), placeArray);
+                gdGameLayer.gdObject.setX(Math.round(-placeArray[0]));
+                gdGameLayer.gdObject.setY(Math.round(-placeArray[1]));
+                gdGameLayer.updatePosition();
+            }
+        }
+    }
+
     private void placeModels(final GDGameWorldModel model)
     {
         final BasicArrayList layerList = model.getLayerList();
+        this.clearPlaces(model, layerList);
+        final float modelSize = model.getSize();
         final int size = Math.min(layerList.size(), model.partArray.length);
         for (int index = 0; index < model.partArray.length; index++) {
             final ActorPart actorPart = model.partArray[index];
@@ -309,10 +397,93 @@ public class GDGameForestWorld extends GDGameWorld
                 final GDGameLayer gdGameLayer = (GDGameLayer) layerList.get(index);
                 final float x = -gdGameLayer.getXP();
                 final float z = -gdGameLayer.getYP();
-                MatrixUtil.getInstance().setPlace(x, this.forestWorld.getHeight(x, z) + model.height, z,
-                    (float) Math.toRadians(-gdGameLayer.gdObject.Angle()), model.scale, actorPart.getMatrixArray());
+                float turn = (float) Math.toRadians(-gdGameLayer.gdObject.Angle());
+                float scale = model.pointer ? model.scale : model.scale * modelSize;
+                float height = model.height * modelSize;
+                if (model.isHalo() && this.worldWalker != null) {
+                    turn = (float) Math.atan2(this.worldWalker.getX() - x, this.worldWalker.getZ() - z);
+                }
+                if (model.pointer) {
+                    final float distance = this.getWalkerDistance(x, z);
+                    actorPart.setVisible(distance <= model.getReach());
+                    turn += this.pointerSeconds * POINTER_TURN;
+                    scale *= (1 + Math.min(model.getReach(), POINTER_REACH) / POINTER_REACH) * Math.max(POINTER_NEAR, Math.min(POINTER_FAR, distance)) / POINTER_NEAR;
+                    height += (1 + (float) Math.sin(this.pointerSeconds * POINTER_BEAT + index)) * scale * .15f;
+                }
+                MatrixUtil.getInstance().setPlace(x, this.forestWorld.getHeight(x, z) + height, z, turn, scale, actorPart.getMatrixArray());
             }
         }
+    }
+
+    private void placeGuide(final GDGameWorldModel model)
+    {
+        final int guide = model.getGuide();
+        float targetX = this.forestWorld.getNestX();
+        float targetZ = this.forestWorld.getNestZ();
+        boolean isShown = guide == GDGameWorldModel.GUIDE_NEST;
+        if (guide == GDGameWorldModel.GUIDE_NEAREST) {
+            final BasicArrayList layerList = model.getLayerList();
+            final int size = layerList.size();
+            float nearest = Float.MAX_VALUE;
+            for (int index = 0; index < size; index++) {
+                final GDGameLayer gdGameLayer = (GDGameLayer) layerList.get(index);
+                final float distance = this.getWalkerDistance(-gdGameLayer.getXP(), -gdGameLayer.getYP());
+                if (distance < nearest) {
+                    nearest = distance;
+                    targetX = -gdGameLayer.getXP();
+                    targetZ = -gdGameLayer.getYP();
+                }
+            }
+            isShown = size > 0;
+        }
+        //On a trunk forward is up
+        isShown = isShown && this.worldWalker != null && this.worldWalker.getMode() != WorldWalker.TRUNK;
+        model.guidePart.setVisible(isShown);
+        if (!isShown) {
+            return;
+        }
+        final float distance = Math.max(1, this.getWalkerDistance(targetX, targetZ));
+        float wayX = (targetX - this.worldWalker.getX()) / distance;
+        float wayZ = (targetZ - this.worldWalker.getZ()) / distance;
+        final float[] forwardArray = this.worldWalker.getForwardArray();
+        final float length = Math.max(.001f, (float) Math.sqrt(forwardArray[0] * forwardArray[0] + forwardArray[2] * forwardArray[2]));
+        final float forwardX = forwardArray[0] / length;
+        final float forwardZ = forwardArray[2] / length;
+        final float ahead = wayX * forwardX + wayZ * forwardZ;
+        final float less = ahead * ((float) Math.cos(GUIDE_TILT) - 1);
+        wayX += forwardX * less;
+        wayZ += forwardZ * less;
+        final float wayY = ahead * (float) Math.sin(GUIDE_TILT);
+        //The up side of the tilted plane
+        final float upX = -forwardX * (float) Math.sin(GUIDE_TILT);
+        final float upY = (float) Math.cos(GUIDE_TILT);
+        final float upZ = -forwardZ * (float) Math.sin(GUIDE_TILT);
+        final float scale = model.scale * GUIDE_SCALE;
+        final float[] resultArray = model.guidePart.getMatrixArray();
+        MatrixUtil.getInstance().setIdentity(resultArray);
+        //The mesh points down
+        resultArray[0] = upX * scale;
+        resultArray[1] = upY * scale;
+        resultArray[2] = upZ * scale;
+        resultArray[4] = -wayX * scale;
+        resultArray[5] = -wayY * scale;
+        resultArray[6] = -wayZ * scale;
+        resultArray[8] = (upZ * wayY - upY * wayZ) * scale;
+        resultArray[9] = (upX * wayZ - upZ * wayX) * scale;
+        resultArray[10] = (upY * wayX - upX * wayY) * scale;
+        resultArray[12] = this.worldWalker.getX() + wayX * scale * .5f;
+        resultArray[13] = this.worldWalker.getY() + GUIDE_HEIGHT + wayY * scale * .5f;
+        resultArray[14] = this.worldWalker.getZ() + wayZ * scale * .5f;
+    }
+
+    private float getWalkerDistance(final float x, final float z)
+    {
+        if (this.worldWalker == null) {
+            return 0;
+        }
+        final float distanceX = x - this.worldWalker.getX();
+        final float distanceZ = z - this.worldWalker.getZ();
+        return (float) Math.sqrt(distanceX * distanceX + distanceZ * distanceZ);
     }
 
     @Override

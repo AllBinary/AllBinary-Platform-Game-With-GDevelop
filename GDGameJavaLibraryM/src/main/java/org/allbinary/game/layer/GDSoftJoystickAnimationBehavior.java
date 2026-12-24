@@ -17,6 +17,7 @@ import org.allbinary.animation.Animation;
 import org.allbinary.animation.AnimationInterfaceFactoryInterface;
 import org.allbinary.animation.IndexedAnimation;
 import org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimation;
+import org.allbinary.game.layout.GDConfig;
 import org.allbinary.game.layout.GDObject;
 import org.allbinary.graphics.GPoint;
 import org.allbinary.graphics.PointFactory;
@@ -39,6 +40,11 @@ public class GDSoftJoystickAnimationBehavior extends GDAnimationBehaviorBase {
         final IndexedAnimation[] indexedAnimationArray = super.init(gdObject, animationInterfaceFactoryInterfaceArray);
         final SimultaneousCompoundIndexedAnimation simultaneousCompoundIndexedAnimation = (SimultaneousCompoundIndexedAnimation) indexedAnimationArray[0];
         final Animation animation = simultaneousCompoundIndexedAnimation.getAnimationInterfaceArray()[1];
+        if (GDConfig.getInstance().isFingerControls()) {
+            //The thumb is half as wide as the joystick and rests in the middle
+            animation.setDx(gdObject.width >> 2);
+            animation.setDy(gdObject.height >> 2);
+        }
         this.initialX = animation.getDx();
         this.initialY = animation.getDy();
         

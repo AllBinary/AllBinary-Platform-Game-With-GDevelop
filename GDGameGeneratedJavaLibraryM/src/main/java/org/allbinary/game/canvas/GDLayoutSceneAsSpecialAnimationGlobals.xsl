@@ -126,7 +126,7 @@ Created By: Travis Berthelot
                 import org.allbinary.game.layout.GDUtil;
 
                 //LayoutGlobals name=<xsl:value-of select="$layoutName" />
-                public class GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals extends GDSceneGlobals
+                public class GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals extends GDSceneGlobals<xsl:if test="/game/properties/variablesByName = 'true'" > implements GDVariableNames</xsl:if>
                 {
 
                     private static Object instance = NullUtil.getInstance().NULL_OBJECT;
@@ -347,6 +347,7 @@ Created By: Travis Berthelot
 
                     //variables - START
                     <xsl:call-template name="variables" />
+                    <xsl:if test="/game/properties/variablesByName = 'true'" ><xsl:call-template name="variablesByName" /></xsl:if>
                     
                     <xsl:call-template name="resetVariables" />
                     //variables - END
@@ -454,6 +455,14 @@ Created By: Travis Berthelot
                     private final LayerManagerEventListener layerManagerEventListener;
                  
                     private GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals() {
+                        <xsl:if test="/game/properties/variablesByName = 'true'" >
+                        <xsl:for-each select="objectsGroups" >
+                        this.instructions.layerListMap.put("<xsl:value-of select="name" />", this.<xsl:value-of select="name" />GDGameLayerListOfList);
+                        </xsl:for-each>
+                        <xsl:for-each select="objects[string-length(initialVariables/value) = 0]" >
+                        this.instructions.layerListMap.put("<xsl:value-of select="name" />", this.<xsl:value-of select="name" />GDGameLayerList);
+                        </xsl:for-each>
+                        </xsl:if>
                         <xsl:for-each select="variables[type='array']/children[type='structure']/children[type='string' or type='number']">
                         this.instructions.structureStrings.put("<xsl:value-of select="../../name"/>[<xsl:value-of select="count(../preceding-sibling::children)"/>].<xsl:value-of select="name"/>", "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value, '&#10;&#13;', '  ')"/></xsl:call-template>");
                         </xsl:for-each>

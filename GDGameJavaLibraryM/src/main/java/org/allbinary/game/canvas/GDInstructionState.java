@@ -148,6 +148,8 @@ public final class GDInstructionState {
     }
     private final ArrayList<Integer> touchStarts = new ArrayList<>();
     private final HashSet<Integer> touchEnds = new HashSet<>();
+    /** The objects of the scene by name for a platform without reflection such as the browser. */
+    public final HashMap<String, BasicArrayList> layerListMap = new HashMap<>();
     private final HashMap<Integer, GPoint> touchPoints = new HashMap<>();
     public final HashMap<String, String> structureStrings = new HashMap<>();
     String clickedObject = "";
@@ -1120,7 +1122,7 @@ public final class GDInstructionState {
         if (ABToGBUtil.getInstance().abCanvas != null) {
             try {
                 return ABToGBUtil.getInstance().abCanvas.getKeyName(this.lastPressedCode);
-            } catch (final IllegalArgumentException unmapped) {
+            } catch (final Exception unmapped) {
                 // Fall back to the character reported by the platform.
             }
         }
@@ -1193,7 +1195,7 @@ public final class GDInstructionState {
             }
             try {
                 if (ABToGBUtil.getInstance().abCanvas != null && name.equalsIgnoreCase(ABToGBUtil.getInstance().abCanvas.getKeyName(code))) { return true; }
-            } catch (final IllegalArgumentException unmapped) {
+            } catch (final Exception unmapped) {
                 // Some platforms have no label for a physical key.
             }
         }
