@@ -234,13 +234,7 @@ Created By: Travis Berthelot
                     
                     private void processMotionEvents() throws Exception {
 
-                        <xsl:for-each select="objects" >
-                            <xsl:if test="type = 'SpriteMultitouchJoystick::SpriteMultitouchJoystick'" >
-                        GPoint point;
-                        GDGameLayer gameLayer;
-                        final int size2 = this.globals.<xsl:value-of select="name" />GDGameLayerList.size();
-                            </xsl:if>
-                        </xsl:for-each>
+                        <!-- Each joystick iterates its own instance list. -->
 
                         final BasicArrayList motionEventList = (BasicArrayList) this.globals.motionEventListOfList[this.globals.processingMotionEventListIndex];
                         int motionEventSize = motionEventList.size();
@@ -261,9 +255,9 @@ Created By: Travis Berthelot
                             
                         <xsl:for-each select="objects" >
                             <xsl:if test="type = 'SpriteMultitouchJoystick::SpriteMultitouchJoystick'" >
-                            for(int index2 = 0; index2 <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size2; index2++) {
+                            for(int index2 = 0; index2 <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> this.globals.<xsl:value-of select="name" />GDGameLayerList.size(); index2++) {
                                 //SpriteMultitouchJoystick::SpriteMultitouchJoystick
-                                gameLayer = (GDGameLayer) this.globals.<xsl:value-of select="name" />GDGameLayerList.get(index2);
+                                final GDGameLayer gameLayer = (GDGameLayer) this.globals.<xsl:value-of select="name" />GDGameLayerList.get(index2);
                                 final GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" /><xsl:text> </xsl:text><xsl:value-of select="name" /> = (GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" />) gameLayer.gdObject;
                                 if(motionGestureEvent.getId() == <xsl:value-of select="name" />.getId()) {
                                     <xsl:value-of select="name" />.setId(-1);
@@ -282,10 +276,10 @@ Created By: Travis Berthelot
 
                         <xsl:for-each select="objects" >
                             <xsl:if test="type = 'SpriteMultitouchJoystick::SpriteMultitouchJoystick'" >
-                            for(int index2 = 0; index2 <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size2; index2++) {
+                            for(int index2 = 0; index2 <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> this.globals.<xsl:value-of select="name" />GDGameLayerList.size(); index2++) {
                                 //SpriteMultitouchJoystick::SpriteMultitouchJoystick
-                                gameLayer = (GDGameLayer) this.globals.<xsl:value-of select="name" />GDGameLayerList.get(index2);
-                                point = motionGestureEvent.getCurrentPoint();
+                                final GDGameLayer gameLayer = (GDGameLayer) this.globals.<xsl:value-of select="name" />GDGameLayerList.get(index2);
+                                final GPoint point = motionGestureEvent.getCurrentPoint();
                                 if (this.rectangleCollisionUtil.isInside(gameLayer.getXP(), gameLayer.getYP() - 2, gameLayer.getX2(), gameLayer.getY2() + 2, point.getX(), point.getY())) {
                                     final GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" /><xsl:text> </xsl:text><xsl:value-of select="name" /> = (GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.<xsl:value-of select="name" />) gameLayer.gdObject;
 
@@ -399,7 +393,7 @@ Created By: Travis Berthelot
                         <xsl:call-template name="physicsBindings"/>
                         this.globals.instructions.update(this.globals);
                     // Publish motion to the event sheet before post-event cleanup.
-                    <xsl:for-each select="objects[behaviors/type='AdvancedProjectile::AdvancedProjectile']">
+                    <xsl:for-each select="objects[behaviors/type='AdvancedProjectile::AdvancedProjectile' or name=../events//actions[type/value='FireBullet::FireBullet::FireTowardPosition' or type/value='FireBullet::FireBullet::Fire']/parameters[5] or name=../events//actions[type/value='AddForceTowardPosition']/parameters[1] or name=../events//actions[type/value='AddForceXY' and parameters[4]='1']/parameters[1]]">
                         this.globals.instructions.eventForces.step(this.globals.<xsl:value-of select="name"/>GDGameLayerList, this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
                     </xsl:for-each>
                         <xsl:for-each select="objects/behaviors">
@@ -459,7 +453,7 @@ Created By: Travis Berthelot
                         <xsl:variable name="behaviorName" select="substring-after(type, '::')"/>
                         <xsl:variable name="definition" select="/game/eventsFunctionsExtensions[name=$extensionName]/eventsBasedBehaviors[name=$behaviorName]"/>
                         <xsl:variable name="post" select="$definition/eventsFunctions[name='doStepPostEvents']"/>
-                        <xsl:if test="$post//actions and (type='AdvancedProjectile::AdvancedProjectile' or not($post//actions[type/value!='SetStringVariable'])) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
+                        <xsl:if test="$post//actions and (type='AdvancedProjectile::AdvancedProjectile' or type='FireBullet::FireBullet' or not($post//actions[type/value!='SetStringVariable'])) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
                         ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__doStepPostEventsGDNode)
                             .stepBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
                             <xsl:for-each select="$definition/propertyDescriptors">
@@ -530,6 +524,23 @@ Created By: Travis Berthelot
                            GDGameLayer gameLayer;
                            for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
                                gameLayer = ((GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.get(index));
+                               gameLayer.sceneLayerVisible = this.globals.instructions.layerVisible(gameLayer.gdObject.gdLayerName);
+                               <xsl:if test="type='Sprite' and behaviors[type='ButtonStates::ButtonFSM']">
+                                   <xsl:for-each select="behaviors[type='RotationButtonEffect::ButtonAngleTween' or type='ButtonStates::ButtonScaleTween' or type='ButtonStates::ButtonColorTintTween' or type='ButtonStates::ButtonAnimationName' or (type='ButtonStates::ButtonObjectEffectTween' and EffectProperty='brightness') or type='ButtonStates::ButtonObjectEffects'][1]">
+                                       <xsl:if test="type='ButtonStates::ButtonAnimationName' or count(../animations/directions/sprites)=1">
+                                       this.globals.instructions.updateButton(gameLayer,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="(type)[1]"/></xsl:call-template>","<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="(../animations/directions/sprites/image)[1]"/></xsl:call-template>",
+                                            "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="(IdleAngle | IdleScale | IdleColorTint | IdleAnimationName | IdleValue | IdleEffect)[1]"/></xsl:call-template>","<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="(FocusedAngle | FocusedScale | FocusedColorTint | FocusedAnimationName | FocusedValue | FocusedEffect)[1]"/></xsl:call-template>","<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="(PressedAngle | PressedScale | PressedColorTint | PressedAnimationName | PressedValue | PressedEffect)[1]"/></xsl:call-template>",
+                                            "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="(FadeInEasing | Easing)[1]"/></xsl:call-template>","<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="(FadeOutEasing | Easing)[1]"/></xsl:call-template>",
+                                            <xsl:choose><xsl:when test="FadeInDuration or TweenDuration"><xsl:value-of select="round(1000*(FadeInDuration | TweenDuration))"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                                            <xsl:choose><xsl:when test="FadeOutDuration or TweenDuration"><xsl:value-of select="round(1000*(FadeOutDuration | TweenDuration))"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                                            <xsl:choose><xsl:when test="../effects[effectType='Outline']/doubleParameters/thickness"><xsl:value-of select="round(../effects[effectType='Outline']/doubleParameters/thickness)"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                                            "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="(../effects[effectType='Outline']/stringParameters/color)[1]"/></xsl:call-template>",this.gdUtil.MouseX(),this.gdUtil.MouseY());
+                                       </xsl:if>
+                                   </xsl:for-each>
+                               </xsl:if>
+                               <xsl:if test="scrollAtlas">
+                               this.globals.instructions.updateScroll(gameLayer);
+                               </xsl:if>
                                final long layerDelta = this.globals.instructions.layerDelta(gameLayer.gdObject.gdLayerName,
                                        this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
                                if (layerDelta != 0 || (this.globals.instructions.timeScale == 1 <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> this.globals.instructions.layerTimeScale.isEmpty())) {
@@ -540,7 +551,28 @@ Created By: Travis Berthelot
                                    gameLayer.initBitmapText("<xsl:value-of select="atlas"/>","<xsl:value-of select="metrics"/>",
                                            <xsl:value-of select="scale"/>,<xsl:value-of select="wrap"/>,<xsl:value-of select="tint"/>,"<xsl:value-of select="initial"/>");
                                    </xsl:for-each>
+                                   <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and (../objects/behaviors[type='SmoothCamera::SmoothCamera'] or behaviors[type='DraggablePhysics::DraggablePhysics']) and not(gdBitmap)">
+                                   gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
+                                   </xsl:if>
+                                   <xsl:if test="type='TiledSpriteObject::TiledSprite' and string-length(texture)>0">
+                                   gameLayer.tiledImage = true;
+                                   gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="texture"/>");
+                                   </xsl:if>
+                                   <xsl:if test="gdToggle">
+                                   this.globals.instructions.updateSwitch(gameLayer,<xsl:value-of select="gdToggle='true'"/>);
+                                   </xsl:if>
                                    gameLayer.process(layerDelta);
+                                   <xsl:for-each select="behaviors[type='TopDownMovementBehavior::TopDownMovementBehavior' and (not(viewpoint) or viewpoint='TopDown')]">
+                                   this.globals.instructions.topDown.step(gameLayer,this.globals.instructions,layerDelta,
+                                           <xsl:value-of select="not(ignoreDefaultControls='true')"/>,<xsl:value-of select="not(allowDiagonals='false')"/>,
+                                           <xsl:choose><xsl:when test="maxSpeed"><xsl:value-of select="maxSpeed"/></xsl:when><xsl:otherwise>200</xsl:otherwise></xsl:choose>,
+                                           <xsl:choose><xsl:when test="acceleration"><xsl:value-of select="acceleration"/></xsl:when><xsl:otherwise>400</xsl:otherwise></xsl:choose>,
+                                           <xsl:choose><xsl:when test="deceleration"><xsl:value-of select="deceleration"/></xsl:when><xsl:otherwise>800</xsl:otherwise></xsl:choose>,
+                                           <xsl:choose><xsl:when test="rotateObject"><xsl:value-of select="rotateObject"/></xsl:when><xsl:otherwise>true</xsl:otherwise></xsl:choose>,
+                                           <xsl:choose><xsl:when test="angularMaxSpeed"><xsl:value-of select="angularMaxSpeed"/></xsl:when><xsl:otherwise>180</xsl:otherwise></xsl:choose>,
+                                           <xsl:choose><xsl:when test="angleOffset"><xsl:value-of select="angleOffset"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                                           <xsl:choose><xsl:when test="movementAngleOffset"><xsl:value-of select="movementAngleOffset"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>);
+                                   </xsl:for-each>
                                    <xsl:for-each select="behaviors[type='PathfindingBehavior::PathfindingBehavior']">
                                    this.globals.instructions.paths.step(gameLayer,layerDelta,
                                        <xsl:choose><xsl:when test="cellWidth"><xsl:value-of select="cellWidth"/></xsl:when><xsl:otherwise>20</xsl:otherwise></xsl:choose>,
@@ -559,6 +591,9 @@ Created By: Travis Berthelot
                                    <xsl:if test="not(ignoreDefaultControls='true')">
                                    this.globals.instructions.platforms.defaultControls(gameLayer, this.globals.instructions);
                                    </xsl:if>
+                                   <xsl:for-each select="../behaviors[type = 'AdvancedJump::AdvancedJump' and PlatformerBehavior = current()/name]">
+                                   this.globals.instructions.platforms.coyoteTime(gameLayer, <xsl:choose><xsl:when test="CoyoteTimeFrameDuration"><xsl:value-of select="CoyoteTimeFrameDuration"/></xsl:when><xsl:when test="CoyoteTime"><xsl:value-of select="CoyoteTime"/></xsl:when><xsl:otherwise>0.1</xsl:otherwise></xsl:choose>);
+                                   </xsl:for-each>
                                    this.globals.instructions.platforms.step(gameLayer, layerDelta,
                 <xsl:choose><xsl:when test="gravity"><xsl:value-of select="gravity"/></xsl:when><xsl:otherwise>1000</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
                 <xsl:choose><xsl:when test="maxFallingSpeed"><xsl:value-of select="maxFallingSpeed"/></xsl:when><xsl:otherwise>700</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
@@ -572,6 +607,17 @@ Created By: Travis Berthelot
                            }
 
                         }
+                    </xsl:for-each>
+                    <xsl:for-each select="objects/behaviors[type='SmoothCamera::SmoothCamera' and not(IsCalledManually='true')]">
+                        this.globals.instructions.follow(this.globals.<xsl:value-of select="../name"/>GDGameLayerList,
+                            this.gdUtil.SceneWindowWidth()/2,this.gdUtil.SceneWindowHeight()/2,this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta,
+                            <xsl:value-of select="not(FollowOnX='false')"/>,<xsl:value-of select="not(FollowOnY='false')"/>,
+                            <xsl:choose><xsl:when test="CameraOffsetX"><xsl:value-of select="CameraOffsetX"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="CameraOffsetY"><xsl:value-of select="CameraOffsetY"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="LeftwardSpeed"><xsl:value-of select="LeftwardSpeed"/></xsl:when><xsl:otherwise>0.99</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="RightwardSpeed"><xsl:value-of select="RightwardSpeed"/></xsl:when><xsl:otherwise>0.99</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="UpwardSpeed"><xsl:value-of select="UpwardSpeed"/></xsl:when><xsl:otherwise>0.99</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="DownwardSpeed"><xsl:value-of select="DownwardSpeed"/></xsl:when><xsl:otherwise>0.99</xsl:otherwise></xsl:choose>);
                     </xsl:for-each>
 
                         } catch(Exception e) {
@@ -649,6 +695,9 @@ Created By: Travis Berthelot
                     public void open() {
                         this.globals.activate();
                         this.globals.instructions.open();
+                        <xsl:for-each select="layers[visibility='false']">
+                        this.globals.instructions.initiallyHidden("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>");
+                        </xsl:for-each>
 
                         //this.logUtil.putF("scene - open", this, this.commonStrings.PROCESS);
 

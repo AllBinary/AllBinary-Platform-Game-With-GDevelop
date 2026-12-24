@@ -56,6 +56,7 @@
         <module>../GDGameBaseJavaLibraryM</module>
         <module>../GDGameAIJavaLibraryM</module>
         <module>../GDGameJavaLibraryM</module>
+        <module>../GDGameFreeTypeJavaLibraryM</module>
         <module>../GDGameNoTouchJavaLibraryM</module>
         <!--
         

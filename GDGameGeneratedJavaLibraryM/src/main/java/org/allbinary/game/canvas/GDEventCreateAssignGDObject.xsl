@@ -203,6 +203,7 @@ Created By: Travis Berthelot
                             </xsl:choose>
                         </xsl:if>
                     </xsl:for-each>);
+                    <xsl:value-of select="$name"/>.gdLayerName = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(parameters[last()], '&quot;&#13;&#10;', '')"/></xsl:call-template>";
                     
                     <xsl:if test="not(contains($objectsAsString, $spriteName) or contains($objectsGroupsAsString, $name))" >
                         //this.logUtil.putF("GDObject:<xsl:value-of select="$name" /> != <xsl:value-of select="$spriteName" />", this, this.commonStrings.PROCESS);
@@ -346,6 +347,7 @@ Created By: Travis Berthelot
                             </xsl:choose>
                         </xsl:if>
                     </xsl:for-each>);
+                    <xsl:value-of select="$name"/>.gdLayerName = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(parameters[last()], '&quot;&#13;&#10;', '')"/></xsl:call-template>";
 
                     <xsl:if test="$name = 'player_bullet'" >
                     //TWB - Hack
@@ -484,6 +486,7 @@ Created By: Travis Berthelot
                             </xsl:choose>
                         </xsl:if>
                     </xsl:for-each>);
+                    <xsl:value-of select="$name"/>.gdLayerName = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(parameters[last()], '&quot;&#13;&#10;', '')"/></xsl:call-template>";
                                         
                     <xsl:if test="contains($objectsAsString, $spriteName)" >
                     //We may need to set a dimension for each image/animation. CreateAssign 

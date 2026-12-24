@@ -345,6 +345,8 @@ Created By: Travis Berthelot
                     public final String[] ANIMATION_NAMES = {
                 <xsl:for-each select="animations" >
                     <xsl:variable name="animationName"><xsl:call-template name="javaAnimationConstant"/></xsl:variable>
+                    <!-- Keep one entry per animation. The setter compares the references for index lookup. -->
+                    <xsl:if test="string-length($animationName) = 0">new String(),</xsl:if>
                     <xsl:if test="string-length($animationName) > 0" >
                     <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$animationName" />,
                     </xsl:if>

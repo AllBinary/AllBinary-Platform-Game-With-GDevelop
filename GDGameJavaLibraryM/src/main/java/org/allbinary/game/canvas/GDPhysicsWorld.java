@@ -16,7 +16,12 @@ import org.jbox2d.dynamics.BodyType;
 import org.jbox2d.dynamics.FixtureDef;
 import org.jbox2d.dynamics.World;
 import org.jbox2d.dynamics.contacts.ContactEdge;
+import org.jbox2d.dynamics.joints.FrictionJointDef;
+import org.jbox2d.dynamics.joints.GearJointDef;
 import org.jbox2d.dynamics.joints.Joint;
+import org.jbox2d.dynamics.joints.PrismaticJoint;
+import org.jbox2d.dynamics.joints.RevoluteJoint;
+import org.jbox2d.dynamics.joints.WheelJoint;
 import org.jbox2d.dynamics.joints.MouseJoint;
 import org.jbox2d.dynamics.joints.MouseJointDef;
 import org.jbox2d.dynamics.joints.RevoluteJointDef;
@@ -30,11 +35,24 @@ public final class GDPhysicsWorld {
     private final HashMap<String, Config> templates = new HashMap<>();
     private int sequence;
     private float scale = 100;
+    private double rate = 1;
+
+    double timeScale() { return this.rate; }
+
+    void timeScale(final double rate) {
+        if (rate >= 0) { this.rate = rate; }
+    }
+
+    void gravity(final double x, final double y) {
+        this.world.setGravity(new Vec2((float)x,(float)y));
+        for (final Entry entry : this.bodies.values()) { entry.body.setAwake(true); }
+    }
     private int frame;
 
     private static final class Config {
         final BodyDef body = new BodyDef();
         final FixtureDef fixture = new FixtureDef();
+        final HashMap<String,Vec2> anchors = new HashMap<>();
         boolean circle;
         double width;
         double height;
@@ -55,6 +73,16 @@ public final class GDPhysicsWorld {
         short angle;
         int seen;
         int dragId;
+        boolean trackingContacts;
+        final IdentityHashMap<Body,Boolean> previousContacts = new IdentityHashMap<>();
+
+        void rememberContacts() {
+            if (!this.trackingContacts) { return; }
+            this.previousContacts.clear();
+            for (ContactEdge edge = this.body.getContactList(); edge != null; edge = edge.next) {
+                if (edge.contact.isTouching()) { this.previousContacts.put(edge.other, Boolean.TRUE); }
+            }
+        }
 
         Entry(final Body body, final Config config, final GDObject object) {
             this.body = body;
@@ -121,6 +149,28 @@ public final class GDPhysicsWorld {
         }
     }
 
+    public void anchor(final String object, final String point, final double x, final double y) {
+        if (this.frame == 1) { this.templates.get(object).anchors.put(point,new Vec2((float)x,(float)y)); }
+    }
+
+    boolean hasAnchor(final GDGameLayer layer, final String name) {
+        return this.bodies.containsKey(layer) && (this.bodies.get(layer).config.anchors.containsKey(name)
+                || "Centre".equalsIgnoreCase(name) || "Center".equalsIgnoreCase(name));
+    }
+
+    double anchorValue(final GDGameLayer layer, final String name, final boolean horizontal) {
+        final Entry entry = this.bodies.get(layer);
+        final GDObject object = layer.gdObject;
+        if (!entry.config.anchors.containsKey(name)) {
+            return horizontal ? object.CenterX() : object.CenterY();
+        }
+        final Vec2 point = entry.config.anchors.get(name);
+        final Vec2 local = this.point(point.x*Math.abs(object.scaleX)-object.width*0.5,
+                point.y*Math.abs(object.scaleY)-object.height*0.5);
+        final Vec2 worldPoint = entry.body.getWorldPoint(local);
+        return this.scale*(horizontal ? worldPoint.x : worldPoint.y);
+    }
+
     private Vec2 point(final double x, final double y) {
         return new Vec2((float)(x / this.scale), (float)(y / this.scale));
     }
@@ -158,6 +208,102 @@ public final class GDPhysicsWorld {
         return entry;
     }
 
+    // JBox2D 2.2 predates b2MotorJoint. The joint handle controls body lifetime and
+    // collision filtering, while a bounded impulse follows the requested relative pose.
+    private static final class Drive {
+        final Vec2 offset;
+        final float angle;
+        final float force;
+        final float torque;
+        final float correction;
+
+        Drive(final GDInstruction data, final float scale) throws Exception {
+            this.offset = new Vec2((float)data.n(3)/scale,(float)data.n(4)/scale);
+            this.angle = (float)Math.toRadians(data.n(5));
+            this.force = (float)Math.max(0,data.n(6));
+            this.torque = (float)Math.max(0,data.n(7));
+            this.correction = data.p(8).isEmpty() ? 0.3f : (float)Math.max(0,Math.min(1,data.n(8)));
+        }
+
+        void step(final Joint joint, final float dt) {
+            final Body a = joint.getBodyA();
+            final Body b = joint.getBodyB();
+            final Vec2 target = a.getWorldPoint(this.offset);
+            final Vec2 error = target.sub(b.getPosition());
+            final Vec2 desired = error.mulLocal(this.correction/dt)
+                    .addLocal(a.getLinearVelocityFromWorldPoint(target)).subLocal(b.getLinearVelocity());
+            final float speed = desired.normalize();
+            final float arm = Vec2.cross(target.sub(a.getWorldCenter()),desired);
+            final float inverse = a.m_invMass + b.m_invMass + arm*arm*a.m_invI;
+            if (inverse>0 && speed>0) {
+                final Vec2 impulse = desired.mulLocal(Math.min(this.force*dt,speed/inverse));
+                b.applyLinearImpulse(impulse,b.getWorldCenter());
+                a.applyLinearImpulse(impulse.negate(),target);
+            }
+            final float angularInverse = a.m_invI + b.m_invI;
+            if (angularInverse>0) {
+                final float delta = a.getAngle()+this.angle-b.getAngle();
+                final float required = (delta*this.correction/dt + a.getAngularVelocity()-b.getAngularVelocity())/angularInverse;
+                final float impulse = Math.max(-this.torque*dt,Math.min(this.torque*dt,required));
+                b.applyAngularImpulse(impulse);
+                a.applyAngularImpulse(-impulse);
+            }
+        }
+    }
+
+    private final IdentityHashMap<Joint,Drive> drives = new IdentityHashMap<>();
+
+    int connect(final String type, final GDGameLayer first, final GDGameLayer second, final GDInstruction data) throws Exception {
+        if (first == second) { return 0; }
+        final Body a = this.body(first);
+        final Body b = this.body(second);
+        if (type.equals("Physics2::AddMotorJoint")) {
+            final FrictionJointDef link = new FrictionJointDef();
+            link.bodyA = a;
+            link.bodyB = b;
+            link.collideConnected = GDPhysicsJoints.enabled(data.p(9));
+            final Drive drive = new Drive(data,this.scale);
+            final Joint handle = this.world.createJoint(link);
+            this.drives.put(handle,drive);
+            return this.add(handle);
+        }
+        return this.add(this.world.createJoint(GDPhysicsJoints.create(type,a,b,data,this.scale)));
+    }
+
+    int gear(final GDInstruction data) throws Exception {
+        final Joint first = this.joints.get((int)data.n(2));
+        final Joint second = this.joints.get((int)data.n(3));
+        if (first == second || !(first instanceof RevoluteJoint || first instanceof PrismaticJoint)
+                || !(second instanceof RevoluteJoint || second instanceof PrismaticJoint)) { return 0; }
+        final GearJointDef gear = new GearJointDef();
+        gear.joint1 = first;
+        gear.joint2 = second;
+        gear.bodyA = first.getBodyB();
+        gear.bodyB = second.getBodyB();
+        gear.ratio = data.p(4).isEmpty() ? 1 : (float)data.n(4);
+        gear.collideConnected = GDPhysicsJoints.enabled(data.p(5));
+        return this.add(this.world.createJoint(gear));
+    }
+
+    void adjustJoint(final String type, final GDInstruction data) throws Exception {
+        final Joint joint = this.joints.get((int)data.n(2));
+        if (joint instanceof RevoluteJoint) {
+            final RevoluteJoint pivot = (RevoluteJoint)joint;
+            if (type.equals("Physics2::EnableRevoluteJointLimits")) {
+                pivot.enableLimit(GDPhysicsJoints.enabled(data.p(3)));
+            } else if (type.equals("Physics2::RevoluteJointMotorSpeed")) {
+                pivot.setMotorSpeed((float)Math.toRadians(data.speedValue(Math.toDegrees(pivot.getMotorSpeed()),3)));
+            }
+        } else if (joint instanceof WheelJoint) {
+            final WheelJoint wheel = (WheelJoint)joint;
+            if (type.equals("Physics2::WheelJointMotorSpeed")) {
+                wheel.setMotorSpeed((float)Math.toRadians(data.speedValue(Math.toDegrees(wheel.getMotorSpeed()),3)));
+            } else if (type.equals("Physics2::WheelJointMaxMotorTorque")) {
+                wheel.setMaxMotorTorque((float)Math.max(0,data.speedValue(wheel.getMaxMotorTorque(),3)));
+            }
+        }
+    }
+
     private int add(final Joint joint) {
         final int id = ++this.sequence;
         this.joints.put(id,joint);
@@ -183,7 +329,11 @@ public final class GDPhysicsWorld {
     }
 
     void remove(final int id) {
-        if (this.joints.containsKey(id)) { this.world.destroyJoint(this.joints.remove(id)); }
+        if (this.joints.containsKey(id)) {
+            final Joint joint = this.joints.remove(id);
+            this.drives.remove(joint);
+            this.world.destroyJoint(joint);
+        }
     }
 
     int pivot(final GDGameLayer layer, final double x, final double y, final boolean limit, final double reference,
@@ -200,6 +350,74 @@ public final class GDPhysicsWorld {
         return this.add(this.world.createJoint(joint));
     }
 
+    double reactionForce(final int id) {
+        if (!this.joints.containsKey(id)) { return 0; }
+        final Vec2 force = new Vec2();
+        this.joints.get(id).getReactionForce(60,force);
+        return force.length();
+    }
+
+    private Body body(final GDGameLayer layer) {
+        return this.attach(layer,layer.gdObject.name).body;
+    }
+
+    boolean stationary(final GDGameLayer layer) { return this.body(layer).getType() == BodyType.STATIC; }
+
+    void stationaryMode(final GDGameLayer layer) { this.body(layer).setType(BodyType.STATIC); }
+
+    double velocity(final GDGameLayer layer, final boolean velocityX) {
+        final Vec2 v = this.body(layer).getLinearVelocity();
+        return (velocityX ? v.x : v.y) * this.scale;
+    }
+
+    void velocity(final GDGameLayer layer, final double x, final double y) {
+        final Body body = this.body(layer);
+        body.setLinearVelocity(this.point(x,y));
+        body.setAwake(true);
+    }
+
+    double damping(final GDGameLayer layer) { return this.body(layer).getLinearDamping(); }
+
+    void damping(final GDGameLayer layer, final double value) {
+        this.body(layer).setLinearDamping((float)Math.max(0,value));
+    }
+
+    void torque(final GDGameLayer layer, final double value) {
+        this.body(layer).applyTorque((float)value);
+    }
+
+    boolean dragging(final GDGameLayer layer) {
+        return this.bodies.containsKey(layer) && this.bodies.get(layer).dragId>0;
+    }
+
+    void release(final GDGameLayer layer) {
+        if (this.dragging(layer)) {
+            final Entry entry = this.bodies.get(layer);
+            this.remove(entry.dragId);
+            entry.dragId = 0;
+        }
+    }
+
+    void dragButton(final GDGameLayer layer, final String name) {
+        if (this.bodies.containsKey(layer)) { this.bodies.get(layer).config.button = name; }
+    }
+
+    void dragSetting(final GDGameLayer layer, final String property, final double value) {
+        if (!this.bodies.containsKey(layer)) { return; }
+        final Config config = this.bodies.get(layer).config;
+        if ("SetMaxForce".equals(property)) { config.force=value; }
+        if ("SetFrequency".equals(property)) { config.frequency=value; }
+        if ("SetDamping".equals(property)) { config.damping=value; }
+    }
+
+    void impulseAt(final GDGameLayer layer, final double x, final double y, final double px, final double py) {
+        this.body(layer).applyLinearImpulse(new Vec2((float)x,(float)y),this.point(px,py));
+    }
+
+    void forceAt(final GDGameLayer layer, final double x, final double y, final double px, final double py) {
+        this.body(layer).applyForce(new Vec2((float)x,(float)y),this.point(px,py));
+    }
+
     void dynamic(final GDGameLayer layer) {
         this.attach(layer,layer.gdObject.name).body.setType(BodyType.DYNAMIC);
     }
@@ -210,10 +428,12 @@ public final class GDPhysicsWorld {
         if (direction.normalize() > 0) { body.applyForce(direction.mulLocal((float)strength),this.point(px,py)); }
     }
 
-    boolean touching(final GDGameLayer layer, final ArrayList<GDGameLayer> others) {
+    boolean touching(final GDGameLayer layer, final ArrayList<GDGameLayer> others, final boolean started) {
         if (!this.bodies.containsKey(layer)) { return false; }
-        for (ContactEdge edge = this.bodies.get(layer).body.getContactList(); edge != null; edge = edge.next) {
-            if (!edge.contact.isTouching()) { continue; }
+        final Entry entry = this.bodies.get(layer);
+        if (started) { entry.trackingContacts = true; }
+        for (ContactEdge edge = entry.body.getContactList(); edge != null; edge = edge.next) {
+            if (!edge.contact.isTouching() || (started && entry.previousContacts.containsKey(edge.other))) { continue; }
             for (final GDGameLayer other : others) {
                 if (this.bodies.containsKey(other) && this.bodies.get(other).body == edge.other) { return true; }
             }
@@ -226,15 +446,25 @@ public final class GDPhysicsWorld {
         while (it.hasNext()) {
             final GDGameLayer layer = it.next();
             final Entry entry = this.bodies.get(layer);
+            // Bindings precede scene events. Honor angle assignments made in those events before integrating.
+            if (entry.seen == this.frame && !layer.isDestroyed() && entry.angle != layer.gdObject.Angle()) {
+                entry.body.setTransform(entry.body.getPosition(),(float)Math.toRadians(layer.gdObject.Angle()));
+                entry.body.setAwake(true);
+            }
             if (entry.seen != this.frame || layer.isDestroyed()) {
                 final Iterator<Joint> joints = this.joints.values().iterator();
                 while (joints.hasNext()) {
-                    if (joints.next().getBodyB() == entry.body) { joints.remove(); }
+                    final Joint joint = joints.next();
+                    if (joint.getBodyB() == entry.body || joint.getBodyA() == entry.body) {
+                        this.drives.remove(joint);
+                        joints.remove();
+                    }
                 }
                 this.world.destroyBody(entry.body);
                 it.remove();
                 continue;
             }
+            entry.rememberContacts();
             final Config config = entry.config;
             if (!config.draggable) { continue; }
             if (entry.dragId == 0 && state.touchStarted && state.pointerDown(config.button) && state.pressing(layer)) {
@@ -246,9 +476,20 @@ public final class GDPhysicsWorld {
             }
         }
         if (elapsed <= 0) { return; }
-        final float seconds = Math.min(100,elapsed)/1000f;
-        final int steps = Math.max(1,(int)Math.ceil(seconds*60));
-        for (int frameIndex=0; frameIndex<steps; frameIndex++) { this.world.step(seconds/steps,8,4); }
+        if (this.rate == 0) {
+            this.world.clearForces();
+            return;
+        }
+        final float seconds = (float)(Math.min(100,elapsed)*this.rate/1000);
+        final int steps = Math.min(60,Math.max(1,(int)Math.ceil(seconds*60)));
+        for (int frameIndex=0; frameIndex<steps; frameIndex++) {
+            if (!this.drives.isEmpty()) {
+                for (final Joint joint : this.drives.keySet()) {
+                    this.drives.get(joint).step(joint,seconds/steps);
+                }
+            }
+            this.world.step(seconds/steps,8,4);
+        }
         this.world.clearForces();
         for (final GDGameLayer layer : this.bodies.keySet()) {
             final Entry entry = this.bodies.get(layer);

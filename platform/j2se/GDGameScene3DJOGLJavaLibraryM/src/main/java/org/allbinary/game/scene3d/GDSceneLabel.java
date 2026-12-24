@@ -21,15 +21,16 @@ final class GDSceneLabel {
     private String text="";
     private boolean changed;
     boolean centered;
+    String layer="";
 
     GDSceneLabel(final String name,final double x,final double y,final String font,final double size,final String color,final String value) throws Exception {
         this.name=name;
         this.x=x;
         this.y=y;
-        this.font=Font.createFont(Font.TRUETYPE_FONT,new ByteArrayInputStream(GDGlbMesh.bytes(font))).deriveFont((float)size);
+        this.font=font.isEmpty() ? new Font(Font.SANS_SERIF,Font.PLAIN,(int)size) : Font.createFont(Font.TRUETYPE_FONT,new ByteArrayInputStream(GDGlbMesh.bytes(font))).deriveFont((float)size);
         final float[] rgb=GDLighting3D.color(color);
         this.tint=new Color(rgb[0],rgb[1],rgb[2]);
-        this.bitmap=new BufferedImage((int)Math.ceil(size*16),(int)Math.ceil(size*1.75),BufferedImage.TYPE_INT_ARGB);
+        this.bitmap=new BufferedImage((int)Math.ceil(size*16),(int)Math.ceil(size*1.75*value.split("\n",-1).length),BufferedImage.TYPE_INT_ARGB);
         this.update(value);
     }
 
@@ -43,8 +44,12 @@ final class GDSceneLabel {
             graphics.setFont(this.font);
             graphics.setColor(this.tint);
             graphics.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-            final int left=this.centered?(this.bitmap.getWidth()-graphics.getFontMetrics().stringWidth(this.text))/2:0;
-            graphics.drawString(this.text,left,graphics.getFontMetrics().getAscent());
+            int y=graphics.getFontMetrics().getAscent();
+            for (final String line : this.text.split("\n",-1)) {
+                final int left=this.centered?(this.bitmap.getWidth()-graphics.getFontMetrics().stringWidth(line))/2:0;
+                graphics.drawString(line,left,y);
+                y+=Math.min(graphics.getFontMetrics().getHeight(),Math.round(this.font.getSize2D()*1.1f));
+            }
             this.changed=true;
         } finally { graphics.dispose(); }
     }

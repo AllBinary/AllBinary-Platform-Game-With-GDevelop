@@ -25,15 +25,44 @@ import org.allbinary.media.ScaleProperties;
 public class GDPrimitiveDrawingAnimationFactory implements
     AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface {
 
+    private final boolean absolute;
+    private final boolean filled;
+    private final int outlineSize;
+    private final int outlineColor;
+    private final int fillColor;
+
+    public GDPrimitiveDrawingAnimationFactory() {
+        this(false,true,1,0,0xffffff);
+    }
+
+    public GDPrimitiveDrawingAnimationFactory(final boolean absolute, final boolean filled,
+            final int outlineSize, final int outlineColor, final int fillColor) {
+        this.absolute = absolute;
+        this.filled = filled;
+        this.outlineSize = Math.max(0,outlineSize);
+        this.outlineColor = outlineColor;
+        this.fillColor = fillColor;
+    }
+
+    private GDPrimitiveDrawing drawing() {
+        final GDPrimitiveDrawing drawing = new GDPrimitiveDrawing();
+        drawing.absolute = this.absolute;
+        drawing.filled = this.filled;
+        drawing.outlineSize = this.outlineSize;
+        drawing.color(false,this.outlineColor);
+        drawing.color(true,this.fillColor);
+        return drawing;
+    }
+
     @Override
     public Animation getInstance(final int instanceId) throws Exception {
-        return new GDPrimitiveDrawing();
+        return this.drawing();
     }
 
     @Override
     public Animation getInstanceAnimation(Animation animationInterface)
         throws Exception {
-        return new GDPrimitiveDrawing();
+        return this.drawing();
     }
 
     @Override

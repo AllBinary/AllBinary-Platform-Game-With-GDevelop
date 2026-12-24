@@ -244,7 +244,11 @@ public class GDObject
         return (int) Math.round(Math.toDegrees(Math.atan2(y - this.CenterY(), x - this.CenterX())));
     }
 
+    public int BoundingBoxLeft() { return this.X(); }
+    public int BoundingBoxBottom() { return this.Y2(); }
     public int BoundingBoxTop() { return this.Y(); }
+    public int BoundingBoxCenterX() { return this.CenterX(); }
+    public int BoundingBoxCenterY() { return this.CenterY(); }
 
     public int BoundingBoxRight() { return this.X2(); }
 

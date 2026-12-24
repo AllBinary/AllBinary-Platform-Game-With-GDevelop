@@ -17,7 +17,26 @@ Created By: Travis Berthelot
 
     <xsl:output method="html" indent="yes" />
 
-    <xsl:template name="opacityConditionGDNode" >
+    <xsl:template name="opacityConditionGDNode">
+        <xsl:param name="forExtension"/>
+        <xsl:param name="layoutIndex"/>
+        <xsl:choose>
+            <xsl:when test="ancestor::externalEvents and (parameters[2]='=' or ancestor::externalEvents[associatedLayout=/game/layouts[objectsGroups/name=current()/parameters[1]]/name])">
+                <xsl:call-template name="instructionConditionGDNode">
+                    <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                    <xsl:with-param name="forExtension" select="$forExtension"/>
+                </xsl:call-template>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:call-template name="spriteOpacityConditionGDNode">
+                    <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                    <xsl:with-param name="forExtension" select="$forExtension"/>
+                </xsl:call-template>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <xsl:template name="spriteOpacityConditionGDNode" >
         <xsl:param name="forExtension" />
         <xsl:param name="layoutIndex" />
         

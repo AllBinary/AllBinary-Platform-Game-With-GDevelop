@@ -49,6 +49,9 @@ Created By: Travis Berthelot
 
                     final int eSize = <xsl:call-template name="repeatCount"/>;
                     for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> eSize; index++) {
+                        <xsl:if test="loopIndexVariable and variables[name=current()/loopIndexVariable and type='number']">
+                        this.globals.instructions.setLoopIndex("<xsl:value-of select="loopIndexVariable"/>",index);
+                        </xsl:if>
                     
                     <xsl:variable name="foundSubProcessing" >
                         <xsl:for-each select="conditions" >
@@ -188,6 +191,9 @@ Created By: Travis Berthelot
 
                     final int eSize = <xsl:call-template name="repeatCount"/>;
                     for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> eSize; index++) {
+                        <xsl:if test="loopIndexVariable and variables[name=current()/loopIndexVariable and type='number']">
+                        this.globals.instructions.setLoopIndex("<xsl:value-of select="loopIndexVariable"/>",index);
+                        </xsl:if>
 
                     <xsl:for-each select="conditions" >
                         <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
@@ -282,6 +288,9 @@ Created By: Travis Berthelot
 
                     final int eSize = <xsl:call-template name="repeatCount"/>;
                     for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> eSize; index++) {
+                        <xsl:if test="loopIndexVariable and variables[name=current()/loopIndexVariable and type='number']">
+                        this.globals.instructions.setLoopIndex("<xsl:value-of select="loopIndexVariable"/>",index);
+                        </xsl:if>
 
                     <xsl:for-each select="conditions" >
                         <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
@@ -355,6 +364,9 @@ Created By: Travis Berthelot
 
                     final int eSize = <xsl:call-template name="repeatCount"/>;
                     for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> eSize; index++) {
+                        <xsl:if test="loopIndexVariable and variables[name=current()/loopIndexVariable and type='number']">
+                        this.globals.instructions.setLoopIndex("<xsl:value-of select="loopIndexVariable"/>",index);
+                        </xsl:if>
 
                     <xsl:for-each select="conditions" >
                         <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
@@ -428,6 +440,9 @@ Created By: Travis Berthelot
 
                     final int eSize = <xsl:call-template name="repeatCount"/>;
                     for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> eSize; index++) {
+                        <xsl:if test="loopIndexVariable and variables[name=current()/loopIndexVariable and type='number']">
+                        this.globals.instructions.setLoopIndex("<xsl:value-of select="loopIndexVariable"/>",index);
+                        </xsl:if>
 
                     <xsl:for-each select="conditions" >
                         <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
@@ -505,12 +520,13 @@ Created By: Travis Berthelot
         <xsl:variable name="expression" select="normalize-space(repeatExpression)"/>
         <xsl:if test="starts-with($expression, 'StartedTouchCount(') or starts-with($expression, 'Random(') or starts-with($expression, 'GlobalVariable(')">this.gdUtil.</xsl:if>
         <xsl:choose>
+            <xsl:when test="$expression='StartedTouchOrMouseCount()'">this.globals.instructions.startedTouches()</xsl:when>
             <xsl:when test="contains($expression,'::') and /game/eventsFunctionsExtensions[name=substring-before($expression,'::')]/eventsFunctions[name=substring-before(substring-after($expression,'::'),'(') and functionType='Expression']">
                 this.globals.instructions.repeatExtensionCount(this.globals, this.gameGlobals,
                     GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(substring-before($expression,'('),':','_')"/>GDNode,
                     "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="substring($expression,string-length(substring-before($expression,'(')) + 2,string-length(substring-after($expression,'(')) - 1)"/></xsl:call-template>")
             </xsl:when>
-            <xsl:when test="starts-with($expression, 'Variable(') or starts-with($expression, 'Inventory::Count(') or starts-with($expression, 'SceneInstancesCount(') or ancestor::layouts/objectsGroups/name=substring-before($expression,'.')">
+            <xsl:when test="starts-with($expression, 'Variable(') or starts-with($expression, 'CameraWidth(') or starts-with($expression, 'CameraHeight(') or starts-with($expression, 'Inventory::Count(') or starts-with($expression, 'SceneInstancesCount(') or ancestor::layouts/objectsGroups/name=substring-before($expression,'.')">
                 this.globals.instructions.repeatCount(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$expression"/></xsl:call-template>")
             </xsl:when>
             <xsl:otherwise><xsl:value-of select="repeatExpression"/></xsl:otherwise>

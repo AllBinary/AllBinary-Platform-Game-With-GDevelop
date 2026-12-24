@@ -66,7 +66,7 @@ Created By: Travis Berthelot
                                 <xsl:when test="type/value = 'KeyPressed' or type/value = 'KeyReleased' or type/value = 'KeyFromTextPressed' or type/value = 'KeyFromTextReleased' or type/value = 'AnyKeyPressed' or type/value = 'AnyKeyReleased'" >
                                     found
                                 </xsl:when>
-                                <xsl:when test="type/value = 'MouseButton' or type/value = 'MouseButtonFromTextPressed' or type/value = 'SourisBouton' or type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased'" >
+                                <xsl:when test="type/value = 'MouseButton' or (type/value = 'MouseButtonFromTextPressed' and not(../conditions/subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed')) or type/value = 'SourisBouton' or type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased'" >
                                     found
                                 </xsl:when>
                                 <xsl:when test="type/value = 'IsCursorOnObject' or type/value = 'SourisSurObjet'" >
@@ -87,15 +87,19 @@ Created By: Travis Berthelot
                     </xsl:variable>
 
                     <xsl:variable name="hasDistance" ><xsl:for-each select="conditions" ><xsl:if test="type/value = 'Distance'" >found</xsl:if></xsl:for-each></xsl:variable>
-                    <xsl:variable name="hasCollisionNP" ><xsl:for-each select="conditions" ><xsl:if test="type/value = 'CollisionNP' or type/value = 'Collision'" >found</xsl:if></xsl:for-each></xsl:variable>
+                    <xsl:variable name="hasCollisionNP" ><xsl:for-each select="conditions[not(../actions/parameters[contains(.,'Count(')])]" ><xsl:if test="type/value = 'CollisionNP' or type/value = 'Collision'" >found</xsl:if></xsl:for-each></xsl:variable>
                     <xsl:variable name="process" ><xsl:choose><xsl:when test="contains($hasDistance, 'found')" >processGD(this.gameGlobals.tempGameLayerArray)</xsl:when><xsl:when test="contains($hasCollisionNP, 'found')" >processGD(this.gameGlobals.tempGameLayerArray)</xsl:when><xsl:otherwise>process()</xsl:otherwise></xsl:choose></xsl:variable>
 
                     <xsl:variable name="deleteName" select="actions[1][type/value='Delete' or type/value='MettreX' or type/value='MettreY']/parameters[1]"/>
                     <xsl:variable name="positionUpdate" select="count(actions)=1 and not(events) and actions[type/value='MettreX' or type/value='MettreY'] and count(conditions)=1 and conditions[parameters[1]=$deleteName and (type/value='BoundingBoxRight' or type/value='BoundingBoxBottom' or type/value='CenterX' or type/value='CenterY')]"/>
                     <xsl:variable name="deleteObject" select="(ancestor::layouts[1]/objects[name=$deleteName] | /game/objects[name=$deleteName])[1]"/>
+                    <xsl:variable name="pressedDelete" select="$deleteObject and actions[1]/type/value='Delete' and not(events)
+                        and not(actions[not(type/value='Delete' or type/value='Hide' or type/value='Show')]) and count(actions[type/value='Delete'])=1
+                        and count(conditions)=1 and conditions[parameters[1]=$deleteName and not(type/inverted='true') and (type/value='IsCursorOnObject' or type/value='SourisSurObjet')]
+                        and ../conditions[(type/value='MouseButtonPressed' or type/value='SourisBouton') and not(type/inverted='true')]"/>
                     <xsl:variable name="animationDelete" select="$deleteObject and count(actions)=1 and not(events) and conditions[type/value='AnimationEnded2'] and not(conditions[not((type/value='AnimationName' or type/value='AnimationEnded2') and parameters[1]=$deleteName)])"/>
                     <xsl:choose>
-                        <xsl:when test="conditions[type/value='SourisBouton' or type/value='SourisSurObjet' or type/value='MouseButtonReleased'] and (.//actions[starts-with(type/value,'Physics2::')] or (ancestor::layouts/objects/behaviors/type='Physics2::Physics2Behavior' and conditions[type/value='MouseButtonReleased'])) and not(conditions[type/value='BuiltinCommonInstructions::Once'])">
+                        <xsl:when test="conditions[type/value='SourisBouton' or type/value='MouseButtonPressed' or type/value='SourisSurObjet' or type/value='IsCursorOnObject' or type/value='MouseButtonReleased'] and (.//actions[starts-with(type/value,'Physics2::')] or (ancestor::layouts/objects/behaviors/type='Physics2::Physics2Behavior' and conditions[type/value='MouseButtonReleased'])) and not(conditions[type/value='BuiltinCommonInstructions::Once'])">
                     if (<xsl:for-each select="conditions">
                         <xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>].process()</xsl:for-each>) {
@@ -105,7 +109,7 @@ Created By: Travis Berthelot
                         </xsl:for-each>
                     }
                         </xsl:when>
-                        <xsl:when test="count(actions)=1 and not(events) and actions[type/value='AddForceVers' or (type/value='AddForceAL' and parameters[4]!='1')] and conditions[type/value='KeyPressed' or type/value='AnyKeyPressed']">
+                        <xsl:when test="count(actions)=1 and not(events) and actions[type/value='AddForceVers' or type/value='AddForceTowardObject' or (type/value='AddForceAL' and parameters[4]!='1')] and conditions[type/value='KeyPressed' or type/value='AnyKeyPressed']">
                     if (<xsl:for-each select="conditions">
                         <xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>].process()</xsl:for-each>) {
@@ -113,6 +117,13 @@ Created By: Travis Berthelot
                     }
                         </xsl:when>
                         <xsl:when test="conditions[type/value='KeyPressed'] and conditions[type/value='BuiltinCommonInstructions::Once'] and not(conditions[not(type/value='KeyPressed' or type/value='MouseButtonPressed' or type/value='BuiltinCommonInstructions::Once')]) and not(events) and actions and not(actions[not(type/value='Hide' or type/value='Show' or starts-with(type/value,'BBText::'))])">
+                        if (this.globals.instructions.firstMatch(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>, <xsl:for-each select="conditions[type/value!='BuiltinCommonInstructions::Once']">
+                            <xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>
+                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()</xsl:for-each>)) {
+                            <xsl:call-template name="actionsProcessing"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="methodCall">process()</xsl:with-param></xsl:call-template>
+                        }
+                        </xsl:when>
+                        <xsl:when test="count(conditions)=4 and conditions[type/value='MouseButtonPressed'] and conditions[type/value='IsCursorOnObject'] and conditions[type/value='VarObjetTxt' and parameters[1]=../conditions[type/value='IsCursorOnObject']/parameters[1]] and conditions[type/value='BuiltinCommonInstructions::Once'] and not(events)">
                         if (this.globals.instructions.firstMatch(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>, <xsl:for-each select="conditions[type/value!='BuiltinCommonInstructions::Once']">
                             <xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>
                             this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()</xsl:for-each>)) {
@@ -133,7 +144,7 @@ Created By: Travis Berthelot
                             </xsl:call-template>
                         }
                     </xsl:when>
-                    <xsl:when test="events and not(actions) and conditions[type/value='KeyPressed'] and not(conditions[type/value!='KeyPressed' and type/value!='SourisBouton']) and ancestor::layouts/objects/behaviors/type='PlatformBehavior::PlatformerObjectBehavior'">
+                    <xsl:when test="events and not(actions) and conditions[type/value='KeyPressed'] and not(conditions[type/value!='KeyPressed' and type/value!='SourisBouton' and type/value!='MouseButtonPressed']) and ancestor::layouts/objects/behaviors/type='PlatformBehavior::PlatformerObjectBehavior'">
                     // Poll composed held-input events on each game tick, including negated keys.
                     if (<xsl:for-each select="conditions">
                         <xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>
@@ -146,7 +157,22 @@ Created By: Travis Berthelot
                         </xsl:for-each>
                     }
                         </xsl:when>
-                        <xsl:when test="$animationDelete or ($positionUpdate and $deleteObject)">
+                        <xsl:when test="$pressedDelete">
+                        final BasicArrayList pressedCandidates = <xsl:call-template name="globals"><xsl:with-param name="name" select="$deleteName"/></xsl:call-template>.<xsl:value-of select="$deleteName"/>GDGameLayerList;
+                        boolean hit = false;
+                        for (int i = pressedCandidates.size()-1; i <xsl:text disable-output-escaping="yes">&gt;=</xsl:text> 0; i--) {
+                            if (this.globals.instructions.pressing((GDGameLayer)pressedCandidates.get(i))) {
+                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(actions[1]),2)-65536)"/>].processIndex(i);
+                                hit = true;
+                            }
+                        }
+                        if (hit) {
+                        <xsl:for-each select="actions[position() &gt; 1]">
+                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process();
+                        </xsl:for-each>
+                        }
+                    </xsl:when>
+                    <xsl:when test="$animationDelete or ($positionUpdate and $deleteObject)">
                     // Test every predicate against the same instance. Destruction can remove it immediately.
                     final BasicArrayList candidates = <xsl:call-template name="globals"><xsl:with-param name="name" select="$deleteName"/></xsl:call-template>.<xsl:value-of select="$deleteName"/>GDGameLayerList;
                     for (int index = candidates.size() - 1; index <xsl:text disable-output-escaping="yes">&gt;=</xsl:text> 0; index--) {
@@ -162,7 +188,7 @@ Created By: Travis Berthelot
                             <xsl:when test="type/value = 'KeyPressed' or type/value = 'KeyReleased' or type/value = 'KeyFromTextPressed' or type/value = 'KeyFromTextReleased' or type/value = 'AnyKeyPressed' or type/value = 'AnyKeyReleased'" >
                         //Skip - Key Input condition for process() as it can only be called from GDGameInputProcessor, but probably should not be
                             </xsl:when>
-                            <xsl:when test="type/value = 'MouseButton' or type/value = 'MouseButtonFromTextPressed' or type/value = 'SourisBouton' or type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased'" >
+                            <xsl:when test="type/value = 'MouseButton' or (type/value = 'MouseButtonFromTextPressed' and not(../conditions/subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed')) or type/value = 'SourisBouton' or type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased'" >
                         //Skip - MouseButton/SourisBouton, MouseButtonReleased, MouseButtonFromTextPressed for process() as it can only be called from processMotion(final MotionGestureEvent motionGestureEvent, final MotionGestureInput lastMotionGestureInput)
                             </xsl:when>
                             <xsl:when test="type/value = 'IsCursorOnObject' or type/value = 'SourisSurObjet'" >
@@ -245,7 +271,7 @@ Created By: Travis Berthelot
                         <xsl:choose>
                             <xsl:when test="type/value = 'KeyPressed' or type/value = 'KeyReleased' or type/value = 'KeyFromTextPressed' or type/value = 'KeyFromTextReleased' or type/value = 'AnyKeyPressed' or type/value = 'AnyKeyReleased'" >
                             </xsl:when>
-                            <xsl:when test="type/value = 'MouseButton' or type/value = 'MouseButtonFromTextPressed' or type/value = 'SourisBouton' or type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased'" >
+                            <xsl:when test="type/value = 'MouseButton' or (type/value = 'MouseButtonFromTextPressed' and not(../conditions/subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed')) or type/value = 'SourisBouton' or type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased'" >
                             </xsl:when>
                             <xsl:when test="type/value = 'IsCursorOnObject' or type/value = 'SourisSurObjet'" >
                             </xsl:when>
@@ -282,7 +308,7 @@ Created By: Travis Berthelot
                             <xsl:when test="type/value = 'KeyPressed' or type/value = 'KeyReleased' or type/value = 'KeyFromTextPressed' or type/value = 'KeyFromTextReleased' or type/value = 'AnyKeyPressed' or type/value = 'AnyKeyReleased'" >
                         //Skip - Key Input condition for process() as it can only be called from GDGameInputProcessor, but probably should not be
                             </xsl:when>
-                            <xsl:when test="type/value = 'MouseButton' or type/value = 'MouseButtonFromTextPressed' or type/value = 'SourisBouton' or type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased'" >
+                            <xsl:when test="type/value = 'MouseButton' or (type/value = 'MouseButtonFromTextPressed' and not(../conditions/subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed')) or type/value = 'SourisBouton' or type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased'" >
                         //Skip - MouseButton/SourisBouton, MouseButtonReleased for process() as it can only be called from processMotion(final MotionGestureEvent motionGestureEvent, final MotionGestureInput lastMotionGestureInput)
                             </xsl:when>
                             <xsl:when test="type/value = 'IsCursorOnObject' or type/value = 'SourisSurObjet'" >
@@ -335,7 +361,7 @@ Created By: Travis Berthelot
                         <xsl:choose>
                             <xsl:when test="type/value = 'KeyPressed' or type/value = 'KeyReleased' or type/value = 'KeyFromTextPressed' or type/value = 'KeyFromTextReleased' or type/value = 'AnyKeyPressed' or type/value = 'AnyKeyReleased'" >
                             </xsl:when>
-                            <xsl:when test="type/value = 'MouseButton' or type/value = 'MouseButtonFromTextPressed' or type/value = 'SourisBouton' or type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased'" >
+                            <xsl:when test="type/value = 'MouseButton' or (type/value = 'MouseButtonFromTextPressed' and not(../conditions/subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed')) or type/value = 'SourisBouton' or type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased'" >
                             </xsl:when>
                             <xsl:when test="type/value = 'IsCursorOnObject' or type/value = 'SourisSurObjet'" >
                             </xsl:when>
@@ -365,10 +391,11 @@ Created By: Travis Berthelot
 
                     <xsl:choose>
                         <xsl:when test="conditions[type/value='KeyPressed'] and conditions[type/value='BuiltinCommonInstructions::Once'] and not(conditions[not(type/value='KeyPressed' or type/value='MouseButtonPressed' or type/value='BuiltinCommonInstructions::Once')]) and not(events) and actions and not(actions[not(type/value='Hide' or type/value='Show' or starts-with(type/value,'BBText::'))])">return false;</xsl:when>
+                        <xsl:when test="count(conditions)=4 and conditions[type/value='MouseButtonPressed'] and conditions[type/value='IsCursorOnObject'] and conditions[type/value='VarObjetTxt' and parameters[1]=../conditions[type/value='IsCursorOnObject']/parameters[1]] and conditions[type/value='BuiltinCommonInstructions::Once'] and not(events)">return false;</xsl:when>
                         <xsl:when test="count(conditions)=1 and conditions[type/value='KeyFromTextPressed' and contains(parameters[2],'VariableString(')] and not(events)">
                             return false;
                         </xsl:when>
-                    <xsl:when test="events and not(actions) and conditions[type/value='KeyPressed'] and not(conditions[type/value!='KeyPressed' and type/value!='SourisBouton']) and ancestor::layouts/objects/behaviors/type='PlatformBehavior::PlatformerObjectBehavior'">
+                    <xsl:when test="events and not(actions) and conditions[type/value='KeyPressed'] and not(conditions[type/value!='KeyPressed' and type/value!='SourisBouton' and type/value!='MouseButtonPressed']) and ancestor::layouts/objects/behaviors/type='PlatformBehavior::PlatformerObjectBehavior'">
                     // The game tick polls this branch once. A gesture callback only updates input state.
                     return false;
                         </xsl:when>

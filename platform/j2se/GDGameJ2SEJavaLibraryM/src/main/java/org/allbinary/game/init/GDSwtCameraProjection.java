@@ -1,6 +1,7 @@
 package org.allbinary.game.init;
 
 import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
 import org.allbinary.game.layer.GDCameraProjection;
 import org.allbinary.game.layout.GDUtil;
 import org.eclipse.swt.graphics.Transform;
@@ -8,6 +9,41 @@ import org.eclipse.swt.widgets.Display;
 import org.microemu.device.swt.SwtDisplayGraphics;
 
 public final class GDSwtCameraProjection extends GDCameraProjection {
+    @Override
+    public boolean supportsWidthScale() {
+        return true;
+    }
+
+    private static final class WidthGraphics extends SwtDisplayGraphics {
+        private final float scale;
+        private final int origin;
+
+        WidthGraphics(final SwtDisplayGraphics graphics, final float scale, final int origin) {
+            super(graphics.g,graphics.getImage());
+            this.scale=scale;
+            this.origin=origin;
+        }
+
+        @Override
+        public void drawImage(final Image image, final int x, final int y, final int anchor) {
+            final int sourceWidth=image.getWidth();
+            final int height=image.getHeight();
+            final int width=Math.round(sourceWidth*this.scale);
+            if (width<=0) { return; }
+            final int left=this.origin+Math.round((x-this.origin)*this.scale);
+            final int dx=(anchor & Graphics.RIGHT)!=0 ? width : (anchor & Graphics.HCENTER)!=0 ? width/2 : 0;
+            final int dy=(anchor & Graphics.BOTTOM)!=0 ? height : (anchor & Graphics.VCENTER)!=0 ? height/2 : 0;
+            // javax.microedition.lcdui.Image wraps an org.eclipse.swt.graphics.Image.
+            this.g.drawImage((org.eclipse.swt.graphics.Image)image.getImage(),0,0,sourceWidth,height,left-dx,y-dy,width,height);
+        }
+    }
+
+    @Override
+    public Graphics scaleWidth(final Graphics graphics, final float widthScale, final int originX) {
+        if (!(graphics instanceof SwtDisplayGraphics)) { return graphics; }
+        return new WidthGraphics((SwtDisplayGraphics)graphics,widthScale,originX);
+    }
+
     @Override
     public void transform(final Graphics graphics, final double zoom) {
         if (!(graphics instanceof SwtDisplayGraphics)) { return; }

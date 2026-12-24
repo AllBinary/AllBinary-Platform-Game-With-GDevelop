@@ -347,7 +347,18 @@ public class GDToAllBinaryGenerationTool
             final JSONObject object = objects.getJSONObject(index);
             if ("BBText::BBText".equals(object.optString("type")) && object.has(this.gdProjectStrings.CONTENT)) {
                 final JSONObject style = object.getJSONObject(this.gdProjectStrings.CONTENT);
-                final int color = Integer.parseInt(style.optString("color","#000000").substring(1),16);
+                final String value = style.optString("color","#000000").trim();
+                final int first = value.indexOf(';');
+                final int second = value.indexOf(';', first + 1);
+                final int color;
+                if (first > 0 && second > first) {
+                    final int red = Integer.parseInt(value.substring(0,first).trim());
+                    final int green = Integer.parseInt(value.substring(first + 1,second).trim());
+                    final int blue = Integer.parseInt(value.substring(second + 1).trim());
+                    color = ((red & 255) << 16) | ((green & 255) << 8) | (blue & 255);
+                } else {
+                    color = Integer.parseInt(value.startsWith("#") ? value.substring(1) : value,16);
+                }
                 final JSONObject rgb = new JSONObject();
                 rgb.put("r",(color >> 16) & 255);
                 rgb.put("g",(color >> 8) & 255);

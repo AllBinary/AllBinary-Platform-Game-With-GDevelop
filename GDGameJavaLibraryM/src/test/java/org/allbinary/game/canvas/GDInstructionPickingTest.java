@@ -73,6 +73,84 @@ public final class GDInstructionPickingTest extends TestCase {
         return layer;
     }
 
+    public void testCoyoteJumpWindow() throws Exception {
+        final GDPlatformMotion motion = this.scene.instructions.platforms;
+        final GDGameLayer floor = this.layer(0);
+        floor.setPosition(0, 10, 0);
+        final BasicArrayListD platforms = new BasicArrayListD();
+        platforms.add(floor);
+        motion.addSurfaces(platforms);
+        for (final long delay : new long[] {499, 500}) {
+            final GDGameLayer player = this.layer(0);
+            motion.coyoteTime(player, 0.5);
+            motion.step(player, 16, 200, 200, 400, 240, 1500, 1500);
+            assertTrue(motion.grounded(player));
+            assertFalse(motion.canCoyoteJump(player));
+            player.setPosition(15, 0, 0);
+            motion.step(player, 16, 200, 200, 400, 240, 1500, 1500);
+            assertTrue(motion.canCoyoteJump(player));
+            motion.control(player, "Jump");
+            motion.step(player, delay, 200, 200, 400, 240, 1500, 1500);
+            assertEquals(delay < 500, motion.jumping(player));
+            assertFalse(motion.canCoyoteJump(player));
+        }
+    }
+
+    public void testTopDownControlsAndSeparation() throws Exception {
+        final GDGameLayer player = this.layer(0);
+        final GDGameLayer obstacle = this.layer(12);
+        final GDTopDownMotion motion = this.scene.instructions.topDown;
+        motion.control(player,"Right");
+        motion.separate(player,obstacle);
+        motion.step(player,this.scene.instructions,50,false,true,100,2000,2000,false,0,0,0);
+        assertEquals(2,player.getXP());
+        assertEquals(2,player.gdObject.X());
+        assertFalse(motion.moving(player));
+        motion.control(player,"Down");
+        motion.step(player,this.scene.instructions,50,false,true,100,2000,2000,false,0,0,0);
+        assertEquals(5,player.getYP());
+        assertTrue(motion.moving(player));
+        motion.step(player,this.scene.instructions,50,false,true,100,2000,2000,false,0,0,0);
+        assertFalse(motion.moving(player));
+    }
+
+    public void testGameTimeForceStepAndReset() throws Exception {
+        final GDGameLayer actor = this.layer(0);
+        final GDEventForces forces = this.scene.instructions.eventForces;
+        forces.setVelocity(actor,200,1000);
+        forces.step(this.scene.TargetGDGameLayerList,37);
+        forces.step(this.scene.TargetGDGameLayerList,63);
+        assertEquals(20,actor.getXP());
+        assertEquals(100,actor.getYP());
+        forces.stop(actor);
+        forces.step(this.scene.TargetGDGameLayerList,100);
+        assertEquals(100,actor.getYP());
+    }
+
+    public void testPathfindingRejectsBlockedDestination() throws Exception {
+        final GDGameLayer player = this.layer(0);
+        final GDGameLayer block = this.layer(40);
+        final BasicArrayListD obstacles = new BasicArrayListD();
+        obstacles.add(block);
+        final GDPathMotion motion = this.scene.instructions.paths;
+        motion.obstacles(obstacles,true,1);
+        motion.destination(player,40,0);
+        motion.step(player,25,10,10,true,100,1000,false,0,0,0,0,0);
+        assertFalse(motion.found(player));
+        assertEquals(0,player.getXP());
+        motion.destination(player,90,0);
+        assertTrue(motion.found(player));
+        int detour = 0;
+        for (int step=0;step<80;step++) {
+            motion.step(player,25,10,10,true,100,1000,false,0,0,0,0,0);
+            detour = Math.max(detour,Math.abs(player.getYP()));
+        }
+        assertTrue(detour>=10);
+        assertEquals(90,player.getXP());
+        assertEquals(0,player.getYP());
+        assertEquals(0.0,motion.speed(player),0.001);
+    }
+
     private GDInstruction node(final String name, final boolean inverted, final String... args) {
         return new GDInstruction(this.scene, this.game, new BasicArrayList[0], name, inverted, args).withObjectSlot(1);
     }

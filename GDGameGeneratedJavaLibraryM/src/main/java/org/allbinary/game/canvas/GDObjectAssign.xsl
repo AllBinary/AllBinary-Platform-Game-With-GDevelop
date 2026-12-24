@@ -273,6 +273,13 @@ Created By: Travis Berthelot
                 //primitiveDrawingEventsUsedByObject=<xsl:value-of select="$primitiveDrawingEventsUsedByObject" />
                 <xsl:text>&#10;</xsl:text>
                 <xsl:choose>
+                <xsl:when test="(contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::Circle,') or contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::Line,')) and not(contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::Rectangle') or contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::LineV2'))">
+                    <xsl:variable name="drawer" select="(/game/objects[name=$name] | /game/layouts/objects[name=$name])[1]"/>
+                    new GDPrimitiveDrawingAnimationFactory(<xsl:value-of select="$drawer/absoluteCoordinates='true'"/>, <xsl:value-of select="not($drawer/fillOpacity=0)"/>,
+                        <xsl:choose><xsl:when test="$drawer/outlineOpacity=0">0</xsl:when><xsl:when test="$drawer/outlineSize"><xsl:value-of select="round($drawer/outlineSize)"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>,
+                        <xsl:choose><xsl:when test="$drawer/outlineColor/r"><xsl:value-of select="$drawer/outlineColor/r * 65536 + $drawer/outlineColor/g * 256 + $drawer/outlineColor/b"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                        <xsl:choose><xsl:when test="$drawer/fillColor/r"><xsl:value-of select="$drawer/fillColor/r * 65536 + $drawer/fillColor/g * 256 + $drawer/fillColor/b"/></xsl:when><xsl:otherwise>16777215</xsl:otherwise></xsl:choose>),
+                </xsl:when>
                 <xsl:when test="contains($primitiveDrawingEventsUsedByObject, 'PrimitiveDrawing::Rectangle')" >
                     new GDRectOnlyPrimitiveDrawingAnimationFactory(),
                 </xsl:when>

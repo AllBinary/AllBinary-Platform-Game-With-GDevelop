@@ -13,6 +13,7 @@
  */
 package org.allbinary.game.layer;
 
+import java.util.ArrayList;
 import javax.microedition.lcdui.Graphics;
 
 import org.allbinary.animation.Animation;
@@ -48,8 +49,84 @@ public class GDPrimitiveDrawing extends Animation {
 
     public BasicArrayList animationList = this.animationListArray[this.animationListArray.length - 1];
     
+    private static final class Stroke extends Animation {
+        int x1;
+        int y1;
+        int x2;
+        int y2;
+        int size;
+        int fill;
+        int outline;
+        int thickness;
+        boolean circle;
+
+        @Override
+        public void paintXY(final Graphics graphics, final int x, final int y) {
+            final int ax = x+this.x1;
+            final int ay = y+this.y1;
+            if (this.circle) {
+                if (this.fill >= 0) {
+                    graphics.setColor(this.fill);
+                    graphics.fillArc(ax-this.size,ay-this.size,2*this.size,2*this.size,0,360);
+                }
+                if (this.outline >= 0) {
+                    graphics.setColor(this.outline);
+                    for (int i=0; i<this.thickness; i++) {
+                        final int radius = this.size + i;
+                        graphics.drawArc(ax-radius,ay-radius,2*radius,2*radius,0,360);
+                    }
+                }
+                return;
+            }
+            final int bx = x+this.x2;
+            final int by = y+this.y2;
+            final boolean horizontal = Math.abs(bx-ax) >= Math.abs(by-ay);
+            final int first = -(this.size/2);
+            for (int index=-this.thickness; index<this.size+this.thickness; index++) {
+                final int color = index<0 || index>=this.size ? this.outline : this.fill;
+                if (color<0) { continue; }
+                graphics.setColor(color);
+                final int dx = horizontal ? 0 : first+index;
+                final int dy = horizontal ? first+index : 0;
+                graphics.drawLine(ax+dx,ay+dy,bx+dx,by+dy);
+            }
+        }
+    }
+
+    private int fill = 0xffffff;
+    private int outline;
+    private final ArrayList<Stroke> strokes = new ArrayList<>();
+    private int strokeIndex;
+    private int nextStroke;
+    public boolean absolute;
+    public boolean filled = true;
+    public int outlineSize = 1;
+
+    public void color(final boolean changeFill, final int value) {
+        if (changeFill) { this.fill = value; }
+        else { this.outline = value; }
+    }
+
+    public void draw(final boolean circle, final int x, final int y, final int endX, final int endY, final int size) {
+        // Alternate parity to keep the displayed frame intact while constructing its successor.
+        while (this.strokes.size() <= this.strokeIndex) { this.strokes.add(new Stroke()); }
+        final Stroke stroke = this.strokes.get(this.strokeIndex);
+        this.strokeIndex += 2;
+        stroke.circle = circle;
+        stroke.x1 = x;
+        stroke.y1 = y;
+        stroke.x2 = endX;
+        stroke.y2 = endY;
+        stroke.size = Math.max(1,size);
+        stroke.fill = this.filled ? this.fill : -1;
+        stroke.outline = this.outline;
+        stroke.thickness = this.outlineSize;
+        this.animationListArray[this.circularIndexUtil.getIndex()].add(stroke);
+    }
     @Override
     public void nextFrame() {
+        this.nextStroke ^= 1;
+        this.strokeIndex = this.nextStroke;
         
         this.animationList = this.animationListArray[this.circularIndexUtil.getIndex()];
         this.circularIndexUtil.next();

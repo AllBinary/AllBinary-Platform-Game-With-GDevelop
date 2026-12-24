@@ -892,6 +892,7 @@ Created By: Travis Berthelot
         <xsl:param name="offset" />
         <xsl:param name="offsetRequestForOtherParam" />
         <xsl:param name="includeList" />
+        <xsl:variable name="clickedSource" select="../conditions[(type/value='ButtonStates::ButtonFSM::IsClicked' or type/value='PanelSpriteButton::PanelSpriteButton::IsClicked') and not(type/inverted='true')]/parameters[1]"/>
         <xsl:variable name="repeatedPick" select="ancestor::events[type='BuiltinCommonInstructions::Repeat'][1]/conditions[type/value='AjoutHasard']/parameters[2]"/>
         
                     <xsl:variable name="hasForEachProcessGD" >
@@ -1151,7 +1152,11 @@ Created By: Travis Berthelot
                                     final BasicArrayList <xsl:value-of select="name" />GDGameLayerList<xsl:value-of select="$offset"/> = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList;
                                     if(<xsl:value-of select="name" />GDGameLayerList<xsl:value-of select="$offset"/>.size() == 0) { return false; }
 
-                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (GDGameLayer) <xsl:value-of select="name" />GDGameLayerList<xsl:value-of select="$offset"/>.get(<xsl:choose><xsl:when test="$repeatedPick=name">this.globals.instructions.randomIndex()</xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>);
+                                    <xsl:if test="$clickedSource=name">
+                                    final int pickedButton<xsl:value-of select="name" /><xsl:value-of select="$offset"/> = this.globals.instructions.clickedIndex(<xsl:value-of select="name" />GDGameLayerList<xsl:value-of select="$offset"/>);
+                                    if (pickedButton<xsl:value-of select="name" /><xsl:value-of select="$offset"/> == -1) { return false; }
+                                    </xsl:if>
+                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (GDGameLayer) <xsl:value-of select="name" />GDGameLayerList<xsl:value-of select="$offset"/>.get(<xsl:choose><xsl:when test="$clickedSource=name">pickedButton<xsl:value-of select="name" /><xsl:value-of select="$offset"/></xsl:when><xsl:when test="$repeatedPick=name">this.globals.instructions.randomIndex()</xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>);
                                     <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$name" /></xsl:variable>
                                     final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$name" /><xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.gdObject;
                                 </xsl:if>
@@ -1172,7 +1177,11 @@ Created By: Travis Berthelot
                                     final BasicArrayList <xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (BasicArrayList) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerListOfList.get(indexG<xsl:value-of select="$id"/>_<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>);
                                     if(<xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.size() == 0) { return false; } //this.logUtil.putF("<xsl:value-of select="name" /> List was 0 so returning", this, this.commonStrings.PROCESS); 
                                     
-                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (GDGameLayer) <xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.get(0);
+                                    <xsl:if test="$clickedSource=name">
+                                    final int pickedButton<xsl:value-of select="name" /><xsl:value-of select="$offset"/> = this.globals.instructions.clickedIndex(<xsl:value-of select="name" />GDGameLayerList<xsl:value-of select="$offset"/>);
+                                    if (pickedButton<xsl:value-of select="name" /><xsl:value-of select="$offset"/> == -1) { continue; }
+                                    </xsl:if>
+                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (GDGameLayer) <xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.get(<xsl:choose><xsl:when test="$clickedSource=name">pickedButton<xsl:value-of select="name" /><xsl:value-of select="$offset"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>);
                                     <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$name" /></xsl:variable>
                                     final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$name" /><xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.gdObject;
                                 </xsl:if>
@@ -1214,7 +1223,11 @@ Created By: Travis Berthelot
                                     final BasicArrayList <xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (BasicArrayList) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerListOfList.get(indexG<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>);
                                     if(<xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.size() == 0) { return false; } //this.logUtil.putF("<xsl:value-of select="name" /> List was 0 so returning", this, this.commonStrings.PROCESS); 
 
-                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (GDGameLayer) <xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.get(0);
+                                    <xsl:if test="$clickedSource=name">
+                                    final int pickedButton<xsl:value-of select="name" /><xsl:value-of select="$offset"/> = this.globals.instructions.clickedIndex(<xsl:value-of select="name" />GDGameLayerList<xsl:value-of select="$offset"/>);
+                                    if (pickedButton<xsl:value-of select="name" /><xsl:value-of select="$offset"/> == -1) { continue; }
+                                    </xsl:if>
+                                    final GDGameLayer <xsl:value-of select="name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (GDGameLayer) <xsl:value-of select="name" />GDGameLayerList<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.get(<xsl:choose><xsl:when test="$clickedSource=name">pickedButton<xsl:value-of select="name" /><xsl:value-of select="$offset"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>);
                                     <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$name" /></xsl:variable>
                                     final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$name" /><xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$name" />GDGameLayer<xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if>.gdObject;
                                 </xsl:if>

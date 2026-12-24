@@ -312,14 +312,16 @@ public class GDUtil {
         return this.gameGlobalsFactory.point.getY();
     }
 
-    public int MouseX(final String string, int value) {
-
-        return this.gameGlobalsFactory.point.getX();
+    public int MouseX(final String layer, final int camera) {
+        final double zoom = GDSceneGlobals.hasCurrent() ? GDSceneGlobals.current().instructions.cameraZoom(layer) : 1.0;
+        final int offset = this.MouseX() - this.SceneWindowWidth() / 2;
+        return this.CameraX(layer,camera) + (int)Math.round(offset / zoom);
     }
 
-    public int MouseY(final String string, int value) {
-
-        return this.gameGlobalsFactory.point.getY();
+    public int MouseY(final String layer, final int camera) {
+        final double zoom = GDSceneGlobals.hasCurrent() ? GDSceneGlobals.current().instructions.cameraZoom(layer) : 1.0;
+        final int offset = this.MouseY() - this.SceneWindowHeight() / 2;
+        return this.CameraY(layer,camera) + (int)Math.round(offset / zoom);
     }
 
     public int CameraX(final String layer, final int camera) {

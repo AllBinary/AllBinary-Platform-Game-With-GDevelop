@@ -1,5 +1,6 @@
 package org.allbinary.gdevelop.loader;
 
+import java.io.DataInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -7,6 +8,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
+import java.util.Base64;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -19,6 +21,11 @@ public final class GDScene3DJavaGenerator {
     private final StringBuilder frame = new StringBuilder();
     private final StringBuilder click = new StringBuilder();
     private final HashMap<String,String> files = new HashMap<>();
+    private final HashMap<String,String> fileSources = new HashMap<>();
+    private final HashMap<String,int[]> imageSizes=new HashMap<>();
+    private Path sceneAssets=Paths.get(".");
+    private String sceneName="";
+    String layoutName() { return this.sceneName; }
     private JSONArray extensions=new JSONArray();
     private final HashMap<String,JSONObject> objects = new HashMap<>();
 
@@ -78,6 +85,7 @@ public final class GDScene3DJavaGenerator {
     }
 
     String asset(final String name) {
+        if (name.isEmpty()) { return literal(""); }
         final String key = name.replace('\\','/');
         if (!this.files.containsKey(key)) { throw new IllegalArgumentException("Undeclared resource " + name); }
         return literal(this.files.get(key));
@@ -112,6 +120,46 @@ public final class GDScene3DJavaGenerator {
                 case "AnimatableCapability::AnimatableBehavior::SetName":
                     if (!p.getString(3).endsWith(".Animation::Name()")) { throw new IllegalArgumentException(op.toString()); }
                     code.append("        this.marker(").append(literal(name)).append(").animation=button.animation;\n");
+                    break;
+                case "ModVarScene":
+                    assign(p,1);
+                    code.append("        this.numbers.put(").append(literal(name)).append(",(double)(")
+                            .append(GDScene3DFrameCode.expression(p.getString(2))).append("));\n");
+                    break;
+                case "CenterCameraOnObject":
+                    if (p.optString(3).isEmpty()) { throw new IllegalArgumentException("Expected a tiled background layer"); }
+                    code.append("        this.backgroundOffset=0; this.backgroundY=0;\n");
+                    break;
+                case "ZoomCamera":
+                    code.append("        this.backgroundZoom=").append(GDScene3DFrameCode.expression(p.getString(1))).append(";\n");
+                    break;
+                case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl":
+                    code.append("        this.activateControl(").append(literal(name)).append(",")
+                            .append(p.getString(1).equals("yes")).append(");\n");
+                    break;
+                case "ChangeLayer":
+                    if (!p.getString(1).isEmpty()) { throw new IllegalArgumentException(op.toString()); }
+                    code.append("        this.baseLayer(").append(literal(name)).append(");\n");
+                    break;
+                case "EnableLayerEffect":
+                    code.append("        this.effect(").append(GDScene3DFrameCode.expression(p.getString(2))).append(",")
+                            .append("yes".equals(p.getString(3))).append(");\n");
+                    break;
+                case "ResetObjectTimer":
+                    code.append("        this.restartClock(").append(literal(name)).append(",")
+                            .append(GDScene3DFrameCode.expression(p.getString(1))).append(");\n");
+                    break;
+                case "CameraShake::SetLayerShakable":
+                    code.append("        this.layerShake.put(").append(GDScene3DFrameCode.expression(p.getString(2))).append(",").append("yes".equals(p.getString(1))).append(");\n");
+                    break;
+                case "CameraShake::SetLayerZoomAmplitude":
+                    code.append("        this.layerZoom.put(").append(GDScene3DFrameCode.expression(p.getString(2))).append(",").append(number(p.getString(1),"")).append(");\n");
+                    break;
+                case "ResetTimer":
+                    code.append("        this.resetTimer(").append(GDScene3DFrameCode.expression(p.getString(1))).append(");\n");
+                    break;
+                case "CameraShake3D::SetLayerShakable":
+                    if ("yes".equals(p.getString(1))) { throw new IllegalArgumentException("Only the base scene camera can shake"); }
                     break;
                 case "CameraShake::SetDefaultShakingFrequency":
                     code.append("        this.shakeFrequency=").append(number(p.getString(1),"")).append(";\n");
@@ -180,8 +228,20 @@ public final class GDScene3DJavaGenerator {
             final String kind = event.getString("type");
             if (kind.endsWith("::Comment")) { continue; }
             if (kind.endsWith("::Group")) { this.events(rows(event,"events"),parent); continue; }
+            if (kind.endsWith("::While") || kind.endsWith("::ForEach")) { GDScene3DFrameCode.emit(this.frame,event,this); continue; }
             if (!kind.endsWith("::Standard")) { throw new IllegalArgumentException("Unsupported native Scene3D event " + kind); }
             final JSONArray conditions = rows(event,"conditions");
+            // This launcher exposes desktop pointer and keyboard controls. Mobile-only layout creation is inactive.
+            if (conditions.length()>0 && !conditions.getJSONObject(0).getJSONObject("type").optBoolean("inverted",false)
+                    && ("SystemInfo::IsMobile".equals(type(conditions.getJSONObject(0)))
+                    || "SpriteMultitouchJoystick::HasTouchStartedOnScreenSide".equals(type(conditions.getJSONObject(0))))) { continue; }
+            boolean requiresTouch=false;
+            for (int conditionIndex=0;conditionIndex<conditions.length();conditionIndex++) {
+                final JSONObject criterion=conditions.getJSONObject(conditionIndex);
+                if (type(criterion).equals("SystemInfo::HasTouchScreen")
+                        && !criterion.getJSONObject("type").optBoolean("inverted",false)) { requiresTouch=true; }
+            }
+            if (requiresTouch) { continue; }
             if (parent==this.frame) {
                 final String first=conditions.length()==0 ? "" : type(conditions.getJSONObject(0));
                 if (!"SceneJustBegins".equals(first) && !"DepartScene".equals(first)
@@ -264,6 +324,7 @@ public final class GDScene3DJavaGenerator {
     }
 
     private void loadAssets(final JSONObject game, final GDPaths paths, final Path out) throws IOException {
+        this.sceneAssets=out;
         Files.createDirectories(out);
         final JSONArray resources=game.getJSONObject("resources").getJSONArray("resources");
         for (int n=0;n<resources.length();n++) {
@@ -276,7 +337,20 @@ public final class GDScene3DJavaGenerator {
             else if ("audio".equals(kind)) { directory=Paths.get(paths.SOUND_RESOURCES_ROOT_PATH,"sounds","release","wav"); }
             else if ("image".equals(kind) || "bitmapFont".equals(kind) || "font".equals(kind)) { directory=Paths.get(paths.TWOD_RESOURCES_PATH); }
             else { throw new IOException("Unsupported resource kind " + kind); }
-            if (this.files.containsValue(file)) { throw new IOException("Duplicate resource basename " + file); }
+            final String path=entry.getString("file").replace('\\','/');
+            if (this.fileSources.containsKey(file) && !this.fileSources.get(file).equals(path)) {
+                throw new IOException("Duplicate resource basename " + file);
+            }
+            this.fileSources.put(file,path);
+            if ("image".equals(kind) && file.toLowerCase().endsWith(".png")) {
+                try (final DataInputStream input=new DataInputStream(Files.newInputStream(directory.resolve(file)))) {
+                    if (input.readLong()==0x89504e470d0a1a0aL) {
+                        input.readInt();
+                        input.readInt();
+                        this.imageSizes.put(name,new int[]{input.readInt(),input.readInt()});
+                    }
+                }
+            }
             Files.copy(directory.resolve(file),out.resolve(file),StandardCopyOption.REPLACE_EXISTING);
             this.files.put(name,file);
             this.files.put(entry.getString("file").replace('\\','/'),file);
@@ -357,7 +431,57 @@ public final class GDScene3DJavaGenerator {
         }
     }
 
-    private void instances(final JSONObject scene, final StringBuilder code) {
+    private void terrain(final JSONObject object,final JSONObject instance,final StringBuilder code) throws IOException {
+        final JSONObject settings=object.getJSONObject("content");
+        final JSONObject definition=named(named(this.extensions,"Terrain3D").getJSONArray("eventsBasedObjects"),"Terrain3D");
+        final JSONArray defaults=definition.getJSONArray("propertyDescriptors");
+        final String encoded=settings.optString("SculptData","");
+        final String[] fields=encoded.split(";",3);
+        final String file;
+        final int resolution;
+        final String edits=settings.optString("Edits","").trim();
+        final String strokes;
+        if (edits.isEmpty() || "[]".equals(edits)) { strokes=""; }
+        else {
+            final JSONArray operations=new JSONArray(edits);
+            for (int i=0;i<operations.length();i++) {
+                final String tool=operations.getJSONObject(i).getString("tool");
+                if (!"raise".equals(tool) && !"flatten".equals(tool) && !"paint".equals(tool)
+                        && !"smooth".equals(tool) && !"hole".equals(tool)) {
+                    throw new IOException("Unsupported Terrain3D edit "+tool);
+                }
+            }
+            strokes="terrain-"+Integer.toHexString(edits.hashCode())+"-edits.json";
+            Files.write(this.sceneAssets.resolve(strokes),edits.getBytes(StandardCharsets.UTF_8));
+        }
+        if (!settings.optString("HeightmapImage").isEmpty()) { throw new IOException("Terrain3D heightmap image"); }
+        if (encoded.isEmpty()) {
+            file="";
+            resolution=settings.optInt("Resolution",Integer.parseInt(named(defaults,"Resolution").get("value").toString()));
+        } else {
+            if (fields.length!=3 || !("2".equals(fields[0]) || "1".equals(fields[0]))) { throw new IOException("Invalid Terrain3D sculpt encoding"); }
+            file="terrain-"+this.objects.size()+"-"+Integer.toHexString(encoded.hashCode())+".bin";
+            Files.write(this.sceneAssets.resolve(file),Base64.getDecoder().decode(fields[2]));
+            resolution=Integer.parseInt(fields[1]);
+        }
+        final String relief=settings.optString("Relief",named(defaults,"Relief").getString("value"));
+        final int seed=settings.optInt("Seed",Integer.parseInt(named(defaults,"Seed").get("value").toString()));
+        final double height=decimal(instance,"depth",definition.getDouble("areaMaxZ")-definition.getDouble("areaMinZ"));
+        code.append("        this.terrains.add(new GDSceneTerrain(").append(this.asset(settings.getString("Layer1Texture")))
+                .append(",").append(literal(file)).append(",").append(literal(relief)).append(",").append(seed).append(",")
+                .append(resolution).append(",").append(instance.getDouble("x")).append(",")
+                .append(instance.getDouble("y")).append(",").append(decimal(instance,"z",0)).append(",")
+                .append(instance.getDouble("width")).append(",").append(instance.getDouble("height")).append(",")
+                .append(height).append(",").append(decimal(settings,"TextureSize",named(defaults,"TextureSize").getDouble("value")))
+                .append(",").append(literal(strokes)).append(",new String[]{");
+        for (int layer=2;layer<=4;layer++) {
+            final String image=settings.optString("Layer"+layer+"Texture");
+            code.append(image.isEmpty() || strokes.isEmpty() ? literal("") : this.asset(image)).append(",");
+        }
+        code.append("}));\n");
+    }
+
+    private void instances(final JSONObject scene, final StringBuilder code) throws IOException {
         final JSONArray objects=scene.getJSONArray("objects");
         for (int i=0;i<objects.length();i++) {
             final JSONObject object=objects.getJSONObject(i);
@@ -371,13 +495,15 @@ public final class GDScene3DJavaGenerator {
             final JSONObject definition=objects.getJSONObject(i);
             final String declared=definition.getString("type");
             if (!"Scene3D::Model3DObject".equals(declared) && !"ParticleEmitter3D::ParticleEmitter3D".equals(declared)
-                    && !"TextObject::Text".equals(declared)) { continue; }
+                    && !"TextObject::Text".equals(declared) && !"Sprite".equals(declared)) { continue; }
             final String name=definition.getString("name");
             boolean present=false;
             for (int j=0;j<placed.length();j++) {
                 if (name.equals(placed.getJSONObject(j).getString("name"))) { present=true; break; }
             }
-            if (!present) { placed.put(new JSONObject().put("name",name).put("template",true)); }
+            if (!present && (!declared.equals("Sprite") || rows(definition,"behaviors").length()==0)) {
+                placed.put(new JSONObject().put("name",name).put("template",true));
+            }
         }
         for (int i=0;i<placed.length();i++) {
             final JSONObject instance=placed.getJSONObject(i);
@@ -392,13 +518,43 @@ public final class GDScene3DJavaGenerator {
                 final JSONObject style=object.getJSONObject("content");
                 code.append("        this.labels.put(").append(literal(name)).append(", new GDSceneLabel(").append(literal(name))
                         .append(", ").append(decimal(instance,"x",0)).append(", ").append(decimal(instance,"y",0))
-                        .append(", ").append(this.asset(style.getString("font"))).append(", ").append(style.getDouble("characterSize"))
+                        .append(", ").append(style.optString("font").isEmpty() ? "\"\"" : this.asset(style.getString("font"))).append(", ").append(style.getDouble("characterSize"))
                         .append(", ").append(literal(style.getString("color"))).append(", ").append(literal(style.getString("text"))).append("));\n");
+                code.append("        this.labels.get(").append(literal(name)).append(").layer=").append(literal(instance.optString("layer"))).append(";\n");
                 if ("center".equals(style.optString("textAlignment"))) {
                     code.append("        this.labels.get(").append(literal(name)).append(").centered=true;\n");
                 }
                 if (instance.optBoolean("template",false)) {
                     code.append("        this.floatingLabels.add(").append(literal(name)).append(");\n");
+                }
+                continue;
+            }
+            if ("Crosshair::Crosshair".equals(type)) {
+                final JSONObject style=object.getJSONObject("content");
+                code.append("        this.addReticle(").append(instance.getDouble("x")).append(",")
+                        .append(instance.getDouble("y")).append(",")
+                        .append(literal(style.optString("Color","255;255;255"))).append(",")
+                        .append(style.optBoolean("FollowCursor",false)).append(",").append(literal(instance.optString("layer"))).append(");\n");
+                continue;
+            }
+            if ("Terrain3D::Terrain3D".equals(type)) {
+                this.terrain(object,instance,code);
+                code.append("        this.registerBounds(").append(literal(name)).append(",")
+                        .append(instance.getDouble("x")).append(",").append(instance.getDouble("y")).append(",")
+                        .append(instance.getDouble("width")).append(",").append(instance.getDouble("height")).append(");\n");
+                continue;
+            }
+            if ("SpriteToggleSwitch::SpriteToggleSwitch".equals(type)) {
+                final JSONArray states=named(this.variant(object).getJSONArray("objects"),"State").getJSONArray("animations");
+                final String idle=this.asset(named(states,"Unchecked").getJSONArray("directions").getJSONObject(0)
+                        .getJSONArray("sprites").getJSONObject(0).getString("image"));
+                final String checked=this.asset(named(states,"Checked").getJSONArray("directions").getJSONObject(0)
+                        .getJSONArray("sprites").getJSONObject(0).getString("image"));
+                code.append("        this.buttons.add(new Button(").append(literal(name)).append(",\"Checked\",").append(idle)
+                        .append(",").append(instance.getDouble("x")).append(",").append(instance.getDouble("y")).append(",0,0,0,0));\n");
+                code.append("        this.buttons.get(this.buttons.size()-1).checked=").append(checked).append(";\n");
+                if (object.getJSONObject("content").optBoolean("IsChecked",false)) {
+                    code.append("        this.tool(").append(literal(name)).append(",\"Checked\");\n");
                 }
                 continue;
             }
@@ -412,9 +568,14 @@ public final class GDScene3DJavaGenerator {
                 code.append("        this.emitters.put(").append(literal(name)).append(",new Emitter(")
                         .append(this.spriteAsset(object.getJSONObject("childrenContent").getJSONObject("Particle")));
                 for (final String key : new String[]{"LifespanMin","LifespanMax","StartSpeedMin","StartSpeedMax","Gravity","StartSizeMax"}) {
-                    code.append(",").append(emitter.getDouble(key));
+                    code.append(",").append(decimal(emitter,key,0));
                 }
-                code.append(",").append(Math.round(emitter.getDouble("Duration")*emitter.getDouble("Flow"))).append("));\n");
+                code.append(",").append(Math.round(Math.min(1,decimal(emitter,"Duration",1))*decimal(emitter,"Flow",30))).append("));\n");
+                code.append("        this.emitters.get(").append(literal(name)).append(").duration=").append(decimal(emitter,"Duration",1)).append(";\n");
+                code.append("        this.emitters.get(").append(literal(name)).append(").startColor=GDLighting3D.color(")
+                        .append(literal(emitter.optString("StartColor","255;255;255"))).append(");\n");
+                code.append("        this.emitters.get(").append(literal(name)).append(").endColor=GDLighting3D.color(")
+                        .append(literal(emitter.optString("EndColor","255;255;255"))).append(");\n");
                 continue;
             }
             if ("Light3D::PointLight3D".equals(type) || "Light3D::SpotLight3D".equals(type)) {
@@ -422,11 +583,20 @@ public final class GDScene3DJavaGenerator {
                 final boolean spot=type.equals("Light3D::SpotLight3D");
                 code.append("        this.lighting.add(").append(decimal(instance,"x",0)).append(", ")
                         .append(decimal(instance,"y",0)).append(", ").append(decimal(instance,"z",0)).append(", ")
-                        .append(decimal(lamp,spot?"ConeLength":"Range",0)).append(", ").append(literal(lamp.getString("Color")))
+                        .append(decimal(lamp,spot?"ConeLength":"Range",0)).append(", ").append(literal(lamp.optString("Color","255;255;255")))
                         .append(", ").append(decimal(lamp,"Intensity",1)).append(", ").append(decimal(lamp,"Decay",1))
                         .append(", ").append(lamp.optBoolean("IsCastingShadow",false)).append(", ")
                         .append(decimal(instance,"angle",0)).append(", ").append(decimal(instance,"rotationY",0))
                         .append(", ").append(decimal(lamp,"ConeAngle",0)).append(", ").append(decimal(lamp,"Smoothing",0)).append(");\n");
+                code.append("        this.registerLamp(").append(literal(name)).append(");\n");
+                final JSONArray values=rows(object,"variables");
+                for (int n=0;n<values.length();n++) {
+                    final JSONObject entry=values.getJSONObject(n);
+                    if ("number".equals(entry.optString("type"))) {
+                        code.append("        this.first(").append(literal(name)).append(").variables.put(")
+                                .append(literal(entry.getString("name"))).append(",").append(entry.getDouble("value")).append(");\n");
+                    }
+                }
                 continue;
             }
             if ("Sprite".equals(type)) {
@@ -438,11 +608,37 @@ public final class GDScene3DJavaGenerator {
                 final JSONObject state=object.getJSONArray("animations").getJSONObject(animation);
                 final JSONObject sprite=state.getJSONArray("directions").getJSONObject(0).getJSONArray("sprites").getJSONObject(0);
                 if (instance.optString("layer").isEmpty() && rows(object,"behaviors").length()==0) {
-                    code.append("        this.add(new Piece(").append(literal(name)).append(", ").append(this.asset(sprite.getString("image")))
-                            .append(", new String[]{}, false, false, false, ").append(decimal(instance,"x",0)).append(", ")
+                    final String resourceName=sprite.getString("image").replace('\\','/');
+                    final int[] original=this.imageSizes.getOrDefault(resourceName,new int[]{1,1});
+                    final boolean resized=instance.optBoolean("customSize",false);
+                    final boolean prototype=instance.optBoolean("template",false);
+                    final double w=resized ? instance.getDouble("width") : original[0];
+                    final double h=resized ? instance.getDouble("height") : original[1];
+                    final String ref=prototype ? "this.templates.get("+literal(name)+")" : "this.last()";
+                    if (prototype) { code.append("        this.templates.put(").append(literal(name)).append(","); }
+                    else { code.append("        this.add("); }
+                    code.append("new Piece(").append(literal(name)).append(", ").append(this.asset(resourceName)).append(", new String[]{");
+                    for (int groupIndex=0;groupIndex<groups.length();groupIndex++) {
+                        final JSONObject group=groups.getJSONObject(groupIndex);
+                        final JSONArray members=group.getJSONArray("objects");
+                        for (int n=0;n<members.length();n++) {
+                            if (name.equals(members.getJSONObject(n).getString("name"))) { code.append(literal(group.getString("name"))).append(","); }
+                        }
+                    }
+                    code.append("}, false, false, false, ").append(decimal(instance,"x",0)).append(", ")
                             .append(decimal(instance,"y",0)).append(", ").append(decimal(instance,"z",0)).append(", ")
-                            .append(Math.max(1,decimal(instance,"width",1))).append(", ").append(Math.max(1,decimal(instance,"height",1)))
-                            .append(", 0,0,0));\n");
+                            .append(w).append(", ").append(h).append(", 0,").append(decimal(instance,"angle",0)).append(",0));\n");
+                    final JSONObject pivot=sprite.getJSONObject("originPoint");
+                    code.append("        ").append(ref).append(".originX=").append(decimal(pivot,"x",0)*w/original[0]).append(";\n");
+                    code.append("        ").append(ref).append(".originY=").append(decimal(pivot,"y",0)*h/original[1]).append(";\n");
+                    final JSONArray points=rows(sprite,"points");
+                    for (int n=0;n<points.length();n++) {
+                        final JSONObject point=points.getJSONObject(n);
+                        code.append("        ").append(ref).append(".points.put(").append(literal(point.getString("name")))
+                                .append(", new double[]{").append(point.getDouble("x")*w/original[0]).append(",")
+                                .append(point.getDouble("y")*h/original[1]).append("});\n");
+                    }
+                    if (prototype) { continue; }
                     final JSONArray fields3d=rows(object,"variables");
                     for (int n=0;n<fields3d.length();n++) {
                         final JSONObject field=fields3d.getJSONObject(n);
@@ -465,6 +661,10 @@ public final class GDScene3DJavaGenerator {
                 boolean interactive=false;
                 for (int b=0;b<mappings.length();b++) {
                     if ("ButtonStates::ButtonFSM".equals(mappings.getJSONObject(b).getString("type"))) { interactive=true; }
+                    if ("SpriteMultitouchJoystick::MultitouchButton".equals(mappings.getJSONObject(b).getString("type"))) {
+                        interactive=true;
+                        code.append("        this.buttons.get(this.buttons.size()-1).jumpControl=true;\n");
+                    }
                 }
                 if (!interactive) { code.append("        this.buttons.get(this.buttons.size()-1).interactive=false;\n"); }
                 continue;
@@ -502,8 +702,7 @@ public final class GDScene3DJavaGenerator {
             }
             final JSONObject content=object.getJSONObject("content");
             final String resource=content.getString(model ? "modelResourceName" : "frontFaceResourceName");
-            if (instance.optBoolean("template",false)) { code.append("        this.templates.put(").append(literal(name)).append(","); }
-            else { code.append("        this.add("); }
+            code.append("        this.add(");
             code.append("new Piece(").append(literal(name)).append(", ").append(this.asset(resource)).append(", new String[]{");
             for (int g=0;g<groups.length();g++) {
                 final JSONObject group=groups.getJSONObject(g);
@@ -521,28 +720,58 @@ public final class GDScene3DJavaGenerator {
                 code.append(", ").append(custom>0 ? custom : content.getDouble(dimension));
             }
             code.append(", ").append(decimal(instance,"angle",0)).append(", ").append(decimal(instance,"rotationY",0)).append("));\n");
-            if (instance.optBoolean("template",false)) {
-                code.append("        this.templates.get(").append(literal(name)).append(").modelRotationX=").append(decimal(content,"rotationX",0)).append(";\n");
-                code.append("        this.templates.get(").append(literal(name)).append(").modelRotationZ=").append(decimal(content,"rotationZ",0)).append(";\n");
-                continue;
+            if (!model && !instance.optBoolean("customSize",false)) {
+                code.append("        this.templates.put(").append(literal(name)).append(",this.last());\n");
+            }
+            if (!model && instance.optBoolean("customSize",false)) {
+                code.append("        this.templates.putIfAbsent(").append(literal(name)).append(",new Piece(")
+                        .append(literal(name)).append(",").append(this.asset(resource)).append(",this.last().groups,false,false,this.last().repeat,0,0,0,")
+                        .append(content.getDouble("width")).append(",").append(content.getDouble("height")).append(",")
+                        .append(content.getDouble("depth")).append(",0,0));\n");
+                code.append("        this.templates.get(").append(literal(name)).append(").solid=")
+                        .append(content.optBoolean("leftFaceVisible",false)).append(";\n");
             }
             if (model) { code.append("        this.last().modelRotationZ=").append(decimal(content,"rotationZ",0)).append(";\n"); }
-            if (!model && content.optBoolean("leftFaceVisible",false) && content.optBoolean("rightFaceVisible",false)) {
+            if (!model && (content.optBoolean("topFaceVisible",false)
+                    || (content.optBoolean("leftFaceVisible",false) && content.optBoolean("rightFaceVisible",false)))) {
                 code.append("        this.last().solid=true;\n");
+                code.append("        this.last().front=").append(content.optBoolean("frontFaceVisible",true)).append(";\n");
+                code.append("        this.last().transparent=").append(content.optBoolean("enableTextureTransparency",false)).append(";\n");
                     if (!content.optString("topFaceResourceName").isEmpty()) {
                         code.append("        this.last().topTexture=").append(this.asset(content.getString("topFaceResourceName"))).append(";\n");
+                        code.append("        this.last().topRepeat=").append(content.optBoolean("topFaceResourceRepeat",false)).append(";\n");
                     }
             }
             if (content.has("tint")) {
                 code.append("        this.last().tint=GDLighting3D.color(").append(literal(content.getString("tint"))).append(");\n");
             }
             if (content.optBoolean("isCastingShadow",false)) { code.append("        this.last().casts=true;\n"); }
+            if (!model && !instance.optString("layer").isEmpty()) {
+                code.append("        this.last().layer=").append(literal(instance.getString("layer"))).append(";\n");
+            }
+            if (model && !instance.optString("layer").isEmpty()) {
+                final JSONObject layer=named(rows(scene,"layers"),instance.getString("layer"));
+                final JSONArray settings=rows(layer,"effects");
+                for (int e=0;e<settings.length();e++) {
+                    final JSONObject light=settings.getJSONObject(e);
+                    if ("Scene3D::HemisphereLight".equals(light.getString("effectType")) && !light.optBoolean("disabled",false)) {
+                        code.append("        this.last().overlayAmbient=").append(light.getJSONObject("doubleParameters").getDouble("intensity")).append(";\n");
+                    }
+                }
+                code.append("        this.last().layer=").append(literal(instance.getString("layer"))).append(";\n")
+                        .append("        this.last().overlayFov=").append(decimal(layer,"camera3DFieldOfView",45)).append(";\n")
+                        .append("        this.last().rotationX=").append(decimal(instance,"rotationX",0)).append(";\n");
+            }
             if (model && content.has("rotationX")) {
                 code.append("        this.last().modelRotationX=").append(content.getDouble("rotationX")).append(";\n");
             }
             final JSONArray variables=rows(object,"variables");
             for (int n=0;n<variables.length();n++) {
                 final JSONObject variable=variables.getJSONObject(n);
+                if ("string".equals(variable.getString("type"))) {
+                    code.append("        this.last().initialStrings.put(").append(literal(variable.getString("name"))).append(",")
+                            .append(literal(variable.optString("value"))).append(");\n");
+                }
                 if ("number".equals(variable.getString("type"))) {
                     code.append("        this.last().variables.put(").append(literal(variable.getString("name"))).append(", ")
                             .append(decimal(variable,"value",0)).append(");\n");
@@ -550,6 +779,51 @@ public final class GDScene3DJavaGenerator {
             }
             for (int b=0;b<behaviors.length();b++) {
                 final JSONObject spec=behaviors.getJSONObject(b);
+                if ("PathfindingBehavior::PathfindingObstacleBehavior".equals(spec.getString("type"))) {
+                    code.append("        this.last().barrier=").append(spec.optBoolean("impassable",true)).append(";\n");
+                }
+                if ("PathfindingBehavior::PathfindingBehavior".equals(spec.getString("type"))) {
+                    code.append("        this.navigator(this.last()).configure(")
+                            .append(decimal(spec,"cellWidth",16)).append(",").append(decimal(spec,"cellHeight",16)).append(",")
+                            .append(decimal(spec,"acceleration",400)).append(",").append(decimal(spec,"maxSpeed",100)).append(",")
+                            .append(decimal(spec,"angularMaxSpeed",180)).append(",").append(spec.optBoolean("allowDiagonals",true))
+                            .append(",").append(spec.optBoolean("rotateObject",true)).append(");\n");
+                }
+                if ("Physics3D::Physics3DBehavior".equals(spec.getString("type"))) {
+                    double scale=100;
+                    final JSONArray worlds=rows(scene,"behaviorsSharedData");
+                    for (int w=0;w<worlds.length();w++) {
+                        final JSONObject world=worlds.getJSONObject(w);
+                        if (spec.getString("name").equals(world.optString("name"))) { scale=decimal(world,"worldScale",100); }
+                    }
+                    code.append("        this.last().worldScale=").append(scale).append(";\n")
+                            .append("        this.last().density=").append(decimal(spec,"density",1)).append(";\n")
+                            .append("        this.last().massOverride=").append(decimal(spec,"massOverride",0)).append(";\n")
+                            .append("        this.last().drag=").append(decimal(spec,"linearDamping",0.1)).append(";\n");
+                    code.append("        this.last().fixedRotation=").append(spec.optBoolean("fixedRotation",false)).append(";\n");
+                    code.append("        this.last().pushable=").append("Dynamic".equals(spec.optString("bodyType"))).append(";\n")
+                            .append("        this.last().collider=").append(!"Kinematic".equals(spec.optString("bodyType"))).append(";\n")
+                            .append("        this.last().layers=").append(spec.optInt("layers",1)).append(";\n")
+                            .append("        this.last().masks=").append(spec.optInt("masks",1)).append(";\n");
+                }
+                if ("Physics3D::PhysicsCharacter3D".equals(spec.getString("type"))) {
+                    final JSONObject pointer=named(behaviors,"FirstPersonPointerMapper");
+                    final JSONObject keyboard=named(behaviors,"Shooter3DKeyboardMapper");
+                    code.append("        this.controllers.add(new GDSceneCharacter3D(this,this.last(),new double[]{");
+                    for (final String field : new String[]{"gravity","jumpHeight","jumpSustainTime","fallingSpeedMax","stairHeightMax",
+                            "sidewaysSpeedMax","sidewaysAcceleration","sidewaysDeceleration","forwardSpeedMax","forwardAcceleration","forwardDeceleration"}) {
+                        code.append(spec.getDouble(field)).append(",");
+                    }
+                    code.append("},new double[]{");
+                    final String[] inputNames=pointer.has("SpeedX") ? new String[]{"SpeedX","SpeedY","ElevationAngleMin","ElevationAngleMax","OffsetZ"}
+                            : new String[]{"HorizontalSpeed","VerticalSpeed","VerticalAngleMin","VerticalAngleMax","OffsetZ"};
+                    for (final String field : inputNames) { code.append(pointer.getDouble(field)).append(","); }
+                    code.append("},new String[]{");
+                    for (final String field : new String[]{"Up","Down","Left","Right","Jump"}) {
+                        code.append(literal(keyboard.getString(field))).append(",");
+                    }
+                    code.append("}));\n");
+                }
                 if ("PlatformBehavior::PlatformBehavior".equals(spec.getString("type"))) {
                     code.append("        this.last().platform=true;\n")
                             .append("        this.last().jumpThrough=").append("Jumpthru".equals(spec.optString("platformType"))).append(";\n");
@@ -591,6 +865,9 @@ public final class GDScene3DJavaGenerator {
             if (content.has("tileScale")) {
                 code.append("        this.last().tileScale=").append(content.getDouble("tileScale")).append(";\n");
             }
+            if (instance.optBoolean("template",false)) {
+                code.append("        this.templates.put(").append(literal(name)).append(",this.pieces.remove(this.pieces.size()-1));\n");
+            }
         }
     }
 
@@ -625,7 +902,6 @@ public final class GDScene3DJavaGenerator {
         code.append("        this.background=new float[]{").append(scene.optInt("r",0)).append("/255f,")
                 .append(scene.optInt("v",0)).append("/255f,").append(scene.optInt("b",0)).append("/255f};\n");
         final JSONArray events=scene.getJSONArray("events");
-        if (events.length()!=1) { throw new IOException("Expected one camera configuration per static layout"); }
         cameraSetup(events.getJSONObject(0),code);
         code.append("        this.title+=").append(literal(" - "+scene.getString("name"))).append(";\n");
         code.append("        this.litBoxes=true;\n        this.ambient=0;\n");
@@ -651,7 +927,6 @@ public final class GDScene3DJavaGenerator {
                         .append(", 0, 0, 0, 0);\n");
             } else { throw new IOException("Unsupported static light "+kind); }
         }
-        this.objects.clear();
         this.instances(scene,code);
     }
 
@@ -662,23 +937,56 @@ public final class GDScene3DJavaGenerator {
         final JSONObject game=new JSONObject(new String(Files.readAllBytes(source),StandardCharsets.UTF_8));
         this.extensions=rows(game,"eventsFunctionsExtensions");
         final JSONArray scenes=game.getJSONArray("layouts");
-        final JSONObject scene=game.getJSONArray("layouts").getJSONObject(0);
+        if (scenes.length()==0) { throw new IOException("No layouts"); }
         final JSONObject properties=game.getJSONObject("properties");
-        final JSONObject layer=named(scene.getJSONArray("layers"),"");
+        final String initialName=game.optString("firstLayout","");
+        int initial=0;
+        for (int index=0;index<scenes.length();index++) {
+            if (initialName.equals(scenes.getJSONObject(index).getString("name"))) { initial=index; break; }
+        }
         this.loadAssets(game,paths,sceneLibrary.resolve("resources/gdscene3d"));
-        final StringBuilder code=new StringBuilder("package org.allbinary.game.scene3d;\n\npublic final class GDScene3DProject extends GDJoglScene {\n    public GDScene3DProject() throws Exception {\n");
+        final StringBuilder code=new StringBuilder("package org.allbinary.game.scene3d;\n\npublic final class GDScene3DProject extends GDJoglScene {\n    private final int layout;\n    public GDScene3DProject() throws Exception {\n");
         code.append("        this.title=").append(literal(properties.getString("name"))).append(";\n");
         code.append("        this.width=").append(properties.getInt("windowWidth")).append(";\n");
         code.append("        this.height=").append(properties.getInt("windowHeight")).append(";\n");
-        if (scenes.length()>1) {
-            code.append("        switch (Integer.getInteger(\"gd.scene3d.layout\",0)) {\n");
-            for (int i=0;i<scenes.length();i++) {
-                code.append("        case ").append(i).append(":\n");
-                this.staticLayout(scenes.getJSONObject(i),code);
-                code.append("        break;\n");
+        code.append("        this.layout=Integer.getInteger(\"gd.scene3d.layout\",").append(initial).append(");\n");
+        final StringBuilder[] blocks={code,this.start,this.click,this.frame,this.drag,this.drop,this.done};
+        for (final StringBuilder block : blocks) { block.append("        switch (this.layout) {\n"); }
+        for (int ordinal=0;ordinal<scenes.length();ordinal++) {
+            final int index=(ordinal+initial)%scenes.length();
+            final JSONObject scene=scenes.getJSONObject(index);
+            this.sceneName=scene.getString("name");
+            this.objects.clear();
+            final JSONArray global=rows(game,"objects");
+            for (int n=0;n<global.length();n++) {
+                final JSONObject definition=global.getJSONObject(n);
+                this.objects.put(definition.getString("name"),definition);
             }
-            code.append("        default: throw new IllegalArgumentException(\"Unknown Scene3D layout\");\n        }\n");
-        } else {
+            for (final StringBuilder block : blocks) { block.append("        case ").append(index).append(": {\n"); }
+            final JSONArray events=rows(scene,"events");
+            try {
+                if (events.length()==1 && events.getJSONObject(0).getString("type").endsWith("::JsCode")
+                        && !events.getJSONObject(0).optBoolean("disabled",false)) {
+                    this.staticLayout(scene,code);
+                } else {
+                    this.eventLayout(scene,code);
+                }
+            } catch (final IOException | RuntimeException error) {
+                throw new IOException("Layout "+this.sceneName+" - "+error.getMessage(),error);
+            }
+            for (final StringBuilder block : blocks) { block.append("            break;\n        }\n"); }
+        }
+        for (final StringBuilder block : blocks) {
+            block.append("        default: throw new IllegalArgumentException(\"Unknown Scene3D layout\");\n        }\n");
+        }
+        this.writeProject(sceneLibrary,code);
+    }
+
+    private void eventLayout(final JSONObject scene,final StringBuilder code) throws IOException {
+        // GDJoglScene.open establishes the centered camera from the layer FOV before the startup callbacks.
+        final JSONObject layer=named(scene.getJSONArray("layers"),"");
+        code.append("        this.background=new float[]{").append(scene.optInt("r",0)).append("/255f,")
+                .append(scene.optInt("v",0)).append("/255f,").append(scene.optInt("b",0)).append("/255f};\n");
         code.append("        this.fov=").append(decimal(layer,"camera3DFieldOfView",45)).append(";\n");
         code.append("        this.near=").append(decimal(layer,"camera3DNearPlaneDistance",1)).append(";\n");
         code.append("        this.far=").append(decimal(layer,"camera3DFarPlaneDistance",10000)).append(";\n");
@@ -686,6 +994,16 @@ public final class GDScene3DJavaGenerator {
         for (int i=0;i<lights.length();i++) {
             final JSONObject light=lights.getJSONObject(i);
             final String kind=light.getString("effectType");
+            if (kind.equals("Scene3D::LinearFog") || kind.equals("Scene3D::ExponentialFog") || kind.equals("Scene3D::HemisphereLight")) {
+                code.append("        this.effects.put(").append(literal(light.optString("name"))).append(",").append(literal(kind)).append(");\n");
+                if (light.optBoolean("disabled",false) && kind.endsWith("Fog")) {
+                    code.append("        this.effect(").append(literal(light.optString("name"))).append(",false);\n");
+                }
+            }
+            if ("Scene3D::ExponentialFog".equals(kind)) {
+                code.append("        this.fogDensity=").append(decimal(light.getJSONObject("doubleParameters"),"density",0)).append(";\n")
+                        .append("        this.fogColor=GDLighting3D.color(").append(literal(light.getJSONObject("stringParameters").getString("color"))).append(");\n");
+            }
             if ("Scene3D::LinearFog".equals(kind)) {
                 final JSONObject fog=light.getJSONObject("doubleParameters");
                 code.append("        this.fogNear=").append(fog.getDouble("near")).append("f;\n")
@@ -709,17 +1027,31 @@ public final class GDScene3DJavaGenerator {
                         .append(light.getJSONObject("doubleParameters").getDouble("intensity")).append(";\n");
             }
         }
+        final JSONArray layers=scene.getJSONArray("layers");
+        for (int n=0;n<layers.length();n++) {
+            final JSONObject data=layers.getJSONObject(n);
+            if (!data.optBoolean("visibility",true)) {
+                code.append("        this.openLayer(").append(literal(data.getString("name"))).append(",false);\n");
+            }
+        }
         final JSONArray variables=rows(scene,"variables");
         for (int i=0;i<variables.length();i++) {
             final JSONObject variable=variables.getJSONObject(i);
+            if ("string".equals(variable.getString("type"))) { code.append("        this.strings.put(").append(literal(variable.getString("name"))).append(",").append(literal(variable.optString("value"))).append(");\n"); }
+            if ("boolean".equals(variable.getString("type"))) {
+                code.append("        this.numbers.put(").append(literal(variable.getString("name"))).append(",")
+                        .append(variable.optBoolean("value",false)?1.0:0.0).append(");\n");
+            }
             if ("number".equals(variable.getString("type"))) {
                 code.append("        this.numbers.put(").append(literal(variable.getString("name"))).append(",")
                         .append(decimal(variable,"value",0)).append(");\n");
             }
         }
         this.instances(scene,code);
-        this.events(scene.getJSONArray("events"),this.frame);
-        }
+        this.events(rows(scene,"events"),this.frame);
+    }
+
+    private void writeProject(final Path sceneLibrary,final StringBuilder code) throws IOException {
         code.append("    }\n    @Override protected void start() {\n").append(this.start);
         code.append("    }\n    @Override protected void clicked(final Button button) {\n").append(this.click);
         code.append("    }\n    @Override protected void frame(final double seconds) {\n").append(this.frame);
@@ -730,6 +1062,6 @@ public final class GDScene3DJavaGenerator {
         final Path target=sceneLibrary.resolve("java/org/allbinary/game/scene3d/GDScene3DProject.java");
         Files.createDirectories(target.getParent());
         Files.write(target,code.toString().getBytes(StandardCharsets.UTF_8));
-        System.out.println("Generated JOGL project " + target + " instances=" + scene.getJSONArray("instances").length());
+        System.out.println("Generated JOGL project " + target);
     }
 }

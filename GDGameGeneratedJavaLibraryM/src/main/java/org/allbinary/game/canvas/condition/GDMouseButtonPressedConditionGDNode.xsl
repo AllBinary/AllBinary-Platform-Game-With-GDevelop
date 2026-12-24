@@ -46,7 +46,8 @@ Created By: Travis Berthelot
                     <xsl:variable name="pressObject" select="../conditions[type/value='SourisSurObjet' or type/value='IsCursorOnObject']/parameters[1]"/>
                     <xsl:variable name="heldObject" select="not(contains($forExtension,'found')) and count(../conditions)=2 and ancestor::layouts[1]/objects/name=$pressObject and not(../conditions[type/inverted='true'])"/>
                     <xsl:variable name="directPress" select="not(contains($forExtension,'found')) and count(../conditions)=3 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and ancestor::layouts[1]/objects/name=$pressObject"/>
-                    <xsl:variable name="pressOnce" select="not(contains($forExtension,'found')) and count(../conditions)=2 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and ../actions[type/value='PathfindingBehavior::SetDestination']"/>
+                    <xsl:variable name="pressOnce" select="not(contains($forExtension,'found')) and count(../conditions)=2 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and not(type/inverted='true')"/>
+                    <xsl:variable name="held" select="count(../conditions)=1 and not(type/inverted='true') and not(contains($forExtension,'found'))"/>
                     <xsl:if test="$directPress or $pressOnce">
                     private long previousPress = -1;
                     </xsl:if>
@@ -56,6 +57,9 @@ Created By: Travis Berthelot
                     @Override
                     public boolean process() throws Exception {
                         super.processStats();
+                        <xsl:if test="$held">
+                            if (!this.globals.instructions.pointerDown("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")) { return false; }
+                        </xsl:if>
                         <xsl:if test="$pressOnce">
                             if (!this.globals.instructions.pointerDown("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")
                                     || this.previousPress == this.globals.instructions.pressNumber()) { return false; }
@@ -98,6 +102,9 @@ Created By: Travis Berthelot
 
                     public boolean processMotion(final MotionGestureEvent motionGestureEvent, final MotionGestureInput lastMotionGestureInput) throws Exception {
                         super.processMotionStats(motionGestureEvent);
+                        <xsl:if test="$held">
+                            if (!this.globals.instructions.pointerDown("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")) { return false; }
+                        </xsl:if>
                         <xsl:if test="$pressOnce">
                             if (!this.globals.instructions.pointerDown("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")
                                     || this.previousPress == this.globals.instructions.pressNumber()) { return false; }

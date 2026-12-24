@@ -144,6 +144,7 @@ Created By: Travis Berthelot
                             super.processStats();
                             if ("true".equals(System.getProperty("allbinary.test.blockExternalLaunch"))
                                     || "true".equals(System.getProperty("allbinary.test.mute"))) {
+                                this.logUtil.putF("Blocked LaunchFile", this, this.commonStrings.PROCESS);
                                 return false;
                             }
 

@@ -15,6 +15,13 @@ public final class GDEventForces {
 
     private final WeakHashMap<GDGameLayer, Motion> motions = new WeakHashMap<>();
 
+    void setVelocity(final GDGameLayer layer, final double x, final double y) {
+        final Motion motion = new Motion();
+        motion.vx = x;
+        motion.vy = y;
+        this.motions.put(layer,motion);
+    }
+
     void add(final GDGameLayer layer, final double degrees, final double speed) {
         if (!this.motions.containsKey(layer)) { this.motions.put(layer, new Motion()); }
         final Motion motion = this.motions.get(layer);

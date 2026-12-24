@@ -18,6 +18,10 @@
                     <xsl:choose><xsl:when test="layers"><xsl:value-of select="layers"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="masks"><xsl:value-of select="masks"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>,
                     <xsl:value-of select="boolean($drag) and not($drag/EnableAutomaticDragging='false')"/>, "<xsl:choose><xsl:when test="$drag/MouseButton"><xsl:value-of select="$drag/MouseButton"/></xsl:when><xsl:otherwise>Left</xsl:otherwise></xsl:choose>",
                     <xsl:choose><xsl:when test="$drag/MaxForce"><xsl:value-of select="$drag/MaxForce"/></xsl:when><xsl:otherwise>500</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="$drag/Frequency"><xsl:value-of select="$drag/Frequency"/></xsl:when><xsl:otherwise>10</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="$drag/Damping"><xsl:value-of select="$drag/Damping"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>);
+                <xsl:variable name="owner" select="../name"/>
+                <xsl:for-each select="../animations[1]/directions[1]/sprites[1]/points[name and x and y]">
+                    this.globals.instructions.physics().anchor("<xsl:value-of select="$owner"/>","<xsl:value-of select="name"/>",<xsl:value-of select="x"/>,<xsl:value-of select="y"/>);
+                </xsl:for-each>
             </xsl:for-each>
         </xsl:if>
     </xsl:template>

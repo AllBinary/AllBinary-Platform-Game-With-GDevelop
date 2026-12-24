@@ -134,7 +134,7 @@ Created By: Travis Berthelot
                                             <xsl:if test="not(contains(name, 'btn_'))" >
                                                 //btn_ - not
                                                 <xsl:if test="height = 0 or width = 0 or not(height) or not(width)" >
-                                                    <xsl:if test="contains($hasOriginPointX, 'found')" >
+                                                    <xsl:if test="contains($hasOriginPointX, 'found') or not(../objects[name=$name]/animations/directions/sprites/originPoint/x)" >
                                                         <xsl:value-of select="$name" />ImageArray[0].getWidth(), <xsl:value-of select="$name" />ImageArray[0].getHeight()
                                                     </xsl:if>
                                                 </xsl:if>
@@ -317,7 +317,7 @@ Created By: Travis Berthelot
                                             <xsl:if test="not(contains(name, 'btn_'))" >
                                                 //btn_ - not 2
                                                 <xsl:if test="height = 0 or width = 0 or not(height) or not(width)" >
-                                                    <xsl:if test="contains($hasOriginPointX, 'found')" >
+                                                    <xsl:if test="contains($hasOriginPointX, 'found') or not(../objects[name=$name]/animations/directions/sprites/originPoint/x)" >
                                                         <xsl:value-of select="$name" />ImageArray[0].getWidth(), <xsl:value-of select="$name" />ImageArray[0].getHeight()
                                                     </xsl:if>
                                                 </xsl:if>

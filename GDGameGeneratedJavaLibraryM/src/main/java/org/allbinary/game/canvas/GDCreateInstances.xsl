@@ -156,7 +156,7 @@ Created By: Travis Berthelot
                             <xsl:for-each select="initialVariables" >//initialVariables - //<xsl:value-of select="type" /> - //<xsl:value-of select="name" /> - //<xsl:value-of select="value" />
                             <xsl:text>&#10;</xsl:text>
 <xsl:text>                  </xsl:text><xsl:value-of select="$name" />.<xsl:value-of select="name" /> = <xsl:choose>
-                                    <xsl:when test="type = 'string' and (number(value) != value or ancestor::layouts[1]/objects[name=$name]/variables[name=current()/name and type='string'] or /game/objects[name=$name]/variables[name=current()/name and type='string']) and not(starts-with(value, '&quot;') and substring(value, string-length(value)) = '&quot;')">"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value, '&#13;&#10;', '  ')"/></xsl:call-template>"</xsl:when>
+                                    <xsl:when test="type = 'string' and (number(value) != value or ancestor::layouts[1]/objects[name=$name]/variables[name=current()/name and type='string' and (number(value)!=number(value) or /game//actions[type/value='SetStringObjectVariable' and parameters[1]=$name and parameters[2]=current()/name])] or /game/objects[name=$name]/variables[name=current()/name and type='string' and (number(value)!=number(value) or /game//actions[type/value='SetStringObjectVariable' and parameters[1]=$name and parameters[2]=current()/name])]) and not(starts-with(value, '&quot;') and substring(value, string-length(value)) = '&quot;')">"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value, '&#13;&#10;', '  ')"/></xsl:call-template>"</xsl:when>
                                     <xsl:otherwise><xsl:value-of select="value"/></xsl:otherwise>
                                 </xsl:choose>;
                             <xsl:text>&#10;</xsl:text>
@@ -192,6 +192,18 @@ Created By: Travis Berthelot
                         //this.logUtil.putF("<xsl:value-of select="$gameLayer" />.gdObject.zOrder" + <xsl:value-of select="$gameLayer" />.gdObject.zOrder, this, this.commonStrings.PROCESS);
                         //this.logUtil.putF("<xsl:value-of select="$gameLayer" />.getZ()" + <xsl:value-of select="$gameLayer" />.getZ(), this, this.commonStrings.PROCESS);
                         <xsl:variable name="initialLabel" select="(../objects[name=$name and type='TextObject::Text']/string | /game/objects[name=$name and type='TextObject::Text' and not(name=current()/../objects/name)]/string)[1]"/>
+                        <xsl:for-each select="../objects[name=$name]/behaviors[type='ObjectSpawner::ObjectSpawner']">
+                        this.globals.instructions.spawner(<xsl:value-of select="$gameLayer"/>).configure(
+                            <xsl:choose><xsl:when test="SpawnPeriod"><xsl:value-of select="SpawnPeriod"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="SpawnerCapacity"><xsl:value-of select="round(SpawnerCapacity)"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="MaxQuantity"><xsl:value-of select="round(MaxQuantity)"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="OffsetX"><xsl:value-of select="round(OffsetX)"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="OffsetY"><xsl:value-of select="round(OffsetY)"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                            <xsl:value-of select="UnlimitedCapacity='true'"/>);
+                        </xsl:for-each>
+                        <xsl:for-each select="../objects[name=$name and scrollAtlas]">
+                        <xsl:value-of select="$gameLayer"/>.initScrollView("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="scrollAtlas"/></xsl:call-template>",<xsl:value-of select="scrollWidth"/>,<xsl:value-of select="scrollHeight"/>,<xsl:value-of select="scrollTrack"/>,<xsl:value-of select="scrollThumb"/>);
+                        </xsl:for-each>
                         <xsl:variable name="bb" select="$initialLabel/.."/>
                         <xsl:if test="$bb/bbText='true'">
                         <xsl:value-of select="$gameLayer"/>.textStyle().configure("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$bb/content/fontFamily"/></xsl:call-template>", "<xsl:value-of select="$bb/content/align"/>",

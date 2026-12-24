@@ -446,7 +446,10 @@
             
             <!-- A release listener already handles the hit test and scoped actions.
                  Do not also run the parent event through the cursor-move path. -->
-            <xsl:if test="contains($hasMotionCondition, 'found') and not(conditions[type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased'])">
+            <!-- Nested pointer events must be dispatched through their parent predicates.
+                     An independent move listener would bypass intermediate guards. -->
+                <xsl:if test="contains($hasMotionCondition, 'found') and not(conditions[type/value = 'MouseButtonReleased' or type/value = 'MouseButtonFromTextReleased'])
+                        and not(ancestor::events/conditions[type/value='SourisBouton' or type/value='MouseButtonPressed' or type/value='MouseButtonFromTextPressed' or type/value='MouseButtonReleased' or type/value='MouseButtonFromTextReleased'])">
 
                 <xsl:for-each select="conditions" >
                     <xsl:if test="type/value = 'SourisSurObjet' or type/value = 'IsCursorOnObject'" >

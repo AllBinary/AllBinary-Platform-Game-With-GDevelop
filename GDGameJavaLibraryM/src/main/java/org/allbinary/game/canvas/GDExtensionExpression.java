@@ -69,7 +69,7 @@ public class GDExtensionExpression extends GDNode {
             final Object[] args = new Object[this.names.length];
             args[1] = layer;
             for (int p = 1; p < types.length && p < params.length; p++) {
-                if ("objectListOrEmptyIfJustDeclared".equals(types[p]) && factories.length > 0) {
+                if (("objectListOrEmptyIfJustDeclared".equals(types[p]) || "objectList".equals(types[p])) && factories.length > 0) {
                     args[p + 1] = factories[0];
                 } else if ("expression".equals(types[p])) {
                     args[p + 1] = Double.valueOf(frame.number(params[p]));
@@ -311,6 +311,9 @@ public class GDExtensionExpression extends GDNode {
 
         public boolean condition(final String type, final boolean inverted, final String[] parameters) throws Exception {
             if (this.receiverDeleted) { return false; }
+            if ("ObjectTimer".equals(type)) {
+                return inverted != (this.state.timerSeconds(this.timer(parameters)) > this.number(parameters[2]));
+            }
             if ("CompareObjectTimer".equals(type)) {
                 return inverted != GDInstructionOperands.compare(this.state.timerSeconds(this.timer(parameters)),
                         parameters[2], this.number(parameters[3]));
@@ -320,6 +323,7 @@ public class GDExtensionExpression extends GDNode {
                     return inverted != GDInstructionOperands.compare(this.number(parameters[0]), parameters[1], this.number(parameters[2]));
                 case "BehaviorActivated":
                     return inverted != this.state.enabled(this.target(parameters[0]),String.valueOf(this.arguments.getOrDefault(parameters[1],parameters[1])));
+                case "Speed":
                 case "Vitesse":
                     return inverted != GDInstructionOperands.compare(this.state.eventForces.speed(this.target(parameters[0])), parameters[1], this.number(parameters[2]));
                 case "MouseButtonPressed": return inverted != this.state.pointerDown();
@@ -356,6 +360,9 @@ public class GDExtensionExpression extends GDNode {
                 case "CompareArgumentAsString":
                     final String argument = String.valueOf(this.arguments.getOrDefault(this.text(parameters[0]), ""));
                     return inverted != GDInstructionOperands.compare(argument.compareTo(this.text(parameters[2])), parameters[1], 0);
+                case "TiledSpriteObject::Opacity":
+                    return inverted != GDInstructionOperands.compare(this.target(parameters[0]).gdObject.opacity,
+                            parameters[1], this.number(parameters[2]));
                 case "SceneVariableAsBoolean":
                     return inverted != (Boolean.TRUE.equals(this.variables.get(this.scene, parameters[0])) == this.truth(parameters[1]));
                 case "DepartScene": return inverted != this.state.sceneStarted;
@@ -629,10 +636,12 @@ public class GDExtensionExpression extends GDNode {
                 case "TextObject::Text::SetFontSize":
                     this.target(parameters[0]).textStyle().size = Math.max(1,(int)this.number(parameters[2]));
                     return;
+                case "TiledSpriteObject::Opacity":
                 case "TextObject::String":
                 case "SetX":
                 case "SetY":
-                    final String eventAction = type.equals("SetX") ? "MettreX" : type.equals("SetY") ? "MettreY" : type;
+                    final String eventAction = type.equals("SetX") ? "MettreX" : type.equals("SetY") ? "MettreY" :
+                            type.equals("TiledSpriteObject::Opacity") ? "Opacity" : type;
                     final GDInstruction action = new GDInstruction(this.scene,this.game,new BasicArrayList[0],eventAction,false,parameters);
                     action.arguments.putAll(this.arguments);
                     action.execute();
@@ -641,9 +650,27 @@ public class GDExtensionExpression extends GDNode {
                     final GDGameLayer rotated = this.target(parameters[0]);
                     rotated.gdObject.setAngle((short)Math.round(this.number(parameters[2])), rotated);
                     return;
+                case "AddForceTowardPosition":
+                case "RotateTowardPosition":
+                    final GDGameLayer aimed = this.target(parameters[0]);
+                    final double dx = this.number(parameters[1])-aimed.gdObject.CenterX();
+                    final double dy = this.number(parameters[2])-aimed.gdObject.CenterY();
+                    if (dx==0 && dy==0) { return; }
+                    final double direction = Math.toDegrees(Math.atan2(dy,dx));
+                    if ("AddForceTowardPosition".equals(type)) {
+                        this.state.eventForces.add(aimed,direction,this.number(parameters[3]));
+                    } else {
+                        final double current = aimed.gdObject.Angle();
+                        final double speed = Math.abs(this.number(parameters[3]));
+                        final double limit = speed==0 ? 180 : speed*this.util.TimeDelta();
+                        final double turn = Math.IEEEremainder(direction-current,360);
+                        aimed.gdObject.setAngle((short)Math.round(current+Math.max(-limit,Math.min(limit,turn))),aimed);
+                    }
+                    return;
                 case "AddForceAL":
                     this.state.eventForces.add(this.target(parameters[0]),this.number(parameters[1]),this.number(parameters[2]));
                     return;
+                case "ClearForces":
                 case "Arreter":
                     this.state.eventForces.stop(this.target(parameters[0]));
                     return;
@@ -760,8 +787,8 @@ public class GDExtensionExpression extends GDNode {
                 this.draw(type.substring("PrimitiveDrawing::".length()), parameters);
                 return;
             }
-            if (type.equals("Montre") || type.equals("Cache")) {
-                this.target(parameters[0]).setVisible(type.equals("Montre"));
+            if (type.equals("Montre") || type.equals("Cache") || type.equals("Show") || type.equals("Hide")) {
+                this.target(parameters[0]).setVisible(type.equals("Montre") || type.equals("Show"));
                 return;
             }
             final int separator = type.lastIndexOf("::");

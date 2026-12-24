@@ -14,6 +14,8 @@ public final class GDPlatformMotion {
         double remainderX;
         double remainderY;
         boolean grounded;
+        long graceMillis = -1;
+        long remainingMillis;
         boolean initialStep = true;
         boolean paused;
         boolean canJump = true;
@@ -65,6 +67,16 @@ public final class GDPlatformMotion {
     boolean grounded(final GDGameLayer layer) { return this.body(layer).grounded; }
     void allowJump(final GDGameLayer layer) { this.body(layer).canJump = true; }
 
+    public void coyoteTime(final GDGameLayer layer, final double seconds) {
+        final Body body = this.body(layer);
+        if (body.initialStep) { body.canJump = false; }
+        body.graceMillis = Math.max(0L, Math.round(seconds * 1000));
+    }
+
+    boolean canCoyoteJump(final GDGameLayer layer) {
+        return this.body(layer).remainingMillis > 0;
+    }
+
     boolean jumping(final GDGameLayer layer) { return this.body(layer).vy < 0; }
     boolean moving(final GDGameLayer layer) {
         final Body body = this.body(layer);
@@ -108,7 +120,12 @@ public final class GDPlatformMotion {
         final double limit = this.maximumSpeed(layer);
         // Ignore startup and resume stalls when integrating a single physics frame.
         final double seconds = Math.min(elapsed, 100L) / 1000.0;
-        if (body.canJump && body.jump) {
+        if (body.remainingMillis > 0) {
+            body.remainingMillis = Math.max(0L, body.remainingMillis - elapsed);
+        }
+        final boolean takingOff = (body.canJump || body.remainingMillis > 0) && body.jump;
+        if (takingOff) {
+            body.remainingMillis = 0;
             body.vy = -jump;
             body.canJump = false;
         }
@@ -129,6 +146,7 @@ public final class GDPlatformMotion {
         final int x = layer.getXP() + dx;
         int y = layer.getYP() + dy;
         final int height = layer.getY2() - layer.getYP();
+        final boolean wasGrounded = body.grounded;
         body.grounded = false;
         for (final BasicArrayList platforms : this.surfaces) {
             final int[] rectangles = this.bounds.getOrDefault(platforms, GDPlatformMotion.WHOLE_OBJECT);
@@ -158,6 +176,12 @@ public final class GDPlatformMotion {
                     }
                 }
             }
+        }
+        if (body.grounded) {
+            body.remainingMillis = 0;
+        } else if (wasGrounded && !takingOff && body.graceMillis >= 0) {
+            body.canJump = false;
+            body.remainingMillis = body.graceMillis;
         }
         body.initialStep = false;
         layer.setPosition(x, y, layer.getZP());

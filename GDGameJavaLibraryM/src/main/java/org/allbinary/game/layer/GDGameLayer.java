@@ -103,6 +103,15 @@ public class GDGameLayer
     public final BasicArrayList linkedGDGameLayerList = new BasicArrayListD();    
 
     public GDBitmapText bitmapText = GDBitmapText.EMPTY;
+    public GDScrollView scrollView = GDScrollView.EMPTY;
+    public GDButtonEffect buttonEffect = GDButtonEffect.EMPTY;
+
+    public void initScrollView(final String asset, final int width, final int height, final int track, final int thumb) throws Exception {
+        this.scrollView=new GDScrollView(asset,width,height,track,thumb);
+        this.gdObject.updateSize(width,height);
+        this.setWidth(width);
+        this.setHeight(height);
+    }
     private GDRichText styledText = GDRichText.NONE;
 
     public GDRichText textStyle() {
@@ -123,7 +132,18 @@ public class GDGameLayer
     }
 
     public GDPathMotion pathOverlay = GDPathMotion.EMPTY;
+    private static final GDWorldImage[] NO_WORLD_IMAGE = new GDWorldImage[0];
+    public boolean tiledImage;
+    public double textureOffsetX;
+    public double textureOffsetY;
+    public GDWorldImage[] worldImage = GDGameLayer.NO_WORLD_IMAGE;
+
+    public int viewOriginX;
+    public int viewOriginY;
     public double viewZoom = 1.0;
+    private boolean projectWidth;
+    // Keep the layer flag separate from visibility set by individual Hide / Show events.
+    public volatile boolean sceneLayerVisible = true;
     public GDObject gdObject;
 
     public Animation primitiveDrawing;
@@ -238,6 +258,7 @@ public class GDGameLayer
         this.behaviorList = behaviorList;
         
         this.gdObject = gdObject;
+        this.projectWidth = false;
 
         //final GameTickDisplayInfoSingleton gameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance();
         //final MathUtil mathUtil = MathUtil.getInstance();
@@ -335,6 +356,7 @@ public class GDGameLayer
         this.dimensionalBehavior.reset(this, gdObject);
         
         this.gdObject = gdObject;
+        this.projectWidth = false;
         this.initPositionXYZ(this.gdObject.xP, this.gdObject.yP, this.gdObject.zOrder);
         this.initPosition();
         this.setDestroyed(false);
@@ -670,7 +692,19 @@ public class GDGameLayer
 
 //    private float lastScaleX = Float.MIN_VALUE;
 //    private float lastScaleY = Float.MIN_VALUE;
+    public void setScaleWidth(final float value) {
+        this.gdObject.scaleX=value;
+        this.projectWidth=GDCameraProjection.getInstance().supportsWidthScale()
+                && this.scalableProcessor==ScalableBaseProcessor.getInstance();
+        if (!this.projectWidth) {
+            this.setScalable();
+            this.updateGDObject(0);
+        }
+        this.updateSize();
+    }
+
     public void setScalable() {
+        this.projectWidth=false;
 //        if(this.gdObject.scaleX != lastScaleX) {
 //            logUtil.put("scaleX: " + this.gdObject.scaleX, this, commonStrings.PROCESS);
 //        }
@@ -701,6 +735,7 @@ public class GDGameLayer
     @Override
     public void paint(final Graphics graphics)
     {
+        if (!this.sceneLayerVisible) { return; }
         try
         {
             super.paintFirst(graphics);
@@ -708,8 +743,8 @@ public class GDGameLayer
             //int x = this.x - quarterWidth;
             //int y = this.y - quarterHeight;
             final ViewPositionBase viewPosition = this.getViewPosition();
-            final int x = viewPosition.getX();
-            final int y = viewPosition.getY();
+            final int x = viewPosition.getX()-this.viewOriginX;
+            final int y = viewPosition.getY()-this.viewOriginY;
             
             //if(animationBehaviorBase.getInstance() == this.animationBehavior) {
             //if(this.indexedAnimationInterfaceArray[this.gdObject.animation] instanceof CustomTextAnimation) {
@@ -728,13 +763,28 @@ public class GDGameLayer
             //for (int index = 0; index < SIZE; index++) {
             final double zoom = this.viewZoom;
             final GDCameraProjection projection = GDCameraProjection.getInstance();
+            final float widthScale=this.projectWidth ? Math.abs(this.gdObject.scaleX) : 1.0f;
+            if (widthScale==0) { return; }
+            final Graphics spriteGraphics=widthScale==1.0f ? graphics : projection.scaleWidth(graphics,widthScale,x);
             if (zoom != 1.0) { projection.transform(graphics,zoom); }
             try {
                 if (this.pathOverlay != GDPathMotion.EMPTY) { this.pathOverlay.paint(this,graphics,x,y); }
+                if (this.buttonEffect!=GDButtonEffect.EMPTY && this.buttonEffect.paint(graphics,x,y)) { return; }
+                if (this.scrollView != GDScrollView.EMPTY) {
+                    this.scrollView.paint(graphics,x,y);
+                    return;
+                }
                 if (this.styledText != GDRichText.NONE && this.styledText.paint(graphics,this,x,y)) {
                     this.primitiveDrawing.paintXY(graphics,x,y);
+                } else if (this.worldImage.length>0) {
+                    if (this.tiledImage) {
+                        this.worldImage[0].tile(graphics,x,y,this.gdObject.width,this.gdObject.height,
+                                (int)Math.floor(this.textureOffsetX),(int)Math.floor(this.textureOffsetY));
+                    } else {
+                        this.worldImage[0].draw(graphics,x,y,this.gdObject.Angle(),this.gdObject.width,this.gdObject.height);
+                    }
                 } else if (this.bitmapText == GDBitmapText.EMPTY) {
-                    this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintXY(graphics, x, y);
+                    this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintXY(spriteGraphics, x, y);
                     this.primitiveDrawing.paintXY(graphics, x, y);
                 } else {
                     this.bitmapText.paint(graphics,x,y);
@@ -745,7 +795,7 @@ public class GDGameLayer
             
             //this.paintPoints(graphics);
             // A bitmap font's atlas dimensions are unrelated to the visible text.
-            if (this.bitmapText == GDBitmapText.EMPTY) { this.paintDebug(graphics); }
+            if (this.bitmapText == GDBitmapText.EMPTY && this.worldImage.length==0) { this.paintDebug(graphics); }
             
             //if(this.gdObject instanceof GD1GDObjectsFactory.Icons) graphics.drawString(Integer.toString(((GD1GDObjectsFactory.Icons)this.gdObject).itemIndex), x, y, 0);
         }
@@ -760,11 +810,12 @@ public class GDGameLayer
     @Override
     public void paintThreed(final Graphics graphics)
     {
+        if (!this.sceneLayerVisible) { return; }
         try
         {
             final ViewPositionBase viewPosition = this.getViewPosition();
-            final int x = viewPosition.getX();
-            final int y = viewPosition.getY();
+            final int x = viewPosition.getX()-this.viewOriginX;
+            final int y = viewPosition.getY()-this.viewOriginY;
             final int z = viewPosition.getZ();
 
             this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintThreedXYZ(graphics, x, y, z);
@@ -900,6 +951,7 @@ public class GDGameLayer
 
     @Override
     public void paintDebug(final Graphics graphics) {
+        if (!this.sceneLayerVisible) { return; }
         
         //graphics.drawString(this.getName(), x, y, 0);
 //        final StringMaker stringMaker = new StringMaker();

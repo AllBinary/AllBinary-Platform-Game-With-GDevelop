@@ -13,6 +13,14 @@ public class GDCameraProjection {
         GDCameraProjection.instance = projection;
     }
 
+    public boolean supportsWidthScale() {
+        return false;
+    }
+
+    public Graphics scaleWidth(final Graphics graphics, final float widthScale, final int originX) {
+        return graphics;
+    }
+
     public void transform(final Graphics graphics, final double zoom) {
     }
 }

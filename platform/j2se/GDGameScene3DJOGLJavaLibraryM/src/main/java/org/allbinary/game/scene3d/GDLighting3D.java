@@ -8,7 +8,7 @@ import org.allbinary.game.scene3d.GDJoglScene.Piece;
 /** Static opaque boxes and linear light attenuation for Scene3D layer lights. */
 final class GDLighting3D {
     private static final int MAX_LIGHTS=8;
-    private static final int MAX_SHAPES=16;
+    private static final int MAX_SHAPES=64;
     private static final String VERTEX =
             "#version 120\n" +
             "uniform mat4 world; varying vec3 point, normal; varying vec4 tint;\n" +
@@ -19,7 +19,8 @@ final class GDLighting3D {
             "}\n";
     private static final String FRAGMENT =
             "#version 120\n" +
-            "uniform vec4 light[8], power[8], cone[8], params[8], lo[16], hi[16];\n" +
+            "uniform vec4 light[8], power[8], cone[8], params[8], lo["+GDLighting3D.MAX_SHAPES+"], hi["+GDLighting3D.MAX_SHAPES+"];\n" +
+            "uniform vec2 fogDistances; uniform vec3 fogColor; uniform float density;\n" +
             "uniform int lights, shapes, textured; uniform vec3 ambient; uniform sampler2D surface;\n" +
             "varying vec3 point, normal; varying vec4 tint;\n" +
             "bool blocked(vec3 origin,vec3 direction,float reach){\n" +
@@ -51,7 +52,10 @@ final class GDLighting3D {
             "  if(strength>0.0 && !(params[i].z>0.5 && blocked(point+N*0.08,L,distanceToLight))) amount+=power[i].rgb*strength;\n" +
             " }\n" +
             " vec4 base=tint; if(textured!=0) base*=texture2D(surface,gl_TexCoord[0].xy);\n" +
-            " gl_FragColor=vec4(base.rgb*pow(max(amount,vec3(0.0)),vec3(1.0/2.2)),base.a);\n" +
+            " vec3 lit=base.rgb*pow(max(amount,vec3(0.0)),vec3(1.0/2.2));\n" +
+            " if(fogDistances.y>fogDistances.x) lit=mix(lit,fogColor,smoothstep(fogDistances.x,fogDistances.y,1.0/gl_FragCoord.w));\n" +
+            " if(density>0.0) lit=mix(lit,fogColor,1.0-exp(-pow(density/gl_FragCoord.w,2.0)));\n" +
+            " gl_FragColor=vec4(lit,base.a);\n" +
             "}\n";
 
     private final float[] positions=new float[GDLighting3D.MAX_LIGHTS*4];
@@ -118,8 +122,10 @@ final class GDLighting3D {
         if (linked[0]==0) { throw new IllegalStateException("Light program did not link"); }
         gl.glUseProgram(this.program);
         int n=0;
+        boolean shadows=false;
+        for (int i=0;i<this.count;i++) { shadows|=this.parameters[i*4+2]>0.5f; }
         for (final Piece p : pieces) {
-            if (!p.casts || p.model) { continue; }
+            if (!shadows || !p.visible || !p.casts || p.model) { continue; }
             if (n>=GDLighting3D.MAX_SHAPES) { throw new IllegalArgumentException("Too many native occluders"); }
             final int k=n++*4;
             this.low[k]=(float)p.x;
@@ -142,7 +148,29 @@ final class GDLighting3D {
         System.out.println("Lighting sources="+this.count+" shadow volumes="+n);
     }
 
-    void begin(final GL2 gl) {
+    void ambient(final GL2 gl,final float value) {
+        gl.glUniform3f(gl.glGetUniformLocation(this.program,"ambient"),value,value,value);
+        gl.glUniform1i(gl.glGetUniformLocation(this.program,"lights"),this.count);
+    }
+    void overlay(final GL2 gl,final float value) {
+        this.ambient(gl,value);
+        gl.glUniform1i(gl.glGetUniformLocation(this.program,"lights"),0);
+        gl.glUniform1f(gl.glGetUniformLocation(this.program,"density"),0);
+        gl.glUniform2f(gl.glGetUniformLocation(this.program,"fogDistances"),0,0);
+    }
+
+    void connect(final Piece light) {
+        light.lampOffset=4*this.count-1;
+        light.brightness=this.colors[light.lampOffset];
+        final int i=light.lampOffset-3;
+        light.x=this.positions[i];
+        light.y=-this.positions[i+1];
+        light.z=this.positions[i+2];
+        light.angle=Math.toDegrees(Math.atan2(-this.cones[i+1],this.cones[i]));
+        light.rotationY=Math.toDegrees(Math.asin(-this.cones[i+2]));
+    }
+
+    void begin(final GL2 gl,final ArrayList<Piece> sources,final float near,final float far,final float[] color,final float density) {
         final float[] view=new float[16];
         gl.glGetFloatv(GL2.GL_MODELVIEW_MATRIX,view,0);
         final float[] inverse=new float[16];
@@ -152,6 +180,24 @@ final class GDLighting3D {
         }
         inverse[15]=1;
         gl.glUseProgram(this.program);
+        for (final Piece light : sources) {
+            this.colors[light.lampOffset]=light.visible ? (float)light.brightness : 0;
+            final int i=light.lampOffset-3;
+            this.positions[i]=(float)light.x;
+            this.positions[i+1]=(float)-light.y;
+            this.positions[i+2]=(float)light.z;
+            final double angle=Math.toRadians(light.angle);
+            final double tilt=Math.toRadians(light.rotationY);
+            this.cones[i]=(float)(Math.cos(angle)*Math.cos(tilt));
+            this.cones[i+1]=(float)(-Math.sin(angle)*Math.cos(tilt));
+            this.cones[i+2]=(float)-Math.sin(tilt);
+        }
+        gl.glUniform1f(gl.glGetUniformLocation(this.program,"density"),density);
+        gl.glUniform4fv(gl.glGetUniformLocation(this.program,"light"),this.count,this.positions,0);
+        gl.glUniform4fv(gl.glGetUniformLocation(this.program,"cone"),this.count,this.cones,0);
+        gl.glUniform4fv(gl.glGetUniformLocation(this.program,"power"),this.count,this.colors,0);
+        gl.glUniform2f(gl.glGetUniformLocation(this.program,"fogDistances"),near,far);
+        gl.glUniform3fv(gl.glGetUniformLocation(this.program,"fogColor"),1,color,0);
         gl.glUniformMatrix4fv(gl.glGetUniformLocation(this.program,"world"),1,false,inverse,0);
         gl.glUniform1i(gl.glGetUniformLocation(this.program,"textured"),1);
     }
