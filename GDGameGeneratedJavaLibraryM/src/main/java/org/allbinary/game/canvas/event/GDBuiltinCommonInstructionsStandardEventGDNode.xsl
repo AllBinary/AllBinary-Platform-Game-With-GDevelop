@@ -209,7 +209,7 @@ Created By: Travis Berthelot
                             <xsl:when test="type/value = 'BuiltinCommonInstructions::Or'" >
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process();
                             </xsl:when>
-                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo'" >
+                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances'])" >
                         //LinkedObjects::PickObjectsLinkedTo does not have process() logic
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process();
                             </xsl:when>
@@ -287,7 +287,7 @@ Created By: Travis Berthelot
                             </xsl:when>
                             <xsl:when test="type/value = 'BuiltinCommonInstructions::Or'" >
                             </xsl:when>
-                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo'" >
+                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances'])" >
                             </xsl:when>
                             <xsl:otherwise>
                         }
@@ -329,7 +329,7 @@ Created By: Travis Berthelot
                             <xsl:when test="type/value = 'BuiltinCommonInstructions::Or'" >
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processIndex(index3);
                             </xsl:when>
-                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo'" >
+                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances'])" >
                         //LinkedObjects::PickObjectsLinkedTo does not have processIndex(index3) logic
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processIndex(index3);
                             </xsl:when>
@@ -377,7 +377,7 @@ Created By: Travis Berthelot
                             </xsl:when>
                             <xsl:when test="type/value = 'BuiltinCommonInstructions::Or'" >
                             </xsl:when>
-                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo'" >
+                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances'])" >
                             </xsl:when>
                             <xsl:otherwise>
                         }
@@ -420,7 +420,7 @@ Created By: Travis Berthelot
                             <xsl:when test="type/value = 'BuiltinCommonInstructions::Or'" >
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput);
                             </xsl:when>
-                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo'" >
+                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances'])" >
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput);
                             </xsl:when>
                             <xsl:otherwise>
@@ -459,7 +459,7 @@ Created By: Travis Berthelot
                             </xsl:when>
                             <xsl:when test="type/value = 'BuiltinCommonInstructions::Or'" >
                             </xsl:when>
-                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo'" >
+                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances'])" >
                             </xsl:when>
                             <xsl:otherwise>
                         }
@@ -494,7 +494,7 @@ Created By: Travis Berthelot
                             <xsl:when test="type/value = 'BuiltinCommonInstructions::Or'" >
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processGD(gameLayerArray);
                             </xsl:when>
-                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo'" >
+                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances'])" >
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processGD(gameLayerArray);
                             </xsl:when>
                             <xsl:otherwise>
@@ -535,7 +535,7 @@ Created By: Travis Berthelot
                             </xsl:when>
                             <xsl:when test="type/value = 'BuiltinCommonInstructions::Or'" >
                             </xsl:when>
-                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo'" >
+                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances'])" >
                             </xsl:when>
                             <xsl:otherwise>
                         }
@@ -563,7 +563,7 @@ Created By: Travis Berthelot
                             <xsl:when test="type/value = 'BuiltinCommonInstructions::Or'" >
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processReleased();
                             </xsl:when>
-                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo'" >
+                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances'])" >
                         //LinkedObjects::PickObjectsLinkedTo does not have processReleased() logic
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processReleased();
                             </xsl:when>
@@ -605,7 +605,7 @@ Created By: Travis Berthelot
                             </xsl:when>
                             <xsl:when test="type/value = 'BuiltinCommonInstructions::Or'" >
                             </xsl:when>
-                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo'" >
+                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances'])" >
                             </xsl:when>
                             <xsl:otherwise>
                             return true;

@@ -120,6 +120,8 @@ public class GDExtensionExpression extends GDNode {
         }
     }
 
+    protected String operatorGetter() { return ""; }
+
     protected void evaluate(final Frame frame) throws Exception {
         throw new UnsupportedOperationException("Missing expression body");
     }
@@ -307,6 +309,30 @@ public class GDExtensionExpression extends GDNode {
                     args[i - start + 1] = this.property(token.replace("::this.gdUtil.", "::"));
                 } else {
                     args[i - start + 1] = this.text(token);
+                }
+            }
+            if (function instanceof GDExtensionExpression) {
+                final GDExtensionExpression action = (GDExtensionExpression)function;
+                final String getterName = action.operatorGetter();
+                if (!getterName.isEmpty() && args.length > 2 && parameters.length >= start+2) {
+                    final String operator = parameters[start];
+                    final double operand = this.number(parameters[start+1]);
+                    final int target = action.names.length-1;
+                    System.arraycopy(args,3,args,1,target-1);
+                    double value = operand;
+                    if (!"=".equals(operator)) {
+                        final GDNode getter = (GDNode)this.registry.getClass().getField(getterName).get(this.registry);
+                        getter.processExtensionParams(args,new int[args.length],new long[args.length],new float[args.length]);
+                        final double previous = ((Number)getter.getReturnValue()).doubleValue();
+                        switch (operator) {
+                            case "+": value = previous + operand; break;
+                            case "-": value = previous - operand; break;
+                            case "*": value = previous * operand; break;
+                            case "/": value = previous / operand; break;
+                            default: throw new IllegalArgumentException("Unsupported operator " + operator);
+                        }
+                    }
+                    args[target] = value;
                 }
             }
             function.processExtensionParams(args, new int[args.length], new long[args.length], new float[args.length]);

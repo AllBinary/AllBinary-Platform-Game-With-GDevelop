@@ -2,6 +2,7 @@ package org.allbinary.game.canvas;
 
 import java.util.WeakHashMap;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layout.GDObject;
 import org.allbinary.util.BasicArrayList;
 
 /** Permanent polar forces applied from event-defined projectile behaviors, in scene pixels/second. */
@@ -14,55 +15,55 @@ public final class GDEventForces {
         double angleFraction;
     }
 
-    private final WeakHashMap<GDGameLayer, Motion> motions = new WeakHashMap<>();
+    private final WeakHashMap<GDObject, Motion> motions = new WeakHashMap<>();
 
     void setVelocity(final GDGameLayer layer, final double x, final double y) {
         final Motion motion = new Motion();
         motion.vx = x;
         motion.vy = y;
-        this.motions.put(layer,motion);
+        this.motions.put(layer.gdObject,motion);
     }
 
     void add(final GDGameLayer layer, final double degrees, final double speed) {
-        if (!this.motions.containsKey(layer)) { this.motions.put(layer, new Motion()); }
-        final Motion motion = this.motions.get(layer);
+        if (!this.motions.containsKey(layer.gdObject)) { this.motions.put(layer.gdObject, new Motion()); }
+        final Motion motion = this.motions.get(layer.gdObject);
         motion.vx += Math.cos(Math.toRadians(degrees)) * speed;
         motion.vy += Math.sin(Math.toRadians(degrees)) * speed;
     }
 
     double speed(final GDGameLayer layer) {
-        if (!this.motions.containsKey(layer)) { return 0; }
-        final Motion motion = this.motions.get(layer);
+        if (!this.motions.containsKey(layer.gdObject)) { return 0; }
+        final Motion motion = this.motions.get(layer.gdObject);
         return Math.hypot(motion.vx, motion.vy);
     }
 
     double angle(final GDGameLayer layer) {
-        if (!this.motions.containsKey(layer)) { return layer.gdObject.ForceAngle(); }
-        final Motion motion = this.motions.get(layer);
+        if (!this.motions.containsKey(layer.gdObject)) { return layer.gdObject.ForceAngle(); }
+        final Motion motion = this.motions.get(layer.gdObject);
         return (360 + Math.toDegrees(Math.atan2(motion.vy,motion.vx))) % 360;
     }
 
     void stop(final GDGameLayer layer) {
-        this.motions.remove(layer);
+        this.motions.remove(layer.gdObject);
         layer.StopForce();
     }
 
     void impulse(final GDGameLayer layer, final double degrees, final double speed, final long elapsed) throws Exception {
         if (elapsed <= 0 || layer.isDestroyed()) { return; }
-        if (!this.motions.containsKey(layer)) { this.motions.put(layer,new Motion()); }
-        final Motion motion = this.motions.get(layer);
+        if (!this.motions.containsKey(layer.gdObject)) { this.motions.put(layer.gdObject,new Motion()); }
+        final Motion motion = this.motions.get(layer.gdObject);
         final double distance = speed * elapsed / 1000.0;
         this.advance(layer, motion, Math.cos(Math.toRadians(degrees))*distance, Math.sin(Math.toRadians(degrees))*distance, elapsed);
     }
 
     void impulseXY(final GDGameLayer layer, final double vx, final double vy, final long elapsed) {
-        if (!this.motions.containsKey(layer)) { this.motions.put(layer, new Motion()); }
-        this.advance(layer, this.motions.get(layer), vx * elapsed / 1000.0, vy * elapsed / 1000.0, elapsed);
+        if (!this.motions.containsKey(layer.gdObject)) { this.motions.put(layer.gdObject, new Motion()); }
+        this.advance(layer, this.motions.get(layer.gdObject), vx * elapsed / 1000.0, vy * elapsed / 1000.0, elapsed);
     }
 
     void rotate(final GDGameLayer layer, final double degrees) throws Exception {
-        if (!this.motions.containsKey(layer)) { this.motions.put(layer, new Motion()); }
-        final Motion motion = this.motions.get(layer);
+        if (!this.motions.containsKey(layer.gdObject)) { this.motions.put(layer.gdObject, new Motion()); }
+        final Motion motion = this.motions.get(layer.gdObject);
         motion.angleFraction += degrees;
         final int turn = (int)Math.round(motion.angleFraction);
         motion.angleFraction -= turn;
@@ -86,8 +87,8 @@ public final class GDEventForces {
         if (elapsed <= 0) { return; }
         for (int i = 0; i < layers.size(); i++) {
             final GDGameLayer layer = (GDGameLayer)layers.get(i);
-            if (!this.motions.containsKey(layer) || layer.isDestroyed()) { continue; }
-            final Motion motion = this.motions.get(layer);
+            if (!this.motions.containsKey(layer.gdObject) || layer.isDestroyed()) { continue; }
+            final Motion motion = this.motions.get(layer.gdObject);
             this.advance(layer, motion, motion.vx * elapsed / 1000.0, motion.vy * elapsed / 1000.0, elapsed);
         }
     }

@@ -15,10 +15,11 @@
             <xsl:when test="type/value='SetNumberVariable' and parameters[2]!='=' and ancestor::layouts[1]/variables/name=parameters[1] and not(ancestor::events/variables/name=parameters[1])">ModVarScene</xsl:when>
             <xsl:when test="type/value='BuiltinCommonInstructions::Not' and subInstructions/type/value='CollisionNP'"><xsl:choose><xsl:when test="subInstructions/type/inverted='true'">AllCollide</xsl:when><xsl:otherwise>NoneCollide</xsl:otherwise></xsl:choose></xsl:when>
             <xsl:when test="type/value='BuiltinCommonInstructions::Not' and subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed'">NoJoystickPressed</xsl:when>
+            <xsl:when test="type/value='BuiltinCommonInstructions::Not' and subInstructions/type/value='IsCursorOnObject'"><xsl:choose><xsl:when test="subInstructions/type/inverted='true'">CursorOnAny</xsl:when><xsl:otherwise>NoCursorOnObject</xsl:otherwise></xsl:choose></xsl:when>
             <xsl:when test="$capabilityEffect">EnableEffect</xsl:when>
             <xsl:otherwise><xsl:value-of select="type/value"/></xsl:otherwise>
         </xsl:choose>", <xsl:value-of select="type/inverted = 'true'"/>, new String[] {
-        <xsl:for-each select="parameters[not($capabilityEffect and position() = 2)] | subInstructions[(type/value='CollisionNP' or type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed') and ../type/value='BuiltinCommonInstructions::Not']/parameters">
+        <xsl:for-each select="parameters[not($capabilityEffect and position() = 2)] | subInstructions[(type/value='IsCursorOnObject' or type/value='CollisionNP' or type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed') and ../type/value='BuiltinCommonInstructions::Not']/parameters">
             <xsl:if test="position() != 1">, </xsl:if>
             <xsl:text>"</xsl:text>
             <xsl:variable name="argument" select="translate(., '&#13;&#10;', '  ')"/>
@@ -60,7 +61,7 @@
             </xsl:when>
             <xsl:otherwise>
                 <xsl:variable name="objectName"><xsl:choose>
-                    <xsl:when test="type/value = 'Raycaster3D::RaycastFromCameraCenter' or type/value='PickRandomInstance' or type/value='AjoutHasard'"><xsl:value-of select="parameters[2]"/></xsl:when>
+                    <xsl:when test="type/value = 'Raycaster3D::RaycastFromCameraCenter' or type/value='LinkedObjects::PickObjectsLinkedTo' or type/value='PickRandomInstance' or type/value='AjoutHasard'"><xsl:value-of select="parameters[2]"/></xsl:when>
                     <xsl:otherwise><xsl:value-of select="parameters[1]"/></xsl:otherwise>
                 </xsl:choose></xsl:variable>
                 <xsl:variable name="scopeLayout" select="ancestor::layouts[1] | /game/layouts[name=current()/ancestor::externalEvents[1]/associatedLayout]"/>
@@ -78,6 +79,9 @@
                     <xsl:if test="self::actions and $conditionType='Health::Health::SetHealth'">
                         .withBehaviorExpression("Health::Health::SetHealth", GDExtensionGDNodes.getInstance().Health__Health__SetHealthGDNode)
                         .withBehaviorExpression("<xsl:value-of select="concat(parameters[1],'.',parameters[2],'::Health')"/>", GDExtensionGDNodes.getInstance().Health__Health__HealthGDNode)
+                    </xsl:if>
+                    <xsl:if test="type/value='Inventories::AddItem' or type/value='Inventories::RemoveItem'">
+                        .withBehaviorExpression("<xsl:value-of select="type/value"/>", GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type/value,':','_')"/>GDNode)
                     </xsl:if>
                     <xsl:if test="not(self::actions) and ancestor::layouts and /game/eventsFunctionsExtensions[name=substring-before($conditionType,'::')]/eventsBasedBehaviors[name=substring-before(substring-after($conditionType,'::'),'::')]/eventsFunctions[name=substring-after(substring-after($conditionType,'::'),'::') and (functionType='Condition' or functionType='ExpressionAndCondition') and not(.//actions[type/value='Wait'])]">
                         .withBehaviorExpression("<xsl:value-of select="type/value"/>", GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type/value, ':', '_')"/>GDNode)
@@ -106,7 +110,12 @@
                             .withButtonFilter("<xsl:value-of select="type/value"/>", <xsl:value-of select="type/inverted='true'"/>)
                         </xsl:for-each>
                     </xsl:if>
-                    <xsl:if test="type/value='ModVarSceneTxt' and ancestor::events/conditions[type/value='IsCursorOnObject' and parameters[1]=substring-before(current()/parameters[3],'.VariableString(')]">
+                    <xsl:variable name="cursorEvent" select="ancestor::events[conditions[type/value='MouseButtonPressed' or type/value='MouseButtonReleased'] and conditions[(type/value='IsCursorOnObject' or type/value='SourisSurObjet') and not(type/inverted='true')]][1]"/>
+                    <!-- Direct actions already receive the hit index. Restrict only nested event lists. -->
+                    <xsl:if test="$cursorEvent and generate-id($cursorEvent)!=generate-id(..) and not(ancestor::events[type='BuiltinCommonInstructions::ForEach']) and not(ancestor::events/conditions[type/value='PickAllInstances']) and not(key('objectsGroupsByName',string($cursorEvent/conditions[type/value='IsCursorOnObject' or type/value='SourisSurObjet']/parameters[1])))">
+                        .withPointerSelection("<xsl:value-of select="$cursorEvent/conditions[type/value='IsCursorOnObject' or type/value='SourisSurObjet']/parameters[1]"/>")
+                    </xsl:if>
+                    <xsl:if test="type/value='Inventories::HasItem' or type/value='Inventories::RemoveItem' or type/value='ModVarSceneTxt' and ancestor::events/conditions[type/value='IsCursorOnObject' and parameters[1]=substring-before(current()/parameters[3],'.VariableString(')]">
                         .withPointerSource()
                     </xsl:if>
                     <xsl:if test="type/value='CollisionNP'">
@@ -119,6 +128,11 @@
                         <xsl:variable name="pointName" select="translate(substring-before(substring-after(parameters[3], 'globals.'), ')'), '&quot;', '')"/>
                         <xsl:for-each select="($scopeLayout/objects[name=$pointObject]/animations/directions/sprites/points[name=$pointName])[1]">
                             .withPoint(<xsl:value-of select="round(x)"/>, <xsl:value-of select="round(y)"/>)
+                        </xsl:for-each>
+                    </xsl:if>
+                    <xsl:if test="type/value='CollisionPoint'">
+                        <xsl:for-each select="($scopeLayout/objects[name=current()/parameters[1] and type='Sprite']/animations/directions/sprites/originPoint[x and y])[1]">
+                        .withCollisionOrigin(<xsl:value-of select="x"/>,<xsl:value-of select="y"/>)
                         </xsl:for-each>
                     </xsl:if>
                     <xsl:if test="type/value='CollisionPoint' and contains(parameters[2], '.PointX(')">
@@ -138,12 +152,12 @@
                     </xsl:if>
                     <xsl:variable name="physicsPicks" select="../conditions[type/value='VarObjet' or type/value='ObjectVariableAsBoolean' or type/value='IsCursorOnObject'] and ../actions[starts-with(type/value,'Physics2::')]"/>
                     <xsl:variable name="stackPicks" select="ancestor::events/conditions[starts-with(type/value,'ObjectStack::Contains')] or ../conditions[type/value='ThreeDFlip::ThreeDFlip::IsFlipped']"/>
-                    <xsl:if test="$stackPicks or $physicsPicks or (../actions/parameters[contains(.,'Count(')] and ../conditions[type/value='CollisionNP']) or (../actions[type/value='SetAnimationName'] and ../conditions[type/value='IsCursorOnObject'] and ancestor::events/conditions[type/value='MouseButtonPressed']) or (../conditions[type/value='Animation'] and ../conditions[type/value='IsCursorOnObject'] and ancestor::events/conditions[type/value='MouseButtonReleased']) or ancestor::events[conditions[contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|',concat('|',type/value,'|'))] or actions[type/value='PickRandomInstance' or type/value='AjoutHasard']]">
+                    <xsl:if test="(../conditions[(type/value='ObjectTimer' or type/value='VarObjet' or type/value='NumberObjectVariable')] and ../actions[type/value='Delete'] and not(../conditions[type/value='CollisionNP'])) or ../actions[type/value='LinkedObjects::PickObjectsLinkedTo'] or (../conditions[type/value='PickAllInstances'] and ../conditions[type/value='LinkedObjects::PickObjectsLinkedTo']) or $stackPicks or $physicsPicks or (../actions/parameters[contains(.,'Count(')] and ../conditions[type/value='CollisionNP']) or (../actions[type/value='SetAnimationName'] and ../conditions[type/value='IsCursorOnObject'] and ancestor::events/conditions[type/value='MouseButtonPressed']) or (../conditions[type/value='Animation'] and ../conditions[type/value='IsCursorOnObject'] and ancestor::events/conditions[type/value='MouseButtonReleased']) or ancestor::events[conditions[contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|',concat('|',type/value,'|'))] or actions[type/value='PickRandomInstance' or type/value='AjoutHasard']]">
                         <xsl:variable name="inputs" select="preceding-sibling::conditions | preceding-sibling::actions[current()/self::actions] | ../conditions[current()/self::actions] | ../ancestor::events/conditions | ../ancestor::events/actions"/>
-                        <xsl:variable name="pickConditions"><xsl:if test="$stackPicks">|ObjectStack::ContainsAt|ObjectStack::Contains|ButtonStates::ButtonFSM::IsClicked|ThreeDFlip::ThreeDFlip::IsFlipped</xsl:if><xsl:text>|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|PosX|PosY|ObjectVariableAsBoolean|StringObjectVariable|IsCursorOnObject|Animation|CollisionNP|</xsl:text><xsl:if test="$physicsPicks">VarObjet|</xsl:if></xsl:variable>
-                        <xsl:variable name="output" select="(self::conditions and contains($pickConditions,concat('|',type/value,'|'))) or type/value='PickRandomInstance' or type/value='AjoutHasard'"/>
+                        <xsl:variable name="pickConditions"><xsl:if test="../actions[type/value='Delete']">|ObjectTimer|VarObjet|NumberObjectVariable</xsl:if><xsl:if test="../conditions[type/value='PickAllInstances']">|LinkedObjects::PickObjectsLinkedTo</xsl:if><xsl:if test="$stackPicks">|ObjectStack::ContainsAt|ObjectStack::Contains|ButtonStates::ButtonFSM::IsClicked|ThreeDFlip::ThreeDFlip::IsFlipped</xsl:if><xsl:text>|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|PosX|PosY|ObjectVariableAsBoolean|StringObjectVariable|IsCursorOnObject|Animation|CollisionNP|</xsl:text><xsl:if test="$physicsPicks">VarObjet|</xsl:if></xsl:variable>
+                        <xsl:variable name="output" select="(self::conditions and contains($pickConditions,concat('|',type/value,'|'))) or type/value='LinkedObjects::PickObjectsLinkedTo' or type/value='PickRandomInstance' or type/value='AjoutHasard'"/>
                         .withInstanceFilters(<xsl:choose><xsl:when test="$output"><xsl:value-of select="number(substring(generate-id(),2)-65536)"/></xsl:when><xsl:otherwise>-1</xsl:otherwise></xsl:choose>, new int[] {
-                            <xsl:for-each select="$inputs[not($stackPicks) or generate-id(..)=generate-id(current()/..) or (starts-with(type/value,'ObjectStack::Contains') and not(current()/../conditions[type/value='PickAllInstances']))][(self::conditions and contains($pickConditions,concat('|',type/value,'|'))) or type/value='PickRandomInstance' or type/value='AjoutHasard']">
+                            <xsl:for-each select="$inputs[not($stackPicks) or generate-id(..)=generate-id(current()/..) or (starts-with(type/value,'ObjectStack::Contains') and not(current()/../conditions[type/value='PickAllInstances']))][(self::conditions and contains($pickConditions,concat('|',type/value,'|'))) or (self::actions and type/value='LinkedObjects::PickObjectsLinkedTo') or type/value='PickRandomInstance' or type/value='AjoutHasard']">
                                 <xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,
                             </xsl:for-each>
                         })

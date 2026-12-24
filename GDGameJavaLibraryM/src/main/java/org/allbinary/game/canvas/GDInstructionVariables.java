@@ -27,7 +27,11 @@ final class GDInstructionVariables {
             final HashMap<String, Field> names = new HashMap<>();
             for (final Field field : type.getFields()) {
                 if (!Modifier.isStatic(field.getModifiers())) {
-                    names.put(field.getName(), field);
+                    // A generated object variable can shadow a field inherited from GDObject.
+                    final Field previous = names.get(field.getName());
+                    if (previous == null || previous.getDeclaringClass().isAssignableFrom(field.getDeclaringClass())) {
+                        names.put(field.getName(), field);
+                    }
                 }
             }
             this.fields.put(type, names);

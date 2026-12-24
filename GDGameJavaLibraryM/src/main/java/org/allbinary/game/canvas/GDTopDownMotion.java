@@ -1,6 +1,7 @@
 package org.allbinary.game.canvas;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.WeakHashMap;
 import org.allbinary.game.layer.GDGameLayer;
 
@@ -18,7 +19,37 @@ public final class GDTopDownMotion {
 
     private final WeakHashMap<GDGameLayer,Motion> motions = new WeakHashMap<>();
 
-    public void reset() { this.motions.clear(); }
+    private final HashMap<String, int[][]> bounds = new HashMap<>();
+
+    public void reset() {
+        this.motions.clear();
+        this.bounds.clear();
+    }
+
+    public boolean needsBounds() { return this.bounds.isEmpty(); }
+
+    public void registerBounds(final String name, final int animation, final double originX,
+            final double originY, final double[][] polygons) {
+        final ArrayList<int[]> rectangles = new ArrayList<>();
+        for (final double[] points : polygons) {
+            if (points.length < 6) { continue; }
+            double left = points[0];
+            double right = left;
+            double top = points[1];
+            double bottom = top;
+            for (int i = 2; i < points.length; i+=2) {
+                left = Math.min(left, points[i]);
+                right = Math.max(right, points[i]);
+                top = Math.min(top, points[i+1]);
+                bottom = Math.max(bottom, points[i+1]);
+            }
+            if (right > left && bottom > top) {
+                rectangles.add(new int[]{(int)Math.floor(left-originX),(int)Math.floor(top-originY),
+                        (int)Math.ceil(right-originX),(int)Math.ceil(bottom-originY)});
+            }
+        }
+        this.bounds.put(name + "/" + animation,rectangles.toArray(new int[0][]));
+    }
 
     private Motion motion(final GDGameLayer layer) {
         if (!this.motions.containsKey(layer)) { this.motions.put(layer,new Motion()); }
@@ -45,12 +76,39 @@ public final class GDTopDownMotion {
     }
 
     private void pushOut(final GDGameLayer layer, final GDGameLayer obstacle, final Motion body) {
+        final String key = obstacle.gdObject.name + "/" + obstacle.gdObject.animation;
+        if (this.bounds.containsKey(key)) {
+            for (final int[] rectangle : this.bounds.get(key)) {
+                this.separateRectangle(layer,body,obstacle.getXP()+rectangle[0],obstacle.getYP()+rectangle[1],
+                        obstacle.getXP()+rectangle[2],obstacle.getYP()+rectangle[3]);
+            }
+        } else {
+            this.separateRectangle(layer,body,obstacle.getXP(),obstacle.getYP(),
+                    obstacle.getXP()+obstacle.gdObject.width,obstacle.getYP()+obstacle.gdObject.height);
+        }
+    }
+
+    private void separateRectangle(final GDGameLayer layer, final Motion body, final int minX,
+            final int minY, final int maxX, final int maxY) {
         final int x = layer.getXP();
         final int y = layer.getYP();
-        final int left = x + layer.gdObject.width - obstacle.getXP();
-        final int right = obstacle.getXP() + obstacle.gdObject.width - x;
-        final int top = y + layer.gdObject.height - obstacle.getYP();
-        final int bottom = obstacle.getYP() + obstacle.gdObject.height - y;
+        final String key = layer.gdObject.name + "/" + layer.gdObject.animation;
+        final int[][] shapes = this.bounds.get(key);
+        // The moving sprite may have a small, offset collider such as a character's feet.
+        if (shapes != null) {
+            for (final int[] shape : shapes) {
+                this.resolveOverlap(layer, body, layer.getXP()+shape[2]-minX, maxX-layer.getXP()-shape[0],
+                        layer.getYP()+shape[3]-minY, maxY-layer.getYP()-shape[1]);
+            }
+        } else {
+            this.resolveOverlap(layer, body, x+layer.gdObject.width-minX, maxX-x, y+layer.gdObject.height-minY, maxY-y);
+        }
+    }
+
+    private void resolveOverlap(final GDGameLayer layer, final Motion body, final int left, final int right,
+            final int top, final int bottom) {
+        final int x = layer.getXP();
+        final int y = layer.getYP();
         if (left<=0 || right<=0 || top<=0 || bottom<=0) { return; }
         if (Math.min(left,right)<Math.min(top,bottom)) {
             layer.setPosition(x+(left<right ? -left : right),y,layer.getZP());

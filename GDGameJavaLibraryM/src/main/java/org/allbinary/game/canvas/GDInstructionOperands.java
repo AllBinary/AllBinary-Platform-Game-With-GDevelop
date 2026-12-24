@@ -28,6 +28,7 @@ class GDInstructionOperands {
     int[] instanceFilters = GDInstructionOperands.NO_FILTERS;
 
     boolean pointerSource;
+    String pointerSelection = "";
 
     GDGameLayer sourceLayer(final ArrayList<GDGameLayer> candidates) {
         if (this.pointerSource) {
@@ -107,11 +108,21 @@ class GDInstructionOperands {
 
     void collect(final String name, final ArrayList<GDGameLayer> list) throws Exception {
         this.collectScene(name, list);
+        if (!this.pointerSelection.isEmpty() && this.pointerSelection.equals(name)) {
+            for (int n = list.size()-1; n >= 0; n--) {
+                if (!this.state.overPointer(list.get(n),this.util.MouseX(),this.util.MouseY())) { list.remove(n); }
+            }
+        }
         for (final int node : this.instanceFilters) { this.state.picks(node).restrict(list); }
     }
 
     void collectScene(final String name, final ArrayList<GDGameLayer> list) throws Exception {
         list.clear();
+        if (this.state.releasedGroups.containsKey(name)) {
+            final GDGameLayer picked = this.state.releasedGroups.get(name);
+            if (!picked.isDestroyed()) { list.add(picked); }
+            return;
+        }
         this.variables.collect(this.scene, name, list);
         if (list.isEmpty()) { this.variables.collect(this.game, name, list); }
     }

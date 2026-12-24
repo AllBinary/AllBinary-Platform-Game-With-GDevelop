@@ -67,10 +67,21 @@ Created By: Travis Berthelot
                             
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "released", this, this.commonStrings.PROCESS);
 
+                            <xsl:for-each select="../ancestor::events/conditions[type/value='LayerVisible' or type/value='SceneInstancesCount']">
+                            if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()) {
+                                return false;
+                            }
+                            </xsl:for-each>
                             <xsl:for-each select=".." >
                                 <xsl:variable name="cursor" select="conditions[(type/value = 'SourisSurObjet' or type/value = 'IsCursorOnObject') and not(type/inverted = 'true')]"/>
                                 <xsl:variable name="pickedName" select="$cursor[1]/parameters[1]"/>
                                 <xsl:variable name="singleTarget" select="count($cursor) = 1 and not(key('objectsGroupsByName', string($pickedName)))"/>
+                                <xsl:variable name="groupTarget" select="count($cursor)=1 and key('objectsGroupsByName',string($pickedName))"/>
+                                <xsl:if test="$groupTarget">
+                                final GPoint point = motionGestureEvent.getCurrentPoint();
+                                if (!this.globals.instructions.pickGroupAt(this.globals,this.gameGlobals,"<xsl:value-of select="$pickedName"/>",point.getX(),point.getY())) { return false; }
+                                try {
+                                </xsl:if>
                                 <xsl:if test="$singleTarget">
                                 final GPoint point = motionGestureEvent.getCurrentPoint();
                                 final int hitIndex = this.globals.instructions.pickAt(
@@ -114,6 +125,11 @@ Created By: Travis Berthelot
                             <xsl:if test="contains(disabled, 'true')" >//disabled - </xsl:if>this.globals.<xsl:value-of select="target" />GDNode.processMotion(motionGestureEvent, lastMotionGestureInput);
                                     </xsl:if>
                                 </xsl:for-each>
+                                <xsl:if test="$groupTarget">
+                                } finally {
+                                    this.globals.instructions.endGroupPick("<xsl:value-of select="$pickedName"/>");
+                                }
+                                </xsl:if>
 
                             </xsl:for-each>                            
                             

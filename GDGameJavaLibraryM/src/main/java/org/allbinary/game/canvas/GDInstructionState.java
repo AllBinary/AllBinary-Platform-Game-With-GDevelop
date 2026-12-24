@@ -14,6 +14,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import javax.microedition.lcdui.Canvas;
 import org.allbinary.game.configuration.persistance.JSONPersistance;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layout.GDObject;
 import org.allbinary.game.layer.GDWorldImage;
 import org.allbinary.game.layer.GDButtonEffect;
 import org.allbinary.game.layout.GDNode;
@@ -474,18 +475,22 @@ public final class GDInstructionState {
     int pointerDeltaY;
     public double timeScale = 1;
     private volatile long sceneMillis;
-    private final WeakHashMap<GDGameLayer, HashMap<String, Long>> objectTimers = new WeakHashMap<>();
+    private final WeakHashMap<GDObject, HashMap<String, Long>> objectTimers = new WeakHashMap<>();
 
     void resetObjectTimer(final GDGameLayer layer, final String name) {
-        if (!this.objectTimers.containsKey(layer)) { this.objectTimers.put(layer, new HashMap<String, Long>()); }
-        this.objectTimers.get(layer).put(name, this.sceneMillis);
+        if (!this.objectTimers.containsKey(layer.gdObject)) { this.objectTimers.put(layer.gdObject, new HashMap<String, Long>()); }
+        this.objectTimers.get(layer.gdObject).put(name, this.sceneMillis);
+    }
+
+    void removeObjectTimer(final GDGameLayer layer, final String name) {
+        if (this.objectTimers.containsKey(layer.gdObject)) { this.objectTimers.get(layer.gdObject).remove(name); }
     }
 
     double objectSeconds(final GDGameLayer layer, final String name) {
-        if (!this.objectTimers.containsKey(layer) || !this.objectTimers.get(layer).containsKey(name)) {
+        if (!this.objectTimers.containsKey(layer.gdObject) || !this.objectTimers.get(layer.gdObject).containsKey(name)) {
             this.resetObjectTimer(layer, name);
         }
-        return (this.sceneMillis - this.objectTimers.get(layer).get(name)) * 0.001;
+        return (this.sceneMillis - this.objectTimers.get(layer.gdObject).get(name)) * 0.001;
     }
     final GDPositionTweens tweens = new GDPositionTweens();
 
@@ -739,6 +744,7 @@ public final class GDInstructionState {
         this.paths.clear();
         this.spritePoints.clear();
         this.reflections.clear();
+        this.releasedGroups.clear();
         this.stacks.clear();
         this.flipNames.clear();
         this.flashes.clear();
@@ -881,6 +887,33 @@ public final class GDInstructionState {
     }
 
     /** Return one foreground instance, preferring the most recent on equal Z. */
+    final HashMap<String,GDGameLayer> releasedGroups = new HashMap<>();
+
+    public boolean pickGroupAt(final GDSceneGlobals scene, final GDGlobals game, final String group, final int x, final int y) throws Exception {
+        final ArrayList<GDGameLayer> objects = new ArrayList<>();
+        this.variables.collect(scene,group,objects);
+        if (objects.isEmpty()) { this.variables.collect(game,group,objects); }
+        final RectangleCollisionUtil rectangles = RectangleCollisionUtil.getInstance();
+        for (int index = objects.size()-1; index >= 0; index--) {
+            final GDGameLayer object = objects.get(index);
+            if (!object.isDestroyed() && this.layerVisible(object.gdObject.gdLayerName)
+                    && rectangles.isInside(object.getXP(),object.getYP(),object.getX2(),object.getY2(),x,y)
+                    && (!this.releasedGroups.containsKey(group) || this.releasedGroups.get(group).getZP() < object.getZP())) {
+                this.releasedGroups.put(group,object);
+            }
+        }
+        return this.releasedGroups.containsKey(group);
+    }
+
+    public void endGroupPick(final String group) { this.releasedGroups.remove(group); }
+
+    public boolean deleteGroupPick(final String group) throws Exception {
+        if (!this.releasedGroups.containsKey(group)) { return false; }
+        final GDGameLayer picked = this.releasedGroups.get(group);
+        if (!picked.isDestroyed()) { picked.setDestroyed(true); }
+        return true;
+    }
+
     public int pickAt(final BasicArrayList layers, final int x, final int y) throws Exception {
         final RectangleCollisionUtil rectangles = RectangleCollisionUtil.getInstance();
         int selected = -1;

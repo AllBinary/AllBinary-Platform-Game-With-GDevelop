@@ -169,6 +169,10 @@ Created By: Travis Berthelot
             <xsl:when test="$numeric = 'yes'">
                 <xsl:text>&#10;</xsl:text><xsl:value-of select="$extensionName"/>__<xsl:value-of select="name"/>GDNode =
                     new GDExtensionExpression(-<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>, this.gameGlobals, this, new String[] {""<xsl:for-each select="parameters">, "<xsl:value-of select="name"/>"</xsl:for-each><xsl:if test="functionType = 'ActionWithOperator'">, "Value"</xsl:if>}) {
+                        <xsl:if test="functionType='ActionWithOperator' and string-length(getterName)>0 and parent::eventsFunctionsExtensions">
+                        @Override
+                        protected String operatorGetter() { return "<xsl:value-of select="$extensionName"/>__<xsl:value-of select="getterName"/>GDNode"; }
+                        </xsl:if>
                         @Override
                         protected void evaluate(final Frame frame) throws Exception {
                             <xsl:if test="parent::eventsFunctionsExtensions">

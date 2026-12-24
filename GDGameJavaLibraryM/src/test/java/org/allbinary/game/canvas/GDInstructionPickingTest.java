@@ -152,6 +152,34 @@ public final class GDInstructionPickingTest extends TestCase {
         }
     }
 
+    public void testCustomRoomMaskKeepsInteriorAndDoorOpen() throws Exception {
+        final GDGameLayer player = this.layer(110);
+        final GDGameLayer room = this.layer(100);
+        room.gdObject.updateSize(160,100);
+        player.gdObject = new GDObject(10,10,"Player","Sprite");
+        final GDTopDownMotion motion = this.scene.instructions.topDown;
+        motion.registerBounds("Target",0,80,50,new double[][]{
+            {0,0,10,0,10,100,0,100},
+            {150,0,160,0,160,100,150,100}
+        });
+        motion.separate(player,room);
+        assertEquals(110,player.getXP());
+        player.setPosition(165,0,0);
+        motion.separate(player,room);
+        assertEquals(160,player.getXP());
+        motion.registerBounds("Player",0,5,5,new double[][]{{3,5,7,5,7,10,3,10}});
+        player.setPosition(165,0,0);
+        motion.separate(player,room);
+        assertEquals(165,player.getXP());
+        player.setPosition(169,0,0);
+        motion.separate(player,room);
+        assertEquals(168,player.getXP());
+        motion.registerBounds("Target",0,80,50,new double[][]{{0,0,0,0,0,0,0,0}});
+        player.setPosition(165,0,0);
+        motion.separate(player,room);
+        assertEquals(165,player.getXP());
+    }
+
     public void testTopDownControlsAndSeparation() throws Exception {
         final GDGameLayer player = this.layer(0);
         final GDGameLayer obstacle = this.layer(12);
@@ -168,6 +196,59 @@ public final class GDInstructionPickingTest extends TestCase {
         assertTrue(motion.moving(player));
         motion.step(player,this.scene.instructions,50,false,true,100,2000,2000,false,0,0,0);
         assertFalse(motion.moving(player));
+    }
+
+    public void testDeleteOnlyObjectsPickedByHealth() throws Exception {
+        final GDGameLayer alive = this.layer(5);
+        final GDGameLayer defeated = this.layer(30);
+        final GDInstructionState state = this.scene.instructions;
+        state.variables.set(alive.gdObject,"Health",3);
+        state.variables.set(defeated.gdObject,"Health",0);
+        final GDInstruction dead = this.node("VarObjet",false,"Target","Health","<=","0")
+                .withInstanceFilters(19,new int[0]);
+        final GDInstruction remove = this.node("Delete",false,"Target","")
+                .withInstanceFilters(-1,new int[]{19});
+        assertTrue(dead.execute());
+        assertTrue(remove.execute());
+        assertFalse(alive.isDestroyed());
+        assertTrue(defeated.isDestroyed());
+        assertFalse(dead.execute());
+        assertEquals(1,this.scene.TargetGDGameLayerList.size());
+    }
+
+    public void testFinishedTweenOnlyMatchesAfterCompletion() throws Exception {
+        final GDGameLayer actor = this.layer(0);
+        final GDPositionTweens tweens = this.scene.instructions.tweens;
+        final GDInstruction finished = this.node("Tween::HasFinished",false,"Target","Tween","walk");
+        assertFalse(finished.execute());
+        tweens.start(actor,"walk",true,100,"linear",0,500,false);
+        tweens.update(499);
+        assertFalse(finished.execute());
+        tweens.update(500);
+        assertTrue(finished.execute());
+        tweens.start(actor,"walk",true,0,"linear",500,500,false);
+        assertFalse(finished.execute());
+    }
+
+    public void testRecycledLayerStartsWithFreshMotionAndTimers() throws Exception {
+        final GDGameLayer reused = this.layer(0);
+        final GDInstructionState state = this.scene.instructions;
+        state.eventForces.add(reused,180,200);
+        state.resetObjectTimer(reused,"attack");
+        state.tweens.start(reused,"slide",true,50,"linear",0,500,false);
+        state.tweens.start(reused,"previous",true,0,"linear",0,0,false);
+        assertTrue(state.tweens.finished(reused,"previous"));
+        state.beginFrame(200);
+        reused.gdObject = new GDObject(10,10,"Target","Sprite");
+        assertEquals(0.0,state.eventForces.speed(reused),0.001);
+        assertEquals(0.0,state.objectSeconds(reused,"attack"),0.001);
+        assertFalse(state.tweens.playing(reused,"slide"));
+        assertFalse(state.tweens.finished(reused,"previous"));
+        state.tweens.update(500);
+        assertFalse(state.tweens.finished(reused,"slide"));
+        state.eventForces.add(reused,0,200);
+        state.eventForces.step(this.scene.TargetGDGameLayerList,100);
+        assertEquals(20,reused.getXP());
     }
 
     public void testGameTimeForceStepAndReset() throws Exception {
@@ -433,6 +514,90 @@ public final class GDInstructionPickingTest extends TestCase {
         assertTrue(selected.executeIndex(1));
         this.scene.instructions.finishFrame();
         assertFalse(this.scene.instructions.hasPointerInput());
+    }
+
+    public static class BaseField {
+        public final String name = "item_apple";
+    }
+
+    public static final class ItemField extends BaseField {
+        public String name = "apple";
+    }
+
+    public void testVariableLookupUsesMostSpecificField() throws Exception {
+        final ItemField apple = new ItemField();
+        final GDInstructionVariables variables = this.scene.instructions.variables;
+        assertEquals("apple",variables.get(apple,"name"));
+        variables.set(apple,"name","banana");
+        assertEquals("banana",apple.name);
+        final BaseField base = apple;
+        assertEquals("item_apple",base.name);
+    }
+
+    public void testReleaseSelectionIsScopedToOneTarget() throws Exception {
+        final GDGameLayer first = this.layer(10);
+        final GDGameLayer second = this.layer(50);
+        final GDInstructionState state = this.scene.instructions;
+        assertFalse(state.pickGroupAt(this.scene,this.game,"Target",35,5));
+        assertTrue(state.pickGroupAt(this.scene,this.game,"Target",55,5));
+        try {
+            assertTrue(state.deleteGroupPick("Target"));
+            assertFalse(first.isDestroyed());
+            assertTrue(second.isDestroyed());
+        } finally {
+            state.endGroupPick("Target");
+        }
+        assertFalse(state.deleteGroupPick("Target"));
+        assertEquals(1,this.scene.TargetGDGameLayerList.size());
+    }
+
+    public void testPointCollisionUsesSpriteOrigin() throws Exception {
+        this.layer(50);
+        final GDInstruction point = this.node("CollisionPoint",false,"Target","47","2");
+        assertFalse(point.execute());
+        assertTrue(point.withCollisionOrigin(5,5).execute());
+        assertFalse(this.node("CollisionPoint",false,"Target","57","2").withCollisionOrigin(5,5).execute());
+    }
+
+    public void testLinkedPickUsesTheSourceInstance() throws Exception {
+        final GDGameLayer first = this.layer(10);
+        final GDGameLayer second = this.layer(30);
+        final GDGameLayer a = this.layer(60);
+        final GDGameLayer b = this.layer(90);
+        final BasicArrayList sources = new BasicArrayListD();
+        sources.add(first);
+        sources.add(second);
+        final BasicArrayList labels = new BasicArrayListD();
+        labels.add(a);
+        labels.add(b);
+        final GDInstructionState state = this.scene.instructions;
+        state.variables.set(this.scene,"SlotGDGameLayerList",sources);
+        state.variables.set(this.scene,"LabelGDGameLayerList",labels);
+        a.linkedGDGameLayerList.add(first);
+        b.linkedGDGameLayerList.add(second);
+        final GDGameLayer[] picked = new GDGameLayer[3];
+        picked[2] = second;
+        final GDInstruction find = this.node("LinkedObjects::PickObjectsLinkedTo",false,"","Label","Slot")
+                .withInstanceFilters(29,new int[0]);
+        assertTrue(find.executePicked(picked));
+        assertSame(b,picked[1]);
+        assertEquals(1,state.selectedLayers(this.scene,"Label",29).length);
+    }
+
+    public void testRemoveAllLinksClearsOnlyPartners() throws Exception {
+        final GDGameLayer owner = this.layer(0);
+        final GDGameLayer partner = this.layer(20);
+        final GDGameLayer other = this.layer(40);
+        final BasicArrayList owners = new BasicArrayListD();
+        owners.add(owner);
+        this.scene.instructions.variables.set(this.scene,"CursorGDGameLayerList",owners);
+        owner.linkedGDGameLayerList.add(partner);
+        partner.linkedGDGameLayerList.add(owner);
+        partner.linkedGDGameLayerList.add(other);
+        assertTrue(this.node("LinkedObjects::RemoveAllLinksOf",false,"","Cursor").execute());
+        assertEquals(0,owner.linkedGDGameLayerList.size());
+        assertEquals(1,partner.linkedGDGameLayerList.size());
+        assertSame(other,partner.linkedGDGameLayerList.get(0));
     }
 
     public void testReleaseHitsOnlyOneInstance() throws Exception {

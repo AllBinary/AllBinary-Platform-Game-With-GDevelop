@@ -1,7 +1,10 @@
 package org.allbinary.game.canvas;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.WeakHashMap;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layout.GDObject;
 
 /** Updates position relative to the layer's current position, including camera scrolling. */
 final class GDPositionTweens {
@@ -9,6 +12,7 @@ final class GDPositionTweens {
 
     private static final class Transition {
         final GDGameLayer layer;
+        final GDObject owner;
         final String name;
         final boolean horizontal;
         double distance;
@@ -29,6 +33,7 @@ final class GDPositionTweens {
         Transition(final GDGameLayer layer, final String name, final boolean horizontal, final double target,
                 final String easing, final long start, final long duration, final boolean destroy) {
             this.layer = layer;
+            this.owner = layer.gdObject;
             this.name = name;
             this.horizontal = horizontal;
             this.distance = target - (horizontal ? layer.getXP() : layer.getYP());
@@ -39,7 +44,7 @@ final class GDPositionTweens {
         }
 
         boolean update(final long now) throws Exception {
-            if (this.layer.isDestroyed()) { return true; }
+            if (this.layer.gdObject != this.owner || this.layer.isDestroyed()) { return true; }
             final double t = this.duration <= 0 ? 1.0 : Math.max(0, Math.min(1, (now - this.start) / (double)this.duration));
             final double progress;
             if ("easeOutSine".equals(this.easing)) {
@@ -84,11 +89,29 @@ final class GDPositionTweens {
         }
     }
 
-    void clear() { this.active.clear(); }
+    private final WeakHashMap<GDObject, HashSet<String>> completed = new WeakHashMap<>();
+
+    void clear() {
+        this.active.clear();
+        this.completed.clear();
+    }
+
+    boolean finished(final GDGameLayer layer, final String name) {
+        return this.completed.containsKey(layer.gdObject) && this.completed.get(layer.gdObject).contains(name);
+    }
+
+    private void complete(final Transition transition) throws Exception {
+        if (transition.layer.gdObject != transition.owner || transition.layer.isDestroyed()) {
+            this.completed.remove(transition.owner);
+            return;
+        }
+        if (!this.completed.containsKey(transition.layer.gdObject)) { this.completed.put(transition.layer.gdObject,new HashSet<>()); }
+        this.completed.get(transition.layer.gdObject).add(transition.name);
+    }
 
     boolean playing(final GDGameLayer layer, final String name) {
         for (final Transition item : this.active) {
-            if (item.layer == layer && item.name.equals(name)) { return true; }
+            if (item.layer == layer && item.owner == layer.gdObject && item.name.equals(name)) { return true; }
         }
         return false;
     }
@@ -137,12 +160,18 @@ final class GDPositionTweens {
             final Transition item = this.active.get(index);
             if (item.layer == next.layer && item.name.equals(next.name)) { this.active.remove(index); }
         }
-        if (!next.update(next.start)) { this.active.add(next); }
+        if (this.completed.containsKey(next.layer.gdObject)) { this.completed.get(next.layer.gdObject).remove(next.name); }
+        if (next.update(next.start)) { this.complete(next); }
+        else { this.active.add(next); }
     }
 
     void update(final long now) throws Exception {
         for (int index = this.active.size() - 1; index >= 0; index--) {
-            if (this.active.get(index).update(now)) { this.active.remove(index); }
+            final Transition transition = this.active.get(index);
+            if (transition.update(now)) {
+                this.active.remove(index);
+                this.complete(transition);
+            }
         }
     }
 }

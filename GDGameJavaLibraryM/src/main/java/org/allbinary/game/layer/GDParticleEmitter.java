@@ -14,6 +14,8 @@ public final class GDParticleEmitter {
         double vy;
         double age;
         double life;
+        double spin;
+        double bearing;
     }
 
     private final Particle[] particles;
@@ -80,6 +82,16 @@ public final class GDParticleEmitter {
         this.remaining = tank;
     }
 
+    private boolean disk;
+    private double minSpin;
+    private double spinRange;
+
+    public void configureRendering(final boolean disk, final double minSpin, final double maxSpin) {
+        this.disk = disk;
+        this.minSpin = Math.toRadians(minSpin);
+        this.spinRange = Math.toRadians(maxSpin-minSpin);
+    }
+
     public int size() { return this.count; }
 
     private void emit() {
@@ -94,6 +106,8 @@ public final class GDParticleEmitter {
         particle.vx = speed * Math.cos(direction);
         particle.vy = speed * Math.sin(direction);
         particle.age = 0;
+        particle.spin = this.minSpin + this.spinRange*this.random.nextDouble();
+        particle.bearing = direction;
         particle.life = Math.max(0.001, this.lifetime + this.lifeRange * this.random.nextDouble());
         if (this.remaining > 0) { this.remaining--; }
     }
@@ -173,13 +187,39 @@ public final class GDParticleEmitter {
             final int h = Math.max(1,(int)Math.round(this.height*scale));
             final int cx = (int)Math.round(p.x)-left;
             final int cy = (int)Math.round(p.y)-top;
-            if (this.line) {
-                final double speed = Math.max(0.001,Math.sqrt(p.vx*p.vx+p.vy*p.vy));
-                for (int j = 0; j < h; j++) {
-                    for (int k = -w/2; k < w-w/2; k++) {
-                        final int px = cx - (int)Math.round((p.vx*j+p.vy*k)/speed);
-                        final int py = cy - (int)Math.round((p.vy*j-p.vx*k)/speed);
+            if (this.disk) {
+                for (int dy = Math.max(-w,-cy); dy <= Math.min(w,rows-1-cy); dy++) {
+                    final int extent = (int)Math.sqrt((double)w*w-(double)dy*dy);
+                    for (int dx = Math.max(-extent,-cx); dx <= Math.min(extent,stride-1-cx); dx++) {
+                        this.blend((cy+dy)*stride+cx+dx,alpha,red,green,blue);
+                    }
+                }
+            } else if (this.line) {
+                final double direction = p.spin == 0 && (p.vx != 0 || p.vy != 0)
+                        ? Math.atan2(p.vy,p.vx) : p.bearing + p.age*p.spin;
+                final double cos = Math.cos(direction);
+                final double sin = Math.sin(direction);
+                for (int j = -w/2; j < w-w/2; j++) {
+                    for (int k = -h/2; k < h-h/2; k++) {
+                        final int px = cx + (int)Math.round(cos*j-sin*k);
+                        final int py = cy + (int)Math.round(sin*j+cos*k);
                         if (px>=0 && py>=0 && px<stride && py<rows) { this.blend(py*stride+px,alpha,red,green,blue); }
+                    }
+                }
+            } else if (p.spin != 0) {
+                final double cos = Math.cos(p.age*p.spin);
+                final double sin = Math.sin(p.age*p.spin);
+                final int radius = (int)Math.ceil(Math.hypot(w,h)/2);
+                for (int py = Math.max(0,cy-radius); py < Math.min(rows,cy+radius); py++) {
+                    for (int px = Math.max(0,cx-radius); px < Math.min(stride,cx+radius); px++) {
+                        final double dx = px-cx+0.5;
+                        final double dy = py-cy+0.5;
+                        final int sx = (int)Math.floor((0.5+(dx*cos+dy*sin)/w)*this.textureWidth);
+                        final int sy = (int)Math.floor((0.5+(dy*cos-dx*sin)/h)*this.textureHeight);
+                        if (sx < 0 || sy < 0 || sx >= this.textureWidth || sy >= this.textureHeight) { continue; }
+                        final int sample = this.texture[sy*this.textureWidth+sx];
+                        this.blend(py*stride+px,alpha*(sample>>>24)/255,red*((sample>>>16)&255)/255,
+                                green*((sample>>>8)&255)/255,blue*(sample&255)/255);
                     }
                 }
             } else {

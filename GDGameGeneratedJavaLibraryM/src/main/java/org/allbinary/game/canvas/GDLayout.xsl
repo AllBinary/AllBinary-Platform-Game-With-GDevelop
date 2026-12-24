@@ -366,6 +366,20 @@ Created By: Travis Berthelot
                         this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta = this.globals.instructions.beginFrame(
                                 this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
 
+                        <xsl:variable name="barrierNames" select=".//actions[type/value='SeparateFromObjects']/parameters[position()=1 or position()=2]"/>
+                        <xsl:variable name="barrierSprites" select="(objects | /game/objects)[name=$barrierNames]/animations/directions[1]/sprites[1][hasCustomCollisionMask='true' and customCollisionMask/array]"/>
+                        <xsl:if test="$barrierSprites">
+                        if (this.globals.instructions.topDown.needsBounds()) {
+                            <xsl:for-each select="$barrierSprites">
+                            this.globals.instructions.topDown.registerBounds("<xsl:value-of select="ancestor::objects[1]/name"/>", <xsl:value-of select="count(ancestor::animations[1]/preceding-sibling::animations)"/>,
+                                <xsl:choose><xsl:when test="originPoint/x"><xsl:value-of select="originPoint/x"/>, <xsl:value-of select="originPoint/y"/></xsl:when><xsl:otherwise>0, 0</xsl:otherwise></xsl:choose>, new double[][]{
+                                <xsl:for-each select="customCollisionMask">
+                                    {<xsl:for-each select="array"><xsl:value-of select="x"/>, <xsl:value-of select="y"/>, </xsl:for-each>},
+                                </xsl:for-each>
+                            });
+                            </xsl:for-each>
+                        }
+                        </xsl:if>
                         <xsl:if test="objects/animations/directions/sprites/points or /game/objects/animations/directions/sprites/points">
                         if (this.globals.instructions.needsSpritePoints()) {
                             <xsl:for-each select="/game/objects/animations/directions[1]/sprites[1]/points[x and y] | objects/animations/directions[1]/sprites[1]/points[x and y]">
@@ -572,6 +586,9 @@ Created By: Travis Berthelot
                                        <xsl:choose><xsl:when test="string-length(additive) &gt; 0"><xsl:value-of select="additive"/></xsl:when><xsl:otherwise>false</xsl:otherwise></xsl:choose>, <xsl:value-of select="rendererType='Line'"/>,
                                        <xsl:choose><xsl:when test="string-length(rendererParam1) &gt; 0"><xsl:value-of select="rendererParam1"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(rendererParam2) &gt; 0"><xsl:value-of select="rendererParam2"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(particleSize1) &gt; 0"><xsl:value-of select="particleSize1"/></xsl:when><xsl:otherwise>100</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(particleSize2) &gt; 0"><xsl:value-of select="particleSize2"/></xsl:when><xsl:otherwise>100</xsl:otherwise></xsl:choose>,
                                        "<xsl:value-of select="textureParticleName"/>")};
+                                   gameLayer.emitters[0].configureRendering(<xsl:value-of select="rendererType='Point'"/>,
+                                       <xsl:choose><xsl:when test="particleAngle1"><xsl:value-of select="particleAngle1"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                                       <xsl:choose><xsl:when test="particleAngle2"><xsl:value-of select="particleAngle2"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>);
                                }
                                if (gameLayer.emitters[0].step(layerDelta)) {
                                    gameLayer.setDestroyed(true);

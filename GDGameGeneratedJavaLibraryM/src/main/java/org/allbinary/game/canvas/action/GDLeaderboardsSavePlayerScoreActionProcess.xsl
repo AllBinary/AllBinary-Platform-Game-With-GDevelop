@@ -175,6 +175,10 @@ Created By: Travis Berthelot
 
     <xsl:template name="submitOrFetchScore">
         <xsl:param name="layoutIndex"/>
+        if ("true".equals(System.getProperty("allbinary.test.blockExternalLaunch"))) {
+            this.logUtil.putF("Blocked leaderboard access", this, this.commonStrings.PROCESS);
+            return true;
+        }
         final long score = (long) (<xsl:choose><xsl:when test="ancestor::layouts[1]/variables/name=parameters[3]">this.globals.</xsl:when><xsl:when test="/game/variables/name=parameters[3]">this.gameGlobals.</xsl:when></xsl:choose><xsl:value-of select="parameters[3]" />);
         final AbeClientInformationInterface client = this.abeClientInformation;
         final String actionLabel = this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
