@@ -384,6 +384,16 @@ Created By: Travis Berthelot
                                     ($typeValue='ModVarObjet' and ancestor::layouts/objectsGroups/name=parameters[1] and ../actions[starts-with(type/value,'Physics2::')])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
+                    <xsl:when test="($typeValue='LinkedObjects::LinkObjects' and ../actions[type/value='Create'][2]) or
+                                    ($typeValue='PathfindingBehavior::SetDestination' and ../conditions[type/value='ObjectTimer']) or
+                                    ($typeValue='Delete' and ../conditions[type/value='BuiltinCommonInstructions::Or' and descendant::subInstructions[type/value='MouseButtonReleased'] and descendant::subInstructions[type/value='LinkedObjects::PickObjectsLinkedTo' and parameters[2]=current()/parameters[1]]]) or
+                                    $typeValue='PutAroundPosition' or ($typeValue='ModVarScene' and parameters[2]='=' and contains(parameters[3],'Count('))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="contains('|Sticker::Sticker::Stick|SwipeGesture::EnableSwipeDetection|SwipeGesture::SetLayer|SwipeGesture::DrawSwipe|SetObjectVariableAsBoolean|',concat('|',$typeValue,'|')) or
+                        (($typeValue='Rotate' or $typeValue='TextObject::String') and parameters[contains(.,'SwipeGesture::')])">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="contains('|Physics2::SetFixedRotation|Physics2::AddDistanceJoint|Physics2::AddRevoluteJointBetweenTwoBodies|Physics2::AddPrismaticJoint|Physics2::AddPulleyJoint|Physics2::AddGearJoint|Physics2::AddWheelJoint|Physics2::AddWeldJoint|Physics2::AddRopeJoint|Physics2::AddFrictionJoint|Physics2::AddMotorJoint|Physics2::RevoluteJointMotorSpeed|Physics2::EnableRevoluteJointLimits|Physics2::WheelJointMaxMotorTorque|Physics2::WheelJointMotorSpeed|Physics2::AddMouseJoint|Physics2::MouseJointTarget|Physics2::Remove joint|Physics2::AddRevoluteJoint|Physics2::SetDynamic|Physics2::ApplyForceTowardPosition|Physics2::SetStatic|Physics2::LinearVelocityX|Physics2::LinearVelocityY|Physics2::LinearVelocityAngle|Physics2::LinearDamping|Physics2::ApplyPolarImpulse|Physics2::ApplyPolarForce|Physics2::ApplyForce|Physics2::ApplyTorque|Physics2::TimeScale|Physics2::Gravity|', concat('|',$typeValue,'|')) or
                                     ($typeValue='ModVarScene' and ../actions[starts-with(type/value,'Physics2::')])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
@@ -478,6 +488,17 @@ Created By: Travis Berthelot
                     <xsl:when test="(($typeValue = 'ChangeAnimation' or $typeValue = 'ModVarScene') and ../conditions[type/value='Animation'] and ../conditions[type/value='IsCursorOnObject'] and ancestor::events/conditions[type/value='MouseButtonReleased'])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
+                    <xsl:when test="$typeValue='Health::Health::Hit' and ancestor::layouts and /game/eventsFunctionsExtensions[name='Health']/eventsBasedBehaviors[name='Health']/eventsFunctions[name='Hit']">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="ancestor::layouts/objects/behaviors[type='MarchingSquares::MarchingSquaresBehavior'] and
+                            (type/value='SpriteMasking::MaskWithShapePainter' or parameters[1]=ancestor::layouts/events//actions[type/value='SpriteMasking::MaskWithShapePainter']/parameters[3] or
+                             parameters[1]=ancestor::layouts/events//actions[type/value='MarchingSquares::MarchingSquaresBehavior::ClearField']/parameters[1]) and
+                            ($typeValue='SpriteMasking::MaskWithShapePainter' or $typeValue='MarchingSquares::MarchingSquaresBehavior::ClearField' or $typeValue='MarchingSquares::MarchingSquaresBehavior::AddLine' or
+                             $typeValue='MarchingSquares::MarchingSquaresBehavior::AddDisk' or $typeValue='MarchingSquares::MarchingSquaresBehavior::MaskDisk' or
+                             $typeValue='MarchingSquares::MarchingSquaresBehavior::DrawField' or $typeValue='MarchingSquares::MarchingSquaresBehavior::UpdateHitboxes')">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="($typeValue='ActivateBehavior' and parameters[2]='Anchor') or starts-with($typeValue,'TopDownMovementBehavior::Simulate') or $typeValue='ObjectStack::ObjectStack::AddOnTop' or $typeValue='ObjectStack::ObjectStack::Remove' or $typeValue='ObjectStack::ObjectStack::Clear' or
                                     $typeValue='ThreeDFlip::ThreeDFlip::FlipToSecond' or (($typeValue='LinkedObjects::LinkObjects' or $typeValue='SetStringObjectVariable' or $typeValue='AnimatableCapability::AnimatableBehavior::SetName') and ancestor::events/conditions[type/value='IsCursorOnObject']) or (($typeValue='LinkedObjects::LinkObjects' or $typeValue='Opacity') and ../conditions[type/value='Raycast' or type/value='RaycastToPosition']) or
                                     ($typeValue='SetXY' and ../conditions[type/value='LinkedObjects::PickObjectsLinkedTo']) or
@@ -524,7 +545,7 @@ Created By: Travis Berthelot
                                 $typeValue = 'SetCenter' or $typeValue = 'SetCenterX' or $typeValue = 'SetCenterY' or
                                 $typeValue = 'Tween::TweenBehavior::AddObjectOpacityTween2' or
                                 $typeValue = 'Tween::TweenBehavior::AddObjectPositionTween2' or
-                                $typeValue = 'Tween::AddObjectOpacityTween' or ($typeValue='ScoreCounter::ScoreCounter::SetScore' and ancestor::layouts/objects[scoreAtlas]/name=parameters[1]) or $typeValue = 'Tween::AddObjectScaleTween' or $typeValue = 'Tween::AddObjectAngleTween' or $typeValue = 'Tween::AddObjectPositionTween' or $typeValue = 'Tween::AddObjectPositionXTween' or $typeValue = 'Tween::AddObjectPositionYTween' or
+                                $typeValue = 'Tween::AddObjectOpacityTween' or ($typeValue='ResourceBar::ResourceBar::SetValue' and ancestor::layouts/objects/barMaximum) or ($typeValue='ScoreCounter::ScoreCounter::SetScore' and ancestor::layouts/objects[scoreAtlas]/name=parameters[1]) or $typeValue = 'Tween::AddObjectScaleTween' or $typeValue = 'Tween::AddObjectAngleTween' or $typeValue = 'Tween::AddObjectPositionTween' or $typeValue = 'Tween::AddObjectPositionXTween' or $typeValue = 'Tween::AddObjectPositionYTween' or
                                 $typeValue = 'FlippableCapability::FlippableBehavior::FlipX' or
                                 ($typeValue = 'ActivateBehavior' and parameters[2]='PlatformerObject') or
                                 $typeValue = 'PlatformBehavior::SimulateLeftKey' or $typeValue = 'PlatformBehavior::SimulateRightKey' or
@@ -1340,7 +1361,7 @@ Created By: Travis Berthelot
                 </xsl:when>
   
                 <xsl:when test="$typeValue = 'ObjectVariableRemoveAt'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                 </xsl:when>
 
                 <xsl:when test="$typeValue = 'HideLayer'" >

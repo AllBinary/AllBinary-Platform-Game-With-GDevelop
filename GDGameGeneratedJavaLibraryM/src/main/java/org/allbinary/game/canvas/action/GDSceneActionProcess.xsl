@@ -65,6 +65,9 @@ Created By: Travis Berthelot
                                         <xsl:when test="ancestor::layouts and (parameters[2]='this.gdUtil.CurrentSceneName()' or parameters[2]='CurrentSceneName()')">
                                             abCanvas.getCustomCommandListener().commandAction(GDGameCommandFactory.getInstance().<xsl:call-template name="upper-case"><xsl:with-param name="text" select="translate(ancestor::layouts[1]/name, ' ', '_')"/></xsl:call-template>_GD_LAYOUT, ProgressCanvasFactory.getInstance());
                                         </xsl:when>
+                                        <xsl:when test="starts-with(parameters[2],'&quot;') and not(/game/layouts/name=translate(current()/parameters[2],'&quot;',''))">
+                                            this.logUtil.putF("Unresolved scene " + <xsl:value-of select="parameters[2]"/>, this, this.commonStrings.PROCESS);
+                                        </xsl:when>
                                         <xsl:when test="starts-with(parameters[2], 'this.gdUtil.GlobalVariableString(')">
                                             final String targetLayout = <xsl:value-of select="parameters[2]"/>;
                                             <xsl:for-each select="/game/layouts">

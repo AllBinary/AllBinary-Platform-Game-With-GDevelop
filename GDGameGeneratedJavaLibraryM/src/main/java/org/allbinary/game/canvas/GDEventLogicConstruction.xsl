@@ -2051,7 +2051,7 @@ Created By: Travis Berthelot
                     </xsl:for-each>
                 </xsl:if>
             </xsl:variable>
-                <xsl:if test="contains($hasChildNode, 'found')" ><xsl:value-of select="parameters[2]" /></xsl:if>
+                <xsl:if test="contains($hasChildNode, 'found') and not(type/inverted='true')" ><xsl:value-of select="parameters[2]" /></xsl:if>
             </xsl:if>
             </xsl:for-each>
 

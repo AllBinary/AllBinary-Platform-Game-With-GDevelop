@@ -180,6 +180,12 @@ Created By: Travis Berthelot
                 </xsl:when>
                 <!-- A trailing Or dispatches the actions after its alternatives match.
                      The mouse condition in front of it must only test the button. -->
+                <xsl:when test="$typeValue='IsCursorOnObject' and type/inverted='true' and ../conditions[type/value='MouseButtonFromTextReleased' or type/value='MouseButtonReleased'] and ../conditions[type/value='Visible' or type/value='Invisible']">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$typeValue='MouseButtonPressed' and
                         (../conditions[type/value='CompareTimer' or type/value='CompareObjectTimer'] or ../actions[type/value='FireBullet::FireBullet::FireTowardPosition'] or
                          (self::conditions and ../conditions[last()][type/value='BuiltinCommonInstructions::Or']))">
@@ -195,9 +201,18 @@ Created By: Travis Berthelot
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
-                <xsl:when test="$typeValue='HasAnyTouchOrMouseStarted' or $typeValue='Physics2::IsStatic' or $typeValue='Physics2::JointReactionForce' or
+                <xsl:when test="contains('|SwipeGesture::IsSwipeInProgress|SwipeGesture::HasSwipeJustEnded|SwipeGesture::SwipeDirection_4way|SwipeGesture::Distance|SwipeGesture::Duration|',concat('|',$typeValue,'|')) or $typeValue='HasAnyTouchOrMouseStarted' or $typeValue='Physics2::IsStatic' or $typeValue='Physics2::JointReactionForce' or
                                 ($typeValue='VarObjet' and ../actions[starts-with(type/value,'Physics2::')] and
                                 (../actions[starts-with(type/value,'Physics2::Add')] or contains(parameters[4],'.Variable(') or ancestor::layouts/objectsGroups/name=parameters[1]))">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="$typeValue='HasNoForces' or
+                            ($typeValue='Distance' and (/game/layouts/objectsGroups/name=parameters[1] or ../subInstructions[type/value='LinkedObjects::PickObjectsLinkedTo'])) or
+                            ($typeValue='LinkedObjects::PickObjectsLinkedTo' and (self::subInstructions or ../conditions[type/value='LinkedObjects::PickObjectsLinkedTo'][2] or /game/layouts/objectsGroups/name=parameters[3] or
+                                    ../conditions[type/value='ObjectTimer' or type/value='BuiltinCommonInstructions::Once']))">
                     <xsl:call-template name="instructionConditionGDNode">
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                         <xsl:with-param name="forExtension" select="$forExtension"/>

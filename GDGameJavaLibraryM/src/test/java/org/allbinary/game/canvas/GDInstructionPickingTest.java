@@ -9,6 +9,7 @@ import org.allbinary.animation.NullAnimationFactory;
 import org.allbinary.game.identification.Group;
 import org.allbinary.game.layer.GDAnimationBehaviorBase;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDMarchingField;
 import org.allbinary.game.layer.GDParticleEmitter;
 import org.allbinary.game.layer.behavior.DestroyOutsideBehavior;
 import org.allbinary.game.layer.GDIndividualAnimationBehavior;
@@ -486,6 +487,92 @@ public final class GDInstructionPickingTest extends TestCase {
         assertSame(chosen == first ? second : first, picked[1]);
         this.scene.TargetGDGameLayerList.clear();
         assertFalse(draw.executePicked(picked));
+    }
+
+    private static boolean covered(final GDMarchingField field, final int x, final int y) {
+        final int[] boxes = field.hitboxes();
+        for (int i=0; i<boxes.length; i+=4) {
+            if (boxes[i] <= x && x < boxes[i]+boxes[i+2] && boxes[i+1] <= y && y < boxes[i+1]+boxes[i+3]) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void testPointSelectionReplacesAnEarlierTarget() throws Exception {
+        final GDGameLayer first = this.layer(0);
+        final GDGameLayer second = this.layer(40);
+        first.updatePosition();
+        second.updatePosition();
+        final GDGameLayer[] picked = {first};
+        final GDInstruction point = this.node("CollisionPoint",false,"Target","45","3")
+                .withInstanceFilters(49,new int[0]).withObjectSlot(0);
+        assertTrue(point.executePicked(picked));
+        assertSame(second,picked[0]);
+        final GDInstruction move = this.node("SetX",false,"Target","=","70")
+                .withInstanceFilters(-1,new int[]{49}).withObjectSlot(0);
+        assertTrue(move.executePicked(picked));
+        assertEquals(0,first.gdObject.X());
+        assertEquals(70,second.gdObject.X());
+    }
+
+    public void testRemoveIndexedValueOnlyOnSelectedObject() throws Exception {
+        final GDGameLayer first = this.layer(0);
+        final GDGameLayer second = this.layer(20);
+        final GDInstructionVariables values = this.scene.instructions.variables;
+        values.set(first.gdObject, "Route", new double[]{5,10,15});
+        values.set(second.gdObject, "Route", new double[]{7,11,17});
+        final GDInstruction remove = this.node("ObjectVariableRemoveAt",false,"Target","Route","0","").withObjectSlot(0);
+        assertTrue(remove.executePicked(new GDGameLayer[]{second}));
+        assertEquals(3, values.count(first.gdObject,"Route"));
+        assertEquals(2, values.count(second.gdObject,"Route"));
+        assertEquals(11.0,((double[])values.get(second.gdObject,"Route"))[0],0.0);
+    }
+
+    public void testAdditiveDropsAndClearing() {
+        final GDMarchingField field = new GDMarchingField(120,80,2,2);
+        field.stroke(36,40,36,40,20,5,false,true);
+        field.updateHitboxes();
+        assertFalse(GDInstructionPickingTest.covered(field,60,40));
+        field.stroke(84,40,84,40,20,5,false,true);
+        field.updateHitboxes();
+        assertTrue(GDInstructionPickingTest.covered(field,60,40));
+        field.clear();
+        field.updateHitboxes();
+        assertEquals(0, field.hitboxes().length);
+    }
+
+    public void testPaintedPlatformGapAndFieldEdges() {
+        final GDMarchingField field = new GDMarchingField(801,601,20,20);
+        field.stroke(200,300,600,300,32,2,false);
+        field.updateHitboxes();
+        assertTrue(GDInstructionPickingTest.covered(field,400,300));
+        assertFalse(GDInstructionPickingTest.covered(field,400,250));
+        field.stroke(400,300,400,300,48,200,true);
+        field.updateHitboxes();
+        assertFalse(GDInstructionPickingTest.covered(field,400,300));
+        assertTrue(GDInstructionPickingTest.covered(field,500,300));
+        field.stroke(800,600,800,600,48,2,false);
+        field.updateHitboxes();
+        assertTrue(GDInstructionPickingTest.covered(field,800,600));
+        assertFalse(GDInstructionPickingTest.covered(field,801,600));
+        assertFalse(GDInstructionPickingTest.covered(field,800,601));
+    }
+
+    public void testResourceBarValuesAndFrames() throws Exception {
+        final GDGameLayer first = this.layer(0);
+        final GDGameLayer second = this.layer(20);
+        first.initResourceBar(1,1);
+        second.initResourceBar(1,0);
+        final GDInstruction increment = this.node("ResourceBar::ResourceBar::SetValue",false,"Target","+","1","");
+        final GDInstruction decrement = this.node("ResourceBar::ResourceBar::SetValue",false,"Target","-","1","");
+        assertTrue(increment.execute());
+        assertEquals(1.0, first.barValue(), 0.0);
+        assertEquals(1, second.gdObject.animation);
+        assertTrue(decrement.execute());
+        assertTrue(decrement.execute());
+        assertEquals(0.0, second.barValue(), 0.0);
+        assertEquals(0, first.gdObject.animation);
     }
 
     public void testStackRejectsDuplicatesAndRemovesOnlyPickedItems() throws Exception {

@@ -174,6 +174,12 @@ Created By: Travis Berthelot
                         @Override
                         protected String operatorGetter() { return "<xsl:value-of select="$extensionName"/>__<xsl:value-of select="getterName"/>GDNode"; }
                         </xsl:if>
+                        <xsl:if test="parent::eventsBasedBehaviors and parameters[type='expression'] and not(functionType='ActionWithOperator')">
+                        @Override
+                        protected boolean numericParameter(final int position) {
+                            return <xsl:for-each select="parameters[type='expression']"><xsl:if test="position()!=1"> || </xsl:if>position == <xsl:value-of select="count(preceding-sibling::parameters)+1"/></xsl:for-each>;
+                        }
+                        </xsl:if>
                         @Override
                         protected void evaluate(final Frame frame) throws Exception {
                             <xsl:if test="parent::eventsFunctionsExtensions">
@@ -294,7 +300,14 @@ Created By: Travis Berthelot
                 </xsl:for-each>
                         
                         //Condition nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="type/value" /> inverted=<xsl:value-of select="type/inverted" /> parameters=<xsl:value-of select="$parametersAsString" />
-                        if(NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />.processExtensionParams(mappedObjectArray, mappedIntArray, mappedLongArray, mappedFloatArray)) {
+                        <xsl:choose>
+                            <xsl:when test="type/value='GetArgumentAsBoolean'">
+                                <xsl:variable name="argument" select="parameters[1]"/>
+                                <xsl:variable name="slot" select="count(ancestor::eventsFunctions[1]/parameters[name=$argument]/preceding-sibling::parameters)+1"/>
+                                if (<xsl:if test="type/inverted='true'">!</xsl:if>GDSceneGlobals.current().instructions.booleanArgument(objectArray,intArray,<xsl:value-of select="$slot"/>)) {
+                            </xsl:when>
+                            <xsl:otherwise><xsl:text>&#10;</xsl:text>if(NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />.processExtensionParams(mappedObjectArray, mappedIntArray, mappedLongArray, mappedFloatArray)) {</xsl:otherwise>
+                        </xsl:choose>
                     </xsl:otherwise>
                 </xsl:choose>
                     </xsl:for-each>

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.WeakHashMap;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDMarchingField;
 import org.allbinary.util.BasicArrayList;
 
 /** Rectangular GDevelop platforms and per-instance motion in scene coordinates. */
@@ -225,16 +226,19 @@ public final class GDPlatformMotion {
         final boolean wasGrounded = body.grounded;
         body.grounded = false;
         for (final BasicArrayList platforms : this.surfaces) {
-            final int[] rectangles = this.bounds.getOrDefault(platforms, GDPlatformMotion.WHOLE_OBJECT);
-            final boolean whole = rectangles.length == 0;
+            final int[] fixed = this.bounds.getOrDefault(platforms, GDPlatformMotion.WHOLE_OBJECT);
             for (int i = 0; i < platforms.size(); i++) {
                 final GDGameLayer platform = (GDGameLayer) platforms.get(i);
                 if (platform == layer || platform.isDestroyed()) { continue; }
+                final boolean field = platform.field != GDMarchingField.EMPTY;
+                final int[] rectangles = field ? platform.field.hitboxes() : fixed;
+                final boolean whole = rectangles.length == 0;
+                if (field && whole) { continue; }
                 for (int r = 0; r < Math.max(4, rectangles.length); r += 4) {
-                    final int left = platform.getXP() + (whole ? 0 : rectangles[r]);
+                    final int left = (field ? 0 : platform.getXP()) + (whole ? 0 : rectangles[r]);
                     final int right = whole ? platform.getX2() : left + rectangles[r + 2];
                     if (x >= right || layer.getX2() + dx <= left) { continue; }
-                    final int top = platform.getYP() + (whole ? 0 : rectangles[r + 1]);
+                    final int top = (field ? 0 : platform.getYP()) + (whole ? 0 : rectangles[r + 1]);
                     final int bottom = whole ? platform.getY2() : top + rectangles[r + 3];
                     // A character can start partially inside a solid floor when its sprite extends below the feet.
                     final boolean startsOnFloor = body.initialStep && !this.body(platform).jumpThrough

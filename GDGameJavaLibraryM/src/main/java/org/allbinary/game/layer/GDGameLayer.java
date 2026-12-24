@@ -102,8 +102,37 @@ public class GDGameLayer
 
     public final BasicArrayList linkedGDGameLayerList = new BasicArrayListD();    
 
+    // Distinguish a regular sprite from a tile map that has no solid tiles.
+    public static final int[] NO_TILE_SURFACES=new int[0];
+    public int[] tileSurfaces=GDGameLayer.NO_TILE_SURFACES;
+
     public GDBitmapText bitmapText = GDBitmapText.EMPTY;
     private double score;
+
+    public GDMarchingField field = GDMarchingField.EMPTY;
+    public GDMarchingField fieldMask = GDMarchingField.EMPTY;
+
+    public void initField(final int width, final int height, final int cellWidth, final int cellHeight) {
+        this.field = new GDMarchingField(width,height,cellWidth,cellHeight);
+    }
+
+    private int barMaximum;
+    private double barValue;
+
+    public void initResourceBar(final int maximum, final double value) throws Exception {
+        this.barMaximum = maximum;
+        this.setBarValue(value);
+    }
+
+    public double barValue() { return this.barValue; }
+
+    public void setBarValue(final double value) throws Exception {
+        this.barValue = Math.max(0, Math.min(value, this.barMaximum));
+        final int frame = (int)Math.round(this.barValue);
+        if (this.gdObject.setAnimation(this.gdObject.getAnimationFromIndex(frame))) {
+            this.resetAnimation();
+        }
+    }
 
     public double score() { return this.score; }
 
@@ -850,6 +879,11 @@ public class GDGameLayer
             if (this.mirrored) { projection.reflect(graphics,zoom,y,this.gdObject.height); }
             else if (zoom != 1.0) { projection.transform(graphics,zoom); }
             try {
+                if (this.field != GDMarchingField.EMPTY) { this.field.paintFill(graphics); }
+                if (this.fieldMask != GDMarchingField.EMPTY && this.worldImage.length > 0) {
+                    this.fieldMask.paint(spriteGraphics,this.worldImage[0],x,y);
+                    return;
+                }
                 if (this.emitters.length != 0) {
                     this.emitters[0].paint(graphics, x, y);
                     return;

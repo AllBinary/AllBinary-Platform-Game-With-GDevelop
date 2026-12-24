@@ -211,6 +211,28 @@ Created By: Travis Berthelot
                             <xsl:choose><xsl:when test="OffsetY"><xsl:value-of select="round(OffsetY)"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
                             <xsl:value-of select="UnlimitedCapacity='true'"/>);
                         </xsl:for-each>
+                        <xsl:if test="../objects/behaviors[type='MarchingSquares::MarchingSquaresBehavior'] and ../events//actions[type/value='SpriteMasking::MaskWithShapePainter' and parameters[2]=$name]">
+                            <xsl:for-each select="../objects[name=$name and count(animations/directions/sprites)=1]">
+                        <xsl:value-of select="$gameLayer"/>.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
+                            </xsl:for-each>
+                        </xsl:if>
+                        <xsl:for-each select="../objects[name=$name and name=../events//actions[type/value='SpriteMasking::MaskWithShapePainter']/parameters[3]]/behaviors[type='MarchingSquares::MarchingSquaresBehavior' and CellWidth and CellHeight]">
+                        <xsl:value-of select="$gameLayer"/>.initField(this.gdUtil.SceneWindowWidth(), this.gdUtil.SceneWindowHeight(), <xsl:value-of select="CellWidth"/>, <xsl:value-of select="CellHeight"/>);
+                        </xsl:for-each>
+                        <xsl:for-each select="../objects[name=$name and name=../events//actions[type/value='MarchingSquares::MarchingSquaresBehavior::ClearField']/parameters[1] and fillColor and fillOpacity]/behaviors[type='MarchingSquares::MarchingSquaresBehavior' and CellWidth and CellHeight]">
+                        <xsl:value-of select="$gameLayer"/>.initField(this.gdUtil.SceneWindowWidth(), this.gdUtil.SceneWindowHeight(), <xsl:value-of select="CellWidth"/>, <xsl:value-of select="CellHeight"/>);
+                        <xsl:value-of select="$gameLayer"/>.field.setFill(<xsl:value-of select="../fillColor/r"/>,<xsl:value-of select="../fillColor/g"/>,<xsl:value-of select="../fillColor/b"/>,<xsl:value-of select="../fillOpacity"/>);
+                        </xsl:for-each>
+                        <xsl:for-each select="../objects[name=$name and barMaximum]">
+                        <xsl:value-of select="$gameLayer"/>.initResourceBar(<xsl:value-of select="barMaximum"/>, <xsl:value-of select="barInitial"/>);
+                        </xsl:for-each>
+                        <xsl:for-each select="../objects[name=$name and bakedTileMap='true']">
+                        <xsl:value-of select="$gameLayer"/>.tileSurfaces = new int[]{
+                            <xsl:for-each select="platformRectangles">
+                                <xsl:value-of select="round(x)"/>, <xsl:value-of select="round(y)"/>, <xsl:value-of select="round(x+width)"/>, <xsl:value-of select="round(y+height)"/>,
+                            </xsl:for-each>
+                        };
+                        </xsl:for-each>
                         <xsl:for-each select="../objects[name=$name and scoreAtlas]">
                         <xsl:value-of select="$gameLayer"/>.initScore("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="scoreAtlas"/></xsl:call-template>","<xsl:value-of select="scoreMetrics"/>",<xsl:value-of select="scoreWidth"/>,<xsl:value-of select="scoreHeight"/>,<xsl:value-of select="scoreColor"/>,<xsl:value-of select="initialScore"/>);
                         </xsl:for-each>

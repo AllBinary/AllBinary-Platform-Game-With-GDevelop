@@ -419,6 +419,10 @@ Created By: Travis Berthelot
                     //PrimitiveDrawing::Drawer - clearBetweenFrames - END
 
                         this.globals.activate();
+                        <xsl:if test="objects/behaviors[type='Sticker::Sticker'] or /game/objects/behaviors[type='Sticker::Sticker']">
+                        // Apply attachments before Physics2 reads the kinematic transforms.
+                        this.globals.instructions.updateAttachments();
+                        </xsl:if>
                         <xsl:call-template name="physicsBindings"/>
                         this.globals.instructions.update(this.globals);
                     // Publish motion to the event sheet before post-event cleanup.
@@ -621,7 +625,7 @@ Created By: Travis Berthelot
                                    gameLayer.initBitmapText("<xsl:value-of select="atlas"/>","<xsl:value-of select="metrics"/>",
                                            <xsl:value-of select="scale"/>,<xsl:value-of select="wrap"/>,<xsl:value-of select="tint"/>,"<xsl:value-of select="initial"/>");
                                    </xsl:for-each>
-                                   <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and (../objects/behaviors[type='SmoothCamera::SmoothCamera'] or behaviors[type='DraggablePhysics::DraggablePhysics']) and not(gdBitmap)">
+                                   <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and (../objects/behaviors[type='SmoothCamera::SmoothCamera'] or behaviors[type='DraggablePhysics::DraggablePhysics'] or (../objects[bakedTileMap='true'] and not(fixedPanelSize))) and not(gdBitmap)">
                                    gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
                                    </xsl:if>
                                    <xsl:if test="type='PanelSpriteObject::PanelSprite' and string-length(texture)>0">

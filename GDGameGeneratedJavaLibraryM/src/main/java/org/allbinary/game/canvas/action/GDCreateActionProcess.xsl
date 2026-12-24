@@ -423,7 +423,7 @@ Created By: Travis Berthelot
                                 <xsl:when test="contains(., 'Above')">7</xsl:when>
                                 <xsl:when test="contains(., 'Overlay') or contains(., 'gui')">Integer.MAX_VALUE - 1</xsl:when>
                                 <xsl:when test="contains(., 'Top')">Integer.MAX_VALUE</xsl:when>
-                                <xsl:otherwise>6</xsl:otherwise>
+                                <xsl:otherwise><xsl:call-template name="createdBaseDepth"/></xsl:otherwise>
                             </xsl:choose>
                         </xsl:if>
                     </xsl:for-each>);

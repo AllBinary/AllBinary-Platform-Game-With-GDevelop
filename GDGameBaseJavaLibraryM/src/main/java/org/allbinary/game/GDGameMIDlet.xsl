@@ -76,6 +76,7 @@ import org.allbinary.game.score.displayable.HighScoresCanvas;
 import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory;
 import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.graphics.color.BasicColorFactory;
+<xsl:if test="properties/gdSourceResolution='true'">import org.allbinary.graphics.displayable.DisplayInfoSingleton;</xsl:if>
 import org.allbinary.image.opengles.OpenGLESImageExclusionUtil;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.string.StringMaker;
@@ -102,6 +103,9 @@ public class GDGameMIDlet extends
    public GDGameMIDlet(final ClientInformationFactory clientInformationFactory)
    {
        super(clientInformationFactory, LicenseLoadingTypeFactory.getIntance().OTHER, new LicensedDemoSetupFactory(), new LicenseCheckRunnableFactory());
+       <xsl:if test="properties/gdSourceResolution='true' and number(properties/windowWidth) &gt; 0 and number(properties/windowHeight) &gt; 0">
+       DisplayInfoSingleton.getInstance().setScaleLargestTo(Math.max(<xsl:value-of select="floor(properties/windowWidth)"/>, <xsl:value-of select="floor(properties/windowHeight)"/>));
+       </xsl:if>
        //this.setSaveGameForm(SaveGameForm.getInstance(this, "Save Game"));
        
        //com.sun.lwuit.Display.init(this);

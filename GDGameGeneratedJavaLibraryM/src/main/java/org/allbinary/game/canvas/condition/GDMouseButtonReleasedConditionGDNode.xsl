@@ -67,6 +67,12 @@ Created By: Travis Berthelot
                             
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "released", this, this.commonStrings.PROCESS);
 
+                            <xsl:if test="ancestor::layouts and ../conditions[type/value='Visible' or type/value='Invisible'] and not(../conditions[(type/value='IsCursorOnObject' or type/value='SourisSurObjet') and not(type/inverted='true')])">
+                            if (!this.globals.instructions.pointerReleased("<xsl:value-of select="translate(parameters[2],'&quot;','')"/>")) { return false; }
+                            <xsl:for-each select="../conditions[type/value='Visible' or type/value='Invisible'] | ../conditions[type/value='IsCursorOnObject' and type/inverted='true']">
+                            if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()) { return false; }
+                            </xsl:for-each>
+                            </xsl:if>
                             <xsl:if test="../conditions[type/value='CollisionPoint'] and ancestor::layouts">
                             if (!this.globals.instructions.pointerReleased("<xsl:value-of select="parameters[2]"/>")) { return false; }
                             <xsl:for-each select="../conditions[type/value='CollisionPoint' or type/value='ObjectStack::Contains' or type/value='ObjectStack::HasOnTop' or type/value='ObjectStack::ContainsAt' or type/value='ObjectStack::ContainsBetween']">

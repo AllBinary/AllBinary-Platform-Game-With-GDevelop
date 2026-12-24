@@ -74,7 +74,76 @@ public final class GDInstructionState {
 
     private boolean opened;
     public boolean resumed;
+    public boolean booleanArgument(final Object[] values, final int[] numbers, final int index) {
+        if (values!=null && index<values.length && values[index]!=null) {
+            final String value = values[index].toString();
+            return Boolean.parseBoolean(value) || "1".equals(value) || "yes".equalsIgnoreCase(value);
+        }
+        return numbers!=null && index<numbers.length && numbers[index]!=0;
+    }
+
     public boolean touchStarted;
+    final Swipe swipe = new Swipe();
+
+    // The SwipeGesture extension tracks a single left button or touch in scene time.
+    static final class Swipe {
+        boolean enabled;
+        boolean active;
+        int pointer;
+        long start;
+        long end;
+        long endFrame = -1;
+        int x;
+        int y;
+        int lastX;
+        int lastY;
+        String layer = "";
+
+        void begin(final int pointer, final GPoint point, final long now) {
+            if (!this.enabled || this.active) { return; }
+            this.active = true;
+            this.pointer = pointer;
+            this.start = now;
+            this.x = point.getX();
+            this.y = point.getY();
+            this.lastX = this.x;
+            this.lastY = this.y;
+        }
+
+        void move(final int pointer, final GPoint point, final boolean ended, final long now, final long frame) {
+            if (!this.active || pointer!=this.pointer) { return; }
+            this.lastX = point.getX();
+            this.lastY = point.getY();
+            if (ended) {
+                this.active = false;
+                this.end = now;
+                this.endFrame = frame;
+            }
+        }
+
+        double value(final String function, final long now) {
+            final int dx = this.lastX-this.x;
+            final int dy = this.lastY-this.y;
+            switch (function.substring(function.lastIndexOf(':')+1).replace("this.gdUtil.","")) {
+                case "StartX": return this.x;
+                case "StartY": return this.y;
+                case "EndX": return this.active ? 0 : this.lastX;
+                case "EndY": return this.active ? 0 : this.lastY;
+                case "DistanceX": return Math.abs(dx);
+                case "DistanceY": return Math.abs(dy);
+                case "Distance": return Math.sqrt((double)dx*dx+(double)dy*dy);
+                case "Angle": return Math.toDegrees(Math.atan2(dy,dx));
+                case "Duration": return ((this.active ? now : this.end)-this.start)*0.001;
+                default: throw new IllegalArgumentException(function);
+            }
+        }
+
+        boolean direction(final String expected) {
+            final int dx = this.lastX-this.x;
+            final int dy = this.lastY-this.y;
+            return expected.equals(Math.abs(dx)>Math.abs(dy) ? (dx<0?"Left":"Right") : (dy<0?"Up":"Down"));
+        }
+    }
     private final ArrayList<Integer> touchStarts = new ArrayList<>();
     private final HashSet<Integer> touchEnds = new HashSet<>();
     private final HashMap<Integer, GPoint> touchPoints = new HashMap<>();
@@ -367,12 +436,14 @@ public final class GDInstructionState {
         this.pressedButton = GDPointer.getInstance().latestButton();
         this.pressNumber++;
         this.touchStarted = true;
+        if (this.pressedButton==1) { this.swipe.begin(id,point,this.sceneMillis); }
         this.touchStarts.add(id);
         this.pressedPoints.put(id, point);
         this.touchPoints.put(id, point);
     }
 
     public void moveTouch(final int id, final GPoint point, final boolean ended) throws Exception {
+        this.swipe.move(id,point,ended,this.sceneMillis,this.frameIndex);
         if (this.drags.containsKey(id)) {
             final Drag drag = this.drags.get(id);
             if (!drag.layer.isDestroyed() && this.enabled(drag.layer,drag.behavior)) {
@@ -794,6 +865,15 @@ public final class GDInstructionState {
     }
 
     public void reset() {
+        this.attachments.clear();
+        this.swipe.enabled = false;
+        this.swipe.active = false;
+        this.swipe.endFrame = -1;
+        this.swipe.start = 0;
+        this.swipe.end = 0;
+        this.swipe.x = this.swipe.lastX = 0;
+        this.swipe.y = this.swipe.lastY = 0;
+        this.swipe.layer = "";
         this.followedViews.clear();
         this.followLimits.clear();
         this.worldImages.clear();
@@ -1065,6 +1145,48 @@ public final class GDInstructionState {
 
     public int repeatCount(final GDSceneGlobals scene, final GDGlobals game, final String expression) throws Exception {
         return (int) new GDInstructionOperands(scene, game).number(expression);
+    }
+
+    private static final class Attachment {
+        final GDGameLayer base;
+        final int dx;
+        final int dy;
+        final int start;
+        final int offset;
+
+        Attachment(final GDGameLayer child, final GDGameLayer base) {
+            this.base = base;
+            this.start = base.gdObject.Angle();
+            this.offset = child.gdObject.Angle()-this.start;
+            this.dx = child.gdObject.CenterX()-base.gdObject.CenterX();
+            this.dy = child.gdObject.CenterY()-base.gdObject.CenterY();
+        }
+
+        void apply(final GDGameLayer child) throws Exception {
+            final int angle = this.base.gdObject.Angle();
+            final double radians = Math.toRadians(angle-this.start);
+            final double cos = Math.cos(radians);
+            final double sin = Math.sin(radians);
+            child.setPosition(this.base.gdObject.CenterX()+(int)Math.round(this.dx*cos-this.dy*sin)-child.gdObject.width/2,
+                    this.base.gdObject.CenterY()+(int)Math.round(this.dx*sin+this.dy*cos)-child.gdObject.height/2,child.getZP());
+            child.gdObject.setAngle((short)(angle+this.offset),child);
+            child.updateGDObject(0);
+        }
+    }
+
+    private final WeakHashMap<GDGameLayer,Attachment> attachments = new WeakHashMap<>();
+
+    void stick(final GDGameLayer child, final GDGameLayer base) {
+        if (child!=base) { this.attachments.put(child,new Attachment(child,base)); }
+    }
+
+    public void updateAttachments() throws Exception {
+        if (!this.attachments.isEmpty()) {
+            for (final GDGameLayer child : this.attachments.keySet()) {
+                final Attachment attachment = this.attachments.get(child);
+                if (!child.isDestroyed() && !attachment.base.isDestroyed()) { attachment.apply(child); }
+            }
+        }
     }
 
     public void update(final GDSceneGlobals scene) throws Exception {

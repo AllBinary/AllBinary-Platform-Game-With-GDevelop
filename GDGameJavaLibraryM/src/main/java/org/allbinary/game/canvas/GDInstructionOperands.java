@@ -393,6 +393,7 @@ class GDInstructionOperands {
                 case "PlayerAuthentication::this.gdUtil.Username":
                     // The offline desktop session has no authenticated GDevelop player.
                     return "";
+                case "SwipeGesture::Layer": case "SwipeGesture::this.gdUtil.Layer": return this.state.swipe.layer;
                 case "ToString": return GDInstructionOperands.stringValue(this.number(arg));
                 case "ColorConversion::HslToRgb": case "ColorConversion::this.gdUtil.HslToRgb": return this.hslToRgb(arg);
                 default:
@@ -524,6 +525,7 @@ class GDInstructionOperands {
         if (open >= 0 && expression.endsWith(")")) {
             final String function = expression.substring(0, open);
             final String arg = expression.substring(open + 1, expression.length() - 1);
+            if (function.startsWith("SwipeGesture::")) { return this.state.swipe.value(function,this.state.sceneTime()); }
             switch (function) {
                 case "StrLength": return this.text(arg).length();
                 case "DistanceBetweenPositions": return this.betweenPositions(arg, true);
@@ -606,6 +608,10 @@ class GDInstructionOperands {
                     final int px = (int)this.number(arg.substring(0,pixelComma));
                     final int py = (int)this.number(arg.substring(pixelComma + 1));
                     return this.state.channel(function, px, py);
+                case "roundTo":
+                    final int roundSeparator = GDInstructionOperands.operator(arg,",");
+                    final double precision = Math.pow(10,this.number(arg.substring(roundSeparator+1)));
+                    return Math.floor(this.number(arg.substring(0,roundSeparator))*precision+0.5)/precision;
                 case "round": return Math.floor(this.number(arg) + 0.5);
                 case "RandomWithStep":
                     final int stepSeparator = GDInstructionOperands.operator(arg, ",");

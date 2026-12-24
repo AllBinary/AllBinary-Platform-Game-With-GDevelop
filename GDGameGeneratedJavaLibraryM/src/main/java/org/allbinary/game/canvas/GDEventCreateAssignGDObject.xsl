@@ -199,7 +199,7 @@ Created By: Travis Berthelot
                                 <xsl:when test="contains(., 'Above')">7</xsl:when>
                                 <xsl:when test="contains(., 'Overlay') or contains(., 'gui') or contains(., 'UI')">Integer.MAX_VALUE - 1</xsl:when>
                                 <xsl:when test="contains(., 'Top')">Integer.MAX_VALUE</xsl:when>
-                                <xsl:otherwise>6</xsl:otherwise>
+                                <xsl:otherwise><xsl:call-template name="createdBaseDepth"/></xsl:otherwise>
                             </xsl:choose>
                         </xsl:if>
                     </xsl:for-each>);
@@ -343,7 +343,7 @@ Created By: Travis Berthelot
                                 <xsl:when test="contains(., 'Above')">7</xsl:when>
                                 <xsl:when test="contains(., 'Overlay') or contains(., 'gui') or contains(., 'UI')">Integer.MAX_VALUE - 1</xsl:when>
                                 <xsl:when test="contains(., 'Top')">Integer.MAX_VALUE</xsl:when>
-                                <xsl:otherwise>6</xsl:otherwise>
+                                <xsl:otherwise><xsl:call-template name="createdBaseDepth"/></xsl:otherwise>
                             </xsl:choose>
                         </xsl:if>
                     </xsl:for-each>);
@@ -482,7 +482,7 @@ Created By: Travis Berthelot
                                 <xsl:when test="contains(., 'Above')">7</xsl:when>
                                 <xsl:when test="contains(., 'Overlay') or contains(., 'gui') or contains(., 'UI')">Integer.MAX_VALUE - 1</xsl:when>
                                 <xsl:when test="contains(., 'Top')">Integer.MAX_VALUE</xsl:when>
-                                <xsl:otherwise>6</xsl:otherwise>
+                                <xsl:otherwise><xsl:call-template name="createdBaseDepth"/></xsl:otherwise>
                             </xsl:choose>
                         </xsl:if>
                     </xsl:for-each>);
@@ -722,5 +722,19 @@ Created By: Travis Berthelot
                 <xsl:with-param name="expression" select="substring-after($expression,' ')"/>
             </xsl:call-template>
         </xsl:if>
+    </xsl:template>
+    <!-- A new base-layer object starts above the placed objects on a baked map. -->
+    <xsl:template name="createdBaseDepth">
+        <xsl:choose>
+            <xsl:when test="normalize-space(translate(.,'&quot;',''))='' and ancestor::layouts/objects[bakedTileMap='true']">
+                <xsl:variable name="base" select="ancestor::layouts[1]/instances[not(string(layer)) and number(zOrder)=number(zOrder)]"/>
+                <xsl:for-each select="$base">
+                    <xsl:sort select="zOrder" data-type="number" order="descending"/>
+                    <xsl:if test="position()=1"><xsl:value-of select="201 + number(zOrder)"/></xsl:if>
+                </xsl:for-each>
+                <xsl:if test="not($base)">206</xsl:if>
+            </xsl:when>
+            <xsl:otherwise>6</xsl:otherwise>
+        </xsl:choose>
     </xsl:template>
 </xsl:stylesheet>

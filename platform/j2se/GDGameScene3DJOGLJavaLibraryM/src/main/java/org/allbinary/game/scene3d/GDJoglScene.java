@@ -133,6 +133,18 @@ public class GDJoglScene implements GLEventListener {
         boolean diagonals;
         String mapper="";
 
+        double persistentX;
+        double persistentY;
+        double outsideBorder=-1;
+        double nextShot;
+        double shotCooldown;
+        boolean rotateShot;
+        String shotLayer="";
+        void retainForce(final double angle,final double speed) {
+            this.persistentX+=Math.cos(Math.toRadians(angle))*speed;
+            this.persistentY+=Math.sin(Math.toRadians(angle))*speed;
+        }
+
         void force(final double degrees,final double speed,final double seconds) {
             this.move(this.x+Math.cos(Math.toRadians(degrees))*speed*seconds,this.y+Math.sin(Math.toRadians(degrees))*speed*seconds);
         }
@@ -351,6 +363,9 @@ public class GDJoglScene implements GLEventListener {
         }
     }
     public boolean enabledControl(final String name) {
+        for (final Stick stick : this.sticks) {
+            if (name.equals(stick.name)) { return stick.visible && stick.enabled; }
+        }
         for (final Button button : this.buttons) {
             if (name.equals(button.name)) { return button.visible && button.interactive; }
         }
@@ -530,6 +545,9 @@ public class GDJoglScene implements GLEventListener {
         for (final Piece p : this.pieces) {
             p.move(p.startX,p.startY);
             p.z=p.startZValue;
+            p.nextShot=0;
+            p.persistentX=0;
+            p.persistentY=0;
             p.falling=0;
             p.angularSpeed=0;
             p.vx=0;
@@ -934,7 +952,71 @@ public class GDJoglScene implements GLEventListener {
         }
     }
 
+    protected final HashSet<String> fired=new HashSet<>();
+    public int shots;
+    public int expired;
+
+    protected void fire(final Piece actor,final String projectile,final double x,final double y,final double angle,final double speed) {
+        if (actor.nextShot>this.elapsed) { return; }
+        actor.nextShot=this.elapsed+actor.shotCooldown;
+        this.fired.add(actor.name);
+        this.createObject(projectile,x,y);
+        final Piece shot=this.last();
+        shot.layer=actor.shotLayer;
+        if (actor.rotateShot) { shot.angle=angle; }
+        shot.retainForce(angle,speed);
+        this.shots++;
+    }
+
+    protected void moveTowardObject(final String name,final String targetName,final double speed,
+            final boolean persistent,final boolean selected,final double seconds) {
+        if (this.count(targetName)==0) { return; }
+        final double x=this.centerX(targetName);
+        final double y=this.centerY(targetName);
+        for (final Piece piece : this.pieces) {
+            if (!piece.matches(name) || (selected && piece!=this.selection.get(name))) { continue; }
+            final double dx=x-GDJoglScene.centerX(piece);
+            final double dy=y-GDJoglScene.centerY(piece);
+            if (dx==0 && dy==0) { continue; }
+            final double angle=Math.toDegrees(Math.atan2(dy,dx));
+            if (persistent) { piece.retainForce(angle,speed); }
+            else { piece.force(angle,speed,seconds); }
+        }
+    }
+
+    protected void facePosition(final String name,final double x,final double y,final boolean selected) {
+        for (final Piece piece : this.pieces) {
+            if (!piece.matches(name) || (selected && piece!=this.selection.get(name))) { continue; }
+            final double dx=x-GDJoglScene.centerX(piece);
+            final double dy=y-GDJoglScene.centerY(piece);
+            if (dx!=0 || dy!=0) { piece.angle=Math.toDegrees(Math.atan2(dy,dx)); }
+        }
+    }
+
+    protected void clearForces(final String name) {
+        for (final Piece target : this.events.selected(name)) {
+            target.persistentX=0;
+            target.persistentY=0;
+        }
+    }
+
     private void motion(final double seconds) {
+        this.fired.clear();
+        for (int i=this.pieces.size()-1;i>=0;i--) {
+            final Piece target=this.pieces.get(i);
+            target.x+=target.persistentX*seconds;
+            target.y+=target.persistentY*seconds;
+            if (target.outsideBorder<0 || this.screenWidth<=0 || this.screenHeight<=0) { continue; }
+            final int[] pos=this.project(GDJoglScene.centerX(target),GDJoglScene.centerY(target),target.centerZ());
+            final double x=pos[0]*this.width/(double)this.screenWidth;
+            final double y=pos[1]*this.height/(double)this.screenHeight;
+            final double border=target.outsideBorder;
+            if (x+target.width/2< -border || y+target.height/2< -border
+                    || x-target.width/2>this.width+border || y-target.height/2>this.height+border) {
+                this.pieces.remove(i);
+                this.expired++;
+            }
+        }
         this.lastContacts.clear();
         this.lastContacts.addAll(this.newContacts);
         this.newContacts.clear();
@@ -1083,6 +1165,10 @@ public class GDJoglScene implements GLEventListener {
         this.last().transparent=type.transparent;
         this.last().front=type.front;
         this.last().tileScale=type.tileScale;
+        this.last().outsideBorder=type.outsideBorder;
+        this.last().shotCooldown=type.shotCooldown;
+        this.last().rotateShot=type.rotateShot;
+        this.last().shotLayer=type.shotLayer;
         this.last().pushable=type.pushable;
         this.last().collider=type.collider;
         this.last().fixedRotation=type.fixedRotation;
@@ -1238,6 +1324,7 @@ public class GDJoglScene implements GLEventListener {
     }
 
     protected static final class Stick {
+        final HashSet<String> groups=new HashSet<>();
         final String name;
         final String identifier;
         boolean visible=true;
@@ -1313,6 +1400,13 @@ public class GDJoglScene implements GLEventListener {
             if (piece.matches(name)) { return piece; }
         }
         throw new IllegalArgumentException("Missing object "+name);
+    }
+    protected boolean holdingStick(final String name) {
+        for (final Stick stick : this.sticks) {
+            if (stick.held && stick.enabled && stick.visible
+                    && (stick.name.equals(name) || stick.identifier.equals(name) || stick.groups.contains(name))) { return true; }
+        }
+        return false;
     }
     protected Stick stick(final String name) {
         for (final Stick stick : this.sticks) {

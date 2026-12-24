@@ -137,6 +137,17 @@ public final class GDWorldImage {
         }
     }
 
+    public void region(final Graphics graphics, final int x, final int y, final int maskX, final int maskY,
+            final int maskWidth, final int maskHeight) {
+        final int left = Math.max(x,maskX);
+        final int top = Math.max(y,maskY);
+        final int right = Math.min(x+this.width,maskX+maskWidth);
+        final int bottom = Math.min(y+this.height,maskY+maskHeight);
+        if (left < right && top < bottom) {
+            graphics.drawRegion(this.source,left-x,top-y,right-left,bottom-top,0,left,top,Graphics.LEFT|Graphics.TOP);
+        }
+    }
+
     public void draw(final Graphics graphics, final int x, final int y, final int angle, final int w, final int h) {
         if (w<=0 || h<=0) { return; }
         final int heading = Math.floorMod(angle,360);

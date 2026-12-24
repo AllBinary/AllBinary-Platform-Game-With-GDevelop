@@ -528,12 +528,12 @@ public final class GDScene3DJavaGenerator {
                     if ("PathfindingBehavior::PathfindingObstacleBehavior".equals(spec.getString("type"))
                             && spec.optBoolean("impassable",true)) { boundary=true; }
                 }
-                if (boundary) {
+                if (boundary || (instance.optString("layer").isEmpty() && instance.optBoolean("customSize",false))) {
                     code.append("        this.add(new Piece(").append(literal(name)).append(",").append(this.asset(object.getString("texture")))
                             .append(",new String[0],false,false,true,").append(instance.getDouble("x")).append(",")
                             .append(instance.getDouble("y")).append(",").append(decimal(instance,"z",0)).append(",")
                             .append(instance.getDouble("width")).append(",").append(instance.getDouble("height")).append(",0,")
-                            .append(decimal(instance,"angle",0)).append(",0));\n        this.last().barrier=true;\n");
+                            .append(decimal(instance,"angle",0)).append(",0));\n        this.last().barrier=").append(boundary).append(";\n");
                     continue;
                 }
                 code.append("        this.backdrop=").append(this.asset(object.getString("texture"))).append(";\n");
@@ -730,6 +730,17 @@ public final class GDScene3DJavaGenerator {
                         .append(decimal(config,"DeadZoneRadius",0.1)).append(", ")
                         .append(this.spriteAsset(parts.getJSONObject("Border"))).append(", ")
                         .append(this.spriteAsset(parts.getJSONObject("Thumb"))).append(");\n");
+                for (int iGroup=0;iGroup<groups.length();iGroup++) {
+                    final JSONObject group=groups.getJSONObject(iGroup);
+                    final JSONArray members=rows(group,"objects");
+                    for (int k=0;k<members.length();k++) {
+                        if (name.equals(members.getJSONObject(k).getString("name"))) {
+                            code.append("        this.stick(").append(literal(name)).append(").groups.add(")
+                                    .append(literal(group.getString("name"))).append(");\n");
+                            break;
+                        }
+                    }
+                }
                 continue;
             }
             final boolean model="Scene3D::Model3DObject".equals(type);
@@ -852,6 +863,19 @@ public final class GDScene3DJavaGenerator {
                             .append("        this.last().collider=").append(!"Kinematic".equals(spec.optString("bodyType"))).append(";\n")
                             .append("        this.last().layers=").append(spec.optInt("layers",1)).append(";\n")
                             .append("        this.last().masks=").append(spec.optInt("masks",1)).append(";\n");
+                }
+                if ("FireBullet::FireBullet".equals(spec.getString("type"))) {
+                    if (spec.optInt("BulletQuantity",1)!=1 || !spec.optBoolean("UnlimitedAmmo",true)
+                            || decimal(spec,"AngleVariance",0)!=0 || decimal(spec,"BulletSpeedVariance",0)!=0
+                            || decimal(spec,"HeatIncreasePerShot",0)!=0) {
+                        throw new IOException("Unsupported firing settings for "+name);
+                    }
+                    code.append("        this.last().shotCooldown=").append(decimal(spec,"FireCooldown",0)).append(";\n")
+                            .append("        this.last().rotateShot=").append(spec.optBoolean("RotateBullet",true)).append(";\n")
+                            .append("        this.last().shotLayer=").append(literal(spec.optString("BulletLayer",""))).append(";\n");
+                }
+                if ("DestroyOutsideBehavior::DestroyOutside".equals(spec.getString("type"))) {
+                    code.append("        this.last().outsideBorder=").append(decimal(spec,"extraBorder",0)).append(";\n");
                 }
                 if ("Physics3D::PhysicsCar3D".equals(spec.getString("type"))) {
                     final JSONObject keyboard=named(behaviors,"PhysicsCar3DKeyboardMapper");

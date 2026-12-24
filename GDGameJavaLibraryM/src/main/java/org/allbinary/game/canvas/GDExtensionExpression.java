@@ -122,6 +122,8 @@ public class GDExtensionExpression extends GDNode {
 
     protected String operatorGetter() { return ""; }
 
+    protected boolean numericParameter(final int position) { return false; }
+
     protected void evaluate(final Frame frame) throws Exception {
         throw new UnsupportedOperationException("Missing expression body");
     }
@@ -313,6 +315,9 @@ public class GDExtensionExpression extends GDNode {
                     args[i - start + 1] = this.variables.get(this.arguments.get(token.substring(0,dot)),token.substring(dot+1));
                 } else if (this.arguments.containsKey(token)) {
                     args[i - start + 1] = this.arguments.get(token);
+                } else if (function instanceof GDExtensionExpression && ((GDExtensionExpression)function).numericParameter(i-start+1)
+                        && !token.isEmpty()) {
+                    args[i-start+1] = this.number(token);
                 } else if (token.contains("::")) {
                     args[i - start + 1] = this.property(token.replace("::this.gdUtil.", "::"));
                 } else {

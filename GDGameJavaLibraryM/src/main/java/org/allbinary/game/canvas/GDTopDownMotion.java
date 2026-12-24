@@ -76,6 +76,14 @@ public final class GDTopDownMotion {
     }
 
     private void pushOut(final GDGameLayer layer, final GDGameLayer obstacle, final Motion body) {
+        final int[] surfaces=obstacle.tileSurfaces;
+        if (surfaces!=GDGameLayer.NO_TILE_SURFACES) {
+            for (int i=0;i<surfaces.length;i+=4) {
+                this.separateRectangle(layer,body,obstacle.getXP()+surfaces[i],obstacle.getYP()+surfaces[i+1],
+                        obstacle.getXP()+surfaces[i+2],obstacle.getYP()+surfaces[i+3]);
+            }
+            return;
+        }
         final String key = obstacle.gdObject.name + "/" + obstacle.gdObject.animation;
         if (this.bounds.containsKey(key)) {
             for (final int[] rectangle : this.bounds.get(key)) {

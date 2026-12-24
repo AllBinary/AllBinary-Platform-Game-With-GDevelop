@@ -273,6 +273,9 @@ Created By: Travis Berthelot
                 //primitiveDrawingEventsUsedByObject=<xsl:value-of select="$primitiveDrawingEventsUsedByObject" />
                 <xsl:text>&#10;</xsl:text>
                 <xsl:choose>
+                <xsl:when test="ancestor::layouts[1]//actions[type/value='SwipeGesture::DrawSwipe' and parameters[2]=$name]">
+                    new GDPrimitiveDrawingAnimationFactory(true,false,1,0xffffff,0),
+                </xsl:when>
                 <xsl:when test="(contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::Circle,') or contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::Line,')) and not(contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::Rectangle') or contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::LineV2'))">
                     <xsl:variable name="drawer" select="(/game/objects[name=$name] | /game/layouts/objects[name=$name])[1]"/>
                     new GDPrimitiveDrawingAnimationFactory(<xsl:value-of select="$drawer/absoluteCoordinates='true'"/>, <xsl:value-of select="not($drawer/fillOpacity=0)"/>,
