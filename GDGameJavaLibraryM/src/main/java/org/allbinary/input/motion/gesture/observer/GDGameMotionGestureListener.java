@@ -115,6 +115,10 @@ public class GDGameMotionGestureListener implements MotionGestureEventListener
         
         CollidableDestroyableDamageableLayer draggableGameLayer;
         for(int index = 0; index < size; index++) {
+            //A 3D game also has its camera in the list.
+            if (!(allBinaryGameLayerManager.getLayerAt(index) instanceof CollidableDestroyableDamageableLayer)) {
+                continue;
+            }
             draggableGameLayer = (CollidableDestroyableDamageableLayer) allBinaryGameLayerManager.getLayerAt(index);
             
             if(this.gameLayerDraggedList.size() == 0) {

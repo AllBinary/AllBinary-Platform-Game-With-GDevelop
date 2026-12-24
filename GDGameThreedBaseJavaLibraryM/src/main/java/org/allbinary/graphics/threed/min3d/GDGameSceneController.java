@@ -2,6 +2,7 @@ package org.allbinary.graphics.threed.min3d;
 
 import javax.microedition.khronos.opengles.GL10;
 
+import min3d.core.Object3d;
 import min3d.core.TextureManager;
 import min3d.vos.Camera;
 import min3d.vos.OffsetTargetXCamera;
@@ -225,6 +226,17 @@ extends AllBinaryGameSceneController
 //
             }
 
+            final boolean isThirdPerson = gdGameCameraSetup.type == GDGameCameraSetup.THIRDPERSON;
+            if (isThirdPerson) {
+
+                //Reset the scene
+                this.scene.reset();
+
+                camera.target = new Object3d(this.TAG, 0, 0);
+                this.cameraLayer = new GDGameThirdPersonCameraLayer(
+                    camera, RectangleFactory.SINGLETON, ViewPosition.getInstanceD(), gdGameCameraSetup);
+            }
+
             final StringMaker stringMaker = new StringMaker();
 
             gdGameCameraSetup.processTarget(this.cameraLayer, camera);
@@ -235,7 +247,9 @@ extends AllBinaryGameSceneController
             
             camera.updateFrustrum();
 
-            if (gdGameCameraSetup.type == GDGameCameraSetup.FOLLOW) {
+            gdGameCameraSetup.getWorld().open();
+
+            if (gdGameCameraSetup.type == GDGameCameraSetup.FOLLOW || isThirdPerson) {
                 this.cameraLayer.processTick(layerManager);
                 layerManager.append(this.cameraLayer);
             }

@@ -192,6 +192,10 @@ public class GDDelete {
         exclusionList3.add("GDThreedEarlyResourceInitializationFactory.java");
         exclusionList3.add("GDGameAllBinarySceneControllerFactory.java");
         exclusionList3.add("GDGameSceneController.java");
+        exclusionList3.add("GDGameThirdPersonCameraLayer.java");
+        exclusionList3.add("GDGameWorld.java");
+        exclusionList3.add("GDGameWorldModel.java");
+        exclusionList3.add("GDGameForestWorld.java");
         exclusionList3.add("GDCameraInputProcessor.java");
         exclusionList3.add("RendererActivity.java");
         exclusionList3.add("TitleThreedResources.java");

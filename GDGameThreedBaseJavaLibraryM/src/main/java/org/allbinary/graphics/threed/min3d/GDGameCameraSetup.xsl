@@ -38,6 +38,8 @@ import org.allbinary.graphics.threed.SWTJOGLProcessor;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.logic.string.StringMaker;
+import org.allbinary.util.BasicArrayList;
+import org.allbinary.game.canvas.GD<GD_CURRENT_INDEX>SpecialAnimationGlobals;
 
 public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
 {
@@ -64,6 +66,19 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
         
         <xsl:for-each select="properties" >
             <xsl:for-each select="cameras" >
+                <xsl:if test="position() = <GD_CURRENT_INDEX> + 1 and type = 'thirdperson'" >
+                    <xsl:for-each select="thirdperson" >
+            this.distance = <xsl:value-of select="distance" />;
+            this.height = <xsl:value-of select="height" />;
+            this.targetHeight = <xsl:value-of select="targetHeight" />;
+            this.smooth = <xsl:value-of select="smooth" />;
+                    </xsl:for-each>
+                </xsl:if>
+            </xsl:for-each>
+        </xsl:for-each>
+
+        <xsl:for-each select="properties" >
+            <xsl:for-each select="cameras" >
             
                     <xsl:if test="ratioProcessor = 'both'" >
             //Consumed by the AllBinaryToMin3dRenderer using the DisplayInfo custom dimension
@@ -86,7 +101,7 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             //camera.frustum.frustrumWidthOffset(NoFrustrumWidthOffset.getInstance());
             
             <xsl:for-each select="cameras" >
-                <xsl:if test="position() = <GD_CURRENT_INDEX> + 1 and type != 'none'" >
+                <xsl:if test="position() = <GD_CURRENT_INDEX> + 1 and type != 'none' and type != 'thirdperson'" >
                 //camera position=<xsl:value-of select="position()" /> type=<xsl:value-of select="type" />
             //x is height, y is distance from game area, z is width            
             //if(CameraMotionGestureInputProcessor.getInstance().restore(scene, stringMaker)) {
@@ -156,11 +171,112 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             </xsl:for-each>
     }
     
+            <xsl:for-each select="cameras" >
+                <xsl:if test="position() = <GD_CURRENT_INDEX> + 1 and type = 'thirdperson'" >
+                    <xsl:for-each select="thirdperson" >
+    @Override
+    public BasicArrayList getTargetList() {
+        return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="object" />GDGameLayerList;
+    }
+                    </xsl:for-each>
+                    <xsl:for-each select="world" >
+
+    private final GDGameWorld gdGameWorld = new GDGameForestWorld() {
+        <xsl:if test="demo = 'true'" >
+        @Override
+        protected boolean isDemo() {
+            return true;
+        }
+
+        </xsl:if>
+        <xsl:for-each select="walker" >
+        @Override
+        protected BasicArrayList getWalkerList() {
+            return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="object" />GDGameLayerList;
+        }
+
+        @Override
+        protected float getForward() {
+            return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="forward" />;
+        }
+
+        @Override
+        protected float getTurn() {
+            return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="turn" />;
+        }
+
+        @Override
+        protected boolean isLeap() {
+            return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="leap" /> != 0;
+        }
+
+        @Override
+        protected void setNest(final boolean isAtNest) {
+            GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="nest" /> = isAtNest ? 1 : 0;
+        }
+
+        <xsl:if test="surface" >
+        @Override
+        protected void setSurface(final int surface) {
+            GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="surface" /> = surface;
+        }
+        </xsl:if>
+        </xsl:for-each>
+        <xsl:for-each select="hunter" >
+        @Override
+        protected void setHunting(final boolean isHunting) {
+            GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="hunting" /> = isHunting ? 1 : 0;
+        }
+
+        @Override
+        protected void setCaught() {
+            GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="caught" /> = 1;
+        }
+        </xsl:for-each>
+        @Override
+        protected void load() throws Exception {
+        <xsl:for-each select="walker" >
+            this.addWalker("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="size" />, <xsl:value-of select="runSpeed" />, <xsl:value-of select="climbSpeed" />, <xsl:value-of select="turnSpeed" />, <xsl:value-of select="leapSpeed" />, <xsl:value-of select="furLength" />, <xsl:value-of select="furShells" />, <xsl:value-of select="furDensity" />, <xsl:value-of select="furDroop" />);
+        </xsl:for-each>
+        <xsl:for-each select="hunter" >
+            this.addHunter("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="speed" />, <xsl:value-of select="diveSpeed" />, <xsl:value-of select="patience" />, <xsl:value-of select="rest" />);
+        </xsl:for-each>
+        <xsl:for-each select="models" >
+            this.addModel(new GDGameWorldModel(<xsl:value-of select="scale" />, <xsl:value-of select="height" />) {
+                @Override
+                public BasicArrayList getLayerList() {
+                    return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="object" />GDGameLayerList;
+                }
+            }, "<xsl:value-of select="mesh" />", "<xsl:value-of select="texture" />", <xsl:value-of select="total" />);
+        </xsl:for-each>
+        }
+    };
+
+    @Override
+    public GDGameWorld getWorld() {
+        return this.gdGameWorld;
+    }
+                    </xsl:for-each>
+                </xsl:if>
+            </xsl:for-each>
+
     @Override
     public void updateFrustrum(final Camera camera, final float ratio) {
         
             <xsl:for-each select="cameras" >
-                <xsl:if test="position() = <GD_CURRENT_INDEX> + 1 and type != 'none'" >
+                <xsl:if test="position() = <GD_CURRENT_INDEX> + 1 and type = 'thirdperson'" >
+                    <xsl:for-each select="thirdperson" >
+        camera.frustum.horizontalCenter(0.0f);
+        camera.frustum.verticalCenter(0.0f);
+        camera.frustum.shortSideLength(<xsl:value-of select="shortSideLength" />);
+        camera.frustum.zNear(<xsl:value-of select="zNear" />);
+        camera.frustum.zFar(<xsl:value-of select="zFar" />);
+                    </xsl:for-each>
+                </xsl:if>
+            </xsl:for-each>
+
+            <xsl:for-each select="cameras" >
+                <xsl:if test="position() = <GD_CURRENT_INDEX> + 1 and type != 'none' and type != 'thirdperson'" >
                 //camera position=<xsl:value-of select="position()" /> type=<xsl:value-of select="type" />
         //logUtil.put("ratio: " + ratio, this, "updateFrustrum");
 
