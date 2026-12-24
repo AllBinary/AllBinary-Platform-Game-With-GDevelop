@@ -9,6 +9,7 @@ import org.allbinary.animation.NullAnimationFactory;
 import org.allbinary.game.identification.Group;
 import org.allbinary.game.layer.GDAnimationBehaviorBase;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.behavior.DestroyOutsideBehavior;
 import org.allbinary.game.layer.GDIndividualAnimationBehavior;
 import org.allbinary.game.layer.GDIndividualAnimationBehaviorTest.PopAnimation;
 import org.allbinary.game.layout.GDObject;
@@ -207,6 +208,86 @@ public final class GDInstructionPickingTest extends TestCase {
 
     private GDInstruction node(final String name, final boolean inverted, final String... args) {
         return new GDInstruction(this.scene, this.game, new BasicArrayList[0], name, inverted, args).withObjectSlot(1);
+    }
+
+    public void testDestroyOutsideMarginAndDimensions() throws Exception {
+        final GDGameLayer layer = this.layer(0);
+        layer.gdObject.updateSize(25, 10);
+        final DestroyOutsideBehavior cleanup = new DestroyOutsideBehavior() {
+            @Override
+            public int SceneWindowWidth() { return 960; }
+            @Override
+            public int SceneWindowHeight() { return 540; }
+        };
+        final BasicArrayList targets = this.scene.TargetGDGameLayerList;
+        layer.gdObject.set("", 1060, 100, 0);
+        assertTrue(cleanup.process(targets, 0, null));
+        assertFalse(cleanup.process(targets, 0, null, 1000));
+        layer.gdObject.set("", -20, 100, 0);
+        assertFalse(cleanup.process(targets, 0, null));
+        layer.gdObject.set("", 50, -20, 0);
+        assertTrue(cleanup.process(targets, 0, null));
+        layer.gdObject.set("", 50, 1541, 0);
+        assertTrue(cleanup.process(targets, 0, null, 1000));
+    }
+
+    public void testNamedPointsInInterpolatedExpression() throws Exception {
+        final GDGameLayer layer = this.layer(20);
+        final GDInstructionState state = this.scene.instructions;
+        state.registerPoint("Target", 0, "Left", 5, 2);
+        state.registerPoint("Target", 0, "Right", 5, 8);
+        state.registerPoint("Target", 1, "Left", 2, 1);
+        final GDInstructionOperands operands = new GDInstructionOperands(this.scene, this.game);
+        assertEquals(25.0, operands.number("Target.PointX(\"Left\")"), 0.001);
+        assertEquals(5.0, operands.number("lerp(Target.PointY(\"globals.Left\"),Target.PointY(\"Right\"),0.5)"), 0.001);
+        layer.gdObject.animation = 1;
+        assertEquals(22.0, operands.number("Target.PointX(\"Left\")"), 0.001);
+    }
+
+    public void testRandomPickReplacesPreviousIteration() throws Exception {
+        final GDGameLayer first = this.layer(0);
+        final GDGameLayer second = this.layer(15);
+        final GDGameLayer[] picked = new GDGameLayer[2];
+        final GDInstruction draw = this.node("PickRandomInstance", false, "", "Target")
+                .withInstanceFilters(11, new int[0]);
+        assertTrue(draw.executePicked(picked));
+        final GDGameLayer chosen = picked[1];
+        assertTrue(chosen == first || chosen == second);
+        this.scene.TargetGDGameLayerList.remove(chosen);
+        assertTrue(draw.executePicked(picked));
+        assertSame(chosen == first ? second : first, picked[1]);
+        this.scene.TargetGDGameLayerList.clear();
+        assertFalse(draw.executePicked(picked));
+    }
+
+    public void testStackSelectionSurvivesClear() throws Exception {
+        final GDGameLayer owner = this.layer(0);
+        final GDGameLayer first = this.layer(20);
+        final GDGameLayer second = this.layer(40);
+        final GDInstructionState state = this.scene.instructions;
+        state.stack(owner).add(second);
+        state.stack(owner).add(first);
+        final GDInstruction select = this.node("ObjectStack::ContainsAt",false,"","Target","Stack","Target","0","")
+                .withInstanceFilters(12, new int[0]);
+        assertTrue(select.execute());
+        state.stack(owner).clear();
+        final GDGameLayer[] saved = state.selectedLayers(this.scene,"Target",12);
+        assertEquals(1, saved.length);
+        assertSame(second,saved[0]);
+        assertFalse(select.execute());
+    }
+
+    public void testPositionTweenInSeconds() throws Exception {
+        final GDGameLayer actor = this.layer(0);
+        final GDInstruction tween = this.node("Tween::TweenBehavior::AddObjectPositionTween2",false,
+                "Target","Tween","slide","100","50","easeOutSine","1","no");
+        final long now = this.scene.instructions.sceneTime();
+        assertTrue(tween.execute());
+        this.scene.instructions.tweens.update(now + 500);
+        assertEquals(71, actor.getXP());
+        this.scene.instructions.tweens.update(now + 1000);
+        assertEquals(100, actor.getXP());
+        assertEquals(50, actor.getYP());
     }
 
     public void testAnimationEnded2OnPickedLayer() throws Exception {

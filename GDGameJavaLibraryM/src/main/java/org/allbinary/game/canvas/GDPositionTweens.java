@@ -13,6 +13,8 @@ final class GDPositionTweens {
         final boolean horizontal;
         double distance;
         boolean angular;
+        boolean resizing;
+        int initialSize;
         boolean alpha;
         float initialOpacity;
         int initialAngle;
@@ -40,7 +42,11 @@ final class GDPositionTweens {
             if (this.layer.isDestroyed()) { return true; }
             final double t = this.duration <= 0 ? 1.0 : Math.max(0, Math.min(1, (now - this.start) / (double)this.duration));
             final double progress;
-            if ("easeOutCubic".equals(this.easing)) {
+            if ("easeOutSine".equals(this.easing)) {
+                progress = Math.sin(t * Math.PI / 2);
+            } else if ("easeOutExpo".equals(this.easing)) {
+                progress = t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+            } else if ("easeOutCubic".equals(this.easing)) {
                 final double inverse = 1 - t;
                 progress = 1 - inverse * inverse * inverse;
             } else if ("easeInCirc".equals(this.easing)) {
@@ -56,7 +62,12 @@ final class GDPositionTweens {
             final int otherAmount = (int)Math.round(this.otherDistance * progress);
             final int otherDelta = otherAmount - this.otherAdvanced;
             this.otherAdvanced = otherAmount;
-            if (this.alpha) {
+            if (this.resizing) {
+                final int dimension = Math.max(0, this.initialSize + amount);
+                this.layer.gdObject.updateSize(this.horizontal ? dimension : this.layer.gdObject.width,
+                        this.horizontal ? this.layer.gdObject.height : dimension);
+                this.layer.updateSize();
+            } else if (this.alpha) {
                 this.layer.gdObject.opacity = (float)(this.initialOpacity + this.distance * progress);
                 this.layer.updateGDObject(0);
             } else if (this.angular) {
@@ -85,6 +96,15 @@ final class GDPositionTweens {
     void start(final GDGameLayer layer, final String name, final boolean horizontal, final double target,
             final String easing, final long now, final long duration, final boolean destroy) throws Exception {
         this.schedule(new Transition(layer, name, horizontal, target, easing, now, duration, destroy));
+    }
+
+    void startSize(final GDGameLayer layer, final String name, final boolean width, final double target,
+            final String easing, final long now, final long duration, final boolean destroy) throws Exception {
+        final Transition item = new Transition(layer, name, width, target, easing, now, duration, destroy);
+        item.resizing = true;
+        item.initialSize = width ? layer.gdObject.width : layer.gdObject.height;
+        item.distance = target - item.initialSize;
+        this.schedule(item);
     }
 
     void startOpacity(final GDGameLayer layer, final String name, final double target,

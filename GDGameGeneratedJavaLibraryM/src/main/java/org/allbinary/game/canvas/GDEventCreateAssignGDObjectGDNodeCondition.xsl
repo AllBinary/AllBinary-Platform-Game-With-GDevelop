@@ -168,7 +168,7 @@ Created By: Travis Berthelot
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
-                <xsl:when test="contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|',concat('|',$typeValue,'|')) or
+                <xsl:when test="$typeValue='ObjectStack::ContainsAt' or $typeValue='ObjectStack::Contains' or contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|',concat('|',$typeValue,'|')) or
                                 (($typeValue='PosX' or $typeValue='PosY') and ancestor::events[conditions[contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|',concat('|',type/value,'|'))] or actions[type/value='PickRandomInstance' or type/value='AjoutHasard']])">
                     <xsl:call-template name="instructionConditionGDNode">
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>

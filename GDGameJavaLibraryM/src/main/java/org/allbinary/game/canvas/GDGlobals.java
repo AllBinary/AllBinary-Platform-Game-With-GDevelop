@@ -21,6 +21,7 @@ import org.allbinary.game.layout.GDNode;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 import javax.microedition.media.Player;
+import org.allbinary.media.audio.CompositeSound;
 import org.allbinary.media.audio.NoPlayer;
 import org.allbinary.media.audio.Sound;
 import org.allbinary.media.audio.PlayerComposite;
@@ -119,6 +120,21 @@ public class GDGlobals {
     final HashMap<Integer, Channel> musicChannels = new HashMap<>();
 
     private final HashSet<Sound> loadedSounds = new HashSet<>();
+    private final HashMap<String, Sound> extensionSounds = new HashMap<>();
+
+    private static final class ExtensionSound extends CompositeSound {
+        ExtensionSound(final String name) {
+            super("resource:/wav/" + name);
+        }
+    }
+
+    void playExtensionSound(final String name) throws Exception {
+        if (!name.endsWith(".wav") || name.contains("/") || name.contains("\\") || name.contains("..")) {
+            throw new IllegalArgumentException("Expected a packaged WAV resource");
+        }
+        if (!this.extensionSounds.containsKey(name)) { this.extensionSounds.put(name, new ExtensionSound(name)); }
+        this.prepareAudio(this.extensionSounds.get(name)).start();
+    }
 
     public PlayerComposite prepareAudio(final Sound sound) throws Exception {
         this.loadedSounds.add(sound);

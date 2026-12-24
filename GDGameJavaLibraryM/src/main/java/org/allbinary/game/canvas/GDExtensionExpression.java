@@ -77,8 +77,12 @@ public class GDExtensionExpression extends GDNode {
                     args[p + 1] = frame.text(params[p]);
                 }
             }
-            if (args.length == types.length + 2 && "Value".equals(this.names[this.names.length-1]) && params.length > types.length+1) {
-                args[args.length-1] = frame.number(params[types.length+1]);
+            if (args.length == types.length + 2 && "Value".equals(this.names[this.names.length-1]) && params.length > types.length) {
+                // Some ActionWithOperator declarations include the value parameter in their signature.
+                final int valueIndex = "=".equals(params[types.length-1]) ? types.length : types.length+1;
+                if (valueIndex < params.length) {
+                    args[args.length-1] = frame.number(params[valueIndex]);
+                }
             }
             this.processExtensionParams(args, new int[args.length], new long[args.length], new float[args.length]);
         }
@@ -616,6 +620,12 @@ public class GDExtensionExpression extends GDNode {
         public void action(final String type, final boolean inverted, final String[] parameters) throws Exception {
             if (this.receiverDeleted) { return; }
             switch (type) {
+                case "Tween::TweenBehavior::AddObjectWidthTween2":
+                case "Tween::TweenBehavior::AddObjectHeightTween2":
+                    this.state.tweens.startSize(this.target(parameters[0]), this.text(parameters[2]), type.endsWith("WidthTween2"),
+                            this.number(parameters[3]), this.text(parameters[4]), this.state.sceneTime(),
+                            (long)(1000 * this.number(parameters[5])), this.truth(parameters[6]));
+                    return;
                 case "TextObject::ChangeColor":
                     this.target(parameters[0]).textStyle().color = GDRichText.rgb(this.text(parameters[1]));
                     return;
@@ -707,6 +717,10 @@ public class GDExtensionExpression extends GDNode {
                 case "CopyVariableToArgument2":
                 case "CopyArgumentToVariable":
                 case "CopyArgumentToVariable2":
+                case "PlaySound":
+                    this.game.playExtensionSound(parameters[1]);
+                    return;
+                case "SetZOrder":
                 case "VariableRemoveChild":
                     final String operation = "CopyArgumentToVariable".equals(type) ? "CopyArgumentToVariable2" : type;
                     final boolean copyOut = type.equals("CopyVariableToArgument") || type.equals("CopyVariableToArgument2");

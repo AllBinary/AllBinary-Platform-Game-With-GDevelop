@@ -677,7 +677,7 @@ Created By: Travis Berthelot
                             <xsl:text>&#10;</xsl:text>
                             //Action - //<xsl:value-of select="type/value" /> - call
                             <xsl:choose>
-                                <xsl:when test="../events and $methodCall='process()' and ancestor::layouts and not(../conditions) and ../actions[type/value='Wait'] and not(../actions[type/value='Wait' and not(number(parameters[1])=number(parameters[1]))]) and not(../actions[type/value='Create' or type/value='CreateByName']) and not(ancestor::events[type='BuiltinCommonInstructions::ForEach']) and preceding-sibling::actions[type/value='Wait'] and not(type/value='Wait')">
+                                <xsl:when test="../events and $methodCall='process()' and ancestor::layouts and (not(../conditions) or ../conditions[type/value='ObjectStack::ObjectStack::Height']) and ../actions[type/value='Wait'] and not(../actions[type/value='Wait' and not(number(parameters[1])=number(parameters[1]))]) and not(../actions[type/value='Create' or type/value='CreateByName']) and not(ancestor::events[type='BuiltinCommonInstructions::ForEach']) and preceding-sibling::actions[type/value='Wait'] and not(type/value='Wait')">
                             this.globals.instructions.afterSeconds(<xsl:value-of select="sum(preceding-sibling::actions[type/value='Wait']/parameters[1])"/>,
                                 this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />]);
                                 </xsl:when>

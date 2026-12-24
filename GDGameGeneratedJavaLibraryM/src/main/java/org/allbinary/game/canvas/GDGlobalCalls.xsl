@@ -563,7 +563,9 @@
         <xsl:variable name="lower" select="translate(name, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')"/>
         <xsl:variable name="speed" select="type = 'number' and contains($lower, 'speed')"/>
         <xsl:variable name="writes" select="ancestor::layouts//actions[(type/value = 'SetNumberVariable' or type/value = 'ModVarScene') and parameters[1] = current()/name]/parameters[3]"/>
-        <xsl:variable name="fractionalWrite" select="$writes[number(.) = number(.) and number(.) != floor(number(.)) or contains(., '.ScaleX()') or contains(., '.ScaleY()')]"/>
+        <xsl:variable name="fractionalWrite" select="$writes[number(.) = number(.) and number(.) != floor(number(.)) or contains(., '.ScaleX()') or contains(., '.ScaleY()') or
+            (contains(., 'TimeDelta()') and (contains($lower, 'delay') or contains($lower, 'time')) and
+             not(contains(., 'round(') or contains(., 'floor(') or contains(., 'ceil(')))]"/>
         <xsl:variable name="floating" select="$fractionalWrite or contains(name, 'Float') or contains($lower, '_speed') or ($number = $number and floor($number) != $number)"/>
         <xsl:variable name="long" select="contains(name, 'time') or contains(name, 'Time') or contains(name, 'Delay') or contains(name, 'Long') or contains(name, 'MAX_VALUE') or $number &gt; 2147483647 or $number &lt; -2147483648"/>
         <xsl:choose>

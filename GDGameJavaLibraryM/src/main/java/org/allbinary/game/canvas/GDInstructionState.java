@@ -118,6 +118,48 @@ public final class GDInstructionState {
         return !this.disabledBehaviors.containsKey(layer) || !this.disabledBehaviors.get(layer).contains(behavior);
     }
 
+    private final WeakHashMap<GDGameLayer, ArrayList<GDGameLayer>> stacks = new WeakHashMap<>();
+    private final WeakHashMap<GDGameLayer, String[]> flipNames = new WeakHashMap<>();
+
+    ArrayList<GDGameLayer> stack(final GDGameLayer owner) throws Exception {
+        if (!this.stacks.containsKey(owner)) { this.stacks.put(owner, new ArrayList<>()); }
+        final ArrayList<GDGameLayer> stack = this.stacks.get(owner);
+        for (int i = stack.size()-1; i >= 0; i--) {
+            if (stack.get(i).isDestroyed()) { stack.remove(i); }
+        }
+        return stack;
+    }
+
+    public void configureFlip(final GDGameLayer layer, final String front, final String back) {
+        if (!this.flipNames.containsKey(layer)) { this.flipNames.put(layer, new String[]{front, back}); }
+    }
+
+    boolean flipped(final GDGameLayer layer) {
+        return this.flipNames.containsKey(layer) && this.flipNames.get(layer)[1].equals(
+                layer.gdObject.getAnimationFromIndex(layer.gdObject.animation));
+    }
+
+    void flip(final GDGameLayer layer, final boolean back) throws Exception {
+        if (this.flipNames.containsKey(layer)) {
+            final String name = this.flipNames.get(layer)[back ? 1 : 0];
+            if (layer.gdObject.setAnimation(layer.gdObject.getAnimation(name))) { layer.resetAnimation(); }
+        }
+    }
+
+    private final HashMap<String, int[]> spritePoints = new HashMap<>();
+
+    public boolean needsSpritePoints() { return this.spritePoints.isEmpty(); }
+
+    public void registerPoint(final String name, final int animation, final String point, final int x, final int y) {
+        this.spritePoints.put(name + "/" + animation + "/" + point, new int[]{x, y});
+    }
+
+    int pointOffset(final GDGameLayer layer, final String point, final int axis, final int fallback) {
+        if (this.spritePoints.isEmpty()) { return fallback; }
+        final String key = layer.gdObject.name + "/" + layer.gdObject.animation + "/" + point;
+        return this.spritePoints.containsKey(key) ? this.spritePoints.get(key)[axis] : fallback;
+    }
+
     private int pressedButton = 1;
 
     public boolean pointerDown(final String name) {
@@ -683,6 +725,9 @@ public final class GDInstructionState {
         this.disabledBehaviors.clear();
         this.topDown.reset();
         this.paths.clear();
+        this.spritePoints.clear();
+        this.stacks.clear();
+        this.flipNames.clear();
         this.flashes.clear();
         this.platforms.reset();
         this.worlds.clear();
@@ -841,6 +886,13 @@ public final class GDInstructionState {
     final HashMap<Integer, GDGameLayer> nearestByNode = new HashMap<>();
     final Random instanceRandom = new Random();
     private final HashMap<Integer, GDInstanceSelection> instancePicks = new HashMap<>();
+
+    public GDGameLayer[] selectedLayers(final GDSceneGlobals scene, final String name, final int node) throws Exception {
+        final ArrayList<GDGameLayer> layers = new ArrayList<>();
+        this.variables.collect(scene, name, layers);
+        this.picks(node).restrict(layers);
+        return layers.toArray(new GDGameLayer[0]);
+    }
 
     GDInstanceSelection picks(final int node) {
         if (!this.instancePicks.containsKey(node)) { this.instancePicks.put(node, new GDInstanceSelection()); }

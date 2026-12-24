@@ -365,6 +365,14 @@ Created By: Travis Berthelot
                         this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta = this.globals.instructions.beginFrame(
                                 this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
 
+                        <xsl:if test="objects/animations/directions/sprites/points or /game/objects/animations/directions/sprites/points">
+                        if (this.globals.instructions.needsSpritePoints()) {
+                            <xsl:for-each select="/game/objects/animations/directions[1]/sprites[1]/points[x and y] | objects/animations/directions[1]/sprites[1]/points[x and y]">
+                            this.globals.instructions.registerPoint("<xsl:value-of select="ancestor::objects[1]/name"/>", <xsl:value-of select="count(ancestor::animations[1]/preceding-sibling::animations)"/>,
+                                    "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>", (int)(<xsl:value-of select="x"/>), (int)(<xsl:value-of select="y"/>));
+                            </xsl:for-each>
+                        }
+                        </xsl:if>
                         if(this.globals.processingMotionEventListIndex == 0) {
                             this.globals.processingMotionEventListIndex = 1;
                             this.globals.inUseMotionEventListIndex = 0;
@@ -499,7 +507,8 @@ Created By: Travis Berthelot
                                //Behavior name=<xsl:value-of select="name" /> as <xsl:value-of select="type" /> extraBorder=<xsl:value-of select="extraBorder" />
                                <xsl:if test="type = 'DestroyOutsideBehavior::DestroyOutside'" >
                                //this.logUtil.putF("Behavior objectName=<xsl:value-of select="$objectName" /> name=<xsl:value-of select="name" /> as <xsl:value-of select="type" /> extraBorder=<xsl:value-of select="extraBorder" />: check", this, this.commonStrings.PROCESS);
-                               if(this.globals.destroyOutsideBehavior.process(this.globals.<xsl:value-of select="$objectName" />GDGameLayerList, index, this.globals.graphics)) {
+                               if(this.globals.destroyOutsideBehavior.process(this.globals.<xsl:value-of select="$objectName" />GDGameLayerList, index, this.globals.graphics,
+                                       <xsl:choose><xsl:when test="extraBorder"><xsl:value-of select="extraBorder"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>)) {
                                    //this.logUtil.putF("Behavior objectName=<xsl:value-of select="$objectName" /> name=<xsl:value-of select="name" /> as <xsl:value-of select="type" /> extraBorder=<xsl:value-of select="extraBorder" />: remove", this, this.commonStrings.PROCESS);
                                    removeList.add(this.globals.<xsl:value-of select="$objectName" />GDGameLayerList.get(index));
                                }
@@ -541,6 +550,11 @@ Created By: Travis Berthelot
                                <xsl:if test="scrollAtlas">
                                this.globals.instructions.updateScroll(gameLayer);
                                </xsl:if>
+                               <xsl:for-each select="behaviors[type='ThreeDFlip::ThreeDFlip' and FlippingMethod='Animation']">
+                               this.globals.instructions.configureFlip(gameLayer,
+                                   "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="FrontAnimation"/></xsl:call-template>",
+                                   "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="BackAnimation"/></xsl:call-template>");
+                               </xsl:for-each>
                                <xsl:if test="type='TextInput::TextInputObject'">
                                this.globals.instructions.updateInputFocus(gameLayer);
                                </xsl:if>

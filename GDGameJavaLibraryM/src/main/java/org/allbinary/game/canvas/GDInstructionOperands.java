@@ -391,6 +391,10 @@ class GDInstructionOperands {
                             return this.variableText(object, GDInstructionOperands.path(arg));
                         }
                     }
+                    if (function.endsWith(".ObjectName")) {
+                        this.collect(function.substring(0, function.length() - ".ObjectName".length()), this.other);
+                        return this.other.isEmpty() ? "" : this.other.get(0).gdObject.name;
+                    }
                     if (function.endsWith(".String")) {
                         this.collect(function.substring(0, function.length() - ".String".length()), this.other);
                         return this.other.isEmpty() ? "" : this.other.get(0).Text();
@@ -731,11 +735,16 @@ class GDInstructionOperands {
                                 && this.state.physics().hasAnchor(layer,GDInstructionOperands.path(GDInstructionOperands.unquote(arg)))) {
                             return this.state.physics().anchorValue(layer,GDInstructionOperands.path(GDInstructionOperands.unquote(arg)),"PointX".equals(method));
                         }
-                        if ("PointX".equals(method)) {
-                            final int offset = Math.round(Math.abs(layer.gdObject.scaleX) * this.pointOffsetX);
-                            return layer.getXP() + (layer.gdObject.scaleX < 0 ? layer.gdObject.width - offset : offset);
+                        if ("PointX".equals(method) || "PointY".equals(method)) {
+                            final boolean horizontal = "PointX".equals(method);
+                            final String point = GDInstructionOperands.path(GDInstructionOperands.unquote(arg));
+                            final int coordinate = this.state.pointOffset(layer, point, horizontal ? 0 : 1,
+                                    horizontal ? this.pointOffsetX : this.pointOffsetY);
+                            final float scale = horizontal ? layer.gdObject.scaleX : layer.gdObject.scaleY;
+                            final int offset = Math.round(Math.abs(scale) * coordinate);
+                            final int dimension = horizontal ? layer.gdObject.width : layer.gdObject.height;
+                            return (horizontal ? layer.getXP() : layer.getYP()) + (scale < 0 ? dimension - offset : offset);
                         }
-                        if ("PointY".equals(method)) { return layer.getYP() + this.pointOffsetY; }
                         return this.expressionProperty(layer.gdObject, method);
                     }
             }

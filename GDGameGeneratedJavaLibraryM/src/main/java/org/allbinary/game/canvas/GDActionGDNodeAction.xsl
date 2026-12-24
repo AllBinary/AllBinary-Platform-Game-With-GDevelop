@@ -465,7 +465,8 @@ Created By: Travis Berthelot
                     <xsl:when test="(($typeValue = 'ChangeAnimation' or $typeValue = 'ModVarScene') and ../conditions[type/value='Animation'] and ../conditions[type/value='IsCursorOnObject'] and ancestor::events/conditions[type/value='MouseButtonReleased'])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="($typeValue='ActivateBehavior' and parameters[2]='Anchor') or starts-with($typeValue,'TopDownMovementBehavior::Simulate') or $typeValue='TextInput::TextInputObject::SetText' or $typeValue='TiledUnitsBar::TiledUnitsBar::SetValue' or $typeValue='TiledSpriteObject::XOffset' or $typeValue='TiledSpriteObject::YOffset' or $typeValue='MultitouchJoystick::MultitouchJoystick::ActivateJoystick' or $typeValue='RotateTowardAngle' or ($typeValue='AddForceAL' and parameters[contains(.,'::this.gdUtil.Joystick')])">
+                    <xsl:when test="($typeValue='ActivateBehavior' and parameters[2]='Anchor') or starts-with($typeValue,'TopDownMovementBehavior::Simulate') or $typeValue='ObjectStack::ObjectStack::AddOnTop' or $typeValue='ObjectStack::ObjectStack::Clear' or
+                                    $typeValue='ThreeDFlip::ThreeDFlip::FlipToSecond' or $typeValue='TextInput::TextInputObject::SetText' or $typeValue='TiledUnitsBar::TiledUnitsBar::SetValue' or $typeValue='TiledSpriteObject::XOffset' or $typeValue='TiledSpriteObject::YOffset' or $typeValue='MultitouchJoystick::MultitouchJoystick::ActivateJoystick' or $typeValue='RotateTowardAngle' or ($typeValue='AddForceAL' and parameters[contains(.,'::this.gdUtil.Joystick')])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="(starts-with($typeValue,'Flash::Flash') and (substring-after(substring-after($typeValue,'::'),'::')='Flash' or contains($typeValue,'::Stop') or contains($typeValue,'::SetHalfPeriodTime'))) or $typeValue='SpriteToggleSwitch::SpriteToggleSwitch::SetChecked' or $typeValue='DraggablePhysics::DraggablePhysics::SetMaxForce' or
@@ -502,6 +503,8 @@ Created By: Travis Berthelot
                 <xsl:when test="
                                 $typeValue = 'CentreCamera' or $typeValue = 'CenterCameraOnObject' or
                                 $typeValue = 'SetCenter' or $typeValue = 'SetCenterX' or $typeValue = 'SetCenterY' or
+                                $typeValue = 'Tween::TweenBehavior::AddObjectOpacityTween2' or
+                                $typeValue = 'Tween::TweenBehavior::AddObjectPositionTween2' or
                                 $typeValue = 'Tween::AddObjectOpacityTween' or $typeValue = 'Tween::AddObjectAngleTween' or $typeValue = 'Tween::AddObjectPositionTween' or $typeValue = 'Tween::AddObjectPositionXTween' or $typeValue = 'Tween::AddObjectPositionYTween' or
                                 $typeValue = 'FlippableCapability::FlippableBehavior::FlipX' or
                                 ($typeValue = 'ActivateBehavior' and parameters[2]='PlatformerObject') or
@@ -3184,6 +3187,22 @@ Created By: Travis Berthelot
 
                 </xsl:when>
                 
+                <xsl:when test="not(contains($forExtension,'found')) and ../conditions[type/value='ObjectStack::Contains' and parameters[4]=current()/parameters[2]] and /game/eventsFunctionsExtensions[name=substring-before($typeValue,'::')]/eventsFunctions[name=substring-after($typeValue,'::') and count(parameters)=3 and parameters[1]/type='objectList' and parameters[2]/type='behavior' and parameters[3]/type='objectList'] and ancestor::layouts[1]/objects[name=current()/parameters[4]]">
+                    <xsl:variable name="created" select="parameters[4]"/>
+                    <xsl:variable name="selection" select="../conditions[type/value='ObjectStack::Contains' and parameters[4]=current()/parameters[2]][1]"/>
+                    @Override
+                    public boolean process() throws Exception {
+                        final GDGameLayer[] selected = this.globals.instructions.selectedLayers(this.globals, "<xsl:value-of select="parameters[2]"/>", <xsl:value-of select="number(substring(generate-id($selection),2)-65536)"/>);
+                        if (selected.length == 0) { return false; }
+                        return ((GDExtensionExpression) this.gdExtensionGDNodes.<xsl:value-of select="translate($typeValue, ':', '_')"/>GDNode).processBehavior(
+                            this.globals, new String[]{"<xsl:value-of select="parameters[2]"/>","<xsl:value-of select="parameters[3]"/>","<xsl:value-of select="$created"/>"},
+                            new String[]{"objectList","behavior","objectList"}, -1, selected,
+                            new GDExtensionObjectList(<xsl:value-of select="$layoutIndex"/>, "<xsl:value-of select="$created"/>",
+                                    this.gdObjectsFactory.<xsl:value-of select="$created"/>GDObjectFactory, this.resources.<xsl:value-of select="$created"/>GDGameLayerFactory,
+                                    this.globals.<xsl:value-of select="$created"/>GDGameLayerList, this.imageResources.<xsl:value-of select="$created"/>Rectangle.getWidth(),
+                                    this.imageResources.<xsl:value-of select="$created"/>Rectangle.getHeight(), this.scale));
+                    }
+                </xsl:when>
                 <xsl:when test="not(contains($forExtension,'found')) and /game/eventsFunctionsExtensions[name=substring-before($typeValue,'::')]/eventsFunctions[name=substring-after($typeValue,'::') and count(parameters)=2 and parameters[1]/type='objectList' and parameters[2]/type='string' and .//conditions[type/value='CompareArgumentAsString'] and not(.//actions[not(type/value='SetObjectVariableAsBoolean')])]">
                     private boolean invokeObjectAction(final int index, final GDGameLayer[] picked) throws Exception {
                         return ((GDExtensionExpression) this.gdExtensionGDNodes.<xsl:value-of select="translate($typeValue, ':', '_')"/>GDNode).processBehavior(

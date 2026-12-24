@@ -113,6 +113,12 @@ Created By: Travis Berthelot
                         <xsl:if test="not(contains($forExtension, 'found'))" >
                         @Override
                         public boolean process() throws Exception {
+                            <xsl:choose>
+                            <xsl:when test="count(../conditions[type/value='CollisionNP'])=1 and preceding-sibling::conditions[type/value='CollisionNP' and not(type/inverted='true') and (parameters[1]=$name or parameters[2]=$name) and not(key('objectsGroupsByName',string(parameters[1]))) and not(key('objectsGroupsByName',string(parameters[2])))]">
+                            // The collision supplied the two instances. Testing the full list can match a different object.
+                            return this.processGD(this.gameGlobals.tempGameLayerArray);
+                            </xsl:when>
+                            <xsl:otherwise>
                             super.processStats();
                         
                             boolean result = false;
@@ -151,6 +157,8 @@ Created By: Travis Berthelot
                             }
 
                             return result;
+                            </xsl:otherwise>
+                            </xsl:choose>
 
                         }
 

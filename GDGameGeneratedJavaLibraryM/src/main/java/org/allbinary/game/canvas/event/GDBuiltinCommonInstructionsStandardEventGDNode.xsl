@@ -247,7 +247,7 @@ Created By: Travis Berthelot
                             //Event nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="type" /> <xsl:if test="target" > target=<xsl:value-of select="target" /></xsl:if>
                             //Events only - //Event - //<xsl:value-of select="type" /> - call
                             <xsl:choose>
-                            <xsl:when test="$process='process()' and ancestor::layouts and not(../conditions) and ../actions[type/value='Wait'] and not(../actions[type/value='Wait' and not(number(parameters[1])=number(parameters[1]))]) and not(../actions[type/value='Create' or type/value='CreateByName']) and not(ancestor::events[type='BuiltinCommonInstructions::ForEach'])">
+                            <xsl:when test="$process='process()' and ancestor::layouts and (not(../conditions) or ../conditions[type/value='ObjectStack::ObjectStack::Height']) and ../actions[type/value='Wait'] and not(../actions[type/value='Wait' and not(number(parameters[1])=number(parameters[1]))]) and not(../actions[type/value='Create' or type/value='CreateByName']) and not(ancestor::events[type='BuiltinCommonInstructions::ForEach'])">
                             this.globals.instructions.afterSeconds(<xsl:value-of select="sum(../actions[type/value='Wait']/parameters[1])"/>,
                                 this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />]);
                             </xsl:when>

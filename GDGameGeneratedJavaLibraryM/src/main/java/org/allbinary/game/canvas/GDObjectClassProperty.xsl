@@ -137,7 +137,7 @@ Created By: Travis Berthelot
 
         //behaviorsAsString=<xsl:value-of select="$behaviorsAsString" />
         <xsl:if test="contains($behaviorsAsString, 'DestroyOutsideBehavior::DestroyOutside,')" >
-            public final GDBehavior destroyOutsideBehavior = new DestroyOutsideBehavior();
+            public final DestroyOutsideBehavior destroyOutsideBehavior = new DestroyOutsideBehavior();
         </xsl:if>
         
         //objects - all - //objectsClassProperty - START

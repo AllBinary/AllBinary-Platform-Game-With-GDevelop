@@ -142,7 +142,7 @@ Created By: Travis Berthelot
                         @Override      
                         public boolean processGD(final GDGameLayer[] gameLayerArray) throws Exception {
                             super.processGDStats(gameLayerArray);
-                            <xsl:if test="$deleteObject and ../conditions[type/value='AnimationEnded2' and parameters[1]=$name]">
+                            <xsl:if test="$deleteObject and ../conditions[(type/value='AnimationEnded2' and parameters[1]=$name) or ((type/value='PickRandomInstance' or type/value='AjoutHasard') and parameters[2]=$name)]">
                             <xsl:variable name="slot" select="count($deleteObject/preceding::objects) + count($deleteObject/preceding::objectsGroups)"/>
                             if (gameLayerArray.length <xsl:text disable-output-escaping="yes">&gt;</xsl:text> <xsl:value-of select="$slot"/>) {
                                 final GDGameLayer picked = gameLayerArray[<xsl:value-of select="$slot"/>];
