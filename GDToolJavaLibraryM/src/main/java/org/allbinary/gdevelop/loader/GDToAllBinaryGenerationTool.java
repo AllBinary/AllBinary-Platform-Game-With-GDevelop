@@ -93,6 +93,7 @@ public class GDToAllBinaryGenerationTool
     private final GDToAllBinaryRotationGenerator allBinaryRotationGenerator = new GDToAllBinaryRotationGenerator();
 
     private final GDToAllBinaryGlobalGenerator midletGenerator = new GDToAllBinaryGlobalGenerator();
+    private final GDToOptionalLibrariesPomGenerator optionalLibrariesPomGenerator = new GDToOptionalLibrariesPomGenerator();
     private final GDLayoutsToAllBinaryGenerator levelBuilderGenerator = new GDLayoutsToAllBinaryGenerator(
             this.gdData.GD_BASE_LEVEL_BUILDER,
             "GDGameBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\level\\GDGame", "LevelBuilder.java");
@@ -275,6 +276,7 @@ public class GDToAllBinaryGenerationTool
             this.threedEarlyResourceInitializationGenerator.process(this.soundsGenerator);
             this.threedSceneEarlyResourceInitializationGenerator.process(threedDFileList);
         }
+        this.optionalLibrariesPomGenerator.process(gameAsConfigurationJSONObject);
         this.midletGenerator.process();
         this.allBinaryResourcesGenerator.process(twoDFileList);
         this.levelBuilderGenerator.process();

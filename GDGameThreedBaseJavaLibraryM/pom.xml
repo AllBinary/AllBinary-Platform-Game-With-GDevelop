@@ -292,9 +292,10 @@
             <optional>true</optional>
         </dependency>        
 
+        <!-- The generated list of the libraries that only some games use -->
         <dependency>
-            <groupId>org.allbinary.game.threed</groupId>
-            <artifactId>AllBinaryToMin3dWorldJavaLibrary</artifactId>
+            <groupId>org.allbinary.game.gd</groupId>
+            <artifactId>GDGameOptionalLibrariesJavaLibrary</artifactId>
             <version>1.0.0-SNAPSHOT</version>
         </dependency>
 

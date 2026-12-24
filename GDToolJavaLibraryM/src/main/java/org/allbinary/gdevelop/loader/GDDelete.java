@@ -193,9 +193,6 @@ public class GDDelete {
         exclusionList3.add("GDGameAllBinarySceneControllerFactory.java");
         exclusionList3.add("GDGameSceneController.java");
         exclusionList3.add("GDGameThirdPersonCameraLayer.java");
-        exclusionList3.add("GDGameWorld.java");
-        exclusionList3.add("GDGameWorldModel.java");
-        exclusionList3.add("GDGameForestWorld.java");
         exclusionList3.add("GDCameraInputProcessor.java");
         exclusionList3.add("RendererActivity.java");
         exclusionList3.add("TitleThreedResources.java");
@@ -222,6 +219,7 @@ public class GDDelete {
         final BasicArrayList exclusionList4 = new BasicArrayListD();
         
         exclusionList4.add("GDGameThreedLevelBuilder.java");
+        exclusionList4.add("GDGameWorld.java");
         exclusionList4.add("AppRendererShaderUpdaterFactory.java");
         
         final BasicArrayList files4 = this.getFiles(

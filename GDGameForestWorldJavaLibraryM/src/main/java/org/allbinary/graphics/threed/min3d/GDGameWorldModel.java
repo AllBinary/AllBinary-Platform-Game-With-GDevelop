@@ -17,6 +17,7 @@ package org.allbinary.graphics.threed.min3d;
 
 import org.allbinary.graphics.threed.world.ActorPart;
 import org.allbinary.util.BasicArrayList;
+import org.allbinary.util.BasicArrayListUtil;
 
 /**
  * A mesh that the forest draws at the place of every layer of an object
@@ -38,6 +39,6 @@ public class GDGameWorldModel
 
     public BasicArrayList getLayerList()
     {
-        return GDGameCameraSetup.EMPTY_LIST;
+        return BasicArrayListUtil.getInstance().getImmutableInstance();
     }
 }

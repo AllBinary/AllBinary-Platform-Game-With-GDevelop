@@ -42,11 +42,14 @@ public class GDGameWorld
     }
 
     /**
+     * @param cameraDistance behind what the camera looks at
+     * @param cameraHeight above it
+     * @param targetHeight of the point the camera looks at above the object
      * @param positionArray gets the wanted place of the camera
      * @param targetArray gets the place it looks at
      * @return false if the camera has to find its own place
      */
-    public boolean getCamera(final GDGameCameraSetup gdGameCameraSetup, final float[] positionArray, final float[] targetArray)
+    public boolean getCamera(final float cameraDistance, final float cameraHeight, final float targetHeight, final float[] positionArray, final float[] targetArray)
     {
         return false;
     }

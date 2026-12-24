@@ -24,6 +24,7 @@
 
         <module>../platform/j2se/GDGameThreedJ2SEWithSWTJOGLResourceJavaLibraryM</module>
         <module>../platform/j2se/GDGameThreedBaseJ2SEWithSWTJOGLJavaLibraryM</module>
+        <module>../GDGameOptionalLibrariesP</module>
         <module>../GDGameThreedBaseJavaLibraryM</module>
         <module>../GDGameThreedPreBaseJavaLibraryM</module>
         <module>../platform/android/GDGameThreedAndroidResourcesTempJavaLibraryM</module>

@@ -61,7 +61,7 @@ implements TickableInterface
     @Override
     public void updateCamera()
     {
-        if (this.gdGameCameraSetup.getWorld().getCamera(this.gdGameCameraSetup, this.positionArray, this.targetArray)) {
+        if (this.gdGameCameraSetup.getWorld().getCamera(this.gdGameCameraSetup.distance, this.gdGameCameraSetup.height, this.gdGameCameraSetup.targetHeight, this.positionArray, this.targetArray)) {
             this.place(this.positionArray[0], this.positionArray[1], this.positionArray[2], this.targetArray[0], this.targetArray[1], this.targetArray[2]);
             return;
         }

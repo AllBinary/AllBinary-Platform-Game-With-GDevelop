@@ -179,7 +179,7 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
         return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="object" />GDGameLayerList;
     }
                     </xsl:for-each>
-                    <xsl:for-each select="world" >
+                    <xsl:for-each select="world[type = 'forest']" >
 
     private final GDGameWorld gdGameWorld = new GDGameForestWorld() {
         <xsl:if test="demo = 'true'" >
