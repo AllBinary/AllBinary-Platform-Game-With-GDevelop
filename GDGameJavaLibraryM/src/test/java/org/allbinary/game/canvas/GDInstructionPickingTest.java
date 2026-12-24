@@ -129,6 +129,36 @@ public final class GDInstructionPickingTest extends TestCase {
         assertFalse(two.running());
     }
 
+    public void testPlatformDiveAndDash() throws Exception {
+        final GDGameLayer player = this.layer(0);
+        final GDGameLayer floor = this.layer(0);
+        floor.setPosition(0,10,0);
+        final BasicArrayListD surfaces = new BasicArrayListD();
+        surfaces.add(floor);
+        final GDPlatformMotion motion = this.scene.instructions.platforms;
+        motion.addSurfaces(surfaces);
+        motion.configureDash(player,500,1500,750,0,0.125,0.5);
+        motion.configureDive(player,1000,8000,3000);
+        motion.step(player,16,1000,700,600,250,5000,5000);
+        assertTrue(motion.canJump(player));
+        motion.control(player,"Jump");
+        motion.step(player,100,1000,700,600,250,5000,5000);
+        assertFalse(motion.canJump(player));
+        assertTrue(motion.jumping(player));
+        motion.dive(player);
+        motion.step(player,50,1000,700,600,250,5000,5000);
+        assertTrue(motion.grounded(player));
+        assertEquals(0,player.getYP());
+        motion.dash(player);
+        motion.step(player,100,1000,700,600,250,5000,5000);
+        assertEquals(650.0,motion.horizontalSpeed(player),0.01);
+        motion.dash(player);
+        motion.step(player,100,1000,700,600,250,5000,5000);
+        assertEquals(750.0,motion.horizontalSpeed(player),0.01);
+        motion.step(player,100,1000,700,600,250,5000,5000);
+        assertTrue(motion.horizontalSpeed(player)<=250);
+    }
+
     public void testCoyoteJumpWindow() throws Exception {
         final GDPlatformMotion motion = this.scene.instructions.platforms;
         final GDGameLayer floor = this.layer(0);
@@ -228,6 +258,32 @@ public final class GDInstructionPickingTest extends TestCase {
         assertTrue(finished.execute());
         tweens.start(actor,"walk",true,0,"linear",500,500,false);
         assertFalse(finished.execute());
+    }
+
+    public void testRestorePlacementAfterSceneChange() throws Exception {
+        final GDGameLayer first = this.layer(50);
+        final GDGameLayer second = this.layer(100);
+        first.gdObject.setX(50);
+        first.gdObject.setY(-7);
+        first.rememberPlacement();
+        second.gdObject.setX(100);
+        second.rememberPlacement();
+        first.gdObject.setX(125);
+        first.gdObject.setY(80);
+        second.gdObject.setX(0);
+        first.restorePlacement();
+        second.restorePlacement();
+        assertEquals(50, first.gdObject.xP);
+        assertEquals(-7, first.getYP());
+        assertEquals(100, second.getXP());
+    }
+
+    public void testMinimumFrameRateBoundsStallsAndKeepsFractions() {
+        final GDInstructionState state = this.scene.instructions;
+        assertEquals(50L, state.beginFrame(600, 20));
+        assertEquals(12L, state.beginFrame(12, 20));
+        assertEquals(200L, state.beginFrame(200, 0));
+        assertEquals(125L, state.beginFrame(100, 16) + state.beginFrame(100, 16));
     }
 
     public void testRecycledLayerStartsWithFreshMotionAndTimers() throws Exception {
@@ -430,6 +486,48 @@ public final class GDInstructionPickingTest extends TestCase {
         assertSame(chosen == first ? second : first, picked[1]);
         this.scene.TargetGDGameLayerList.clear();
         assertFalse(draw.executePicked(picked));
+    }
+
+    public void testStackRejectsDuplicatesAndRemovesOnlyPickedItems() throws Exception {
+        final GDGameLayer first = this.layer(0);
+        final GDGameLayer second = this.layer(20);
+        final GDInstructionState state = this.scene.instructions;
+        final GDInstruction add = this.node("ObjectStack::ObjectStack::AddOnTop",false,"Target","Stack","Target","");
+        assertTrue(add.execute());
+        assertTrue(add.execute());
+        assertEquals(2, state.stack(first).size());
+        assertSame(first, state.stack(first).get(0));
+        assertSame(second, state.stack(first).get(1));
+        final GDInstruction pick = this.node("ObjectStack::ContainsAt",false,"","Target","Stack","Target","0","")
+                .withInstanceFilters(22, new int[0]);
+        assertTrue(pick.execute());
+        final GDInstruction remove = this.node("ObjectStack::ObjectStack::Remove",false,"Target","Stack","Target","")
+                .withInstanceFilters(-1, new int[]{22});
+        assertTrue(remove.execute());
+        assertEquals(1, state.stack(first).size());
+        assertSame(second, state.stack(first).get(0));
+    }
+
+    public void testStackBoundsAndFilteredIteration() throws Exception {
+        final GDGameLayer owner = this.layer(0);
+        final GDGameLayer first = this.layer(20);
+        final GDGameLayer last = this.layer(40);
+        final GDInstructionState state = this.scene.instructions;
+        state.stack(owner).add(first);
+        state.stack(owner).add(last);
+        final GDInstruction top = this.node("ObjectStack::HasOnTop",false,"","Target","Stack","Target","")
+                .withInstanceFilters(31, new int[0]);
+        assertTrue(top.execute());
+        assertSame(last, state.selectedLayers(this.scene,"Target",31)[0]);
+        final GDInstruction range = this.node("ObjectStack::ContainsBetween",false,"","Target","Stack","Target","-1","0","")
+                .withInstanceFilters(32, new int[0]);
+        assertTrue(range.execute());
+        assertSame(first, state.selectedLayers(this.scene,"Target",32)[0]);
+        final GDInstruction move = this.node("SetX",false,"Target","=","73").withInstanceFilters(-1,new int[]{32}).withObjectSlot(0);
+        assertFalse(move.executePicked(new GDGameLayer[]{last}));
+        assertEquals(40, last.gdObject.X());
+        assertTrue(move.executePicked(new GDGameLayer[]{first}));
+        assertEquals(73, first.gdObject.X());
     }
 
     public void testStackSelectionSurvivesClear() throws Exception {
@@ -636,6 +734,49 @@ public final class GDInstructionPickingTest extends TestCase {
         assertNotSame(original, layer.gdObject.basicColor);
         this.scene.instructions.reset();
         assertSame(original, layer.gdObject.basicColor);
+    }
+
+    public void testDragRetainsGrabOffsetAndReleasesOnlyItsPointer() throws Exception {
+        final GDGameLayer first = this.layer(10);
+        final GDGameLayer second = this.layer(40);
+        first.setVisible(true);
+        second.setVisible(true);
+        final GDInstructionState state = this.scene.instructions;
+        final PointFactory points = PointFactory.getInstance();
+        state.startTouch(7,points.createXY(39,4));
+        state.beginDrag(7,this.scene.TargetGDGameLayerList,"Draggable",5,0);
+        state.moveTouch(8,points.createXY(100,20),false);
+        assertEquals(40,second.getXP());
+        state.moveTouch(7,points.createXY(65,24),false);
+        assertEquals(66,second.getXP());
+        assertEquals(20,second.getYP());
+        state.moveTouch(7,points.createXY(74,30),true);
+        state.moveTouch(7,points.createXY(92,38),false);
+        assertEquals(75,second.getXP());
+        assertEquals(26,second.getYP());
+        assertEquals(10,first.getXP());
+    }
+
+    public void testRaycastFiltersLinkedBlocksUsingSpriteOrigin() throws Exception {
+        final GDGameLayer origin = this.layer(0);
+        final GDGameLayer next = this.layer(14);
+        final GDGameLayer marker = this.layer(40);
+        final BasicArrayList blocks = new BasicArrayListD();
+        blocks.add(origin);
+        blocks.add(next);
+        final BasicArrayList markers = new BasicArrayListD();
+        markers.add(marker);
+        this.scene.instructions.variables.set(this.scene,"BlockGDGameLayerList",blocks);
+        this.scene.instructions.variables.set(this.scene,"MarkerGDGameLayerList",markers);
+        final GDInstruction ray = this.node("Raycast",true,"Block","0","0","0","10","","","")
+                .withCollisionOrigin(5,5).withInstanceFilters(21,new int[0]);
+        final GDInstruction link = this.node("LinkedObjects::LinkObjects",false,"","Block","Marker")
+                .withInstanceFilters(-1,new int[]{21});
+        assertTrue(ray.execute());
+        assertTrue(link.execute());
+        assertEquals(1,marker.linkedGDGameLayerList.size());
+        assertSame(next,marker.linkedGDGameLayerList.get(0));
+        assertEquals(0,origin.linkedGDGameLayerList.size());
     }
 
     public void testRaycastSelection() throws Exception {

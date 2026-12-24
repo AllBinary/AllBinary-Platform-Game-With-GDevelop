@@ -103,6 +103,23 @@ public class GDGameLayer
     public final BasicArrayList linkedGDGameLayerList = new BasicArrayListD();    
 
     public GDBitmapText bitmapText = GDBitmapText.EMPTY;
+    private double score;
+
+    public double score() { return this.score; }
+
+    public void setScore(final double value) {
+        this.score=value;
+        this.bitmapText.setText("@" + (value==(long)value ? Long.toString((long)value) : Double.toString(value)));
+    }
+
+    public void initScore(final String asset, final String metrics, final int width, final int height, final int rgb, final double value) throws Exception {
+        this.initBitmapText(asset,metrics,1.0,0,0xffffff,"");
+        this.bitmapText.colorGlyphs("0123456789-.",rgb);
+        this.gdObject.updateSize(width,height);
+        this.setWidth(width);
+        this.setHeight(height);
+        this.setScore(value);
+    }
     public GDScrollView scrollView = GDScrollView.EMPTY;
     public GDButtonEffect buttonEffect = GDButtonEffect.EMPTY;
 
@@ -658,6 +675,24 @@ public class GDGameLayer
         ////logUtil.put(stringMaker.toString(), this, FORCE);
     //}
     
+    private int placementX;
+    private int placementY;
+    private boolean hasPlacement;
+
+    public void rememberPlacement() {
+        this.placementX = this.gdObject.xP;
+        this.placementY = this.gdObject.yP;
+        this.hasPlacement = true;
+    }
+
+    public void restorePlacement() {
+        if (this.hasPlacement) {
+            this.gdObject.setX(this.placementX);
+            this.gdObject.setY(this.placementY);
+            this.updatePosition();
+        }
+    }
+
     public void updatePosition() {
         this.setPosition(this.gdObject.xP, this.gdObject.yP, this.gdObject.zOrder);
     }

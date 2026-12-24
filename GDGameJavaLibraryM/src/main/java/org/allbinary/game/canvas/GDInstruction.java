@@ -661,6 +661,17 @@ public final class GDInstruction extends GDInstructionOperands {
                     }
                 }
                 return this.inverted != foundLink;
+            case "LinkedObjects::RemoveLinkBetween":
+                this.collect(this.p(1),this.selection);
+                final ArrayList<GDGameLayer> linkedPartners = new ArrayList<>();
+                this.collect(this.p(2),linkedPartners);
+                for (final GDGameLayer source : this.selection) {
+                    for (final GDGameLayer partner : linkedPartners) {
+                        source.linkedGDGameLayerList.remove(partner);
+                        partner.linkedGDGameLayerList.remove(source);
+                    }
+                }
+                return true;
             case "LinkedObjects::RemoveAllLinksOf":
                 this.collect(this.p(1),this.selection);
                 for (final GDGameLayer linkedOwner : this.selection) {
@@ -677,6 +688,17 @@ public final class GDInstruction extends GDInstructionOperands {
                 this.collect(this.p(1),this.selection);
                 final ArrayList<GDGameLayer> partners = new ArrayList<>();
                 this.collect(this.p(2),partners);
+                if (this.nearestNode >= 0 && this.state.nearestByNode.containsKey(this.nearestNode)) {
+                    final GDGameLayer nearest = this.state.nearestByNode.get(this.nearestNode);
+                    if (this.selection.contains(nearest)) {
+                        this.selection.clear();
+                        this.selection.add(nearest);
+                    }
+                    if (partners.contains(nearest)) {
+                        partners.clear();
+                        partners.add(nearest);
+                    }
+                }
                 for (final GDGameLayer first : this.selection) {
                     for (final GDGameLayer second : partners) {
                         if (first == second) { continue; }
@@ -688,6 +710,7 @@ public final class GDInstruction extends GDInstructionOperands {
             case "PickRandomInstance": case "AjoutHasard":
                 return this.objects(this.p(1).isEmpty() ? name : this.p(1), index, picked);
             case "ObjectStack::Contains": case "ObjectStack::ContainsAt":
+            case "ObjectStack::HasOnTop": case "ObjectStack::ContainsBetween":
                 return this.objects(this.p(3), index, picked);
             case "AjoutObjConcern": case "PickAllInstances":
                 // A full scene selection succeeds even if the object list is empty.
@@ -704,8 +727,8 @@ public final class GDInstruction extends GDInstructionOperands {
                     final String camera = this.s(3);
                     final int left = focus.X() + focus.width / 2 - this.util.SceneWindowWidth() / 2;
                     final int top = focus.Y() + focus.height / 2 - this.util.SceneWindowHeight() / 2;
-                    if (this.state.hasPhysics() && this.state.physics().hasAnchor(this.selection.get(0), "Center")) {
-                        this.state.centerPhysicsView(camera, left, top);
+                    if (this.state.platforms.hasBodies() || (this.state.hasPhysics() && this.state.physics().hasAnchor(this.selection.get(0), "Center"))) {
+                        this.state.centerWorldView(camera, left, top);
                     } else {
                         this.setCameraOrigin(camera, this.state.cameraLeft(camera) + left, this.state.cameraTop(camera) + top);
                     }
@@ -762,6 +785,17 @@ public final class GDInstruction extends GDInstructionOperands {
         final String name = function.replace("::this.gdUtil.", "::");
         if (name.endsWith("::JoystickAngle")) { return this.state.joystick(layer,true); }
         if (name.endsWith("::JoystickForce")) { return this.state.joystick(layer,false); }
+        if (name.endsWith(".ObjectStack::Height")) { return this.state.stack(layer).size(); }
+        if (name.endsWith(".ObjectStack::HeightOf")) {
+            final ArrayList<GDGameLayer> elements = new ArrayList<>();
+            this.collect(argument.trim(), elements);
+            if (elements.isEmpty()) { return -1; }
+            final ArrayList<GDGameLayer> stack = this.state.stack(layer);
+            if (this.selected < this.selection.size() && elements.contains(this.selection.get(this.selected))) {
+                return stack.indexOf(this.selection.get(this.selected));
+            }
+            return stack.indexOf(this.sourceLayer(elements));
+        }
         if (name.endsWith(".ObjectSpawner::SpawnerCapacity")) { return this.state.spawner(layer).capacity; }
         if (name.endsWith(".ObjectSpawner::SpawnPeriod")) { return this.state.spawner(layer).period; }
         final GDNode expression = this.behaviorExpressions.get(name);
@@ -939,16 +973,23 @@ public final class GDInstruction extends GDInstructionOperands {
         }
         // A group and one of its members may have different picks. Only consult
         // the instruction's own slot when the generator has identified it.
-        if (this.type.equals("CollisionPoint") || this.type.equals("PickRandomInstance") || this.type.equals("AjoutHasard")) {
+        if (this.type.equals("CollisionPoint") || this.type.equals("PickRandomInstance") || this.type.equals("AjoutHasard")
+                || this.type.startsWith("ObjectStack::Contains") || this.type.equals("ObjectStack::HasOnTop")) {
             // A new query must not reuse the previous iteration's selected instance.
         } else if (this.objectSlot >= 0 && this.objectSlot < picked.length) {
             final GDGameLayer layer = picked[this.objectSlot];
+            if (layer != null && this.instanceFilters.length > 0 && name.equals(layer.gdObject.name) && !this.selection.contains(layer)) {
+                return false;
+            }
             if (layer != null && (name.equals(layer.gdObject.name) || this.selection.contains(layer))) {
                 this.selection.clear();
                 this.selection.add(layer);
             }
         } else {
             for (final GDGameLayer layer : picked) {
+                if (layer != null && this.instanceFilters.length > 0 && name.equals(layer.gdObject.name) && !this.selection.contains(layer)) {
+                    return false;
+                }
                 if (layer != null && (name.equals(layer.gdObject.name) || this.selection.contains(layer))) {
                     this.selection.clear();
                     this.selection.add(layer);
@@ -970,6 +1011,10 @@ public final class GDInstruction extends GDInstructionOperands {
             return this.collisionSelection(picked);
         }
         if (this.type.equals("CollisionNP")) { return this.colliding(picked); }
+        if (this.type.equals("RaycastToPosition") || this.type.equals("Raycast")) {
+            if (this.resultNode >= 0) { this.state.picks(this.resultNode).reset(); }
+            return this.raycast(picked);
+        }
         if (this.resultNode >= 0 || this.type.equals("PickRandomInstance") || this.type.equals("AjoutHasard") || this.type.equals("EstTourne")) {
             final GDInstanceSelection matches = this.state.picks(this.resultNode);
             matches.reset();
@@ -1022,31 +1067,29 @@ public final class GDInstruction extends GDInstructionOperands {
         if (this.type.equals("PickedInstancesCount")) {
             return this.inverted != this.matches(this.pickedCount(name, this.selection), 1);
         }
-        if (this.type.equals("RaycastToPosition") || this.type.equals("Raycast")) {
-            return this.raycast(picked);
-        }
-        final boolean action = this.type.equals("ObjectStack::ObjectStack::AddOnTop") || this.type.equals("ObjectStack::ObjectStack::Clear")
+        final boolean action = this.type.equals("ObjectStack::ObjectStack::AddOnTop") || this.type.equals("ObjectStack::ObjectStack::Remove") || this.type.equals("ObjectStack::ObjectStack::Clear")
                 || this.type.equals("ThreeDFlip::ThreeDFlip::FlipToSecond") || this.type.startsWith("Flash::Flash") || this.type.equals("ObjectSpawner::ObjectSpawner::SetSpawnerCapacity")
                 || this.type.equals("ObjectSpawner::ObjectSpawner::SetSpawnPeriod")
                 || this.type.equals("ObjectSpawner::ObjectSpawner::SpawnObject")
                 || this.type.startsWith("PrimitiveDrawing::") || (this.type.startsWith("Physics2::Add") && this.type.contains("Joint"))
-                || this.type.equals("Physics2::SetFixedRotation") || this.type.equals("Physics2::SetDynamic") || this.type.equals("Physics2::ApplyForceTowardPosition")
+                || this.type.equals("Physics2::SetFixedRotation") || this.type.equals("Physics2::SetDynamic") || this.type.equals("Physics2::ApplyImpulse") || this.type.equals("Physics2::ApplyForceTowardPosition")
                 || this.type.equals("Physics2::SetStatic") || this.type.equals("Physics2::LinearVelocityX")
                 || this.type.equals("Physics2::LinearVelocityY") || this.type.equals("Physics2::LinearVelocityAngle")
                 || this.type.equals("Physics2::LinearDamping") || this.type.equals("Physics2::ApplyForce")
                 || this.type.equals("Physics2::ApplyPolarImpulse") || this.type.equals("Physics2::ApplyPolarForce") || this.type.equals("Physics2::ApplyTorque")
                 || this.type.equals("ModVarObjet") || this.type.equals("OpacityCapability::OpacityBehavior::SetValue")
                 || this.type.equals("RemoveObjectTimer") || this.type.equals("Delete") || this.type.equals("ResetObjectTimer") || this.type.equals("SetNumberObjectVariable") || this.type.equals("Tween::TweenBehavior::AddObjectPositionTween2") || this.type.equals("Tween::TweenBehavior::AddObjectOpacityTween2")
-                || this.type.equals("Tween::AddObjectOpacityTween") || this.type.equals("Tween::AddObjectAngleTween") || this.type.equals("Tween::AddObjectPositionTween") || this.type.equals("Tween::AddObjectPositionXTween") || this.type.equals("Tween::AddObjectPositionYTween")
+                || this.type.equals("Tween::AddObjectOpacityTween") || this.type.equals("Tween::AddObjectScaleTween") || this.type.equals("Tween::AddObjectAngleTween") || this.type.equals("Tween::AddObjectPositionTween") || this.type.equals("Tween::AddObjectPositionXTween") || this.type.equals("Tween::AddObjectPositionYTween")
                 || this.type.equals("SetCenter") || this.type.equals("SetCenterX") || this.type.equals("SetCenterY")
                 || this.type.equals("FlippableCapability::FlippableBehavior::FlipX") || this.type.equals("SpriteMultitouchJoystick::SpriteMultitouchJoystick::TeleportAndPress")
-                || this.type.equals("SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl") || this.type.equals("ActivateBehavior") || this.type.startsWith("TopDownMovementBehavior::Simulate") || this.type.equals("PlatformBehavior::SimulateLeftKey")
+                || this.type.equals("SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl") || this.type.equals("ActivateBehavior") || this.type.startsWith("TopDownMovementBehavior::Simulate") || this.type.equals("AdvancedJump::HorizontalDash::SimulateDashKey") || this.type.equals("AdvancedJump::DiveDash::SimulateDiveKey") || this.type.equals("PlatformBehavior::SimulateLeftKey")
                 || this.type.equals("PlatformBehavior::SimulateRightKey") || this.type.equals("PlatformBehavior::SimulateJumpKey") || this.type.equals("TextContainerCapability::TextContainerBehavior::SetValue") || this.type.equals("TextInput::TextInputObject::SetText") || this.type.equals("TextObject::String") || this.type.equals("EnableEffect") || this.type.equals("SetEffectStringParameter") || this.type.equals("SetEffectDoubleParameter")
                 || this.type.equals("SetStringObjectVariable") || this.type.equals("SetBooleanObjectVariable")
                 || this.type.equals("ToggleObjectVariableAsBoolean") || this.type.equals("PushStringToObjectVariable") || this.type.equals("PushNumberToObjectVariable")
                 || this.type.equals("PlatformBehavior::SetCanJump") || this.type.equals("PlatformBehavior::SimulateControl")
                 || this.type.equals("SetX") || this.type.equals("SetY")
                 || this.type.equals("BBText::SetWrappingWidth") || this.type.equals("BBText::SetColor")
+                || this.type.equals("ScoreCounter::ScoreCounter::SetScore")
                 || this.type.equals("PanelSpriteButton::PanelSpriteButton::SetLabelText")
                 || this.type.equals("ChangeScaleWidth") || this.type.equals("SetXY") || this.type.equals("MettreXY") || this.type.equals("MettreX") || this.type.equals("MettreY")
                 || this.type.equals("Health::Health::SetHealth") || this.type.equals("AddForceVers") || this.type.equals("AddForceTowardObject") || this.type.equals("AddForceAL") || this.type.equals("AddForceXY") || this.type.equals("ChangeScale") || this.type.equals("ChangePlan") || this.type.equals("SetZOrder")
@@ -1103,13 +1146,34 @@ public final class GDInstruction extends GDInstructionOperands {
         if ("ObjectStack::ObjectStack::Height".equals(this.type)) {
             return this.matches(this.state.stack(layer).size(), 2);
         }
-        if ("ObjectStack::Contains".equals(this.type) || "ObjectStack::ContainsAt".equals(this.type)) {
+        if ("ObjectStack::ObjectStack::IsEmpty".equals(this.type)) {
+            return this.state.stack(layer).isEmpty();
+        }
+        if ("ObjectStack::Contains".equals(this.type) || "ObjectStack::ContainsAt".equals(this.type)
+                || "ObjectStack::HasOnTop".equals(this.type) || "ObjectStack::ContainsBetween".equals(this.type)) {
             final ArrayList<GDGameLayer> owners = new ArrayList<>();
             this.collect(this.p(1), owners);
-            final int offset = this.type.equals("ObjectStack::ContainsAt") ? (int)this.n(4) : -1;
+            // An outer ForEach can select one member of a group of stacks.
+            for (final GDGameLayer candidate : this.context) {
+                if (candidate != null && owners.contains(candidate)) {
+                    owners.clear();
+                    owners.add(candidate);
+                    break;
+                }
+            }
+            final boolean interval = this.type.equals("ObjectStack::ContainsBetween");
+            final boolean at = this.type.equals("ObjectStack::ContainsAt");
+            final int low = interval || at ? (int)this.n(4) : 0;
+            final int high = interval ? (int)this.n(5) : at ? low : Integer.MAX_VALUE;
             for (final GDGameLayer owner : owners) {
                 final ArrayList<GDGameLayer> stack = this.state.stack(owner);
-                if (offset < 0 ? stack.contains(layer) : offset < stack.size() && stack.get(offset)==layer) { return true; }
+                final int position = stack.indexOf(layer);
+                if (position < 0) { continue; }
+                if (this.type.equals("ObjectStack::HasOnTop")) {
+                    if (position == stack.size() - 1) { return true; }
+                } else if (position >= low && position <= high) {
+                    return true;
+                }
             }
             return false;
         }
@@ -1117,6 +1181,7 @@ public final class GDInstruction extends GDInstructionOperands {
         if ("AdvancedJump::AdvancedJump::CanCoyoteJump".equals(this.type)) {
             return this.state.platforms.canCoyoteJump(layer);
         }
+        if ("ScoreCounter::ScoreCounter::Score".equals(this.type)) { return this.matches(layer.score(),1); }
         if (this.behaviorExpressions.containsKey(this.type)) {
             final GDNode node = this.behaviorExpressions.get(this.type);
             final Object[] args = new Object[this.parameters.length + 1];
@@ -1190,6 +1255,7 @@ public final class GDInstruction extends GDInstructionOperands {
                     && layer.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() == 0
                     && layer.getVelocityProperties().getVelocityZBasicDecimalP().getUnscaled() == 0;
             case "Animation": return this.matches(object.animation, 1);
+            case "PlatformBehavior::CanJump": return this.state.platforms.canJump(layer);
             case "PlatformBehavior::IsJumping": return this.state.platforms.jumping(layer);
             case "PlatformBehavior::IsMoving": return this.state.platforms.moving(layer);
             case "PlatformBehavior::IsFalling": return this.state.platforms.falling(layer);
@@ -1340,7 +1406,15 @@ public final class GDInstruction extends GDInstructionOperands {
             case "ObjectStack::ObjectStack::AddOnTop":
                 final ArrayList<GDGameLayer> additions = new ArrayList<>();
                 this.collect(this.p(2), additions);
-                this.state.stack(layer).addAll(additions);
+                final ArrayList<GDGameLayer> stack = this.state.stack(layer);
+                for (final GDGameLayer addition : additions) {
+                    if (!stack.contains(addition)) { stack.add(addition); }
+                }
+                break;
+            case "ObjectStack::ObjectStack::Remove":
+                final ArrayList<GDGameLayer> removals = new ArrayList<>();
+                this.collect(this.p(2), removals);
+                this.state.stack(layer).removeAll(removals);
                 break;
             case "ObjectStack::ObjectStack::Clear":
                 this.state.stack(layer).clear();
@@ -1465,6 +1539,9 @@ public final class GDInstruction extends GDInstructionOperands {
             case "Physics2::ApplyTorque":
                 this.state.physics().torque(layer,this.n(2));
                 break;
+            case "Physics2::ApplyImpulse":
+                this.state.physics().impulseAt(layer,this.n(2),this.n(3),this.n(4),this.n(5));
+                break;
             case "Physics2::ApplyForceTowardPosition":
                 this.state.physics().force(layer,this.n(2),this.n(3),this.n(4),this.n(5),this.n(6));
                 break;
@@ -1494,6 +1571,12 @@ public final class GDInstruction extends GDInstructionOperands {
             case "TopDownMovementBehavior::SimulateUpKey": this.state.topDown.control(layer, "Up"); break;
             case "TopDownMovementBehavior::SimulateDownKey": this.state.topDown.control(layer, "Down"); break;
             case "TopDownMovementBehavior::SimulateControl": this.state.topDown.control(layer, this.s(2)); break;
+            case "AdvancedJump::HorizontalDash::SimulateDashKey":
+                if (this.state.enabled(layer,this.p(1))) { this.state.platforms.dash(layer); }
+                break;
+            case "AdvancedJump::DiveDash::SimulateDiveKey":
+                if (this.state.enabled(layer,this.p(1))) { this.state.platforms.dive(layer); }
+                break;
             case "PlatformBehavior::SimulateLeftKey": this.state.platforms.control(layer, "Left"); break;
             case "PlatformBehavior::SimulateRightKey": this.state.platforms.control(layer, "Right"); break;
             case "PlatformBehavior::SimulateJumpKey": this.state.platforms.control(layer, "Jump"); break;
@@ -1501,6 +1584,10 @@ public final class GDInstruction extends GDInstructionOperands {
             case "Tween::AddObjectOpacityTween":
                 this.state.tweens.startOpacity(layer, this.s(2), this.n(3), this.s(4), this.state.sceneTime(),
                         (long)(this.n(5) * (this.type.endsWith("Tween2") ? 1000 : 1)), "yes".equals(this.p(6)) || "oui".equals(this.p(6)) || Boolean.parseBoolean(this.p(6)));
+                break;
+            case "Tween::AddObjectScaleTween":
+                this.state.tweens.startScale(layer,this.s(2),this.n(3),this.n(4),this.s(5),
+                        this.state.sceneTime(),(long)this.n(6),"yes".equals(this.p(7)) || "oui".equals(this.p(7)) || Boolean.parseBoolean(this.p(7)));
                 break;
             case "Tween::AddObjectAngleTween":
                 this.state.tweens.startAngle(layer, this.s(2), this.n(3), this.s(4),
@@ -1606,6 +1693,9 @@ public final class GDInstruction extends GDInstructionOperands {
                 break;
             case "Bounce::Bounce::BounceOff": case "Bounce::Bounce::BounceOffHorizontally": case "Bounce::Bounce::BounceOffVertically":
                 this.bounce(layer);
+                break;
+            case "ScoreCounter::ScoreCounter::SetScore":
+                layer.setScore(this.adjusted(layer.score(),1));
                 break;
             case "PanelSpriteButton::PanelSpriteButton::SetLabelText":
                 if (layer.gdObject.setAnimation(layer.gdObject.getAnimation(this.s(1)))) { layer.resetAnimation(); }
@@ -1860,19 +1950,31 @@ public final class GDInstruction extends GDInstructionOperands {
 
     @Override
     double expressionProperty(final GDObject object, final String name) {
-        // Camera limits and targets are scene coordinates. Layers store display positions.
+        // Legacy camera movement translates layers. A projected layer already stores world coordinates.
         if ("ClampCamera".equals(this.type) || "SetCameraCenterX".equals(this.type) || "SetCameraCenterY".equals(this.type)) {
-            if ("X".equals(name)) { return object.X() + this.state.cameraLeft(object.gdLayerName); }
-            if ("Y".equals(name)) { return object.Y() + this.state.cameraTop(object.gdLayerName); }
+            if ("X".equals(name)) { return object.X() + this.state.cameraLeft(object.gdLayerName) - this.state.projectedOrigin(object.gdLayerName,true); }
+            if ("Y".equals(name)) { return object.Y() + this.state.cameraTop(object.gdLayerName) - this.state.projectedOrigin(object.gdLayerName,false); }
         }
         return super.expressionProperty(object, name);
     }
 
     private void clampCamera() throws Exception {
         final String name = this.s(5);
-        final int nextX = GDInstruction.clamp(this.state.cameraLeft(name), (int) this.n(1), (int) this.n(3), this.util.SceneWindowWidth());
-        final int nextY = GDInstruction.clamp(this.state.cameraTop(name), (int) this.n(2), (int) this.n(4), this.util.SceneWindowHeight());
-        this.setCameraOrigin(name, nextX, nextY);
+        final int width = this.util.SceneWindowWidth();
+        final int height = this.util.SceneWindowHeight();
+        final double zoom = this.state.cameraZoom(name);
+        final int visibleWidth = Math.max(1,(int)Math.round(width/zoom));
+        final int visibleHeight = Math.max(1,(int)Math.round(height/zoom));
+        // Zoom is centered on the viewport. Store limits in unzoomed origin coordinates.
+        final int dx = (width-visibleWidth)/2;
+        final int dy = (height-visibleHeight)/2;
+        final int left = (int)this.n(1)-dx;
+        final int top = (int)this.n(2)-dy;
+        final int right = (int)this.n(3)-dx;
+        final int bottom = (int)this.n(4)-dy;
+        this.state.limitFollow(name,left,top,right,bottom,visibleWidth,visibleHeight);
+        this.setCameraOrigin(name,GDInstruction.clamp(this.state.cameraLeft(name),left,right,visibleWidth),
+                GDInstruction.clamp(this.state.cameraTop(name),top,bottom,visibleHeight));
     }
 
     // CameraX/Y modify the center. ClampCamera and cursor coordinates use the top-left corner.
@@ -1900,6 +2002,11 @@ public final class GDInstruction extends GDInstructionOperands {
     }
 
     private void setCameraOrigin(final String name, final int nextX, final int nextY) throws Exception {
+        if (this.state.hasPhysics() || this.state.platforms.hasBodies()) {
+            // Keep platform and physics objects in world coordinates as the camera moves.
+            this.state.centerWorldView(name,nextX,nextY);
+            return;
+        }
         final int deltaX = this.state.cameraLeft(name) - nextX;
         final int deltaY = this.state.cameraTop(name) - nextY;
         if (deltaX == 0 && deltaY == 0) { return; }
@@ -1999,8 +2106,8 @@ public final class GDInstruction extends GDInstructionOperands {
             final double radians = Math.toRadians(polar ? object.Angle() : 0);
             final double cos = Math.cos(radians);
             final double sin = Math.sin(radians);
-            final double ox = x - object.CenterX();
-            final double oy = y - object.CenterY();
+            final double ox = x + this.originX * Math.abs(object.scaleX) - object.CenterX();
+            final double oy = y + this.originY * Math.abs(object.scaleY) - object.CenterY();
             final double fraction = GDInstruction.hit(object.CenterX()+ox*cos+oy*sin,
                     object.CenterY()+oy*cos-ox*sin,dx*cos+dy*sin,dy*cos-dx*sin,
                     object.X(), object.Y(), object.X2(), object.Y2(), far);
@@ -2012,6 +2119,11 @@ public final class GDInstruction extends GDInstructionOperands {
         if (found < 0) { return false; }
         this.variables.set(this.scene, this.p(5), x + best * dx);
         this.variables.set(this.scene, this.p(6), y + best * dy);
+        if (this.resultNode >= 0) {
+            final GDInstanceSelection hits = this.state.picks(this.resultNode);
+            for (final GDGameLayer target : this.selection) { hits.consider(target); }
+            hits.include(this.selection.get(found));
+        }
         this.pick(picked, this.selection.get(found));
         return true;
     }

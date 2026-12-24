@@ -42,6 +42,7 @@ Created By: Travis Berthelot
             for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
                 gameLayer = (GDGameLayer) this.globals.<xsl:value-of select="name" />GDInstanceGDGameLayerList.get(index);
                 gameLayer.gdObject.reset();
+                gameLayer.restorePlacement();
                 gameLayer.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
                 allBinaryGameLayerManager.insert(gameLayer);
             }
@@ -59,13 +60,14 @@ Created By: Travis Berthelot
             <xsl:variable name="name" ><xsl:value-of select="name" /></xsl:variable>
             <xsl:variable name="type" ><xsl:value-of select="type" /></xsl:variable>
                 <xsl:for-each select="../instances" >
-                <xsl:if test="name = $name" >
-            //Layout reinit instance
+                <xsl:if test="name = $name and not(preceding-sibling::instances[name = $name])" >
+            //Restore each placed object list once, regardless of its instance count.
             size = this.globals.<xsl:value-of select="name" />GDInstanceGDGameLayerList.size();
             for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
                 gameLayer = (GDGameLayer) this.globals.<xsl:value-of select="name" />GDInstanceGDGameLayerList.get(index);
                 gameLayer.getDimensionalBehavior().getAnimationBehavior().add(gameLayer);
                 gameLayer.gdObject.reset();
+                gameLayer.restorePlacement();
                 gameLayer.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
                 allBinaryGameLayerManager.insert(gameLayer);
             }

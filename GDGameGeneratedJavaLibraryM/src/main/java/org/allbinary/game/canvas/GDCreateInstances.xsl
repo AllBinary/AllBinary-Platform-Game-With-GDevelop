@@ -192,6 +192,7 @@ Created By: Travis Berthelot
                         </xsl:if>
                         //this.logUtil.putF("<xsl:value-of select="$nodeIdAsString" /> for <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.add(<xsl:value-of select="name" />GDGameLayer); at: 0", this, this.commonStrings.PROCESS);
                         <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.add(<xsl:value-of select="name" />GDGameLayer);
+                        <xsl:value-of select="name" />GDGameLayer.rememberPlacement();
                         this.globals.<xsl:value-of select="name" />GDInstanceGDGameLayerList.add(<xsl:value-of select="name" />GDGameLayer);
 
                         //updateGDObject - 7
@@ -209,6 +210,9 @@ Created By: Travis Berthelot
                             <xsl:choose><xsl:when test="OffsetX"><xsl:value-of select="round(OffsetX)"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
                             <xsl:choose><xsl:when test="OffsetY"><xsl:value-of select="round(OffsetY)"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
                             <xsl:value-of select="UnlimitedCapacity='true'"/>);
+                        </xsl:for-each>
+                        <xsl:for-each select="../objects[name=$name and scoreAtlas]">
+                        <xsl:value-of select="$gameLayer"/>.initScore("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="scoreAtlas"/></xsl:call-template>","<xsl:value-of select="scoreMetrics"/>",<xsl:value-of select="scoreWidth"/>,<xsl:value-of select="scoreHeight"/>,<xsl:value-of select="scoreColor"/>,<xsl:value-of select="initialScore"/>);
                         </xsl:for-each>
                         <xsl:for-each select="../objects[name=$name and scrollAtlas]">
                         <xsl:value-of select="$gameLayer"/>.initScrollView("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="scrollAtlas"/></xsl:call-template>",<xsl:value-of select="scrollWidth"/>,<xsl:value-of select="scrollHeight"/>,<xsl:value-of select="scrollTrack"/>,<xsl:value-of select="scrollThumb"/>);

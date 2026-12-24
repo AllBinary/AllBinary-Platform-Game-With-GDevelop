@@ -85,6 +85,24 @@ final class GDSceneDynamics {
         for (final Piece piece : this.selected(name)) { piece.strings.put(variable,value); }
     }
 
+    boolean withinDistance(final String name,final String other,final double distance) {
+        this.all(name);
+        final ArrayList<Piece> picked=new ArrayList<>();
+        for (final Piece a : this.scene.pieces) {
+            if (!a.matches(name)) { continue; }
+            for (final Piece b : this.scene.pieces) {
+                if (!b.matches(other) || a==b) { continue; }
+                final double x=GDJoglScene.centerX(a)-GDJoglScene.centerX(b);
+                final double y=GDJoglScene.centerY(a)-GDJoglScene.centerY(b);
+                final double z=a.centerZ()-b.centerZ();
+                if (x*x+y*y+z*z<=distance*distance) { picked.add(a); break; }
+            }
+        }
+        if (picked.isEmpty()) { return false; }
+        this.groups.put(name,picked);
+        return true;
+    }
+
     boolean overlap(final String name,final String other) {
         this.all(name);
         this.all(other);

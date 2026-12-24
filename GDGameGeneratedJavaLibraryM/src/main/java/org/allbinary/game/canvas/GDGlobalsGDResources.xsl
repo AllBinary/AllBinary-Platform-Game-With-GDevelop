@@ -73,6 +73,8 @@ Created By: Travis Berthelot
                 import org.allbinary.game.canvas.GDExtensionGDNodes;
                 import org.allbinary.game.identification.Group;
                 import org.allbinary.game.layer.GDGameLayerFactory;
+                import org.allbinary.game.layer.GDPrimitiveDrawingAnimationFactory;
+                import org.allbinary.game.layer.GDPrimitiveDrawingLinesOnlyAnimationFactory;
                 import org.allbinary.game.layer.NullGDGameLayerFactory;
                 import org.allbinary.game.layer.GDCustomGameLayerFactory;
                 import org.allbinary.game.layer.AllBinaryGameLayerManager;

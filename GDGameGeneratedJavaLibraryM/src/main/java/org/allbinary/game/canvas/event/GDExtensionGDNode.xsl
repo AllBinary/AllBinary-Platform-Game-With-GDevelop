@@ -104,6 +104,7 @@ Created By: Travis Berthelot
                     <xsl:call-template name="extensionCondition"/>
                 </xsl:for-each>)
             </xsl:when>
+            <xsl:when test="type/value='BuiltinCommonInstructions::Once' and count(../conditions)=1 and not(ancestor::events/parent::events) and ancestor::eventsBasedBehaviors and ancestor::eventsFunctions[name='doStepPostEvents']">frame.firstStep("<xsl:value-of select="generate-id()"/>")</xsl:when>
             <xsl:otherwise>frame.condition(<xsl:call-template name="instructionParameters"/>)</xsl:otherwise>
         </xsl:choose>
     </xsl:template>

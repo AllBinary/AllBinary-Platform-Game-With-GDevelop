@@ -282,6 +282,7 @@ Created By: Travis Berthelot
                         <xsl:for-each select="parameters[position() &gt; 1]">
                         objectArray[<xsl:value-of select="position() + 1"/>] = <xsl:choose>
                             <xsl:when test="number(.)=number(.)">Double.valueOf(<xsl:value-of select="number(.)"/>)</xsl:when>
+                            <xsl:when test="position() &gt; 1 and starts-with(normalize-space(.),'this.gdUtil.')">Double.valueOf(this.globals.instructions.readDecimal(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="."/></xsl:call-template>"))</xsl:when>
                             <xsl:when test=".='yes' or .='oui'">Boolean.TRUE</xsl:when>
                             <xsl:when test=".='no' or .='non'">Boolean.FALSE</xsl:when>
                             <xsl:otherwise>"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="."/></xsl:call-template>"</xsl:otherwise>

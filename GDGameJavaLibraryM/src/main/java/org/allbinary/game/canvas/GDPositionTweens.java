@@ -18,6 +18,9 @@ final class GDPositionTweens {
         double distance;
         boolean angular;
         boolean resizing;
+        boolean scaling;
+        float initialScaleX;
+        float initialScaleY;
         int initialSize;
         boolean alpha;
         float initialOpacity;
@@ -47,7 +50,21 @@ final class GDPositionTweens {
             if (this.layer.gdObject != this.owner || this.layer.isDestroyed()) { return true; }
             final double t = this.duration <= 0 ? 1.0 : Math.max(0, Math.min(1, (now - this.start) / (double)this.duration));
             final double progress;
-            if ("easeOutSine".equals(this.easing)) {
+            if ("swingFrom".equals(this.easing)) {
+                progress=t*t*(2.70158*t-1.70158);
+            } else if ("swingTo".equals(this.easing)) {
+                final double u=t-1;
+                progress=u*u*(2.70158*u+1.70158)+1;
+            } else if ("bouncePast".equals(this.easing)) {
+                final double center=t<1/2.75 ? 0 : t<2/2.75 ? 1.5 : t<2.5/2.75 ? 2.25 : 2.625;
+                final double distance=2.75*t-center;
+                progress=center==0 ? distance*distance
+                        : (center==1.5 ? 1.25 : center==2.25 ? 1.0625 : 1.015625)-distance*distance;
+            } else if ("easeOutQuad".equals(this.easing)) {
+                progress=t*(2-t);
+            } else if ("easeInOutQuad".equals(this.easing)) {
+                progress = t < 0.5 ? 2*t*t : 1 - 2*(1-t)*(1-t);
+            } else if ("easeOutSine".equals(this.easing)) {
                 progress = Math.sin(t * Math.PI / 2);
             } else if ("easeOutExpo".equals(this.easing)) {
                 progress = t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
@@ -67,7 +84,11 @@ final class GDPositionTweens {
             final int otherAmount = (int)Math.round(this.otherDistance * progress);
             final int otherDelta = otherAmount - this.otherAdvanced;
             this.otherAdvanced = otherAmount;
-            if (this.resizing) {
+            if (this.scaling) {
+                this.owner.scaleX=(float)(this.initialScaleX+this.distance*progress);
+                this.owner.scaleY=(float)(this.initialScaleY+this.otherDistance*progress);
+                this.layer.updateGDObject(0);
+            } else if (this.resizing) {
                 final int dimension = Math.max(0, this.initialSize + amount);
                 this.layer.gdObject.updateSize(this.horizontal ? dimension : this.layer.gdObject.width,
                         this.horizontal ? this.layer.gdObject.height : dimension);
@@ -136,6 +157,18 @@ final class GDPositionTweens {
         transition.alpha = true;
         transition.initialOpacity = layer.gdObject.opacity;
         transition.distance = Math.max(0, Math.min(255,target)) - transition.initialOpacity;
+        this.schedule(transition);
+    }
+
+    void startScale(final GDGameLayer layer, final String name, final double x, final double y,
+            final String easing, final long now, final long duration, final boolean destroy) throws Exception {
+        final Transition transition=new Transition(layer,name,true,layer.getXP(),easing,now,duration,destroy);
+        transition.scaling=true;
+        transition.initialScaleX=layer.gdObject.scaleX;
+        transition.initialScaleY=layer.gdObject.scaleY;
+        transition.distance=x-transition.initialScaleX;
+        transition.otherDistance=y-transition.initialScaleY;
+        layer.setScalable();
         this.schedule(transition);
     }
 

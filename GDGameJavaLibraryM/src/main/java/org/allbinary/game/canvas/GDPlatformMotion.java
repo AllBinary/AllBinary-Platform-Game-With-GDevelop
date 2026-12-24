@@ -20,6 +20,22 @@ public final class GDPlatformMotion {
         boolean paused;
         boolean canJump = true;
         boolean jump;
+        boolean diving;
+        boolean requestDive;
+        boolean dashHeld;
+        boolean dashing;
+        boolean dashReady = true;
+        int facing = 1;
+        double dashTime;
+        double dashInitial;
+        double dashAcceleration;
+        double dashMax;
+        double dashGravity;
+        double minDuration;
+        double maxDuration;
+        double diveSpeed;
+        double diveGravity;
+        double diveLimit;
         int move;
         double speedLimit = -1;
         double maxSpeed;
@@ -65,6 +81,11 @@ public final class GDPlatformMotion {
     }
     boolean falling(final GDGameLayer layer) { return this.body(layer).vy > 0; }
     boolean grounded(final GDGameLayer layer) { return this.body(layer).grounded; }
+    boolean canJump(final GDGameLayer layer) {
+        final Body body = this.body(layer);
+        return !body.paused && (body.canJump || body.remainingMillis > 0);
+    }
+
     void allowJump(final GDGameLayer layer) { this.body(layer).canJump = true; }
 
     public void coyoteTime(final GDGameLayer layer, final double seconds) {
@@ -78,6 +99,9 @@ public final class GDPlatformMotion {
     }
 
     boolean jumping(final GDGameLayer layer) { return this.body(layer).vy < 0; }
+    boolean hasBodies() { return !this.bodies.isEmpty(); }
+    double horizontalSpeed(final GDGameLayer layer) { return this.body(layer).vx; }
+
     boolean moving(final GDGameLayer layer) {
         final Body body = this.body(layer);
         return body.vx != 0 || body.vy != 0 || body.move != 0;
@@ -96,12 +120,37 @@ public final class GDPlatformMotion {
         this.body(layer).paused = !active;
     }
 
+    public void configureDive(final GDGameLayer layer, final double speed, final double gravity, final double limit) {
+        final Body body = this.body(layer);
+        body.diveSpeed = speed;
+        body.diveGravity = gravity;
+        body.diveLimit = limit;
+    }
+
+    public void configureDash(final GDGameLayer layer, final double initial, final double acceleration,
+            final double maximum, final double gravity, final double minimumTime, final double maximumTime) {
+        final Body body = this.body(layer);
+        body.dashInitial = initial;
+        body.dashAcceleration = acceleration;
+        body.dashMax = maximum;
+        body.dashGravity = gravity;
+        body.minDuration = minimumTime;
+        body.maxDuration = maximumTime;
+    }
+
+    void dash(final GDGameLayer layer) { this.body(layer).dashHeld = true; }
+
+    void dive(final GDGameLayer layer) {
+        final Body body = this.body(layer);
+        if (!body.paused && !body.grounded && !body.diving && body.vy != 0) { body.requestDive = true; }
+    }
+
     public void defaultControls(final GDGameLayer layer, final GDInstructionState state) {
         final Body body = this.body(layer);
         if (body.ignoreControls || body.paused) { return; }
         if (state.held("Left")) { this.control(layer,"Left"); }
         if (state.held("Right")) { this.control(layer,"Right"); }
-        if (state.justPressed("Space") || state.justPressed("Up")) { this.control(layer,"Jump"); }
+        if (state.justPressed("Space") || state.justPressed("Up") || state.justPressed("LShift")) { this.control(layer,"Jump"); }
     }
 
     void control(final GDGameLayer layer, final String command) {
@@ -130,13 +179,40 @@ public final class GDPlatformMotion {
             body.canJump = false;
         }
         body.jump = false;
-        if (body.move != 0) {
+        if (!body.dashing && body.move != 0) { body.facing = body.move < 0 ? -1 : 1; }
+        if (body.dashHeld && body.dashReady && body.maxDuration > 0) {
+            body.dashReady = false;
+            body.dashing = true;
+            body.dashTime = 0;
+            body.vx = body.facing * body.dashInitial;
+            body.vy = 0;
+            body.remainderY = 0;
+        }
+        if (body.dashing && (body.requestDive || body.dashTime >= body.maxDuration ||
+                (!body.dashHeld && body.dashTime >= body.minDuration))) {
+            body.dashing = false;
+        }
+        if (!body.dashHeld && body.grounded && !body.dashing) { body.dashReady = true; }
+        body.dashHeld = false;
+        if (body.dashing) {
+            body.dashTime += seconds;
+            body.vx = body.facing * Math.min(body.dashMax,Math.abs(body.vx) + body.dashAcceleration * seconds);
+        } else if (body.move != 0) {
             body.vx = Math.max(-limit, Math.min(limit, body.vx + Math.signum(body.move) * acceleration * seconds));
         } else {
             body.vx = Math.signum(body.vx) * Math.max(0, Math.abs(body.vx) - deceleration * seconds);
         }
         body.move = 0;
-        body.vy = Math.min(maxFall, body.vy + gravity * seconds);
+        if (body.requestDive && body.diveLimit > 0) {
+            body.diving = true;
+            body.remainingMillis = 0;
+            body.canJump = false;
+            body.vy = body.diveSpeed;
+            body.remainderY = 0;
+        }
+        body.requestDive = false;
+        body.vy = body.diving ? Math.min(body.diveLimit, body.vy + body.diveGravity * seconds)
+                : Math.min(maxFall, body.vy + (body.dashing ? body.dashGravity : gravity) * seconds);
         body.remainderX += body.vx * seconds;
         body.remainderY += body.vy * seconds;
         final int dx = (int) body.remainderX;
@@ -166,6 +242,7 @@ public final class GDPlatformMotion {
                     if (body.vy >= 0 && (layer.getY2() <= top || startsOnFloor) && y + height >= top) {
                         y = top - height;
                         body.grounded = true;
+                        body.diving = false;
                         body.canJump = true;
                         body.vy = 0;
                         body.remainderY = 0;

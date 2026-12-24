@@ -186,8 +186,8 @@ final class GDGlbMesh {
         }
     }
 
-    void draw(final GL2 gl,final GDLighting3D lighting) {
-        for (final Part part : this.parts) { part.draw(gl,lighting); }
+    void draw(final GL2 gl,final GDLighting3D lighting,final float[] tint) {
+        for (final Part part : this.parts) { part.draw(gl,lighting,tint); }
     }
 
     void dispose(final GL2 gl) {
@@ -201,7 +201,7 @@ final class GDGlbMesh {
         private final FloatBuffer vertices;
         private final FloatBuffer normals;
         private final IntBuffer indices;
-        private final FloatBuffer colors;
+        private final float[] color;
         private final FloatBuffer coordinates;
         private final BufferedImage[] textureImages;
         private int textureName;
@@ -231,7 +231,7 @@ final class GDGlbMesh {
             }
             this.normals = GDGlbMesh.vector(asset,accessors.getJSONObject(attributes.getInt("NORMAL")),data);
             final int total=this.vertices.capacity()/3;
-            this.colors=ByteBuffer.allocateDirect(total*12).order(ByteOrder.nativeOrder()).asFloatBuffer();
+            this.color=factor;
             if (material.has("baseColorTexture")) {
                 final int texture=material.getJSONObject("baseColorTexture").getInt("index");
                 final int image=asset.getJSONArray("textures").getJSONObject(texture).getInt("source");
@@ -260,8 +260,7 @@ final class GDGlbMesh {
                 this.textureImages=new BufferedImage[0];
                 this.coordinates=FloatBuffer.allocate(0);
             }
-            for (int vertex=0;vertex<total;vertex++) { this.colors.put(factor); }
-            this.colors.rewind();
+
             if (this.vertices.capacity()!=this.normals.capacity()) { throw new IOException("Mismatched normals"); }
             final JSONObject index = accessors.getJSONObject(primitive.getInt("indices"));
             final int base = GDGlbMesh.offset(asset,index);
@@ -281,7 +280,7 @@ final class GDGlbMesh {
             System.out.println("GLB " + file + " vertices=" + this.vertices.capacity()/3 + " triangles=" + count/3);
         }
 
-        void draw(final GL2 gl,final GDLighting3D lighting) {
+        void draw(final GL2 gl,final GDLighting3D lighting,final float[] tint) {
             if (this.textureImages.length>0) {
                 if (this.textureName==0) {
                     final BufferedImage pixels=this.textureImages[0];
@@ -311,8 +310,8 @@ final class GDGlbMesh {
             }
             gl.glPushMatrix();
             gl.glMultMatrixd(this.transform,0);
-            gl.glEnableClientState(GL2.GL_COLOR_ARRAY);
-            gl.glColorPointer(3,GL.GL_FLOAT,0,this.colors);
+            gl.glDisableClientState(GL2.GL_COLOR_ARRAY);
+            gl.glColor3f(this.color[0]*tint[0],this.color[1]*tint[1],this.color[2]*tint[2]);
             gl.glVertexPointer(3, GL.GL_FLOAT, 0, this.vertices);
             gl.glNormalPointer(GL.GL_FLOAT, 0, this.normals);
             gl.glDrawElements(GL.GL_TRIANGLES, this.indices.capacity(), GL.GL_UNSIGNED_INT, this.indices);

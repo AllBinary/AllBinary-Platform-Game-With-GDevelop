@@ -25,10 +25,11 @@ final class GDSceneTerrain {
     private final FloatBuffer[] colors=new FloatBuffer[4];
     private final String[] textures=new String[4];
     private final boolean[] holes;
+    private final boolean[] active=new boolean[4];
     private final FloatBuffer coordinates;
     private final IntBuffer triangles;
     void collect(final HashSet<String> assets) {
-        for (final String image : this.textures) { if (!image.isEmpty()) { assets.add(image); } }
+        for (int i=0;i<4;i++) { if (this.active[i]) { assets.add(this.textures[i]); } }
     }
 
     private static double sample(final int x,final int y,final int seed) {
@@ -78,10 +79,24 @@ final class GDSceneTerrain {
         throw new IOException("Invalid terrain data");
     }
 
-    private int[] residuals(final String resource) throws IOException {
+    private int[] residuals(final String resource,final byte[] splat) throws IOException {
         final int[] result=new int[this.heights.length];
         if (resource.isEmpty()) { return result; }
         try (final DataInputStream stream=new DataInputStream(new ByteArrayInputStream(GDGlbMesh.bytes(resource)))) {
+            this.readGrid(stream,result);
+            final int[] weights=new int[result.length];
+            for (int layer=0;layer<4;layer++) {
+                this.readGrid(stream,weights);
+                for (int i=0;i<weights.length;i++) {
+                    final int offset=4*i+layer;
+                    splat[offset]=(byte)Math.max(0,Math.min(255,(splat[offset]&255)+weights[i]));
+                }
+            }
+        }
+        return result;
+    }
+
+    private void readGrid(final DataInputStream stream,final int[] result) throws IOException {
             int zeros=0;
             for (int index=0;index<result.length;index++) {
                 int delta=0;
@@ -100,13 +115,11 @@ final class GDSceneTerrain {
                 if (index>=this.stride) { delta+=result[index-this.stride]; }
                 result[index]=delta;
             }
-        }
-        return result;
     }
 
     GDSceneTerrain(final String image,final String data,final String type,final int seed,final int resolution,
             final double x,final double y,final double z,final double width,final double height,final double depth,final double repeat,
-            final String edits,final String[] layers) throws Exception {
+            final String edits,final String[] layers,final String[] layerColors) throws Exception {
         if (width<=0 || height<=0 || repeat<=0 || resolution<1 || resolution>1024) { throw new IOException("Invalid terrain dimensions"); }
         this.textures[0]=image;
         System.arraycopy(layers,0,this.textures,1,3);
@@ -120,11 +133,7 @@ final class GDSceneTerrain {
         this.heights=new float[total];
         this.vertices=ByteBuffer.allocateDirect(12*total).order(ByteOrder.nativeOrder()).asFloatBuffer();
         this.holes=new boolean[total];
-        for (int layer=0;layer<4;layer++) {
-            if (!this.textures[layer].isEmpty()) {
-                this.colors[layer]=ByteBuffer.allocateDirect(16*total).order(ByteOrder.nativeOrder()).asFloatBuffer();
-            }
-        }
+        final float[][] tints=new float[4][];
         this.coordinates=ByteBuffer.allocateDirect(8*total).order(ByteOrder.nativeOrder()).asFloatBuffer();
         this.triangles=ByteBuffer.allocateDirect(24*resolution*resolution).order(ByteOrder.nativeOrder()).asIntBuffer();
         for (int row=0;row<=resolution;row++) {
@@ -134,7 +143,16 @@ final class GDSceneTerrain {
         }
         final GDSceneTerrainBrush brushes=new GDSceneTerrainBrush(resolution,this.heights);
         brushes.apply(edits);
-        final int[] changes=this.residuals(data);
+        final int[] changes=this.residuals(data,brushes.splat);
+        for (int layer=0;layer<4;layer++) {
+            for (int i=layer;i<brushes.splat.length;i+=4) {
+                if (brushes.splat[i]!=0) { this.active[layer]=true; break; }
+            }
+            if (this.active[layer]) {
+                tints[layer]=GDLighting3D.color(layerColors[layer]);
+                this.colors[layer]=ByteBuffer.allocateDirect(16*total).order(ByteOrder.nativeOrder()).asFloatBuffer();
+            }
+        }
         double highest=Double.NEGATIVE_INFINITY;
         double lowest=Double.POSITIVE_INFINITY;
         for (int j=0;j<=resolution;j++) {
@@ -166,14 +184,15 @@ final class GDSceneTerrain {
             for (int layer=0;layer<4;layer++) {
                 final int amount=brushes.splat[i*4+layer]&255;
                 sum+=amount;
-                if (!this.textures[layer].isEmpty()) {
-                    this.colors[layer].put(brightness).put(brightness).put(brightness).put(sum==0 ? 0 : amount/(float)sum);
-                } else if (amount!=0) { throw new IOException("Painted terrain layer without a texture"); }
+                if (this.active[layer]) {
+                    for (int c=0;c<3;c++) { this.colors[layer].put(brightness*tints[layer][c]); }
+                    this.colors[layer].put(sum==0 ? 0 : amount/(float)sum);
+                }
             }
         }
         this.vertices.rewind();
         for (int layer=0;layer<4;layer++) {
-            if (!this.textures[layer].isEmpty()) { this.colors[layer].rewind(); }
+            if (this.active[layer]) { this.colors[layer].rewind(); }
         }
         this.coordinates.rewind();
         this.triangles.rewind();
@@ -210,7 +229,7 @@ final class GDSceneTerrain {
         gl.glVertexPointer(3,GL.GL_FLOAT,0,this.vertices);
         gl.glTexCoordPointer(2,GL.GL_FLOAT,0,this.coordinates);
         for (int layer=0;layer<4;layer++) {
-            if (this.textures[layer].isEmpty()) { continue; }
+            if (!this.active[layer]) { continue; }
             gl.glBindTexture(GL.GL_TEXTURE_2D,ids.get(this.textures[layer]));
             gl.glColorPointer(4,GL.GL_FLOAT,0,this.colors[layer]);
             gl.glDrawElements(GL.GL_TRIANGLES,this.triangles.capacity(),GL.GL_UNSIGNED_INT,this.triangles);

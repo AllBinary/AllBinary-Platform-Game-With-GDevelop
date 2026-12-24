@@ -284,6 +284,14 @@ public class GDExtensionExpression extends GDNode {
             }
         }
 
+        public boolean firstStep(final String event) throws Exception {
+            final GDGameLayer layer = this.target("Object");
+            final String key = this.propertyPath(String.valueOf(this.arguments.get("Behavior")), "firstStep" + event);
+            if (this.variables.has(layer.gdObject, key)) { return false; }
+            this.variables.set(layer.gdObject, key, Boolean.TRUE);
+            return true;
+        }
+
         private String timer(final String[] params) throws Exception {
             return System.identityHashCode(this.target(params[0])) + "/" + this.text(params[1]);
         }
@@ -358,6 +366,8 @@ public class GDExtensionExpression extends GDNode {
                     return inverted != GDInstructionOperands.compare(this.state.eventForces.speed(this.target(parameters[0])), parameters[1], this.number(parameters[2]));
                 case "MouseButtonPressed": return inverted != this.state.pointerDown();
                 case "IsCursorOnObject": return inverted != this.state.hovered(this.target(parameters[0]),this.util.MouseX(),this.util.MouseY());
+                case "TextObject::String":
+                    return inverted != GDInstructionOperands.compare(this.target(parameters[0]).Text().compareTo(this.text(parameters[2])), parameters[1], 0);
                 case "VarObjet":
                     final GDGameLayer layer = this.target(parameters[0]);
                     final String path = this.indexedPath(parameters[1]);
@@ -422,6 +432,8 @@ public class GDExtensionExpression extends GDNode {
                     return inverted != GDInstructionOperands.compare(this.layers(parameters[0]).size(), parameters[1], this.number(parameters[2]));
                 case "PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle":
                     return inverted != this.scene.instructions.platforms.moving(this.target(parameters[0]));
+                case "PlatformBehavior::CanJump":
+                    return inverted != this.state.platforms.canJump(this.target(parameters[0]));
                 case "PlatformBehavior::IsJumping":
                     return inverted != this.state.platforms.jumping(this.target(parameters[0]));
                 case "GetArgumentAsBoolean":
@@ -674,8 +686,12 @@ public class GDExtensionExpression extends GDNode {
                 case "TextObject::Text::SetFontSize":
                     this.target(parameters[0]).textStyle().size = Math.max(1,(int)this.number(parameters[2]));
                     return;
-                case "TiledSpriteObject::Opacity":
                 case "TextObject::String":
+                    final GDGameLayer label = this.target(parameters[0]);
+                    final String content = this.text(parameters[2]);
+                    label.setText("+".equals(parameters[1]) ? label.Text() + content : content);
+                    return;
+                case "TiledSpriteObject::Opacity":
                 case "SetX":
                 case "SetY":
                     final String eventAction = type.equals("SetX") ? "MettreX" : type.equals("SetY") ? "MettreY" :
@@ -761,6 +777,7 @@ public class GDExtensionExpression extends GDNode {
                     instruction.arguments.putAll(this.arguments);
                     instruction.execute();
                     return;
+                case "RemoveTimer": this.state.removeTimer(this.text(parameters[1])); return;
                 case "ResetObjectTimer": this.state.resetTimer(this.timer(parameters)); return;
                 case "RemoveObjectTimer": this.state.removeTimer(this.timer(parameters)); return;
                 case "SetReturnBoolean":
@@ -817,11 +834,18 @@ public class GDExtensionExpression extends GDNode {
                 case "PlatformBehavior::ChangePlatformType":
                     this.state.platforms.jumpThrough(this.target(parameters[0]), "Jumpthru".equals(this.text(parameters[2])));
                     return;
-                case "SetObjectVariableAsBoolean":
+                case "SetBooleanObjectVariable": case "SetObjectVariableAsBoolean":
                     this.variables.set(this.target(parameters[0]).gdObject, parameters[1], this.truth(parameters[2]));
                     return;
                 case "SeparateFromObjects":
                     for (final GDGameLayer other : this.layers(parameters[1])) { this.separate(this.target(parameters[0]), other); }
+                    return;
+                case "SetStringObjectVariable":
+                    final GDGameLayer ownerLayer = this.target(parameters[0]);
+                    final String fieldName = this.indexedPath(parameters[1]);
+                    final String prefix = "+".equals(parameters[2]) && this.variables.has(ownerLayer.gdObject, fieldName)
+                            ? String.valueOf(this.variables.get(ownerLayer.gdObject, fieldName)) : "";
+                    this.variables.set(ownerLayer.gdObject, fieldName, prefix + this.text(parameters[3]));
                     return;
                 case "SetNumberObjectVariable":
                 case "ModVarObjet":

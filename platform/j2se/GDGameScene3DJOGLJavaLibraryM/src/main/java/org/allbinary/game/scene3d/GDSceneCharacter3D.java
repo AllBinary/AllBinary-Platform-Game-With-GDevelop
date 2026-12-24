@@ -26,6 +26,7 @@ final class GDSceneCharacter3D {
     private final double forwardMax;
     private final double forwardAcceleration;
     private final double forwardDeceleration;
+    private final boolean platformer;
     private final double horizontal;
     private final double vertical;
     private final double minimum;
@@ -54,11 +55,12 @@ final class GDSceneCharacter3D {
         this.forwardMax=physics[8];
         this.forwardAcceleration=physics[9];
         this.forwardDeceleration=physics[10];
-        this.horizontal=pointer[0];
-        this.vertical=pointer[1];
-        this.minimum=pointer[2];
-        this.maximum=pointer[3];
-        this.eyeOffset=pointer[4];
+        this.platformer=pointer.length==0;
+        this.horizontal=this.platformer ? 0 : pointer[0];
+        this.vertical=this.platformer ? 0 : pointer[1];
+        this.minimum=this.platformer ? 0 : pointer[2];
+        this.maximum=this.platformer ? 0 : pointer[3];
+        this.eyeOffset=this.platformer ? 0 : pointer[4];
         this.controls=controls;
     }
 
@@ -169,7 +171,7 @@ final class GDSceneCharacter3D {
     }
 
     void update(final double seconds) {
-        if (this.scene.pointerLocked && this.scene.axis(true)==0 && this.scene.axis(false)==0) {
+        if (!this.platformer && this.scene.pointerLocked && this.scene.axis(true)==0 && this.scene.axis(false)==0) {
             this.actor.angle+=this.scene.deltaX*this.horizontal/(this.scene.height*16.0/9.0);
             this.actor.rotationY=Math.max(this.minimum,Math.min(this.maximum,
                     this.actor.rotationY+this.scene.deltaY*this.vertical/this.scene.height));
@@ -188,6 +190,16 @@ final class GDSceneCharacter3D {
         if (!jump) { this.remaining=0; }
         final double length=Math.max(1,Math.hypot(forward,side));
         final int steps=Math.max(1,(int)Math.ceil(seconds*120));
+        if (this.platformer) {
+            final double force=Math.min(1,Math.hypot(forward,side));
+            if (force>0) {
+                final double angle=this.scene.viewAngle()+Math.toDegrees(Math.atan2(-forward,side));
+                if (Math.abs(Math.IEEEremainder(angle-this.actor.angle,360))>112.5) { this.forward=-this.forward; }
+                this.actor.angle=angle;
+            }
+            for (int i=0;i<steps;i++) { this.advance(seconds/steps,force,0); }
+            return;
+        }
         for (int i=0;i<steps;i++) { this.advance(seconds/steps,forward/length,side/length); }
         this.scene.cameraX=GDJoglScene.centerX(this.actor);
         this.scene.cameraY=GDJoglScene.centerY(this.actor);
@@ -266,6 +278,16 @@ final class GDSceneCharacter3D {
         final double angle=Math.toRadians(elevation);
         final double slope=Math.cos(angle);
         return cast(scene,type,new double[]{x,y,z},new double[]{Math.cos(yaw)*slope,Math.sin(yaw)*slope,Math.sin(angle)},limit);
+    }
+
+    static boolean segment(final GDJoglScene scene,final String type,final double x,final double y,final double z,
+            final double targetX,final double targetY,final double targetZ) {
+        final double dx=targetX-x;
+        final double dy=targetY-y;
+        final double dz=targetZ-z;
+        final double length=Math.sqrt(dx*dx+dy*dy+dz*dz);
+        if (length==0) { return false; }
+        return cast(scene,type,new double[]{x,y,z},new double[]{dx/length,dy/length,dz/length},length);
     }
 
     private static boolean cast(final GDJoglScene scene,final String type,final double[] origin,final double[] forward,final double limit) {

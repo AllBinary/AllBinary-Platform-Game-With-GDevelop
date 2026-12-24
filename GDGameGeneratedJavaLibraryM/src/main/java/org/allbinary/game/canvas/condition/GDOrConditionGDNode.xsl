@@ -56,7 +56,7 @@ Created By: Travis Berthelot
                                 || this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process()
                                 </xsl:for-each>;
                             <xsl:choose>
-                            <xsl:when test="ancestor::layouts and ../conditions[type/value='BuiltinCommonInstructions::Once'] and count(../conditions)=2 and subInstructions[type/value='AnyKeyPressed' or type/value='KeyPressed' or type/value='MouseButtonPressed']">
+                            <xsl:when test="ancestor::layouts and ../conditions[type/value='BuiltinCommonInstructions::Once'] and (count(../conditions)=2 or (count(../conditions)=3 and ../conditions[type/value='LinkedObjects::PickObjectsLinkedTo'])) and subInstructions[type/value='AnyKeyPressed' or type/value='KeyPressed' or type/value='MouseButtonPressed']">
                             if (this.globals.instructions.firstMatch(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>, <xsl:if test="$inverted = 'true'">!</xsl:if>matched)) {
                             </xsl:when>
                             <xsl:otherwise>
@@ -81,7 +81,7 @@ Created By: Travis Berthelot
                                 || this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput)
                                 </xsl:for-each>;
                             <xsl:choose>
-                            <xsl:when test="ancestor::layouts and ../conditions[type/value='BuiltinCommonInstructions::Once'] and count(../conditions)=2 and subInstructions[type/value='AnyKeyPressed' or type/value='KeyPressed' or type/value='MouseButtonPressed']">
+                            <xsl:when test="ancestor::layouts and ../conditions[type/value='BuiltinCommonInstructions::Once'] and (count(../conditions)=2 or (count(../conditions)=3 and ../conditions[type/value='LinkedObjects::PickObjectsLinkedTo'])) and subInstructions[type/value='AnyKeyPressed' or type/value='KeyPressed' or type/value='MouseButtonPressed']">
                             if (this.globals.instructions.firstMatch(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>, <xsl:if test="$inverted = 'true'">!</xsl:if>matched)) {
                             </xsl:when>
                             <xsl:otherwise>
@@ -105,7 +105,7 @@ Created By: Travis Berthelot
                                 || this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processGD(gameLayerArray)
                                 </xsl:for-each>;
                             <xsl:choose>
-                            <xsl:when test="ancestor::layouts and ../conditions[type/value='BuiltinCommonInstructions::Once'] and count(../conditions)=2 and subInstructions[type/value='AnyKeyPressed' or type/value='KeyPressed' or type/value='MouseButtonPressed']">
+                            <xsl:when test="ancestor::layouts and ../conditions[type/value='BuiltinCommonInstructions::Once'] and (count(../conditions)=2 or (count(../conditions)=3 and ../conditions[type/value='LinkedObjects::PickObjectsLinkedTo'])) and subInstructions[type/value='AnyKeyPressed' or type/value='KeyPressed' or type/value='MouseButtonPressed']">
                             if (this.globals.instructions.firstMatch(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>, <xsl:if test="$inverted = 'true'">!</xsl:if>matched)) {
                             </xsl:when>
                             <xsl:otherwise>
@@ -120,6 +120,9 @@ Created By: Travis Berthelot
 
                         @Override
                         public void processSub() throws Exception {
+                            <xsl:for-each select="../conditions[type/value='LinkedObjects::PickObjectsLinkedTo']">
+                            if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()) { return; }
+                            </xsl:for-each>
                             <xsl:for-each select=".." >
                                 
                                 <xsl:call-template name="actionsProcessing" >

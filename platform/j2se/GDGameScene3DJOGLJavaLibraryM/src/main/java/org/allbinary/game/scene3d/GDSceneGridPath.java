@@ -85,6 +85,17 @@ final class GDSceneGridPath {
         return true;
     }
 
+    private double cost(final int x,final int y) {
+        final double cx=(x+0.5)*this.dx;
+        final double cy=(y+0.5)*this.dy;
+        double cost=1;
+        for (final Piece area : this.scene.pieces) {
+            if (!area.barrier && area.traversalCost>1 && Math.abs(GDJoglScene.centerX(area)-cx)<(area.width+this.dx)/2
+                    && Math.abs(GDJoglScene.centerY(area)-cy)<(area.height+this.dy)/2) { cost=Math.max(cost,area.traversalCost); }
+        }
+        return cost;
+    }
+
     void destination(final double x,final double y) {
         this.clear();
         final double cx=GDJoglScene.centerX(this.actor);
@@ -116,7 +127,7 @@ final class GDSceneGridPath {
                     final int nx=node.x+i;
                     final int ny=node.y+j;
                     final long id=GDSceneGridPath.key(nx,ny);
-                    final double cost=node.cost+Math.hypot(this.dx*i,this.dy*j);
+                    final double cost=node.cost+this.cost(nx,ny)*Math.hypot(this.dx*i,this.dy*j);
                     if (cost>=costs.getOrDefault(id,Double.POSITIVE_INFINITY) || !this.free(nx,ny)) { continue; }
                     costs.put(id,cost);
                     candidates.add(new Step(nx,ny,cost,Math.hypot(this.dx*(gx-nx),this.dy*(gy-ny)),node));

@@ -68,6 +68,20 @@ public final class GDBitmapText {
         return length;
     }
 
+    /** Restore the authored font color after the device palette converts white glyphs to its background. */
+    public void colorGlyphs(final String symbols, final int rgb) {
+        for (int i=0;i<symbols.length();i++) {
+            final int[] glyph=this.glyphs.get((int)symbols.charAt(i));
+            if (glyph==null) { continue; }
+            for (int y=0;y<glyph[3];y++) {
+                final int start=(glyph[1]+y)*this.atlasWidth+glyph[0];
+                for (int x=0;x<glyph[2];x++) {
+                    this.atlas[start+x]=(this.atlas[start+x]&0xff000000)|(rgb&0xffffff);
+                }
+            }
+        }
+    }
+
     public void setText(final String value) {
         if (this == GDBitmapText.EMPTY || this.text.equals(value)) { return; }
         this.text = value;

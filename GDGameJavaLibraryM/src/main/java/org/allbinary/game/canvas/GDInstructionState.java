@@ -331,7 +331,39 @@ public final class GDInstructionState {
 
     final HashMap<String, Double> eventNumbers = new HashMap<>();
 
+    private static final class Drag {
+        final GDGameLayer layer;
+        final String behavior;
+        final int offsetX;
+        final int offsetY;
+
+        Drag(final GDGameLayer layer, final String behavior, final GPoint point) {
+            this.layer = layer;
+            this.behavior = behavior;
+            this.offsetX = point.getX() - layer.getXP();
+            this.offsetY = point.getY() - layer.getYP();
+        }
+    }
+
+    private final HashMap<Integer,Drag> drags = new HashMap<>();
+
+    public void beginDrag(final int id, final BasicArrayList candidates, final String behavior,
+            final double originX, final double originY) throws Exception {
+        if (!this.pressedPoints.containsKey(id)) { return; }
+        final GPoint point = this.pressedPoints.get(id);
+        final int selected = this.pickAt(candidates,point.getX()+(int)Math.round(originX),point.getY()+(int)Math.round(originY));
+        if (selected < 0) { return; }
+        final GDGameLayer layer = (GDGameLayer)candidates.get(selected);
+        if (!this.enabled(layer,behavior) || !layer.isVisible()) { return; }
+        if (this.drags.containsKey(id) && this.drags.get(id).layer.getZP() > layer.getZP()) { return; }
+        for (final Drag active : this.drags.values()) {
+            if (active.layer == layer) { return; }
+        }
+        this.drags.put(id,new Drag(layer,behavior,point));
+    }
+
     public void startTouch(final int id, final GPoint point) {
+        this.drags.remove(id);
         this.pressedButton = GDPointer.getInstance().latestButton();
         this.pressNumber++;
         this.touchStarted = true;
@@ -340,7 +372,17 @@ public final class GDInstructionState {
         this.touchPoints.put(id, point);
     }
 
-    public void moveTouch(final int id, final GPoint point, final boolean ended) {
+    public void moveTouch(final int id, final GPoint point, final boolean ended) throws Exception {
+        if (this.drags.containsKey(id)) {
+            final Drag drag = this.drags.get(id);
+            if (!drag.layer.isDestroyed() && this.enabled(drag.layer,drag.behavior)) {
+                drag.layer.setPosition(point.getX()-drag.offsetX,point.getY()-drag.offsetY,drag.layer.getZP());
+                drag.layer.updateGDObject(0);
+            } else {
+                this.drags.remove(id);
+            }
+            if (ended) { this.drags.remove(id); }
+        }
         if (this.touchPoints.containsKey(id)) {
             final GPoint previous = this.touchPoints.get(id);
             this.pointerDeltaX += point.getX() - previous.getX();
@@ -577,10 +619,16 @@ public final class GDInstructionState {
     public long frameIndex() { return this.frameIndex; }
 
     public long beginFrame(final long elapsed) {
+        return this.beginFrame(elapsed, 0);
+    }
+
+    public long beginFrame(final long elapsed, final int minimumFPS) {
         this.frameIndex++;
         this.sampled = false;
         this.layerDeltas.clear();
-        final double scaled = elapsed * this.timeScale + this.sceneRemainder;
+        // Match GDevelop's time manager before applying scene and layer scales.
+        final double bounded = minimumFPS > 0 ? Math.min(elapsed, 1000.0 / minimumFPS) : elapsed;
+        final double scaled = bounded * this.timeScale + this.sceneRemainder;
         final long delta = (long) scaled;
         this.sceneRemainder = scaled - delta;
         this.sceneMillis += delta;
@@ -646,7 +694,7 @@ public final class GDInstructionState {
 
     int pointerX() { return this.touchPoints.isEmpty() ? 0 : this.touchPoints.values().iterator().next().getX(); }
     int pointerY() { return this.touchPoints.isEmpty() ? 0 : this.touchPoints.values().iterator().next().getY(); }
-    boolean pointerReleased(final String button) {
+    public boolean pointerReleased(final String button) {
         final int code = "Right".equalsIgnoreCase(button) ? 3 : "Middle".equalsIgnoreCase(button) ? 2 : 1;
         return this.hasTouchEnded() && this.pressedButton == code;
     }
@@ -681,6 +729,20 @@ public final class GDInstructionState {
     }
 
     private final HashMap<String,double[]> followedViews = new HashMap<>();
+    private final HashMap<String,int[]> followLimits = new HashMap<>();
+
+    void limitFollow(final String layer, final int left, final int top, final int right, final int bottom,
+            final int width, final int height) {
+        if (!this.followLimits.containsKey(layer)) { this.followLimits.put(layer,new int[7]); }
+        final int[] limits = this.followLimits.get(layer);
+        limits[0] = left;
+        limits[1] = top;
+        limits[2] = right;
+        limits[3] = bottom;
+        limits[4] = width;
+        limits[5] = height;
+        limits[6] = (int)this.frameIndex;
+    }
 
     int projectedOrigin(final String layer, final boolean horizontal) {
         if (!this.followedViews.containsKey(layer)) { return 0; }
@@ -699,10 +761,16 @@ public final class GDInstructionState {
         final double[] view = this.followedViews.get(name);
         view[0] = GDInstructionState.followAxis(view[0],x,view[0]>x ? left : right,elapsed);
         view[1] = GDInstructionState.followAxis(view[1],y,view[1]>y ? up : down,elapsed);
+        // Follow runs after ordinary events. Keep any clamp issued this frame in effect.
+        if (this.followLimits.containsKey(name) && this.followLimits.get(name)[6] == (int)this.frameIndex) {
+            final int[] limits = this.followLimits.get(name);
+            view[0] = GDInstruction.clamp((int)Math.round(view[0]),limits[0],limits[2],limits[4]);
+            view[1] = GDInstruction.clamp((int)Math.round(view[1]),limits[1],limits[3],limits[5]);
+        }
         this.projectView(name, (int)Math.round(view[0]), (int)Math.round(view[1]));
     }
 
-    void centerPhysicsView(final String name, final int x, final int y) {
+    void centerWorldView(final String name, final int x, final int y) {
         if (!this.followedViews.containsKey(name)) { this.followedViews.put(name, new double[2]); }
         final double[] view = this.followedViews.get(name);
         view[0] = x;
@@ -727,6 +795,7 @@ public final class GDInstructionState {
 
     public void reset() {
         this.followedViews.clear();
+        this.followLimits.clear();
         this.worldImages.clear();
         this.noiseFrequencies.clear();
         this.cameraPitch = 0;
@@ -761,6 +830,7 @@ public final class GDInstructionState {
         this.clickEnds.clear();
         this.clickedObject = "";
         this.timeScale = 1;
+        this.drags.clear();
         this.touchPoints.clear();
         this.down.clear();
         this.heldEvents.clear();
@@ -867,6 +937,8 @@ public final class GDInstructionState {
     }
 
     private boolean hasKey(final HashSet<Integer> keys, final String name) {
+        if ("LShift".equalsIgnoreCase(name)) { return keys.contains(16); }
+        if ("LControl".equalsIgnoreCase(name)) { return keys.contains(17); }
         if ("Space".equalsIgnoreCase(name)) { return keys.contains(32); }
         if ("Up".equalsIgnoreCase(name)) { return keys.contains(Canvas.UP); }
         if ("Down".equalsIgnoreCase(name)) { return keys.contains(Canvas.DOWN); }
@@ -976,7 +1048,11 @@ public final class GDInstructionState {
     }
 
     public int readNumber(final GDSceneGlobals scene, final GDGlobals game, final String expression) throws Exception {
-        return (int)new GDInstructionOperands(scene, game).number(expression);
+        return (int)this.readDecimal(scene, game, expression);
+    }
+
+    public double readDecimal(final GDSceneGlobals scene, final GDGlobals game, final String expression) throws Exception {
+        return new GDInstructionOperands(scene, game).number(expression);
     }
 
     public int repeatExtensionCount(final GDSceneGlobals scene, final GDGlobals game, final GDNode expression,

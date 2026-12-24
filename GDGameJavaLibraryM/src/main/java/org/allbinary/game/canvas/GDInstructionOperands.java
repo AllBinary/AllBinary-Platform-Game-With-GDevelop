@@ -525,9 +525,11 @@ class GDInstructionOperands {
             final String function = expression.substring(0, open);
             final String arg = expression.substring(open + 1, expression.length() - 1);
             switch (function) {
+                case "StrLength": return this.text(arg).length();
                 case "DistanceBetweenPositions": return this.betweenPositions(arg, true);
                 case "ToRad": return Math.toRadians(this.number(arg));
                 case "cos": return Math.cos(this.number(arg));
+                case "sign": return Math.signum(this.number(arg));
                 case "sin": return Math.sin(this.number(arg));
                 case "atan2":
                     final int axes = GDInstructionOperands.operator(arg,",");
@@ -688,6 +690,9 @@ class GDInstructionOperands {
                             this.collect(name, this.other);
                             if (this.other.isEmpty()) { return 0; }
                             layer = this.sourceLayer(this.other);
+                        }
+                        if (method.endsWith("::CurrentSpeed") || method.endsWith("::this.gdUtil.CurrentSpeed")) {
+                            return this.state.platforms.horizontalSpeed(layer);
                         }
                         if (method.startsWith("Physics2::") || method.startsWith("Physics2Behavior::")) {
                             final String property = method.substring(method.indexOf("::")+2).replace("this.gdUtil.","");

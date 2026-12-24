@@ -350,17 +350,21 @@ Created By: Travis Berthelot
                             <xsl:for-each select="customCollisionMask" >
                 //customCollisionMask - <xsl:value-of select="$image" />
                                     <xsl:if test="$position = 1" >
-                                    <xsl:if test="$name != 'Player'" >
-                                        //non Player
-                                        final float hackScale = this.scale;
-                                    </xsl:if>
-                                    <xsl:if test="$name = 'Player'" >
-                                        //Player
-                                        final float hackScale = 0.125f * scale;
-                                    </xsl:if>
+                                    <xsl:variable name="sized" select="ancestor::layouts[1]/instances[name=$name and customSize='true' and width &gt; 0 and height &gt; 0][1]"/>
+                                    <xsl:choose>
+                                        <xsl:when test="$name='Player' and $sized">
+                                            // A placed size overrides the legacy player scale. The source is a horizontal frame strip.
+                                            final float maskScaleX = this.scale * <xsl:value-of select="round($sized/width)"/> * <xsl:value-of select="count(../../sprites)"/> / Math.max(1,PlayerImageArray[0].getWidth());
+                                            final float maskScaleY = this.scale * <xsl:value-of select="round($sized/height)"/> / Math.max(1,PlayerImageArray[0].getHeight());
+                                        </xsl:when>
+                                        <xsl:otherwise>
+                                            final float maskScaleX = <xsl:if test="$name='Player'">0.125f * </xsl:if>this.scale;
+                                            final float maskScaleY = maskScaleX;
+                                        </xsl:otherwise>
+                                    </xsl:choose>
                 final Rectangle <xsl:value-of select="$name" /><xsl:value-of select="$animationName" /><xsl:value-of select="$position" />CollisionMask = new Rectangle(
-                                this.pointFactory.createXY((int) (<xsl:value-of select="array[1]/x" /> * hackScale), (int) (<xsl:value-of select="array[1]/y" /> * hackScale)),
-                                    (int) ((<xsl:value-of select="array[3]/x" /> - <xsl:value-of select="array[1]/x" />) * hackScale), (int) ((<xsl:value-of select="array[4]/y" /> - <xsl:value-of select="array[1]/y" />) * hackScale)
+                                this.pointFactory.createXY((int) (<xsl:value-of select="array[1]/x" /> * maskScaleX), (int) (<xsl:value-of select="array[1]/y" /> * maskScaleY)),
+                                    (int) ((<xsl:value-of select="array[3]/x" /> - <xsl:value-of select="array[1]/x" />) * maskScaleX), (int) ((<xsl:value-of select="array[4]/y" /> - <xsl:value-of select="array[1]/y" />) * maskScaleY)
                                 );
                                 
 //                this.logUtil.putF("Rectangle: " + <xsl:value-of select="$name" /><xsl:value-of select="$animationName" /><xsl:value-of select="$position" />CollisionMask, this, this.commonStrings.PROCESS);

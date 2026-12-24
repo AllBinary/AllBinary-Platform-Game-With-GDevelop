@@ -128,7 +128,7 @@ Created By: Travis Berthelot
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
-                <xsl:when test="($typeValue='BuiltinCommonInstructions::Not' and count(subInstructions)=1 and (subInstructions/type/value='IsCursorOnObject' or subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed')) or ($typeValue='MouseButtonFromTextPressed' and ../conditions/subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed') or $typeValue='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed'">
+                <xsl:when test="($typeValue='BuiltinCommonInstructions::Not' and count(subInstructions)=1 and (subInstructions/type/value='IsCursorOnObject' or subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed')) or ($typeValue='MouseButtonFromTextPressed' and (parent::conditions[type/value='BuiltinCommonInstructions::Or'] or ../conditions/subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed')) or $typeValue='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed'">
                     <xsl:call-template name="instructionConditionGDNode">
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                         <xsl:with-param name="forExtension" select="$forExtension"/>
@@ -170,8 +170,9 @@ Created By: Travis Berthelot
                 </xsl:when>
                 <xsl:when test="($typeValue='NbObjet' and ancestor::layouts[1]/objects[name=current()/parameters[1]] and ancestor::events/conditions[type/value='BuiltinCommonInstructions::Once']) or
                                 (($typeValue='VarObjet' or $typeValue='NumberObjectVariable') and ../actions[type/value='Delete' and parameters[1]=current()/parameters[1]] and not(../conditions[type/value='CollisionNP'])) or
-                                ($typeValue='LinkedObjects::PickObjectsLinkedTo' and ../conditions[type/value='PickAllInstances']) or $typeValue='Inventories::HasItem' or $typeValue='ObjectStack::ContainsAt' or $typeValue='ObjectStack::Contains' or contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|',concat('|',$typeValue,'|')) or
-                                (($typeValue='PosX' or $typeValue='PosY') and ancestor::events[conditions[contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxLeft|BoundingBoxTop|EstTourne|',concat('|',type/value,'|'))] or actions[type/value='PickRandomInstance' or type/value='AjoutHasard']])">
+                                ($typeValue='CollisionNP' and ../conditions[type/value='Raycast' or type/value='RaycastToPosition'] and ../actions[type/value='LinkedObjects::LinkObjects']) or
+                                ($typeValue='LinkedObjects::PickObjectsLinkedTo' and ../conditions[type/value='PickAllInstances' or type/value='BuiltinCommonInstructions::Or']) or $typeValue='Inventories::HasItem' or $typeValue='ObjectStack::ContainsAt' or $typeValue='ObjectStack::Contains' or $typeValue='ObjectStack::HasOnTop' or $typeValue='ObjectStack::ContainsBetween' or $typeValue='ObjectStack::ObjectStack::IsEmpty' or contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxCenterY|BoundingBoxLeft|BoundingBoxRight|BoundingBoxTop|BoundingBoxBottom|EstTourne|',concat('|',$typeValue,'|')) or
+                                (($typeValue='PosX' or $typeValue='PosY') and ancestor::events[conditions[contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxCenterY|BoundingBoxLeft|BoundingBoxRight|BoundingBoxTop|BoundingBoxBottom|EstTourne|',concat('|',type/value,'|'))] or actions[type/value='PickRandomInstance' or type/value='AjoutHasard']])">
                     <xsl:call-template name="instructionConditionGDNode">
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                         <xsl:with-param name="forExtension" select="$forExtension"/>
@@ -225,14 +226,14 @@ Created By: Travis Berthelot
                     </xsl:call-template>
                 </xsl:when>
                 <xsl:when test="(($typeValue = 'PosX' or $typeValue = 'PosY') and (contains(parameters[3], '.PointX(') or contains(parameters[3], '.PointY(') or contains(parameters[3], '.Y()') or contains(parameters[3], '.X()') or ../conditions[type/value='PickedInstancesCount'] or ../actions/parameters[contains(., 'PickedInstancesCount(')])) or
-                                $typeValue = 'PlatformBehavior::IsFalling' or $typeValue = 'PlatformBehavior::IsOnFloor' or $typeValue = 'AdvancedJump::AdvancedJump::CanCoyoteJump' or
+                                $typeValue = 'PlatformBehavior::CanJump' or $typeValue = 'PlatformBehavior::IsFalling' or $typeValue = 'PlatformBehavior::IsOnFloor' or $typeValue = 'AdvancedJump::AdvancedJump::CanCoyoteJump' or
                                 $typeValue = 'PlatformBehavior::IsJumping' or $typeValue = 'PlatformBehavior::IsMoving' or
                                 $typeValue = 'Animation' or
                                 (self::subInstructions and ($typeValue = 'AnyKeyPressed' or $typeValue = 'KeyReleased' or $typeValue = 'MouseButtonReleased' or $typeValue = 'KeyPressed'
                                 or $typeValue = 'MouseButtonPressed' or $typeValue = 'SourisSurObjet' or $typeValue = 'IsCursorOnObject')) or
                                 $typeValue = 'TouchX' or $typeValue = 'TouchY' or $typeValue = 'HasTouchEnded' or
                                 $typeValue = 'SystemInfo::HasTouchScreen' or $typeValue = 'SystemInfo::IsPreview' or
-                                $typeValue = 'Tween::HasFinished' or $typeValue = 'Tween::IsPlaying' or $typeValue = 'Egal' or
+                                ($typeValue='ScoreCounter::ScoreCounter::Score' and ancestor::layouts/objects[scoreAtlas]/name=parameters[1]) or $typeValue = 'Tween::HasFinished' or $typeValue = 'Tween::IsPlaying' or $typeValue = 'Egal' or
                                 $typeValue = 'ObjectVariableAsBoolean' or $typeValue = 'MouseX' or $typeValue = 'MouseY' or
                                 $typeValue = 'FlippableCapability::FlippableBehavior::FlippedX' or $typeValue = 'AnimatableCapability::AnimatableBehavior::Name' or
                                 $typeValue = 'ButtonStates::ButtonFSM::IsPressed' or $typeValue = 'CollisionPoint' or
@@ -605,7 +606,7 @@ Created By: Travis Berthelot
                         }
                     };
                 </xsl:when>
-                <xsl:when test="($typeValue='Timer' and contains(parameters[2],'Variable(')) or ($typeValue='KeyFromTextReleased' and contains(parameters[2],'VariableString(')) or $typeValue = 'Angle' or $typeValue = 'TextObject::Opacity'" >
+                <xsl:when test="($typeValue='Timer' and (contains(parameters[2],'Variable(') or (../conditions[type/value='BuiltinCommonInstructions::Once'] and ancestor::layouts//conditions[type/value='Timer' and parameters[3]=current()/parameters[3] and parameters[2]!=current()/parameters[2]]))) or ($typeValue='KeyFromTextReleased' and contains(parameters[2],'VariableString(')) or $typeValue = 'Angle' or $typeValue = 'TextObject::Opacity'" >
                     <xsl:call-template name="instructionConditionGDNode">
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                         <xsl:with-param name="forExtension" select="$forExtension"/>

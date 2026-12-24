@@ -252,6 +252,12 @@ Created By: Travis Berthelot
                                 this.globals.lastMotionGestureInput = motionGestureInput;
                                 pressedAlready = true;
                                 this.globals.instructions.startTouch(motionGestureEvent.getId(), motionGestureEvent.getCurrentPoint());
+                                <xsl:for-each select="objects/behaviors[type='DraggableBehavior::Draggable'] | /game/objects/behaviors[type='DraggableBehavior::Draggable']">
+                                <xsl:variable name="origin" select="../animations[1]/directions[1]/sprites[1]/originPoint"/>
+                                this.globals.instructions.beginDrag(motionGestureEvent.getId(),
+                                        this.<xsl:choose><xsl:when test="ancestor::layouts">globals</xsl:when><xsl:otherwise>gameGlobals</xsl:otherwise></xsl:choose>.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>",
+                                        <xsl:choose><xsl:when test="$origin/x and $origin/y"><xsl:value-of select="$origin/x"/>, <xsl:value-of select="$origin/y"/></xsl:when><xsl:otherwise>0, 0</xsl:otherwise></xsl:choose>);
+                                </xsl:for-each>
                             } else if(motionGestureInput == this.touchMotionGestureFactory.RELEASED) {
                             
                         <xsl:for-each select="objects" >
@@ -364,7 +370,7 @@ Created By: Travis Berthelot
                             this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta = 0L;
                         }
                         this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta = this.globals.instructions.beginFrame(
-                                this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
+                                this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta<xsl:if test="number(/game/properties/minFPS) &gt; 0">, <xsl:value-of select="number(/game/properties/minFPS)"/></xsl:if>);
 
                         <xsl:variable name="barrierNames" select=".//actions[type/value='SeparateFromObjects']/parameters[position()=1 or position()=2]"/>
                         <xsl:variable name="barrierSprites" select="(objects | /game/objects)[name=$barrierNames]/animations/directions[1]/sprites[1][hasCustomCollisionMask='true' and customCollisionMask/array]"/>
@@ -476,7 +482,7 @@ Created By: Travis Berthelot
                         <xsl:variable name="behaviorName" select="substring-after(type, '::')"/>
                         <xsl:variable name="definition" select="/game/eventsFunctionsExtensions[name=$extensionName]/eventsBasedBehaviors[name=$behaviorName]"/>
                         <xsl:variable name="post" select="$definition/eventsFunctions[name='doStepPostEvents']"/>
-                        <xsl:if test="$post//actions and (type='AdvancedProjectile::AdvancedProjectile' or type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement' or type='ScreenWrap::ScreenWrap' or not($post//actions[type/value!='SetStringVariable'])) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
+                        <xsl:if test="$post//actions and (type='AutoTyping::Text_AutoTyping' or type='AdvancedProjectile::AdvancedProjectile' or type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement' or type='ScreenWrap::ScreenWrap' or not($post//actions[type/value!='SetStringVariable'])) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
                         ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__doStepPostEventsGDNode)
                             .stepBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
                             <xsl:for-each select="$definition/propertyDescriptors">
@@ -664,6 +670,21 @@ Created By: Travis Berthelot
                                    </xsl:if>
                                    <xsl:for-each select="../behaviors[type = 'AdvancedJump::AdvancedJump' and PlatformerBehavior = current()/name]">
                                    this.globals.instructions.platforms.coyoteTime(gameLayer, <xsl:choose><xsl:when test="CoyoteTimeFrameDuration"><xsl:value-of select="CoyoteTimeFrameDuration"/></xsl:when><xsl:when test="CoyoteTime"><xsl:value-of select="CoyoteTime"/></xsl:when><xsl:otherwise>0.1</xsl:otherwise></xsl:choose>);
+                                   </xsl:for-each>
+                                   <xsl:for-each select="../behaviors[type='AdvancedJump::DiveDash' and PlatformerCharacter=current()/name and DiveInitialFallingSpeed and DiveGravity and DiveMaxFallingSpeed]">
+                                   this.globals.instructions.platforms.configureDive(gameLayer,
+                                           <xsl:value-of select="DiveInitialFallingSpeed"/> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                                           <xsl:value-of select="DiveGravity"/> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                                           <xsl:value-of select="DiveMaxFallingSpeed"/> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale);
+                                   </xsl:for-each>
+                                   <xsl:for-each select="../behaviors[type='AdvancedJump::HorizontalDash' and PlatformerCharacter=current()/name and DashInitialSpeed and DashSustainAcceleration and DashSustainSpeedMax and DashSustainGravity and DashSustainDurationMin and DashSustainDurationMax]">
+                                   this.globals.instructions.platforms.configureDash(gameLayer,
+                                           <xsl:value-of select="DashInitialSpeed"/> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                                           <xsl:value-of select="DashSustainAcceleration"/> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                                           <xsl:value-of select="DashSustainSpeedMax"/> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                                           <xsl:value-of select="DashSustainGravity"/> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                                           <xsl:value-of select="DashSustainDurationMin"/>,
+                                           <xsl:value-of select="DashSustainDurationMax"/>);
                                    </xsl:for-each>
                                    this.globals.instructions.platforms.step(gameLayer, layerDelta,
                 <xsl:choose><xsl:when test="gravity"><xsl:value-of select="gravity"/></xsl:when><xsl:otherwise>1000</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,

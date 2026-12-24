@@ -685,7 +685,7 @@ Created By: Travis Berthelot
                             this.globals.instructions.afterSeconds(<xsl:value-of select="sum(preceding-sibling::actions[type/value='Wait']/parameters[1])"/>,
                                 this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />]);
                                 </xsl:when>
-                                <xsl:when test="ancestor::layouts and not(../events) and type/value='SetStringVariable' and not(following-sibling::actions) and preceding-sibling::actions[1][type/value='Wait' and number(parameters[1])=number(parameters[1])]">
+                                <xsl:when test="ancestor::layouts and not(../events) and (type/value='SetStringVariable' or type/value='Scene') and not(following-sibling::actions) and preceding-sibling::actions[1][type/value='Wait' and number(parameters[1])=number(parameters[1])]">
                             this.globals.instructions.afterSeconds(<xsl:value-of select="number(preceding-sibling::actions[1]/parameters[1])"/>,
                                 this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />]);
                                 </xsl:when>

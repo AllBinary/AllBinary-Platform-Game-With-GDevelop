@@ -67,6 +67,14 @@ Created By: Travis Berthelot
                             
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "released", this, this.commonStrings.PROCESS);
 
+                            <xsl:if test="../conditions[type/value='CollisionPoint'] and ancestor::layouts">
+                            if (!this.globals.instructions.pointerReleased("<xsl:value-of select="parameters[2]"/>")) { return false; }
+                            <xsl:for-each select="../conditions[type/value='CollisionPoint' or type/value='ObjectStack::Contains' or type/value='ObjectStack::HasOnTop' or type/value='ObjectStack::ContainsAt' or type/value='ObjectStack::ContainsBetween']">
+                            if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].processMotion(motionGestureEvent, lastMotionGestureInput)) {
+                                return false;
+                            }
+                            </xsl:for-each>
+                            </xsl:if>
                             <xsl:for-each select="../ancestor::events/conditions[type/value='LayerVisible' or type/value='SceneInstancesCount']">
                             if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()) {
                                 return false;
