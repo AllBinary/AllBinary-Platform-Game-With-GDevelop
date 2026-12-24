@@ -94,6 +94,7 @@ Created By: Travis Berthelot
                 import org.allbinary.game.input.event.RawKeyEventHandler;
                 import org.allbinary.game.layer.AllBinaryGameLayerManager;
                 import org.allbinary.game.layer.GDGameLayer;
+                import org.allbinary.game.layer.GDParticleEmitter;
                 import org.allbinary.game.layer.form.GDFormInputProcessor;
                 import org.allbinary.game.layout.BaseGDNodeStats;
                 import org.allbinary.game.layout.GDNode;
@@ -409,7 +410,7 @@ Created By: Travis Berthelot
                             <xsl:variable name="extensionName" select="substring-before(type, '::')"/>
                             <xsl:variable name="behaviorName" select="substring-after(type, '::')"/>
                             <xsl:variable name="definition" select="/game/eventsFunctionsExtensions[name=$extensionName]/eventsBasedBehaviors[name=$behaviorName]"/>
-                            <xsl:if test="type='FireBullet::FireBullet' and $definition/eventsFunctions/name='onCreated'">
+                            <xsl:if test="(type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement' or type='ScreenWrap::ScreenWrap') and $definition/eventsFunctions/name='onCreated'">
                         ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__onCreatedGDNode)
                                 .initializeBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
                                 <xsl:for-each select="$definition/propertyDescriptors">
@@ -420,7 +421,7 @@ Created By: Travis Berthelot
                                 </xsl:for-each>
                                 });
                             </xsl:if>
-                            <xsl:if test="($definition/eventsFunctions/parameters/type = 'objectEffectName' or type='FireBullet::FireBullet') and $definition/eventsFunctions/name='doStepPreEvents'">
+                            <xsl:if test="($definition/eventsFunctions/parameters/type = 'objectEffectName' or type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement') and $definition/eventsFunctions/name='doStepPreEvents'">
                         ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__doStepPreEventsGDNode)
                                 .stepBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
                                 <xsl:for-each select="$definition/propertyDescriptors">
@@ -461,7 +462,7 @@ Created By: Travis Berthelot
                         <xsl:variable name="behaviorName" select="substring-after(type, '::')"/>
                         <xsl:variable name="definition" select="/game/eventsFunctionsExtensions[name=$extensionName]/eventsBasedBehaviors[name=$behaviorName]"/>
                         <xsl:variable name="post" select="$definition/eventsFunctions[name='doStepPostEvents']"/>
-                        <xsl:if test="$post//actions and (type='AdvancedProjectile::AdvancedProjectile' or type='FireBullet::FireBullet' or not($post//actions[type/value!='SetStringVariable'])) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
+                        <xsl:if test="$post//actions and (type='AdvancedProjectile::AdvancedProjectile' or type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement' or type='ScreenWrap::ScreenWrap' or not($post//actions[type/value!='SetStringVariable'])) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
                         ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__doStepPostEventsGDNode)
                             .stepBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
                             <xsl:for-each select="$definition/propertyDescriptors">
@@ -560,6 +561,25 @@ Created By: Travis Berthelot
                                </xsl:if>
                                final long layerDelta = this.globals.instructions.layerDelta(gameLayer.gdObject.gdLayerName,
                                        this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
+                               <xsl:if test="type='ParticleSystem::ParticleEmitter'">
+                               if (gameLayer.emitters.length == 0) {
+                                   gameLayer.emitters = new GDParticleEmitter[]{new GDParticleEmitter(
+                                       (int)(<xsl:choose><xsl:when test="string-length(maxParticleNb) &gt; 0"><xsl:value-of select="maxParticleNb"/></xsl:when><xsl:otherwise>100</xsl:otherwise></xsl:choose>), (int)(<xsl:choose><xsl:when test="string-length(tank) &gt; 0"><xsl:value-of select="tank"/></xsl:when><xsl:otherwise>-1</xsl:otherwise></xsl:choose>), <xsl:choose><xsl:when test="string-length(flow) &gt; 0"><xsl:value-of select="flow"/></xsl:when><xsl:otherwise>-1</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(destroyWhenNoParticles) &gt; 0"><xsl:value-of select="destroyWhenNoParticles"/></xsl:when><xsl:otherwise>false</xsl:otherwise></xsl:choose>,
+                                       <xsl:choose><xsl:when test="string-length(zoneRadius) &gt; 0"><xsl:value-of select="zoneRadius"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(emitterAngleA) &gt; 0"><xsl:value-of select="emitterAngleA"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(emitterAngleB) &gt; 0"><xsl:value-of select="emitterAngleB"/></xsl:when><xsl:otherwise>360</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(emitterForceMin) &gt; 0"><xsl:value-of select="emitterForceMin"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(emitterForceMax) &gt; 0"><xsl:value-of select="emitterForceMax"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                                       <xsl:choose><xsl:when test="string-length(particleLifeTimeMin) &gt; 0"><xsl:value-of select="particleLifeTimeMin"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(particleLifeTimeMax) &gt; 0"><xsl:value-of select="particleLifeTimeMax"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(particleGravityX) &gt; 0"><xsl:value-of select="particleGravityX"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(particleGravityY) &gt; 0"><xsl:value-of select="particleGravityY"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                                       new int[]{(int)(<xsl:choose><xsl:when test="string-length(particleRed1) &gt; 0"><xsl:value-of select="particleRed1"/></xsl:when><xsl:otherwise>255</xsl:otherwise></xsl:choose>), (int)(<xsl:choose><xsl:when test="string-length(particleGreen1) &gt; 0"><xsl:value-of select="particleGreen1"/></xsl:when><xsl:otherwise>255</xsl:otherwise></xsl:choose>), (int)(<xsl:choose><xsl:when test="string-length(particleBlue1) &gt; 0"><xsl:value-of select="particleBlue1"/></xsl:when><xsl:otherwise>255</xsl:otherwise></xsl:choose>), (int)(<xsl:choose><xsl:when test="string-length(particleAlpha1) &gt; 0"><xsl:value-of select="particleAlpha1"/></xsl:when><xsl:otherwise>255</xsl:otherwise></xsl:choose>)},
+                                       new int[]{(int)(<xsl:choose><xsl:when test="string-length(particleRed2) &gt; 0"><xsl:value-of select="particleRed2"/></xsl:when><xsl:otherwise>255</xsl:otherwise></xsl:choose>), (int)(<xsl:choose><xsl:when test="string-length(particleGreen2) &gt; 0"><xsl:value-of select="particleGreen2"/></xsl:when><xsl:otherwise>255</xsl:otherwise></xsl:choose>), (int)(<xsl:choose><xsl:when test="string-length(particleBlue2) &gt; 0"><xsl:value-of select="particleBlue2"/></xsl:when><xsl:otherwise>255</xsl:otherwise></xsl:choose>), (int)(<xsl:choose><xsl:when test="string-length(particleAlpha2) &gt; 0"><xsl:value-of select="particleAlpha2"/></xsl:when><xsl:otherwise>255</xsl:otherwise></xsl:choose>)},
+                                       <xsl:choose><xsl:when test="string-length(additive) &gt; 0"><xsl:value-of select="additive"/></xsl:when><xsl:otherwise>false</xsl:otherwise></xsl:choose>, <xsl:value-of select="rendererType='Line'"/>,
+                                       <xsl:choose><xsl:when test="string-length(rendererParam1) &gt; 0"><xsl:value-of select="rendererParam1"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(rendererParam2) &gt; 0"><xsl:value-of select="rendererParam2"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(particleSize1) &gt; 0"><xsl:value-of select="particleSize1"/></xsl:when><xsl:otherwise>100</xsl:otherwise></xsl:choose>, <xsl:choose><xsl:when test="string-length(particleSize2) &gt; 0"><xsl:value-of select="particleSize2"/></xsl:when><xsl:otherwise>100</xsl:otherwise></xsl:choose>,
+                                       "<xsl:value-of select="textureParticleName"/>")};
+                               }
+                               if (gameLayer.emitters[0].step(layerDelta)) {
+                                   gameLayer.setDestroyed(true);
+                                   index--;
+                                   size--;
+                                   continue;
+                               }
+                               </xsl:if>
                                <xsl:for-each select="behaviors[starts-with(type,'Flash::')]">
                                this.globals.instructions.updateFlash(gameLayer, "<xsl:value-of select="name"/>", "<xsl:value-of select="substring-after(type,'Flash::')"/>", <xsl:choose><xsl:when test="HalfPeriodTime"><xsl:value-of select="HalfPeriodTime"/></xsl:when><xsl:otherwise>0.1</xsl:otherwise></xsl:choose>, layerDelta);
                                </xsl:for-each>

@@ -333,6 +333,18 @@ Created By: Travis Berthelot
                             ($typeValue='ResetTimer' and ancestor::layouts//actions/parameters[contains(.,'TimerElapsedTime(')])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
+                    <xsl:when test="$typeValue='Reflection::Reflect' and ancestor::layouts/objects/name=parameters[2]">
+                        <xsl:variable name="object" select="parameters[2]"/>
+                        private final GDInstruction reflection = new GDInstruction(this.globals,this.gameGlobals,
+                                this.gameGlobals.channelSoundArray,<xsl:call-template name="instructionParameters"/>);
+                        @Override
+                        public boolean process() throws Exception {
+                            return this.reflection.reflect(new GDExtensionObjectList(<xsl:value-of select="$layoutIndex"/>, "<xsl:value-of select="$object"/>",
+                                    this.gdObjectsFactory.<xsl:value-of select="$object"/>GDObjectFactory, this.resources.<xsl:value-of select="$object"/>GDGameLayerFactory,
+                                    this.globals.<xsl:value-of select="$object"/>GDGameLayerList, this.imageResources.<xsl:value-of select="$object"/>Rectangle.getWidth(),
+                                    this.imageResources.<xsl:value-of select="$object"/>Rectangle.getHeight(), this.scale));
+                        }
+                    </xsl:when>
                     <xsl:when test="$typeValue='ObjectSpawner::ObjectSpawner::SpawnObject' and ancestor::layouts/objects/name=parameters[3]">
                         <xsl:variable name="object" select="parameters[3]"/>
                         private boolean spawn(final int index, final GDGameLayer[] picked) throws Exception {
@@ -371,7 +383,7 @@ Created By: Travis Berthelot
                                     ($typeValue='ModVarObjet' and ancestor::layouts/objectsGroups/name=parameters[1] and ../actions[starts-with(type/value,'Physics2::')])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="contains('|Physics2::AddDistanceJoint|Physics2::AddRevoluteJointBetweenTwoBodies|Physics2::AddPrismaticJoint|Physics2::AddPulleyJoint|Physics2::AddGearJoint|Physics2::AddWheelJoint|Physics2::AddWeldJoint|Physics2::AddRopeJoint|Physics2::AddFrictionJoint|Physics2::AddMotorJoint|Physics2::RevoluteJointMotorSpeed|Physics2::EnableRevoluteJointLimits|Physics2::WheelJointMaxMotorTorque|Physics2::WheelJointMotorSpeed|Physics2::AddMouseJoint|Physics2::MouseJointTarget|Physics2::Remove joint|Physics2::AddRevoluteJoint|Physics2::SetDynamic|Physics2::ApplyForceTowardPosition|Physics2::SetStatic|Physics2::LinearVelocityX|Physics2::LinearVelocityY|Physics2::LinearVelocityAngle|Physics2::LinearDamping|Physics2::ApplyPolarImpulse|Physics2::ApplyPolarForce|Physics2::ApplyForce|Physics2::ApplyTorque|Physics2::TimeScale|Physics2::Gravity|', concat('|',$typeValue,'|')) or
+                    <xsl:when test="contains('|Physics2::SetFixedRotation|Physics2::AddDistanceJoint|Physics2::AddRevoluteJointBetweenTwoBodies|Physics2::AddPrismaticJoint|Physics2::AddPulleyJoint|Physics2::AddGearJoint|Physics2::AddWheelJoint|Physics2::AddWeldJoint|Physics2::AddRopeJoint|Physics2::AddFrictionJoint|Physics2::AddMotorJoint|Physics2::RevoluteJointMotorSpeed|Physics2::EnableRevoluteJointLimits|Physics2::WheelJointMaxMotorTorque|Physics2::WheelJointMotorSpeed|Physics2::AddMouseJoint|Physics2::MouseJointTarget|Physics2::Remove joint|Physics2::AddRevoluteJoint|Physics2::SetDynamic|Physics2::ApplyForceTowardPosition|Physics2::SetStatic|Physics2::LinearVelocityX|Physics2::LinearVelocityY|Physics2::LinearVelocityAngle|Physics2::LinearDamping|Physics2::ApplyPolarImpulse|Physics2::ApplyPolarForce|Physics2::ApplyForce|Physics2::ApplyTorque|Physics2::TimeScale|Physics2::Gravity|', concat('|',$typeValue,'|')) or
                                     ($typeValue='ModVarScene' and ../actions[starts-with(type/value,'Physics2::')])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
@@ -466,7 +478,7 @@ Created By: Travis Berthelot
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="($typeValue='ActivateBehavior' and parameters[2]='Anchor') or starts-with($typeValue,'TopDownMovementBehavior::Simulate') or $typeValue='ObjectStack::ObjectStack::AddOnTop' or $typeValue='ObjectStack::ObjectStack::Clear' or
-                                    $typeValue='ThreeDFlip::ThreeDFlip::FlipToSecond' or $typeValue='TextInput::TextInputObject::SetText' or $typeValue='TiledUnitsBar::TiledUnitsBar::SetValue' or $typeValue='TiledSpriteObject::XOffset' or $typeValue='TiledSpriteObject::YOffset' or $typeValue='MultitouchJoystick::MultitouchJoystick::ActivateJoystick' or $typeValue='RotateTowardAngle' or ($typeValue='AddForceAL' and parameters[contains(.,'::this.gdUtil.Joystick')])">
+                                    $typeValue='ThreeDFlip::ThreeDFlip::FlipToSecond' or $typeValue='TextInput::TextInputObject::SetText' or $typeValue='TiledUnitsBar::TiledUnitsBar::SetValue' or $typeValue='TiledSpriteObject::SetOpacity' or $typeValue='TiledSpriteObject::XOffset' or $typeValue='TiledSpriteObject::YOffset' or $typeValue='MultitouchJoystick::MultitouchJoystick::ActivateJoystick' or $typeValue='RotateTowardAngle' or ($typeValue='AddForceAL' and parameters[contains(.,'::this.gdUtil.Joystick')])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="(starts-with($typeValue,'Flash::Flash') and (substring-after(substring-after($typeValue,'::'),'::')='Flash' or contains($typeValue,'::Stop') or contains($typeValue,'::SetHalfPeriodTime'))) or $typeValue='SpriteToggleSwitch::SpriteToggleSwitch::SetChecked' or $typeValue='DraggablePhysics::DraggablePhysics::SetMaxForce' or
@@ -475,7 +487,8 @@ Created By: Travis Berthelot
                                 $typeValue='DraggablePhysics::DraggablePhysics::SetDamping' or $typeValue='DraggablePhysics::DraggablePhysics::ReleaseDrag'">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="(($typeValue='Rotate' or $typeValue='SetAngle' or $typeValue='ScalableCapability::ScalableBehavior::SetValue') and key('objectsGroupsByName', string(parameters[1]))) or
+                    <xsl:when test="($typeValue='Rotate' and ../conditions[type/value='KeyFromTextPressed' and contains(parameters[2],'VariableString(')]) or
+                                    (($typeValue='Rotate' or $typeValue='SetAngle' or $typeValue='ScalableCapability::ScalableBehavior::SetValue') and key('objectsGroupsByName', string(parameters[1]))) or
                                     ($typeValue='AddForceAL' and ancestor::layouts[1]/variables[contains(current()/parameters[3], concat(' ',name))]) or
                                     $typeValue = 'RotateTowardPosition' or $typeValue = 'TourneVersPos' or $typeValue = 'AddForceTowardPosition' or (($typeValue = 'MettreX' or $typeValue = 'MettreY') and contains(parameters[3], '.Variable('))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
@@ -560,7 +573,7 @@ Created By: Travis Berthelot
                     <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                 </xsl:when>
                 <xsl:when test="$typeValue='UnloadAllAudio' or $typeValue='ModPlayingOffsetSoundChannel' or
-                                $typeValue='SetSoundChannelPitch' or $typeValue='SetSoundChannelVolume' or $typeValue='ModPitchMusicChannel' or $typeValue='FadeSoundVolume' or $typeValue='StopMusicChannel'">
+                                $typeValue='SetSoundChannelPitch' or $typeValue='SetSoundChannelVolume' or $typeValue='ModPitchMusicChannel' or $typeValue='FadeSoundVolume' or $typeValue='StopMusicChannel' or $typeValue='StopSoundChannel'">
                     <xsl:call-template name="instructionMethods">
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
@@ -3218,7 +3231,7 @@ Created By: Travis Berthelot
                     @Override
                     public boolean processGD(final GDGameLayer[] picked) throws Exception { return this.invokeObjectAction(-1, picked); }
                 </xsl:when>
-                <xsl:when test="not(contains($forExtension, 'found')) and /game/eventsFunctionsExtensions[name = substring-before($typeValue, '::')]/eventsBasedBehaviors[name = substring-before(substring-after($typeValue, '::'), '::')]/eventsFunctions[name = substring-after(substring-after($typeValue, '::'), '::') and ($typeValue='FireBullet::FireBullet::FireTowardPosition' or $typeValue='FireBullet::FireBullet::Fire' or parameters/type='objectListOrEmptyIfJustDeclared' or (functionType='ActionWithOperator' and .//actions[type/value='SetNumberVariable'] and not(.//actions[not(type/value='SetNumberVariable')])) or parameters/type = 'objectEffectName' or (.//actions[type/value='SetBooleanVariable'] and not(.//actions[not(type/value='SetBooleanVariable')])))]">
+                <xsl:when test="not(contains($forExtension, 'found')) and /game/eventsFunctionsExtensions[name = substring-before($typeValue, '::')]/eventsBasedBehaviors[name = substring-before(substring-after($typeValue, '::'), '::')]/eventsFunctions[name = substring-after(substring-after($typeValue, '::'), '::') and ($typeValue='EllipseMovement::EllipseMovement::ToggleTurningLeft' or $typeValue='FireBullet::FireBullet::FireTowardPosition' or $typeValue='FireBullet::FireBullet::Fire' or parameters/type='objectListOrEmptyIfJustDeclared' or (functionType='ActionWithOperator' and .//actions[type/value='SetNumberVariable'] and not(.//actions[not(type/value='SetNumberVariable')])) or parameters/type = 'objectEffectName' or (.//actions[type/value='SetBooleanVariable'] and not(.//actions[not(type/value='SetBooleanVariable')])))]">
                     private boolean callBehavior(final int index, final GDGameLayer[] picked) throws Exception {
                         return ((GDExtensionExpression) this.gdExtensionGDNodes.<xsl:value-of select="translate($typeValue, ':', '_')"/>GDNode).processBehavior(
                             this.globals, new String[] {

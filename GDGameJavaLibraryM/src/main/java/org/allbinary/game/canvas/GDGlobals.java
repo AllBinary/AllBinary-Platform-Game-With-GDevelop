@@ -216,6 +216,11 @@ public class GDGlobals {
         return this.extraChannels.get(index);
     }
 
+    public void stopSoundChannel(final int index) throws Exception {
+        final Channel channel = this.soundChannels.remove(index);
+        if (channel != null) { channel.player.stop(); }
+    }
+
     public void stopMusicChannel(final int index) throws Exception {
         final Channel channel = this.musicChannels.remove(index);
         if (channel != null) { channel.player.stop(); }

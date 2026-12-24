@@ -106,6 +106,27 @@ public final class GDInstructionServiceTest extends TestCase {
         assertFalse(playing.execute());
     }
 
+    public void testStopSoundChannelOnlyStopsCurrentSound() throws Exception {
+        final AudioProbe replaced = new AudioProbe();
+        final AudioProbe current = new AudioProbe();
+        final AudioProbe other = new AudioProbe();
+        final AudioProbe music = new AudioProbe();
+        this.game.trackSound(1, replaced, 100);
+        this.game.trackSound(1, current, 100);
+        this.game.trackSound(2, other, 100);
+        this.game.trackMusic(1, music, 100);
+        final GDInstruction stop = this.node("StopSoundChannel", "", "1");
+        assertTrue(stop.execute());
+        assertTrue(this.node("SoundStopped", "", "1").execute());
+        assertFalse(this.node("SoundPlaying", "", "1").execute());
+        assertTrue(this.node("SoundPlaying", "", "2").execute());
+        assertTrue(stop.execute());
+        assertEquals(1, current.stops);
+        assertEquals(0, replaced.stops);
+        assertEquals(0, other.stops);
+        assertEquals(0, music.stops);
+    }
+
     public void testChannels() throws Exception {
         final AudioProbe old = new AudioProbe();
         final AudioProbe active = new AudioProbe();

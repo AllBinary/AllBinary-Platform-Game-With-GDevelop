@@ -182,6 +182,7 @@ Created By: Travis Berthelot
                             </xsl:if>
                             <xsl:if test="parent::eventsBasedBehaviors">
                             frame.extension = "<xsl:value-of select="../../name"/>";
+                            frame.behaviorType = "<xsl:value-of select="../name"/>";
                             <xsl:for-each select="../propertyDescriptors">
                             frame.defaultValue("<xsl:value-of select="name"/>", "<xsl:value-of select="type"/>", "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value, '&#13;&#10;', '  ')"/></xsl:call-template>");
                             </xsl:for-each>

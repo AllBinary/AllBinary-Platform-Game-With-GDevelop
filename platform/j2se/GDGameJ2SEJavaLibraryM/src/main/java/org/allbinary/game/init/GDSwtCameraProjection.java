@@ -45,6 +45,21 @@ public final class GDSwtCameraProjection extends GDCameraProjection {
     }
 
     @Override
+    public void reflect(final Graphics graphics, final double zoom, final int y, final int height) {
+        if (!(graphics instanceof SwtDisplayGraphics)) { return; }
+        final Transform matrix = new Transform(Display.getDefault());
+        try {
+            final GDUtil util = GDUtil.getInstance();
+            final float scale = (float)zoom;
+            matrix.setElements(scale,0,0,-scale,util.SceneWindowWidth()*(1-scale)/2,
+                    util.SceneWindowHeight()*(1-scale)/2 + (2*y+height)*scale);
+            ((SwtDisplayGraphics)graphics).g.setTransform(matrix);
+        } finally {
+            matrix.dispose();
+        }
+    }
+
+    @Override
     public void transform(final Graphics graphics, final double zoom) {
         if (!(graphics instanceof SwtDisplayGraphics)) { return; }
         final Transform matrix = new Transform(Display.getDefault());

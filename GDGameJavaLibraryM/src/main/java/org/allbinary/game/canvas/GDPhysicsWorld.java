@@ -365,6 +365,15 @@ public final class GDPhysicsWorld {
 
     void stationaryMode(final GDGameLayer layer) { this.body(layer).setType(BodyType.STATIC); }
 
+    void fixedRotation(final GDGameLayer layer, final boolean fixed) {
+        final Body body = this.body(layer);
+        if (body.isFixedRotation() != fixed) {
+            if (fixed) { body.setAngularVelocity(0); }
+            body.setFixedRotation(fixed);
+            body.setAwake(true);
+        }
+    }
+
     double velocity(final GDGameLayer layer, final boolean velocityX) {
         final Vec2 v = this.body(layer).getLinearVelocity();
         return (velocityX ? v.x : v.y) * this.scale;

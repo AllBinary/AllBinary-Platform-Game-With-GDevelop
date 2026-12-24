@@ -160,6 +160,8 @@ public final class GDInstructionState {
         return this.spritePoints.containsKey(key) ? this.spritePoints.get(key)[axis] : fallback;
     }
 
+    final WeakHashMap<GDGameLayer, HashMap<String, GDGameLayer>> reflections = new WeakHashMap<>();
+
     private int pressedButton = 1;
 
     public boolean pointerDown(final String name) {
@@ -692,8 +694,18 @@ public final class GDInstructionState {
         final double[] view = this.followedViews.get(name);
         view[0] = GDInstructionState.followAxis(view[0],x,view[0]>x ? left : right,elapsed);
         view[1] = GDInstructionState.followAxis(view[1],y,view[1]>y ? up : down,elapsed);
-        final int originX = (int)Math.round(view[0]);
-        final int originY = (int)Math.round(view[1]);
+        this.projectView(name, (int)Math.round(view[0]), (int)Math.round(view[1]));
+    }
+
+    void centerPhysicsView(final String name, final int x, final int y) {
+        if (!this.followedViews.containsKey(name)) { this.followedViews.put(name, new double[2]); }
+        final double[] view = this.followedViews.get(name);
+        view[0] = x;
+        view[1] = y;
+        this.projectView(name, x, y);
+    }
+
+    private void projectView(final String name, final int originX, final int originY) {
         this.cameraX.put(name,originX);
         this.cameraY.put(name,originY);
         // Keep the bodies in physics world coordinates. Only offset their rendering.
@@ -726,6 +738,7 @@ public final class GDInstructionState {
         this.topDown.reset();
         this.paths.clear();
         this.spritePoints.clear();
+        this.reflections.clear();
         this.stacks.clear();
         this.flipNames.clear();
         this.flashes.clear();

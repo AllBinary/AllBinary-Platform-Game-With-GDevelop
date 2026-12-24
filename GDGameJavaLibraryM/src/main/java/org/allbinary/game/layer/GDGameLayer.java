@@ -133,7 +133,26 @@ public class GDGameLayer
 
     public GDPathMotion pathOverlay = GDPathMotion.EMPTY;
     private static final GDWorldImage[] NO_WORLD_IMAGE = new GDWorldImage[0];
+    private static final GDParticleEmitter[] NO_EMITTERS = new GDParticleEmitter[0];
+    public GDParticleEmitter[] emitters = GDGameLayer.NO_EMITTERS;
     public boolean tiledImage;
+    private boolean mirrored;
+
+    public void reflect(final GDGameLayer source, final int x, final int y, final int opacity) throws Exception {
+        this.mirrored = true;
+        final GDObject original = source.gdObject;
+        this.gdObject.zOrder = original.zOrder - 1;
+        this.setPosition(x,y,this.gdObject.zOrder);
+        this.gdObject.opacity = Math.max(0,Math.min(255,opacity));
+        this.gdObject.scaleX = original.scaleX;
+        if (original.animation < this.initIndexedAnimationInterfaceArrayP.length) {
+            this.gdObject.animation = original.animation;
+            this.initIndexedAnimationInterfaceArrayP[original.animation].setFrame(
+                    source.initIndexedAnimationInterfaceArrayP[original.animation].getFrame());
+        }
+        this.gdObject.setAngle((short)-original.Angle(),this);
+        this.updateGDObject(0);
+    }
     private int unitWidth;
     private int fullWidth;
 
@@ -382,6 +401,8 @@ public class GDGameLayer
         
         this.gdObject = gdObject;
         this.projectWidth = false;
+        this.mirrored = false;
+        this.emitters = GDGameLayer.NO_EMITTERS;
         this.initPositionXYZ(this.gdObject.xP, this.gdObject.yP, this.gdObject.zOrder);
         this.initPosition();
         this.setDestroyed(false);
@@ -791,8 +812,13 @@ public class GDGameLayer
             final float widthScale=this.projectWidth ? Math.abs(this.gdObject.scaleX) : 1.0f;
             if (widthScale==0) { return; }
             final Graphics spriteGraphics=widthScale==1.0f ? graphics : projection.scaleWidth(graphics,widthScale,x);
-            if (zoom != 1.0) { projection.transform(graphics,zoom); }
+            if (this.mirrored) { projection.reflect(graphics,zoom,y,this.gdObject.height); }
+            else if (zoom != 1.0) { projection.transform(graphics,zoom); }
             try {
+                if (this.emitters.length != 0) {
+                    this.emitters[0].paint(graphics, x, y);
+                    return;
+                }
                 if (this.pathOverlay != GDPathMotion.EMPTY) { this.pathOverlay.paint(this,graphics,x,y); }
                 if (this.buttonEffect!=GDButtonEffect.EMPTY && this.buttonEffect.paint(graphics,x,y)) { return; }
                 if (this.scrollView != GDScrollView.EMPTY) {
@@ -806,7 +832,7 @@ public class GDGameLayer
                         this.worldImage[0].panel(graphics, x, y, this.gdObject.width, this.gdObject.height, this.panelMargins, this.panelTiled);
                     } else if (this.tiledImage) {
                         this.worldImage[0].tile(graphics,x,y,this.gdObject.width,this.gdObject.height,
-                                (int)Math.floor(this.textureOffsetX),(int)Math.floor(this.textureOffsetY));
+                                (int)Math.floor(this.textureOffsetX),(int)Math.floor(this.textureOffsetY),(int)this.gdObject.opacity);
                     } else {
                         this.worldImage[0].draw(graphics,x,y,this.gdObject.Angle(),this.gdObject.width,this.gdObject.height);
                     }
@@ -817,7 +843,7 @@ public class GDGameLayer
                     this.bitmapText.paint(graphics,x,y);
                 }
             } finally {
-                if (zoom != 1.0) { projection.transform(graphics,1.0); }
+                if (this.mirrored || zoom != 1.0) { projection.transform(graphics,1.0); }
             }
             
             //this.paintPoints(graphics);

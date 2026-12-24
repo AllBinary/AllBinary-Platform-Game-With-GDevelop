@@ -94,9 +94,10 @@ Created By: Travis Berthelot
                                 </xsl:call-template>
                                 
                                 <xsl:for-each select="events" >
-                                    <xsl:if test="type != 'BuiltinCommonInstructions::Comment' and type != 'BuiltinCommonInstructions::Link'" >
+                                    <xsl:if test="type != 'BuiltinCommonInstructions::Comment' and type != 'BuiltinCommonInstructions::Link' and not(disabled='true')" >
                             //Event nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> position=<xsl:value-of select="position()" /> type=<xsl:value-of select="type" /> 
                             <xsl:if test="target" > target=<xsl:value-of select="target" /></xsl:if> disable=<xsl:value-of select="disabled" />
+                            <xsl:text>&#10;</xsl:text>
                             <xsl:choose>
                                 <xsl:when test="$singleTarget and type='BuiltinCommonInstructions::Standard' and conditions[parameters[1]=$pickedName and (type/value='AnimatableCapability::AnimatableBehavior::Name' or type/value='AnimationName')] and not(actions[type/value='Delete' and parameters[1]!=$pickedName])">
                                     if (!hitLayer.isDestroyed() <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> hitIndex <xsl:text disable-output-escaping="yes">&lt;</xsl:text> hitList.size() <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> hitList.get(hitIndex) == hitLayer) {

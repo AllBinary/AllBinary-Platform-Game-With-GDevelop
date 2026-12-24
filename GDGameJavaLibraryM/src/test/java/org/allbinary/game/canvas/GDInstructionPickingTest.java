@@ -9,6 +9,7 @@ import org.allbinary.animation.NullAnimationFactory;
 import org.allbinary.game.identification.Group;
 import org.allbinary.game.layer.GDAnimationBehaviorBase;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDParticleEmitter;
 import org.allbinary.game.layer.behavior.DestroyOutsideBehavior;
 import org.allbinary.game.layer.GDIndividualAnimationBehavior;
 import org.allbinary.game.layer.GDIndividualAnimationBehaviorTest.PopAnimation;
@@ -208,6 +209,86 @@ public final class GDInstructionPickingTest extends TestCase {
 
     private GDInstruction node(final String name, final boolean inverted, final String... args) {
         return new GDInstruction(this.scene, this.game, new BasicArrayList[0], name, inverted, args).withObjectSlot(1);
+    }
+
+    private GDParticleEmitter emitter(final int capacity, final int tank, final double flow, final boolean destroy) throws Exception {
+        return new GDParticleEmitter(capacity, tank, flow, destroy, 0, 0, 360, 10, 20,
+                1, 1, 0, 0, new int[]{255,128,0,255}, new int[]{100,0,0,0},
+                true, true, 3, 6, 100, 100, "");
+    }
+
+    public void testParticleBurstExpiresAfterLastParticle() throws Exception {
+        final GDParticleEmitter burst = this.emitter(151,40,-1,true);
+        assertFalse(burst.step(0));
+        assertEquals(40,burst.size());
+        assertFalse(burst.step(999));
+        assertEquals(40,burst.size());
+        assertTrue(burst.step(1));
+        assertEquals(0,burst.size());
+    }
+
+    public void testParticleFlowTracksFractionalCreditAndCapacity() throws Exception {
+        final GDParticleEmitter smoke = this.emitter(50,50,400,true);
+        assertFalse(smoke.step(1));
+        assertEquals(0,smoke.size());
+        assertFalse(smoke.step(4));
+        assertEquals(2,smoke.size());
+        assertFalse(smoke.step(120));
+        assertEquals(50,smoke.size());
+        assertFalse(smoke.step(880));
+        assertEquals(48,smoke.size());
+        assertTrue(smoke.step(120));
+        final GDParticleEmitter continuous = this.emitter(3,-1,10,true);
+        assertFalse(continuous.step(1000));
+        assertEquals(3,continuous.size());
+        assertFalse(continuous.step(1000));
+        assertEquals(3,continuous.size());
+    }
+
+    public void testRenamedBehaviorPropertyUpdates() throws Exception {
+        final GDGameLayer actor = this.layer(0);
+        this.scene.activate();
+        try {
+            final GDExtensionExpression expression = new GDExtensionExpression(-1, this.game, this,
+                    new String[]{"", "Object", "Behavior"}) {
+                @Override
+                protected void evaluate(final Frame frame) throws Exception {
+                    frame.defaultValue("LoopDuration","Number","2");
+                    frame.action("EllipseMovement::EllipseMovement::SetPropertyLoopDuration", false,
+                            new String[]{"Object","Behavior","*","-1"});
+                    frame.action("SetX", false, new String[]{"Object","=","10 + Object.Behavior::PropertyLoopDuration()"});
+                }
+            };
+            final Object[] arguments = {"", actor, "SineMovement"};
+            expression.processExtensionParams(arguments, new int[3], new long[3], new float[3]);
+            assertEquals(8, actor.gdObject.X());
+            expression.processExtensionParams(arguments, new int[3], new long[3], new float[3]);
+            assertEquals(12, actor.gdObject.X());
+        } finally {
+            this.scene.deactivate();
+        }
+    }
+
+    public void testSingleTriggerResetsOnRelease() {
+        final GDInstructionState state = this.scene.instructions;
+        assertTrue(state.firstMatch(42,true));
+        assertFalse(state.firstMatch(42,true));
+        assertFalse(state.firstMatch(42,false));
+        assertTrue(state.firstMatch(42,true));
+    }
+
+    public void testFractionalMotionSurvivesIntegerFrames() throws Exception {
+        final GDObject object = this.layer(-136).gdObject;
+        for (int tick = 0; tick < 30; tick++) {
+            object.addX(0.1);
+            object.addY(-0.1);
+        }
+        assertEquals(-133,object.X());
+        assertEquals(-3,object.Y());
+        object.addX(0.4);
+        object.set("",40,30,0);
+        object.addX(0.2);
+        assertEquals(40,object.X());
     }
 
     public void testDestroyOutsideMarginAndDimensions() throws Exception {

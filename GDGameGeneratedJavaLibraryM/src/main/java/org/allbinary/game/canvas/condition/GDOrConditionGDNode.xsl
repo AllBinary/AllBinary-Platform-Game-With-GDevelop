@@ -55,7 +55,14 @@ Created By: Travis Berthelot
                                 <xsl:for-each select="subInstructions">
                                 || this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process()
                                 </xsl:for-each>;
+                            <xsl:choose>
+                            <xsl:when test="ancestor::layouts and ../conditions[type/value='BuiltinCommonInstructions::Once'] and count(../conditions)=2 and subInstructions[type/value='AnyKeyPressed' or type/value='KeyPressed' or type/value='MouseButtonPressed']">
+                            if (this.globals.instructions.firstMatch(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>, <xsl:if test="$inverted = 'true'">!</xsl:if>matched)) {
+                            </xsl:when>
+                            <xsl:otherwise>
                             if (<xsl:if test="$inverted = 'true'">!</xsl:if>matched) {
+                            </xsl:otherwise>
+                            </xsl:choose>
                                 this.processSub();
                                 return true;
                             }
@@ -73,7 +80,14 @@ Created By: Travis Berthelot
                                 <xsl:for-each select="subInstructions">
                                 || this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput)
                                 </xsl:for-each>;
+                            <xsl:choose>
+                            <xsl:when test="ancestor::layouts and ../conditions[type/value='BuiltinCommonInstructions::Once'] and count(../conditions)=2 and subInstructions[type/value='AnyKeyPressed' or type/value='KeyPressed' or type/value='MouseButtonPressed']">
+                            if (this.globals.instructions.firstMatch(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>, <xsl:if test="$inverted = 'true'">!</xsl:if>matched)) {
+                            </xsl:when>
+                            <xsl:otherwise>
                             if (<xsl:if test="$inverted = 'true'">!</xsl:if>matched) {
+                            </xsl:otherwise>
+                            </xsl:choose>
                                 this.processMotionSub(motionGestureEvent, lastMotionGestureInput);
                                 return true;
                             }
@@ -90,7 +104,14 @@ Created By: Travis Berthelot
                                 <xsl:for-each select="subInstructions">
                                 || this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processGD(gameLayerArray)
                                 </xsl:for-each>;
+                            <xsl:choose>
+                            <xsl:when test="ancestor::layouts and ../conditions[type/value='BuiltinCommonInstructions::Once'] and count(../conditions)=2 and subInstructions[type/value='AnyKeyPressed' or type/value='KeyPressed' or type/value='MouseButtonPressed']">
+                            if (this.globals.instructions.firstMatch(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>, <xsl:if test="$inverted = 'true'">!</xsl:if>matched)) {
+                            </xsl:when>
+                            <xsl:otherwise>
                             if (<xsl:if test="$inverted = 'true'">!</xsl:if>matched) {
+                            </xsl:otherwise>
+                            </xsl:choose>
                                 this.processArraySub(gameLayerArray);
                                 return true;
                             }

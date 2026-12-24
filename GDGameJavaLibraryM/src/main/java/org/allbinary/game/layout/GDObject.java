@@ -129,6 +129,8 @@ public class GDObject
     public void set(final String unknown, final int x, final int y, final int zOrder) {
         this.xP = x;
         this.yP = y;
+        this.remainderX = 0;
+        this.remainderY = 0;
         this.zOrder = zOrder;
     }
     
@@ -194,6 +196,15 @@ public class GDObject
         return this.height;
     }
    
+    private double remainderX;
+
+    public void addX(final double change) {
+        this.remainderX += change;
+        final int delta = (int)Math.round(this.remainderX);
+        this.remainderX -= delta;
+        this.xP += delta;
+    }
+
     public void setX(final double x) {
         this.setX((int) x);
     }
@@ -212,6 +223,15 @@ public class GDObject
 //        if(this.name.indexOf(MAP) >= 0) {
 //            logUtil.put("GDGameLevelLevelBuilder x: " + this.x, this, "setX");
 //        }
+    }
+
+    private double remainderY;
+
+    public void addY(final double change) {
+        this.remainderY += change;
+        final int delta = (int)Math.round(this.remainderY);
+        this.remainderY -= delta;
+        this.yP += delta;
     }
 
     public void setY(final double y) {

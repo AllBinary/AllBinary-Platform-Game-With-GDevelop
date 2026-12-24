@@ -489,6 +489,7 @@ public class GDExtensionExpression extends GDNode {
         }
 
         public String extension = "";
+        public String behaviorType = "";
         private int opacity = 255;
         private int outlineOpacity = 255;
         private int outlineWidth;
@@ -536,7 +537,8 @@ public class GDExtensionExpression extends GDNode {
             if (member.startsWith("Property")) {
                 return this.variables.get(owner.gdObject, this.propertyPath(behavior, member.substring(8)));
             }
-            final GDNode node = (GDNode) this.registry.getClass().getField(this.extension + "__" + behavior + "__" + member + "GDNode").get(this.registry);
+            final String type = "Behavior".equals(name) && !this.behaviorType.isEmpty() ? this.behaviorType : behavior;
+            final GDNode node = (GDNode) this.registry.getClass().getField(this.extension + "__" + type + "__" + member + "GDNode").get(this.registry);
             node.processExtensionParams(new Object[]{this, owner, behavior}, new int[3], new long[3], new float[3]);
             return node.getReturnValue();
         }
@@ -652,7 +654,11 @@ public class GDExtensionExpression extends GDNode {
                 case "SetY":
                     final String eventAction = type.equals("SetX") ? "MettreX" : type.equals("SetY") ? "MettreY" :
                             type.equals("TiledSpriteObject::Opacity") ? "Opacity" : type;
-                    final GDInstruction action = new GDInstruction(this.scene,this.game,new BasicArrayList[0],eventAction,false,parameters);
+                    final String[] actionArgs = parameters.clone();
+                    if (type.equals("SetX") || type.equals("SetY")) {
+                        actionArgs[2] = Double.toString(this.number(parameters[2]));
+                    }
+                    final GDInstruction action = new GDInstruction(this.scene,this.game,new BasicArrayList[0],eventAction,false,actionArgs);
                     action.arguments.putAll(this.arguments);
                     action.execute();
                     return;
@@ -814,14 +820,14 @@ public class GDExtensionExpression extends GDNode {
                     this.variables.set(this.target(parameters[0]).gdObject, path, this.truth(parameters[2]));
                     return;
                 }
-                if (member.startsWith("SetProperty") && parameters.length == 4 && "=".equals(parameters[2])) {
+                if (member.startsWith("SetProperty") && parameters.length == 4) {
                     final String behavior = String.valueOf(this.arguments.getOrDefault(parameters[1], parameters[1]));
                     final String path = this.propertyPath(behavior, member.substring("SetProperty".length()));
                     final Object owner = this.target(parameters[0]).gdObject;
                     if (this.variables.get(owner, path) instanceof String) {
                         this.variables.set(owner, path, this.text(parameters[3]));
                     } else {
-                        this.variables.set(owner, path, this.number(parameters[3]));
+                        this.assign(owner, path, parameters[2], parameters[3]);
                     }
                     return;
                 }

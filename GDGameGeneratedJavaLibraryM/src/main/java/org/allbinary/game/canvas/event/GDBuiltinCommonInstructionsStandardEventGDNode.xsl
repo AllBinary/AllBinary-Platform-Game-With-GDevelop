@@ -136,12 +136,18 @@ Created By: Travis Berthelot
                             <xsl:call-template name="actionsProcessing"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="methodCall">process()</xsl:with-param></xsl:call-template>
                         }
                         </xsl:when>
-                        <xsl:when test="count(conditions)=1 and conditions[type/value='KeyFromTextPressed' and contains(parameters[2],'VariableString(')] and not(events)">
+                        <xsl:when test="count(conditions)=1 and conditions[type/value='KeyFromTextPressed' and contains(parameters[2],'VariableString(')]">
                         if (this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(conditions[1]),2)-65536)"/>].process()) {
                             <xsl:call-template name="actionsProcessing">
                                 <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                                 <xsl:with-param name="methodCall" select="'process()'"/>
                             </xsl:call-template>
+                            <xsl:for-each select="events[type != 'BuiltinCommonInstructions::Comment' and not(disabled='true')]">
+                                <xsl:choose>
+                                    <xsl:when test="type='BuiltinCommonInstructions::Link'">this.globals.<xsl:value-of select="target"/>GDNode.process();</xsl:when>
+                                    <xsl:otherwise>this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process();</xsl:otherwise>
+                                </xsl:choose>
+                            </xsl:for-each>
                         }
                     </xsl:when>
                     <xsl:when test="events and not(actions) and conditions[type/value='KeyPressed'] and not(conditions[type/value!='KeyPressed' and type/value!='SourisBouton' and type/value!='MouseButtonPressed']) and ancestor::layouts/objects/behaviors/type='PlatformBehavior::PlatformerObjectBehavior'">
@@ -392,7 +398,7 @@ Created By: Travis Berthelot
                     <xsl:choose>
                         <xsl:when test="conditions[type/value='KeyPressed'] and conditions[type/value='BuiltinCommonInstructions::Once'] and not(conditions[not(type/value='KeyPressed' or type/value='MouseButtonPressed' or type/value='BuiltinCommonInstructions::Once')]) and not(events) and actions and not(actions[not(type/value='Hide' or type/value='Show' or starts-with(type/value,'BBText::'))])">return false;</xsl:when>
                         <xsl:when test="count(conditions)=4 and conditions[type/value='MouseButtonPressed'] and conditions[type/value='IsCursorOnObject'] and conditions[type/value='VarObjetTxt' and parameters[1]=../conditions[type/value='IsCursorOnObject']/parameters[1]] and conditions[type/value='BuiltinCommonInstructions::Once'] and not(events)">return false;</xsl:when>
-                        <xsl:when test="count(conditions)=1 and conditions[type/value='KeyFromTextPressed' and contains(parameters[2],'VariableString(')] and not(events)">
+                        <xsl:when test="count(conditions)=1 and conditions[type/value='KeyFromTextPressed' and contains(parameters[2],'VariableString(')]">
                             return false;
                         </xsl:when>
                     <xsl:when test="events and not(actions) and conditions[type/value='KeyPressed'] and not(conditions[type/value!='KeyPressed' and type/value!='SourisBouton' and type/value!='MouseButtonPressed']) and ancestor::layouts/objects/behaviors/type='PlatformBehavior::PlatformerObjectBehavior'">

@@ -226,7 +226,7 @@ Created By: Travis Berthelot
                                 $typeValue = 'PlatformBehavior::IsFalling' or $typeValue = 'PlatformBehavior::IsOnFloor' or $typeValue = 'AdvancedJump::AdvancedJump::CanCoyoteJump' or
                                 $typeValue = 'PlatformBehavior::IsJumping' or $typeValue = 'PlatformBehavior::IsMoving' or
                                 $typeValue = 'Animation' or
-                                (self::subInstructions and ($typeValue = 'KeyReleased' or $typeValue = 'MouseButtonReleased' or $typeValue = 'KeyPressed'
+                                (self::subInstructions and ($typeValue = 'AnyKeyPressed' or $typeValue = 'KeyReleased' or $typeValue = 'MouseButtonReleased' or $typeValue = 'KeyPressed'
                                 or $typeValue = 'MouseButtonPressed' or $typeValue = 'SourisSurObjet' or $typeValue = 'IsCursorOnObject')) or
                                 $typeValue = 'TouchX' or $typeValue = 'TouchY' or $typeValue = 'HasTouchEnded' or
                                 $typeValue = 'SystemInfo::HasTouchScreen' or $typeValue = 'SystemInfo::IsPreview' or

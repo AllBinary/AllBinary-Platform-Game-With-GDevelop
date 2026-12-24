@@ -147,13 +147,14 @@ Created By: Travis Berthelot
 
                                 //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + <xsl:value-of select="$name" />.toString(), this, this.commonStrings.PROCESS);
 
-                                <xsl:variable name="existingValue" ><xsl:for-each select="parameters" ><xsl:if test="position() = 1" ><xsl:value-of select="text()" />.xP</xsl:if></xsl:for-each></xsl:variable>
-
-                                <xsl:for-each select="parameters" >
-                                <xsl:if test="position() = 1" ><xsl:value-of select="text()" />.setX(</xsl:if>
-                                <xsl:if test="position() = 2" ><xsl:if test="text() = '+'" ><xsl:value-of select="$existingValue" /> + </xsl:if><xsl:if test="text() = '-'" ><xsl:value-of select="$existingValue" /> - </xsl:if></xsl:if>
-                                <xsl:if test="position() = 3" ><xsl:value-of select="$param" /></xsl:if>
-                                </xsl:for-each>);
+                                <xsl:choose>
+                                    <xsl:when test="parameters[2]='+' or parameters[2]='-'">
+                                <xsl:value-of select="parameters[1]"/>.addX(<xsl:if test="parameters[2]='-'">-</xsl:if>(<xsl:value-of select="$param"/>));
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                <xsl:value-of select="parameters[1]"/>.setX(<xsl:value-of select="$param"/>);
+                                    </xsl:otherwise>
+                                </xsl:choose>
 
     </xsl:template>
 

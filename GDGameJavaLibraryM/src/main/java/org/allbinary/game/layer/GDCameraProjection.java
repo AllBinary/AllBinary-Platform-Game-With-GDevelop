@@ -21,6 +21,10 @@ public class GDCameraProjection {
         return graphics;
     }
 
+    public void reflect(final Graphics graphics, final double zoom, final int y, final int height) {
+        this.transform(graphics,zoom);
+    }
+
     public void transform(final Graphics graphics, final double zoom) {
     }
 }

@@ -98,8 +98,28 @@ public final class GDWorldImage {
         graphics.drawRGB(this.panelPixels, 0, w, x, y, w, h, true);
     }
 
+    private int lastAlpha = 255;
+    private Image[] translucent = new Image[0];
+
+    private Image tileImage(final int opacity) {
+        if (opacity >= 255) { return this.source; }
+        if (this.lastAlpha != opacity) {
+            final int[] tinted = new int[this.width * this.height];
+            this.source.getRGB(tinted, 0, this.width, 0, 0, this.width, this.height);
+            for (int i = 0; i < tinted.length; i++) {
+                final int alpha = (tinted[i] >>> 24) * opacity / 255;
+                tinted[i] = (tinted[i] & 0xffffff) | (alpha << 24);
+            }
+            this.translucent = new Image[]{Image.createRGBImage(tinted, this.width, this.height, true)};
+            this.lastAlpha = opacity;
+        }
+        return this.translucent[0];
+    }
+
     public void tile(final Graphics graphics, final int x, final int y, final int w, final int h,
-            final int offsetX, final int offsetY) {
+            final int offsetX, final int offsetY, final int opacity) {
+        if (opacity <= 0) { return; }
+        final Image tile = this.tileImage(opacity);
         final int left = Math.max(x,graphics.getClipX());
         final int top = Math.max(y,graphics.getClipY());
         final int right = Math.min(x+w,graphics.getClipX()+graphics.getClipWidth());
@@ -110,7 +130,7 @@ public final class GDWorldImage {
             for (int col=left;col<right;) {
                 final int sx = Math.floorMod(col-x+offsetX,this.width);
                 final int columns = Math.min(this.width-sx,right-col);
-                graphics.drawRegion(this.source,sx,sy,columns,rows,0,col,row,Graphics.LEFT|Graphics.TOP);
+                graphics.drawRegion(tile,sx,sy,columns,rows,0,col,row,Graphics.LEFT|Graphics.TOP);
                 col += columns;
             }
             row += rows;
