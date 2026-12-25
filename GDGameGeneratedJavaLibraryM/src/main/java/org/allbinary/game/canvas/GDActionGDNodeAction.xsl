@@ -339,7 +339,8 @@ Created By: Travis Berthelot
                             ($typeValue='AddForceAL' and contains(parameters[3],'.Value('))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="$typeValue='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera' or
+                    <xsl:when test="(ancestor::layouts[1]/objectsGroups/name=parameters[1] and ($typeValue='AddForceAL' or $typeValue='ChangeAnimation' or $typeValue='ChangeScale' or ($typeValue='Delete' and ../conditions[type/value='Opacity']))) or
+                         $typeValue='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera' or
                          $typeValue='CopyCameraSettings::CopyCameraSettings' or $typeValue='TravelToRandomPositions::TravelToRandomPositions' or
                          ($typeValue='TextObject::String' and (contains(parameters[3],'CameraCenterX(') or contains(parameters[3],'CameraCenterY(') or contains(parameters[3],'CameraZoom('))) or
                          (ancestor::layouts//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera'] and
@@ -459,6 +460,9 @@ Created By: Travis Berthelot
                                 $typeValue = 'BuiltinAsync::ResolveAsyncEventsFunction' or
                                 $typeValue = 'PlatformBehavior::SetCanJump' or $typeValue = 'PlatformBehavior::SimulateControl' or
                                 (($typeValue = 'MettreX' or $typeValue = 'MettreY') and ../conditions[parameters[1]=current()/parameters[1] and (type/value='BoundingBoxRight' or type/value='BoundingBoxBottom' or type/value='CenterX' or type/value='CenterY')])">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="$typeValue='AddForceXY' and parameters[4]='0' and ancestor::layouts[1]/objects[name=current()/parameters[1]]/behaviors[type='TopDownMovementBehavior::TopDownMovementBehavior']">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="($typeValue = 'AddForceXY' and parameters[4]='1' and preceding-sibling::actions[type/value='Create']/parameters[2] = parameters[1]) or

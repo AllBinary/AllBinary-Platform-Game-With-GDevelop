@@ -103,6 +103,31 @@ public final class GDInstructionPickingTest extends TestCase {
         assertEquals(50,actor.getXP());
     }
 
+    public void testExtensionTimerAndStringProperty() throws Exception {
+        final GDGameLayer actor = this.layer(0);
+        this.scene.activate();
+        try {
+            final GDExtensionExpression extension = new GDExtensionExpression(-1,this.game,this,
+                    new String[]{"","Object","Behavior"}) {
+                @Override
+                protected void evaluate(final Frame frame) throws Exception {
+                    frame.defaultValue("Form","Choice","Ship");
+                    frame.action("ResetObjectTimer",false,new String[]{"Object","\"reload\""});
+                    frame.action("SetReturnString",false,new String[]{"Object.Behavior::this.gdUtil.PropertyForm()"});
+                }
+            };
+            final Object[] args = {"",actor,"Animator"};
+            extension.processExtensionParams(args,new int[3],new long[3],new float[3]);
+            assertEquals("Ship",extension.getReturnValue());
+            this.scene.instructions.beginFrame(175);
+            assertEquals(0.175,this.scene.instructions.readObjectTimer(actor,"reload"),0.0001);
+            assertTrue(this.node("Example::Animator::Form",false,"Target","Animator","=","\"Ship\"")
+                    .withBehaviorExpression("Example::Animator::Form",extension).execute());
+        } finally {
+            this.scene.deactivate();
+        }
+    }
+
     public void testJumpSustainExpiresAndStopsOnRelease() throws Exception {
         final GDGameLayer held = this.layer(0);
         final GDGameLayer tapped = this.layer(30);

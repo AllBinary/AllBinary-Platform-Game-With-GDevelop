@@ -466,7 +466,8 @@ Created By: Travis Berthelot
                             <xsl:variable name="extensionName" select="substring-before(type, '::')"/>
                             <xsl:variable name="behaviorName" select="substring-after(type, '::')"/>
                             <xsl:variable name="definition" select="/game/eventsFunctionsExtensions[name=$extensionName]/eventsBasedBehaviors[name=$behaviorName]"/>
-                            <xsl:if test="(type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement' or type='ScreenWrap::ScreenWrap') and $definition/eventsFunctions/name='onCreated'">
+                            <xsl:if test="(type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement' or type='ScreenWrap::ScreenWrap' or
+                                    (type='Health::Health' and $definition/propertyDescriptors[name='CurrentHealth'])) and $definition/eventsFunctions/name='onCreated'">
                         ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__onCreatedGDNode)
                                 .initializeBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
                                 <xsl:for-each select="$definition/propertyDescriptors">

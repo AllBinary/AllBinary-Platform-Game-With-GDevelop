@@ -131,7 +131,7 @@ Created By: Travis Berthelot
                     //Create - Instances - //zOrder - <xsl:value-of select="zOrder" />
                     //layer=<xsl:value-of select="layer" /> (Base Layer is emtpy)
                     <xsl:choose>
-                        <xsl:when test="contains(layer, 'Below') or contains(layer, 'touch') or (layer='Background' and ../layers[1]/name=layer)"><xsl:value-of select="zOrder"/></xsl:when>
+                        <xsl:when test="contains(layer, 'Below') or contains(layer, 'touch') or (string(layer) and ../layers[1]/name=layer and (layer='Background' or ../layers[name='']/preceding-sibling::layers/name=layer))"><xsl:value-of select="zOrder"/></xsl:when>
                         <xsl:when test="contains(layer, 'Above')"><xsl:value-of select="zOrder + 400"/></xsl:when>
                         <xsl:when test="contains(layer, 'Overlay') or contains(layer, 'UI') or contains(layer, 'gui')"><xsl:value-of select="zOrder + 600"/></xsl:when>
                         <xsl:when test="contains(layer, 'Top')"><xsl:value-of select="zOrder + 800"/></xsl:when>

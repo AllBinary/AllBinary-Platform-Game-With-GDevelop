@@ -243,7 +243,7 @@ Created By: Travis Berthelot
                        <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
-                <xsl:when test="$typeValue='HasNoForces' or
+                <xsl:when test="$typeValue='HasNoForces' or ($typeValue='Opacity' and ancestor::layouts[1]/objectsGroups/name=parameters[1]) or
                             ($typeValue='Distance' and (/game/layouts/objectsGroups/name=parameters[1] or ../subInstructions[type/value='LinkedObjects::PickObjectsLinkedTo'])) or
                             ($typeValue='LinkedObjects::PickObjectsLinkedTo' and (self::subInstructions or ../conditions[type/value='LinkedObjects::PickObjectsLinkedTo'][2] or /game/layouts/objectsGroups/name=parameters[3] or
                                     ../conditions[type/value='ObjectTimer' or type/value='BuiltinCommonInstructions::Once']))">

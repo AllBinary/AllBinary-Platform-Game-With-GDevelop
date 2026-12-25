@@ -1488,7 +1488,7 @@ public final class GDInstruction extends GDInstructionOperands {
             case "PathfindingBehavior::PathFound": return this.state.paths.found(layer);
             case "ScaleWidth": return this.matches(object.scaleX,1);
             case "BBText::IsWrappingWidth": return this.matches(layer.textStyle().wrap,1);
-            case "CompareOpacity": case "TextObject::Opacity": return this.matches(object.opacity, 1);
+            case "Opacity": case "CompareOpacity": case "TextObject::Opacity": return this.matches(object.opacity, 1);
             case "PosX": return this.matches(object.X(), 1);
             case "PosY": return this.matches(object.Y(), 1);
             case "BooleanObjectVariable":
