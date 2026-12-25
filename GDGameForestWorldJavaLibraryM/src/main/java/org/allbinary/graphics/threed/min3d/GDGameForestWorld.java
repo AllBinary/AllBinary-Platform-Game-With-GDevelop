@@ -31,7 +31,9 @@ import org.allbinary.graphics.threed.world.MeshData;
 import org.allbinary.graphics.threed.world.ObjMeshReader;
 import org.allbinary.graphics.threed.world.TreeTrunk;
 import org.allbinary.graphics.threed.world.WorldHunter;
+import org.allbinary.graphics.threed.world.WorldProwler;
 import org.allbinary.graphics.threed.world.WorldResources;
+import org.allbinary.graphics.threed.world.WorldSwimmer;
 import org.allbinary.graphics.threed.world.WorldWalker;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListUtil;
@@ -50,6 +52,14 @@ public class GDGameForestWorld extends GDGameWorld
     private static final String GLIDE = "glide";
     private static final String FLAP = "flap";
     private static final String DIVE = "dive";
+    private static final String SWIM = "swim";
+    private static final String CHASE = "chase";
+    private static final String BITE = "bite";
+    private static final String SNEAK = "sneak";
+    private static final String LOOK = "look";
+    //Counters of the achievements, with the name of the animal behind them
+    private static final String ESCAPE = "escape_";
+    private static final String CAUGHT = "caught_";
 
     //The leap clip crouches until here and lands from here on
     private static final float LEAP_START = .25f;
@@ -57,6 +67,8 @@ public class GDGameForestWorld extends GDGameWorld
     //So far from the opening of the nest, up or down and to the middle of the trunk
     private static final float NEST_HEIGHT = 90;
     private static final float NEST_DISTANCE = 100;
+    //After a catch no hunter comes for so long
+    private static final float PEACE_SECONDS = 8;
     //So much higher the camera looks while a hunter comes
     private static final float HUNTER_LOOK = 13;
 
@@ -110,6 +122,13 @@ public class GDGameForestWorld extends GDGameWorld
     private final List<Actor> actorList = new ArrayList<Actor>();
 
     private final List<GDGameWorldModel> modelList = new ArrayList<GDGameWorldModel>();
+    //Hunters in the lake
+    private final List<GDGameWorldSwimmer> swimmerList = new ArrayList<GDGameWorldSwimmer>();
+
+    //Hunters on the ground
+    private final List<GDGameWorldProwler> prowlerList = new ArrayList<GDGameWorldProwler>();
+    //Animals that hunt the walker now, to count those it escaped from
+    private final List<String> huntingList = new ArrayList<String>();
 
     private final float[] matrixArray = new float[MatrixUtil.SIZE];
 
@@ -117,8 +136,11 @@ public class GDGameForestWorld extends GDGameWorld
     private ActorRig walkerRig;
     private WorldHunter worldHunter;
     private ActorRig hunterRig;
+    private String hunterAnimal;
+    private GDGameWalkerCounter gdGameWalkerCounter;
     private boolean isLoaded;
     private boolean isPlaced;
+    private float peaceSeconds;
     private float pointerSeconds;
 
     protected GDGameForestWorld()
@@ -172,8 +194,27 @@ public class GDGameForestWorld extends GDGameWorld
     {
     }
 
+    /**
+     * @param swimmer 1 for the first animal of the lake that hunts the walker, 2 for the second, 0 for none
+     */
+    protected void setSwimmerHunting(final int swimmer)
+    {
+    }
+
+    /**
+     * @param prowler 1 for the first animal on the ground that hunts the walker, 2 for the second, 0 for none
+     */
+    protected void setProwlerHunting(final int prowler)
+    {
+    }
+
     protected void setCaught()
     {
+    }
+
+    protected GDGameAchievementScene getAchievementScene()
+    {
+        return GDGameAchievementScene.NULL_OBJECT;
     }
 
     /**
@@ -229,15 +270,44 @@ public class GDGameForestWorld extends GDGameWorld
         final ActorRig actorRig = new ActorRig(this.worldResources, animal, texture);
         actorRig.getActor().setFur(furLength, furShells, furDensity, furDroop);
         this.walkerRig = actorRig;
+        this.gdGameWalkerCounter = new GDGameWalkerCounter(this.getAchievementScene(), this.worldWalker);
         this.actorList.add(actorRig.getActor());
     }
 
     protected void addHunter(final String animal, final String texture, final float speed, final float diveSpeed, final float patience, final float rest) throws Exception
     {
         this.worldHunter = new WorldHunter(this.forestWorld, speed, diveSpeed, patience, rest);
+        this.hunterAnimal = animal;
         this.hunterRig = new ActorRig(this.worldResources, animal, texture);
         this.hunterRig.getActor().setCutout(true);
         this.actorList.add(this.hunterRig.getActor());
+    }
+
+    /**
+     * An animal that hunts the walker in the water of the lake, unless it is frozen
+     * @param isDryLand true for the oasis and the canyon, false for the forest
+     * @param patience seconds that the walker may swim
+     * @param rest seconds after a catch
+     * @param reach from the middle of the animal to its mouth
+     */
+    protected void addSwimmer(final String animal, final String texture, final boolean isDryLand, final float speed, final float chaseSpeed, final float patience, final float rest, final float reach) throws Exception
+    {
+        final ActorRig actorRig = new ActorRig(this.worldResources, animal, texture);
+        this.swimmerList.add(new GDGameWorldSwimmer(new WorldSwimmer(speed, chaseSpeed, patience, rest, reach), actorRig, animal, isDryLand));
+        this.actorList.add(actorRig.getActor());
+    }
+
+    /**
+     * An animal that hunts the walker on the ground and can not climb
+     * @param isDryLand true for the oasis and the canyon, false for the forest
+     * @param rest seconds after a hunt
+     * @param reach from the middle of the animal to its mouth
+     */
+    protected void addProwler(final String animal, final String texture, final boolean isDryLand, final float speed, final float chaseSpeed, final float rest, final float reach) throws Exception
+    {
+        final ActorRig actorRig = new ActorRig(this.worldResources, animal, texture);
+        this.prowlerList.add(new GDGameWorldProwler(new WorldProwler(this.forestWorld, speed, chaseSpeed, rest, reach), actorRig, animal, isDryLand));
+        this.actorList.add(actorRig.getActor());
     }
 
     /**
@@ -285,6 +355,8 @@ public class GDGameForestWorld extends GDGameWorld
             this.isLoaded = true;
         }
         this.isPlaced = false;
+        this.huntingList.clear();
+        this.getAchievementScene().open();
         for (int index = 0; index < this.modelList.size(); index++) {
             this.modelList.get(index).isPlaced = false;
         }
@@ -354,6 +426,7 @@ public class GDGameForestWorld extends GDGameWorld
             //The renderer still loads it in steps
             return;
         }
+        this.getAchievementScene().processTick(seconds);
         this.forestWorldRenderer.setSeason(this.getSeason());
         this.forestWorldRenderer.setWeather(this.getWeather());
         this.forestWorldRenderer.setHour(this.getHour());
@@ -389,11 +462,21 @@ public class GDGameForestWorld extends GDGameWorld
         final GDGameLayer gdGameLayer = (GDGameLayer) walkerList.get(0);
         if (!this.isPlaced) {
             this.isPlaced = true;
+            this.peaceSeconds = 0;
             this.worldWalker.place(-gdGameLayer.getXP(), -gdGameLayer.getYP(), (float) Math.toRadians(gdGameLayer.gdObject.Angle()));
             if (this.worldHunter != null) {
                 this.worldHunter.place(this.worldWalker.getX(), this.worldWalker.getY(), this.worldWalker.getZ());
             }
+            for (int index = 0; index < this.swimmerList.size(); index++) {
+                this.swimmerList.get(index).worldSwimmer.place(this.worldWalker.getX(), this.worldWalker.getZ());
+            }
+            for (int index = 0; index < this.prowlerList.size(); index++) {
+                this.prowlerList.get(index).worldProwler.place(this.worldWalker.getX(), this.worldWalker.getZ());
+            }
         }
+
+        final boolean isDryLand = this.forestWorld.getLand() != ForestWorld.FOREST;
+        final boolean isCounting = !this.isDemo() && this.getAchievementScene().isCounting();
 
         if (this.worldHunter != null) {
             this.updateSkills(this.worldWalker, this.worldHunter);
@@ -411,7 +494,51 @@ public class GDGameForestWorld extends GDGameWorld
         final boolean isSwimming = this.worldWalker.isSwimming();
         this.setSurface(isSwimming ? SURFACE_WATER : this.worldWalker.isOnIce() ? SURFACE_ICE : this.worldWalker.getMode());
         this.forestWorldRenderer.setSwimmer(this.worldWalker.getX(), this.worldWalker.getZ(), isSwimming ? SWIM_WAVE + Math.abs(this.worldWalker.getSpeed()) * SWIM_WAVE / STANDING : 0);
+        this.peaceSeconds -= seconds;
         this.moveHunter(seconds);
+        this.moveSwimmers(seconds, isSwimming);
+        this.moveProwlers(seconds, isSwimming, isDryLand);
+        if (isCounting) {
+            this.gdGameWalkerCounter.count(seconds, this.forestWorld.getLand() == ForestWorld.CANYON);
+        }
+    }
+
+    /**
+     * One catch costs one life, also when two hunters come at the same time
+     * @return false when another hunter just was here
+     */
+    private boolean catchWalker(final boolean isCaught)
+    {
+        if (!isCaught || this.isPeace()) {
+            return false;
+        }
+        this.peaceSeconds = PEACE_SECONDS;
+        this.setCaught();
+        return true;
+    }
+
+    private boolean isPeace()
+    {
+        return this.peaceSeconds > 0;
+    }
+
+    /**
+     * A hunt that ends without a catch is an escape
+     */
+    private void countHunt(final String animal, final boolean isHunting, final boolean isCaught)
+    {
+        final boolean wasHunting = this.huntingList.contains(animal);
+        if (isHunting && !wasHunting) {
+            this.huntingList.add(animal);
+        }
+        if (!isHunting && wasHunting) {
+            this.huntingList.remove(animal);
+        }
+        if (isCaught) {
+            this.getAchievementScene().add(CAUGHT + animal, 1);
+        } else if (wasHunting && !isHunting && !this.isPeace()) {
+            this.getAchievementScene().add(ESCAPE + animal, 1);
+        }
     }
 
     private boolean isAtNest()
@@ -439,16 +566,103 @@ public class GDGameForestWorld extends GDGameWorld
             return;
         }
         this.worldHunter.setPreyHeading(this.worldWalker.getHeading());
-        this.worldHunter.move(seconds, this.worldWalker.getX(), this.worldWalker.getY(), this.worldWalker.getZ(), this.worldWalker.isSafe());
-        if (this.worldHunter.isCaught()) {
-            this.setCaught();
-        }
+        this.worldHunter.move(seconds, this.worldWalker.getX(), this.worldWalker.getY(), this.worldWalker.getZ(), this.worldWalker.isSafe() || this.isPeace());
+        final boolean isCaught = this.catchWalker(this.worldHunter.isCaught());
         final int mode = this.worldHunter.getMode();
         this.setHunting(this.worldHunter.isHunting());
+        this.countHunt(this.hunterAnimal, this.worldHunter.isHunting(), isCaught);
         this.hunterRig.setClip(mode == WorldHunter.DIVE ? DIVE : (mode == WorldHunter.LEAVE ? FLAP : GLIDE));
         MatrixUtil.getInstance().setPlace(this.worldHunter.getX(), this.worldHunter.getY(), this.worldHunter.getZ(),
             -this.worldHunter.getHeading(), ForestWorld.UNITS, this.matrixArray);
         this.hunterRig.move(seconds, 1, this.matrixArray);
+    }
+
+    /**
+     * Only the one of this land is in the lake, and none under the ice
+     */
+    private void moveSwimmers(final float seconds, final boolean isSwimming)
+    {
+        final int size = this.swimmerList.size();
+        if (size == 0) {
+            return;
+        }
+        final boolean isDryLand = this.forestWorld.getLand() != ForestWorld.FOREST;
+        int hunting = 0;
+        float x = 0;
+        float z = 0;
+        float wave = 0;
+        for (int index = 0; index < size; index++) {
+            final GDGameWorldSwimmer swimmer = this.swimmerList.get(index);
+            final WorldSwimmer worldSwimmer = swimmer.worldSwimmer;
+            final boolean isHere = swimmer.dryLand == isDryLand && !this.forestWorld.isFrozen();
+            this.setVisible(swimmer.actorRig, isHere);
+            if (isHere) {
+                worldSwimmer.move(seconds, this.worldWalker.getX(), this.worldWalker.getZ(), isSwimming && !this.isPeace());
+                final boolean isCaught = this.catchWalker(worldSwimmer.isCaught());
+                if (worldSwimmer.isHunting()) {
+                    hunting = index + 1;
+                }
+                this.countHunt(swimmer.animal, worldSwimmer.isHunting(), isCaught);
+                swimmer.actorRig.setClip(worldSwimmer.isNear() ? BITE : worldSwimmer.getMode() == WorldSwimmer.PATROL ? SWIM : CHASE);
+                MatrixUtil.getInstance().setPlace(worldSwimmer.getX(), worldSwimmer.getY(), worldSwimmer.getZ(), -worldSwimmer.getHeading(), ForestWorld.UNITS, this.matrixArray);
+                swimmer.actorRig.move(seconds, 1, this.matrixArray);
+                x = worldSwimmer.getX();
+                z = worldSwimmer.getZ();
+                wave = SWIM_WAVE + worldSwimmer.getSpeed() * SWIM_WAVE / STANDING / 4;
+            }
+        }
+        this.setSwimmerHunting(hunting);
+        this.forestWorldRenderer.setOtherSwimmer(x, z, wave);
+    }
+
+    /**
+     * Only the one of this land
+     */
+    private void moveProwlers(final float seconds, final boolean isSwimming, final boolean isDryLand)
+    {
+        final int size = this.prowlerList.size();
+        if (size == 0) {
+            return;
+        }
+        final boolean isOnGround = this.worldWalker.getMode() == WorldWalker.GROUND && !isSwimming;
+        int hunting = 0;
+        for (int index = 0; index < size; index++) {
+            final GDGameWorldProwler prowler = this.prowlerList.get(index);
+            final WorldProwler worldProwler = prowler.worldProwler;
+            final boolean isHere = prowler.dryLand == isDryLand;
+            this.setVisible(prowler.actorRig, isHere);
+            if (isHere) {
+                worldProwler.move(seconds, this.worldWalker.getX(), this.worldWalker.getY(), this.worldWalker.getZ(), isOnGround && !this.isPeace());
+                final boolean isCaught = this.catchWalker(worldProwler.isCaught());
+                if (worldProwler.isHunting()) {
+                    hunting = index + 1;
+                }
+                this.countHunt(prowler.animal, worldProwler.isHunting(), isCaught);
+                final int mode = worldProwler.getMode();
+                float rate = 1;
+                if (mode == WorldProwler.STARE) {
+                    prowler.actorRig.setClip(IDLE);
+                } else if (mode == WorldProwler.WAIT) {
+                    prowler.actorRig.setClip(LOOK);
+                } else if (worldProwler.isNear(this.worldWalker.getX(), this.worldWalker.getZ())) {
+                    prowler.actorRig.setClip(BITE);
+                } else {
+                    prowler.actorRig.setClip(mode == WorldProwler.CHASE ? RUN : SNEAK);
+                    rate = this.getRate(prowler.actorRig, worldProwler.getSpeed());
+                }
+                worldProwler.getMatrix(this.matrixArray);
+                prowler.actorRig.move(seconds, rate, this.matrixArray);
+            }
+        }
+        this.setProwlerHunting(hunting);
+    }
+
+    private void setVisible(final ActorRig actorRig, final boolean isVisible)
+    {
+        final ActorPart[] partArray = actorRig.getActor().getPartArray();
+        for (int index = 0; index < partArray.length; index++) {
+            partArray[index].setVisible(isVisible);
+        }
     }
 
     private void animate(final ActorRig actorRig, final float seconds)

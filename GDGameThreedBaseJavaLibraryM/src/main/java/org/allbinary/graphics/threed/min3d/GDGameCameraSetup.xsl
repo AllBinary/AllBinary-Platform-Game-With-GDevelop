@@ -29,6 +29,8 @@ import org.allbinary.AndroidUtil;
 import org.allbinary.game.layout.GDConfig;
 import org.allbinary.animation.threed.ThreedAnimation;
 import org.allbinary.game.canvas.GDGameGlobals;
+<xsl:for-each select="//cameras/world[achievements]" ><xsl:if test="position() = 1" >import org.allbinary.game.canvas.GDVariableNames;
+</xsl:if></xsl:for-each>
 import org.allbinary.game.layer.CameraLayer;
 import org.allbinary.game.layer.GDGameLayer;
 import org.allbinary.graphics.displayable.DisplayInfoSingleton;
@@ -186,7 +188,9 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
                     <xsl:for-each select="world[type = 'forest' and last = 'true']" >
 
     //The texts of this scene are over the forest of the scene before it
-    private final GDGameWorld gdGameWorld = new GDGameLastForestWorld();
+    private final GDGameWorld gdGameWorld = new GDGameLastForestWorld()<xsl:if test="achievements" > {
+<xsl:call-template name="achievements" />
+    }</xsl:if>;
 
     @Override
     public GDGameWorld getWorld() {
@@ -203,6 +207,7 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
         }
 
         </xsl:if>
+<xsl:call-template name="achievements" />
         <xsl:for-each select="walker" >
         @Override
         protected BasicArrayList getWalkerList() {
@@ -282,6 +287,20 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="caught" /> = 1;
         }
         </xsl:for-each>
+        <xsl:if test="swimmers" >
+        //The number of the animal of the lake that hunts
+        @Override
+        protected void setSwimmerHunting(final int swimmer) {
+            GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="swimmers[1]/hunting" /> = swimmer;
+        }
+        </xsl:if>
+        <xsl:if test="prowlers" >
+        //The number of the animal on the ground that hunts
+        @Override
+        protected void setProwlerHunting(final int prowler) {
+            GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="prowlers[1]/hunting" /> = prowler;
+        }
+        </xsl:if>
         @Override
         protected void load() throws Exception {
         <xsl:for-each select="walker" >
@@ -289,6 +308,12 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
         </xsl:for-each>
         <xsl:for-each select="hunter" >
             this.addHunter("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="speed" />, <xsl:value-of select="diveSpeed" />, <xsl:value-of select="patience" />, <xsl:value-of select="rest" />);
+        </xsl:for-each>
+        <xsl:for-each select="swimmers" >
+            this.addSwimmer("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="dryLand" />, <xsl:value-of select="speed" />, <xsl:value-of select="chaseSpeed" />, <xsl:value-of select="patience" />, <xsl:value-of select="rest" />, <xsl:value-of select="reach" />);
+        </xsl:for-each>
+        <xsl:for-each select="prowlers" >
+            this.addProwler("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="dryLand" />, <xsl:value-of select="speed" />, <xsl:value-of select="chaseSpeed" />, <xsl:value-of select="rest" />, <xsl:value-of select="reach" />);
         </xsl:for-each>
         <xsl:for-each select="models" >
             this.addModel(new GDGameWorldModel(<xsl:value-of select="scale" />, <xsl:value-of select="height" /><xsl:if test="pointer" >, true</xsl:if>) {
@@ -475,6 +500,57 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
         
 }
 
+    </xsl:template>
+
+    <!-- What a world shows of the achievements, only when its settings have some -->
+    <xsl:template name="achievements" >
+        <xsl:for-each select="achievements" >
+        private final GDGameAchievementScene gdGameAchievementScene = new GDGameAchievementScene() {
+            @Override
+            protected String getFile() {
+                return "<xsl:value-of select="file" />";
+            }
+
+            @Override
+            protected GDVariableNames getGlobals() {
+                return GDGameGlobals.getInstance();
+            }
+
+            @Override
+            protected GDVariableNames getScene() {
+                return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate();
+            }
+            <xsl:if test="message" >
+            @Override
+            protected BasicArrayList getMessageList() {
+                return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="message" />GDGameLayerList;
+            }
+            </xsl:if>
+            <xsl:if test="rows" >
+            @Override
+            protected BasicArrayList getSummaryList() {
+                return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="summary" />GDGameLayerList;
+            }
+
+            @Override
+            protected BasicArrayList[] getNameArray() {
+                final GD<GD_CURRENT_INDEX>SpecialAnimationGlobals globals = GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate();
+                return new BasicArrayList[] {<xsl:for-each select="rows" ><xsl:if test="position() != 1" >, </xsl:if>globals.<xsl:value-of select="name" />GDGameLayerList</xsl:for-each>};
+            }
+
+            @Override
+            protected BasicArrayList[] getTextArray() {
+                final GD<GD_CURRENT_INDEX>SpecialAnimationGlobals globals = GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate();
+                return new BasicArrayList[] {<xsl:for-each select="rows" ><xsl:if test="position() != 1" >, </xsl:if>globals.<xsl:value-of select="text" />GDGameLayerList</xsl:for-each>};
+            }
+            </xsl:if>
+        };
+
+        @Override
+        protected GDGameAchievementScene getAchievementScene() {
+            return this.gdGameAchievementScene;
+        }
+        </xsl:for-each>
     </xsl:template>
 
 </xsl:stylesheet>

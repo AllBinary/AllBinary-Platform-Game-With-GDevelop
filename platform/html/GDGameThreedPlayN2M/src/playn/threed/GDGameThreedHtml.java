@@ -36,7 +36,10 @@ import org.allbinary.util.BasicArrayListD;
 import org.platform.ThreedObjResources;
 
 import playn.core.Clock;
+import playn.core.CoreGL20;
 import playn.core.PlayN;
+import playn.core.QuadBatch;
+import playn.core.TriangleBatch;
 import playn.html.HtmlPlatform;
 
 /**
@@ -153,6 +156,30 @@ public final class GDGameThreedHtml implements EntryPoint
         return $wnd.navigator.maxTouchPoints > 0 || 'ontouchstart' in $wnd;
     }-*/;
 
+    /**
+     * A browser can take the 3D context away, for example when the graphics card had too much to do. The page loads again then, but not more than twice in a minute.
+     */
+    private native void watchContext() /*-{
+        $doc.addEventListener("webglcontextlost", function () {
+            var now = Date.now();
+            var times = ($wnd.sessionStorage.getItem("contextLost") || "").split(",").filter(function (time) {
+                return time && now - time < 60000;
+            });
+            $wnd.console.log("Error: the WebGL context was lost, times: " + (times.length + 1));
+            if (times.length < 2) {
+                times.push(now);
+                $wnd.sessionStorage.setItem("contextLost", times.join(","));
+                $wnd.setTimeout(function () {
+                    $wnd.location.reload();
+                }, 500);
+            } else {
+                var loading = $doc.getElementById("loading");
+                loading.style.display = "";
+                loading.innerText = "The browser stopped the 3D graphics. Close other pages with 3D graphics and load this page again.";
+            }
+        }, true);
+    }-*/;
+
     private void start()
     {
         final HtmlPlatform.Config config = new HtmlPlatform.Config();
@@ -163,6 +190,7 @@ public final class GDGameThreedHtml implements EntryPoint
         final HtmlPlatform platform = new HtmlPlatform(config);
         WebGL2ModernGL.install();
         PlayN.create(platform);
+        this.watchContext();
         platform.assets().setPathPrefix(GWT.getModuleBaseForStaticFiles() + "res/");
         try
         {
@@ -200,7 +228,20 @@ public final class GDGameThreedHtml implements EntryPoint
         };
         final BasicArrayList list = new BasicArrayListD();
         list.add(new GameHtmlLoadResourcesProcessor(list, images));
-        list.add(new GameHtmlHasLoadedResourcesProcessor(list, images));
+        list.add(new GameHtmlHasLoadedResourcesProcessor(list, images)
+        {
+            /**
+             * The page has loaded the pictures before, so all of them can be ready at once and not only one in each tick.
+             */
+            @Override
+            public void process() throws Exception
+            {
+                for (int index = images.getOrCreate().length; index >= 0 && list.contains(this); index--)
+                {
+                    super.process();
+                }
+            }
+        });
         list.add(new MidletStartupProcessor(list));
 
         final MidletFactoryInterface factory = new MidletFactoryInterface()
@@ -217,6 +258,17 @@ public final class GDGameThreedHtml implements EntryPoint
             (int) platform.graphics().viewWidth(), (int) platform.graphics().viewHeight(), false)
         {
             private boolean started;
+
+            /**
+             * The batch that PlayN prefers has a shader with a very long list of numbers, which SeaMonkey compiles for almost four seconds. The game draws one
+             * picture over the scene, so the simple batch is as fast.
+             */
+            @Override
+            protected QuadBatch createDefaultBatch(final CoreGL20 gl)
+            {
+                return new TriangleBatch(gl);
+            }
+
             private int width = (int) platform.graphics().viewWidth();
             private int height = (int) platform.graphics().viewHeight();
             private int windowWidth = this.width;

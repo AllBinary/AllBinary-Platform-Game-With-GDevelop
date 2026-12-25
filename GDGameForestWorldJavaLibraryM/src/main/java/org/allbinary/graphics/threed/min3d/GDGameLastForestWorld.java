@@ -22,10 +22,19 @@ public class GDGameLastForestWorld extends GDGameWorld
 {
     private GDGameForestWorld gdGameForestWorld = GDGameForestWorld.getLastWorld();
 
+    /**
+     * The generated camera setup overrides this for a scene that shows achievements
+     */
+    protected GDGameAchievementScene getAchievementScene()
+    {
+        return GDGameAchievementScene.NULL_OBJECT;
+    }
+
     @Override
     public void open() throws Exception
     {
         this.gdGameForestWorld = GDGameForestWorld.getLastWorld();
+        this.getAchievementScene().open();
         if (!this.gdGameForestWorld.showAgain()) {
             super.open();
         }
@@ -34,6 +43,7 @@ public class GDGameLastForestWorld extends GDGameWorld
     @Override
     public void processTick(final float seconds)
     {
+        this.getAchievementScene().processTick(seconds);
         this.gdGameForestWorld.rest(seconds);
     }
 

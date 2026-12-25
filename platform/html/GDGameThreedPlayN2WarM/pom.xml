@@ -1958,7 +1958,15 @@
                                     <fileset dir="${gd.resources}/res/drawable" />
                                     <fileset dir="${gd.resources}/shaders" />
                                 </copy>
-                                <fileset id="world.files" dir="${res}" includes="*_obj,*_txt,*_glsl,*.jpg,*.png" />
+                                <!-- A game can bring its finished forest. Then the page does not need the files that the forest is made of. -->
+                                <copy todir="${res}" failonerror="false">
+                                    <fileset dir="${basedir}/webgl-res" includes="*_dat" erroronmissingdir="false" />
+                                </copy>
+                                <property name="world.unused" value="ground_obj,squirrel_obj,leaf_litter_obj,trees_txt,*_ofl_txt,*_mit_txt" />
+                                <condition property="world.excludes" value="${world.unused},oak_*_obj,sapling_*_obj,home_tree_*_obj,nest_obj,fern_obj,grass_obj,sorrel_obj,mushroom_*_obj,forest_layout_txt,ground_height_txt,tree_axis_txt" else="${world.unused}">
+                                    <available file="${res}/forest_world_dat" />
+                                </condition>
+                                <fileset id="world.files" dir="${res}" includes="*_dat,*_obj,*_txt,*_glsl,*.jpg,*.png" excludes="${world.excludes}" />
                                 <pathconvert refid="world.files" property="world.list" pathsep="${line.separator}">
                                     <flattenmapper />
                                 </pathconvert>

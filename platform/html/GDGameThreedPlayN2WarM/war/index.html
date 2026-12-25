@@ -5,19 +5,29 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="data:,">
   <title>GDGame 3D</title>
-  <!-- Only rules that older browsers like SeaMonkey know. The game brings loading.jpg if it has one. -->
+  <!-- Only rules that older browsers like SeaMonkey know. The game brings loading.jpg, or loading_1.jpg to loading_5.jpg for a different one each time. -->
   <style>
     html, body { height:100%; }
     body { margin:0; overflow:hidden; background:#0d120a; color:white; font:16px sans-serif; }
     #playn-root { width:100vw; height:100vh; overflow:hidden; }
-    #loading { position:absolute; left:0; top:0; width:100%; height:100%; background:#0d120a url(gd3d/res/loading.jpg) center / cover no-repeat; }
-    #track { position:absolute; left:20%; bottom:10%; width:60%; height:18px; border:2px solid #f4e6c0; border-radius:12px; overflow:hidden; background:#1c140a; }
-    #bar { width:2%; height:100%; background:#e8b030; }
+    #loading { position:absolute; left:0; top:0; width:100%; height:100%; background:#0d120a center / cover no-repeat; }
+    #track { position:absolute; left:20%; bottom:10%; width:60%; height:18px; border:2px solid #f4e6c0; border-radius:12px; background:#1c140a; }
+    #bar { position:relative; width:2%; height:100%; border-radius:9px; background:#e8b030; }
+    /* On the end of the bar, if the game brings loading_tip.png */
+    #tip { position:absolute; right:-32px; top:-23px; width:64px; height:64px; }
   </style>
 </head>
 <body>
   <div id="playn-root"></div>
-  <div id="loading"><div id="track"><div id="bar"></div></div></div>
+  <div id="loading"><div id="track"><div id="bar"><img id="tip" src="gd3d/res/loading_tip.png" alt="" onerror="this.style.display='none'"></div></div></div>
+  <script>
+    (function() {
+      var image = new Image();
+      image.onload = function() { document.getElementById('loading').style.backgroundImage = 'url(' + image.src + ')'; };
+      image.onerror = function() { image.onerror = null; image.src = 'gd3d/res/loading.jpg'; };
+      image.src = 'gd3d/res/loading_' + (1 + Math.floor(Math.random() * 5)) + '.jpg';
+    })();
+  </script>
   <script src="gd3d/gd3d.nocache.js"></script>
 </body>
 </html>
