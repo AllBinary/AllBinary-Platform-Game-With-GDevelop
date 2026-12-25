@@ -59,6 +59,7 @@ public class GDObject
     public int yP;
 
     public int zOrder;
+    public int placementDepthBase;
     public String gdLayerName = "";
     
     public float rotationP;
@@ -132,6 +133,7 @@ public class GDObject
         this.remainderX = 0;
         this.remainderY = 0;
         this.zOrder = zOrder;
+        this.placementDepthBase = 0;
     }
     
     public void updateScale(final float scaleX, final float scaleY) {

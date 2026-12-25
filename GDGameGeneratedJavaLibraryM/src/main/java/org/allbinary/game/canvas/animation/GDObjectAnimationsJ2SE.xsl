@@ -335,7 +335,14 @@ Created By: Travis Berthelot
                 final float newX = (<xsl:value-of select="$name" />LayerInfo.getWidth() * 1.44f - <xsl:value-of select="$name" />LayerInfo.getWidth()) / 2;
                 final float newY = (<xsl:value-of select="$name" />LayerInfo.getHeight() * 1.44f - <xsl:value-of select="$name" />LayerInfo.getHeight()) / 2;
                 final Rectangle <xsl:value-of select="$name" />RotationCollisionMask = new Rectangle(
+                            <xsl:choose>
+                            <xsl:when test="ancestor::objects[1]/behaviors[type='TopDownMovementBehavior::TopDownMovementBehavior'] and not(ancestor::objects[1]/animations/directions/sprites[hasCustomCollisionMask='true'])">
+                                this.pointFactory.createXY(0,0), <xsl:value-of select="$name"/>LayerInfo.getWidth(), <xsl:value-of select="$name"/>LayerInfo.getHeight()
+                            </xsl:when>
+                            <xsl:otherwise>
                                 this.pointFactory.createXY((int) (newX * 3 * autoScale), (int) (newY * 3 * autoScale)), (int) (<xsl:value-of select="$name" />LayerInfo.getWidth() * 3 * autoScale), (int) (<xsl:value-of select="$name" />LayerInfo.getHeight() * 3 * autoScale)
+                            </xsl:otherwise>
+                            </xsl:choose>
                                 );
                 for(int index2 = 0; index2 <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> <xsl:value-of select="$animationTotal" />; index2++) {
                     for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> 360; index++) {

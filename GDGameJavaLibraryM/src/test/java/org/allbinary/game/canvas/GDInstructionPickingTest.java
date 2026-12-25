@@ -11,6 +11,8 @@ import org.allbinary.game.layer.GDAnimationBehaviorBase;
 import org.allbinary.game.layer.GDGameLayer;
 import org.allbinary.game.layer.GDMarchingField;
 import org.allbinary.game.layer.GDParticleEmitter;
+import org.allbinary.game.layer.GDPrimitiveDrawing;
+import org.allbinary.game.layer.GDPrimitiveDrawingAnimationFactory;
 import org.allbinary.game.layer.behavior.DestroyOutsideBehavior;
 import org.allbinary.game.layer.GDIndividualAnimationBehavior;
 import org.allbinary.game.layer.GDIndividualAnimationBehaviorTest.PopAnimation;
@@ -26,6 +28,7 @@ import org.allbinary.view.ViewPosition;
 public final class GDInstructionPickingTest extends TestCase {
     public static final class Scene extends GDSceneGlobals {
         public final BasicArrayList TargetGDGameLayerList = new BasicArrayListD();
+        public int velocity;
         public double hitX = -1;
         public double hitY = -1;
     }
@@ -142,6 +145,55 @@ public final class GDInstructionPickingTest extends TestCase {
         }
         assertEquals(-29,held.getYP());
         assertEquals(-27,tapped.getYP());
+    }
+
+    public void testPersistentAndTransientLineFrames() throws Exception {
+        for (int clear=0; clear<2; clear++) {
+            final GDPrimitiveDrawingAnimationFactory factory = new GDPrimitiveDrawingAnimationFactory(true,true,0,0,0,clear==1);
+            final GDPrimitiveDrawing drawing = (GDPrimitiveDrawing)factory.getInstance(0);
+            drawing.draw(false,8,0,8,600,1);
+            drawing.nextFrame();
+            assertEquals(1,drawing.animationList.size());
+            drawing.nextFrame();
+            assertEquals(1-clear,drawing.animationList.size());
+        }
+    }
+
+    public void testReleaseAtLastPointerPreservesSnap() throws Exception {
+        final GDGameLayer bubble = this.layer(32);
+        bubble.setVisible(true);
+        final GDInstructionState state = this.scene.instructions;
+        final PointFactory points = PointFactory.getInstance();
+        state.startTouch(7,points.createXY(36,4));
+        state.beginDrag(7,this.scene.TargetGDGameLayerList,"Draggable",0,0);
+        state.moveTouch(7,points.createXY(97,38),false);
+        assertEquals(93,bubble.getXP());
+        bubble.setPosition(96,32,bubble.getZP());
+        state.moveTouch(7,points.createXY(97,38),true);
+        assertEquals(96,bubble.getXP());
+        assertEquals(32,bubble.getYP());
+        assertTrue(state.dropped(bubble));
+    }
+
+    public void testRelativeSetXYKeepsBothFractions() throws Exception {
+        final GDGameLayer actor = this.layer(20);
+        final GDInstruction move = this.node("SetXY",false,"Target","+","-0.25","+","0.5");
+        for (int tick=0; tick<8; tick++) {
+            assertTrue(move.execute());
+        }
+        assertEquals(18,actor.getXP());
+        assertEquals(4,actor.getYP());
+    }
+
+    public void testSceneVelocityCarriesUntilAssignment() throws Exception {
+        final GDInstruction add = this.node("ModVarScene",false,"velocity","+","0.25 + TimeDelta() * 0");
+        for (int tick=0; tick<7; tick++) {
+            assertTrue(add.execute());
+        }
+        assertEquals(1,this.scene.velocity);
+        assertTrue(this.node("ModVarScene",false,"velocity","=","0").execute());
+        assertTrue(add.execute());
+        assertEquals(0,this.scene.velocity);
     }
 
     public void testSubpixelEventForce() throws Exception {

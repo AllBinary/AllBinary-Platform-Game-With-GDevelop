@@ -127,6 +127,9 @@ Created By: Travis Berthelot
                             @Override
                             public void run() {
                                 try {
+                                    <xsl:if test="string(number($layoutIndex)) != 'NaN' and ../../conditions[type/value='MouseButtonPressed' and parameters[2]='Left' and not(type/inverted='true')]">
+                                    if (!this.globals.instructions.pointerDown("Left")) { return; }
+                                    </xsl:if>
                                     //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "run", this, this.commonStrings.PROCESS);
 
                                     this.gdNodeStatsFactory.push(0, <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />);

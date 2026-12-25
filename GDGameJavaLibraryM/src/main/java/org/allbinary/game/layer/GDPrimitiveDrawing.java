@@ -168,7 +168,7 @@ public class GDPrimitiveDrawing extends Animation {
         int bottom = Integer.MIN_VALUE;
         while (end<list.size() && list.get(end) instanceof Stroke) {
             final Stroke stroke = (Stroke)list.get(end);
-            if (stroke.opacity==255 || stroke.thickness>0) { break; }
+            if ((stroke.opacity==255 && this.clearBetweenFrames) || stroke.thickness>0 || stroke.fill<0) { break; }
             final int radius = stroke.circle ? stroke.size : (stroke.size+1)/2;
             final int bx = stroke.circle ? stroke.x1 : stroke.x2;
             final int by = stroke.circle ? stroke.y1 : stroke.y2;
@@ -198,6 +198,7 @@ public class GDPrimitiveDrawing extends Animation {
 
     private int fill = 0xffffff;
     private int outline;
+    boolean clearBetweenFrames = true;
     private final ArrayList<Stroke> strokes = new ArrayList<>();
     private int strokeIndex;
     private int nextStroke;
@@ -230,6 +231,10 @@ public class GDPrimitiveDrawing extends Animation {
     }
     @Override
     public void nextFrame() {
+        if (!this.clearBetweenFrames) {
+            this.animationList = this.animationListArray[this.circularIndexUtil.getIndex()];
+            return;
+        }
         this.nextStroke ^= 1;
         this.strokeIndex = this.nextStroke;
         

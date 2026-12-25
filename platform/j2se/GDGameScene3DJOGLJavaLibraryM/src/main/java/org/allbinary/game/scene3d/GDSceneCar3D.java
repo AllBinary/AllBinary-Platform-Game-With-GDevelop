@@ -127,8 +127,8 @@ final class GDSceneCar3D {
                 this.displace(obstacle,dt,c,s);
             } else if (obstacle.rotationY==0 && obstacle.z+obstacle.depth>this.body.z+this.radius
                     && obstacle.z<this.body.z+this.body.depth
-                    && Math.abs(this.body.x-GDJoglScene.centerX(obstacle))<(obstacle.width+Math.abs(c)*this.body.width+Math.abs(s)*this.body.height)/2
-                    && Math.abs(this.body.y-GDJoglScene.centerY(obstacle))<(obstacle.height+Math.abs(s)*this.body.width+Math.abs(c)*this.body.height)/2) {
+                    && Math.abs(this.body.x-GDJoglScene.centerX(obstacle))<((obstacle.trunk>0?obstacle.trunk:obstacle.width)+Math.abs(c)*this.body.width+Math.abs(s)*this.body.height)/2
+                    && Math.abs(this.body.y-GDJoglScene.centerY(obstacle))<((obstacle.trunk>0?obstacle.trunk:obstacle.height)+Math.abs(s)*this.body.width+Math.abs(c)*this.body.height)/2) {
                 this.body.move(oldX,oldY);
                 this.speed=0;
                 this.scene.contacts++;

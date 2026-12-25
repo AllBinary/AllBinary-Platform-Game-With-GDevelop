@@ -25,6 +25,7 @@ import org.allbinary.media.ScaleProperties;
 public class GDPrimitiveDrawingAnimationFactory implements
     AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface {
 
+    private final boolean clearBetweenFrames;
     private final boolean absolute;
     private final boolean filled;
     private final int outlineSize;
@@ -37,6 +38,12 @@ public class GDPrimitiveDrawingAnimationFactory implements
 
     public GDPrimitiveDrawingAnimationFactory(final boolean absolute, final boolean filled,
             final int outlineSize, final int outlineColor, final int fillColor) {
+        this(absolute,filled,outlineSize,outlineColor,fillColor,true);
+    }
+
+    public GDPrimitiveDrawingAnimationFactory(final boolean absolute, final boolean filled,
+            final int outlineSize, final int outlineColor, final int fillColor, final boolean clearBetweenFrames) {
+        this.clearBetweenFrames = clearBetweenFrames;
         this.absolute = absolute;
         this.filled = filled;
         this.outlineSize = Math.max(0,outlineSize);
@@ -46,6 +53,7 @@ public class GDPrimitiveDrawingAnimationFactory implements
 
     private GDPrimitiveDrawing drawing() {
         final GDPrimitiveDrawing drawing = new GDPrimitiveDrawing();
+        drawing.clearBetweenFrames = this.clearBetweenFrames;
         drawing.absolute = this.absolute;
         drawing.filled = this.filled;
         drawing.outlineSize = this.outlineSize;

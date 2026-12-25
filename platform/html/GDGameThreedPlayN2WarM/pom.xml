@@ -27,6 +27,13 @@
         <gd.resources>${gd.root}/Resources/3d</gd.resources>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
+
+        <seamonkey.executable>C:/Program Files/SeaMonkey/seamonkey.exe</seamonkey.executable>
+        <game.url>http://localhost:8080/</game.url>
+
+        <!-- Every build has its own address, so a browser never shows an older one from its cache -->
+        <maven.build.timestamp.format>yyyyMMddHHmmss</maven.build.timestamp.format>
+        <build.number>${maven.build.timestamp}</build.number>
     </properties>
     <dependencies>
         <!-- The page and the game. First: its classes for the browser win over those of the libraries. -->
@@ -1976,6 +1983,60 @@
                         </resource>
                     </webResources>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.mortbay.jetty</groupId>
+                <artifactId>jetty-maven-plugin</artifactId>
+                <version>8.0.0.v20110901</version>
+                <configuration>
+                    <daemon>true</daemon>
+                    <webApp>
+                        ${project.basedir}/target/${project.artifactId}-${project.version}
+                    </webApp>
+                    <webAppConfig>
+                        <contextPath>/${project.artifactId}-${project.version}-${build.number}</contextPath>
+                        <!-- Without the JSP and annotation steps of Jetty 8: the game has no JSP, and they fail from Java 24 on -->
+                        <configurationClasses>
+                            <item>org.eclipse.jetty.webapp.WebInfConfiguration</item>
+                            <item>org.eclipse.jetty.webapp.WebXmlConfiguration</item>
+                            <item>org.eclipse.jetty.webapp.MetaInfConfiguration</item>
+                            <item>org.eclipse.jetty.webapp.FragmentConfiguration</item>
+                            <item>org.eclipse.jetty.webapp.JettyWebXmlConfiguration</item>
+                        </configurationClasses>
+                    </webAppConfig>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>test-game-html</id>
+                        <phase>integration-test</phase>
+                        <goals>
+                            <goal>run-exploded</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>launch-seamonkey-with-new-window</id>
+                        <phase>integration-test</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>${seamonkey.executable}</executable>
+                            <arguments>
+                                <argument>-new-window</argument>
+<!--                                <argument>-new-tab</argument>-->
+                                <argument>-jsconsole</argument>
+                                <argument>${game.url}${project.artifactId}-${project.version}-${build.number}/</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

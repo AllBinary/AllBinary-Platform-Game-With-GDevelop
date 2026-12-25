@@ -69,8 +69,12 @@ public final class GDEventForces {
     }
 
     void impulseXY(final GDGameLayer layer, final double vx, final double vy, final long elapsed) {
+        this.moveBy(layer,vx * elapsed / 1000.0,vy * elapsed / 1000.0,elapsed);
+    }
+
+    void moveBy(final GDGameLayer layer, final double dx, final double dy, final long elapsed) {
         if (!this.motions.containsKey(layer.gdObject)) { this.motions.put(layer.gdObject, new Motion()); }
-        this.advance(layer, this.motions.get(layer.gdObject), vx * elapsed / 1000.0, vy * elapsed / 1000.0, elapsed);
+        this.advance(layer,this.motions.get(layer.gdObject),dx,dy,elapsed);
     }
 
     void rotate(final GDGameLayer layer, final double degrees) throws Exception {

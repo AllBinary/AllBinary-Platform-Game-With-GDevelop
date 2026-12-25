@@ -137,6 +137,9 @@ Created By: Travis Berthelot
                         <xsl:when test="contains(layer, 'Top')"><xsl:value-of select="zOrder + 800"/></xsl:when>
                         <xsl:otherwise><xsl:value-of select="zOrder + 200"/></xsl:otherwise>
                     </xsl:choose>);
+                    <xsl:if test="zOrder and ../events//actions[type/value='SetZOrder' and contains(parameters[3],'.Y()')]">
+                    <xsl:value-of select="name"/>.placementDepthBase = <xsl:value-of select="name"/>.zOrder - (<xsl:value-of select="zOrder"/>);
+                    </xsl:if>
                     <xsl:value-of select="name"/>.gdLayerName = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(layer, '&#13;&#10;', '  ')"/></xsl:call-template>";
                                                 
                         <xsl:value-of select="name" />.customScale = customScale;

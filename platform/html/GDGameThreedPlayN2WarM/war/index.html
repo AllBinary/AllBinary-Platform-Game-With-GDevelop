@@ -8,12 +8,14 @@
   <style>
     body { margin:0; overflow:hidden; background:#101824; color:white; font:16px system-ui; }
     #playn-root { width:100vw; height:100vh; overflow:hidden; }
-    #loading { position:absolute; top:1rem; left:1rem; padding:.5rem 1rem; background:#0a1325d9; }
+    #loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:#101824; }
+    #track { width:min(60vw,30rem); height:.75rem; border-radius:.4rem; overflow:hidden; background:#2a3850; }
+    #bar { width:3%; height:100%; background:#e8b030; }
   </style>
 </head>
 <body>
   <div id="playn-root"></div>
-  <div id="loading">Loading</div>
+  <div id="loading"><div id="track"><div id="bar"></div></div></div>
   <script src="gd3d/gd3d.nocache.js"></script>
 </body>
 </html>

@@ -617,6 +617,18 @@ public final class GDScene3DJavaGenerator {
                         .append(style.optBoolean("FollowCursor",false)).append(",").append(literal(instance.optString("layer"))).append(");\n");
                 continue;
             }
+            if ("Terrain3D::ScatteredModels".equals(type) || "Terrain3D::TerrainGrass".equals(type)) {
+                final JSONObject settings=object.getJSONObject("content");
+                final String file="foliage-"+Integer.toHexString(settings.toString().hashCode())+".json";
+                Files.write(this.sceneAssets.resolve(file),settings.toString().getBytes(StandardCharsets.UTF_8));
+                final boolean grass="Terrain3D::TerrainGrass".equals(type);
+                code.append("        this.vegetation.add(").append(literal(name)).append(",")
+                        .append(grass ? literal("") : this.asset(settings.getString("Model"))).append(",")
+                        .append(literal(file)).append(",").append(instance.getDouble("x")).append(",")
+                        .append(instance.getDouble("y")).append(",").append(instance.getDouble("width")).append(",")
+                        .append(instance.getDouble("height")).append(");\n");
+                continue;
+            }
             if ("Terrain3D::Terrain3D".equals(type)) {
                 this.terrain(object,instance,code);
                 code.append("        this.registerBounds(").append(literal(name)).append(",")

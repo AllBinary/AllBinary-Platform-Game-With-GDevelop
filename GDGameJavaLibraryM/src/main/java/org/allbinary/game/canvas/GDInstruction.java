@@ -640,7 +640,9 @@ public final class GDInstruction extends GDInstructionOperands {
             case "ModVarScene":
                 final String numericPath = this.structurePath(name);
                 final double next = this.n(2);
-                final double prior = "=".equals(this.p(1)) || !this.variables.has(this.scene,numericPath) ? 0 : ((Number)this.variables.get(this.scene,numericPath)).doubleValue();
+                final boolean accumulate = this.p(2).contains("TimeDelta(") && ("+".equals(this.p(1)) || "-".equals(this.p(1)));
+                final double stored = "=".equals(this.p(1)) || !this.variables.has(this.scene,numericPath) ? 0 : ((Number)this.variables.get(this.scene,numericPath)).doubleValue();
+                final double prior = accumulate ? stored + this.state.sceneFractions.getOrDefault(numericPath,0.0) : stored;
                 final double result;
                 switch (this.p(1)) {
                     case "+": result = prior + next; break;
@@ -650,6 +652,12 @@ public final class GDInstruction extends GDInstructionOperands {
                     default: result = next;
                 }
                 this.variables.set(this.scene,numericPath,result);
+                if (accumulate) {
+                    final double written = ((Number)this.variables.get(this.scene,numericPath)).doubleValue();
+                    this.state.sceneFractions.put(numericPath,result-written);
+                } else {
+                    this.state.sceneFractions.remove(numericPath);
+                }
                 return true;
             case "SetNumberVariable":
                 if ("=".equals(this.p(1)) && this.variables.has(this.owner(name), name)) {
@@ -1970,6 +1978,10 @@ public final class GDInstruction extends GDInstructionOperands {
             case "PlatformBehavior::SimulateControl": this.state.platforms.control(layer, this.s(2)); break;
             case "SetXY":
             case "MettreXY":
+                if ("+".equals(this.p(1)) && "+".equals(this.p(3))) {
+                    this.state.eventForces.moveBy(layer,this.n(2),this.n(4),this.util.globalsGameTickTimeDelayHelper.timeDelta);
+                    break;
+                }
                 final int nextX = (int)this.n(2);
                 final int nextY = (int)this.n(4);
                 layer.gdObject.setX(nextX);
@@ -2050,7 +2062,13 @@ public final class GDInstruction extends GDInstructionOperands {
                 final double operandZ = this.n(2);
                 layer.gdObject.zOrder = (int) ("+".equals(this.p(1)) ? layer.gdObject.zOrder + operandZ :
                         "-".equals(this.p(1)) ? layer.gdObject.zOrder - operandZ : operandZ);
-                layer.setPosition(layer.getXP(), layer.getYP(), layer.gdObject.zOrder);
+                if ("=".equals(this.p(1)) && this.p(2).contains(".Y()") && !this.p(2).contains(".ZOrder()")) {
+                    layer.gdObject.zOrder+=layer.gdObject.placementDepthBase;
+                }
+                if (layer.getZP()!=layer.gdObject.zOrder) {
+                    layer.setPosition(layer.getXP(),layer.getYP(),layer.gdObject.zOrder);
+                    this.state.updateDepth(layer);
+                }
                 break;
             case "Health::Health::Hit":
                 final Object[] hitArgs = {this.healthDefaults,layer,this.p(1),this.n(2),this.p(3),this.p(4)};

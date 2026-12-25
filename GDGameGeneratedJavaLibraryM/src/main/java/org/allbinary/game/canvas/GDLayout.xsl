@@ -516,6 +516,31 @@ Created By: Travis Berthelot
                         </xsl:with-param>
                     </xsl:call-template>
                     //eventsProcess - END
+                    <xsl:for-each select="objects[gdMinimap]">
+                        for (int mapIndex=0; mapIndex &lt; this.globals.<xsl:value-of select="name"/>GDGameLayerList.size(); mapIndex++) {
+                            final GDGameLayer map = (GDGameLayer)this.globals.<xsl:value-of select="name"/>GDGameLayerList.get(mapIndex);
+                            // Baked panel textures use the actual UI rectangle, without sprite rotation padding.
+                            map.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations[1]/directions[1]/sprites[1]/image"/>");
+                            map.beginMap(<xsl:value-of select="gdMinimap/Mode='Follow'"/>,<xsl:value-of select="gdMinimap/Shape='Round'"/>,
+                                <xsl:value-of select="gdMinimap/RotateWithCenter='true'"/>,<xsl:value-of select="sum(gdMinimap/Padding)"/>,
+                                <xsl:value-of select="sum(gdMinimap/VisibleRange)"/>,<xsl:value-of select="sum(gdMinimap/SweepSpeed)"/>,
+                                <xsl:value-of select="sum(gdMinimap/AreaX)"/>,<xsl:value-of select="sum(gdMinimap/AreaY)"/>,
+                                <xsl:value-of select="sum(gdMinimap/AreaWidth)"/>,<xsl:value-of select="sum(gdMinimap/AreaHeight)"/>,
+                                this.globals.instructions.cameraLeft(""),this.globals.instructions.cameraTop(""),
+                                this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
+                            <xsl:for-each select="../objects[behaviors[type='Minimap::MinimapMarker' and IsCenter='true']]">
+                            map.minimap.focus(this.globals.<xsl:value-of select="name"/>GDGameLayerList);
+                            </xsl:for-each>
+                            <xsl:variable name="categories" select="normalize-space(gdMinimap/Categories)"/>
+                            <xsl:for-each select="../objects/behaviors[type='Minimap::MinimapMarker']">
+                            <xsl:if test="$categories='' or contains(concat(',',$categories,','),concat(',',Category,','))">
+                            map.minimap.mark(this.globals.<xsl:value-of select="../name"/>GDGameLayerList,"<xsl:value-of select="Color"/>","<xsl:value-of select="Shape"/>",
+                                <xsl:value-of select="sum(Size)"/>,<xsl:value-of select="ShowOnEdge='true'"/>,<xsl:value-of select="RotateWithObject='true'"/>);
+                            </xsl:if>
+                            </xsl:for-each>
+                            map.minimap.finish();
+                        }
+                    </xsl:for-each>
                     <xsl:if test="objects/behaviors[type='Physics2::Physics2Behavior'] or /game/objects/behaviors[type='Physics2::Physics2Behavior']">
                         this.globals.instructions.physics().step(this.globals.instructions, this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
                     </xsl:if>

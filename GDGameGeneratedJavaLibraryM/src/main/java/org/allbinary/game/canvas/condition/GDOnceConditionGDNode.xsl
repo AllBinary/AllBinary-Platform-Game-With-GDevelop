@@ -33,7 +33,7 @@ Created By: Travis Berthelot
 
                         //BuiltinCommonInstructions::Once - only
                         private boolean firstTime = true;
-                        <xsl:if test="not(contains($forExtension,'found')) and (preceding-sibling::conditions or ../ancestor::events[conditions])">
+                        <xsl:if test="not(contains($forExtension,'found')) and (preceding-sibling::conditions or ../ancestor::events[conditions] or ancestor::externalEvents)">
                         private long previousFrame = -2;
                         </xsl:if>
                     
@@ -51,7 +51,7 @@ Created By: Travis Berthelot
                         @Override
                         public boolean process() throws Exception {
                         
-                            <xsl:if test="not(contains($forExtension,'found')) and (preceding-sibling::conditions or ../ancestor::events[conditions])">
+                            <xsl:if test="not(contains($forExtension,'found')) and (preceding-sibling::conditions or ../ancestor::events[conditions] or ancestor::externalEvents)">
                             // Re-arm when earlier conditions skipped this node for a whole frame.
                             final long frame = GD<xsl:value-of select="$layoutIndex"/>SpecialAnimationGlobals.getInstance().instructions.frameIndex();
                             if (frame <xsl:text disable-output-escaping="yes">&gt;</xsl:text> this.previousFrame + 1) { this.firstTime = true; }

@@ -122,6 +122,7 @@ public class GDJoglScene implements GLEventListener {
         final HashMap<String,String> strings=new HashMap<>();
         final HashMap<String,String> initialStrings=new HashMap<>();
         boolean barrier;
+        double trunk;
         boolean navSurface;
         boolean fixedRotation;
         public String text(final String key) {
@@ -233,7 +234,10 @@ public class GDJoglScene implements GLEventListener {
     }
 
     public final ArrayList<Piece> pieces = new ArrayList<>();
-    private final HashMap<String,GDGlbMesh> meshes = new HashMap<>();
+    final HashMap<String,GDGlbMesh> meshes = new HashMap<>();
+    protected final GDSceneVegetation vegetation=new GDSceneVegetation(this);
+    public int grassCount;
+    public int scatterCount;
     private final HashMap<String,Integer> textures = new HashMap<>();
     private final HashMap<String,BufferedImage> images = new HashMap<>();
     private final GLU glu = new GLU();
@@ -2117,6 +2121,7 @@ public class GDJoglScene implements GLEventListener {
             gl.glFogfv(GL2.GL_FOG_COLOR,new float[]{this.fogColor[0],this.fogColor[1],this.fogColor[2],1},0);
         }
         for (final GDSceneTerrain terrain : this.terrains) { terrain.draw(gl,this.textures); }
+        this.vegetation.draw(gl);
         gl.glEnable(GL2.GL_ALPHA_TEST);
         gl.glAlphaFunc(GL2.GL_GREATER,0);
         for (int pass=0;pass<2;pass++) {

@@ -14,6 +14,10 @@
 package org.microemu.app;
 
 import org.allbinary.game.init.GDSwtPointer;
+import org.allbinary.game.init.GDSwtScreenshot;
+import org.allbinary.game.init.GDSwtRichText;
+import org.allbinary.game.layer.GDRichText;
+import org.allbinary.game.layout.GDScreenshot;
 import org.allbinary.game.init.GDSwtCameraProjection;
 import org.allbinary.game.layer.GDCameraProjection;
 import org.allbinary.game.layout.GDPointer;
@@ -27,8 +31,12 @@ public class NativeBareMain {
     public static void main(final String args[]) {
         //BareMain.main2(args, "GDGameMIDlet", "/gd_icon.ico", 1366, 768, false, false);
         GDPointer.install(new GDSwtPointer());
+        GDScreenshot.install(new GDSwtScreenshot());
+        GDRichText.install(new GDSwtRichText());
         GDCameraProjection.install(new GDSwtCameraProjection());
-        BareMain.main2(args, "GDGameMIDlet", "/gd_icon.ico", 1280, 720, false, false);
+        final int width = Integer.getInteger("allbinary.swt.width",1280);
+        final int height = Integer.getInteger("allbinary.swt.height",720);
+        BareMain.main2(args, "GDGameMIDlet", "/gd_icon.ico", width > 0 ? width : 1280, height > 0 ? height : 720, false, false);
     }
 
 }

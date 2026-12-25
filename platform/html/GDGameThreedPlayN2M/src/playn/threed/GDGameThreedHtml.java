@@ -9,6 +9,7 @@ import javax.microedition.midlet.MIDlet;
 import com.google.gwt.core.client.EntryPoint;
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.dom.client.Document;
+import com.google.gwt.dom.client.Style.Unit;
 
 import org.allbinary.game.gd.resource.GDResources;
 import org.allbinary.game.resource.GDThreedEarlyResourceInitializationFactory;
@@ -43,9 +44,12 @@ import playn.html.HtmlPlatform;
 public final class GDGameThreedHtml implements EntryPoint
 {
     private static final String FILES = "files.txt";
+    //The part of the progress bar before the game starts
+    private static final int FILES_PERCENT = 20;
 
     private List<String> files;
     private PlayNScene scene;
+    private int percent;
 
     /**
      * The build writes the names of all files of the 3D world into one text. They are loaded before the game starts.
@@ -68,6 +72,7 @@ public final class GDGameThreedHtml implements EntryPoint
                 {
                     if (all)
                     {
+                        showProgress(FILES_PERCENT);
                         start();
                     }
                     else
@@ -106,6 +111,15 @@ public final class GDGameThreedHtml implements EntryPoint
             {
                 threedObjResources.hashtable.put(name, model);
             }
+        }
+    }
+
+    private void showProgress(final int percent)
+    {
+        if (percent != this.percent)
+        {
+            this.percent = percent;
+            Document.get().getElementById("bar").getStyle().setWidth(percent, Unit.PCT);
         }
     }
 
@@ -187,8 +201,13 @@ public final class GDGameThreedHtml implements EntryPoint
                     scene.paint(this.getCurrentDisplayable());
                     if (!this.started && PlayNScene.isOverlay())
                     {
-                        this.started = true;
-                        Document.get().getElementById("loading").getStyle().setProperty("display", "none");
+                        final float progress = PlayNScene.getProgress();
+                        showProgress(FILES_PERCENT + (int) ((100 - FILES_PERCENT) * progress));
+                        if (progress >= 1)
+                        {
+                            this.started = true;
+                            Document.get().getElementById("loading").getStyle().setProperty("display", "none");
+                        }
                     }
                 }
                 super.paint(clock);

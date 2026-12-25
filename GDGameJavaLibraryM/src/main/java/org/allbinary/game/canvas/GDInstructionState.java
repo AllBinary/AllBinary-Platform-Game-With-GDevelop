@@ -15,6 +15,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import javax.microedition.lcdui.Canvas;
 import org.allbinary.game.configuration.persistance.JSONPersistance;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.game.layer.GDViewControl;
 import org.allbinary.game.layout.GDUtil;
 import org.allbinary.game.layout.GDObject;
@@ -433,6 +434,7 @@ public final class GDInstructionState {
         return false;
     }
 
+    final HashMap<String, Double> sceneFractions = new HashMap<>();
     final HashMap<String, Double> eventNumbers = new HashMap<>();
 
     private int groupCoordinate(final GDGameLayer layer, final int pixel, final boolean horizontal) {
@@ -524,9 +526,13 @@ public final class GDInstructionState {
         if (this.drags.containsKey(id)) {
             final Drag drag = this.drags.get(id);
             if (!drag.layer.isDestroyed() && this.enabled(drag.layer,drag.behavior)) {
-                drag.layer.setPosition(this.groupCoordinate(drag.layer,point.getX(),true)-drag.offsetX,
-                        this.groupCoordinate(drag.layer,point.getY(),false)-drag.offsetY,drag.layer.getZP());
-                drag.layer.updateGDObject(0);
+                // A release at the last pointer position must preserve event adjustments such as grid snapping.
+                final GPoint previous = this.touchPoints.getOrDefault(id,point);
+                if (!ended || previous.getX()!=point.getX() || previous.getY()!=point.getY()) {
+                    drag.layer.setPosition(this.groupCoordinate(drag.layer,point.getX(),true)-drag.offsetX,
+                            this.groupCoordinate(drag.layer,point.getY(),false)-drag.offsetY,drag.layer.getZP());
+                    drag.layer.updateGDObject(0);
+                }
                 if (ended) { this.dropped.add(drag.layer); }
             } else {
                 this.drags.remove(id);
@@ -1084,6 +1090,9 @@ public final class GDInstructionState {
     }
 
     public void reset() {
+        this.initialDepthChecked=false;
+        this.initialDepthPending=false;
+        this.sceneFractions.clear();
         this.attachments.clear();
         this.oscillations.clear();
         this.objectSwipe.enabled=false;
@@ -1468,7 +1477,34 @@ public final class GDInstructionState {
         }
     }
 
+    private boolean initialDepthPending;
+    private boolean initialDepthChecked;
+
+    void updateDepth(final GDGameLayer layer) throws Exception {
+        if (!this.initialDepthChecked) { this.initialDepthPending=true; }
+        this.layerManager.update(layer);
+    }
+
+    // Startup events may change the depth of several layers before the list is fully initialized.
+    // LayerManager.update inserts into a sorted list, so restore its ordering once at the next tick.
+    private void initializeDepthOrder() throws Exception {
+        final int count=this.layerManager.getSize();
+        if (count==0) { return; }
+        int previous=Integer.MAX_VALUE;
+        for (int i=0;i<count;i++) {
+            if (this.layerManager.getLayerAt(i) instanceof AllBinaryLayer) {
+                final AllBinaryLayer item=(AllBinaryLayer)this.layerManager.getLayerAt(i);
+                if (item.getZP()>previous) {
+                    this.layerManager.update(item);
+                } else { previous=item.getZP(); }
+            }
+        }
+        this.initialDepthChecked=true;
+        this.initialDepthPending=false;
+    }
+
     public void update(final GDSceneGlobals scene) throws Exception {
+        if (this.initialDepthPending) { this.initializeDepthOrder(); }
         this.resumeDueCalls();
         this.tweens.update(this.sceneMillis);
         final long now = System.currentTimeMillis();

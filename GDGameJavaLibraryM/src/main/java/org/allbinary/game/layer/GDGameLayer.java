@@ -245,6 +245,14 @@ public class GDGameLayer
     public GDWorldImage[] worldImage = GDGameLayer.NO_WORLD_IMAGE;
 
     public int viewOriginX;
+    public GDMinimap minimap = GDMinimap.NONE;
+
+    public void beginMap(final boolean follow, final boolean round, final boolean rotate,
+            final double padding, final double range, final double speed, final double left, final double top,
+            final double areaWidth, final double areaHeight, final int shiftX, final int shiftY, final long elapsed) {
+        if (this.minimap == GDMinimap.NONE) { this.minimap = new GDMinimap(); }
+        this.minimap.begin(this,follow,round,rotate,padding,range,speed,left,top,areaWidth,areaHeight,shiftX,shiftY,elapsed);
+    }
     public int viewOriginY;
     public double viewZoom = 1.0;
     private boolean projectWidth;
@@ -937,6 +945,7 @@ public class GDGameLayer
                 if (this.mirrored || zoom != 1.0) { projection.transform(graphics,1.0); }
             }
             
+            if (this.minimap != GDMinimap.NONE) { this.minimap.paint(graphics,x,y); }
             //this.paintPoints(graphics);
             // A bitmap font's atlas dimensions are unrelated to the visible text.
             if (this.bitmapText == GDBitmapText.EMPTY && this.worldImage.length==0) { this.paintDebug(graphics); }

@@ -379,6 +379,10 @@ Created By: Travis Berthelot
                     <xsl:when test="$typeValue='ObjectSpawner::ObjectSpawner::SetSpawnerCapacity' or $typeValue='ObjectSpawner::ObjectSpawner::SetSpawnPeriod'">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
+                    <xsl:when test="($typeValue='ModVarScene' and (contains(parameters[3],'TimeDelta(') or (ancestor::externalEvents and (contains(parameters[3],'.X()') or contains(parameters[3],'.Y()'))))) or
+                                    ($typeValue='SetXY' and parameters[2]='+' and parameters[4]='+' and contains(parameters[3],'TimeDelta(') and contains(parameters[5],'TimeDelta('))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="(contains('|MettreXY|SetXY|',concat('|',$typeValue,'|')) and parameters[2]='=' and parameters[4]='=' and
                                      (../conditions[type/value='CollisionNP'] or (contains(parameters[3],'TouchX(') and contains(parameters[5],'TouchY(') and contains(parameters[3],'.Variable(')))) or
                                     $typeValue='PanelSpriteSlider::PanelSpriteSlider::SetValue' or

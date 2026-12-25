@@ -26,6 +26,7 @@ final class GDSceneTerrain {
     private final String[] textures=new String[4];
     private final boolean[] holes;
     private final boolean[] active=new boolean[4];
+    private final byte[] weights;
     private final FloatBuffer coordinates;
     private final IntBuffer triangles;
     void collect(final HashSet<String> assets) {
@@ -144,6 +145,7 @@ final class GDSceneTerrain {
         final GDSceneTerrainBrush brushes=new GDSceneTerrainBrush(resolution,this.heights);
         brushes.apply(edits);
         final int[] changes=this.residuals(data,brushes.splat);
+        this.weights=brushes.splat;
         for (int layer=0;layer<4;layer++) {
             for (int i=layer;i<brushes.splat.length;i+=4) {
                 if (brushes.splat[i]!=0) { this.active[layer]=true; break; }
@@ -197,6 +199,14 @@ final class GDSceneTerrain {
         this.coordinates.rewind();
         this.triangles.rewind();
         System.out.println("Terrain resolution="+resolution+" min="+lowest+" max="+highest+" triangles="+this.triangles.capacity()/3);
+    }
+
+    double weight(final double x,final double y,final int layer) {
+        if (layer==0) { return 1; }
+        final int i=(int)Math.round((x-this.left)*this.resolution/this.width);
+        final int j=(int)Math.round((y-this.top)*this.resolution/this.height);
+        if (i<0 || j<0 || i>this.resolution || j>this.resolution) { return 0; }
+        return (this.weights[4*(j*this.stride+i)+layer-1]&255)/255.0;
     }
 
     double ground(final double x,final double y) {

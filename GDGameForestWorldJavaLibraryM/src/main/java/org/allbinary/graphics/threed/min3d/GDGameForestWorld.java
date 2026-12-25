@@ -96,7 +96,6 @@ public class GDGameForestWorld extends GDGameWorld
     private ActorRig hunterRig;
     private boolean isLoaded;
     private boolean isPlaced;
-private int debugCount;
     private float pointerSeconds;
 
     protected GDGameForestWorld()
@@ -237,7 +236,9 @@ private int debugCount;
     {
         if (!this.isLoaded) {
             try {
-                this.forestWorld.load(this.worldResources);
+                if (!this.worldResources.isStepwise()) {
+                    this.forestWorld.load(this.worldResources);
+                }
                 this.load();
             } catch (Exception e) {
                 throw new Exception("The forest of the game could not be loaded, a file of the raw or drawable folder is probably missing in the resource jar: " + e.getMessage(), e);
@@ -257,6 +258,10 @@ private int debugCount;
     @Override
     public void processTick(final float seconds)
     {
+        if (!this.forestWorld.isLoaded()) {
+            //The renderer still loads it in steps
+            return;
+        }
         this.forestWorldRenderer.setSeason(this.getSeason());
         this.forestWorldRenderer.setWeather(this.getWeather());
         this.moveWalker(seconds);
