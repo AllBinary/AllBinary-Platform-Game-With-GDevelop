@@ -171,6 +171,10 @@ Created By: Travis Berthelot
                 }
 
                 public void processList(final BasicArrayList gdGameLayerList) throws Exception {
+                    // A child iteration must not replace the parent's selection for later siblings.
+                    final int iterationSlot = <xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id])" />;
+                    final GDGameLayer previousSelection = this.gameGlobals.tempGameLayerArray[iterationSlot];
+                    try {
 
                     GDGameLayer <xsl:value-of select="$object" />GDGameLayer;
                     //for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
@@ -219,6 +223,9 @@ Created By: Travis Berthelot
                             index--;
                         }
                         index++;
+                    }
+                    } finally {
+                        this.gameGlobals.tempGameLayerArray[iterationSlot] = previousSelection;
                     }
                 }
 

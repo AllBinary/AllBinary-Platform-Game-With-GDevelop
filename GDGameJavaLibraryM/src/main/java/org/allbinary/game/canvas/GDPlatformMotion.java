@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.WeakHashMap;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDMutableGrid;
 import org.allbinary.game.layer.GDMarchingField;
 import org.allbinary.util.BasicArrayList;
 
@@ -45,12 +46,16 @@ public final class GDPlatformMotion {
         double maxSpeed;
         boolean ignoreControls;
         boolean jumpThrough;
+        boolean climbing;
+        boolean grabLadder;
+        int climb;
     }
 
     private final WeakHashMap<GDGameLayer, Body> bodies = new WeakHashMap<>();
     private static final int[] WHOLE_OBJECT = new int[0];
     private final IdentityHashMap<BasicArrayList, int[]> bounds = new IdentityHashMap<>();
     private final ArrayList<BasicArrayList> surfaces = new ArrayList<>();
+    private final ArrayList<BasicArrayList> ladders = new ArrayList<>();
 
     private Body body(final GDGameLayer layer) {
         if (!this.bodies.containsKey(layer)) { this.bodies.put(layer, new Body()); }
@@ -59,11 +64,49 @@ public final class GDPlatformMotion {
 
     void reset() {
         this.surfaces.clear();
+        this.ladders.clear();
         this.bodies.clear();
         this.bounds.clear();
     }
 
-    public void beginFrame() { this.surfaces.clear(); }
+    public void beginFrame() { this.surfaces.clear(); this.ladders.clear(); }
+    public void addLadders(final BasicArrayList platforms) { this.ladders.add(platforms); }
+
+    public void addLadders(final BasicArrayList platforms, final int[] rectangles) {
+        this.addLadders(platforms);
+        this.bounds.put(platforms,rectangles);
+    }
+
+    public void addJumpThroughTiles(final BasicArrayList platforms, final int[] rectangles) throws Exception {
+        this.addSurfaces(platforms,rectangles);
+        for (int i=0;i<platforms.size();i++) {
+            this.jumpThrough((GDGameLayer)platforms.get(i),true);
+        }
+    }
+
+    boolean onLadder(final GDGameLayer layer) { return this.body(layer).climbing; }
+
+    private boolean nearLadder(final GDGameLayer layer) throws Exception {
+        final int mid=layer.getXP()+layer.gdObject.width/2;
+        for (final BasicArrayList list : this.ladders) {
+            for (int i=0;i<list.size();i++) {
+                final GDGameLayer ladder=(GDGameLayer)list.get(i);
+                if (ladder.isDestroyed()) { continue; }
+                if (this.bounds.containsKey(list)) {
+                    final int[] rectangles = this.bounds.get(list);
+                    for (int r=0;r<rectangles.length;r+=4) {
+                        final int left = ladder.getXP()+rectangles[r];
+                        final int top = ladder.getYP()+rectangles[r+1];
+                        if (mid>=left && mid<left+rectangles[r+2] && layer.getY2()>top && layer.getYP()<top+rectangles[r+3]) { return true; }
+                    }
+                    continue;
+                }
+                if (mid>=ladder.getXP() && mid<ladder.getX2()
+                        && layer.getY2()>ladder.getYP() && layer.getYP()<ladder.getY2()) { return true; }
+            }
+        }
+        return false;
+    }
     public void addSurfaces(final BasicArrayList platforms) { this.surfaces.add(platforms); }
     boolean contains(final GDGameLayer target, final int x, final int y) {
         for (final BasicArrayList list : this.bounds.keySet()) {
@@ -102,7 +145,7 @@ public final class GDPlatformMotion {
         return this.body(layer).remainingMillis > 0;
     }
 
-    boolean jumping(final GDGameLayer layer) { return this.body(layer).vy < 0; }
+    boolean jumping(final GDGameLayer layer) { return !this.onLadder(layer) && this.body(layer).vy < 0; }
     boolean hasBodies() { return !this.bodies.isEmpty(); }
     double horizontalSpeed(final GDGameLayer layer) { return this.body(layer).vx; }
 
@@ -156,6 +199,10 @@ public final class GDPlatformMotion {
     public void defaultControls(final GDGameLayer layer, final GDInstructionState state) {
         final Body body = this.body(layer);
         if (body.ignoreControls || body.paused) { return; }
+        if (!this.ladders.isEmpty()) {
+            if (state.held("Up")) { this.control(layer,"Up"); }
+            if (state.held("Down")) { this.control(layer,"Down"); }
+        }
         if (state.held("Left")) { this.control(layer,"Left"); }
         if (state.held("Right")) { this.control(layer,"Right"); }
         body.jumpHeld = state.held("Space") || state.held("Up") || state.held("LShift");
@@ -168,6 +215,9 @@ public final class GDPlatformMotion {
             body.jump = true;
             body.jumpHeld = true;
         }
+        if ("Ladder".equalsIgnoreCase(command)) { body.grabLadder=true; }
+        if ("Up".equalsIgnoreCase(command)) { body.climb=-1; }
+        if ("Down".equalsIgnoreCase(command)) { body.climb=1; }
         if ("Right".equalsIgnoreCase(command)) { body.move++; }
         if ("Left".equalsIgnoreCase(command)) { body.move--; }
     }
@@ -183,6 +233,14 @@ public final class GDPlatformMotion {
         final double seconds = Math.min(elapsed, 100L) / 1000.0;
         if (body.remainingMillis > 0) {
             body.remainingMillis = Math.max(0L, body.remainingMillis - elapsed);
+        }
+        final boolean ladder=(!this.ladders.isEmpty() && (body.climbing || body.grabLadder || body.climb!=0)) && this.nearLadder(layer);
+        body.climbing=ladder && (!body.jump || body.climb!=0);
+        body.grabLadder=false;
+        if (body.climbing) {
+            body.jump=false;
+            body.canJump=true;
+            body.sustainLeft=0;
         }
         final boolean takingOff = (body.canJump || body.remainingMillis > 0) && body.jump;
         if (takingOff) {
@@ -230,6 +288,8 @@ public final class GDPlatformMotion {
         body.sustainLeft -= sustained;
         body.vy = body.diving ? Math.min(body.diveLimit, body.vy + body.diveGravity * seconds)
                 : Math.min(maxFall, body.vy + (body.dashing ? body.dashGravity : gravity) * (seconds-sustained));
+        if (body.climbing) { body.vy=body.climb*limit; }
+        body.climb=0;
         body.remainderX += body.vx * seconds;
         body.remainderY += body.vy * seconds;
         final int dx = (int) body.remainderX;
@@ -247,17 +307,18 @@ public final class GDPlatformMotion {
                 final GDGameLayer platform = (GDGameLayer) platforms.get(i);
                 if (platform == layer || platform.isDestroyed()) { continue; }
                 final boolean field = platform.field != GDMarchingField.EMPTY;
-                final int[] rectangles = field ? platform.field.hitboxes() : fixed;
+                final boolean grid = platform.grid!=GDMutableGrid.EMPTY;
+                final int[] rectangles = field ? platform.field.hitboxes() : grid ? platform.grid.bounds : fixed;
                 final boolean whole = rectangles.length == 0;
-                if (field && whole) { continue; }
+                if ((field || grid) && whole) { continue; }
                 for (int r = 0; r < Math.max(4, rectangles.length); r += 4) {
                     final int left = (field ? 0 : platform.getXP()) + (whole ? 0 : rectangles[r]);
                     final int right = whole ? platform.getX2() : left + rectangles[r + 2];
                     if (x >= right || layer.getX2() + dx <= left) { continue; }
                     final int top = (field ? 0 : platform.getYP()) + (whole ? 0 : rectangles[r + 1]);
                     final int bottom = whole ? platform.getY2() : top + rectangles[r + 3];
-                    // A character can start partially inside a solid floor when its sprite extends below the feet.
-                    final boolean startsOnFloor = body.initialStep && !this.body(platform).jumpThrough
+                    // The floor may be created under the character's feet after startup.
+                    final boolean startsOnFloor = (body.initialStep || grid) && !this.body(platform).jumpThrough
                             && layer.getYP() + height / 2 <= top && layer.getY2() > top;
                     if (body.vy >= 0 && (layer.getY2() <= top || startsOnFloor) && y + height >= top) {
                         y = top - height;

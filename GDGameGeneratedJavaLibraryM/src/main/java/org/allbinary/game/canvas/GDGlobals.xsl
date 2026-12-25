@@ -328,7 +328,9 @@ Created By: Travis Berthelot
 
                     private final LayerManagerEventListener layerManagerEventListener;
                                      
-                    private GDGameGlobals() {<xsl:if test="/game/properties/fingerControls = 'true'" >
+                    private GDGameGlobals() {<xsl:if test="/game/properties/fingerControls = 'true' or
+                        (not(/game/properties/fingerControls) and /game/layouts[.//conditions/type/value='SystemInfo::HasTouchScreen' and
+                          .//conditions[type/value='MouseButtonFromTextReleased' and translate(parameters[2],'&quot;','')='Right']])" >
                         GDConfig.getInstance().setFingerControls(true);</xsl:if>
                     
                         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);

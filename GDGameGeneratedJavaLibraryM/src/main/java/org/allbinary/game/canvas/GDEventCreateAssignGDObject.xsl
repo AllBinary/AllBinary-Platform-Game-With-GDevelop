@@ -711,6 +711,9 @@ Created By: Travis Berthelot
     <xsl:template name="createCoordinate">
         <xsl:param name="expression"/>
         <xsl:choose>
+            <xsl:when test="contains($expression,'round(') and contains($expression,'/') and not(contains(.,'&quot;'))">
+                this.globals.instructions.readDecimal(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$expression"/></xsl:call-template>")
+            </xsl:when>
             <xsl:when test="contains($expression,'.Variable(') and not(contains(.,'&quot;')) and not(contains($expression,'::'))">
                 this.globals.instructions.readDecimal(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$expression"/></xsl:call-template>")
             </xsl:when>
@@ -724,6 +727,13 @@ Created By: Travis Berthelot
         <xsl:param name="expression"/>
         <xsl:variable name="token" select="substring-before(concat($expression, ' '), ' ')"/>
         <xsl:choose>
+            <xsl:when test="(contains($token,'.PointX(globals.') or contains($token,'.PointY(globals.')) and substring-after($token,')')='' and ancestor::layouts[1]/objects[name=substring-before($token,'.')]/animations/directions/sprites[originPoint/x!=0 or originPoint/y!=0]/points[name=substring-before(substring-after($token,'(globals.'),')')]">
+                this.globals.instructions.spriteWorldPoint(<xsl:value-of select="substring-before($token,'.')"/>,"<xsl:value-of select="substring-before(substring-after($token,'(globals.'),')')"/>",<xsl:value-of select="contains($token,'.PointX(')"/>)
+            </xsl:when>
+            <xsl:when test="contains($token,'.RectangleMovement::') and ancestor::layouts/objects/name=substring-before($token,'.')">
+                <xsl:variable name="field" select="substring-before(substring-after($token,'.RectangleMovement::'),'(')"/>
+                GDGameLayer.rectangleCoordinate(this.globals.<xsl:value-of select="substring-before($token,'.')"/>GDGameLayerList, "<xsl:choose><xsl:when test="starts-with($field,'this.gdUtil.')"><xsl:value-of select="substring-after($field,'this.gdUtil.')"/></xsl:when><xsl:otherwise><xsl:value-of select="$field"/></xsl:otherwise></xsl:choose>")
+            </xsl:when>
             <xsl:when test="contains($token,'.Swipe::') and (contains($token,'StartPointX()') or contains($token,'StartPointY()') or contains($token,'EndPointX()') or contains($token,'EndPointY()'))">this.globals.instructions.swipePoint("<xsl:value-of select="$token"/>")</xsl:when>
             <xsl:when test="substring-after($token,'.')='PointX(globals.Center)' or substring-after($token,'.')='PointX(globals.Centre)' or substring-after($token,'.')='PointY(globals.Center)' or substring-after($token,'.')='PointY(globals.Centre)'">
                 <xsl:variable name="sourceName" select="substring-before($token,'.')"/>
@@ -744,17 +754,18 @@ Created By: Travis Berthelot
     </xsl:template>
     <!-- Place new base-layer objects above the background and existing base objects. -->
     <xsl:template name="createdBaseDepth">
+        <xsl:variable name="creationScene" select="ancestor::layouts[1] | /game/layouts[name=current()/ancestor::externalEvents[1]/associatedLayout]"/>
         <xsl:choose>
-            <xsl:when test="translate(.,'&quot;','')='Background' and ancestor::layouts[1]/layers[1]/name='Background'">
-                <xsl:variable name="back" select="ancestor::layouts[1]/instances[layer='Background' and number(zOrder)=number(zOrder)]"/>
+            <xsl:when test="translate(.,'&quot;','')='Background' and $creationScene/layers[1]/name='Background'">
+                <xsl:variable name="back" select="$creationScene/instances[layer='Background' and number(zOrder)=number(zOrder)]"/>
                 <xsl:for-each select="$back">
                     <xsl:sort select="zOrder" data-type="number" order="descending"/>
                     <xsl:if test="position()=1"><xsl:value-of select="1+number(zOrder)"/></xsl:if>
                 </xsl:for-each>
                 <xsl:if test="not($back)">1</xsl:if>
             </xsl:when>
-            <xsl:when test="normalize-space(translate(.,'&quot;',''))='' and (ancestor::layouts/objects[bakedTileMap='true'] or ancestor::layouts[1]/layers[1]/name='Background')">
-                <xsl:variable name="base" select="ancestor::layouts[1]/instances[not(string(layer)) and number(zOrder)=number(zOrder)]"/>
+            <xsl:when test="normalize-space(translate(.,'&quot;',''))='' and ($creationScene/objects[bakedTileMap='true'] or $creationScene/layers[1]/name='Background')">
+                <xsl:variable name="base" select="$creationScene/instances[not(string(layer)) and number(zOrder)=number(zOrder)]"/>
                 <xsl:for-each select="$base">
                     <xsl:sort select="zOrder" data-type="number" order="descending"/>
                     <xsl:if test="position()=1"><xsl:value-of select="201 + number(zOrder)"/></xsl:if>

@@ -1,6 +1,7 @@
 package org.allbinary.game.scene3d;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.PriorityQueue;
 import org.allbinary.game.scene3d.GDJoglScene.Piece;
@@ -93,9 +94,110 @@ final class GDSceneGridPath {
     }
 
     void destination(final double x,final double y,final double z) {
+        if (this.followsSurface && this.scene.terrains.isEmpty()) {
+            this.indoorRoute(x,y,z);
+            return;
+        }
         this.floors.clear();
         if (Math.abs(z-this.floor(x,y))>this.depth) { this.clear(); return; }
         this.destination(x,y);
+    }
+
+    // Each walkable floor in a cell is a separate node. A ceiling above the actor
+    // must not hide a lower floor or create a shortcut between stories.
+    private static final class Landing implements Comparable<Landing> {
+        final int x;
+        final int y;
+        final double z;
+        Landing previous=this;
+        double cost=Double.POSITIVE_INFINITY;
+        double priority;
+        Landing(final int x,final int y,final double z) {
+            this.x=x;
+            this.y=y;
+            this.z=z;
+        }
+        @Override public int compareTo(final Landing other) { return Double.compare(this.priority,other.priority); }
+    }
+
+    private final HashMap<Long,ArrayList<Landing>> levels=new HashMap<>();
+    private ArrayList<Landing> landings(final int x,final int y) {
+        final long id=GDSceneGridPath.key(x,y);
+        if (this.levels.containsKey(id)) { return this.levels.get(id); }
+        final ArrayList<Landing> result=new ArrayList<>();
+        this.levels.put(id,result);
+        final double cx=(x+0.5)*this.dx;
+        final double cy=(y+0.5)*this.dy;
+        final ArrayList<Piece> column=new ArrayList<>();
+        for (final Piece piece : this.scene.pieces) {
+            if (!piece.navSurface || piece==this.actor) { continue; }
+            final double u=cx-GDJoglScene.centerX(piece);
+            final double v=cy-GDJoglScene.centerY(piece);
+            final double angle=Math.toRadians(piece.angle);
+            if (Math.abs(u*Math.cos(angle)+v*Math.sin(angle))<piece.width/2
+                    && Math.abs(v*Math.cos(angle)-u*Math.sin(angle))<piece.height/2) { column.add(piece); }
+        }
+        for (final Piece surface : column) {
+            final double top=surface.z+surface.depth;
+            boolean open=true;
+            for (final Piece box : column) {
+                if (box.z<top+this.depth && box.z+box.depth>top) { open=false; break; }
+            }
+            if (open) { result.add(new Landing(x,y,top)); }
+        }
+        return result;
+    }
+
+    private boolean accessible(final Landing start,final int x,final int y) {
+        for (final Landing next : this.landings(x,y)) {
+            if (Math.abs(next.z-start.z)<=this.stair) { return true; }
+        }
+        return false;
+    }
+
+    private void indoorRoute(final double x,final double y,final double z) {
+        final double previousSpeed=this.speed;
+        this.clear();
+        this.targetX=x;
+        this.targetY=y;
+        this.levels.clear();
+        final int gx=(int)Math.floor(x/this.dx);
+        final int gy=(int)Math.floor(y/this.dy);
+        final int sx=(int)Math.floor(GDJoglScene.centerX(this.actor)/this.dx);
+        final int sy=(int)Math.floor(GDJoglScene.centerY(this.actor)/this.dy);
+        final PriorityQueue<Landing> open=new PriorityQueue<>();
+        for (final Landing start : this.landings(sx,sy)) {
+            if (Math.abs(start.z-this.actor.z)<=this.stair) { start.cost=0; open.add(start); }
+        }
+        while (!open.isEmpty() && this.levels.size()<65536) {
+            final Landing node=open.remove();
+            if (node.x==gx && node.y==gy && Math.abs(node.z-z)<this.depth) {
+                this.route.addFirst(new double[]{x,y,node.z});
+                for (Landing step=node.previous;step.previous!=step;step=step.previous) {
+                    this.route.addFirst(new double[]{(step.x+0.5)*this.dx,(step.y+0.5)*this.dy,step.z});
+                }
+                this.found=true;
+                this.speed=previousSpeed;
+                this.scene.paths++;
+                return;
+            }
+            for (int i=-1;i<=1;i++) {
+                for (int j=-1;j<=1;j++) {
+                    if (i==0 && j==0) { continue; }
+                    if (i*j!=0 && (!this.diagonals || !this.accessible(node,node.x+i,node.y) || !this.accessible(node,node.x,node.y+j))) { continue; }
+                    for (final Landing next : this.landings(node.x+i,node.y+j)) {
+                        if (Math.abs(next.z-node.z)>this.stair) { continue; }
+                        final double cost=node.cost+Math.hypot(i*this.dx,j*this.dy);
+                        if (cost>=next.cost) { continue; }
+                        open.remove(next);
+                        next.cost=cost;
+                        next.priority=cost+Math.hypot((gx-next.x)*this.dx,(gy-next.y)*this.dy);
+                        next.previous=node;
+                        open.add(next);
+                    }
+                }
+            }
+        }
     }
     private boolean enabled=true;
     void activate(final boolean enabled) {
@@ -198,6 +300,8 @@ final class GDSceneGridPath {
         }
     }
 
+    boolean arrived() { return this.found && this.route.isEmpty(); }
+
     void move(final double seconds) {
         // A kinematic navigation character can initiate contact while its path drives its position.
         if (this.followsSurface && this.enabled) { this.actor.collider=true; }
@@ -210,7 +314,9 @@ final class GDSceneGridPath {
         final double ratio=distance<1e-6 ? 1 : Math.min(1,this.speed*seconds/distance);
         this.actor.x+=x*ratio;
         this.actor.y+=y*ratio;
-        if (this.followsSurface) {
+        if (next.length==3) {
+            this.actor.z+=(next[2]-this.actor.z)*ratio;
+        } else if (this.followsSurface) {
             final double ground=this.floor(GDJoglScene.centerX(this.actor),GDJoglScene.centerY(this.actor));
             if (Double.isFinite(ground)) { this.actor.z=ground; }
         }

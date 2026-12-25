@@ -13,7 +13,17 @@ public final class GDTopDownMotion {
         double remainderX;
         double remainderY;
         double remainderAngle;
+        double speedSetting = -1;
+        double decelerationSetting = -1;
+        int defaultControls = -1;
         int controls;
+        int cellSize;
+        int offsetX;
+        int offsetY;
+        boolean brakingX;
+        boolean brakingY;
+        int targetX;
+        int targetY;
         final ArrayList<GDGameLayer> barriers = new ArrayList<>();
     }
 
@@ -24,6 +34,59 @@ public final class GDTopDownMotion {
     public void reset() {
         this.motions.clear();
         this.bounds.clear();
+    }
+
+    public void grid(final GDGameLayer layer, final int cellSize, final int offsetX, final int offsetY) {
+        final Motion motion = this.motion(layer);
+        motion.cellSize = cellSize;
+        motion.offsetX = offsetX;
+        motion.offsetY = offsetY;
+    }
+
+    boolean usesGrid(final GDGameLayer layer) {
+        return this.motions.containsKey(layer) && this.motions.get(layer).cellSize>0;
+    }
+
+    double velocity(final GDGameLayer layer, final boolean horizontal) {
+        final Motion motion = this.motion(layer);
+        return horizontal ? motion.vx : motion.vy;
+    }
+
+    private static int stoppingCell(final int position, final double speed, final double deceleration,
+            final int cellSize, final int offset) {
+        final double distance = deceleration>0 ? speed*Math.abs(speed)/(2*deceleration) : 0;
+        final double index = (position-offset+distance)/cellSize;
+        return offset + cellSize*(int)(speed<0 ? Math.floor(index) : Math.ceil(index));
+    }
+
+    private static double arrivalVelocity(final int distance, final double limit, final double deceleration, final double dt) {
+        if (dt<=0) { return 0; }
+        final double speed = deceleration>0 ? Math.min(limit,Math.sqrt(2*deceleration*Math.abs(distance))) : limit;
+        return Math.copySign(Math.min(speed,Math.abs(distance)/dt),distance);
+    }
+
+    public void animateDirection(final GDGameLayer layer, final String prefix,
+            final int directions, final double offset) throws Exception {
+        final Motion body = this.motion(layer);
+        if (directions<1 || !this.moving(layer)) { return; }
+        final double degrees = Math.toDegrees(Math.atan2(body.vy,body.vx))-offset;
+        final int heading = Math.floorMod((int)Math.round(degrees*directions/360.0),directions);
+        final String animation = layer.gdObject.getAnimation(prefix+heading);
+        if (layer.gdObject.setAnimation(animation)) { layer.resetAnimation(); }
+    }
+
+    public boolean active(final GDGameLayer layer, final GDInstructionState state, final String behavior) {
+        if (state.enabled(layer,behavior)) { return true; }
+        final Motion body = this.motion(layer);
+        body.controls = 0;
+        body.vx = 0;
+        body.vy = 0;
+        body.remainderX = 0;
+        body.remainderY = 0;
+        body.brakingX = false;
+        body.brakingY = false;
+        body.barriers.clear();
+        return false;
     }
 
     public boolean needsBounds() { return this.bounds.isEmpty(); }
@@ -54,6 +117,13 @@ public final class GDTopDownMotion {
     private Motion motion(final GDGameLayer layer) {
         if (!this.motions.containsKey(layer)) { this.motions.put(layer,new Motion()); }
         return this.motions.get(layer);
+    }
+
+    boolean movingAround(final GDGameLayer layer, final double center, final double tolerance) {
+        if (!this.moving(layer)) { return false; }
+        final Motion body = this.motion(layer);
+        final double delta = Math.toDegrees(Math.atan2(body.vy,body.vx)) - center;
+        return Math.abs(Math.IEEEremainder(delta,360.0)) <= tolerance;
     }
 
     boolean moving(final GDGameLayer layer) {
@@ -130,11 +200,29 @@ public final class GDTopDownMotion {
         layer.updateGDObject(0);
     }
 
+    void ignoreDefaultControls(final GDGameLayer layer, final boolean ignore) {
+        this.motion(layer).defaultControls = ignore ? 0 : 1;
+    }
+
+    double setting(final GDGameLayer layer, final boolean speed, final double initial) {
+        final Motion motion = this.motion(layer);
+        final double setting = speed ? motion.speedSetting : motion.decelerationSetting;
+        return setting<0 ? initial : setting;
+    }
+
+    void configure(final GDGameLayer layer, final boolean speed, final double value) {
+        if (speed) { this.motion(layer).speedSetting = Math.max(0,value); }
+        else { this.motion(layer).decelerationSetting = Math.max(0,value); }
+    }
+
     public void step(final GDGameLayer layer, final GDInstructionState state, final long elapsed,
-            final boolean defaults, final boolean diagonals, final double speed, final double acceleration,
-            final double deceleration, final boolean rotate, final double turnRate, final double offset,
+            final boolean initialControls, final boolean diagonals, final double defaultSpeed, final double acceleration,
+            final double defaultDeceleration, final boolean rotate, final double turnRate, final double offset,
             final double movementOffset) throws Exception {
         final Motion body = this.motion(layer);
+        final double speed = body.speedSetting<0 ? defaultSpeed : body.speedSetting;
+        final boolean defaults = body.defaultControls<0 ? initialControls : body.defaultControls==1;
+        final double deceleration = body.decelerationSetting<0 ? defaultDeceleration : body.decelerationSetting;
         final double dt = Math.max(0,elapsed)*0.001;
         final int keys = body.controls;
         body.controls = 0;
@@ -142,6 +230,17 @@ public final class GDTopDownMotion {
                 - ((keys&1)!=0 || defaults && state.held("Left") ? 1 : 0);
         final int y = !diagonals && x!=0 ? 0 : ((keys&8)!=0 || defaults && state.held("Down") ? 1 : 0)
                 - ((keys&4)!=0 || defaults && state.held("Up") ? 1 : 0);
+        final boolean grid = body.cellSize>0 && movementOffset==0;
+        final boolean brakeX = grid && x==0 && Math.abs(body.vx)>0.00001;
+        final boolean brakeY = grid && y==0 && Math.abs(body.vy)>0.00001;
+        if (brakeX && !body.brakingX) {
+            body.targetX = GDTopDownMotion.stoppingCell(layer.getXP(),body.vx,deceleration,body.cellSize,body.offsetX);
+        }
+        if (brakeY && !body.brakingY) {
+            body.targetY = GDTopDownMotion.stoppingCell(layer.getYP(),body.vy,deceleration,body.cellSize,body.offsetY);
+        }
+        body.brakingX = brakeX;
+        body.brakingY = brakeY;
         final boolean active = x!=0 || y!=0;
         final double heading = Math.atan2(y,x)+Math.toRadians(movementOffset);
         final double goalX = active ? speed*Math.cos(heading) : 0;
@@ -154,6 +253,14 @@ public final class GDTopDownMotion {
         } else {
             body.vx += (goalX-body.vx)*limit/difference;
             body.vy += (goalY-body.vy)*limit/difference;
+        }
+        if (brakeX) {
+            body.vx = GDTopDownMotion.arrivalVelocity(body.targetX-layer.getXP(),speed,deceleration,dt);
+            if (!diagonals) { body.vy = 0; }
+        }
+        if (brakeY) {
+            body.vy = GDTopDownMotion.arrivalVelocity(body.targetY-layer.getYP(),speed,deceleration,dt);
+            if (!diagonals) { body.vx = 0; }
         }
         if (!this.moving(layer)) { body.barriers.clear(); return; }
         body.remainderX += body.vx*dt;
@@ -169,6 +276,8 @@ public final class GDTopDownMotion {
             body.remainderAngle -= change;
             if (change != 0) { layer.gdObject.setAngle((short)(layer.gdObject.Angle()+change),layer); }
         }
+        if (brakeX && layer.getXP()+dx==body.targetX) { body.vx=0; body.remainderX=0; }
+        if (brakeY && layer.getYP()+dy==body.targetY) { body.vy=0; body.remainderY=0; }
         layer.setPosition(layer.getXP()+dx,layer.getYP()+dy,layer.getZP());
         layer.updateGDObject(elapsed);
         for (final GDGameLayer barrier : body.barriers) {

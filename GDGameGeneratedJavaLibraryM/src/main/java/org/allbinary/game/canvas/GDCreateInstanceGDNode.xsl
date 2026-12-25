@@ -81,6 +81,7 @@ Created By: Travis Berthelot
                 import org.allbinary.game.layer.special.GDConditionWithGroupActions;
                 import org.allbinary.game.layer.AllBinaryGameLayerManager;
                 import org.allbinary.game.layer.GDGameLayer;
+                import org.allbinary.game.layer.GDPrimitiveDrawing;
                 import org.allbinary.game.layout.BaseGDNodeStats;
                 import org.allbinary.game.layout.GDNodeStatsFactory;
                 import org.allbinary.game.layout.GDNode;

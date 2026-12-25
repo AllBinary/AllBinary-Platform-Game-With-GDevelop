@@ -33,7 +33,22 @@ public final class GDExtensionObjectList {
         this.sequence = instances.size();
     }
 
-    GDGameLayer create(final GDInstructionState state, final int x, final int y, final String layer) throws Exception {
+    void fill(final GDInstructionState state, final GDObject target, final double rowSpacing,
+            final double columnSpacing, final String layer, final int depth) throws Exception {
+        final double stepX = this.width+columnSpacing;
+        final double stepY = this.height+rowSpacing;
+        if (stepX<=0 || stepY<=0) { return; }
+        final int columns = (int)Math.floor(target.width/stepX);
+        final int rows = (int)Math.floor(target.height/stepY);
+        for (int row=0; row<rows; row++) {
+            for (int column=0; column<columns; column++) {
+                final GDGameLayer item = this.create(state,target.X()+(int)(column*stepX),target.Y()+(int)(row*stepY),layer);
+                item.gdObject.zOrder = depth;
+            }
+        }
+    }
+
+    public GDGameLayer create(final GDInstructionState state, final int x, final int y, final String layer) throws Exception {
         final GDObject object = this.objects.get(this.width, this.height, this.name);
         object.set("", x, y, 0);
         object.gdLayerName = layer;

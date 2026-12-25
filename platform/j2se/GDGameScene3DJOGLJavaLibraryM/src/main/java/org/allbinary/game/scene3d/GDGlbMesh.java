@@ -186,6 +186,42 @@ final class GDGlbMesh {
         }
     }
 
+    // Axis-aligned bounds per triangle keep the open areas in mesh goals and similar frames.
+    ArrayList<double[]> collisionFaces(final double width,final double height,final double depth,final double angle,final double tilt) {
+        final ArrayList<double[]> result=new ArrayList<>();
+        final boolean side=Math.abs(Math.IEEEremainder(tilt,180))==90;
+        final boolean turn=Math.abs(Math.IEEEremainder(angle,180))==90;
+        final double sx=(turn?height:width)/this.width;
+        final double sy=(side?depth:turn?width:height)/this.height;
+        final double sz=(side?turn?width:height:depth)/this.depth;
+        final double c=Math.cos(Math.toRadians(angle));
+        final double s=Math.sin(Math.toRadians(angle));
+        final double a=Math.cos(Math.toRadians(tilt));
+        final double b=Math.sin(Math.toRadians(tilt));
+        for (final Part part : this.parts) {
+            final double[] m=part.transform;
+            for (int i=0;i<part.indices.capacity();i+=3) {
+                final double[] bounds={Double.MAX_VALUE,Double.MAX_VALUE,Double.MAX_VALUE,-Double.MAX_VALUE,-Double.MAX_VALUE,-Double.MAX_VALUE};
+                for (int j=0;j<3;j++) {
+                    final int k=part.indices.get(i+j)*3;
+                    final double x=part.vertices.get(k);
+                    final double y=part.vertices.get(k+1);
+                    final double z=part.vertices.get(k+2);
+                    final double u=sx*(x*m[0]+y*m[4]+z*m[8]+m[12]);
+                    final double v=sy*(x*m[1]+y*m[5]+z*m[9]+m[13]);
+                    final double w=sz*(x*m[2]+y*m[6]+z*m[10]+m[14]);
+                    final double[] point={c*u-s*(a*v-b*w),-s*u-c*(a*v-b*w),b*v+a*w};
+                    for (int n=0;n<3;n++) {
+                        bounds[n]=Math.min(bounds[n],point[n]);
+                        bounds[n+3]=Math.max(bounds[n+3],point[n]);
+                    }
+                }
+                result.add(bounds);
+            }
+        }
+        return result;
+    }
+
     void draw(final GL2 gl,final GDLighting3D lighting,final float[] tint) {
         for (final Part part : this.parts) { part.draw(gl,lighting,tint); }
     }

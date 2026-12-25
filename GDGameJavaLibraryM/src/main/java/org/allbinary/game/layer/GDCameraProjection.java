@@ -13,6 +13,10 @@ public class GDCameraProjection {
         GDCameraProjection.instance = projection;
     }
 
+    public boolean readFrame(final Graphics graphics, final int[] pixels, final int width, final int height) {
+        return false;
+    }
+
     public boolean supportsSliderRotation() {
         return false;
     }

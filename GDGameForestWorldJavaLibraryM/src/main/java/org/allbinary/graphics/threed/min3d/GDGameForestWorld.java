@@ -23,6 +23,7 @@ import org.allbinary.graphics.threed.min3d.renderer.WorldRendererFactory;
 import org.allbinary.graphics.threed.world.Actor;
 import org.allbinary.graphics.threed.world.ActorPart;
 import org.allbinary.graphics.threed.world.ActorRig;
+import org.allbinary.graphics.threed.world.ForestClimate;
 import org.allbinary.graphics.threed.world.ForestWorld;
 import org.allbinary.graphics.threed.world.ForestWorldRenderer;
 import org.allbinary.graphics.threed.world.MatrixUtil;
@@ -60,6 +61,11 @@ public class GDGameForestWorld extends GDGameWorld
     private static final float HUNTER_LOOK = 13;
 
     private static final float STANDING = 12;
+    //After the modes of WorldWalker
+    private static final int SURFACE_WATER = 3;
+    private static final int SURFACE_ICE = 4;
+    //Of the water round a swimmer that stands still
+    private static final float SWIM_WAVE = .12f;
     //A pointer keeps its size on the screen from the first distance to the second
     private static final float POINTER_NEAR = 250;
     private static final float POINTER_FAR = 1500;
@@ -156,7 +162,7 @@ public class GDGameForestWorld extends GDGameWorld
     }
 
     /**
-     * @param surface what the walker is on: 0 the ground, 1 a tree, 2 in the air
+     * @param surface what the walker is on: 0 the ground, 1 a tree, 2 in the air, 3 in the lake, 4 on its ice
      */
     protected void setSurface(final int surface)
     {
@@ -184,6 +190,14 @@ public class GDGameForestWorld extends GDGameWorld
     protected int getWeather()
     {
         return 0;
+    }
+
+    /**
+     * @return the time of day from 0 to 24, or below 0 for the light of the season
+     */
+    protected float getHour()
+    {
+        return -1;
     }
 
 
@@ -342,6 +356,10 @@ public class GDGameForestWorld extends GDGameWorld
         }
         this.forestWorldRenderer.setSeason(this.getSeason());
         this.forestWorldRenderer.setWeather(this.getWeather());
+        this.forestWorldRenderer.setHour(this.getHour());
+        final int season = this.getSeason();
+        this.forestWorld.setFrozen(season == ForestClimate.WINTER);
+        this.forestWorld.setLand(season == ForestClimate.DESERT ? ForestWorld.DESERT : season == ForestClimate.CANYON ? ForestWorld.CANYON : ForestWorld.FOREST);
         if (this.isPaused() && this.isPlaced) {
             this.showAgain();
             this.rest(seconds);
@@ -390,7 +408,9 @@ public class GDGameForestWorld extends GDGameWorld
 
         this.animate(this.walkerRig, seconds);
         this.setNest(this.isAtNest());
-        this.setSurface(this.worldWalker.getMode());
+        final boolean isSwimming = this.worldWalker.isSwimming();
+        this.setSurface(isSwimming ? SURFACE_WATER : this.worldWalker.isOnIce() ? SURFACE_ICE : this.worldWalker.getMode());
+        this.forestWorldRenderer.setSwimmer(this.worldWalker.getX(), this.worldWalker.getZ(), isSwimming ? SWIM_WAVE + Math.abs(this.worldWalker.getSpeed()) * SWIM_WAVE / STANDING : 0);
         this.moveHunter(seconds);
     }
 

@@ -12,6 +12,7 @@ final class GDSceneTerrainBrush {
     private final float[] heights;
     private final float[] snapshot;
     final byte[] splat;
+    final byte[] colors;
 
     GDSceneTerrainBrush(final int cells,final float[] heights) {
         this.cells=cells;
@@ -19,6 +20,9 @@ final class GDSceneTerrainBrush {
         this.heights=heights;
         this.snapshot=new float[heights.length];
         this.splat=new byte[4*heights.length];
+        this.colors=new byte[4*heights.length];
+        Arrays.fill(this.colors,(byte)255);
+        for (int i=3;i<this.colors.length;i+=4) { this.colors[i]=0; }
         for (int i=0;i<heights.length;i++) { this.splat[i*4]=(byte)255; }
     }
 
@@ -28,6 +32,12 @@ final class GDSceneTerrainBrush {
     }
 
     private static double clamp(final double value) { return Math.max(0,Math.min(1,value)); }
+
+    static void mix(final byte[] data,final int index,final int target,final double amount) {
+        final int old=data[index]&255;
+        final double change=(target-old)*amount;
+        data[index]=(byte)(old+(change>0 ? Math.ceil(change) : Math.floor(change)));
+    }
 
     private double mean(final int x,final int y) {
         double sum=0;
@@ -60,6 +70,8 @@ final class GDSceneTerrainBrush {
         final double start=clamp(number(edit,"z",0));
         final double end=clamp(number(edit,"toZ",start));
         final int layer=Math.max(0,Math.min(3,(int)number(edit,"layer",1)-1));
+        final float[] tint=GDLighting3D.color(edit.optString("color","255;255;255"));
+        final int wetness=(int)Math.round(255*clamp(number(edit,"amount",1)));
         final boolean smoothing="smooth".equals(tool);
         final int passes=smoothing ? Math.max(1,(int)Math.round((1+9*strength)*this.cells/256)) : 1;
         final int left=Math.max(0,(int)Math.floor((Math.min(ax,bx)-radius)*this.cells));
@@ -81,6 +93,14 @@ final class GDSceneTerrainBrush {
                     final int k=j*this.stride+i;
                     final double value=this.heights[k];
                     switch (tool) {
+                        case "tint":
+                            for (int c=0;c<3;c++) {
+                                GDSceneTerrainBrush.mix(this.colors,4*k+c,Math.round(255*tint[c]),weight*strength);
+                            }
+                            break;
+                        case "wetness":
+                            GDSceneTerrainBrush.mix(this.colors,4*k+3,wetness,weight*strength);
+                            break;
                         case "raise":
                             this.heights[k]=(float)clamp(value+weight*amount);
                             break;
@@ -92,10 +112,7 @@ final class GDSceneTerrainBrush {
                             break;
                         case "paint":
                             for (int c=0;c<4;c++) {
-                                final int at=4*k+c;
-                                final int old=this.splat[at]&255;
-                                final double delta=((c==layer ? 255 : 0)-old)*strength*weight;
-                                this.splat[at]=(byte)(old+(delta>0 ? Math.ceil(delta) : Math.floor(delta)));
+                                GDSceneTerrainBrush.mix(this.splat,4*k+c,c==layer ? 255 : 0,weight*strength);
                             }
                             break;
                         case "hole":

@@ -66,6 +66,7 @@ Created By: Travis Berthelot
 
                 package org.allbinary.game.canvas;
 
+                import javax.microedition.lcdui.Canvas;
                 import javax.microedition.lcdui.Graphics;
                 
                 import org.json.me.JSONArray;
@@ -81,6 +82,10 @@ Created By: Travis Berthelot
                 import org.allbinary.game.configuration.feature.Features;
                 import org.allbinary.game.configuration.persistance.JSONPersistance;
                 import org.allbinary.game.input.GDRGameInputProcessor;
+                import org.allbinary.game.input.GameInputProcessor;
+                import org.allbinary.game.input.InputFactory;
+                import org.allbinary.game.input.event.GameKeyEvent;
+                import org.allbinary.layer.AllBinaryLayerManager;
                 import org.allbinary.game.layer.AllBinaryGameLayerManager;
                 import org.allbinary.game.layer.identification.GroupLayerManagerListener;
                 import org.allbinary.game.layer.GDGameLayer;

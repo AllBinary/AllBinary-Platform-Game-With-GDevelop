@@ -45,10 +45,12 @@ Created By: Travis Berthelot
 
                     <xsl:variable name="pressObject" select="../conditions[type/value='SourisSurObjet' or type/value='IsCursorOnObject']/parameters[1]"/>
                     <xsl:variable name="heldObject" select="not(contains($forExtension,'found')) and count(../conditions)=2 and ancestor::layouts[1]/objects/name=$pressObject and not(../conditions[type/inverted='true'])"/>
-                    <xsl:variable name="directPress" select="not(contains($forExtension,'found')) and count(../conditions)=3 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and ancestor::layouts[1]/objects/name=$pressObject"/>
+                    <xsl:variable name="directPress" select="not(contains($forExtension,'found')) and count(../conditions)=3 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and (ancestor::layouts[1]/objects/name=$pressObject or /game/layouts[name=current()/ancestor::externalEvents[1]/associatedLayout]/objects/name=$pressObject)"/>
                     <xsl:variable name="pressOnce" select="not(contains($forExtension,'found')) and count(../conditions)=2 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and not(type/inverted='true')"/>
-                    <xsl:variable name="held" select="count(../conditions)=1 and not(type/inverted='true') and not(contains($forExtension,'found'))"/>
-                    <xsl:if test="$directPress or $pressOnce">
+                    <xsl:variable name="countGuard" select="count(../conditions)=2 and ../conditions[type/value='NbObjet'] and not(type/inverted='true') and not(contains($forExtension,'found'))"/>
+                    <xsl:variable name="held" select="(count(../conditions)=1 or $countGuard) and not(type/inverted='true') and not(contains($forExtension,'found'))"/>
+                    <xsl:variable name="groupPress" select="count(../conditions)=3 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and not(../conditions[type/inverted='true']) and ancestor::layouts[1]/objectsGroups/name=$pressObject and ../events"/>
+                    <xsl:if test="$directPress or $pressOnce or $groupPress">
                     private long previousPress = -1;
                     </xsl:if>
                     //mouseButtonPressedConditionGDNode - action
@@ -57,6 +59,15 @@ Created By: Travis Berthelot
                     @Override
                     public boolean process() throws Exception {
                         super.processStats();
+                        <xsl:if test="$groupPress">
+                        if (this.previousPress==this.globals.instructions.pressNumber() ||
+                                !this.globals.instructions.pickPressedGroup(this.globals,this.gameGlobals,"<xsl:value-of select="$pressObject"/>","<xsl:value-of select="parameters[2]"/>")) { return false; }
+                        this.previousPress = this.globals.instructions.pressNumber();
+                        try {
+                        </xsl:if>
+                        <xsl:for-each select="ancestor::events[position() &gt; 1]/conditions[type/value='LayerVisible']">
+                            if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()) { return false; }
+                        </xsl:for-each>
                         <xsl:if test="$held">
                             if (!this.globals.instructions.pointerDown("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")) { return false; }
                         </xsl:if>
@@ -75,7 +86,7 @@ Created By: Travis Berthelot
                         </xsl:if>
                         
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
-                            <xsl:for-each select="parent::*[not($directPress)]" >
+                            <xsl:for-each select="parent::*[not($directPress or $countGuard)]" >
                                 <xsl:call-template name="actionsProcessing" >
                                     <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                                     <xsl:with-param name="methodCall" >process()</xsl:with-param>
@@ -89,7 +100,7 @@ Created By: Travis Berthelot
                                 <xsl:when test="$pressOnce and count(conditions)=1 and conditions[type/value='IsCursorOnObject' and not(type/inverted='true')] and actions[type/value='Create' and contains(parameters[3],'.PointX(')]">
                                     this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(conditions[1]), 2) - 65536)" />].process();
                                 </xsl:when>
-                                <xsl:otherwise>                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process();</xsl:otherwise>
+                                <xsl:otherwise><xsl:text>&#10;</xsl:text>                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process();</xsl:otherwise>
                             </xsl:choose>
                                     </xsl:if>
                                     <xsl:if test="type = 'BuiltinCommonInstructions::Link'" >
@@ -102,11 +113,22 @@ Created By: Travis Berthelot
                             
                             </xsl:for-each>
                             
+                        <xsl:if test="$groupPress">
+                        } finally {
+                            this.globals.instructions.endGroupPick("<xsl:value-of select="$pressObject"/>");
+                        }
+                        </xsl:if>
                         return true;
                     }
 
                     public boolean processMotion(final MotionGestureEvent motionGestureEvent, final MotionGestureInput lastMotionGestureInput) throws Exception {
                         super.processMotionStats(motionGestureEvent);
+                        <xsl:if test="$groupPress">
+                        if (motionGestureEvent!=null) { this.process(); return false; }
+                        </xsl:if>
+                        <xsl:for-each select="ancestor::events[position() &gt; 1]/conditions[type/value='LayerVisible']">
+                            if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()) { return false; }
+                        </xsl:for-each>
                         <xsl:if test="$held">
                             if (!this.globals.instructions.pointerDown("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")) { return false; }
                         </xsl:if>
@@ -128,7 +150,7 @@ Created By: Travis Berthelot
                         
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "motion", this, this.commonStrings.PROCESS);
                             
-                            <xsl:for-each select="parent::*[not($directPress)]" >
+                            <xsl:for-each select="parent::*[not($directPress or $countGuard)]" >
                                 <xsl:call-template name="actionsProcessing" >
                                     <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                                     <xsl:with-param name="methodCall" >processMotion(motionGestureEvent, lastMotionGestureInput)</xsl:with-param>

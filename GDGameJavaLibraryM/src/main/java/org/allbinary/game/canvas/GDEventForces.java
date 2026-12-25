@@ -43,6 +43,17 @@ public final class GDEventForces {
         return (360 + Math.toDegrees(Math.atan2(motion.vy,motion.vx))) % 360;
     }
 
+    void reflectNormal(final GDGameLayer layer, final double nx, final double ny) {
+        if (!this.motions.containsKey(layer.gdObject)) { return; }
+        final Motion motion = this.motions.get(layer.gdObject);
+        final double dot = motion.vx*nx + motion.vy*ny;
+        if (dot >= 0) { return; }
+        motion.vx -= 2*dot*nx;
+        motion.vy -= 2*dot*ny;
+        motion.xFraction = 0;
+        motion.yFraction = 0;
+    }
+
     void reflect(final GDGameLayer layer, final boolean horizontal, final int sign) {
         if (!this.motions.containsKey(layer.gdObject)) { return; }
         final Motion motion = this.motions.get(layer.gdObject);

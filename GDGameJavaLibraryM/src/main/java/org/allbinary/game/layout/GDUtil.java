@@ -95,6 +95,16 @@ public class GDUtil {
         return this.gameTickDisplayInfoSingleton.getLastWidth();
     }
 
+    private String currentSceneName = "";
+
+    public void setCurrentSceneName(final String name) {
+        this.currentSceneName = name;
+    }
+
+    public String CurrentSceneName() {
+        return this.currentSceneName;
+    }
+
     public int SceneWindowWidth() {
         final int physical = this.gameTickDisplayInfoSingleton.getLastWidth();
         final int other = this.gameTickDisplayInfoSingleton.getLastHeight();

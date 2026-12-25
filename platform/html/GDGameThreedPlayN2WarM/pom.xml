@@ -1985,7 +1985,8 @@
                 <configuration>
                     <force>true</force>
                     <localWorkers>1</localWorkers>
-                    <extraJvmArgs>-Xmx2048m</extraJvmArgs>
+                    <!-- The gwt*byte-cache files go into the target folder, so clean deletes them -->
+                    <extraJvmArgs>-Xmx2048m -Djava.io.tmpdir=${project.build.directory}</extraJvmArgs>
                 </configuration>
             </plugin>
             <plugin>

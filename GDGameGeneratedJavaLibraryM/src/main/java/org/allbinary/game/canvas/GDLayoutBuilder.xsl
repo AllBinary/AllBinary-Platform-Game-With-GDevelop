@@ -298,6 +298,7 @@ Created By: Travis Berthelot
 
                     public void build() {
                         this.globals.activate();
+                        this.gdUtil.setCurrentSceneName("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$layoutName"/></xsl:call-template>");
                     
                         try {
                             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.PROCESS);

@@ -134,6 +134,9 @@ Created By: Travis Berthelot
                                     </xsl:if>
                                     //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "run", this, this.commonStrings.PROCESS);
 
+                                    <xsl:for-each select="../conditions[(type/value='VarObjetTxt' or type/value='StringObjectVariable') and parameters[1]=current()/parameters[1]]">
+                                    if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()) { return; }
+                                    </xsl:for-each>
                                     this.gdNodeStatsFactory.push(0, <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />);
 
                                         <xsl:for-each select=".." >

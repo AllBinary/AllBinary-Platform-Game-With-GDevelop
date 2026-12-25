@@ -104,8 +104,16 @@ Created By: Travis Berthelot
 
                             </xsl:if>
                             
-                        final double tempX = <xsl:value-of select="x" /> * baseLayerScale;
-                        final double tempY = <xsl:value-of select="y" /> * baseLayerScale;
+                        <xsl:choose>
+                            <xsl:when test="../objects[name=$name and gdWorldMap='true']">
+                                final double tempX = <xsl:value-of select="x"/>;
+                                final double tempY = <xsl:value-of select="y"/>;
+                            </xsl:when>
+                            <xsl:otherwise>
+                                final double tempX = <xsl:value-of select="x" /> * baseLayerScale;
+                                final double tempY = <xsl:value-of select="y" /> * baseLayerScale;
+                            </xsl:otherwise>
+                        </xsl:choose>
                         final int <xsl:value-of select="name" />X = (int) tempX;
                         final int <xsl:value-of select="name" />Y =
                         <xsl:choose>
@@ -133,6 +141,7 @@ Created By: Travis Berthelot
                     //layer=<xsl:value-of select="layer" /> (Base Layer is emtpy)
                     <xsl:choose>
                         <xsl:when test="contains(layer, 'Below') or contains(layer, 'touch') or (string(layer) and ../layers[1]/name=layer and (layer='Background' or ../layers[name='']/preceding-sibling::layers/name=layer))"><xsl:value-of select="zOrder"/></xsl:when>
+                        <xsl:when test="../objects[name=current()/name and gdChoices] and ../layers[name='']/following-sibling::layers/name=layer"><xsl:value-of select="1000000 + zOrder"/></xsl:when>
                         <xsl:when test="contains(layer, 'Above')"><xsl:value-of select="zOrder + 400"/></xsl:when>
                         <xsl:when test="contains(layer, 'Overlay') or contains(layer, 'UI') or contains(layer, 'gui')"><xsl:value-of select="zOrder + 600"/></xsl:when>
                         <xsl:when test="contains(layer, 'Top')"><xsl:value-of select="zOrder + 800"/></xsl:when>
@@ -237,9 +246,9 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$gameLayer"/>.initField(this.gdUtil.SceneWindowWidth(), this.gdUtil.SceneWindowHeight(), <xsl:value-of select="CellWidth"/>, <xsl:value-of select="CellHeight"/>);
                         <xsl:value-of select="$gameLayer"/>.field.setFill(<xsl:value-of select="../fillColor/r"/>,<xsl:value-of select="../fillColor/g"/>,<xsl:value-of select="../fillColor/b"/>,<xsl:value-of select="../fillOpacity"/>);
                         </xsl:for-each>
-                        <xsl:if test="../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera']">
+                        <xsl:if test="../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera' or type/value='RoomBasedCameraMovement::MoveCameraToActiveRoom'] or ../objects/behaviors[type='RectangleMovement::RectangleMovement']">
                         <xsl:for-each select="../objects[name=$name]/behaviors[type='DraggableSliderControl::DraggableSliderControl']">
-                        <xsl:value-of select="$gameLayer"/>.control().slider(<xsl:value-of select="TrackWidth"/>,<xsl:value-of select="TrackHeight"/>,<xsl:value-of select="ThumbWidth"/>,<xsl:choose><xsl:when test="contains(ThumbColor,';')"><xsl:value-of select="$gameLayer"/>.control().parseColor("<xsl:value-of select="normalize-space(ThumbColor)"/>")</xsl:when><xsl:otherwise>0x1877d3</xsl:otherwise></xsl:choose>,
+                        <xsl:value-of select="$gameLayer"/>.control().slider(<xsl:value-of select="(TrackWidth | TrackLength)[1]"/>,<xsl:value-of select="(TrackHeight | TrackThickness)[1]"/>,<xsl:value-of select="ThumbWidth"/>,<xsl:choose><xsl:when test="contains(ThumbColor,';')"><xsl:value-of select="$gameLayer"/>.control().parseColor("<xsl:value-of select="normalize-space(ThumbColor)"/>")</xsl:when><xsl:otherwise>0x1877d3</xsl:otherwise></xsl:choose>,
                                 <xsl:value-of select="sum(ValueMin)"/>,<xsl:choose><xsl:when test="ValueMax"><xsl:value-of select="ValueMax"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>,<xsl:value-of select="sum(TickSpacing)"/>,<xsl:value-of select="sum(Value)"/>);
                         this.globals.instructions.addViewControl(<xsl:value-of select="$gameLayer"/>);
                         </xsl:for-each>
@@ -250,6 +259,24 @@ Created By: Travis Berthelot
                         </xsl:if>
                         <xsl:for-each select="../objects[name=$name and barMaximum]">
                         <xsl:value-of select="$gameLayer"/>.initResourceBar(<xsl:value-of select="barMaximum"/>, <xsl:value-of select="barInitial"/>);
+                        </xsl:for-each>
+                        <xsl:if test="angle != 0 and ../objects[name=$name and (gdTiled or gdLight or behaviors[type='Lighting::LightObstacleBehavior'])]">
+                            <xsl:value-of select="$gameLayer"/>.gdObject.setAngle((short)<xsl:value-of select="round(angle)"/>);
+                        </xsl:if>
+                        <xsl:for-each select="../objects[name=$name]/gdGrid">
+                            <xsl:value-of select="$gameLayer"/>.initGrid("<xsl:value-of select="../animations/directions/sprites/image"/>",
+                                "<xsl:value-of select="atlas"/>",<xsl:value-of select="columns"/>,<xsl:value-of select="rows"/>,<xsl:value-of select="size"/>,
+                                "<xsl:value-of select="ids"/>","<xsl:value-of select="solid"/>");
+                        </xsl:for-each>
+                        <xsl:for-each select="../objects[name=$name]/gdTiled">
+                            <xsl:value-of select="$gameLayer"/>.initTiledScene("<xsl:value-of select="../animations/directions/sprites/image"/>",
+                                "<xsl:value-of select="tilemapJsonFile"/>","<xsl:value-of select="displayMode"/>",<xsl:value-of select="sum(layerIndex)"/>,
+                                <xsl:value-of select="sum(animationFps)"/>,<xsl:value-of select="sum(animationSpeedScale)"/>);
+                            <xsl:for-each select="sources">
+                                <xsl:value-of select="$gameLayer"/>.tiledScene.add("<xsl:value-of select="file"/>","<xsl:value-of select="atlas"/>",
+                                    <xsl:value-of select="width"/>,<xsl:value-of select="height"/>,<xsl:value-of select="size"/>,<xsl:value-of select="animated"/>,
+                                    new String[]{<xsl:for-each select="drawLayers">"<xsl:value-of select="."/>",</xsl:for-each>});
+                            </xsl:for-each>
                         </xsl:for-each>
                         <xsl:for-each select="../objects[name=$name and bakedTileMap='true']">
                         <xsl:value-of select="$gameLayer"/>.tileSurfaces = new int[]{
@@ -263,6 +290,23 @@ Created By: Travis Berthelot
                                 "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="abilityIcons"/></xsl:call-template>",
                                 <xsl:value-of select="abilityWidth"/>,<xsl:value-of select="abilityHeight"/>,<xsl:value-of select="abilityX"/>,<xsl:value-of select="abilityY"/>,
                                 <xsl:value-of select="abilitySize"/>,<xsl:value-of select="abilitySpacing"/>,<xsl:value-of select="abilityVertical"/>,<xsl:value-of select="abilityKeys"/>);
+                        </xsl:for-each>
+                        <xsl:if test="../objects[name=$name and type='PrimitiveDrawing::Drawer' and fillOpacity] and ../events//actions[type/value='PrimitiveDrawing::Line' and parameters[1]=$name]">
+                            if (<xsl:value-of select="$gameLayer"/>.primitiveDrawing instanceof GDPrimitiveDrawing) {
+                                ((GDPrimitiveDrawing)<xsl:value-of select="$gameLayer"/>.primitiveDrawing).fillOpacity = <xsl:value-of select="round(../objects[name=$name]/fillOpacity)"/>;
+                            }
+                        </xsl:if>
+                        <xsl:if test="../objects/behaviors[type='RectangleMovement::RectangleMovement']">
+                            <xsl:for-each select="../objects[name=$name and type='PrimitiveDrawing::Drawer' and not(behaviors) and fillColor/r and outlineColor/r]">
+                                <xsl:value-of select="$gameLayer"/>.initPathDrawing(<xsl:value-of select="absoluteCoordinates='true'"/>,
+                                    <xsl:value-of select="fillColor/r*65536 + fillColor/g*256 + fillColor/b"/>,
+                                    <xsl:value-of select="outlineColor/r*65536 + outlineColor/g*256 + outlineColor/b"/>,<xsl:value-of select="round(sum(outlineSize))"/>);
+                            </xsl:for-each>
+                        </xsl:if>
+                        <xsl:for-each select="../objects[name=$name]/behaviors[type='RectangleMovement::RectangleMovement' and Width and Height and HorizontalEdgeDuration and VerticalEdgeDuration]">
+                            <xsl:value-of select="$gameLayer"/>.initRectanglePath(<xsl:value-of select="Width"/>,<xsl:value-of select="Height"/>,
+                                <xsl:value-of select="HorizontalEdgeDuration"/>,<xsl:value-of select="VerticalEdgeDuration"/>,<xsl:value-of select="Clockwise='true'"/>,
+                                "<xsl:value-of select="InitialPosition"/>","<xsl:value-of select="Easing"/>");
                         </xsl:for-each>
                         <xsl:for-each select="../objects[name=$name and scoreAtlas]">
                         <xsl:value-of select="$gameLayer"/>.initScore("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="scoreAtlas"/></xsl:call-template>","<xsl:value-of select="scoreMetrics"/>",<xsl:value-of select="scoreWidth"/>,<xsl:value-of select="scoreHeight"/>,<xsl:value-of select="scoreColor"/>,<xsl:value-of select="initialScore"/>);

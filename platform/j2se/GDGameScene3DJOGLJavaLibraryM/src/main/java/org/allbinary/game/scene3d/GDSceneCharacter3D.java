@@ -81,7 +81,7 @@ final class GDSceneCharacter3D {
         body.y+=(this.forward*s+this.sideways*c)*dt;
         final boolean grounded=this.onFloor;
         for (final Piece box : this.scene.pieces) {
-            if (box==body || !box.pushable) { continue; }
+            if (box==body || !box.pushable || !box.physicsActive) { continue; }
             if (box.vx!=0 || box.vy!=0) {
                 this.advance(box,dt,true);
                 this.advance(box,dt,false);
@@ -112,7 +112,7 @@ final class GDSceneCharacter3D {
         this.onFloor=false;
         final double radius=Math.min(body.width,body.height)*0.5;
         for (final Piece box : this.scene.pieces) {
-            if (box==body || !box.collider || (body.layers&box.masks)==0 || (box.layers&body.masks)==0) { continue; }
+            if (box==body || !box.physicsActive || !box.collider || (body.layers&box.masks)==0 || (box.layers&body.masks)==0) { continue; }
             final double angle=Math.toRadians(box.angle);
             final double cosine=Math.cos(angle);
             final double sine=Math.sin(angle);
@@ -171,14 +171,22 @@ final class GDSceneCharacter3D {
     }
 
     void update(final double seconds) {
+        if (!this.actor.physicsActive) { this.reset(); return; }
         if (!this.platformer && this.scene.pointerLocked && this.scene.axis(true)==0 && this.scene.axis(false)==0) {
             this.actor.angle+=this.scene.deltaX*this.horizontal/(this.scene.height*16.0/9.0);
             this.actor.rotationY=Math.max(this.minimum,Math.min(this.maximum,
                     this.actor.rotationY+this.scene.deltaY*this.vertical/this.scene.height));
         }
-        final double forward=(this.scene.key(this.controls[0])?1:0)-(this.scene.key(this.controls[1])?1:0)-this.scene.axis(false);
-        final double side=(this.scene.key(this.controls[3])?1:0)-(this.scene.key(this.controls[2])?1:0)+this.scene.axis(true);
-        final boolean jump=this.scene.key(this.controls[4]) || this.scene.jumpingButton();
+        final boolean manual=this.controls.length==0;
+        final double forward=manual ? (this.actor.simulated.contains("Forward")?1:0)-(this.actor.simulated.contains("Backward")?1:0)
+                : (this.actor.keyboardMapped ? (this.scene.key(this.controls[0])?1:0)-(this.scene.key(this.controls[1])?1:0) : 0)
+                -(this.actor.joystickMapped ? this.scene.axis(false) : 0);
+        final double side=manual ? (this.actor.simulated.contains("Right")?1:0)-(this.actor.simulated.contains("Left")?1:0)
+                : (this.actor.keyboardMapped ? (this.scene.key(this.controls[3])?1:0)-(this.scene.key(this.controls[2])?1:0) : 0)
+                +(this.actor.joystickMapped ? this.scene.axis(true) : 0);
+        final boolean jump=manual ? this.actor.simulated.contains("Jump") : (this.actor.keyboardMapped && this.scene.key(this.controls[4]))
+                || (this.actor.joystickMapped && this.scene.jumpingButton());
+        this.actor.simulated.clear();
         if (jump && this.onFloor && !this.held) {
             final double sustainedDrop=this.gravity*this.sustain;
             this.verticalVelocity=Math.sqrt(sustainedDrop*sustainedDrop+2*this.gravity*this.jumpHeight)-sustainedDrop;
@@ -190,6 +198,10 @@ final class GDSceneCharacter3D {
         if (!jump) { this.remaining=0; }
         final double length=Math.max(1,Math.hypot(forward,side));
         final int steps=Math.max(1,(int)Math.ceil(seconds*120));
+        if (manual) {
+            for (int i=0;i<steps;i++) { this.advance(seconds/steps,forward/length,side/length); }
+            return;
+        }
         if (this.platformer) {
             final double force=Math.min(1,Math.hypot(forward,side));
             if (force>0) {
@@ -290,7 +302,7 @@ final class GDSceneCharacter3D {
         return cast(scene,type,new double[]{x,y,z},new double[]{dx/length,dy/length,dz/length},length);
     }
 
-    private static boolean cast(final GDJoglScene scene,final String type,final double[] origin,final double[] forward,final double limit) {
+    static boolean cast(final GDJoglScene scene,final String type,final double[] origin,final double[] forward,final double limit) {
         double best=limit;
         scene.selection.remove(type);
         for (final Piece piece : scene.pieces) {
@@ -301,8 +313,27 @@ final class GDSceneCharacter3D {
                 best=distance;
             }
         }
+        for (final String name : scene.grounds.keySet()) {
+            if (!scene.belongs(name,type)) { continue; }
+            final GDSceneTerrain surface=scene.grounds.get(name);
+            final double step=Math.max(0.25,best/128);
+            for (double d=0;d<=best;d+=step) {
+                if (origin[2]+forward[2]*d>surface.ground(origin[0]+forward[0]*d,origin[1]+forward[1]*d)) { continue; }
+                double low=Math.max(0,d-step);
+                double high=d;
+                for (int i=0;i<10;i++) {
+                    final double mid=(low+high)/2;
+                    if (origin[2]+forward[2]*mid>surface.ground(origin[0]+forward[0]*mid,origin[1]+forward[1]*mid)) { low=mid; }
+                    else { high=mid; }
+                }
+                best=high;
+                scene.selection.put(type,scene.bounds.get(name));
+                break;
+            }
+        }
         if (!scene.selection.containsKey(type)) { return false; }
         scene.selectRay(scene.selection.get(type));
+        scene.rayDistance=best;
         scene.rayX=origin[0]+forward[0]*best;
         scene.rayY=origin[1]+forward[1]*best;
         scene.rayZ=origin[2]+forward[2]*best;

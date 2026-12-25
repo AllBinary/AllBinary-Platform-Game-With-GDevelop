@@ -446,6 +446,12 @@ class GDInstructionOperands {
                             return this.variableText(object, GDInstructionOperands.path(arg));
                         }
                     }
+                    if (function.endsWith(".AnimationName")) {
+                        this.collect(function.substring(0,function.length()-".AnimationName".length()),this.other);
+                        if (this.other.isEmpty()) { return ""; }
+                        final GDObject object = this.sourceLayer(this.other).gdObject;
+                        return object.getAnimationFromIndex(object.animation);
+                    }
                     if (function.endsWith(".ObjectName")) {
                         this.collect(function.substring(0, function.length() - ".ObjectName".length()), this.other);
                         return this.other.isEmpty() ? "" : this.other.get(0).gdObject.name;
@@ -466,6 +472,12 @@ class GDInstructionOperands {
                         if (this.other.isEmpty()) { return ""; }
                         final GDObject animated = this.sourceLayer(this.other).gdObject;
                         return animated.getAnimationFromIndex(animated.animation);
+                    }
+                    if (function.endsWith(".AnimationName")) {
+                        this.collect(function.substring(0,function.length()-".AnimationName".length()),this.other);
+                        if (this.other.isEmpty()) { return ""; }
+                        final GDObject object = this.sourceLayer(this.other).gdObject;
+                        return object.getAnimationFromIndex(object.animation);
                     }
                     if (function.endsWith(".ObjectName")) {
                         if (!this.state.clickedObject.isEmpty()) { return this.state.clickedObject; }
@@ -495,6 +507,10 @@ class GDInstructionOperands {
             if (!this.other.isEmpty()) {
                 final GDObject data = this.sourceLayer(this.other).gdObject;
                 final String property = expression.substring(separator + 1);
+                final int arrayStart = property.indexOf('[');
+                if (arrayStart>0 && property.endsWith("]") && this.variables.has(data,property.substring(0,arrayStart))) {
+                    return this.variableText(data,property);
+                }
                 if (this.variables.has(data, property)) { return this.variableText(data, property); }
             }
         }
@@ -515,6 +531,7 @@ class GDInstructionOperands {
     }
 
     double numericVariable(final Object scope, final String path) throws Exception {
+        if (scope==this.scene && this.state.sliderNumbers.containsKey(path)) { return this.state.sliderNumbers.get(path); }
         if (!this.variables.has(scope, path)) { return 0; }
         final Object value = this.variables.get(scope, path);
         if (value instanceof Number) { return ((Number) value).doubleValue(); }
@@ -591,7 +608,7 @@ class GDInstructionOperands {
                 case "GlobalVariable": return this.numericVariable(this.game, GDInstructionOperands.path(arg));
                 case "GetArgumentAsNumber": return Double.parseDouble(this.arguments.getOrDefault(GDInstructionOperands.unquote(arg), 0).toString());
                 case "SceneWindowWidth": case "CameraWidth": return this.util.SceneWindowWidth();
-                case "SceneWindowHeight": case "CameraHeight": return this.util.SceneWindowHeight();
+                case "ScreenHeight": case "SceneWindowHeight": case "CameraHeight": return this.util.SceneWindowHeight();
                 case "MouseX": case "CursorX":
                     final double centerX = this.util.SceneWindowWidth()/2.0;
                     final String mouseLayerX = this.cameraLayer(arg);
@@ -666,6 +683,27 @@ class GDInstructionOperands {
                     return this.util.RandomWithStep((int)this.number(arg.substring(0, limitSeparator)),
                             (int)this.number(arg.substring(limitSeparator + 1, stepSeparator)),
                             (int)this.number(arg.substring(stepSeparator + 1)));
+                case "Noise::Seed": case "Noise::this.gdUtil.Seed":
+                    return this.state.noise.seed();
+                case "Noise::Noise2d": case "Noise::this.gdUtil.Noise2d": {
+                    final int noiseSecondComma = GDInstructionOperands.operator(arg,",");
+                    final int noiseFirstComma = GDInstructionOperands.operator(arg.substring(0,noiseSecondComma),",");
+                    final String generator = this.text(arg.substring(0,noiseFirstComma));
+                    final double frequency = this.state.noiseFrequencies.getOrDefault(generator,1.0);
+                    return this.state.noise.value(this.number(arg.substring(noiseFirstComma+1,noiseSecondComma))*frequency,
+                            this.number(arg.substring(noiseSecondComma+1))*frequency);
+                }
+                case "ExtendedMath::Map": case "ExtendedMath::this.gdUtil.Map": {
+                    final double[] numbers = new double[5];
+                    int end = arg.length();
+                    for (int index=4; index>=0; index--) {
+                        final int start = GDInstructionOperands.operator(arg.substring(0,end),",");
+                        numbers[index] = this.number(arg.substring(start+1,end));
+                        end = start;
+                    }
+                    if (numbers[2]==numbers[1]) { return numbers[3]; }
+                    return numbers[3]+(numbers[0]-numbers[1])*(numbers[4]-numbers[3])/(numbers[2]-numbers[1]);
+                }
                 case "RandomFloat": return this.util.RandomFloat(this.number(arg));
                 case "RandomFloatInRange":
                     final int floatComma = GDInstructionOperands.operator(arg, ",");
@@ -767,6 +805,11 @@ class GDInstructionOperands {
                         if (method.endsWith("::JointReactionForce") || method.endsWith("::this.gdUtil.JointReactionForce")) {
                             return this.state.physics().reactionForce((int)this.number(arg));
                         }
+                        if (method.startsWith("RectangleMovement::")) {
+                            return layer.rectanglePath.value(method.substring(method.lastIndexOf(':')+1).replace("this.gdUtil.",""));
+                        }
+                        if (method.startsWith("SpeedPathMovement::") && method.endsWith("MovementAngle")) { return this.state.curves.angle(layer); }
+                        if (method.startsWith("SpeedPathMovement::") && method.endsWith("Speed")) { return this.state.curves.speed(layer); }
                         if (method.contains("::") && !method.startsWith("DraggableSliderControl::")
                                 && !method.startsWith("Physics2::this.gdUtil.LinearVelocity")) {
                             return this.behaviorValue(layer, function, arg);
@@ -819,6 +862,9 @@ class GDInstructionOperands {
                         if ("PointX".equals(method) || "PointY".equals(method)) {
                             final boolean horizontal = "PointX".equals(method);
                             final String point = GDInstructionOperands.path(GDInstructionOperands.unquote(arg));
+                            if (this.state.hasOffsetOrigin(layer.gdObject,point)) {
+                                return this.state.spriteWorldPoint(layer.gdObject,point,horizontal);
+                            }
                             final int coordinate = this.state.pointOffset(layer, point, horizontal ? 0 : 1,
                                     horizontal ? this.pointOffsetX : this.pointOffsetY);
                             final float scale = horizontal ? layer.gdObject.scaleX : layer.gdObject.scaleY;

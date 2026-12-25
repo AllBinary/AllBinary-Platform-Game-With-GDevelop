@@ -5,10 +5,40 @@ import javax.microedition.lcdui.Image;
 import org.allbinary.game.layer.GDCameraProjection;
 import org.allbinary.game.layout.GDUtil;
 import org.eclipse.swt.graphics.Transform;
+import org.eclipse.swt.graphics.ImageData;
+import org.microemu.device.swt.SwtMutableImage;
 import org.eclipse.swt.widgets.Display;
 import org.microemu.device.swt.SwtDisplayGraphics;
 
 public final class GDSwtCameraProjection extends GDCameraProjection {
+    @Override
+    public boolean readFrame(final Graphics graphics, final int[] pixels, final int width, final int height) {
+        if (!(graphics instanceof SwtDisplayGraphics)) { return false; }
+        final SwtDisplayGraphics display = (SwtDisplayGraphics)graphics;
+        if (!(display.getImage() instanceof SwtMutableImage)) { return false; }
+        final SwtMutableImage image = (SwtMutableImage)display.getImage();
+        if (image.getWidth()<width || image.getHeight()<height) { return false; }
+        // javax.microedition.lcdui.Image and org.eclipse.swt.graphics.Image share the simple name Image.
+        final ImageData data = ((org.eclipse.swt.graphics.Image)image.getImage()).getImageData();
+        if (!data.palette.isDirect) { return false; }
+        for (int y=0; y<height; y++) {
+            data.getPixels(0,y,width,pixels,y*width);
+        }
+        final int red = data.palette.redMask;
+        final int green = data.palette.greenMask;
+        final int blue = data.palette.blueMask;
+        if (red!=0xff0000 || green!=0xff00 || blue!=0xff) {
+            final int r = Integer.numberOfTrailingZeros(red);
+            final int g = Integer.numberOfTrailingZeros(green);
+            final int b = Integer.numberOfTrailingZeros(blue);
+            for (int i=0; i<width*height; i++) {
+                final int pixel = pixels[i];
+                pixels[i] = (((pixel&red)>>>r)<<16) | (((pixel&green)>>>g)<<8) | ((pixel&blue)>>>b);
+            }
+        }
+        return true;
+    }
+
     @Override
     public boolean supportsSliderRotation() {
         return true;

@@ -8,7 +8,6 @@ import org.allbinary.game.scene3d.GDJoglScene.Piece;
 /** Static opaque boxes and linear light attenuation for Scene3D layer lights. */
 final class GDLighting3D {
     private static final int MAX_LIGHTS=8;
-    private static final int MAX_SHAPES=64;
     private static final String VERTEX =
             "#version 120\n" +
             "uniform mat4 world; varying vec3 point, normal; varying vec4 tint;\n" +
@@ -19,7 +18,7 @@ final class GDLighting3D {
             "}\n";
     private static final String FRAGMENT =
             "#version 120\n" +
-            "uniform vec4 light[8], power[8], cone[8], params[8], lo["+GDLighting3D.MAX_SHAPES+"], hi["+GDLighting3D.MAX_SHAPES+"];\n" +
+            "uniform vec4 light[8], power[8], cone[8], params[8], lo[SHAPE_COUNT], hi[SHAPE_COUNT];\n" +
             "uniform vec2 fogDistances; uniform vec3 fogColor; uniform float density;\n" +
             "uniform int lights, shapes, textured; uniform vec3 ambient; uniform sampler2D surface;\n" +
             "varying vec3 point, normal; varying vec4 tint;\n" +
@@ -62,8 +61,6 @@ final class GDLighting3D {
     private final float[] colors=new float[GDLighting3D.MAX_LIGHTS*4];
     private final float[] cones=new float[GDLighting3D.MAX_LIGHTS*4];
     private final float[] parameters=new float[GDLighting3D.MAX_LIGHTS*4];
-    private final float[] low=new float[GDLighting3D.MAX_SHAPES*4];
-    private final float[] high=new float[GDLighting3D.MAX_SHAPES*4];
     private int count;
     private int program;
 
@@ -109,9 +106,20 @@ final class GDLighting3D {
     }
 
     void initialize(final GL2 gl,final ArrayList<Piece> pieces,final double ambient) {
+        boolean shadows=false;
+        for (int i=0;i<this.count;i++) { shadows|=this.parameters[i*4+2]>0.5f; }
+        final ArrayList<Piece> occluders=new ArrayList<>();
+        if (shadows) {
+            for (final Piece piece : pieces) {
+                if (piece.visible && piece.casts && !piece.model) { occluders.add(piece); }
+            }
+        }
+        final int capacity=Math.max(1,occluders.size());
+        final float[] low=new float[capacity*4];
+        final float[] high=new float[capacity*4];
         this.program=gl.glCreateProgram();
         final int vs=GDLighting3D.shader(gl,GL2ES2.GL_VERTEX_SHADER,GDLighting3D.VERTEX);
-        final int fs=GDLighting3D.shader(gl,GL2ES2.GL_FRAGMENT_SHADER,GDLighting3D.FRAGMENT);
+        final int fs=GDLighting3D.shader(gl,GL2ES2.GL_FRAGMENT_SHADER,GDLighting3D.FRAGMENT.replace("SHAPE_COUNT",String.valueOf(capacity)));
         gl.glAttachShader(this.program,vs);
         gl.glAttachShader(this.program,fs);
         gl.glLinkProgram(this.program);
@@ -122,24 +130,20 @@ final class GDLighting3D {
         if (linked[0]==0) { throw new IllegalStateException("Light program did not link"); }
         gl.glUseProgram(this.program);
         int n=0;
-        boolean shadows=false;
-        for (int i=0;i<this.count;i++) { shadows|=this.parameters[i*4+2]>0.5f; }
-        for (final Piece p : pieces) {
-            if (!shadows || !p.visible || !p.casts || p.model) { continue; }
-            if (n>=GDLighting3D.MAX_SHAPES) { throw new IllegalArgumentException("Too many native occluders"); }
+        for (final Piece p : occluders) {
             final int k=n++*4;
-            this.low[k]=(float)p.x;
-            this.low[k+1]=(float)(-p.y-p.height);
-            this.low[k+2]=(float)p.z;
-            this.high[k]=(float)(p.x+p.width);
-            this.high[k+1]=(float)-p.y;
-            this.high[k+2]=(float)(p.z+p.depth);
+            low[k]=(float)p.x;
+            low[k+1]=(float)(-p.y-p.height);
+            low[k+2]=(float)p.z;
+            high[k]=(float)(p.x+p.width);
+            high[k+1]=(float)-p.y;
+            high[k+2]=(float)(p.z+p.depth);
         }
         gl.glUniform3f(gl.glGetUniformLocation(this.program,"ambient"),(float)ambient,(float)ambient,(float)ambient);
         gl.glUniform1i(gl.glGetUniformLocation(this.program,"lights"),this.count);
         gl.glUniform1i(gl.glGetUniformLocation(this.program,"shapes"),n);
-        gl.glUniform4fv(gl.glGetUniformLocation(this.program,"lo"),n,this.low,0);
-        gl.glUniform4fv(gl.glGetUniformLocation(this.program,"hi"),n,this.high,0);
+        gl.glUniform4fv(gl.glGetUniformLocation(this.program,"lo"),n,low,0);
+        gl.glUniform4fv(gl.glGetUniformLocation(this.program,"hi"),n,high,0);
         gl.glUniform4fv(gl.glGetUniformLocation(this.program,"light"),this.count,this.positions,0);
         gl.glUniform4fv(gl.glGetUniformLocation(this.program,"power"),this.count,this.colors,0);
         gl.glUniform4fv(gl.glGetUniformLocation(this.program,"cone"),this.count,this.cones,0);

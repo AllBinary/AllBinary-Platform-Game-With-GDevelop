@@ -370,6 +370,25 @@ Created By: Travis Berthelot
                         </xsl:call-template>
                     </xsl:if>
                     );
+                    <xsl:if test="type='Sprite' and count(animations/directions/sprites)=count(animations) and animations/directions/sprites[points and hasCustomCollisionMask='true' and (originPoint/x!=0 or originPoint/y!=0)] and ancestor::layouts[1]//actions[type/value='Create' and contains(parameters[3],concat(current()/name,'.PointX('))]">
+                        this.animationParts = new double[][][] {
+                            <xsl:for-each select="animations">
+                            {
+                                <xsl:for-each select="directions/sprites[hasCustomCollisionMask='true']/customCollisionMask[count(array) &gt;= 3]">
+                                    {<xsl:for-each select="array"><xsl:value-of select="x - ../../originPoint/x"/>,<xsl:value-of select="y - ../../originPoint/y"/>,</xsl:for-each>},
+                                </xsl:for-each>
+                            },
+                            </xsl:for-each>
+                        };
+                    </xsl:if>
+                    <xsl:if test="type='Sprite' and ancestor::layouts[1]//whileConditions[type/value='CollisionNP' and parameters[2]=ancestor::layouts[1]/objectsGroups/name]">
+                        this.boxOriginX = <xsl:value-of select="sum(animations[1]/directions[1]/sprites[1]/originPoint/x)"/>;
+                        this.boxOriginY = <xsl:value-of select="sum(animations[1]/directions[1]/sprites[1]/originPoint/y)"/>;
+                    </xsl:if>
+                    <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and name=ancestor::layouts[1]//actions[type/value='Create' and contains(parameters[3],'.PointX(')]/parameters[2]">
+                        this.boxOriginX = <xsl:value-of select="sum(animations/directions/sprites/originPoint/x)"/>;
+                        this.boxOriginY = <xsl:value-of select="sum(animations/directions/sprites/originPoint/y)"/>;
+                    </xsl:if>
                     <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1">
                         <xsl:for-each select="animations/directions/sprites[hasCustomCollisionMask='true' and count(customCollisionMask) &gt; 1 and originPoint/x=centerPoint/x and originPoint/y=centerPoint/y]">
                             this.centeredParts = new double[][] {
@@ -511,6 +530,8 @@ Created By: Travis Berthelot
                     </xsl:if>
                     public String getAnimationFromIndex(final int index) {
                         <xsl:variable name="hasAnimationWithName" >
+                            <!-- Unnamed frames have distinct entries too. Numeric animation selection needs their references. -->
+                            <xsl:if test="count(animations) &gt; 1">found</xsl:if>
                             <xsl:for-each select="animations" >
                                 <xsl:if test="string-length(name) > 0" >found</xsl:if>
                             </xsl:for-each>
@@ -697,6 +718,17 @@ Created By: Travis Berthelot
 
                     private final StringUtil stringUtil = StringUtil.getInstance();
                     private final TsUtil tsUtil = TsUtil.getInstance();
+
+                    <xsl:if test="variables">
+                        <xsl:call-template name="variablesForGDObject">
+                            <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        </xsl:call-template>
+                        @Override
+                        public void reset() {
+                            <xsl:call-template name="variablesResetForGDObject"/>
+                            this.initialVariables.reset();
+                        }
+                    </xsl:if>
 
                     //public final StringMaker stringMaker = new StringMaker();
 

@@ -104,7 +104,27 @@ public class GDGameMIDlet extends
    {
        super(clientInformationFactory, LicenseLoadingTypeFactory.getIntance().OTHER, new LicensedDemoSetupFactory(), new LicenseCheckRunnableFactory());
        <xsl:if test="properties/gdSourceResolution='true' and number(properties/windowWidth) &gt; 0 and number(properties/windowHeight) &gt; 0">
-       DisplayInfoSingleton.getInstance().setScaleLargestTo(Math.max(<xsl:value-of select="floor(properties/windowWidth)"/>, <xsl:value-of select="floor(properties/windowHeight)"/>));
+       <xsl:variable name="startupResolution" select="layouts[1]/events[not(disabled='true') and count(conditions)=1 and conditions[(type/value='SceneJustBegins' or type/value='DepartScene') and not(type/inverted='true')]]/actions[type/value='SetGameResolutionSize' and not(disabled='true')]"/>
+       <xsl:variable name="initialWidth" select="floor(properties/windowWidth)"/>
+       <xsl:variable name="initialHeight" select="floor(properties/windowHeight)"/>
+       DisplayInfoSingleton.getInstance().setScaleLargestTo(Math.max(<xsl:value-of select="$initialWidth"/>, <xsl:value-of select="$initialHeight"/>));
+       <!-- The framebuffer cap is established before startup events run. A
+            constant resolution request may be larger than the editor canvas. -->
+       <xsl:for-each select="$startupResolution[last()]">
+           <xsl:variable name="width" select="normalize-space(parameters[2])"/>
+           <xsl:variable name="height" select="normalize-space(parameters[3])"/>
+           <xsl:variable name="w"><xsl:choose>
+               <xsl:when test="contains($width,'*')"><xsl:value-of select="number(substring-before($width,'*')) * number(substring-after($width,'*'))"/></xsl:when>
+               <xsl:otherwise><xsl:value-of select="number($width)"/></xsl:otherwise>
+           </xsl:choose></xsl:variable>
+           <xsl:variable name="h"><xsl:choose>
+               <xsl:when test="contains($height,'*')"><xsl:value-of select="number(substring-before($height,'*')) * number(substring-after($height,'*'))"/></xsl:when>
+               <xsl:otherwise><xsl:value-of select="number($height)"/></xsl:otherwise>
+           </xsl:choose></xsl:variable>
+           <xsl:if test="number($w) &gt; 0 and number($h) &gt; 0 and (number($w) &gt; $initialWidth or number($h) &gt; $initialHeight)">
+       DisplayInfoSingleton.getInstance().setScaleLargestTo(Math.max(Math.max(<xsl:value-of select="$initialWidth"/>, <xsl:value-of select="$initialHeight"/>), Math.max(<xsl:value-of select="floor($w)"/>, <xsl:value-of select="floor($h)"/>)));
+           </xsl:if>
+       </xsl:for-each>
        </xsl:if>
        //this.setSaveGameForm(SaveGameForm.getInstance(this, "Save Game"));
        

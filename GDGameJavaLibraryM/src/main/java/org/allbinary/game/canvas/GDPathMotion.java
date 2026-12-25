@@ -37,6 +37,7 @@ public final class GDPathMotion {
         double y;
         double speed;
         double angle;
+        double heading;
         int targetX;
         int targetY;
         int next;
@@ -49,6 +50,11 @@ public final class GDPathMotion {
             this.targetX = x;
             this.targetY = y;
         }
+    }
+
+    public boolean movingAround(final GDGameLayer layer, final double angle, final double tolerance) {
+        final Route route = this.routes.get(layer);
+        return route!=null && route.speed>0 && Math.abs(Math.IEEEremainder(route.heading-angle,360))<=tolerance;
     }
 
     public double speed(final GDGameLayer layer) {
@@ -117,11 +123,12 @@ public final class GDPathMotion {
             route.y = previous.y;
             route.speed = previous.speed;
             route.angle = previous.angle;
+            route.heading = previous.heading;
         }
         this.routes.put(layer,route);
         final int[] grid = this.grids.get(layer);
         if (grid != null) {
-            this.plan(route,layer.gdObject,grid[0],grid[1],grid[2]!=0,grid[3],grid[4],grid[5]);
+            this.plan(route,layer,grid[0],grid[1],grid[2]!=0,grid[3],grid[4],grid[5]);
             // GDevelop reports a failed search but keeps following the last valid path.
             if (route.points.isEmpty() && previous != null && previous.next < previous.points.size()
                     && Math.round(previous.x) == layer.gdObject.X() && Math.round(previous.y) == layer.gdObject.Y()) {
@@ -129,6 +136,14 @@ public final class GDPathMotion {
                 this.routes.put(layer,previous);
             }
         }
+    }
+
+    // Costs are either blocked (-1) or at least one. Zero means this cell has not been sampled.
+    private double cellCost(final double[] costs, final int index, final int x, final int y, final int borderX, final int borderY) throws Exception {
+        if (costs[index] == 0) {
+            costs[index] = this.cost(x,y,borderX,borderY);
+        }
+        return costs[index];
     }
 
     private double cost(final int x, final int y, final int borderX, final int borderY) throws Exception {
@@ -147,15 +162,17 @@ public final class GDPathMotion {
         return rate;
     }
 
-    private void plan(final Route route, final GDObject obj, final int width, final int height, final boolean diagonal,
+    private void plan(final Route route, final GDGameLayer layer, final int width, final int height, final boolean diagonal,
             final int border, final int offsetX, final int offsetY) throws Exception {
         route.pending = false;
-        final int halfWidth = obj.width/2;
-        final int halfHeight = obj.height/2;
+        final GDObject obj = layer.gdObject;
+        // A sprite anchored at its feet follows the path at its origin.
+        final int halfWidth = layer.hasPathOrigin() ? 0 : obj.width/2;
+        final int halfHeight = layer.hasPathOrigin() ? 0 : obj.height/2;
         final int borderX = halfWidth+border;
         final int borderY = halfHeight+border;
-        final int sx = Math.floorDiv(obj.CenterX()-offsetX,width);
-        final int sy = Math.floorDiv(obj.CenterY()-offsetY,height);
+        final int sx = Math.floorDiv(obj.X()+halfWidth-offsetX,width);
+        final int sy = Math.floorDiv(obj.Y()+halfHeight-offsetY,height);
         final int tx = Math.floorDiv(route.targetX+halfWidth-offsetX,width);
         final int ty = Math.floorDiv(route.targetY+halfHeight-offsetY,height);
         if ((sx != tx || sy != ty) && this.cost(offsetX+tx*width+width/2,offsetY+ty*height+height/2,borderX,borderY) < 0) {
@@ -170,6 +187,7 @@ public final class GDPathMotion {
         final int start = (sy-top)*cols + sx-left;
         final int end = (ty-top)*cols + tx-left;
         final double[] distances = new double[size];
+        final double[] costs = new double[size];
         final int[] parent = new int[size];
         final boolean[] visited = new boolean[size];
         final PriorityQueue<Node> queue = new PriorityQueue<>();
@@ -188,8 +206,8 @@ public final class GDPathMotion {
                     if (visited[next]) { continue; }
                     final int px = offsetX+(x+dx+left)*width+width/2;
                     final int py = offsetY+(y+dy+top)*height+height/2;
-                    final double cost = this.cost(px,py,borderX,borderY);
-                    if (cost<0 || (dx*dy!=0 && (this.cost(px-dx*width,py,borderX,borderY)<0 || this.cost(px,py-dy*height,borderX,borderY)<0))) { continue; }
+                    final double cost = this.cellCost(costs,next,px,py,borderX,borderY);
+                    if (cost<0 || (dx*dy!=0 && (this.cellCost(costs,next-dx,px-dx*width,py,borderX,borderY)<0 || this.cellCost(costs,next-dy*cols,px,py-dy*height,borderX,borderY)<0))) { continue; }
                     final double d = distances[id]+Math.hypot(dx*width,dy*height)*cost;
                     if (distances[next]!=0 && distances[next]<=d) { continue; }
                     distances[next] = d;
@@ -218,7 +236,7 @@ public final class GDPathMotion {
         }
         if (route == null || milliseconds<=0) { return; }
         final GDObject obj = layer.gdObject;
-        if (route.pending) { this.plan(route,obj,Math.max(1,cellWidth),Math.max(1,cellHeight),diagonal,border,offsetX,offsetY); }
+        if (route.pending) { this.plan(route,layer,Math.max(1,cellWidth),Math.max(1,cellHeight),diagonal,border,offsetX,offsetY); }
         final double seconds = milliseconds*0.001;
         final double limitSpeed = this.speedLimits.getOrDefault(layer,speed);
         route.speed = acceleration>0 ? Math.min(limitSpeed,route.speed+acceleration*seconds) : limitSpeed;
@@ -228,8 +246,9 @@ public final class GDPathMotion {
             final double dx = point[0]-route.x;
             final double dy = point[1]-route.y;
             final double distance = Math.hypot(dx,dy);
+            if (distance>0) { route.heading = Math.toDegrees(Math.atan2(dy,dx)); }
             if (rotate && distance>0) {
-                final double turn = Math.IEEEremainder(Math.toDegrees(Math.atan2(dy,dx))+offset-route.angle,360);
+                final double turn = Math.IEEEremainder(route.heading+offset-route.angle,360);
                 final double limit = rotationSpeed*seconds;
                 route.angle += Math.max(-limit,Math.min(turn,limit));
                 obj.setAngle((short)Math.round(route.angle),layer);

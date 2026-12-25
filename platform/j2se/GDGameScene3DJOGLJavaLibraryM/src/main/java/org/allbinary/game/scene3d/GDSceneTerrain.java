@@ -27,10 +27,17 @@ final class GDSceneTerrain {
     private final boolean[] holes;
     private final boolean[] active=new boolean[4];
     private final byte[] weights;
+    private final byte[] pigment;
+    private final float[][] tints=new float[4][];
+    private final boolean wetShore;
+    private final double shoreZ;
+    private final double shoreFade;
     private final FloatBuffer coordinates;
     private final IntBuffer triangles;
     void collect(final HashSet<String> assets) {
-        for (int i=0;i<4;i++) { if (this.active[i]) { assets.add(this.textures[i]); } }
+        for (final String texture : this.textures) {
+            if (!texture.isEmpty()) { assets.add(texture); }
+        }
     }
 
     private static double sample(final int x,final int y,final int seed) {
@@ -54,11 +61,7 @@ final class GDSceneTerrain {
                 interpolate(sample(i,j+1,seed),sample(i+1,j+1,seed),tx),ty);
     }
 
-    private static double relief(final String type,final double x,final double y,final int seed) {
-        if (type.equals("Flat")) { return 0; }
-        final boolean hills="Hills".equals(type);
-        if (!hills && !"Mountains".equals(type)) { throw new IllegalArgumentException("Unsupported relief "+type); }
-        double frequency=hills?3:2.5;
+    private static double fractal(final double x,final double y,final int seed,double frequency) {
         double amplitude=0.5;
         double sum=0;
         for (int i=0;i<5;i++) {
@@ -66,7 +69,24 @@ final class GDSceneTerrain {
             amplitude/=2;
             frequency*=2;
         }
-        final double value=sum/0.96875;
+        return sum/0.96875;
+    }
+
+    private static double smooth(final double a,final double b,final double value) {
+        final double t=Math.max(0,Math.min(1,(value-a)/(b-a)));
+        return t*t*(3-2*t);
+    }
+
+    private static double relief(final String type,final double x,final double y,final int seed) {
+        if (type.equals("Flat")) { return 0; }
+        if (type.equals("Island")) {
+            final double coast=0.2*(fractal(x,y,seed+7,4)-0.5);
+            final double land=smooth(0.95,0.55,2*Math.hypot(x-0.5,y-0.5)+coast);
+            return land*(0.12+0.6*Math.pow(fractal(x,y,seed,3),1.5));
+        }
+        final boolean hills="Hills".equals(type);
+        if (!hills && !"Mountains".equals(type)) { throw new IllegalArgumentException("Unsupported relief "+type); }
+        final double value=fractal(x,y,seed,hills?3:2.5);
         return hills?0.05+0.5*value*value:0.9*Math.pow(1-Math.abs(2*value-1),2.5);
     }
 
@@ -80,17 +100,19 @@ final class GDSceneTerrain {
         throw new IOException("Invalid terrain data");
     }
 
-    private int[] residuals(final String resource,final byte[] splat) throws IOException {
+    private int[] residuals(final String resource,final byte[] splat,final byte[] pigment) throws IOException {
         final int[] result=new int[this.heights.length];
         if (resource.isEmpty()) { return result; }
         try (final DataInputStream stream=new DataInputStream(new ByteArrayInputStream(GDGlbMesh.bytes(resource)))) {
             this.readGrid(stream,result);
             final int[] weights=new int[result.length];
-            for (int layer=0;layer<4;layer++) {
+            for (int layer=0;layer<8;layer++) {
+                if (layer==4 && stream.available()==0) { break; }
                 this.readGrid(stream,weights);
+                final byte[] channel=layer<4 ? splat : pigment;
                 for (int i=0;i<weights.length;i++) {
-                    final int offset=4*i+layer;
-                    splat[offset]=(byte)Math.max(0,Math.min(255,(splat[offset]&255)+weights[i]));
+                    final int offset=4*i+layer%4;
+                    channel[offset]=(byte)Math.max(0,Math.min(255,(channel[offset]&255)+weights[i]));
                 }
             }
         }
@@ -120,7 +142,8 @@ final class GDSceneTerrain {
 
     GDSceneTerrain(final String image,final String data,final String type,final int seed,final int resolution,
             final double x,final double y,final double z,final double width,final double height,final double depth,final double repeat,
-            final String edits,final String[] layers,final String[] layerColors) throws Exception {
+            final String edits,final String[] layers,final String[] layerColors,final boolean wetShore,
+            final double shoreZ,final double shoreFade) throws Exception {
         if (width<=0 || height<=0 || repeat<=0 || resolution<1 || resolution>1024) { throw new IOException("Invalid terrain dimensions"); }
         this.textures[0]=image;
         System.arraycopy(layers,0,this.textures,1,3);
@@ -134,7 +157,9 @@ final class GDSceneTerrain {
         this.heights=new float[total];
         this.vertices=ByteBuffer.allocateDirect(12*total).order(ByteOrder.nativeOrder()).asFloatBuffer();
         this.holes=new boolean[total];
-        final float[][] tints=new float[4][];
+        this.wetShore=wetShore;
+        this.shoreZ=shoreZ;
+        this.shoreFade=Math.max(0.00001,shoreFade);
         this.coordinates=ByteBuffer.allocateDirect(8*total).order(ByteOrder.nativeOrder()).asFloatBuffer();
         this.triangles=ByteBuffer.allocateDirect(24*resolution*resolution).order(ByteOrder.nativeOrder()).asIntBuffer();
         for (int row=0;row<=resolution;row++) {
@@ -143,15 +168,23 @@ final class GDSceneTerrain {
             }
         }
         final GDSceneTerrainBrush brushes=new GDSceneTerrainBrush(resolution,this.heights);
+        if (type.equals("Island")) {
+            for (int i=0;i<total;i++) {
+                final int sand=(int)Math.round(255*smooth(0.16,0.1,this.heights[i]));
+                brushes.splat[4*i]=(byte)(255-sand);
+                brushes.splat[4*i+3]=(byte)sand;
+            }
+        }
         brushes.apply(edits);
-        final int[] changes=this.residuals(data,brushes.splat);
+        this.pigment=brushes.colors;
+        final int[] changes=this.residuals(data,brushes.splat,this.pigment);
         this.weights=brushes.splat;
         for (int layer=0;layer<4;layer++) {
             for (int i=layer;i<brushes.splat.length;i+=4) {
                 if (brushes.splat[i]!=0) { this.active[layer]=true; break; }
             }
+            this.tints[layer]=GDLighting3D.color(layerColors[layer]);
             if (this.active[layer]) {
-                tints[layer]=GDLighting3D.color(layerColors[layer]);
                 this.colors[layer]=ByteBuffer.allocateDirect(16*total).order(ByteOrder.nativeOrder()).asFloatBuffer();
             }
         }
@@ -178,20 +211,7 @@ final class GDSceneTerrain {
                 }
             }
         }
-        for (int i=0;i<total;i++) {
-            final double dx=i%this.stride==0?0:(this.heights[i]-this.heights[i-1])*resolution/width;
-            final double dy=i<this.stride?0:(this.heights[i]-this.heights[i-this.stride])*resolution/height;
-            final float brightness=(float)(0.5+0.5*Math.max(0,(1-dx*0.5-dy*0.5)/Math.sqrt(1+dx*dx+dy*dy)));
-            int sum=0;
-            for (int layer=0;layer<4;layer++) {
-                final int amount=brushes.splat[i*4+layer]&255;
-                sum+=amount;
-                if (this.active[layer]) {
-                    for (int c=0;c<3;c++) { this.colors[layer].put(brightness*tints[layer][c]); }
-                    this.colors[layer].put(sum==0 ? 0 : amount/(float)sum);
-                }
-            }
-        }
+        for (int i=0;i<total;i++) { this.shade(i); }
         this.vertices.rewind();
         for (int layer=0;layer<4;layer++) {
             if (this.active[layer]) { this.colors[layer].rewind(); }
@@ -199,6 +219,62 @@ final class GDSceneTerrain {
         this.coordinates.rewind();
         this.triangles.rewind();
         System.out.println("Terrain resolution="+resolution+" min="+lowest+" max="+highest+" triangles="+this.triangles.capacity()/3);
+    }
+
+    private void shade(final int i) {
+        final double dx=i%this.stride==0?0:(this.heights[i]-this.heights[i-1])*this.resolution/this.width;
+        final double dy=i<this.stride?0:(this.heights[i]-this.heights[i-this.stride])*this.resolution/this.height;
+        final double shore=this.wetShore ? Math.max(0,Math.min(1,(this.shoreZ+this.shoreFade-this.heights[i])/this.shoreFade)) : 0;
+        final double wet=Math.max(shore*shore*(3-2*shore),(this.pigment[4*i+3]&255)/255.0);
+        final float brightness=(float)((1-0.4*wet)*(0.5+0.5*Math.max(0,(1-dx*0.5-dy*0.5)/Math.sqrt(1+dx*dx+dy*dy))));
+        int sum=0;
+        for (int layer=0;layer<4;layer++) {
+            final int amount=this.weights[i*4+layer]&255;
+            sum+=amount;
+            if (this.active[layer]) {
+                for (int c=0;c<3;c++) {
+                    this.colors[layer].put(4*i+c,brightness*this.tints[layer][c]*(this.pigment[4*i+c]&255)/255f);
+                }
+                this.colors[layer].put(4*i+3,sum==0 ? 0 : amount/(float)sum);
+            }
+        }
+    }
+
+    void edit(final boolean flatten,final double ax,final double ay,final double bx,final double by,
+            final double radius,final double value) {
+        if (radius<=0) { return; }
+        final int layer=Math.max(0,Math.min(3,(int)value-1));
+        if (!flatten && !this.active[layer]) {
+            this.colors[layer]=ByteBuffer.allocateDirect(16*this.heights.length).order(ByteOrder.nativeOrder()).asFloatBuffer();
+            this.active[layer]=true;
+        }
+        final double dx=bx-ax;
+        final double dy=by-ay;
+        final double squared=dx*dx+dy*dy;
+        final int x0=Math.max(0,(int)Math.floor((Math.min(ax,bx)-radius-this.left)*this.resolution/this.width));
+        final int x1=Math.min(this.resolution,(int)Math.ceil((Math.max(ax,bx)+radius-this.left)*this.resolution/this.width));
+        final int y0=Math.max(0,(int)Math.floor((Math.min(ay,by)-radius-this.top)*this.resolution/this.height));
+        final int y1=Math.min(this.resolution,(int)Math.ceil((Math.max(ay,by)+radius-this.top)*this.resolution/this.height));
+        int samples=0;
+        for (int y=y0;y<=y1;y++) {
+            final double v=this.top+y*this.height/this.resolution-ay;
+            for (int x=x0;x<=x1;x++) {
+                final double u=this.left+x*this.width/this.resolution-ax;
+                final double t=squared==0 ? 0 : Math.max(0,Math.min(1,(dx*u+dy*v)/squared));
+                final double fade=1-((u-t*dx)*(u-t*dx)+(v-t*dy)*(v-t*dy))/(radius*radius);
+                if (fade<=0) { continue; }
+                final int index=y*this.stride+x;
+                if (flatten) {
+                    this.heights[index]+=(value-this.heights[index])*fade*fade;
+                    this.vertices.put(3*index+2,this.heights[index]);
+                } else {
+                    for (int c=0;c<4;c++) { GDSceneTerrainBrush.mix(this.weights,4*index+c,c==layer ? 255 : 0,fade*fade); }
+                }
+                this.shade(index);
+                samples++;
+            }
+        }
+        System.out.println("Terrain edit "+(flatten ? "flatten" : "paint layer "+(layer+1))+" samples="+samples);
     }
 
     double weight(final double x,final double y,final int layer) {
@@ -240,10 +316,15 @@ final class GDSceneTerrain {
         gl.glTexCoordPointer(2,GL.GL_FLOAT,0,this.coordinates);
         for (int layer=0;layer<4;layer++) {
             if (!this.active[layer]) { continue; }
-            gl.glBindTexture(GL.GL_TEXTURE_2D,ids.get(this.textures[layer]));
+            if (this.textures[layer].isEmpty()) { gl.glDisable(GL.GL_TEXTURE_2D); }
+            else {
+                gl.glEnable(GL.GL_TEXTURE_2D);
+                gl.glBindTexture(GL.GL_TEXTURE_2D,ids.get(this.textures[layer]));
+            }
             gl.glColorPointer(4,GL.GL_FLOAT,0,this.colors[layer]);
             gl.glDrawElements(GL.GL_TRIANGLES,this.triangles.capacity(),GL.GL_UNSIGNED_INT,this.triangles);
         }
+        gl.glEnable(GL.GL_TEXTURE_2D);
         gl.glDisableClientState(GL2.GL_TEXTURE_COORD_ARRAY);
         gl.glDisableClientState(GL2.GL_COLOR_ARRAY);
         gl.glDisableClientState(GL2.GL_VERTEX_ARRAY);

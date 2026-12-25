@@ -262,6 +262,10 @@ public class GDObject
         return this.yP;
     }
 
+    public int AngleToObject(final GDObject other) {
+        return this.AngleToPosition(other.CenterX(),other.CenterY());
+    }
+
     public int AngleToPosition(final int x, final int y) {
         return (int) Math.round(Math.toDegrees(Math.atan2(y - this.CenterY(), x - this.CenterX())));
     }
@@ -280,15 +284,24 @@ public class GDObject
 
     private static final double[][] NO_PARTS = new double[0][];
     public double[][] centeredParts = GDObject.NO_PARTS;
+    private static final double[][][] NO_ANIMATION_PARTS = new double[0][][];
+    public double[][][] animationParts = GDObject.NO_ANIMATION_PARTS;
+    public boolean orbitSurface;
+    public double boxOriginX;
+    public double boxOriginY;
+
+    public double[][] collisionParts() {
+        return this.animation >= 0 && this.animation < this.animationParts.length ? this.animationParts[this.animation] : this.centeredParts;
+    }
 
     // Test each convex part against the box axes and every edge normal in unscaled sprite space.
     public boolean intersectsCenteredParts(final GDObject box) {
         if (this.scaleX==0 || this.scaleY==0) { return false; }
-        final double cx = (box.X()+box.width*0.5-this.X())/this.scaleX;
-        final double cy = (box.Y()+box.height*0.5-this.Y())/this.scaleY;
+        final double cx = (box.X()+box.width*0.5-box.boxOriginX*Math.abs(box.scaleX)-this.X())/this.scaleX;
+        final double cy = (box.Y()+box.height*0.5-box.boxOriginY*Math.abs(box.scaleY)-this.Y())/this.scaleY;
         final double halfWidth = Math.abs(box.width*0.5/this.scaleX);
         final double halfHeight = Math.abs(box.height*0.5/this.scaleY);
-        for (final double[] vertices : this.centeredParts) {
+        for (final double[] vertices : this.collisionParts()) {
             boolean separated = false;
             for (int edge=-4; edge<vertices.length; edge+=2) {
                 final int next = edge+2==vertices.length ? 0 : edge+2;

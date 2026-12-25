@@ -156,7 +156,7 @@ Created By: Travis Berthelot
         <xsl:variable name="arrayInstruction" select=".//actions[type/value='CopyVariableToArgument' or type/value='CopyVariableToArgument2' or type/value='SceneVariableRemoveAt' or type/value='GlobalVariablePushString' or type/value='GlobalVariableRemoveAt' or type/value='PushStringToObjectVariable'] or .//conditions[type/value='SceneVariableChildCount']"/>
         <xsl:variable name="argumentBoolean" select=".//conditions[type/value='CompareArgumentAsString'] and not(.//actions[not(type/value='SetObjectVariableAsBoolean')])"/>
         <xsl:variable name="layerArguments" select="parameters[type='layer'] and .//actions[type/value='SetCameraX' or type/value='SetCameraY']"/>
-        <xsl:if test="not(.//actions[type/value='Wait']) and ((count(parameters)=1 and parameters[type='objectList' and supplementaryInformation='TextObject::Text'] and .//actions[type/value='TextObject::String']) or .//conditions[type/value='TiledSpriteObject::Opacity'] or $arrayInstruction or $argumentBoolean or $layerArguments or .//actions/parameters[contains(., 'GetArgumentAsString(')] or ../eventsFunctions[.//events[type='BuiltinCommonInstructions::ForEachChildVariable']] or ../sceneVariables[name='Layers' and type='structure'] or .//conditions[parameters[contains(., 'ArrayTools::this.gdUtil.IndexOf(')]] or ../sceneVariables[type='structure' and name='Inventories'] or .//actions[type/value = 'SetReturnString'] or ../eventsBasedBehaviors or ../eventsFunctions[.//events[type = 'BuiltinCommonInstructions::ForEach' or type = 'BuiltinCommonInstructions::While']] or ../self::eventsBasedBehaviors or ../self::eventsBasedObjects[eventsFunctions/functionType = 'ActionWithOperator' or eventsFunctions//conditions[contains(type/value,'::SwitchFSM::')]] or
+        <xsl:if test="not(.//actions[type/value='Wait']) and ((count(parameters)=1 and parameters[type='objectList' and supplementaryInformation='TextObject::Text'] and .//actions[type/value='TextObject::String']) or .//conditions[type/value='TiledSpriteObject::Opacity'] or $arrayInstruction or $argumentBoolean or $layerArguments or .//actions/parameters[contains(., 'GetArgumentAsString(')] or ../eventsFunctions[.//events[type='BuiltinCommonInstructions::ForEachChildVariable']] or ../sceneVariables[name='Layers' and type='structure'] or .//conditions[parameters[contains(., 'ArrayTools::this.gdUtil.IndexOf(') or contains(., 'ArrayTools::this.gdUtil.IndexOfStr(')]] or ../sceneVariables[type='structure' and name='Inventories'] or .//actions[type/value = 'SetReturnString'] or ../eventsBasedBehaviors or ../eventsFunctions[.//events[type = 'BuiltinCommonInstructions::ForEach' or type = 'BuiltinCommonInstructions::While']] or ../self::eventsBasedBehaviors or ../self::eventsBasedObjects[eventsFunctions/functionType = 'ActionWithOperator' or eventsFunctions//conditions[contains(type/value,'::SwitchFSM::')]] or
             (.//actions[type/value = 'SetReturnNumber'] and
             not(.//actions[not(type/value = 'SetReturnNumber' or type/value = 'ModVarScene')]) and
             not(.//conditions[not(type/value = 'Width' or type/value = 'Height' or type/value = 'Angle' or type/value = 'VarScene')]) and
@@ -167,7 +167,7 @@ Created By: Travis Berthelot
         <xsl:param name="extensionName"/>
         <xsl:variable name="numeric"><xsl:call-template name="extensionUsesNumericBody"/></xsl:variable>
         <xsl:choose>
-            <xsl:when test="$numeric = 'yes'">
+            <xsl:when test="$numeric = 'yes' or ($extensionName='Checkpoints' and name='CheckpointExist') or ($extensionName='ExtendedMath' and (name='IsEven' or name='IsOdd'))">
                 <xsl:text>&#10;</xsl:text><xsl:value-of select="$extensionName"/>__<xsl:value-of select="name"/>GDNode =
                     new GDExtensionExpression(-<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>, this.gameGlobals, this, new String[] {""<xsl:for-each select="parameters">, "<xsl:value-of select="name"/>"</xsl:for-each><xsl:if test="functionType = 'ActionWithOperator'">, "Value"</xsl:if>}) {
                         <xsl:if test="functionType='ActionWithOperator' and string-length(getterName)>0 and parent::eventsFunctionsExtensions">
@@ -261,6 +261,10 @@ Created By: Travis Berthelot
                             </xsl:when>
                             <xsl:when test="type = 'expression'" >
                         final int <xsl:value-of select="name" /> = intArray[<xsl:value-of select="position()" />];
+                            </xsl:when>
+                            <xsl:when test="type='layer' and not(name=preceding-sibling::parameters/name)">
+                        final String <xsl:value-of select="name"/> = objectArray.length <xsl:text disable-output-escaping="yes">&gt; </xsl:text><xsl:value-of select="position()"/><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text>objectArray[<xsl:value-of select="position()"/>] instanceof String
+                                ? (String)objectArray[<xsl:value-of select="position()"/>] : "";
                             </xsl:when>
                             <xsl:otherwise>
                         //Otherwise - events - parameters - //type=<xsl:value-of select="type" />

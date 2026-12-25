@@ -15,6 +15,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import javax.microedition.lcdui.Canvas;
 import org.allbinary.game.configuration.persistance.JSONPersistance;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDLightMap;
 import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.game.layer.GDViewControl;
 import org.allbinary.game.layout.GDUtil;
@@ -88,6 +89,7 @@ public final class GDInstructionState {
 
     public boolean touchStarted;
     final WeakHashMap<GDGameLayer,Boolean> attracted=new WeakHashMap<>();
+    public final GDCurvePath curves=new GDCurvePath();
     final Swipe swipe = new Swipe();
     final Swipe objectSwipe = new Swipe();
 
@@ -206,6 +208,7 @@ public final class GDInstructionState {
 
     private boolean inside(final GDGameLayer layer, final GPoint point) {
         if (!this.layerVisible(layer.gdObject.gdLayerName)) { return false; }
+        if (layer.hasPathOrigin()) { return layer.pathContains(point.getX(),point.getY()); }
         return RectangleCollisionUtil.getInstance().isInside(layer.getXP(), layer.getYP(), layer.getX2(), layer.getY2(),
                 layer.sliderCoordinate(point.getX(),point.getY(),true),layer.sliderCoordinate(point.getX(),point.getY(),false));
     }
@@ -258,7 +261,28 @@ public final class GDInstructionState {
     public boolean needsSpritePoints() { return this.spritePoints.isEmpty(); }
 
     public void registerPoint(final String name, final int animation, final String point, final int x, final int y) {
-        this.spritePoints.put(name + "/" + animation + "/" + point, new int[]{x, y});
+        this.registerPoint(name,animation,point,x,y,0,0);
+    }
+
+    public void registerPoint(final String name, final int animation, final String point,
+            final int x, final int y, final int originX, final int originY) {
+        this.spritePoints.put(name + "/" + animation + "/" + point, new int[]{x,y,originX,originY});
+    }
+
+    boolean hasOffsetOrigin(final GDObject object, final String point) {
+        final int[] xy = this.spritePoints.get(object.name + "/" + object.animation + "/" + point);
+        return xy != null && (xy[2]!=0 || xy[3]!=0);
+    }
+
+    public int spriteWorldPoint(final GDObject object, final String point, final boolean horizontal) {
+        final int[] xy = this.spritePoints.get(object.name + "/" + object.animation + "/" + point);
+        final int base = horizontal ? object.X() : object.Y();
+        if (xy == null) { return base; }
+        final double x = (xy[0]-xy[2])*object.scaleX;
+        final double y = (xy[1]-xy[3])*object.scaleY;
+        final double angle = Math.toRadians(object.Angle());
+        final double offset = horizontal ? x*Math.cos(angle)-y*Math.sin(angle) : x*Math.sin(angle)+y*Math.cos(angle);
+        return base + (int)Math.round(offset);
     }
 
     int pointOffset(final GDGameLayer layer, final String point, final int axis, final int fallback) {
@@ -433,6 +457,7 @@ public final class GDInstructionState {
         for (final GPoint point : this.touchPoints.values()) {
             if (this.inside(layer, point)) { return true; }
         }
+        if (layer.hasPathOrigin()) { return layer.pathContains(x,y); }
         return RectangleCollisionUtil.getInstance().isInside(layer.getXP(), layer.getYP(), layer.getX2(), layer.getY2(), x, y);
     }
 
@@ -451,6 +476,26 @@ public final class GDInstructionState {
                     this.inside(layer, this.clickStarts.get(last)) && this.inside(layer, this.clickEnds.get(last));
             layer.getDimensionalBehavior().getAnimationBehavior().setFocus(focused);
         }
+    }
+
+    private static boolean insideChoice(final GDGameLayer layer, final GPoint point, final int[] bounds, final int start) {
+        final int x = (point.getX()-layer.getXP())*bounds[0];
+        final int y = (point.getY()-layer.getYP())*bounds[1];
+        final int width = layer.gdObject.width;
+        final int height = layer.gdObject.height;
+        return x>=bounds[start]*width && x<(bounds[start]+bounds[start+2])*width
+                && y>=bounds[start+1]*height && y<(bounds[start+1]+bounds[start+3])*height;
+    }
+
+    boolean choiceClicked(final GDGameLayer layer, final int[] bounds) {
+        if (!this.layerVisible(layer.gdObject.gdLayerName)) { return false; }
+        for (int i=0; i<this.clickEnds.size(); i++) {
+            for (int start=2; start+3<bounds.length; start+=4) {
+                if (GDInstructionState.insideChoice(layer,this.clickStarts.get(i),bounds,start)
+                        && GDInstructionState.insideChoice(layer,this.clickEnds.get(i),bounds,start)) { return true; }
+            }
+        }
+        return false;
     }
 
     boolean clicked(final GDGameLayer layer) {
@@ -717,6 +762,8 @@ public final class GDInstructionState {
     private final ArrayList<GDGameLayer> viewControls = new ArrayList<>();
     private final HashMap<Integer,GDGameLayer> controlPointers = new HashMap<>();
 
+    boolean draggingControl(final GDGameLayer layer) { return this.controlPointers.containsValue(layer); }
+
     boolean hasViewControl(final GDGameLayer layer) {
         return this.viewControls.contains(layer);
     }
@@ -774,6 +821,7 @@ public final class GDInstructionState {
         return (this.sampledColor >>> shift) & 255;
     }
 
+    final GDNoise2D noise = new GDNoise2D();
     final HashMap<String,Double> noiseFrequencies = new HashMap<>();
     double rayX;
     double rayY;
@@ -1022,7 +1070,11 @@ public final class GDInstructionState {
         this.opened = true;
     }
 
+    public final GDLightMap lights = new GDLightMap();
     public final GDTopDownMotion topDown = new GDTopDownMotion();
+    final GDRoomCamera roomCamera = new GDRoomCamera();
+    final GDRtsSelection unitSelection = new GDRtsSelection();
+    final HashMap<String, Double> sliderNumbers = new HashMap<>();
     public final GDPathMotion paths = new GDPathMotion();
     private final WeakHashMap<GDGameLayer, HashMap<String, GDFlash>> flashes = new WeakHashMap<>();
 
@@ -1198,6 +1250,7 @@ public final class GDInstructionState {
         this.followedViews.clear();
         this.followLimits.clear();
         this.worldImages.clear();
+        this.noise.setSeed(0);
         this.noiseFrequencies.clear();
         this.cameraPitch = 0;
         this.cameraYaw = 0;
@@ -1212,7 +1265,11 @@ public final class GDInstructionState {
         this.viewControls.clear();
         this.sampled = false;
         this.disabledBehaviors.clear();
+        this.lights.reset();
         this.topDown.reset();
+        this.roomCamera.reset();
+        this.unitSelection.reset();
+        this.sliderNumbers.clear();
         this.paths.clear();
         this.spritePoints.clear();
         this.reflections.clear();
@@ -1343,9 +1400,12 @@ public final class GDInstructionState {
     }
 
     private boolean hasKey(final HashSet<Integer> keys, final String name) {
+        if ("Add".equalsIgnoreCase(name)) { return keys.contains(107) || keys.contains(43); }
+        if ("Subtract".equalsIgnoreCase(name)) { return keys.contains(109) || keys.contains(45); }
         if ("LShift".equalsIgnoreCase(name)) { return keys.contains(16); }
         if ("LControl".equalsIgnoreCase(name)) { return keys.contains(17); }
         if ("Back".equalsIgnoreCase(name) || "Backspace".equalsIgnoreCase(name)) { return keys.contains(8); }
+        if ("Escape".equalsIgnoreCase(name)) { return keys.contains(27); }
         if ("Delete".equalsIgnoreCase(name)) { return keys.contains(127); }
         if ("Space".equalsIgnoreCase(name)) { return keys.contains(32); }
         if ("Up".equalsIgnoreCase(name)) { return keys.contains(Canvas.UP); }
@@ -1368,6 +1428,14 @@ public final class GDInstructionState {
 
     /** Return one foreground instance, preferring the most recent on equal Z. */
     final HashMap<String,GDGameLayer> releasedGroups = new HashMap<>();
+
+    public boolean pickPressedGroup(final GDSceneGlobals scene, final GDGlobals game, final String group, final String button) throws Exception {
+        if (!this.pointerDown(button)) { return false; }
+        for (final GPoint start : this.pressedPoints.values()) {
+            if (this.pickGroupAt(scene,game,group,start.getX(),start.getY())) { return true; }
+        }
+        return false;
+    }
 
     public boolean pickGroupAt(final GDSceneGlobals scene, final GDGlobals game, final String group, final int x, final int y) throws Exception {
         final ArrayList<GDGameLayer> objects = new ArrayList<>();
@@ -1568,6 +1636,15 @@ public final class GDInstructionState {
     private boolean initialDepthPending;
     private boolean initialDepthChecked;
 
+    public void sortByY(final GDGameLayer layer) throws Exception {
+        final int depth = layer.gdObject.placementDepthBase + layer.getYP();
+        if (depth!=layer.getZP()) {
+            layer.gdObject.zOrder = depth;
+            layer.setPosition(layer.getXP(),layer.getYP(),depth);
+            this.updateDepth(layer);
+        }
+    }
+
     void updateDepth(final GDGameLayer layer) throws Exception {
         if (!this.initialDepthChecked) { this.initialDepthPending=true; }
         this.layerManager.update(layer);
@@ -1677,6 +1754,14 @@ public final class GDInstructionState {
         return this.effects.get(layer);
     }
 
+    void deleteStorage(final String name, final AbeClientInformationInterface client) throws Exception {
+        final JSONPersistance storageFile = new JSONPersistance(name);
+        // BasicPersitance.deleteAll uses the record IDs collected by this instance.
+        storageFile.loadAll(client);
+        storageFile.deleteAll(client);
+        this.unloadStorage(name);
+    }
+
     void unloadStorage(final String name) {
         this.storage.remove(name);
     }
@@ -1694,8 +1779,13 @@ public final class GDInstructionState {
             slash = path.indexOf('/', begin);
         }
         final String key = path.substring(begin);
-        if (!parent.has(key) || !(parent.get(key) instanceof JSONObject)) { parent.put(key, new JSONObject()); }
-        parent.getJSONObject(key).put("value", value);
+        if (parent.has(key) && !(parent.get(key) instanceof JSONObject)) {
+            // Retain the legacy flat record shape when updating an existing field.
+            parent.put(key,value);
+        } else {
+            if (!parent.has(key)) { parent.put(key,new JSONObject()); }
+            parent.getJSONObject(key).put("value",value);
+        }
         new JSONPersistance(name).save(client, record.toString());
         this.refreshStorage(name, record);
     }

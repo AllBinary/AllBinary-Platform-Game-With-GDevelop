@@ -254,6 +254,12 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="weather" />;
         }
         </xsl:if>
+        <xsl:if test="minutes" >
+        @Override
+        protected float getHour() {
+            return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="minutes" /> / 60f;
+        }
+        </xsl:if>
         <xsl:for-each select="skills" >
         //Percent and seconds
         @Override

@@ -132,7 +132,7 @@ Created By: Travis Berthelot
                 }    
 
                 <xsl:variable name="hasMoreThanOneImage" ><xsl:for-each select="animations" ><xsl:for-each select="directions/sprites/image" ><xsl:if test="position() != 1" >found</xsl:if></xsl:for-each></xsl:for-each></xsl:variable>
-                <xsl:variable name="hasMoreThanOneImageOrRotationDisabled" ><xsl:if test="gdStaticSprite='true' or contains($hasMoreThanOneImage, 'found')" >found</xsl:if><xsl:if test="fixedPanelSize='true' or /game/properties/custom[name = name and rotation]" >found</xsl:if></xsl:variable>
+                <xsl:variable name="hasMoreThanOneImageOrRotationDisabled" ><xsl:if test="gdChoices or gdStaticSprite='true' or contains($hasMoreThanOneImage, 'found') or (not(animations[count(directions/sprites)!=1]) and name=../objectsGroups[name=../events//actions[type/value='ScalableCapability::ScalableBehavior::SetValue']/parameters[1]]/objects/name)" >found</xsl:if><xsl:if test="fixedPanelSize='true' or /game/properties/custom[name = name and rotation]" >found</xsl:if></xsl:variable>
                 <xsl:variable name="hasOriginPointX" ><xsl:if test="animations/directions/sprites/originPoint/x = 0" >found</xsl:if></xsl:variable>
                 final AnimationInterfaceFactoryInterface[] <xsl:value-of select="name" />AnimationInterfaceFactoryInterfaceArray = new AnimationInterfaceFactoryInterface[] {
                 <xsl:for-each select="animations" >

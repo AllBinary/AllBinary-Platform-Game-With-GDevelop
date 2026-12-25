@@ -440,7 +440,7 @@
                 <xsl:if test="name = $name" >found</xsl:if>
             </xsl:for-each>
             <xsl:for-each select="variables[$variableLookup or not($sceneObject)]" >
-                <xsl:if test="name = $name" >found</xsl:if>
+                <xsl:if test="name = $name or ($variableLookup and type = 'structure' and name = substring-before($name, '.'))" >found</xsl:if>
             </xsl:for-each>
         </xsl:for-each>
 <!--        <xsl:if test="//actions[type/value/text() = 'SetNumberVariable']/parameters[1]/text() = $name" >found</xsl:if>-->

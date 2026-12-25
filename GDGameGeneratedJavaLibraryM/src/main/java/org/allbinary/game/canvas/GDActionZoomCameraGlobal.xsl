@@ -36,7 +36,10 @@ Created By: Travis Berthelot
         <xsl:if test="string-length($baseLayerScale) > 0" >
                     //ZoomCamera - Base layer
                     //final float baseLayerScale = (float) Math.ceil(<xsl:value-of select="$baseLayerScale" /> * 1.44f);
-                    final float baseLayerScale = (float) <xsl:value-of select="$baseLayerScale" />;
+                    final float baseLayerScale = (float) <xsl:choose>
+                        <xsl:when test="ancestor-or-self::layouts[1]/objects/behaviors[type='PixelPerfectMovement::PixelPerfectTopDownMovement'] or ancestor-or-self::layouts[1]/objects[bakedTileMap='true' and platformRectangles]">1</xsl:when>
+                        <xsl:otherwise><xsl:value-of select="$baseLayerScale" /></xsl:otherwise>
+                    </xsl:choose>;
         </xsl:if>
         <xsl:if test="$baseLayer = 'true'" >
         <xsl:if test="string-length($baseLayerScale) = 0" >

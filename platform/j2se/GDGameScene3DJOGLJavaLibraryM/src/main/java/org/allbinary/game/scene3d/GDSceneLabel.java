@@ -26,13 +26,22 @@ final class GDSceneLabel {
     String layer="";
 
     GDSceneLabel(final String name,final double x,final double y,final String font,final double size,final String color,final String value) throws Exception {
+        this(name,x,y,font,size,color,value,0,false);
+    }
+
+    GDSceneLabel(final String name,final double x,final double y,final String font,final double size,final String color,
+            final String value,final double width,final boolean centered) throws Exception {
         this.name=name;
+        this.centered=centered;
         this.x=x;
         this.y=y;
         this.font=font.isEmpty() ? new Font(Font.SANS_SERIF,Font.PLAIN,(int)size) : Font.createFont(Font.TRUETYPE_FONT,new ByteArrayInputStream(GDGlbMesh.bytes(font))).deriveFont((float)size);
         final float[] rgb=GDLighting3D.color(color);
         this.tint=new Color(rgb[0],rgb[1],rgb[2]);
-        this.bitmap=new BufferedImage((int)Math.ceil(size*16),(int)Math.ceil(size*1.75*value.split("\n",-1).length),BufferedImage.TYPE_INT_ARGB);
+        final String[] lines=value.split("\n",-1);
+        double pixels=Math.max(width,size*16);
+        for (final String line : lines) { pixels=Math.max(pixels,size*line.length()); }
+        this.bitmap=new BufferedImage((int)Math.ceil(pixels),(int)Math.ceil(size*1.75*lines.length),BufferedImage.TYPE_INT_ARGB);
         this.update(value);
     }
 
@@ -54,6 +63,11 @@ final class GDSceneLabel {
         }
     }
 
+    double textWidth(final String value) {
+        final Graphics2D graphics=this.bitmap.createGraphics();
+        try { return graphics.getFontMetrics(this.font).stringWidth(value); }
+        finally { graphics.dispose(); }
+    }
     void update(final String value) {
         if (this.text.equals(value)) { return; }
         this.text=value;

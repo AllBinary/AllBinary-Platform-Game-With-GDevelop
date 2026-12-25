@@ -107,6 +107,27 @@ public class GDGameLayer
     public int[] tileSurfaces=GDGameLayer.NO_TILE_SURFACES;
 
     public GDBitmapText bitmapText = GDBitmapText.EMPTY;
+    public GDRectanglePath rectanglePath=GDRectanglePath.EMPTY;
+
+    public void initPathDrawing(final boolean absolute, final int fill, final int outline, final int thickness) {
+        final GDPrimitiveDrawing drawing=new GDPrimitiveDrawing();
+        drawing.absolute=absolute;
+        drawing.color(true,fill);
+        drawing.color(false,outline);
+        drawing.outlineSize=thickness;
+        this.primitiveDrawing=drawing;
+    }
+
+    public void initRectanglePath(final double width, final double height, final double horizontal, final double vertical,
+            final boolean clockwise, final String corner, final String easing) {
+        this.rectanglePath=new GDRectanglePath(this,width,height,horizontal,vertical,clockwise,corner,easing);
+    }
+
+    public static int rectangleCoordinate(final BasicArrayList owners, final String property) throws Exception {
+        if (owners.size()==0) { return 0; }
+        final GDGameLayer owner=(GDGameLayer)owners.get(0);
+        return (int)Math.round(owner.rectanglePath.value(property));
+    }
     public GDAbilityBar abilities=GDAbilityBar.EMPTY;
 
     public void initAbilityBar(final String atlas, final String names, final int width, final int height,
@@ -243,6 +264,70 @@ public class GDGameLayer
     public double textureOffsetX;
     public double textureOffsetY;
     public GDWorldImage[] worldImage = GDGameLayer.NO_WORLD_IMAGE;
+    public GDTiledScene tiledScene = GDTiledScene.EMPTY;
+    public GDMutableGrid grid = GDMutableGrid.EMPTY;
+
+    public void initGrid(final String image, final String atlas, final int columns, final int rows,
+            final int size, final String cells, final String solid) throws Exception {
+        this.worldImage = new GDWorldImage[]{new GDWorldImage(image)};
+        this.grid = new GDMutableGrid(this,atlas,columns,rows,size,cells,solid);
+    }
+
+    public void initTiledScene(final String image, final String map, final String mode, final int index,
+            final double fps, final double speed) throws Exception {
+        this.worldImage = new GDWorldImage[]{new GDWorldImage(image)};
+        this.tiledScene = new GDTiledScene(map,mode,index,fps,speed);
+    }
+    private boolean pathFrame;
+    private double pathOriginX;
+    private double pathOriginY;
+    private boolean hasPathBox;
+    private double pathLeft;
+    private double pathTop;
+    private double pathRight;
+    private double pathBottom;
+
+    public void pathBox(final int x1, final int y1, final int x2, final int y2) {
+        final double sx = Math.abs(this.gdObject.scaleX);
+        final double sy = Math.abs(this.gdObject.scaleY);
+        this.pathLeft = (Math.min(x1,x2)-this.pathOriginX)*sx;
+        this.pathTop = (Math.min(y1,y2)-this.pathOriginY)*sy;
+        this.pathRight = (Math.max(x1,x2)-this.pathOriginX)*sx;
+        this.pathBottom = (Math.max(y1,y2)-this.pathOriginY)*sy;
+        this.hasPathBox = true;
+    }
+
+    public boolean hasPathBox() { return this.hasPathBox && this.gdObject.Angle()==0; }
+
+    public boolean pathContact(final GDGameLayer other) {
+        return this.getXP()+this.pathRight>=other.getXP()+other.pathLeft
+                && other.getXP()+other.pathRight>=this.getXP()+this.pathLeft
+                && this.getYP()+this.pathBottom>=other.getYP()+other.pathTop
+                && other.getYP()+other.pathBottom>=this.getYP()+this.pathTop;
+    }
+
+    public boolean hasPathOrigin() {
+        return this.pathFrame && (this.pathOriginX!=0 || this.pathOriginY!=0);
+    }
+
+    public int spriteOriginX() { return (int)Math.round(this.pathOriginX*Math.abs(this.gdObject.scaleX)); }
+    public int spriteOriginY() { return (int)Math.round(this.pathOriginY*Math.abs(this.gdObject.scaleY)); }
+
+    public boolean pathContains(final int x, final int y) {
+        final double sx = Math.abs(this.gdObject.scaleX);
+        final double sy = Math.abs(this.gdObject.scaleY);
+        final double dx = x-this.getXP()+this.pathOriginX*sx;
+        final double dy = y-this.getYP()+this.pathOriginY*sy;
+        return dx>=0 && dx<this.gdObject.width*sx && dy>=0 && dy<this.gdObject.height*sy;
+    }
+
+    public void pathFrame(final GDWorldImage[] frame, final double originX, final double originY) {
+        this.hasPathBox = false;
+        this.worldImage=frame;
+        this.pathFrame=true;
+        this.pathOriginX=originX;
+        this.pathOriginY=originY;
+    }
 
     private int sliderAngle;
 
@@ -262,6 +347,7 @@ public class GDGameLayer
     }
 
     public int viewOriginX;
+    public GDLightMap lightMap = GDLightMap.NONE;
     public GDLevelSelector selector = GDLevelSelector.NONE;
 
     public void initSelector(final String resource, final int total, final int unlocked,
@@ -834,7 +920,28 @@ public class GDGameLayer
         }
     }
 
+    private int timedAnimation = -1;
+    private long singleFrameElapsed;
+    private int singleFrameDuration;
+
+    public void advanceSingleFrame(final long delta, final int duration) {
+        if (this.timedAnimation != this.gdObject.animation) {
+            this.timedAnimation = this.gdObject.animation;
+            this.singleFrameElapsed = 0;
+        }
+        this.singleFrameDuration = duration;
+        if (duration >= 0 && this.singleFrameElapsed < duration) {
+            this.singleFrameElapsed += Math.round(delta * Math.abs((double)this.gdObject.timeScale));
+        }
+    }
+
+    public boolean singleFrameEnded() throws Exception {
+        if (this.timedAnimation != this.gdObject.animation) { return false; }
+        return this.singleFrameDuration >= 0 && this.singleFrameElapsed >= this.singleFrameDuration;
+    }
+
     public void resetAnimation() {
+        this.timedAnimation = -1;
         this.resetFrameTime(this.initIndexedAnimationInterfaceArrayP[this.gdObject.animation]);
         this.resetAnimationBehavior.resetAnimation(this.indexedAnimationInterfaceArrayP, this.gdObject.animation);
     }
@@ -897,6 +1004,7 @@ public class GDGameLayer
     public void paint(final Graphics graphics)
     {
         if (!this.sceneLayerVisible) { return; }
+        if (this.lightMap != GDLightMap.NONE) { this.lightMap.paint(graphics); return; }
         if (this.chatBubble != GDChatBubble.NONE) { this.chatBubble.paint(graphics,this); return; }
         try
         {
@@ -954,7 +1062,12 @@ public class GDGameLayer
                 if (this.styledText != GDRichText.NONE && this.styledText.paint(graphics,this,x,y)) {
                     this.primitiveDrawing.paintXY(graphics,x,y);
                 } else if (this.worldImage.length>0) {
-                    if (this.panelMargins.length > 0) {
+                    if (this.pathFrame) {
+                        final float sx=Math.abs(this.gdObject.scaleX);
+                        final float sy=Math.abs(this.gdObject.scaleY);
+                        this.worldImage[0].draw(graphics,x-(int)Math.round(this.pathOriginX*sx),y-(int)Math.round(this.pathOriginY*sy),
+                                this.gdObject.Angle(),Math.round(this.gdObject.width*sx),Math.round(this.gdObject.height*sy));
+                    } else if (this.panelMargins.length > 0) {
                         this.worldImage[0].panel(graphics, x, y, this.gdObject.width, this.gdObject.height, this.panelMargins, this.panelTiled);
                     } else if (this.tiledImage) {
                         this.worldImage[0].tile(graphics,x,y,this.gdObject.width,this.gdObject.height,

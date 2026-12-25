@@ -25,6 +25,7 @@ final class GDSceneCar3D {
     private final double cornering;
     private final double gravity;
     private final double[] gears;
+    private final double[] settings;
     private int gear=1;
     private double shifting;
     private double steering;
@@ -54,9 +55,14 @@ final class GDSceneCar3D {
         this.cornering=settings[16];
         this.gravity=settings[17]*body.worldScale;
         this.gears=gears;
+        this.settings=settings;
         if (this.radius<=0 || this.mass<=0 || this.limit<=0 || this.wheelbase<=0 || this.gravity<=0) {
             throw new IllegalArgumentException("Invalid PhysicsCar3D settings");
         }
+    }
+
+    GDSceneCar3D copyFor(final Piece piece) {
+        return new GDSceneCar3D(this.scene,piece,this.controls,this.settings,this.gears);
     }
 
     private static double toward(final double current,final double target,final double amount) {
@@ -72,10 +78,22 @@ final class GDSceneCar3D {
         this.grounded=false;
     }
 
+    private double driveInput;
+    private double steeringInput;
+    private boolean steeringSet;
+    private boolean driveSet;
+    void simulate(final boolean drive,final double value) {
+        if (drive) { this.driveInput=value; this.driveSet=true; }
+        else { this.steeringInput=value; this.steeringSet=true; }
+    }
+
     void update(final double seconds) {
         final double steer=Math.max(-1,Math.min(1,(this.scene.key(this.controls[3])?1:0)
-                -(this.scene.key(this.controls[2])?1:0)+this.scene.axis(true)));
-        final int drive=(this.scene.key(this.controls[0])?1:0)-(this.scene.key(this.controls[1])?1:0);
+                -(this.scene.key(this.controls[2])?1:0)+(this.steeringSet ? this.steeringInput : this.scene.axis(true))));
+        final int drive=(int)Math.signum((this.scene.key(this.controls[0])?1:0)-(this.scene.key(this.controls[1])?1:0)
+                +(this.driveSet ? this.driveInput : -this.scene.axis(false,"Secondary")));
+        this.steeringSet=false;
+        this.driveSet=false;
         final boolean hand=this.scene.key(this.controls[4]);
         final int steps=Math.max(1,(int)Math.ceil(seconds*120));
         for (int i=0;i<steps;i++) { this.move(seconds/steps,drive,steer,hand); }
@@ -96,18 +114,20 @@ final class GDSceneCar3D {
             if (previous!=this.gear) { this.shifting=this.shiftDuration; }
         }
         if (this.grounded) {
-            if (hand || throttle*this.speed<0) {
-                final double torque=hand ? this.parkTorque : this.brakeTorque;
-                this.speed=toward(this.speed,0,Math.min(this.gravity,2*torque*scale*scale/(this.radius*this.mass))*dt);
+            final double slope=this.gravity*Math.sin(Math.toRadians(this.body.rotationY));
+            final double torque=hand ? this.parkTorque : this.brakeTorque;
+            final double braking=Math.min(this.gravity,2*torque*scale*scale/(this.radius*this.mass));
+            if (hand || (throttle*this.speed<0 && Math.abs(this.speed)>braking*dt)) {
+                this.speed=toward(this.speed+slope*dt,0,braking*dt);
             } else if (throttle!=0 && this.shifting==0) {
                 if (throttle<0) { this.gear=0; }
                 else if (this.gear==0) { this.gear=1; }
                 final double ratio=this.gears[this.gear];
                 final double acceleration=Math.min(this.gravity,Math.abs(this.engineTorque*ratio)*scale*scale/(this.radius*this.mass));
                 final double limit=this.redline*2*Math.PI*this.radius/(60*Math.abs(ratio));
-                this.speed=toward(this.speed,Math.copySign(limit,ratio),acceleration*dt);
-            }
-            this.speed+=this.gravity*Math.sin(Math.toRadians(this.body.rotationY))*dt;
+                // A small rollback on a slope should not lock the driver in the braking branch.
+                this.speed=toward(this.speed,Math.copySign(limit,ratio),acceleration*dt)+slope*dt;
+            } else { this.speed+=slope*dt; }
             this.speed=toward(this.speed,0,0.015*this.gravity*dt);
             final double requested=this.speed*Math.tan(Math.toRadians(this.steering))/this.wheelbase;
             final double capacity=this.cornering*this.gravity/Math.max(1,Math.abs(this.speed));
@@ -122,7 +142,7 @@ final class GDSceneCar3D {
         this.body.x+=c*this.speed*dt;
         this.body.y+=s*this.speed*dt;
         for (final Piece obstacle : this.scene.pieces) {
-            if (obstacle==this.body || !obstacle.collider || (this.body.layers&obstacle.masks)==0 || (obstacle.layers&this.body.masks)==0) { continue; }
+            if (obstacle==this.body || !obstacle.physicsActive || !obstacle.collider || (this.body.layers&obstacle.masks)==0 || (obstacle.layers&this.body.masks)==0) { continue; }
             if (obstacle.pushable) {
                 this.displace(obstacle,dt,c,s);
             } else if (obstacle.rotationY==0 && obstacle.z+obstacle.depth>this.body.z+this.radius

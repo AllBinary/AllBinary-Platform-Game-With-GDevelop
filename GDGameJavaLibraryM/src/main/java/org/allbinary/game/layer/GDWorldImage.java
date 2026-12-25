@@ -9,6 +9,14 @@ public final class GDWorldImage {
     private final int width;
     private final int height;
     private int[] original = new int[0];
+    private boolean suppliedFrame;
+
+    void setFrame(final int[] pixels) {
+        if (pixels.length!=this.width*this.height) { throw new IllegalArgumentException("Incorrect frame dimensions"); }
+        this.original = pixels;
+        this.suppliedFrame = true;
+        this.lastAngle = -1;
+    }
     private int[] rotated = new int[0];
     private int lastWidth;
     private int lastHeight;
@@ -190,7 +198,7 @@ public final class GDWorldImage {
     public void draw(final Graphics graphics, final int x, final int y, final int angle, final int w, final int h, final int tint) {
         if (w<=0 || h<=0) { return; }
         final int heading = Math.floorMod(angle,360);
-        if ((tint==0xffffffff && heading == 0 && w==this.width && h==this.height) || (long)w*h>1048576) {
+        if (!this.suppliedFrame && ((tint==0xffffffff && heading == 0 && w==this.width && h==this.height) || (long)w*h>1048576)) {
             final int left = Math.max(x,graphics.getClipX());
             final int top = Math.max(y,graphics.getClipY());
             final int right = Math.min(x+this.width,graphics.getClipX()+graphics.getClipWidth());

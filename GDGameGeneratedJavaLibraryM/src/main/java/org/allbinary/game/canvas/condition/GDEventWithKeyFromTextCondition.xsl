@@ -22,7 +22,10 @@ Created By: Travis Berthelot
 
         <xsl:variable name="quote" >"</xsl:variable>
     
-        <xsl:for-each select="events" >
+        <!-- Register the keyboard handlers of linked sheets once with their
+             owning scene, before unused processor slots receive defaults. -->
+        <xsl:variable name="links" select="self::layouts//events[type='BuiltinCommonInstructions::Link' and not(disabled='true')]/target"/>
+        <xsl:for-each select="events | /game/externalEvents[name=$links and associatedLayout=current()/name]/events[not(disabled='true')]" >
             <xsl:variable name="eventPosition" select="position()" />
 
             <xsl:call-template name="eventsKeyFromTextConditions" >

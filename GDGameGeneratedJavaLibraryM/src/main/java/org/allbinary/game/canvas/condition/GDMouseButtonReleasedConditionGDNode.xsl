@@ -64,6 +64,12 @@ Created By: Travis Berthelot
                             if (motionGestureEvent.getMotionGesture() != this.touchMotionGestureFactory.RELEASED) {
                                 return false;
                             }
+                            <xsl:if test="../events/conditions[type/value='RTSUnitSelection::IsSelected']">
+                            if (!this.globals.instructions.pointerReleased("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")) { return false; }
+                            <xsl:for-each select="ancestor::events[position() &gt; 1]/conditions[type/value='StringVariable']">
+                            if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()) { return false; }
+                            </xsl:for-each>
+                            </xsl:if>
                             
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "released", this, this.commonStrings.PROCESS);
 

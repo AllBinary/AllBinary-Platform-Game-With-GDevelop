@@ -418,6 +418,33 @@ public final class GDInstructionPickingTest extends TestCase {
         assertEquals(165,player.getXP());
     }
 
+    public void testPixelGridReleasesOnCellBoundaries() throws Exception {
+        final GDGameLayer player = this.layer(3);
+        final GDTopDownMotion motion = this.scene.instructions.topDown;
+        motion.grid(player,16,3,0);
+        for (int frame=0; frame<6; frame++) {
+            motion.control(player,"Right");
+            motion.step(player,this.scene.instructions,20,false,false,100,400,800,false,0,0,0);
+        }
+        assertTrue(this.node("TopDownMovementBehavior::XVelocity",false,"Target","TopDownMovement",">","0").execute());
+        assertTrue(this.node("TopDownMovementBehavior::YVelocity",false,"Target","TopDownMovement","=","0").execute());
+        for (int frame=0; frame<35; frame++) {
+            motion.step(player,this.scene.instructions,20,false,false,100,400,800,false,0,0,0);
+        }
+        assertEquals(19,player.getXP());
+        assertFalse(motion.moving(player));
+        for (int frame=0; frame<6; frame++) {
+            motion.control(player,"Up");
+            motion.step(player,this.scene.instructions,20,false,false,100,400,800,false,0,0,0);
+        }
+        for (int frame=0; frame<35; frame++) {
+            motion.step(player,this.scene.instructions,20,false,false,100,400,800,false,0,0,0);
+        }
+        assertEquals(-16,player.getYP());
+        assertEquals(19,player.getXP());
+        assertFalse(motion.moving(player));
+    }
+
     public void testTopDownControlsAndSeparation() throws Exception {
         final GDGameLayer player = this.layer(0);
         final GDGameLayer obstacle = this.layer(12);
