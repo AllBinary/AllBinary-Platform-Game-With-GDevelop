@@ -56,7 +56,6 @@ public class GDGameForestWorld extends GDGameWorld
     private static final String CHASE = "chase";
     private static final String BITE = "bite";
     private static final String SNEAK = "sneak";
-    private static final String LOOK = "look";
     //Counters of the achievements, with the name of the animal behind them
     private static final String ESCAPE = "escape_";
     private static final String CAUGHT = "caught_";
@@ -67,6 +66,8 @@ public class GDGameForestWorld extends GDGameWorld
     //So far from the opening of the nest, up or down and to the middle of the trunk
     private static final float NEST_HEIGHT = 90;
     private static final float NEST_DISTANCE = 100;
+    //An animal on the ground that is faster runs
+    private static final float TROT = 140;
     //After a catch no hunter comes for so long
     private static final float PEACE_SECONDS = 8;
     //So much higher the camera looks while a hunter comes
@@ -212,6 +213,14 @@ public class GDGameForestWorld extends GDGameWorld
     {
     }
 
+    /**
+     * @return the level of the game, for animals that come later
+     */
+    protected int getLevel()
+    {
+        return 1;
+    }
+
     protected GDGameAchievementScene getAchievementScene()
     {
         return GDGameAchievementScene.NULL_OBJECT;
@@ -302,11 +311,14 @@ public class GDGameForestWorld extends GDGameWorld
      * @param isDryLand true for the oasis and the canyon, false for the forest
      * @param rest seconds after a hunt
      * @param reach from the middle of the animal to its mouth
+     * @param calm 1 for one that looks for a while before it runs, less for one that reacts faster
+     * @param firstLevel it is not there in the levels before
      */
-    protected void addProwler(final String animal, final String texture, final boolean isDryLand, final float speed, final float chaseSpeed, final float rest, final float reach) throws Exception
+    protected void addProwler(final String animal, final String texture, final boolean isDryLand, final float speed, final float chaseSpeed, final float rest, final float reach,
+        final float calm, final int firstLevel) throws Exception
     {
         final ActorRig actorRig = new ActorRig(this.worldResources, animal, texture);
-        this.prowlerList.add(new GDGameWorldProwler(new WorldProwler(this.forestWorld, speed, chaseSpeed, rest, reach), actorRig, animal, isDryLand));
+        this.prowlerList.add(new GDGameWorldProwler(new WorldProwler(this.forestWorld, speed, chaseSpeed, rest, reach, calm), actorRig, animal, isDryLand, firstLevel));
         this.actorList.add(actorRig.getActor());
     }
 
@@ -629,7 +641,7 @@ public class GDGameForestWorld extends GDGameWorld
         for (int index = 0; index < size; index++) {
             final GDGameWorldProwler prowler = this.prowlerList.get(index);
             final WorldProwler worldProwler = prowler.worldProwler;
-            final boolean isHere = prowler.dryLand == isDryLand;
+            final boolean isHere = prowler.dryLand == isDryLand && this.getLevel() >= prowler.firstLevel;
             this.setVisible(prowler.actorRig, isHere);
             if (isHere) {
                 worldProwler.move(seconds, this.worldWalker.getX(), this.worldWalker.getY(), this.worldWalker.getZ(), isOnGround && !this.isPeace());
@@ -642,12 +654,11 @@ public class GDGameForestWorld extends GDGameWorld
                 float rate = 1;
                 if (mode == WorldProwler.STARE) {
                     prowler.actorRig.setClip(IDLE);
-                } else if (mode == WorldProwler.WAIT) {
-                    prowler.actorRig.setClip(LOOK);
+
                 } else if (worldProwler.isNear(this.worldWalker.getX(), this.worldWalker.getZ())) {
                     prowler.actorRig.setClip(BITE);
                 } else {
-                    prowler.actorRig.setClip(mode == WorldProwler.CHASE ? RUN : SNEAK);
+                    prowler.actorRig.setClip(worldProwler.getSpeed() > TROT ? RUN : SNEAK);
                     rate = this.getRate(prowler.actorRig, worldProwler.getSpeed());
                 }
                 worldProwler.getMatrix(this.matrixArray);

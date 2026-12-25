@@ -247,6 +247,12 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="pause" /> != 0;
         }
         </xsl:if>
+        <xsl:if test="level" >
+        @Override
+        protected int getLevel() {
+            return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="level" />;
+        }
+        </xsl:if>
         <xsl:if test="season" >
         @Override
         protected int getSeason() {
@@ -313,7 +319,7 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             this.addSwimmer("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="dryLand" />, <xsl:value-of select="speed" />, <xsl:value-of select="chaseSpeed" />, <xsl:value-of select="patience" />, <xsl:value-of select="rest" />, <xsl:value-of select="reach" />);
         </xsl:for-each>
         <xsl:for-each select="prowlers" >
-            this.addProwler("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="dryLand" />, <xsl:value-of select="speed" />, <xsl:value-of select="chaseSpeed" />, <xsl:value-of select="rest" />, <xsl:value-of select="reach" />);
+            this.addProwler("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="dryLand" />, <xsl:value-of select="speed" />, <xsl:value-of select="chaseSpeed" />, <xsl:value-of select="rest" />, <xsl:value-of select="reach" />, <xsl:value-of select="calm" />, <xsl:value-of select="firstLevel" />);
         </xsl:for-each>
         <xsl:for-each select="models" >
             this.addModel(new GDGameWorldModel(<xsl:value-of select="scale" />, <xsl:value-of select="height" /><xsl:if test="pointer" >, true</xsl:if>) {

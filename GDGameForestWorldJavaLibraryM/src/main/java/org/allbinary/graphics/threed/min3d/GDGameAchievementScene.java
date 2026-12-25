@@ -48,13 +48,14 @@ public class GDGameAchievementScene
     };
 
     private static final String BLANK = " ";
-    private static final String MESSAGE = "Achievement: ";
     private static final String PAGE = "page";
     private static final String OF = " / ";
     //Scene variables: the medal of a row has the number of the row after it, 0 no medal yet, 4 no achievement in this row
     private static final String MEDAL = "medal_";
     private static final String CHANGED = "medals_changed";
     private static final String NEWS = "news";
+    //The medal beside the message, 0 while there is none
+    private static final String NEWS_MEDAL = "news_medal";
     private static final int EMPTY = 4;
 
     private static final float LOOK_SECONDS = .25f;
@@ -152,13 +153,16 @@ public class GDGameAchievementScene
             this.messageSeconds -= seconds;
             if (this.messageSeconds <= 0) {
                 this.setText(messageList, BLANK);
+                this.getScene().setVariableByName(NEWS_MEDAL, Integer.valueOf(0));
             }
             return;
         }
         final List<GDGameAchievement> newsList = this.gdGameAchievements.getNewsList();
         if (newsList.size() > 0) {
             this.messageSeconds = MESSAGE_SECONDS;
-            this.setText(messageList, new StringMaker().append(MESSAGE).append(newsList.remove(0).name).toString());
+            final GDGameAchievement achievement = newsList.remove(0);
+            this.setText(messageList, achievement.name);
+            this.getScene().setVariableByName(NEWS_MEDAL, Integer.valueOf(achievement.medal));
             this.getScene().setVariableByName(NEWS, Integer.valueOf(1));
         }
     }
