@@ -63,6 +63,7 @@ Created By: Travis Berthelot
                         <xsl:text>&#10;</xsl:text>
                         if(true) {
                             //this.logUtil.putF("<xsl:value-of select="$name" />", this, this.commonStrings.CONSTRUCTOR);
+                            <xsl:variable name="naturalSpriteSize" select="not(contains(name, 'btn_')) and customSize='false' and (name=../objects[type='Sprite']/name or name=/game/objects[type='Sprite']/name)"/>
                             <xsl:if test="contains(name, 'btn_')" >
                         //btn_ - found
                         final GD<xsl:value-of select="$layoutIndex" />SpecialAnimationTouchImageResources touchImageResources = GD<xsl:value-of select="$layoutIndex" />SpecialAnimationTouchImageResources.getInstanceOrCreate();
@@ -75,7 +76,7 @@ Created By: Travis Berthelot
                         final int width = (int) tempJoystickX;
                         final int height = (int) tempJoystickY;
                                 </xsl:if>
-                                <xsl:if test="height != 0 and width != 0" >
+                                <xsl:if test="not($naturalSpriteSize) and height != 0 and width != 0" >
                         //final int width = (int) (<xsl:value-of select="width" /> * 1.44f);
                         //final int height = (int) (<xsl:value-of select="height" /> * 1.44f);
                         final float tempNotZeroX = <xsl:value-of select="width" /> * scaleTouchButtons;
@@ -87,13 +88,13 @@ Created By: Travis Berthelot
                             </xsl:if>                            
                             <xsl:if test="not(contains(name, 'btn_'))" >
                         //btn_ - not
-                                <xsl:if test="height = 0 or width = 0 or not(height) or not(width)" >
+                                <xsl:if test="$naturalSpriteSize or height = 0 or width = 0 or not(height) or not(width)" >
                         //final int width = (int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />Rectangle.getWidth() / 1.44f);
                         //final int height = (int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />Rectangle.getHeight() / 1.44f);
                         final int width = (int) <xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />Rectangle.getWidth();
                         final int height = (int) <xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />Rectangle.getHeight();
                                 </xsl:if>
-                                <xsl:if test="height != 0 and width != 0" >
+                                <xsl:if test="not($naturalSpriteSize) and height != 0 and width != 0" >
                         //final int width = (int) (<xsl:value-of select="width" /> * 1.44f);
                         //final int height = (int) (<xsl:value-of select="height" /> * 1.44f);
                         final int width = (int) <xsl:value-of select="width" />;
@@ -201,6 +202,9 @@ Created By: Travis Berthelot
                         <xsl:variable name="rayGroup" select="../objectsGroups[name=../events//conditions[type/value='Raycast']/parameters[1]]"/>
                         <xsl:if test="$sprite and number(angle)=number(angle) and number(angle)!=0 and $rayGroup/objects/name=name">
                         <xsl:value-of select="name"/>.setAngle((short)<xsl:value-of select="round(angle)"/>,<xsl:value-of select="name"/>GDGameLayer);
+                        </xsl:if>
+                        <xsl:if test="number(angle)=number(angle) and number(angle)!=0 and ../objects[name=current()/name and type='PanelSpriteSlider::PanelSpriteSlider']">
+                        <xsl:value-of select="name" />GDGameLayer.setSliderAngle(<xsl:value-of select="round(angle)"/>);
                         </xsl:if>
                         <xsl:value-of select="name" />GDGameLayer.rememberPlacement();
                         this.globals.<xsl:value-of select="name" />GDInstanceGDGameLayerList.add(<xsl:value-of select="name" />GDGameLayer);

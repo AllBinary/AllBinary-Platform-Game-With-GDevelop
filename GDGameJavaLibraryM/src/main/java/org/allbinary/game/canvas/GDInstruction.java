@@ -40,10 +40,66 @@ public final class GDInstruction extends GDInstructionOperands {
         this.parameters = parameters;
     }
 
-    private final ArrayList<GDExtensionObjectList> joystickBindings = new ArrayList<>();
+    private final ArrayList<GDExtensionObjectList> creationBindings = new ArrayList<>();
+
+    private static final GDInstructionState.Orbit NO_ORBIT = new GDInstructionState.Orbit();
+    private GDInstructionState.Orbit orbitDefaults = GDInstruction.NO_ORBIT;
+
+    public GDInstruction withSatellite(final GDExtensionObjectList binding) {
+        this.creationBindings.add(binding);
+        return this;
+    }
+
+    public GDInstruction withOrbit(final double quantity, final double speed, final double radiusX,
+            final double radiusY, final double spin, final double offset, final double depth, final boolean fillGap) {
+        final GDInstructionState.Orbit defaults = new GDInstructionState.Orbit();
+        defaults.quantity = quantity;
+        defaults.speed = speed;
+        defaults.radiusX = radiusX;
+        defaults.radiusY = radiusY;
+        defaults.spin = spin;
+        defaults.angle = offset;
+        defaults.depth = (int)depth;
+        defaults.fillGap = fillGap;
+        this.orbitDefaults = defaults;
+        return this;
+    }
+
+    private void orbit(final GDGameLayer layer) throws Exception {
+        if (!this.state.orbits.containsKey(layer)) { this.state.orbits.put(layer,new HashMap<String,GDInstructionState.Orbit>()); }
+        final HashMap<String,GDInstructionState.Orbit> behaviors = this.state.orbits.get(layer);
+        final String name = this.p(1);
+        if (!behaviors.containsKey(name)) {
+            final GDInstructionState.Orbit defaults = this.orbitDefaults;
+            final GDInstructionState.Orbit initial = new GDInstructionState.Orbit();
+            initial.quantity = defaults.quantity;
+            initial.speed = defaults.speed;
+            initial.radiusX = defaults.radiusX;
+            initial.radiusY = defaults.radiusY;
+            initial.spin = defaults.spin;
+            initial.angle = defaults.angle;
+            initial.depth = defaults.depth;
+            initial.fillGap = defaults.fillGap;
+            behaviors.put(name,initial);
+        }
+        final GDInstructionState.Orbit orbit = behaviors.get(name);
+        switch (this.type.substring(this.type.lastIndexOf("::")+2)) {
+            case "SetRadiusX": orbit.radiusX = this.adjusted(orbit.radiusX,2); break;
+            case "SetRadiusY": orbit.radiusY = this.adjusted(orbit.radiusY,2); break;
+            case "SetQuantity": orbit.quantity = this.adjusted(orbit.quantity,2); break;
+            case "SetOrbitAngularSpeed": orbit.speed = this.adjusted(orbit.speed,2); break;
+            case "SetSpiningSpeed": orbit.spin = this.adjusted(orbit.spin,2); break;
+            case "AnimateOrbitingObjects":
+                if (!this.creationBindings.isEmpty()) {
+                    orbit.animate(this.state,layer,this.creationBindings.get(0),this.util.TimeDelta());
+                }
+                break;
+            default: throw new IllegalArgumentException(this.type);
+        }
+    }
 
     public GDInstruction withJoystick(final GDExtensionObjectList binding) {
-        this.joystickBindings.add(binding);
+        this.creationBindings.add(binding);
         return this;
     }
 
@@ -139,9 +195,35 @@ public final class GDInstruction extends GDInstructionOperands {
         return this.execute();
     }
 
+    public boolean storagePicked(final Object client, final GDGameLayer[] layers) throws Exception {
+        this.context = layers;
+        try {
+            return this.storage((AbeClientInformationInterface)client);
+        } finally {
+            this.context = GDInstruction.NO_PICK;
+        }
+    }
+
+    public boolean storageExists(final Object client) throws Exception {
+        return this.storagePicked(client,GDInstruction.NO_PICK);
+    }
+
     public boolean storage(final AbeClientInformationInterface client) throws Exception {
         final boolean cache = this.type.equals("LoadFile");
         final JSONObject record = this.state.load(this.s(0), client, cache);
+        if ("GroupExists".equals(this.type)) {
+            JSONObject current = record;
+            String key = this.s(1);
+            while (!current.has(key)) {
+                final int split = key.indexOf('/');
+                if (split<0) { return false; }
+                final String group = key.substring(0,split);
+                if (!current.has(group) || !(current.get(group) instanceof JSONObject)) { return false; }
+                current = current.getJSONObject(group);
+                key = key.substring(split+1);
+            }
+            return true;
+        }
         if ("EcrireFichierExp".equals(this.type)) {
             this.state.storeValue(this.s(0), record, this.s(1), this.n(2), client);
             return true;
@@ -1104,6 +1186,10 @@ public final class GDInstruction extends GDInstructionOperands {
         if (first == second || first.isDestroyed() || second.isDestroyed()) { return false; }
         final GDObject a = first.gdObject;
         final GDObject b = second.gdObject;
+        if (a.Angle()==0 && b.Angle()==0 && a.width>0 && a.height>0 && b.width>0 && b.height>0) {
+            if (a.centeredParts.length>0 && b.centeredParts.length==0) { return a.intersectsCenteredParts(b); }
+            if (b.centeredParts.length>0 && a.centeredParts.length==0) { return b.intersectsCenteredParts(a); }
+        }
         if (a.width > 0 && b.width > 0 && a.height > 0 && b.height > 0 &&
                 (GDInstructionOperands.property(a,"BoundingBoxRight") < GDInstructionOperands.property(b,"BoundingBoxLeft")
                 || GDInstructionOperands.property(b,"BoundingBoxRight") < GDInstructionOperands.property(a,"BoundingBoxLeft")
@@ -1314,7 +1400,7 @@ public final class GDInstruction extends GDInstructionOperands {
         if (this.type.equals("PickedInstancesCount")) {
             return this.inverted != this.matches(this.pickedCount(name, this.selection), 1);
         }
-        final boolean action = this.type.equals("ObjectStack::ObjectStack::AddOnTop") || this.type.equals("ObjectStack::ObjectStack::Remove") || this.type.equals("ObjectStack::ObjectStack::Clear")
+        final boolean action = this.orbitDefaults!=GDInstruction.NO_ORBIT || this.type.equals("ObjectStack::ObjectStack::AddOnTop") || this.type.equals("ObjectStack::ObjectStack::Remove") || this.type.equals("ObjectStack::ObjectStack::Clear")
                 || this.type.equals("ThreeDFlip::ThreeDFlip::FlipToSecond") || this.type.startsWith("Flash::Flash") || this.type.equals("ObjectSpawner::ObjectSpawner::SetSpawnerCapacity")
                 || this.type.equals("ObjectSpawner::ObjectSpawner::SetSpawnPeriod")
                 || this.type.equals("ObjectSpawner::ObjectSpawner::SpawnObject")
@@ -2048,6 +2134,14 @@ public final class GDInstruction extends GDInstructionOperands {
                 layer.textStyle().wrap = Math.max(0,(int)this.adjusted(layer.textStyle().wrap,1));
                 break;
             case "BBText::SetColor": layer.textStyle().color = GDRichText.rgb(this.s(1)); break;
+            case "OrbitingObjects::OrbitingObjectEmitter::SetRadiusX":
+            case "OrbitingObjects::OrbitingObjectEmitter::SetRadiusY":
+            case "OrbitingObjects::OrbitingObjectEmitter::SetQuantity":
+            case "OrbitingObjects::OrbitingObjectEmitter::SetOrbitAngularSpeed":
+            case "OrbitingObjects::OrbitingObjectEmitter::SetSpiningSpeed":
+            case "OrbitingObjects::OrbitingObjectEmitter::AnimateOrbitingObjects":
+                this.orbit(layer);
+                break;
             case "ChangeScaleWidth":
                 layer.setScaleWidth((float)Math.max(0,this.adjusted(layer.gdObject.scaleX,1)));
                 break;
@@ -2133,7 +2227,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 this.state.paths.destination(layer,(int)this.n(3),(int)this.n(4));
                 break;
             case "MultitouchJoystick::MultitouchJoystick::ActivateJoystick":
-                if (!this.joystickBindings.isEmpty()) { this.state.activateJoystick(layer,this.joystickBindings.get(0)); }
+                if (!this.creationBindings.isEmpty()) { this.state.activateJoystick(layer,this.creationBindings.get(0)); }
                 break;
             case "RotateTowardAngle":
                 final double fromAngle = layer.gdObject.Angle();

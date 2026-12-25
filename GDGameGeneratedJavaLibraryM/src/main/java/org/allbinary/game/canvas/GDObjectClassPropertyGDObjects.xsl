@@ -370,6 +370,15 @@ Created By: Travis Berthelot
                         </xsl:call-template>
                     </xsl:if>
                     );
+                    <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1">
+                        <xsl:for-each select="animations/directions/sprites[hasCustomCollisionMask='true' and count(customCollisionMask) &gt; 1 and originPoint/x=centerPoint/x and originPoint/y=centerPoint/y]">
+                            this.centeredParts = new double[][] {
+                            <xsl:for-each select="customCollisionMask[count(array) &gt;= 3]">
+                                {<xsl:for-each select="array"><xsl:value-of select="x - ../../originPoint/x"/>,<xsl:value-of select="y - ../../originPoint/y"/>,</xsl:for-each>},
+                            </xsl:for-each>
+                            };
+                        </xsl:for-each>
+                    </xsl:if>
 
                     <xsl:for-each select="behaviors" >
                         //Behavior name=<xsl:value-of select="name" /> as <xsl:value-of select="type" /> extraBorder=<xsl:value-of select="extraBorder" />

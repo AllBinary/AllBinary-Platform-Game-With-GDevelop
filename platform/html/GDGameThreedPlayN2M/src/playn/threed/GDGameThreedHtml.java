@@ -46,6 +46,8 @@ public final class GDGameThreedHtml implements EntryPoint
     private static final String FILES = "files.txt";
     //The part of the progress bar before the game starts
     private static final int FILES_PERCENT = 20;
+    //What the page shows from the start
+    private static final int START_PERCENT = 2;
 
     private List<String> files;
     private PlayNScene scene;
@@ -57,8 +59,19 @@ public final class GDGameThreedHtml implements EntryPoint
     @Override
     public void onModuleLoad()
     {
-        this.load(new String[] {GDGameThreedHtml.FILES}, false);
+        if (this.isWebGL2())
+        {
+            this.load(new String[] {GDGameThreedHtml.FILES}, false);
+        }
+        else
+        {
+            Document.get().getElementById("loading").setInnerText("This game needs WebGL 2. This browser does not have it, or it is turned off.");
+        }
     }
+
+    private native boolean isWebGL2() /*-{
+        return !!$doc.createElement("canvas").getContext("webgl2");
+    }-*/;
 
     private void load(final String[] nameArray, final boolean all)
     {
@@ -86,6 +99,15 @@ public final class GDGameThreedHtml implements EntryPoint
                 catch (Exception e)
                 {
                     throw new IllegalStateException(e);
+                }
+            }
+
+            @Override
+            public void onProgress(final int loaded, final int total)
+            {
+                if (all)
+                {
+                    showProgress(START_PERCENT + (FILES_PERCENT - START_PERCENT) * loaded / total);
                 }
             }
 

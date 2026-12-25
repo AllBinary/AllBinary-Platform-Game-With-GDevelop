@@ -278,6 +278,38 @@ public class GDObject
 
     public float ScaleY() { return this.scaleY; }
 
+    private static final double[][] NO_PARTS = new double[0][];
+    public double[][] centeredParts = GDObject.NO_PARTS;
+
+    // Test each convex part against the box axes and every edge normal in unscaled sprite space.
+    public boolean intersectsCenteredParts(final GDObject box) {
+        if (this.scaleX==0 || this.scaleY==0) { return false; }
+        final double cx = (box.X()+box.width*0.5-this.X())/this.scaleX;
+        final double cy = (box.Y()+box.height*0.5-this.Y())/this.scaleY;
+        final double halfWidth = Math.abs(box.width*0.5/this.scaleX);
+        final double halfHeight = Math.abs(box.height*0.5/this.scaleY);
+        for (final double[] vertices : this.centeredParts) {
+            boolean separated = false;
+            for (int edge=-4; edge<vertices.length; edge+=2) {
+                final int next = edge+2==vertices.length ? 0 : edge+2;
+                final double nx = edge<0 ? (edge==-4 ? 1 : 0) : vertices[next+1]-vertices[edge+1];
+                final double ny = edge<0 ? (edge==-2 ? 1 : 0) : vertices[edge]-vertices[next];
+                if (nx==0 && ny==0) { continue; }
+                final double radius = halfWidth*Math.abs(nx)+halfHeight*Math.abs(ny);
+                double min = Double.POSITIVE_INFINITY;
+                double max = Double.NEGATIVE_INFINITY;
+                for (int point=0; point<vertices.length; point+=2) {
+                    final double distance = (vertices[point]-cx)*nx+(vertices[point+1]-cy)*ny;
+                    min = Math.min(min,distance);
+                    max = Math.max(max,distance);
+                }
+                if (min>radius || max< -radius) { separated = true; break; }
+            }
+            if (!separated) { return true; }
+        }
+        return false;
+    }
+
     public int CenterX() { return this.X() + this.width / 2; }
 
     public int CenterY() { return this.Y() + this.height / 2; }

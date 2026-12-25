@@ -40,6 +40,8 @@ public class GDGameWorldModel
     boolean isPlaced;
     //Over the walker, only of a pointer
     public ActorPart guidePart;
+    //Over the nest while the guide shows the way there, only of a pointer
+    public ActorPart nestPart;
 
     public GDGameWorldModel(final float scale, final float height)
     {

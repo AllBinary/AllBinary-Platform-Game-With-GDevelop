@@ -328,6 +328,9 @@ Created By: Travis Berthelot
                         <xsl:text>&#10;</xsl:text>
 
                     <xsl:choose>
+                    <xsl:when test="($typeValue='Delete' and ../conditions[type/value='CollisionNP']/parameters[2]=ancestor::layouts[1]/objects[animations/directions/sprites[hasCustomCollisionMask='true' and count(customCollisionMask) &gt; 1]]/name) or starts-with($typeValue,'OrbitingObjects::OrbitingObjectEmitter::') and ancestor::layouts[1]/objects[name=current()/parameters[1]]/behaviors[type='OrbitingObjects::OrbitingObjectEmitter']">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="$typeValue='ChangeAnimationSpeedScale' or $typeValue='PlatformBehavior::MaxSpeed' or $typeValue='FlipX' or
                             ($typeValue='TextObject::String' and contains(parameters[3], '.AnimationSpeedScale(')) or
                             ($typeValue='ResetTimer' and ancestor::layouts//actions/parameters[contains(.,'TimerElapsedTime(')])">
@@ -335,7 +338,8 @@ Created By: Travis Berthelot
                     </xsl:when>
                     <xsl:when test="($typeValue='Delete' and preceding-sibling::actions[(type/value='PickRandomInstance' or type/value='AjoutHasard') and parameters=current()/parameters[1]]) or
                             $typeValue='FaceForward::FaceForward::SetRotationSpeed' or
-                            ($typeValue='ModVarObjet' and ../actions[type/value='AddForceAL' and contains(parameters[3],'.Value(')]) or
+                            ($typeValue='ModVarObjet' and (../actions[type/value='AddForceAL' and contains(parameters[3],'.Value(')]
+                                or (../conditions[type/value='IsCursorOnObject' and parameters[1]=current()/parameters[1] and not(type/inverted='true')] and ../../conditions[type/value='MouseButtonPressed']))) or
                             ($typeValue='AddForceAL' and contains(parameters[3],'.Value('))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
@@ -471,7 +475,7 @@ Created By: Travis Berthelot
                     </xsl:when>
                     <xsl:when test="($typeValue = 'AddForceXY' and parameters[4]='1' and preceding-sibling::actions[type/value='Create']/parameters[2] = parameters[1]) or
                                 ($typeValue = 'AddForceXY' and ancestor::layouts/objectsGroups/name = parameters[1]) or
-                                ($typeValue = 'ChangeAnimation' and (parameters[2] != '=' or contains(parameters[3], '.Animation()'))) or
+                                ($typeValue = 'ChangeAnimation' and (parameters[2] != '=' or contains(parameters[3], '.Animation()') or contains(parameters[3], '.Variable('))) or
                                 ($typeValue = 'TextObject::String' and parameters[2] = '=' and (contains(parameters[3], '.Animation()') or contains(parameters[3], '.String()') or contains(parameters[3], '.DraggableSliderControl::') or contains(parameters[3], '.Health::'))) or
                                 (($typeValue='ChangeAnimation' or $typeValue='Opacity') and ancestor::externalEvents[associatedLayout=/game/layouts[objectsGroups/name=current()/parameters[1]]/name]) or
                                 ($typeValue = 'Opacity' and /game/objects/name = parameters[1]) or

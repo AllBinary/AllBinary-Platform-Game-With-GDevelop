@@ -13,6 +13,13 @@ public class GDCameraProjection {
         GDCameraProjection.instance = projection;
     }
 
+    public boolean supportsSliderRotation() {
+        return false;
+    }
+
+    public void rotateSlider(final Graphics graphics, final double zoom, final int angle, final int centerX, final int centerY) {
+    }
+
     public boolean supportsWidthScale() {
         return false;
     }

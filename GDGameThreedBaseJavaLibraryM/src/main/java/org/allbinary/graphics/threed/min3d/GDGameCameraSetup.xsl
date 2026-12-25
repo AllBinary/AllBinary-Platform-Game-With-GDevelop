@@ -176,12 +176,24 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             <xsl:for-each select="cameras" >
                 <xsl:if test="position() = <GD_CURRENT_INDEX> + 1 and type = 'thirdperson'" >
                     <xsl:for-each select="thirdperson" >
+                    <xsl:if test="object" >
     @Override
     public BasicArrayList getTargetList() {
         return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="object" />GDGameLayerList;
     }
+                    </xsl:if>
                     </xsl:for-each>
-                    <xsl:for-each select="world[type = 'forest']" >
+                    <xsl:for-each select="world[type = 'forest' and last = 'true']" >
+
+    //The texts of this scene are over the forest of the scene before it
+    private final GDGameWorld gdGameWorld = new GDGameLastForestWorld();
+
+    @Override
+    public GDGameWorld getWorld() {
+        return this.gdGameWorld;
+    }
+                    </xsl:for-each>
+                    <xsl:for-each select="world[type = 'forest' and not(last = 'true')]" >
 
     private final GDGameWorld gdGameWorld = new GDGameForestWorld() {
         <xsl:if test="demo = 'true'" >

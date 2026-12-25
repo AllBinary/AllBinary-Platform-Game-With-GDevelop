@@ -714,7 +714,10 @@ Created By: Travis Berthelot
         <xsl:choose>
             <xsl:when test="contains($token,'.Swipe::') and (contains($token,'StartPointX()') or contains($token,'StartPointY()') or contains($token,'EndPointX()') or contains($token,'EndPointY()'))">this.globals.instructions.swipePoint("<xsl:value-of select="$token"/>")</xsl:when>
             <xsl:when test="substring-after($token,'.')='PointX(globals.Center)' or substring-after($token,'.')='PointX(globals.Centre)' or substring-after($token,'.')='PointY(globals.Center)' or substring-after($token,'.')='PointY(globals.Centre)'">
-                <xsl:value-of select="substring-before($token,'.')"/>.Center<xsl:value-of select="substring(substring-after($token,'.Point'),1,1)"/>()
+                <xsl:variable name="sourceName" select="substring-before($token,'.')"/>
+                <xsl:variable name="pressedSource" select="ancestor::events[1]/conditions[type/value='IsCursorOnObject' and parameters[1]=$sourceName] and ancestor::events/conditions[type/value='MouseButtonPressed'] and ancestor::layouts[1]/objects/name=$sourceName"/>
+                <xsl:if test="$pressedSource">this.globals.instructions.pressedCenter(this.globals.<xsl:value-of select="$sourceName"/>GDGameLayerList,<xsl:value-of select="contains($token,'.PointX(')"/>,</xsl:if>
+                <xsl:value-of select="substring-before($token,'.')"/>.Center<xsl:value-of select="substring(substring-after($token,'.Point'),1,1)"/>()<xsl:if test="$pressedSource">)</xsl:if>
             </xsl:when>
             <xsl:when test="ancestor::events/variables[type='number']/name=$token">this.globals.instructions.eventNumber("<xsl:value-of select="$token"/>")</xsl:when>
             <xsl:when test="contains($token,'].') and ancestor::layouts[1]/variables[type='array']/name=substring-before($token,'[')">this.globals.instructions.structureNumber("<xsl:value-of select="substring-before($token,'[')"/>", "<xsl:value-of select="substring-before(substring-after($token,'['),']')"/>", "<xsl:value-of select="substring-after($token,'].')"/>")</xsl:when>

@@ -8,6 +8,7 @@ import org.allbinary.animation.IndexedAnimationBehavior;
 import org.allbinary.animation.NullAnimationFactory;
 import org.allbinary.game.identification.Group;
 import org.allbinary.game.layer.GDAnimationBehaviorBase;
+import org.allbinary.game.layer.GDCameraProjection;
 import org.allbinary.game.layer.GDGameLayer;
 import org.allbinary.game.layer.GDMarchingField;
 import org.allbinary.game.layer.GDParticleEmitter;
@@ -145,6 +146,65 @@ public final class GDInstructionPickingTest extends TestCase {
         }
         assertEquals(-29,held.getYP());
         assertEquals(-27,tapped.getYP());
+    }
+
+    public void testScaledDisjointPolygonsKeepTheGap() throws Exception {
+        final GDGameLayer mask = this.layer(100);
+        final GDGameLayer box = this.layer(95);
+        mask.gdObject.centeredParts = new double[][] {
+            {-23,-3,-17,-3,-17,3,-23,3},
+            {17,-3,23,-3,23,3,17,3}
+        };
+        mask.gdObject.scaleX = 5;
+        mask.gdObject.scaleY = 5;
+        assertFalse(GDInstruction.intersects(box,mask));
+        box.gdObject.setX(195);
+        assertTrue(GDInstruction.intersects(box,mask));
+        box.gdObject.setX(-5);
+        assertTrue(GDInstruction.intersects(mask,box));
+        box.gdObject.setY(20);
+        assertFalse(GDInstruction.intersects(mask,box));
+        mask.gdObject.scaleX = 0;
+        assertFalse(GDInstruction.intersects(mask,box));
+    }
+
+    public void testOrbitStateBelongsToEmitter() throws Exception {
+        final GDGameLayer first = this.layer(10);
+        final GDGameLayer second = this.layer(50);
+        final GDInstruction change = this.node("OrbitingObjects::OrbitingObjectEmitter::SetRadiusX",false,
+                "Target","Orbit","+","25").withOrbit(10,45,300,50,-90,0,0,false);
+        assertTrue(change.execute());
+        final GDInstructionState state = this.scene.instructions;
+        final GDInstructionState.Orbit one = state.orbits.get(first).get("Orbit");
+        final GDInstructionState.Orbit two = state.orbits.get(second).get("Orbit");
+        assertNotSame(one,two);
+        assertEquals(325.0,one.radiusX,0.001);
+        assertEquals(50.0,two.radiusY,0.001);
+        assertEquals(10.0,two.quantity,0.001);
+        assertTrue(this.node("OrbitingObjects::OrbitingObjectEmitter::SetRadiusY",false,
+                "Target","Orbit","=","-120").withOrbit(10,45,300,50,-90,0,0,false).execute());
+        assertEquals(325.0,two.radiusX,0.001);
+        assertEquals(-120.0,one.radiusY,0.001);
+        state.reset();
+        assertTrue(state.orbits.isEmpty());
+    }
+
+    public void testVerticalSliderCoordinates() throws Exception {
+        final GDGameLayer slider = this.layer(10);
+        final GDCameraProjection previous = GDCameraProjection.getInstance();
+        try {
+            GDCameraProjection.install(new GDCameraProjection() {
+                @Override
+                public boolean supportsSliderRotation() { return true; }
+            });
+            slider.setSliderAngle(270);
+            assertEquals(18,slider.sliderCoordinate(15,2,true));
+            assertEquals(5,slider.sliderCoordinate(15,2,false));
+            slider.setSliderAngle(0);
+            assertEquals(15,slider.sliderCoordinate(15,2,true));
+        } finally {
+            GDCameraProjection.install(previous);
+        }
     }
 
     public void testPersistentAndTransientLineFrames() throws Exception {

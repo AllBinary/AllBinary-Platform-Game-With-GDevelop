@@ -206,7 +206,7 @@ public final class GDInstructionState {
     private boolean inside(final GDGameLayer layer, final GPoint point) {
         if (!this.layerVisible(layer.gdObject.gdLayerName)) { return false; }
         return RectangleCollisionUtil.getInstance().isInside(layer.getXP(), layer.getYP(), layer.getX2(), layer.getY2(),
-                point.getX(), point.getY());
+                layer.sliderCoordinate(point.getX(),point.getY(),true),layer.sliderCoordinate(point.getX(),point.getY(),false));
     }
 
     private final WeakHashMap<GDGameLayer, HashSet<String>> disabledBehaviors = new WeakHashMap<>();
@@ -302,6 +302,16 @@ public final class GDInstructionState {
         return count > 0;
     }
 
+    public int pressedCenter(final BasicArrayList objects, final boolean horizontal, final int fallback) {
+        for (int index=0; index<objects.size(); index++) {
+            final GDGameLayer layer = (GDGameLayer)objects.get(index);
+            if (this.pressing(layer)) {
+                return horizontal ? layer.gdObject.CenterX() : layer.gdObject.CenterY();
+            }
+        }
+        return fallback;
+    }
+
     public boolean pressingAny(final BasicArrayList objects) {
         for (int i = 0; i < objects.size(); i++) {
             if (this.pressing((GDGameLayer) objects.get(i))) { return true; }
@@ -370,7 +380,8 @@ public final class GDInstructionState {
     int pressingX(final GDGameLayer layer) {
         for (final Integer id : this.pressedPoints.keySet()) {
             if (this.inside(layer, this.pressedPoints.get(id)) && this.touchPoints.containsKey(id)) {
-                return this.touchPoints.get(id).getX();
+                final GPoint point = this.touchPoints.get(id);
+                return layer.sliderCoordinate(point.getX(),point.getY(),true);
             }
         }
         return layer.getXP();
@@ -434,6 +445,62 @@ public final class GDInstructionState {
         return false;
     }
 
+    static final class Orbit {
+        double quantity;
+        double speed;
+        double radiusX;
+        double radiusY;
+        double spin;
+        double angle;
+        int depth;
+        boolean fillGap;
+        final WeakHashMap<GDGameLayer,Double> offsets = new WeakHashMap<>();
+
+        void animate(final GDInstructionState state, final GDGameLayer center, final GDExtensionObjectList factory,
+                final double seconds) throws Exception {
+            final ArrayList<GDGameLayer> children = new ArrayList<>();
+            for (int index=0; index<factory.instances.size(); index++) {
+                final GDGameLayer child = (GDGameLayer)factory.instances.get(index);
+                if (!child.isDestroyed() && center.linkedGDGameLayerList.contains(child)) {
+                    children.add(child);
+                }
+            }
+            final int count = Math.max(0,(int)this.quantity);
+            final boolean changed = count!=children.size();
+            while (children.size()>count) {
+                final GDGameLayer removed = children.remove(children.size()-1);
+                center.linkedGDGameLayerList.remove(removed);
+                removed.linkedGDGameLayerList.remove(center);
+                this.offsets.remove(removed);
+                removed.setDestroyed(true);
+            }
+            while (children.size()<count) {
+                final GDGameLayer child = factory.create(state,center.getXP(),center.getYP(),center.gdObject.gdLayerName);
+                center.linkedGDGameLayerList.add(child);
+                child.linkedGDGameLayerList.add(center);
+                children.add(child);
+            }
+            this.angle = (this.angle + this.speed*seconds)%360;
+            for (int index=0; index<count; index++) {
+                final GDGameLayer child = children.get(index);
+                if (!this.offsets.containsKey(child) || (changed && this.fillGap)) {
+                    this.offsets.put(child,360.0*(index+1)/count);
+                }
+                final double radians = Math.toRadians(this.angle + this.offsets.get(child));
+                final int x = center.getXP() + (int)Math.round((center.gdObject.width-child.gdObject.width)*0.5 + this.radiusX*Math.cos(radians));
+                final int y = center.getYP() + (int)Math.round((center.gdObject.height-child.gdObject.height)*0.5 + this.radiusY*Math.sin(radians));
+                final int z = center.getZP()+this.depth;
+                final boolean reorder = child.getZP()!=z;
+                child.setPosition(x,y,z);
+                child.gdObject.zOrder = z;
+                child.updateGDObject(0);
+                if (reorder) { state.updateDepth(child); }
+                if (this.spin!=0) { state.eventForces.rotate(child,this.spin*seconds); }
+            }
+        }
+    }
+
+    final WeakHashMap<GDGameLayer,HashMap<String,Orbit>> orbits = new WeakHashMap<>();
     final HashMap<String, Double> sceneFractions = new HashMap<>();
     final HashMap<String, Double> eventNumbers = new HashMap<>();
 
@@ -1092,6 +1159,7 @@ public final class GDInstructionState {
     public void reset() {
         this.initialDepthChecked=false;
         this.initialDepthPending=false;
+        this.orbits.clear();
         this.sceneFractions.clear();
         this.attachments.clear();
         this.oscillations.clear();

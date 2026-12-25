@@ -244,6 +244,23 @@ public class GDGameLayer
     public double textureOffsetY;
     public GDWorldImage[] worldImage = GDGameLayer.NO_WORLD_IMAGE;
 
+    private int sliderAngle;
+
+    public void setSliderAngle(final int angle) {
+        this.sliderAngle = GDCameraProjection.getInstance().supportsSliderRotation() ? angle : 0;
+    }
+
+    public int sliderCoordinate(final int x, final int y, final boolean horizontal) {
+        if (this.sliderAngle==0) { return horizontal ? x : y; }
+        final double centerX = (this.getXP()+this.getX2())*0.5;
+        final double centerY = (this.getYP()+this.getY2())*0.5;
+        final double angle = Math.toRadians(this.sliderAngle);
+        final double dx = x-centerX;
+        final double dy = y-centerY;
+        return (int)Math.round(horizontal ? centerX+dx*Math.cos(angle)+dy*Math.sin(angle)
+                : centerY-dx*Math.sin(angle)+dy*Math.cos(angle));
+    }
+
     public int viewOriginX;
     public GDMinimap minimap = GDMinimap.NONE;
 
@@ -902,6 +919,9 @@ public class GDGameLayer
             final Graphics spriteGraphics=widthScale==1.0f ? graphics : projection.scaleWidth(graphics,widthScale,x);
             if (this.mirrored) { projection.reflect(graphics,zoom,y,this.gdObject.height); }
             else if (zoom != 1.0) { projection.transform(graphics,zoom); }
+            if (this.sliderAngle!=0) {
+                projection.rotateSlider(graphics,zoom,this.sliderAngle,x+(this.getX2()-this.getXP())/2,y+(this.getY2()-this.getYP())/2);
+            }
             try {
                 if (this.field != GDMarchingField.EMPTY) { this.field.paintFill(graphics); }
                 if (this.fieldMask != GDMarchingField.EMPTY && this.worldImage.length > 0) {
@@ -942,7 +962,7 @@ public class GDGameLayer
                     this.bitmapText.paint(graphics,x,y);
                 }
             } finally {
-                if (this.mirrored || zoom != 1.0) { projection.transform(graphics,1.0); }
+                if (this.sliderAngle!=0 || this.mirrored || zoom != 1.0) { projection.transform(graphics,1.0); }
             }
             
             if (this.minimap != GDMinimap.NONE) { this.minimap.paint(graphics,x,y); }

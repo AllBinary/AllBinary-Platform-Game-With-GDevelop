@@ -843,7 +843,7 @@ Created By: Travis Berthelot
                     //instances - START - layout
                     <xsl:for-each select="instances" >
                         <xsl:variable name="textObjectTextName" >TextObject::Text:<xsl:value-of select="name" /></xsl:variable>
-                        <xsl:if test="contains($objectsAsString, $textObjectTextName)" >
+                        <xsl:if test="name=../objects[type='TextObject::Text']/name or name=/game/objects[type='TextObject::Text']/name" >
                         //TextObject::Text instance - layout
                         this.textObjectText<xsl:value-of select="position()" />(x, y);
                         </xsl:if>
@@ -856,7 +856,7 @@ Created By: Travis Berthelot
                     //instances - START - layout
                     <xsl:for-each select="instances" >
                         <xsl:variable name="textObjectTextName" >TextObject::Text:<xsl:value-of select="name" /></xsl:variable>
-                        <xsl:if test="contains($objectsAsString, $textObjectTextName)" >
+                        <xsl:if test="name=../objects[type='TextObject::Text']/name or name=/game/objects[type='TextObject::Text']/name" >
                         //TextObject::Text instance - layout
                         private void textObjectText<xsl:value-of select="position()" />(final int x, final int y) {
                             final int <xsl:value-of select="name" />Size = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />RectangleList.size();

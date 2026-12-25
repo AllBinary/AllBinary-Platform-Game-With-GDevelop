@@ -426,6 +426,10 @@ public class GDUtil {
         return Math.log((double) value);
     }
 
+    public double sqrt(final double value) {
+        return Math.sqrt(value);
+    }
+
     public double sin(final double angle) {
         return Math.sin(angle);
     }

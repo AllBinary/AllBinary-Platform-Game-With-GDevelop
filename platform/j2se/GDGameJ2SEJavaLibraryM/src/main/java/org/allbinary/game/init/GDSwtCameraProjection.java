@@ -10,6 +10,29 @@ import org.microemu.device.swt.SwtDisplayGraphics;
 
 public final class GDSwtCameraProjection extends GDCameraProjection {
     @Override
+    public boolean supportsSliderRotation() {
+        return true;
+    }
+
+    @Override
+    public void rotateSlider(final Graphics graphics, final double zoom, final int angle, final int centerX, final int centerY) {
+        if (!(graphics instanceof SwtDisplayGraphics)) { return; }
+        final Transform matrix = new Transform(Display.getDefault());
+        try {
+            final SwtDisplayGraphics swt = (SwtDisplayGraphics)graphics;
+            final GDUtil util = GDUtil.getInstance();
+            final float scale = (float)zoom;
+            matrix.setElements(scale,0,0,scale,util.SceneWindowWidth()*(1-scale)/2,util.SceneWindowHeight()*(1-scale)/2);
+            matrix.translate(centerX,centerY);
+            matrix.rotate(angle);
+            matrix.translate(-centerX,-centerY);
+            swt.g.setTransform(matrix);
+        } finally {
+            matrix.dispose();
+        }
+    }
+
+    @Override
     public boolean supportsWidthScale() {
         return true;
     }

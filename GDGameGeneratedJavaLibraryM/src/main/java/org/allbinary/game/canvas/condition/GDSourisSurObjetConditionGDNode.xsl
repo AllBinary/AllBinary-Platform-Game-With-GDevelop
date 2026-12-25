@@ -109,6 +109,8 @@ Created By: Travis Berthelot
 
                         //private final DisplayPointScalar displayPointScalar = DisplayPointScalar.getInstance();
 
+                        <xsl:variable name="createOnPress" select="../../conditions[type/value='MouseButtonPressed'] and ../../conditions[type/value='BuiltinCommonInstructions::Once'] and count(../conditions)=1 and ../actions[type/value='Create' and contains(parameters[3],'.PointX(')] and ancestor::layouts[1]/objects/name=parameters[1]"/>
+                        <xsl:if test="$createOnPress">private long createdOnPress = -1;</xsl:if>
                         //IsCursorOnObject - runnable
                         <xsl:if test="not(contains($forExtension, 'found'))" >
                         private final Runnable runnable = new ABRunnable() {
@@ -193,7 +195,15 @@ Created By: Travis Berthelot
 
                         <xsl:if test="contains($press, 'found') or contains($release, 'found')" >
                             //if(this.currentRunnable != this.runnable) {
-                                this.currentRunnable = this.runnable;
+                                <xsl:choose>
+                                    <xsl:when test="$createOnPress">
+                                if (this.createdOnPress==this.globals.instructions.pressNumber() ||
+                                        !this.globals.instructions.pressingAny(this.globals.<xsl:value-of select="parameters[1]"/>GDGameLayerList)) { return false; }
+                                this.createdOnPress = this.globals.instructions.pressNumber();
+                                this.runnable.run();
+                                    </xsl:when>
+                                    <xsl:otherwise>                                this.currentRunnable = this.runnable;</xsl:otherwise>
+                                </xsl:choose>
                             //} else {
                                 //Best to not remark out when parent conditions include: SourisBouton, SourisSurObjet, or KeyFromTextPressed
                                 //this.logUtil.putF(this.commonStrings.EXCEPTION_LABEL + "Runnable already set: " + CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS, new Exception());
@@ -266,7 +276,7 @@ Created By: Travis Berthelot
 
                                         //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="$conditionNodeId" /> + "press", this, this.commonStrings.PROCESS);
                                         
-                                        return this.process();
+                                        <xsl:choose><xsl:when test="$createOnPress">this.process(); return false;</xsl:when><xsl:otherwise>return this.process();</xsl:otherwise></xsl:choose>
                                         
                                     } else if(lastMotionGestureInput == this.touchMotionGestureFactory.RELEASED) {
                                     

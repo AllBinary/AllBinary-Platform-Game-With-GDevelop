@@ -42,6 +42,42 @@
             <artifactId>GDGameThreedPlayN2</artifactId>
             <version>1.0.0-SNAPSHOT</version>
         </dependency>
+        <!-- The menu tab and the text as they are now, before the copies in AllBinaryPlatform2HTMLTemp -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>AnimationLibrary</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <classifier>sources</classifier>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationFormJavaLibrary</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationFormJavaLibrary</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <classifier>sources</classifier>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
         <!-- The sources come from the jars: only what a page reaches is compiled. -->
         <dependency>
             <groupId>org.allbinary</groupId>
@@ -1476,18 +1512,6 @@
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>AllBinaryLayerJavaLibrary</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-            <classifier>sources</classifier>
-            <exclusions>
-                <exclusion>
-                    <groupId>*</groupId>
-                    <artifactId>*</artifactId>
-                </exclusion>
-            </exclusions>
-        </dependency>
-        <dependency>
-            <groupId>org.allbinary</groupId>
-            <artifactId>AnimationLibrary</artifactId>
             <version>1.0.0-SNAPSHOT</version>
             <classifier>sources</classifier>
             <exclusions>
