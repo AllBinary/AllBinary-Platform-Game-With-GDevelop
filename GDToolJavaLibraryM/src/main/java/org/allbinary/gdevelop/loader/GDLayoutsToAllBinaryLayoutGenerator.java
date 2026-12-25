@@ -238,6 +238,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
         this.gdData.GD_OPENGL_TWO_D_J2SE_GLOBAL_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY,
         this.gdData.GD_OPENGL_TWO_D_LAZY_J2SE_GLOBAL_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY,
         this.gdData.GD_OPENGL_TWO_D_ANDROID_GLOBAL_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY,
+        this.gdData.GD_OPENGL_TWO_D_HTML_GLOBAL_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY,
         this.gdData.GD_OPENGL_THREED_GLOBAL_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY,
         this.gdData.GD_GLOBAL_RESOURCES,
         this.gdData.GD_THREED_GLOBAL_RESOURCES,
@@ -254,6 +255,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
         this.gdData.GD_OPENGL_TWO_D_J2SE_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY,
         this.gdData.GD_OPENGL_TWO_D_LAZY_J2SE_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY,
         this.gdData.GD_OPENGL_TWO_D_ANDROID_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY,
+        this.gdData.GD_OPENGL_TWO_D_HTML_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY,
         this.gdData.GD_OPENGL_THREED_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY,
         this.gdData.GD_ANDROID_TOUCH_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY,
         this.gdData.GD_J2SE_TOUCH_GAME_RESOURCES_IMAGE_ANIMATION_FACTORY,
@@ -285,6 +287,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
         this.gdPaths.GEN_PATH + "resource\\GDGameOpenGLTwoDJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image\\GD",
         this.gdPaths.GEN_PATH + "resource\\GDGameOpenGLTwoDLazyJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image\\GD",
         this.gdPaths.GEN_PATH + "resource\\GDGameOpenGLTwoDAndroidImageAnimationInterfaceResourceFactoryJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image\\GD",
+        this.gdPaths.GEN_PATH + "resource\\GDGameOpenGLTwoDHTMLImageAnimationInterfaceResourceFactoryJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image\\GD",
         this.gdPaths.GEN_PATH + "resource\\GDGameOpenGLThreedAnimationResourceJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image\\GD",
         this.gdPaths.GEN_PATH + "GDGamePreBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\GD",
         this.gdPaths.GEN_PATH + "GDGameThreedPreBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\GD",
@@ -301,6 +304,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
         this.gdPaths.GEN_PATH + "resource\\GDGameOpenGLTwoDJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image\\GD",
         this.gdPaths.GEN_PATH + "resource\\GDGameOpenGLTwoDLazyJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image\\GD",
         this.gdPaths.GEN_PATH + "resource\\GDGameOpenGLTwoDAndroidImageAnimationInterfaceResourceFactoryJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image\\GD",
+        this.gdPaths.GEN_PATH + "resource\\GDGameOpenGLTwoDHTMLImageAnimationInterfaceResourceFactoryJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image\\GD",
         this.gdPaths.GEN_PATH + "resource\\GDGameOpenGLThreedAnimationResourceJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image\\GD",
         this.gdPaths.GEN_PATH + "resource\\GDGameAndroidImageAnimationInterfaceResourceFactoryJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image\\GD",
         this.gdPaths.GEN_PATH + "resource\\GDGameJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image\\GD",
@@ -332,6 +336,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
         "GameTwoDGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.java",
         "GameTwoDGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.java",
         "GameTwoDGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.java",
+        "GameTwoDGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.java",
         "GameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.java",
         "GlobalSpecialAnimationResources.java",
         "GlobalSpecialAnimationResources.java",
@@ -345,6 +350,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
         "GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.java",
         "GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.java",
         "GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.java",
+        "GameTwoDGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.java",
         "GameTwoDGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.java",
         "GameTwoDGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.java",
         "GameTwoDGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.java",
@@ -1173,7 +1179,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
 
                 stringMaker.delete(0, stringMaker.length());
                 String outputFilePath = this.gdPaths.getOutputPath(stringMaker.append(RESOURCE_LOADER_OUTPUT_FILE_PATH_ARRAY[index2]).appendint(index).append(RESOURCE_LOADER_OUTPUT_FILE_PATH_END_ARRAY[index2]).toString());
-                if (index2 < 15) {
+                if (index2 < 16) {
                     stringMaker.delete(0, stringMaker.length());
                     outputFilePath = this.gdPaths.getOutputPath(stringMaker.append(RESOURCE_LOADER_OUTPUT_FILE_PATH_ARRAY[index2]).append(RESOURCE_LOADER_OUTPUT_FILE_PATH_END_ARRAY[index2]).toString());
                 }

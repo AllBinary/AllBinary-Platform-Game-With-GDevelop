@@ -288,6 +288,11 @@ public class GDDelete {
               gdPaths.GEN_PATH + "resource\\GDGameLazyHTMLImageAnimationInterfaceResourceFactoryJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image", this.gdToolStrings.JAVA);
         
         this.process(files17, exclusionList7);
+
+        final BasicArrayList files17b = this.getFiles(
+              gdPaths.GEN_PATH + "resource\\GDGameOpenGLTwoDHTMLImageAnimationInterfaceResourceFactoryJavaLibraryM\\src\\main\\java\\org\\allbinary\\animation\\image", this.gdToolStrings.JAVA);
+
+        this.process(files17b, exclusionList7);
         
         final BasicArrayList exclusionList8 = new BasicArrayListD();
         

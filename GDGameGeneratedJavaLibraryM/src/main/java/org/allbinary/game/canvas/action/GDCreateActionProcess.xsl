@@ -269,6 +269,9 @@ Created By: Travis Berthelot
                     </xsl:variable>
 
                     //processCreateGD
+                    <!-- The same layer array carries both selections. Emit a single method signature. -->
+                    <xsl:variable name="combinedSelection" select="contains($hasForEachProcessGD,'found') and contains($hasCollisionProcessGD,'found')"/>
+                    <xsl:if test="not($combinedSelection)">
                     <xsl:call-template name="parentSelectionNodeProcessGD" >
                         <xsl:with-param name="totalRecursions" >0</xsl:with-param>
                         <xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param>
@@ -276,7 +279,8 @@ Created By: Travis Berthelot
                         <xsl:with-param name="secondGameLayer2" ><xsl:value-of select="$name" /></xsl:with-param>
                         <xsl:with-param name="callEnding" >Create</xsl:with-param>
                     </xsl:call-template>
-                    <xsl:if test="not(contains($hasKnownParamsFromParent, 'found'))" >
+                    </xsl:if>
+                    <xsl:if test="$combinedSelection or not(contains($hasKnownParamsFromParent, 'found'))" >
                       @Override
                       public boolean processCreateGD(final GDGameLayer[] gameLayerArray) throws Exception {
 

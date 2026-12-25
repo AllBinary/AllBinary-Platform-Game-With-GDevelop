@@ -407,10 +407,36 @@ public final class GDInstruction extends GDInstructionOperands {
         return this.selection.get(this.selected);
     }
 
+    private int sceneConditionArguments = -1;
+
+    public GDInstruction withSceneCondition(final GDNode node, final int count) {
+        this.behaviorExpressions.put(this.type,node);
+        this.sceneConditionArguments = count;
+        return this;
+    }
+
+    private boolean evaluateSceneCondition(final int index, final GDGameLayer[] picked) throws Exception {
+        final GDNode node = this.behaviorExpressions.get(this.type);
+        if (this.sceneConditionArguments == 0) {
+            node.processExtensionParams(new Object[1],new int[1],new long[1],new float[1]);
+            return this.inverted != Boolean.TRUE.equals(node.getReturnValue());
+        }
+        this.collect(this.p(1),this.selection);
+        for (int i=0; i<this.selection.size(); i++) {
+            final GDGameLayer layer = this.selection.get(i);
+            if (index>=0 && index!=i) { continue; }
+            if (picked.length>0 && this.sourceLayer(this.selection)!=layer) { continue; }
+            node.processExtensionParams(new Object[]{"",layer},new int[2],new long[2],new float[2]);
+            if (Boolean.TRUE.equals(node.getReturnValue())) { return !this.inverted; }
+        }
+        return this.inverted;
+    }
+
     private boolean execute(final int index, final GDGameLayer[] picked) throws Exception {
         this.context = picked;
         this.selection.clear();
         this.selected = 0;
+        if (this.sceneConditionArguments >= 0) { return this.evaluateSceneCondition(index,picked); }
         final String name = this.p(0);
         switch (this.type) {
             case "SpriteMasking::MaskWithShapePainter":
@@ -948,6 +974,15 @@ public final class GDInstruction extends GDInstructionOperands {
         return this;
     }
 
+    private double swipeSeconds;
+    private double swipeDistance;
+
+    public GDInstruction withSwipe(final double seconds, final double distance) {
+        this.swipeSeconds=seconds;
+        this.swipeDistance=distance;
+        return this;
+    }
+
     public GDInstruction withBehaviorExpression(final String function, final GDNode node) {
         this.behaviorExpressions.put(function, node);
         return this;
@@ -1310,6 +1345,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 || this.type.equals("DraggablePhysics::DraggablePhysics::SetFrequency")
                 || this.type.equals("DraggablePhysics::DraggablePhysics::SetDamping")
                 || this.type.equals("DraggablePhysics::DraggablePhysics::ReleaseDrag") || this.type.equals("PanelSpriteSlider::PanelSpriteSlider::SetValue")
+                || this.type.equals("FaceForward::FaceForward::SetRotationSpeed")
                 || this.type.equals("Checkbox::Checkbox::SetChecked")
                 || this.type.equals("DraggableSliderControl::DraggableSliderControl::SetValue")
                 || this.type.equals("BitmapText::SetTint") || this.type.equals("BitmapText::BitmapTextObject::SetText")
@@ -1392,6 +1428,12 @@ public final class GDInstruction extends GDInstructionOperands {
         }
         if ("AbilityBar::AbilityBar::WasTriggered".equals(this.type)) { return layer.abilities.triggered(this.s(1)); }
         if ("ScoreCounter::ScoreCounter::Score".equals(this.type)) { return this.matches(layer.score(),1); }
+        if (this.type.equals("Swipe::Swipe::IsDone")) {
+            final GDInstructionState.Swipe gesture=this.state.objectSwipe;
+            gesture.enabled=true;
+            return gesture.endFrame==this.state.frameIndex() && gesture.end-gesture.start<=this.swipeSeconds*1000
+                    && gesture.measure("Length")>=this.swipeDistance;
+        }
         if (this.behaviorExpressions.containsKey(this.type)) {
             final GDNode node = this.behaviorExpressions.get(this.type);
             final Object[] args = new Object[this.parameters.length + 1];
@@ -1404,6 +1446,9 @@ public final class GDInstruction extends GDInstructionOperands {
             }
             node.processExtensionParams(args, new int[args.length], new long[args.length], new float[args.length]);
             final Object result = node.getReturnValue();
+            if (result instanceof String && this.parameters.length>=4) {
+                return GDInstructionOperands.compare(((String)result).compareTo(this.s(3)),this.p(2),0);
+            }
             if (result instanceof Number && this.parameters.length >= 4 &&
                     ("=".equals(this.p(2)) || "!=".equals(this.p(2)) || this.p(2).startsWith("<") || this.p(2).startsWith(">"))) {
                 return this.matches(((Number)result).doubleValue(), 2);
@@ -1469,6 +1514,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 final String effect = this.s(1);
                 return object.hasEffect(effect) && !"false".equals(this.state.effects(layer).get(effect));
             case "Checkbox::Checkbox::IsChecked": return layer.control().checked();
+            case "PanelSpriteSlider::PanelSpriteSlider::IsBeingDragged": return this.state.pressing(layer);
             case "Visible": return layer.isVisible();
             case "Invisible": return !layer.isVisible();
             case "Arret": return layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() == 0
@@ -1580,11 +1626,13 @@ public final class GDInstruction extends GDInstructionOperands {
                 final int sign = x + layer.getX2() < obstacle.getXP() + obstacle.getX2() ? -1 : 1;
                 final long value = layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled();
                 layer.getVelocityProperties().getVelocityXBasicDecimalP().setint(sign * (int)Math.abs(value));
+                this.state.eventForces.reflect(layer,true,sign);
                 layer.setPosition(x + sign * (dx + 1), y, layer.getZP());
             } else {
                 final int sign = y + layer.getY2() < obstacle.getYP() + obstacle.getY2() ? -1 : 1;
                 final long value = layer.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled();
                 layer.getVelocityProperties().getVelocityYBasicDecimalP().setint(sign * (int)Math.abs(value));
+                this.state.eventForces.reflect(layer,false,sign);
                 layer.setPosition(x, y + sign * (dy + 1), layer.getZP());
             }
             layer.gdObject.forceAngle = layer.linearVelocityAngle();
@@ -2034,10 +2082,12 @@ public final class GDInstruction extends GDInstructionOperands {
                 }
                 break;
             case "AddForceAL":
-                if (this.n(3) == 0 && !this.p(1).contains("LinearVelocityAngle(")) {
+                if (this.p(2).contains(".Value(") && this.n(3) != 0) {
+                    this.state.eventForces.add(layer,this.n(1),this.n(2));
+                } else if (this.n(3) == 0 && !this.p(1).contains("LinearVelocityAngle(")) {
                     this.state.eventForces.impulse(layer,this.n(1),this.n(2),this.util.globalsGameTickTimeDelayHelper.timeDelta);
                 } else {
-                    layer.AddForceUsingPolarCoordinates(this.p(1).contains("RandomFloatInRange(") ? this.n(1) : layer.linearVelocityAngle(),this.n(2),this.n(3));
+                    layer.AddForceUsingPolarCoordinates(this.p(1).contains("LinearVelocityAngle(") ? layer.linearVelocityAngle() : this.n(1),this.n(2),this.n(3));
                 }
                 break;
             case "AddForceXY":
@@ -2126,6 +2176,9 @@ public final class GDInstruction extends GDInstructionOperands {
             case "DraggablePhysics::DraggablePhysics::SetFrequency":
             case "DraggablePhysics::DraggablePhysics::SetDamping":
                 this.state.physics().dragSetting(layer,this.type.substring(this.type.lastIndexOf("::")+2),this.n(3));
+                break;
+            case "FaceForward::FaceForward::SetRotationSpeed":
+                this.variables.set(layer.gdObject,"__behavior." + this.p(1) + ".RotationSpeed",this.n(2));
                 break;
             case "PanelSpriteSlider::PanelSpriteSlider::SetValue":
                 this.state.panelControls.set(layer, this.n(2));

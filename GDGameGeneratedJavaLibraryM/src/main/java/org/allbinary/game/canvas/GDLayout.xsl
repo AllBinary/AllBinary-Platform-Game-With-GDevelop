@@ -450,8 +450,15 @@ Created By: Travis Berthelot
                         </xsl:if>
                         <xsl:call-template name="physicsBindings"/>
                         this.globals.instructions.update(this.globals);
+                    <xsl:if test="objects/behaviors[type='FPS::FPSDisplayer'] or .//parameters[contains(.,'FPS::FPS(') or contains(.,'FPS::PreciseFPS(')]">
+                        this.globals.instructions.recordFrame(System.currentTimeMillis());
+                        <xsl:for-each select="objects[type='TextObject::Text']/behaviors[type='FPS::FPSDisplayer']">
+                        this.globals.instructions.showFrameRate(this.globals.<xsl:value-of select="../name"/>GDGameLayerList,
+                            "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="prefix"/></xsl:call-template>",<xsl:value-of select="sum(DecimalDigits)"/>);
+                        </xsl:for-each>
+                    </xsl:if>
                     // Publish motion to the event sheet before post-event cleanup.
-                    <xsl:for-each select="objects[behaviors/type='AdvancedProjectile::AdvancedProjectile' or name=../events//actions[type/value='FireBullet::FireBullet::FireTowardPosition' or type/value='FireBullet::FireBullet::Fire']/parameters[5] or name=../events//actions[type/value='AddForceTowardPosition']/parameters[1] or name=../events//actions[type/value='AddForceXY' and parameters[4]='1']/parameters[1]]">
+                    <xsl:for-each select="objects[behaviors/type='AdvancedProjectile::AdvancedProjectile' or name=../events//actions[type/value='FireBullet::FireBullet::FireTowardPosition' or type/value='FireBullet::FireBullet::Fire']/parameters[5] or name=../events//actions[type/value='AddForceTowardPosition']/parameters[1] or name=../events//actions[type/value='AddForceAL' and parameters[4]='1' and contains(parameters[3],'.Value(')]/parameters[1] or name=../events//actions[type/value='AddForceXY' and parameters[4]='1']/parameters[1]]">
                         this.globals.instructions.eventForces.step(this.globals.<xsl:value-of select="name"/>GDGameLayerList, this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
                     </xsl:for-each>
                         <xsl:for-each select="objects/behaviors">
@@ -517,7 +524,7 @@ Created By: Travis Berthelot
                         <xsl:variable name="behaviorName" select="substring-after(type, '::')"/>
                         <xsl:variable name="definition" select="/game/eventsFunctionsExtensions[name=$extensionName]/eventsBasedBehaviors[name=$behaviorName]"/>
                         <xsl:variable name="post" select="$definition/eventsFunctions[name='doStepPostEvents']"/>
-                        <xsl:if test="$post//actions and (type='AutoTyping::Text_AutoTyping' or type='AdvancedProjectile::AdvancedProjectile' or type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement' or type='ScreenWrap::ScreenWrap' or not($post//actions[type/value!='SetStringVariable'])) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
+                        <xsl:if test="$post//actions and (type='FaceForward::FaceForward' or type='AutoTyping::Text_AutoTyping' or type='AdvancedProjectile::AdvancedProjectile' or type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement' or type='ScreenWrap::ScreenWrap' or not($post//actions[type/value!='SetStringVariable'])) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
                         ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__doStepPostEventsGDNode)
                             .stepBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
                             <xsl:for-each select="$definition/propertyDescriptors">
@@ -658,7 +665,7 @@ Created By: Travis Berthelot
                                    </xsl:for-each>
                                    <xsl:variable name="tintTargets" select="../events//actions[type/value='ChangeColor']/parameters[1] | /game/externalEvents[associatedLayout=current()/../name]//actions[type/value='ChangeColor']/parameters[1]"/>
                                    <xsl:variable name="tintGroups" select="(../objectsGroups | /game/objectsGroups)[name=$tintTargets]/objects/name"/>
-                                   <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and (name=$tintTargets or name=$tintGroups or ../objects/behaviors[type='SmoothCamera::SmoothCamera'] or behaviors[type='DraggablePhysics::DraggablePhysics'] or (../objects[bakedTileMap='true'] and not(fixedPanelSize)) or name=../events//actions[type/value='TourneVersPos']/parameters[1]) and not(gdBitmap)">
+                                   <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and (name=$tintTargets or name=$tintGroups or ../objects/behaviors[type='SmoothCamera::SmoothCamera'] or behaviors[type='DraggablePhysics::DraggablePhysics'] or (../objects[bakedTileMap='true'] and not(fixedPanelSize)) or behaviors[type='FaceForward::FaceForward'] or (behaviors[type='PlatformBehavior::PlatformerObjectBehavior'] and ../events//actions[type/value='CenterCameraOnObject']) or name=../events//actions[type/value='TourneVersPos']/parameters[1]) and not(gdBitmap)">
                                    gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
                                    </xsl:if>
                                    <!-- Keep a linked single-frame overlay aligned with its owner's origin. -->
@@ -728,6 +735,9 @@ Created By: Travis Berthelot
                                    <xsl:for-each select="behaviors[type = 'PlatformBehavior::PlatformerObjectBehavior']">
                                    <xsl:if test="not(ignoreDefaultControls='true')">
                                    this.globals.instructions.platforms.defaultControls(gameLayer, this.globals.instructions);
+                                   </xsl:if>
+                                   <xsl:if test="number(jumpSustainTime) &gt; 0">
+                                   this.globals.instructions.platforms.setJumpSustain(gameLayer,<xsl:value-of select="number(jumpSustainTime)"/>);
                                    </xsl:if>
                                    <xsl:for-each select="../behaviors[type = 'AdvancedJump::AdvancedJump' and PlatformerBehavior = current()/name]">
                                    this.globals.instructions.platforms.coyoteTime(gameLayer, <xsl:choose><xsl:when test="CoyoteTimeFrameDuration"><xsl:value-of select="CoyoteTimeFrameDuration"/></xsl:when><xsl:when test="CoyoteTime"><xsl:value-of select="CoyoteTime"/></xsl:when><xsl:otherwise>0.1</xsl:otherwise></xsl:choose>);

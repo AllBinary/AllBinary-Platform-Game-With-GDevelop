@@ -186,9 +186,10 @@ Created By: Travis Berthelot
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
-                <xsl:when test="($typeValue='NbObjet' and ancestor::events/conditions[type/value='Raycast' or type/value='RaycastToPosition']) or
+                <xsl:when test="$typeValue='PanelSpriteSlider::PanelSpriteSlider::IsBeingDragged' or
+                        ($typeValue='NbObjet' and (contains(parameters[3],'.Value(') or ancestor::events/conditions[type/value='Raycast' or type/value='RaycastToPosition'])) or
                         (($typeValue='VarObjet' or $typeValue='LinkedObjects::PickObjectsLinkedTo') and
-                         (../conditions[type/value='LinkedObjects::PickObjectsLinkedTo'] or ../actions[type/value='PathfindingBehavior::SetDestination']))">
+                         (../conditions[type/value='LinkedObjects::PickObjectsLinkedTo'] or ../actions[type/value='PathfindingBehavior::SetDestination'] or ../actions[type/value='AddForceAL' and contains(parameters[3],'.Value(')]))">
                     <xsl:call-template name="instructionConditionGDNode">
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                         <xsl:with-param name="forExtension" select="$forExtension"/>
@@ -1828,6 +1829,12 @@ Created By: Travis Berthelot
 
                 </xsl:when>
 
+                <xsl:when test="ancestor::layouts and /game/eventsFunctionsExtensions[name=substring-before($typeValue,'::')]/eventsFunctions[name=substring-after($typeValue,'::') and functionType='Condition' and count(parameters)&lt;=1 and not(parameters[type!='objectList']) and .//actions[type/value='SetReturnBoolean'] and not(.//events[type='BuiltinCommonInstructions::JsCode'])]">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
                 <xsl:otherwise>
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
                 </xsl:otherwise>

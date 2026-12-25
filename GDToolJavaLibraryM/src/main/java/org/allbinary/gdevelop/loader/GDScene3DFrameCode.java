@@ -174,7 +174,10 @@ final class GDScene3DFrameCode {
                         case "X": return "this.objectX("+literal(name.substring(0,dot))+")";
                         case "Y": return "this.objectY("+literal(name.substring(0,dot))+")";
                         case "Object3D::CenterZ": return owner+".centerZ()";
+                        case "GroundZ": return "this.terrainZ("+args.get(0)+","+args.get(1)+")";
                         case "Object3D::Depth": return owner+".depth";
+                        case "NavMeshCharacter::DestinationX": return "this.navigator("+owner+").targetX";
+                        case "NavMeshCharacter::DestinationY": return "this.navigator("+owner+").targetY";
                         case "Z": case "Object3D::Z": return owner+".z";
                         case "Angle": return owner+".angle";
                         case "RotationX": return owner+".rotationX";
@@ -285,6 +288,7 @@ final class GDScene3DFrameCode {
                     test="this.inRange("+subject+","+other+","+expression(p.getString(2))+","+nearest+")"; break;
                 case "Physics3D::CollisionStarted":
                     test="this.startedContact("+literal(p.getString(0))+","+literal(p.getString(2))+")"; break;
+                case "NavMeshPathfinding::PathFound":
                 case "PathfindingBehavior::PathFound":
                     test="this.navigator("+literal(p.getString(0))+").found"; break;
                 case "Raycaster3D::RaycastWithAngle":
@@ -516,6 +520,9 @@ final class GDScene3DFrameCode {
                 case "SetBooleanVariable":
                     statement="this.numbers.put("+literal(p.getString(0))+","+(Boolean.parseBoolean(p.getString(1))?"1.0":"0.0")+")";
                     break;
+                case "Physics3D::Physics3DBehavior::SetBodyType":
+                    if (!"\"Dynamic\"".equals(p.getString(2))) { throw new IllegalArgumentException(op.toString()); }
+                    statement=owner+".pushable=true; "+owner+".collider=true"; break;
                 case "Physics3D::Physics3DBehavior::SetFixedRotation":
                     statement=owner+".fixedRotation="+"yes".equals(p.getString(2)); break;
                 case "Physics3D::Physics3DBehavior::ApplyImpulse":
@@ -651,6 +658,11 @@ final class GDScene3DFrameCode {
                 case "SetStringObjectVariable":
                     if (!"=".equals(p.getString(2))) { throw new IllegalArgumentException(name); }
                     statement=owner+".strings.put("+literal(p.getString(1))+","+textExpression(p.getString(3))+")"; break;
+                case "NavMeshPathfinding::NavMeshCharacterBehavior::SetMaxSpeed":
+                    if (!"=".equals(p.getString(2))) { throw new IllegalArgumentException(op.toString()); }
+                    statement="this.navigator("+owner+").speedLimit("+expression(p.getString(3))+")"; break;
+                case "NavMeshPathfinding::MoveTo":
+                    statement="this.navigator("+owner+").destination("+expression(p.getString(2))+","+expression(p.getString(3))+","+expression(p.getString(4))+")"; break;
                 case "PathfindingBehavior::SetDestination":
                     statement="this.navigator("+literal(p.getString(0))+").destination("+expression(p.getString(3))+","+expression(p.getString(4))+")"; break;
                 case "Physics3D::Physics3DBehavior::ApplyForceTowardPosition":
@@ -669,7 +681,7 @@ final class GDScene3DFrameCode {
                 case "SetStringVariable":
                     statement="this.strings.put("+literal(p.getString(0))+","+textExpression(p.getString(2))+")"; break;
                 case "ActivateBehavior":
-                    if ("Pathfinding".equals(p.getString(1))) {
+                    if ("Pathfinding".equals(p.getString(1)) || "NavMeshCharacter".equals(p.getString(1))) {
                         statement="this.navigator("+literal(p.getString(0))+").activate("+"yes".equals(p.getString(2))+")";
                         break;
                     }

@@ -712,6 +712,7 @@ Created By: Travis Berthelot
         <xsl:param name="expression"/>
         <xsl:variable name="token" select="substring-before(concat($expression, ' '), ' ')"/>
         <xsl:choose>
+            <xsl:when test="contains($token,'.Swipe::') and (contains($token,'StartPointX()') or contains($token,'StartPointY()') or contains($token,'EndPointX()') or contains($token,'EndPointY()'))">this.globals.instructions.swipePoint("<xsl:value-of select="$token"/>")</xsl:when>
             <xsl:when test="substring-after($token,'.')='PointX(globals.Center)' or substring-after($token,'.')='PointY(globals.Center)'">
                 <xsl:value-of select="substring-before($token,'.')"/>.Center<xsl:value-of select="substring(substring-after($token,'.Point'),1,1)"/>()
             </xsl:when>

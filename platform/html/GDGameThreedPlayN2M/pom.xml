@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The code of the page of a 3D GDevelop game: the page, what the browser needs instead of Java classes, and the sources of the game.
+     GDGameThreedPlayN2WarM compiles it with GWT. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.allbinary.gwt.forplayn</groupId>
+        <artifactId>AllBinaryPlaynGWT</artifactId>
+        <version>2.0</version>
+        <relativePath />
+    </parent>
+    <groupId>org.allbinary.game.gd</groupId>
+    <artifactId>GDGameThreedPlayN2</artifactId>
+    <!-- GDGame Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- GDGame Version End -->
+    <name>GDGameThreedPlayN2</name>
+    <packaging>jar</packaging>
+    <properties>
+        <gd.root>${project.basedir}/../../..</gd.root>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+    </properties>
+    <build>
+        <sourceDirectory>src</sourceDirectory>
+        <resources>
+            <!-- GWT reads sources. The webgl folder is copied last, over the changed library classes. -->
+            <resource>
+                <directory>${basedir}/src</directory>
+                <excludes>
+                    <exclude>playn/webgl/**</exclude>
+                </excludes>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>prepare-overlay</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <property name="overlay" location="${project.build.outputDirectory}/playn/webgl" />
+                                <delete dir="${overlay}" />
+                                <!-- The modules of the game as they are, not in the overlay: a WebGL binding with the same name wins.
+                                     No JOGL classes or native libraries are linked into the War. -->
+                                <copy todir="${project.build.outputDirectory}" preservelastmodified="true">
+                                    <fileset dir="${gd.root}/platform/html/GDGameHTMLPlaynJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/GDGameJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/GDGameGeneratedJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/GDGameNoTouchJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/GDGameWavSoundsJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/GDGameThreedPreBaseJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/GDGameThreedBaseJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/GDGameForestWorldJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/resource/GDGameResourceJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/resource/GDGameOpenGLThreedAnimationResourceJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/resource/GDGameOpenGLTwoDHTMLImageAnimationInterfaceResourceFactoryJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/platform/j2se/GDGamePCClientInfoJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/platform/j2se/GDGameThreedBaseJ2SEWithSWTJOGLJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/platform/html/GDGameHTMLJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/replace_these_stub_projects/GDFormJavaLibraryM/src/main/java" includes="**/*.java" />
+                                </copy>
+
+                                <unzip src="${settings.localRepository}/org/allbinary/ABDKPlaynJavaLibrary/2.0/ABDKPlaynJavaLibrary-2.0-sources.jar" dest="${overlay}" overwrite="true">
+                                    <patternset>
+                                        <include name="org/allbinary/playn/AllBinaryPlayNGame.java" />
+                                    </patternset>
+                                </unzip>
+                                <replace file="${overlay}/org/allbinary/playn/AllBinaryPlayNGame.java" failOnNoReplacements="true" token="this.displayAccess.paint(this.graphics);" value="this.canvasLayer.begin().clear(); this.displayAccess.paint(this.graphics);" />
+
+                                <unzip src="${settings.localRepository}/j2me-json/json/1.0.0-SNAPSHOT/json-1.0.0-SNAPSHOT-sources.jar" dest="${overlay}" overwrite="true">
+                                    <patternset>
+                                        <include name="org/json/me/JSONObject.java" />
+                                    </patternset>
+                                </unzip>
+                                <replaceregexp file="${overlay}/org/json/me/JSONObject.java" match="@Override\s+protected final Object clone" replace="protected final Object clone" />
+                                <unzip src="${settings.localRepository}/min3d/Min3dBaseJavaLibrary/1.0.0-SNAPSHOT/Min3dBaseJavaLibrary-1.0.0-SNAPSHOT-sources.jar" dest="${overlay}" overwrite="true">
+                                    <patternset>
+                                        <include name="min3d/vos/Number3d.java" />
+                                    </patternset>
+                                </unzip>
+                                <replaceregexp file="${overlay}/min3d/vos/Number3d.java" match="@Override\s+public Number3d clone" replace="public Number3d clone" />
+                                <unzip src="${settings.localRepository}/org/allbinary/game/AllBinaryPlatform2HTMLTemp/1.0.0-SNAPSHOT/AllBinaryPlatform2HTMLTemp-1.0.0-SNAPSHOT.jar" dest="${overlay}" overwrite="true">
+                                    <patternset>
+                                        <include name="org/allbinary/logic/ABSystemWrapper.java" />
+                                    </patternset>
+                                </unzip>
+
+                                <unzip src="${settings.localRepository}/org/microemu/microemu-playn/2.0/microemu-playn-2.0-sources.jar" dest="${overlay}" overwrite="true">
+                                    <patternset>
+                                        <include name="org/microemu/device/playn/PlaynCanvasDisplayGraphics.java" />
+                                        <include name="javax/microedition/lcdui/Image.java" />
+                                        <include name="javax/microedition/lcdui/Font.java" />
+                                    </patternset>
+                                </unzip>
+                                <!-- A full opaque canvas would cover the WebGL scene beneath it. -->
+                                <replace file="${overlay}/org/microemu/device/playn/PlaynCanvasDisplayGraphics.java" failOnNoReplacements="true" token="this.g.fillRect(x, y, width, height);" value="if (x == 0 &amp;&amp; y == 0 &amp;&amp; width &gt;= this.g.width &amp;&amp; height &gt;= this.g.height &amp;&amp; org.allbinary.graphics.threed.min3d.renderer.PlayNScene.isOverlay()) this.g.clearRect(x, y, width, height); else this.g.fillRect(x, y, width, height);" />
+                                <!-- Pictures made of pixels -->
+                                <replace file="${overlay}/org/microemu/device/playn/PlaynCanvasDisplayGraphics.java" failOnNoReplacements="true" token="ForcedLogUtil.log(&quot;HTML5 does not drawRGB yet&quot;, this);" value="if (width &gt; 0 &amp;&amp; height &gt; 0) { final CoreCanvas pixels = PlayN.getInstance().graphics().createCanvas(width, height); pixels.image.setRgb(0, 0, width, height, rgbData, offset, scanlength); this.g.draw(pixels.image, x, y); }" />
+                                <replace file="${overlay}/javax/microedition/lcdui/Image.java" failOnNoReplacements="true" token="        public static Image createImageFromInputStream(" value="        public static Image createRGBImage(final int[] rgb, final int width, final int height, final boolean processAlpha) {${line.separator}            final Image image = Image.createImageWH(width, height);${line.separator}            ((playn.core.CoreImage) image.getImage()).setRgb(0, 0, width, height, rgb, 0, width);${line.separator}            return image;${line.separator}        }${line.separator}${line.separator}        public static Image createImageFromInputStream(" />
+                                <unzip src="${settings.localRepository}/io/playn/playn-html/2.0.3/playn-html-2.0.3-sources.jar" dest="${overlay}" overwrite="true">
+                                    <patternset>
+                                        <include name="playn/core/FontUtil.java" />
+                                    </patternset>
+                                </unzip>
+                                <!-- The width of a text in the size of its font: the canvas measures with the font of size 12. -->
+                                <replace file="${overlay}/playn/core/FontUtil.java" failOnNoReplacements="true" token="return 1.0f;" value="return size == 0 ? 1.0f : size / 12.0f;" />
+                                <replace file="${overlay}/javax/microedition/lcdui/Font.java" failOnNoReplacements="true" token="(int) (this.fontUtil.charWidth(ch) * this.scale)" value="(int) Math.round(this.fontUtil.context2d.measureText(String.valueOf(ch)).getWidth() * this.scale)" />
+                                <!-- What the src folder answers for the browser wins over all of these. -->
+                                <copy todir="${overlay}" overwrite="true">
+                                    <fileset dir="${basedir}/src/playn/webgl" />
+                                </copy>
+
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <source>8</source>
+                    <target>8</target>
+                    <excludes>
+                        <exclude>playn/webgl/**</exclude>
+                        <!-- The page uses bindings that only GWT sees. GWT compiles it with the game. -->
+                        <exclude>playn/threed/**</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

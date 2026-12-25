@@ -6,6 +6,7 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Random;
@@ -86,6 +87,11 @@ public final class GDInstructionState {
 
     public boolean touchStarted;
     final Swipe swipe = new Swipe();
+    final Swipe objectSwipe = new Swipe();
+
+    public int swipePoint(final String expression) {
+        return (int)this.objectSwipe.measure(expression);
+    }
 
     // The SwipeGesture extension tracks a single left button or touch in scene time.
     static final class Swipe {
@@ -121,6 +127,31 @@ public final class GDInstructionState {
                 this.end = now;
                 this.endFrame = frame;
             }
+        }
+
+        double measure(final String expression) {
+            final int dx=this.lastX-this.x;
+            final int dy=this.lastY-this.y;
+            final double length=Math.ceil(Math.hypot(dx,dy));
+            switch (expression.substring(expression.lastIndexOf(':')+1).replace("this.gdUtil.","").replace("()","")) {
+                case "StartPointX": return this.x;
+                case "StartPointY": return this.y;
+                case "EndPointX": return this.lastX;
+                case "EndPointY": return this.lastY;
+                case "DirectionX": return dx;
+                case "DirectionY": return dy;
+                case "DirectionNormX": return length==0 ? 0 : dx/length;
+                case "DirectionNormY": return length==0 ? 0 : dy/length;
+                case "Length": return length;
+                case "Angle": return Math.toDegrees(Math.atan2(dy,dx));
+                default: throw new IllegalArgumentException(expression);
+            }
+        }
+
+        String average(final boolean diagonal) {
+            final int index=Math.floorMod((int)Math.floor(this.measure("Angle")/(diagonal ? 45 : 90)+0.5),diagonal ? 8 : 4);
+            return diagonal ? new String[]{"RIGHT","DOWN-RIGHT","DOWN","DOWN-LEFT","LEFT","UP-LEFT","UP","UP-RIGHT"}[index]
+                    : new String[]{"RIGHT","DOWN","LEFT","UP"}[index];
         }
 
         double value(final String function, final long now) {
@@ -477,7 +508,10 @@ public final class GDInstructionState {
         if (this.pressedButton==1) { this.controlInput(id,point,true,false); }
         this.pressNumber++;
         this.touchStarted = true;
-        if (this.pressedButton==1) { this.swipe.begin(id,point,this.sceneMillis); }
+        if (this.pressedButton==1) {
+            this.swipe.begin(id,point,this.sceneMillis);
+            this.objectSwipe.begin(id,point,this.sceneMillis);
+        }
         this.touchStarts.add(id);
         this.pressedPoints.put(id, point);
         this.touchPoints.put(id, point);
@@ -486,6 +520,7 @@ public final class GDInstructionState {
     public void moveTouch(final int id, final GPoint point, final boolean ended) throws Exception {
         this.controlInput(id,point,false,ended);
         this.swipe.move(id,point,ended,this.sceneMillis,this.frameIndex);
+        this.objectSwipe.move(id,point,ended,this.sceneMillis,this.frameIndex);
         if (this.drags.containsKey(id)) {
             final Drag drag = this.drags.get(id);
             if (!drag.layer.isDestroyed() && this.enabled(drag.layer,drag.behavior)) {
@@ -828,6 +863,33 @@ public final class GDInstructionState {
     private final HashMap<String, Long> layerDeltas = new HashMap<>();
 
     // Compute once per tick so every object on a layer advances by the same amount.
+    private final ArrayDeque<Long> frameTimes = new ArrayDeque<>();
+    private double framesPerSecond;
+
+    public void recordFrame(final long now) {
+        if (!this.frameTimes.isEmpty() && now < this.frameTimes.getLast()) { this.frameTimes.clear(); }
+        final long duration = this.frameTimes.isEmpty() ? 0 : now-this.frameTimes.getFirst();
+        if (duration > 0) { this.framesPerSecond = this.frameTimes.size()*1000.0/duration; }
+        while (!this.frameTimes.isEmpty() && this.frameTimes.getFirst() < now-1000) { this.frameTimes.removeFirst(); }
+        this.frameTimes.addLast(now);
+    }
+
+    double frameRate() { return this.framesPerSecond; }
+
+    public void showFrameRate(final BasicArrayList labels, final String prefix, final int decimals) throws Exception {
+        final double factor = Math.pow(10,Math.max(0,decimals));
+        final double rounded = Math.round(this.framesPerSecond*factor)/factor;
+        String value = decimals<=0 ? Long.toString((long)rounded) : Double.toString(rounded);
+        if (decimals>0 && value.indexOf('.')>=0) {
+            while (value.length()-value.indexOf('.')-1 < decimals) { value += "0"; }
+        }
+        final String text = prefix+value;
+        for (int i=0; i<labels.size(); i++) {
+            final GDGameLayer label = (GDGameLayer)labels.get(i);
+            if (!text.equals(label.Text())) { label.setText(text); }
+        }
+    }
+
     private long frameIndex;
 
     public long frameIndex() { return this.frameIndex; }
@@ -1024,6 +1086,9 @@ public final class GDInstructionState {
     public void reset() {
         this.attachments.clear();
         this.oscillations.clear();
+        this.objectSwipe.enabled=false;
+        this.objectSwipe.active=false;
+        this.objectSwipe.endFrame=-1;
         this.swipe.enabled = false;
         this.swipe.active = false;
         this.swipe.endFrame = -1;
@@ -1097,6 +1162,8 @@ public final class GDInstructionState {
         this.layerRemainders.clear();
         this.sceneRemainder = 0;
         this.sceneMillis = 0;
+        this.frameTimes.clear();
+        this.framesPerSecond = 0;
         synchronized (this) { this.deferred.clear(); }
         this.timerStarts.clear();
         this.pausedTimers.clear();

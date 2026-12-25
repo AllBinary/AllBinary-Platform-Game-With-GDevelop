@@ -137,6 +137,10 @@ public class GDUtil {
     public int CameraBorderLeft() { return this.CameraX("", 0) - this.SceneWindowWidth() / 2; }
     public int CameraBorderTop() { return this.CameraY("", 0) - this.SceneWindowHeight() / 2; }
     public int CameraBorderRight() { return this.CameraBorderLeft() + this.SceneWindowWidth(); }
+    public int CameraBorderRight(final String layer) {
+        final int width = this.SceneWindowWidth();
+        return this.CameraX(layer, 0) - width / 2 + width;
+    }
     public int CameraBorderBottom() { return this.CameraBorderTop() + this.SceneWindowHeight(); }
     public int CursorX() { return this.MouseX() + this.CameraBorderLeft(); }
     public int CursorY() { return this.MouseY() + this.CameraBorderTop(); }
@@ -147,6 +151,13 @@ public class GDUtil {
 
     public int lerp(final int start, final int end, final double fraction) {
         return (int)Math.round(start + ((double)end - start) * fraction);
+    }
+
+    public double RandomWithStep(final double min, final double max, final double step) {
+        if (max <= min || step <= 0) { return min; }
+        final double intervals = (max - min) / step;
+        final double choices = Math.floor(intervals + Math.ulp(intervals)) + 1;
+        return Math.min(max, min + Math.floor(Math.random() * choices) * step);
     }
 
     public int RandomWithStep(final int min, final int max, final int step) {
@@ -331,6 +342,8 @@ public class GDUtil {
         final int offset = this.MouseY() - this.SceneWindowHeight() / 2;
         return this.CameraY(layer,camera) + (int)Math.round(offset / zoom);
     }
+
+    public int CameraX() { return this.CameraX("", 0); }
 
     public int CameraX(final String layer, final int camera) {
         return (GDSceneGlobals.hasCurrent() ? GDSceneGlobals.current().instructions.cameraLeft(layer) : 0) + this.SceneWindowWidth() / 2;

@@ -14,6 +14,7 @@ Created By: Travis Berthelot
 -->
 
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+    <xsl:import href="../GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/animation/GDMixedAnimationMasks.xsl"/>
 
     <xsl:template name="j2seAnimationFactoryCalls" >
         <xsl:param name="enlargeTheImageBackgroundForRotation" />
@@ -210,16 +211,16 @@ Created By: Travis Berthelot
                                 <xsl:when test="not(animations/directions/sprites)">this.pointFactory.createXY(0, 0), 0, 0</xsl:when>
                                 <xsl:otherwise>
                                 this.pointFactory.createXY(
-                                <xsl:if test="animations/directions/sprites/originPoint/x != 0" >
+                                <xsl:if test="(animations/directions/sprites/originPoint/x)[1] != 0" >
                                 (<xsl:value-of select="round(animations/directions/sprites/originPoint/x)" /> * 36 / 25) - (<xsl:value-of select="round(animations/directions/sprites/originPoint/x)" />),
                                 </xsl:if>
-                                <xsl:if test="animations/directions/sprites/originPoint/x = 0" >
+                                <xsl:if test="(animations/directions/sprites/originPoint/x)[1] = 0" >
                                 0, 
                                 </xsl:if>
-                                <xsl:if test="animations/directions/sprites/originPoint/y != 0" >
+                                <xsl:if test="(animations/directions/sprites/originPoint/y)[1] != 0" >
                                 (<xsl:value-of select="round(animations/directions/sprites/originPoint/y)" /> * 36 / 25) - (<xsl:value-of select="round(animations/directions/sprites/originPoint/y)" />)
                                 </xsl:if>
-                                <xsl:if test="animations/directions/sprites/originPoint/y = 0" >
+                                <xsl:if test="(animations/directions/sprites/originPoint/y)[1] = 0" >
                                 0
                                 </xsl:if>
                                 ),
@@ -271,6 +272,13 @@ Created By: Travis Berthelot
                 this.addRectangle(this.specialAnimationResources.<xsl:value-of select="$nameInUpperCase" />_RECTANGLE_NAME, <xsl:value-of select="name" />LayerInfo);
 
                     <xsl:choose>
+                        <xsl:when test="animations/directions/sprites[hasCustomCollisionMask='true' and customCollisionMask/array] and animations/directions/sprites[not(hasCustomCollisionMask='true')] and not(animations/directions[2])">
+                            <xsl:call-template name="mixedAnimationMasks">
+                                <xsl:with-param name="name" select="$name"/>
+                                <xsl:with-param name="nameInUpperCase" select="$nameInUpperCase"/>
+                                <xsl:with-param name="hasMoreThanOneImageOrRotationDisabled" select="$hasMoreThanOneImageOrRotationDisabled"/>
+                            </xsl:call-template>
+                        </xsl:when>
                         <!-- The desktop rotation cache stores one bounding rectangle per frame. -->
                         <xsl:when test="animations/directions/sprites[count(customCollisionMask) &gt; 1] and not(contains($hasMoreThanOneImageOrRotationDisabled, 'found')) and not(animations[not(directions/sprites/customCollisionMask)]) and not(contains($name,'Attack') or contains($name,'Projectile'))">
                 final Rectangle[][] rectangleArrayOfArrays = new Rectangle[<xsl:value-of select="count(animations)"/>][360];
@@ -352,6 +360,11 @@ Created By: Travis Berthelot
                                     <xsl:if test="$position = 1" >
                                     <xsl:variable name="sized" select="ancestor::layouts[1]/instances[name=$name and customSize='true' and width &gt; 0 and height &gt; 0][1]"/>
                                     <xsl:choose>
+                                        <xsl:when test="$name='Player' and not($sized) and ancestor::layouts[1]/instances[name=$name and width &gt; 0 and height &gt; 0] and ancestor::objects[1]/behaviors[type='PlatformBehavior::PlatformerObjectBehavior']">
+                                            // A platformer can store a measured size even when custom sizing is disabled.
+                                            final float maskScaleX = this.scale * PlayerLayerInfo.getWidth() * <xsl:value-of select="count(../../sprites)"/> / Math.max(1,PlayerImageArray[0].getWidth());
+                                            final float maskScaleY = this.scale * PlayerLayerInfo.getHeight() / Math.max(1,PlayerImageArray[0].getHeight());
+                                        </xsl:when>
                                         <xsl:when test="$name='Player' and $sized">
                                             // A placed size overrides the legacy player scale. The source is a horizontal frame strip.
                                             final float maskScaleX = this.scale * <xsl:value-of select="round($sized/width)"/> * <xsl:value-of select="count(../../sprites)"/> / Math.max(1,PlayerImageArray[0].getWidth());
@@ -624,7 +637,7 @@ Created By: Travis Berthelot
                         angleIncrement,
                         AnimationBehaviorFactory.getInstance()
                         //new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="round(timeBetweenFrames * 1000)" />)
-                    , true)
+                    , false)
                     ,
                     </xsl:for-each>
                     <xsl:for-each select="FillBar" >
@@ -664,7 +677,7 @@ Created By: Travis Berthelot
                         angleIncrement,
                         AnimationBehaviorFactory.getInstance()
                         //new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="round(timeBetweenFrames * 1000)" />)
-                    , true)
+                    , false)
                     ,
                     </xsl:for-each>
                     <xsl:for-each select="Label" >

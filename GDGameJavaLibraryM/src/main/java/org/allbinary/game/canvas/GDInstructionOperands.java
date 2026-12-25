@@ -387,6 +387,8 @@ class GDInstructionOperands {
         if (open >= 0 && expression.endsWith(")")) {
             final String function = expression.substring(0, open);
             final String arg = expression.substring(open + 1, expression.length() - 1).trim();
+            if (function.contains(".Swipe::") && function.endsWith("Average4Direction")) { return this.state.objectSwipe.average(false); }
+            if (function.contains(".Swipe::") && function.endsWith("Average8Direction")) { return this.state.objectSwipe.average(true); }
             switch (function) {
                 case "": return this.text(arg);
                 case "FileSystem.DesktopPath": case "FileSystem::DesktopPath": case "FileSystem::this.gdUtil.DesktopPath":
@@ -560,6 +562,7 @@ class GDInstructionOperands {
         if (open >= 0 && expression.endsWith(")")) {
             final String function = expression.substring(0, open);
             final String arg = expression.substring(open + 1, expression.length() - 1);
+            if (function.contains(".Swipe::")) { return this.state.objectSwipe.measure(function); }
             if (function.startsWith("SwipeGesture::")) { return this.state.swipe.value(function,this.state.sceneTime()); }
             switch (function) {
                 case "StrLength": return this.text(arg).length();
@@ -678,6 +681,8 @@ class GDInstructionOperands {
                     throw new UnsupportedOperationException("Camera axis " + axis);
                 case "TimerElapsedTime": return this.state.timerSeconds(this.text(arg));
                 case "Raycaster3D::this.gdUtil.IntersectionY": return this.state.intersectionY;
+                case "FPS::FPS":
+                case "FPS::PreciseFPS": return this.state.frameRate();
                 case "TimeDelta": return this.util.TimeDelta();
                 case "MusicChannelPlayingOffset":
                     final GDGlobals.Channel music = this.game.musicChannels.get((int) this.number(arg));

@@ -914,6 +914,19 @@ public final class GDScene3DJavaGenerator {
             }
             for (int b=0;b<behaviors.length();b++) {
                 final JSONObject spec=behaviors.getJSONObject(b);
+                if ("NavMeshPathfinding::NavMeshObstacleBehavior".equals(spec.getString("type"))) {
+                    code.append("        this.last().navSurface=true;\n");
+                }
+                if ("NavMeshPathfinding::NavMeshCharacterBehavior".equals(spec.getString("type"))) {
+                    final JSONObject mesh=named(rows(scene,"behaviorsSharedData"),spec.getString("name"));
+                    final double step=decimal(mesh,"cellSize",20);
+                    code.append("        this.navigator(this.last()).configure(").append(step).append(",").append(step).append(",")
+                            .append(decimal(spec,"acceleration",1000)).append(",").append(decimal(spec,"maxSpeed",120)).append(",")
+                            .append(decimal(spec,"angularMaxSpeed",180)).append(",true,").append(spec.optBoolean("rotateObject",true)).append(");\n")
+                            .append("        this.navigator(this.last()).surface(").append(decimal(mesh,"slopeMaxAngle",40)).append(",")
+                            .append(decimal(mesh,"stairHeightMax",20)).append(",").append(decimal(mesh,"walkableDepth",150)).append(");\n")
+                            .append("        this.last().collider=true;\n");
+                }
                 if ("PathfindingBehavior::PathfindingObstacleBehavior".equals(spec.getString("type"))) {
                     code.append("        this.last().barrier=").append(spec.optBoolean("impassable",true)).append(";\n")
                             .append("        this.last().traversalCost=").append(decimal(spec,"cost",1)).append(";\n");

@@ -264,7 +264,7 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$gameLayer"/>.initScrollView("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="scrollAtlas"/></xsl:call-template>",<xsl:value-of select="scrollWidth"/>,<xsl:value-of select="scrollHeight"/>,<xsl:value-of select="scrollTrack"/>,<xsl:value-of select="scrollThumb"/>);
                         </xsl:for-each>
                         <xsl:variable name="bb" select="$initialLabel/.."/>
-                        <xsl:if test="not($bb/bbText='true') and (contains($initialLabel,'&#10;') or ../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera']) and not(string($bb/font)) and $bb/characterSize &gt; 0 and $bb/color/r and $bb/color/g and $bb/color/b">
+                        <xsl:if test="not($bb/bbText='true') and (((contains($initialLabel,'&#10;') or ../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera']) and not(string($bb/font))) or (/game/properties/gdSourceResolution='true' and ../events//actions[type/value='CenterCameraOnObject'] and $bb/characterSize &gt;= 48)) and $bb/characterSize &gt; 0 and $bb/color/r and $bb/color/g and $bb/color/b">
                         <xsl:value-of select="$gameLayer"/>.textStyle().size = <xsl:value-of select="round($bb/characterSize)"/>;
                         <xsl:value-of select="$gameLayer"/>.textStyle().color = <xsl:value-of select="$bb/color/r * 65536 + $bb/color/g * 256 + $bb/color/b"/>;
                         </xsl:if>

@@ -21,6 +21,9 @@ public final class GDPlatformMotion {
         boolean paused;
         boolean canJump = true;
         boolean jump;
+        boolean jumpHeld;
+        double sustainLeft;
+        double sustainDuration;
         boolean diving;
         boolean requestDive;
         boolean dashHeld;
@@ -146,17 +149,25 @@ public final class GDPlatformMotion {
         if (!body.paused && !body.grounded && !body.diving && body.vy != 0) { body.requestDive = true; }
     }
 
+    public void setJumpSustain(final GDGameLayer layer, final double seconds) {
+        this.body(layer).sustainDuration = Math.max(0,seconds);
+    }
+
     public void defaultControls(final GDGameLayer layer, final GDInstructionState state) {
         final Body body = this.body(layer);
         if (body.ignoreControls || body.paused) { return; }
         if (state.held("Left")) { this.control(layer,"Left"); }
         if (state.held("Right")) { this.control(layer,"Right"); }
+        body.jumpHeld = state.held("Space") || state.held("Up") || state.held("LShift");
         if (state.justPressed("Space") || state.justPressed("Up") || state.justPressed("LShift")) { this.control(layer,"Jump"); }
     }
 
     void control(final GDGameLayer layer, final String command) {
         final Body body = this.body(layer);
-        if ("Jump".equalsIgnoreCase(command)) { body.jump = true; }
+        if ("Jump".equalsIgnoreCase(command)) {
+            body.jump = true;
+            body.jumpHeld = true;
+        }
         if ("Right".equalsIgnoreCase(command)) { body.move++; }
         if ("Left".equalsIgnoreCase(command)) { body.move--; }
     }
@@ -177,6 +188,7 @@ public final class GDPlatformMotion {
         if (takingOff) {
             body.remainingMillis = 0;
             body.vy = -jump;
+            body.sustainLeft = body.sustainDuration;
             body.canJump = false;
         }
         body.jump = false;
@@ -212,8 +224,12 @@ public final class GDPlatformMotion {
             body.remainderY = 0;
         }
         body.requestDive = false;
+        if (!body.jumpHeld || body.vy>=0 || body.dashing || body.diving) { body.sustainLeft = 0; }
+        body.jumpHeld = false;
+        final double sustained = Math.min(seconds,body.sustainLeft);
+        body.sustainLeft -= sustained;
         body.vy = body.diving ? Math.min(body.diveLimit, body.vy + body.diveGravity * seconds)
-                : Math.min(maxFall, body.vy + (body.dashing ? body.dashGravity : gravity) * seconds);
+                : Math.min(maxFall, body.vy + (body.dashing ? body.dashGravity : gravity) * (seconds-sustained));
         body.remainderX += body.vx * seconds;
         body.remainderY += body.vy * seconds;
         final int dx = (int) body.remainderX;

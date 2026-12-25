@@ -69,6 +69,11 @@
                 private final GDInstruction instruction = new GDInstruction(this.globals, this.gameGlobals,
                     this.gameGlobals.channelSoundArray, <xsl:call-template name="instructionParameters"/>)
                     <xsl:variable name="conditionType" select="type/value"/>
+                    <xsl:if test="self::conditions and ancestor::layouts">
+                        <xsl:for-each select="/game/eventsFunctionsExtensions[name=substring-before($conditionType,'::')]/eventsFunctions[name=substring-after($conditionType,'::') and functionType='Condition' and count(parameters)&lt;=1 and not(parameters[type!='objectList']) and .//actions[type/value='SetReturnBoolean'] and not(.//events[type='BuiltinCommonInstructions::JsCode'])]">
+                            .withSceneCondition(GDExtensionGDNodes.getInstance().<xsl:value-of select="translate($conditionType,':','_')"/>GDNode, <xsl:value-of select="count(parameters)"/>)
+                        </xsl:for-each>
+                    </xsl:if>
                     <xsl:if test="self::actions and $conditionType='MultitouchJoystick::MultitouchJoystick::ActivateJoystick' and $scopeLayout/objects/name=current()/parameters[3]">
                         <xsl:variable name="pad" select="parameters[3]"/>
                         .withJoystick(new GDExtensionObjectList(<xsl:value-of select="count($scopeLayout/preceding-sibling::layouts)"/>, "<xsl:value-of select="$pad"/>",
@@ -173,7 +178,7 @@
                     <xsl:variable name="physicsPicks" select="../conditions[type/value='VarObjet' or type/value='ObjectVariableAsBoolean' or type/value='IsCursorOnObject'] and ../actions[starts-with(type/value,'Physics2::')]"/>
                     <xsl:variable name="stackPicks" select="ancestor::events/conditions[starts-with(type/value,'ObjectStack::Contains') or type/value='ObjectStack::HasOnTop'] or ../conditions[type/value='ThreeDFlip::ThreeDFlip::IsFlipped']"/>
                     <xsl:variable name="rayCount" select="ancestor::events[conditions[type/value='Raycast' or type/value='RaycastToPosition'] and .//conditions[type/value='NbObjet']]"/>
-                    <xsl:variable name="linkedVariable" select="../conditions[type/value='VarObjet'] and (../conditions[type/value='LinkedObjects::PickObjectsLinkedTo'] or ../actions[type/value='PathfindingBehavior::SetDestination'])"/>
+                    <xsl:variable name="linkedVariable" select="../conditions[type/value='VarObjet'] and (../conditions[type/value='LinkedObjects::PickObjectsLinkedTo'] or ../actions[type/value='PathfindingBehavior::SetDestination'] or ../actions[type/value='AddForceAL' and contains(parameters[3],'.Value(')])"/>
                     <xsl:variable name="rayLinks" select="../conditions[type/value='Raycast' or type/value='RaycastToPosition'] and ../actions[type/value='LinkedObjects::LinkObjects' or type/value='ChangeColor' or type/value='Rotate']"/>
                     <xsl:variable name="linkedInput" select="../conditions[type/value='BuiltinCommonInstructions::Or'] and ../conditions[type/value='LinkedObjects::PickObjectsLinkedTo']"/>
                     <xsl:variable name="healthPicks" select="ancestor::events[conditions[type/value='CollisionPoint'] and actions[type/value='Health::Health::Hit']]"/>
@@ -202,6 +207,11 @@
                     <xsl:for-each select="ancestor::events[conditions/type/value='PickNearest'][1]/conditions[type/value='PickNearest'][1]">
                         .withNearestNode(<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>)
                     </xsl:for-each>
+                    <xsl:if test="type/value='Swipe::Swipe::IsDone'">
+                        <xsl:for-each select="$object/behaviors[type='Swipe::Swipe']">
+                            .withSwipe(<xsl:choose><xsl:when test="Time"><xsl:value-of select="Time"/></xsl:when><xsl:otherwise>0.2</xsl:otherwise></xsl:choose>,<xsl:choose><xsl:when test="MinLength"><xsl:value-of select="MinLength"/></xsl:when><xsl:otherwise>100</xsl:otherwise></xsl:choose>)
+                        </xsl:for-each>
+                    </xsl:if>
                     <xsl:if test="$object">.withObjectSlot(<xsl:value-of select="count($object/preceding::objects) + count($object/preceding::objectsGroups)"/>)</xsl:if>;
 
                 @Override

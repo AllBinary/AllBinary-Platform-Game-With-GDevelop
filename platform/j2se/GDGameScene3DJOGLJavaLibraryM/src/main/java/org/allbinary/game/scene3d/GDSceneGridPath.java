@@ -43,6 +43,60 @@ final class GDSceneGridPath {
     private boolean diagonals;
     private boolean rotate;
     boolean found;
+    double targetX;
+    double targetY;
+    private boolean followsSurface;
+    private double maxSlope;
+    private double stair;
+    private double depth;
+    private final HashMap<Long,Double> floors=new HashMap<>();
+
+    void speedLimit(final double value) { this.maxSpeed=Math.max(0,value); }
+
+    void surface(final double slope,final double stair,final double depth) {
+        this.followsSurface=true;
+        this.maxSlope=Math.tan(Math.toRadians(slope));
+        this.stair=stair;
+        this.depth=depth;
+    }
+
+    // Sample the upper walkable surface of tilted boxes and the heightfield.
+    private double floor(final double x,final double y) {
+        double z=this.scene.terrainZ(x,y);
+        if (!Double.isFinite(z)) { return Double.NaN; }
+        for (final Piece box : this.scene.pieces) {
+            if (!box.navSurface || box==this.actor) { continue; }
+            final double heading=Math.toRadians(box.angle);
+            final double dx=x-GDJoglScene.centerX(box);
+            final double dy=y-GDJoglScene.centerY(box);
+            final double along=dx*Math.cos(heading)+dy*Math.sin(heading);
+            if (Math.abs(dy*Math.cos(heading)-dx*Math.sin(heading))>box.height/2) { continue; }
+            final double tilt=Math.toRadians(box.rotationY);
+            final double c=Math.cos(tilt);
+            final double s=Math.sin(tilt);
+            if (Math.abs(along)>(Math.abs(c)*box.width+Math.abs(s)*box.depth)/2) { continue; }
+            final double top=box.z+box.depth/2+Math.min(s==0 ? Double.POSITIVE_INFINITY : (box.width/2+Math.signum(s)*along*c)/Math.abs(s),
+                    (box.depth/2-Math.signum(c)*along*s)/Math.abs(c));
+            if (top<=z || box.z-z>=this.depth) { continue; }
+            if (Math.abs(Math.tan(tilt))>this.maxSlope) { return Double.NaN; }
+            z=top;
+        }
+        return z;
+    }
+
+    private double elevation(final int x,final int y) {
+        final long key=GDSceneGridPath.key(x,y);
+        if (!this.floors.containsKey(key)) {
+            this.floors.put(key,this.floor((x+0.5)*this.dx,(y+0.5)*this.dy));
+        }
+        return this.floors.get(key);
+    }
+
+    void destination(final double x,final double y,final double z) {
+        this.floors.clear();
+        if (Math.abs(z-this.floor(x,y))>this.depth) { this.clear(); return; }
+        this.destination(x,y);
+    }
     private boolean enabled=true;
     void activate(final boolean enabled) {
         this.enabled=enabled;
@@ -76,6 +130,7 @@ final class GDSceneGridPath {
     }
     private static long key(final int x,final int y) { return ((long)x<<32) | (y&0xffffffffL); }
     private boolean free(final int x,final int y) {
+        if (this.followsSurface && !Double.isFinite(this.elevation(x,y))) { return false; }
         final double cx=(x+0.5)*this.dx;
         final double cy=(y+0.5)*this.dy;
         for (final Piece wall : this.scene.pieces) {
@@ -98,6 +153,8 @@ final class GDSceneGridPath {
 
     void destination(final double x,final double y) {
         this.clear();
+        this.targetX=x;
+        this.targetY=y;
         final double cx=GDJoglScene.centerX(this.actor);
         final double cy=GDJoglScene.centerY(this.actor);
         final int gx=(int)Math.floor(x/this.dx);
@@ -126,6 +183,10 @@ final class GDSceneGridPath {
                     if (i*j!=0 && (!this.diagonals || !this.free(node.x+i,node.y) || !this.free(node.x,node.y+j))) { continue; }
                     final int nx=node.x+i;
                     final int ny=node.y+j;
+                    if (this.followsSurface) {
+                        final double dz=Math.abs(this.elevation(node.x,node.y)-this.elevation(nx,ny));
+                        if (!Double.isFinite(dz) || dz>Math.max(this.stair,this.maxSlope*Math.hypot(this.dx*i,this.dy*j))) { continue; }
+                    }
                     final long id=GDSceneGridPath.key(nx,ny);
                     final double cost=node.cost+this.cost(nx,ny)*Math.hypot(this.dx*i,this.dy*j);
                     if (cost>=costs.getOrDefault(id,Double.POSITIVE_INFINITY) || !this.free(nx,ny)) { continue; }
@@ -146,6 +207,10 @@ final class GDSceneGridPath {
         final double ratio=distance<1e-6 ? 1 : Math.min(1,this.speed*seconds/distance);
         this.actor.x+=x*ratio;
         this.actor.y+=y*ratio;
+        if (this.followsSurface) {
+            final double ground=this.floor(GDJoglScene.centerX(this.actor),GDJoglScene.centerY(this.actor));
+            if (Double.isFinite(ground)) { this.actor.z=ground; }
+        }
         if (this.rotate) {
             final double turn=Math.IEEEremainder(Math.toDegrees(Math.atan2(y,x))-this.actor.angle,360);
             this.actor.angle+=Math.copySign(Math.min(this.angularSpeed*seconds,Math.abs(turn)),turn);

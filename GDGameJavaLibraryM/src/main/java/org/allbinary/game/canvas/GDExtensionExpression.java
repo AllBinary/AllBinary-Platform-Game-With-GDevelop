@@ -294,8 +294,8 @@ public class GDExtensionExpression extends GDNode {
             return true;
         }
 
-        private String timer(final String[] params) throws Exception {
-            return System.identityHashCode(this.target(params[0])) + "/" + this.text(params[1]);
+        private double timerSeconds(final String[] params) throws Exception {
+            return this.state.objectSeconds(this.target(params[0]),this.text(params[1]));
         }
 
         private Object dispatch(final String type, final String[] parameters) throws Exception {
@@ -355,10 +355,10 @@ public class GDExtensionExpression extends GDNode {
         public boolean condition(final String type, final boolean inverted, final String[] parameters) throws Exception {
             if (this.receiverDeleted) { return false; }
             if ("ObjectTimer".equals(type)) {
-                return inverted != (this.state.timerSeconds(this.timer(parameters)) > this.number(parameters[2]));
+                return inverted != (this.timerSeconds(parameters) > this.number(parameters[2]));
             }
             if ("CompareObjectTimer".equals(type)) {
-                return inverted != GDInstructionOperands.compare(this.state.timerSeconds(this.timer(parameters)),
+                return inverted != GDInstructionOperands.compare(this.timerSeconds(parameters),
                         parameters[2], this.number(parameters[3]));
             }
             switch (type) {
@@ -569,6 +569,19 @@ public class GDExtensionExpression extends GDNode {
             return this.variables.get(this.target("Object").gdObject, this.fieldPath(key));
         }
 
+        @Override
+        String text(final String value) throws Exception {
+            final String expression = value.trim();
+            final int dot = expression.indexOf('.');
+            final int separator = expression.indexOf("::");
+            if (dot>0 && separator>dot && expression.endsWith("()") && expression.indexOf('(')==expression.length()-2
+                    && this.arguments.get(expression.substring(0,dot)) instanceof GDGameLayer
+                    && expression.indexOf(' ')<0 && expression.indexOf('+')<0) {
+                return String.valueOf(this.property(expression.replace("::this.gdUtil.","::")));
+            }
+            return super.text(value);
+        }
+
         private Object property(final String expression) throws Exception {
             final int dot = expression.indexOf('.');
             final int marker = expression.indexOf("::");
@@ -709,6 +722,13 @@ public class GDExtensionExpression extends GDNode {
                     action.arguments.putAll(this.arguments);
                     action.execute();
                     return;
+                case "RotateTowardAngle":
+                    final GDGameLayer turning = this.target(parameters[0]);
+                    final double difference = Math.IEEEremainder(this.number(parameters[1])-turning.gdObject.Angle(),360.0);
+                    final double speedLimit = Math.abs(this.number(parameters[2]));
+                    final double maxTurn = speedLimit == 0 ? 180 : speedLimit*this.util.TimeDelta();
+                    this.state.eventForces.rotate(turning,Math.max(-maxTurn,Math.min(maxTurn,difference)));
+                    return;
                 case "SetAngle":
                     final GDGameLayer rotated = this.target(parameters[0]);
                     rotated.gdObject.setAngle((short)Math.round(this.number(parameters[2])), rotated);
@@ -783,8 +803,8 @@ public class GDExtensionExpression extends GDNode {
                     instruction.execute();
                     return;
                 case "RemoveTimer": this.state.removeTimer(this.text(parameters[1])); return;
-                case "ResetObjectTimer": this.state.resetTimer(this.timer(parameters)); return;
-                case "RemoveObjectTimer": this.state.removeTimer(this.timer(parameters)); return;
+                case "ResetObjectTimer": this.state.resetObjectTimer(this.target(parameters[0]),this.text(parameters[1])); return;
+                case "RemoveObjectTimer": this.state.removeObjectTimer(this.target(parameters[0]),this.text(parameters[1])); return;
                 case "SetReturnBoolean":
                     this.returned = this.truth(parameters[0]);
                     this.hasReturn = true;
@@ -826,6 +846,12 @@ public class GDExtensionExpression extends GDNode {
                         this.receiverDeleted = true;
                     }
                     this.arguments.remove(parameters[0]);
+                    return;
+                case "TopDownMovementBehavior::SimulateLeftKey":
+                case "TopDownMovementBehavior::SimulateRightKey":
+                case "TopDownMovementBehavior::SimulateUpKey":
+                case "TopDownMovementBehavior::SimulateDownKey":
+                    this.state.topDown.control(this.target(parameters[0]),type.substring(type.indexOf("::Simulate")+10,type.length()-3));
                     return;
                 case "PlatformBehavior::SimulateRightKey": case "PlatformBehavior::SimulateLeftKey":
                     this.state.platforms.control(this.target(parameters[0]), type.endsWith("RightKey") ? "Right" : "Left");

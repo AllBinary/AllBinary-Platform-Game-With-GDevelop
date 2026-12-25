@@ -14,6 +14,7 @@ Created By: Travis Berthelot
 -->
 
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+    <xsl:import href="../GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/animation/GDMixedAnimationMasks.xsl"/>
     
     <xsl:template name="animationFactoryCalls" >
         <xsl:param name="enlargeTheImageBackgroundForRotation" />
@@ -258,6 +259,15 @@ Created By: Travis Berthelot
                                 </xsl:variable>
                 this.addRectangle(this.specialAnimationResources.<xsl:value-of select="$nameInUpperCase" />_RECTANGLE_NAME, <xsl:value-of select="name" />LayerInfo);
 
+                    <xsl:choose>
+                        <xsl:when test="animations/directions/sprites[hasCustomCollisionMask='true' and customCollisionMask/array] and animations/directions/sprites[not(hasCustomCollisionMask='true')] and not(animations/directions[2])">
+                            <xsl:call-template name="mixedAnimationMasks">
+                                <xsl:with-param name="name" select="$name"/>
+                                <xsl:with-param name="nameInUpperCase" select="$nameInUpperCase"/>
+                                <xsl:with-param name="hasMoreThanOneImageOrRotationDisabled" select="$hasMoreThanOneImageOrRotationDisabled"/>
+                            </xsl:call-template>
+                        </xsl:when>
+                        <xsl:otherwise>
                 <xsl:variable name="animationName1" ><xsl:for-each select="animations" ><xsl:if test="position() = 1" ><xsl:value-of select="$name" /><xsl:value-of select="name" />1</xsl:if></xsl:for-each></xsl:variable>
                 
                 <xsl:for-each select="animations" >
@@ -308,6 +318,11 @@ Created By: Travis Berthelot
                                     <xsl:if test="$position = 1" >
                                     <xsl:variable name="sized" select="ancestor::layouts[1]/instances[name=$name and customSize='true' and width &gt; 0 and height &gt; 0][1]"/>
                                     <xsl:choose>
+                                        <xsl:when test="$name='Player' and not($sized) and ancestor::layouts[1]/instances[name=$name and width &gt; 0 and height &gt; 0] and ancestor::objects[1]/behaviors[type='PlatformBehavior::PlatformerObjectBehavior']">
+                                            // A platformer can store a measured size even when custom sizing is disabled.
+                                            final float maskScaleX = this.scale * PlayerLayerInfo.getWidth() * <xsl:value-of select="count(../../sprites)"/> / Math.max(1,PlayerImageArray[0].getWidth());
+                                            final float maskScaleY = this.scale * PlayerLayerInfo.getHeight() / Math.max(1,PlayerImageArray[0].getHeight());
+                                        </xsl:when>
                                         <xsl:when test="$name='Player' and $sized">
                                             // A placed size overrides the legacy player scale. The source is a horizontal frame strip.
                                             final float maskScaleX = this.scale * <xsl:value-of select="round($sized/width)"/> * <xsl:value-of select="count(../../sprites)"/> / Math.max(1,PlayerImageArray[0].getWidth());
@@ -372,6 +387,8 @@ Created By: Travis Berthelot
 
                     </xsl:if>           
                 </xsl:for-each>
+                        </xsl:otherwise>
+                    </xsl:choose>
 
                 <xsl:for-each select="animations" >
                     <xsl:if test="string-length(name) > 0" >

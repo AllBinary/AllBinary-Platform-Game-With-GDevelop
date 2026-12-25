@@ -43,6 +43,18 @@ public final class GDEventForces {
         return (360 + Math.toDegrees(Math.atan2(motion.vy,motion.vx))) % 360;
     }
 
+    void reflect(final GDGameLayer layer, final boolean horizontal, final int sign) {
+        if (!this.motions.containsKey(layer.gdObject)) { return; }
+        final Motion motion = this.motions.get(layer.gdObject);
+        if (horizontal) {
+            motion.vx = sign * Math.abs(motion.vx);
+            motion.xFraction = 0;
+        } else {
+            motion.vy = sign * Math.abs(motion.vy);
+            motion.yFraction = 0;
+        }
+    }
+
     void stop(final GDGameLayer layer) {
         this.motions.remove(layer.gdObject);
         layer.StopForce();

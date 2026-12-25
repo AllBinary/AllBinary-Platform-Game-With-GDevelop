@@ -76,6 +76,49 @@ public final class GDInstructionPickingTest extends TestCase {
         return layer;
     }
 
+    public void testSelectedDeleteDecreasesCountUntilRequestedLimit() throws Exception {
+        for (int index=0; index<5; index++) { this.layer(index*24); }
+        final GDInstruction pick = this.node("PickRandomInstance",false,"","Target").withInstanceFilters(301,new int[0]);
+        final GDInstruction remove = this.node("Delete",false,"Target","").withInstanceFilters(-1,new int[]{301});
+        final GDInstruction above = this.node("NbObjet",false,"Target",">","2");
+        for (int remaining=4; remaining>=2; remaining--) {
+            assertTrue(above.execute());
+            assertTrue(pick.execute());
+            assertTrue(remove.execute());
+            assertEquals(remaining,this.scene.TargetGDGameLayerList.size());
+        }
+        assertFalse(above.execute());
+    }
+
+    public void testReflectedEventForceRetainsSpeed() throws Exception {
+        final GDGameLayer actor = this.layer(50);
+        final GDEventForces forces = this.scene.instructions.eventForces;
+        forces.add(actor,0,250);
+        forces.step(this.scene.TargetGDGameLayerList,100);
+        assertEquals(75,actor.getXP());
+        forces.reflect(actor,true,-1);
+        assertEquals(180.0,forces.angle(actor),0.01);
+        assertEquals(250.0,forces.speed(actor),0.01);
+        forces.step(this.scene.TargetGDGameLayerList,100);
+        assertEquals(50,actor.getXP());
+    }
+
+    public void testJumpSustainExpiresAndStopsOnRelease() throws Exception {
+        final GDGameLayer held = this.layer(0);
+        final GDGameLayer tapped = this.layer(30);
+        final GDPlatformMotion motion = this.scene.instructions.platforms;
+        motion.setJumpSustain(held,0.2);
+        motion.setJumpSustain(tapped,0.2);
+        motion.control(tapped,"Jump");
+        for (int frame=0; frame<3; frame++) {
+            motion.control(held,"Jump");
+            motion.step(held,100,100,700,100,200,800,800);
+            motion.step(tapped,100,100,700,100,200,800,800);
+        }
+        assertEquals(-29,held.getYP());
+        assertEquals(-27,tapped.getYP());
+    }
+
     public void testSubpixelEventForce() throws Exception {
         final GDGameLayer actor = this.layer(0);
         final GDEventForces forces = this.scene.instructions.eventForces;

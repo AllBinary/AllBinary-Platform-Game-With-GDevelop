@@ -122,6 +122,7 @@ public class GDJoglScene implements GLEventListener {
         final HashMap<String,String> strings=new HashMap<>();
         final HashMap<String,String> initialStrings=new HashMap<>();
         boolean barrier;
+        boolean navSurface;
         boolean fixedRotation;
         public String text(final String key) {
             if (this.variables.containsKey(key)) {

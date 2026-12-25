@@ -61,7 +61,12 @@ Created By: Travis Berthelot
             public boolean <xsl:if test="string-length(name) and contains('0123456789',substring(name,1,1))">_</xsl:if><xsl:value-of select="name" /> = <xsl:value-of select="value" />;
             </xsl:if>
             <xsl:if test="type = 'string'" >
-            <xsl:if test="not(number(value) = value)" >
+            <xsl:variable name="coordinateField" select="concat(../name,'.',name)"/>
+            <xsl:variable name="swipeCoordinate" select="not(string-length(value)) and ancestor::layouts[1]//actions[type/value='ModVarScene' and parameters[1]=$coordinateField and contains(parameters[3],'.Swipe::') and contains(parameters[3],'Point')] and not(ancestor::layouts[1]//actions[type/value='ModVarSceneTxt' and parameters[1]=$coordinateField])"/>
+            <xsl:if test="$swipeCoordinate">
+            public int <xsl:value-of select="name"/> = 0;
+            </xsl:if>
+            <xsl:if test="not(number(value) = value) and not($swipeCoordinate)" >
             public String <xsl:value-of select="name" /> = <xsl:if test="string-length(value) = 0" >stringUtil.EMPTY_STRING</xsl:if><xsl:if test="string-length(value) > 0" >"<xsl:value-of select="value" />"</xsl:if>;
             </xsl:if>
             <xsl:if test="number(value) = value" >

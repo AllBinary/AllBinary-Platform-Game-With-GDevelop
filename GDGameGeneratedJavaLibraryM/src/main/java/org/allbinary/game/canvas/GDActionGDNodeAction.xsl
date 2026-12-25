@@ -333,6 +333,12 @@ Created By: Travis Berthelot
                             ($typeValue='ResetTimer' and ancestor::layouts//actions/parameters[contains(.,'TimerElapsedTime(')])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
+                    <xsl:when test="($typeValue='Delete' and preceding-sibling::actions[(type/value='PickRandomInstance' or type/value='AjoutHasard') and parameters=current()/parameters[1]]) or
+                            $typeValue='FaceForward::FaceForward::SetRotationSpeed' or
+                            ($typeValue='ModVarObjet' and ../actions[type/value='AddForceAL' and contains(parameters[3],'.Value(')]) or
+                            ($typeValue='AddForceAL' and contains(parameters[3],'.Value('))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="$typeValue='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera' or
                          $typeValue='CopyCameraSettings::CopyCameraSettings' or $typeValue='TravelToRandomPositions::TravelToRandomPositions' or
                          ($typeValue='TextObject::String' and (contains(parameters[3],'CameraCenterX(') or contains(parameters[3],'CameraCenterY(') or contains(parameters[3],'CameraZoom('))) or
@@ -372,7 +378,8 @@ Created By: Travis Berthelot
                     <xsl:when test="$typeValue='ObjectSpawner::ObjectSpawner::SetSpawnerCapacity' or $typeValue='ObjectSpawner::ObjectSpawner::SetSpawnPeriod'">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="(contains('|MettreXY|SetXY|',concat('|',$typeValue,'|')) and parameters[2]='=' and parameters[4]='=' and ../conditions[type/value='CollisionNP']) or
+                    <xsl:when test="(contains('|MettreXY|SetXY|',concat('|',$typeValue,'|')) and parameters[2]='=' and parameters[4]='=' and
+                                     (../conditions[type/value='CollisionNP'] or (contains(parameters[3],'TouchX(') and contains(parameters[5],'TouchY(') and contains(parameters[3],'.Variable(')))) or
                                     $typeValue='PanelSpriteSlider::PanelSpriteSlider::SetValue' or
                                     ($typeValue='RotateTowardPosition' and contains(parameters[2], 'CursorX('))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
@@ -413,7 +420,7 @@ Created By: Travis Berthelot
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="contains('|Sticker::Sticker::Stick|SwipeGesture::EnableSwipeDetection|SwipeGesture::SetLayer|SwipeGesture::DrawSwipe|SetObjectVariableAsBoolean|',concat('|',$typeValue,'|')) or
-                        (($typeValue='Rotate' or $typeValue='TextObject::String') and parameters[contains(.,'SwipeGesture::')])">
+                        (($typeValue='Rotate' or $typeValue='TextObject::String') and parameters[contains(.,'SwipeGesture::') or contains(.,'.Swipe::')])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="contains('|Physics2::SetFixedRotation|Physics2::AddDistanceJoint|Physics2::AddRevoluteJointBetweenTwoBodies|Physics2::AddPrismaticJoint|Physics2::AddPulleyJoint|Physics2::AddGearJoint|Physics2::AddWheelJoint|Physics2::AddWeldJoint|Physics2::AddRopeJoint|Physics2::AddFrictionJoint|Physics2::AddMotorJoint|Physics2::RevoluteJointMotorSpeed|Physics2::EnableRevoluteJointLimits|Physics2::WheelJointMaxMotorTorque|Physics2::WheelJointMotorSpeed|Physics2::AddMouseJoint|Physics2::MouseJointTarget|Physics2::Remove joint|Physics2::AddRevoluteJoint|Physics2::SetDynamic|Physics2::ApplyForceTowardPosition|Physics2::SetStatic|Physics2::LinearVelocityX|Physics2::LinearVelocityY|Physics2::LinearVelocityAngle|Physics2::LinearDamping|Physics2::ApplyPolarImpulse|Physics2::ApplyPolarForce|Physics2::ApplyForce|Physics2::ApplyTorque|Physics2::TimeScale|Physics2::Gravity|', concat('|',$typeValue,'|')) or
@@ -580,7 +587,7 @@ Created By: Travis Berthelot
                                 ($typeValue = 'ActivateBehavior' and parameters[2]='PlatformerObject') or
                                 $typeValue = 'PlatformBehavior::SimulateLeftKey' or $typeValue = 'PlatformBehavior::SimulateRightKey' or
                                 $typeValue = 'PlatformBehavior::SimulateJumpKey' or ($typeValue = 'SetNumberVariable' and ancestor::events/variables/name = parameters[1]) or
-                                ($typeValue = 'SetNumberObjectVariable' and parameters[3] = '=' and contains(parameters[4], 'StartedTouchId(')) or
+                                (($typeValue = 'SetNumberObjectVariable' or $typeValue = 'ModVarObjet') and parameters[3] = '=' and (contains(parameters[4], 'StartedTouchId(') or contains(parameters[4], 'StartedTouchOrMouseId('))) or
                                 $typeValue = 'Bounce::Bounce::BounceOff' or $typeValue = 'Bounce::Bounce::BounceOffHorizontally' or
                                 $typeValue = 'Bounce::Bounce::BounceOffVertically' or $typeValue = 'ChangeTimeScale' or
                                 $typeValue = 'ChangeLayerTimeScale' or

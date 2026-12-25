@@ -272,6 +272,11 @@ Created By: Travis Berthelot
                             //extensionMapping - <xsl:value-of select="$extensionNameAndExtensionFunction" />
                             <xsl:variable name="callee" select="/game/eventsFunctionsExtensions[name=substring-before($extensionNameAndExtensionFunction,'::')]/eventsFunctions[name=substring-after($extensionNameAndExtensionFunction,'::')]"/>
         <xsl:choose>
+                            <xsl:when test="ancestor::layouts and count($callee/parameters)=3 and $callee/parameters[1]/type='objectList' and $callee/parameters[2]/type='behavior' and $callee/parameters[3]/type='objectList' and string-length(parameters[1])=0 and ancestor::layouts[1]/objects/name=parameters[4]">
+                            objectArray[1] = <xsl:choose><xsl:when test="string-length($objectOverride) &gt; 0"><xsl:value-of select="$objectOverride"/></xsl:when><xsl:otherwise>gameLayer</xsl:otherwise></xsl:choose>;
+                            objectArray[2] = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[3]"/></xsl:call-template>";
+                            objectArray[3] = this.globals.<xsl:value-of select="parameters[4]"/>GDGameLayerList;
+                            </xsl:when>
                             <xsl:when test="$callee/parameters[1]/type='objectList' and $callee/parameters[2]/type='string' and $callee/parameters[3]/type='expression' and count($callee/parameters)=3 and string-length(parameters[1])=0">
                             objectArray[1] = <xsl:choose><xsl:when test="string-length($objectOverride) &gt; 0"><xsl:value-of select="$objectOverride"/></xsl:when><xsl:otherwise>gameLayer</xsl:otherwise></xsl:choose>;
                             objectArray[2] = this.globals.instructions.readText(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[3]"/></xsl:call-template>");
