@@ -447,12 +447,27 @@ public class GDJoglScene implements GLEventListener {
     public int paths;
     public int forces;
     private final HashMap<String,Piece> bounds=new HashMap<>();
+    private final HashMap<String,GDSceneTerrain> grounds=new HashMap<>();
+    protected double dimension(final String name,final boolean horizontal) {
+        if (this.markers.containsKey(name)) { return horizontal ? this.marker(name).width : this.marker(name).height; }
+        final Piece item=this.first(name);
+        return horizontal ? item.width : item.height;
+    }
+    protected void placeOnGround(final String terrain,final String name) {
+        final GDSceneTerrain ground=this.grounds.get(terrain);
+        for (final Piece actor : this.pieces) {
+            if (!actor.matches(name) || (this.selection.containsKey(name) && actor!=this.selection.get(name))) { continue; }
+            final double z=ground.ground(GDJoglScene.centerX(actor),GDJoglScene.centerY(actor));
+            if (Double.isFinite(z)) { actor.z=actor.centeredZ ? z+actor.depth/2 : z; }
+        }
+    }
     private final HashMap<Piece,GDSceneGridPath> navigation=new HashMap<>();
     private final HashSet<Piece> lastContacts=new HashSet<>();
     private final HashSet<Piece> newContacts=new HashSet<>();
     protected final ArrayList<GDSceneCharacter3D> controllers=new ArrayList<>();
 
     protected void registerBounds(final String name,final double x,final double y,final double width,final double height) {
+        this.grounds.put(name,this.terrains.get(this.terrains.size()-1));
         this.bounds.put(name,new Piece(name,"",new String[0],false,false,false,x,y,0,width,height,0,0,0));
     }
     protected ArrayList<Piece> matching(final String name) {

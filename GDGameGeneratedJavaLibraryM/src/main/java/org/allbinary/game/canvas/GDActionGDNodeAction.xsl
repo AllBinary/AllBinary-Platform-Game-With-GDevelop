@@ -337,6 +337,14 @@ Created By: Travis Berthelot
                     <xsl:when test="$typeValue='ModVarObjet' and parameters[3]='=' and (contains(parameters[4],'RandomFloat(') or contains(parameters[4],'RandomFloatInRange(') or contains(parameters[4],'pow('))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
+                    <xsl:when test="starts-with($typeValue,'LevelSelector::LevelSelector::') or
+                            ($typeValue='SetNumberVariable' and (contains(parameters[3],'.ChosenLevel(') or /game/variables[type='structure']/name=substring-before(parameters[1],'.'))) or
+                            ($typeValue='SetStringVariable' and contains(parameters[3],'CurrentSceneName()')) or
+                            ($typeValue='LireFichierTxt' and /game/variables/name=parameters[4]) or
+                            ($typeValue='JSONToVariableStructure2' and /game/variables/name=parameters[2]) or
+                            ($typeValue='EcrireFichierTxt' and contains(parameters[3],'ToJSON('))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="$typeValue='ChangeAnimationSpeedScale' or $typeValue='PlatformBehavior::MaxSpeed' or $typeValue='FlipX' or
                             ($typeValue='TextObject::String' and contains(parameters[3], '.AnimationSpeedScale(')) or
                             ($typeValue='ResetTimer' and ancestor::layouts//actions/parameters[contains(.,'TimerElapsedTime(')])">
@@ -399,7 +407,7 @@ Created By: Travis Berthelot
                                     ($typeValue='RotateTowardPosition' and contains(parameters[2], 'CursorX('))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="$typeValue='AddForceVers' or $typeValue='AddForceTowardObject' or ($typeValue='AddForceAL' and ../self::events[count(actions)=1 and not(events) and actions[type/value='AddForceVers' or type/value='AddForceTowardObject' or (type/value='AddForceAL' and parameters[4]!='1')] and conditions[type/value='KeyPressed' or type/value='AnyKeyPressed']])">
+                    <xsl:when test="$typeValue='MagneticEffect::MagneticEffect::Attraction' or $typeValue='MagneticEffect::MagneticEffect::StopAttraction' or $typeValue='AddForceVers' or $typeValue='AddForceTowardObject' or ($typeValue='AddForceAL' and ../self::events[count(actions)=1 and not(events) and actions[type/value='AddForceVers' or type/value='AddForceTowardObject' or (type/value='AddForceAL' and parameters[4]!='1')] and conditions[type/value='KeyPressed' or type/value='AnyKeyPressed']])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="(($typeValue='SetX' or $typeValue='SetY') and parameters[2]='=' and (contains(parameters[3],'.PointX(') or contains(parameters[3],'.PointY('))) or

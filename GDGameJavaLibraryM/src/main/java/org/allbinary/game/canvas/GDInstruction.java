@@ -1,6 +1,9 @@
 package org.allbinary.game.canvas;
 
 import java.lang.reflect.Array;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import org.allbinary.game.configuration.persistance.GDStructure;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.ArrayList;
@@ -271,10 +274,40 @@ public final class GDInstruction extends GDInstructionOperands {
             return true;
         }
         if ("EcrireFichierTxt".equals(this.type)) {
-            this.state.storeValue(this.s(0), record, this.s(1), this.s(2), client);
+            final String text = this.p(2);
+            final String serialized;
+            if ((text.startsWith("ToJSON(") || text.startsWith("this.gdUtil.ToJSON(")) && text.endsWith(")")) {
+                final String path = this.structurePath(text.substring(text.indexOf('(')+1,text.length()-1));
+                serialized = this.storageJson(this.variables.get(this.owner(path),path)).toString();
+            } else {
+                serialized = this.s(2);
+            }
+            this.state.storeValue(this.s(0), record, this.s(1), serialized, client);
             return true;
         }
         return cache || this.readNumber(record, this.s(1));
+    }
+
+    private Object storageJson(final Object value) throws Exception {
+        if (value==null) { return 0; }
+        if (value.getClass().isArray()) {
+            final JSONArray items = new JSONArray();
+            for (int index=0; index<Array.getLength(value); index++) {
+                items.put(this.storageJson(Array.get(value,index)));
+            }
+            return items;
+        }
+        if (value instanceof GDStructure) {
+            final JSONObject fields = new JSONObject();
+            for (final Field field : value.getClass().getDeclaredFields()) {
+                final String key = field.getName();
+                if (!Modifier.isPublic(field.getModifiers()) || Modifier.isStatic(field.getModifiers())
+                        || field.isSynthetic() || (key.endsWith("Index") && this.variables.has(value,key.substring(0,key.length()-5)))) { continue; }
+                fields.put(key,this.storageJson(field.get(value)));
+            }
+            return fields;
+        }
+        return value;
     }
 
     boolean readNumber(final JSONObject record, final String path) throws Exception {
@@ -295,8 +328,8 @@ public final class GDInstruction extends GDInstructionOperands {
             if (!current.has(key)) { return false; }
         }
         final Object value = current.get(key);
-        if ("ReadStringFromStorage".equals(this.type)) {
-            this.variables.set(this.scene, this.p(3), value.toString());
+        if ("ReadStringFromStorage".equals(this.type) || "LireFichierTxt".equals(this.type)) {
+            this.variables.set(this.owner(this.p(3)), this.p(3), value.toString());
             return true;
         }
         if (!(value instanceof Number) && !(value instanceof String)) { return false; }
@@ -745,6 +778,7 @@ public final class GDInstruction extends GDInstructionOperands {
             case "SetStringVariable":
                 this.variables.set(this.owner(name), name, this.s(2));
                 return true;
+            case "JSONToVariableStructure2":
             case "JSONToGlobalVariableStructure":
                 final String serialized = this.s(0);
                 if (serialized.isEmpty()) { return false; }
@@ -796,6 +830,13 @@ public final class GDInstruction extends GDInstructionOperands {
                 }
                 return true;
             case "SetNumberVariable":
+                if (name.contains(".") && !name.startsWith("this.") && this.variables.has(this.owner(name),name.substring(0,name.indexOf('.')))) {
+                    final String path = this.structurePath(name);
+                    final Object variableOwner = this.owner(path);
+                    final double oldValue = "=".equals(this.p(1)) ? 0 : this.numericVariable(variableOwner,path);
+                    this.variables.set(variableOwner,path,this.adjusted(oldValue,1));
+                    return true;
+                }
                 if ("=".equals(this.p(1)) && this.variables.has(this.owner(name), name)) {
                     this.variables.set(this.owner(name), name, this.n(2));
                     return true;
@@ -1469,7 +1510,7 @@ public final class GDInstruction extends GDInstructionOperands {
         if (this.type.equals("PickedInstancesCount")) {
             return this.inverted != this.matches(this.pickedCount(name, this.selection), 1);
         }
-        final boolean action = this.orbitDefaults!=GDInstruction.NO_ORBIT || this.type.equals("ObjectStack::ObjectStack::AddOnTop") || this.type.equals("ObjectStack::ObjectStack::Remove") || this.type.equals("ObjectStack::ObjectStack::Clear")
+        final boolean action = (this.type.startsWith("LevelSelector::LevelSelector::") && !this.type.endsWith("::IsAnyLevelChosen")) || this.orbitDefaults!=GDInstruction.NO_ORBIT || this.type.equals("ObjectStack::ObjectStack::AddOnTop") || this.type.equals("ObjectStack::ObjectStack::Remove") || this.type.equals("ObjectStack::ObjectStack::Clear")
                 || this.type.equals("ThreeDFlip::ThreeDFlip::FlipToSecond") || this.type.startsWith("Flash::Flash") || this.type.equals("ObjectSpawner::ObjectSpawner::SetSpawnerCapacity")
                 || this.type.equals("ObjectSpawner::ObjectSpawner::SetSpawnPeriod")
                 || this.type.equals("ObjectSpawner::ObjectSpawner::SpawnObject")
@@ -1498,7 +1539,9 @@ public final class GDInstruction extends GDInstructionOperands {
                 || this.type.equals("ScoreCounter::ScoreCounter::SetScore")
                 || this.type.equals("PanelSpriteButton::PanelSpriteButton::SetLabelText")
                 || this.type.equals("ChangeScaleWidth") || this.type.equals("SetXY") || this.type.equals("MettreXY") || this.type.equals("MettreX") || this.type.equals("MettreY")
-                || this.type.equals("Health::Health::Hit") || this.type.equals("Health::Health::SetHealth") || this.type.equals("AddForceVers") || this.type.equals("AddForceTowardObject") || this.type.equals("PutAroundPosition") || this.type.equals("AddForceAL") || this.type.equals("AddForceXY") || this.type.equals("ChangeScale") || this.type.equals("ChangePlan") || this.type.equals("SetZOrder")
+                || this.type.equals("Health::Health::Hit") || this.type.equals("Health::Health::SetHealth") || this.type.equals("MagneticEffect::MagneticEffect::Attraction")
+                || this.type.equals("MagneticEffect::MagneticEffect::StopAttraction")
+                || this.type.equals("AddForceVers") || this.type.equals("AddForceTowardObject") || this.type.equals("PutAroundPosition") || this.type.equals("AddForceAL") || this.type.equals("AddForceXY") || this.type.equals("ChangeScale") || this.type.equals("ChangePlan") || this.type.equals("SetZOrder")
                 || this.type.equals("AnimatableCapability::AnimatableBehavior::SetSpeedScale")
                 || this.type.equals("ChangeAnimationSpeedScale") || this.type.equals("PlatformBehavior::MaxSpeed") || this.type.equals("FlipX")
                 || this.type.equals("AnimatableCapability::AnimatableBehavior::SetName")
@@ -1679,6 +1722,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 return object.hasEffect(effect) && !"false".equals(this.state.effects(layer).get(effect));
             case "Checkbox::Checkbox::IsChecked": return layer.control().checked();
             case "PanelSpriteSlider::PanelSpriteSlider::IsBeingDragged": return this.state.pressing(layer);
+            case "LevelSelector::LevelSelector::IsAnyLevelChosen": return layer.selector.chosen>0;
             case "Visible": return layer.isVisible();
             case "Invisible": return !layer.isVisible();
             case "Arret": return layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() == 0
@@ -2221,6 +2265,17 @@ public final class GDInstruction extends GDInstructionOperands {
                 layer.gdObject.scaleY = scaleValue;
                 layer.updateSize();
                 break;
+            case "LevelSelector::LevelSelector::SetUnlockedLevelCount":
+                layer.selector.unlocked = (int)this.adjusted(layer.selector.unlocked,1);
+                break;
+            case "LevelSelector::LevelSelector::SetStarsFromArray":
+                final String starPath = this.structurePath(this.p(1));
+                final Object stars = this.variables.get(this.owner(starPath),starPath);
+                if (stars instanceof Object[]) { layer.selector.setStars((Object[])stars); }
+                break;
+            case "LevelSelector::LevelSelector::GoToPageOfLevel":
+                layer.selector.goToLevel((int)this.n(1));
+                break;
             case "SetZOrder":
             case "ChangePlan":
                 final double operandZ = this.n(2);
@@ -2250,6 +2305,33 @@ public final class GDInstruction extends GDInstructionOperands {
                 layer.updateGDObject(0);
                 break;
             }
+            case "MagneticEffect::MagneticEffect::StopAttraction":
+                this.state.attracted.remove(layer);
+                break;
+            case "MagneticEffect::MagneticEffect::Attraction":
+                final ArrayList<GDGameLayer> magnets=new ArrayList<>();
+                this.collect(this.p(2),magnets);
+                if (magnets.isEmpty()) { break; }
+                final GDGameLayer magnet=this.sourceLayer(magnets);
+                final double magneticX=magnet.gdObject.CenterX()-layer.gdObject.CenterX();
+                final double magneticY=magnet.gdObject.CenterY()-layer.gdObject.CenterY();
+                final double separation=Math.hypot(magneticX,magneticY);
+                if (separation<this.n(3)) { this.state.attracted.put(layer,Boolean.TRUE); }
+                if (this.state.attracted.containsKey(layer)) {
+                    if (separation==0 || GDInstruction.intersects(layer,magnet)) {
+                        this.state.eventForces.stop(layer);
+                    } else {
+                        final double speed=this.n(4);
+                        if (Double.isFinite(speed)) {
+                            this.state.eventForces.impulse(layer,Math.toDegrees(Math.atan2(magneticY,magneticX)),speed,
+                                    this.util.globalsGameTickTimeDelayHelper.timeDelta);
+                        }
+                    }
+                    if (!"yes".equals(this.p(5)) && !Boolean.parseBoolean(this.p(5)) && separation>=this.n(3)) {
+                        this.state.attracted.remove(layer);
+                    }
+                }
+                break;
             case "AddForceTowardObject":
             case "AddForceVers":
                 final ArrayList<GDGameLayer> destinations = new ArrayList<>();

@@ -75,6 +75,8 @@
                                     </patternset>
                                 </unzip>
                                 <replace file="${overlay}/org/allbinary/playn/AllBinaryPlayNGame.java" failOnNoReplacements="true" token="this.displayAccess.paint(this.graphics);" value="this.canvasLayer.begin().clear(); this.displayAccess.paint(this.graphics);" />
+                                <!-- The canvas of the game follows the size of the window -->
+                                <replace file="${overlay}/org/allbinary/playn/AllBinaryPlayNGame.java" failOnNoReplacements="true" token="    protected Displayable getCurrentDisplayable()" value="    public void setSize(final int width, final int height) { this.canvasLayer.resize(width, height); this.graphics = new PlaynCanvasDisplayGraphics(this.canvasLayer.begin()); this.graphics.setColor(BasicColorFactory.getInstance().WHITE.intValue()); GraphicsFactory.getInstance().graphics = this.graphics; this.displayAccess.sizeChanged(); }    protected Displayable getCurrentDisplayable()" />
 
                                 <unzip src="${settings.localRepository}/j2me-json/json/1.0.0-SNAPSHOT/json-1.0.0-SNAPSHOT-sources.jar" dest="${overlay}" overwrite="true">
                                     <patternset>
@@ -114,6 +116,15 @@
                                 <!-- The width of a text in the size of its font: the canvas measures with the font of size 12. -->
                                 <replace file="${overlay}/playn/core/FontUtil.java" failOnNoReplacements="true" token="return 1.0f;" value="return size == 0 ? 1.0f : size / 12.0f;" />
                                 <replace file="${overlay}/javax/microedition/lcdui/Font.java" failOnNoReplacements="true" token="(int) (this.fontUtil.charWidth(ch) * this.scale)" value="(int) Math.round(this.fontUtil.context2d.measureText(String.valueOf(ch)).getWidth() * this.scale)" />
+                                <!-- A sprite can change its scale while the game runs, as on the desktop -->
+                                <replace file="${overlay}/org/microemu/device/playn/PlaynCanvasDisplayGraphics.java" failOnNoReplacements="true" token="    public void drawImage(final Image image, final int x, final int y, int anchor) {" value="    public void drawImage(final Image image, final int x, final int y, int anchor) {${line.separator}        this.drawScaled(image, x, y, 1, 1, anchor);${line.separator}    }${line.separator}${line.separator}    public void drawScaled(final Image image, final int x, final int y, final float scaleX, final float scaleY, final int anchor) {${line.separator}        if (scaleX != 1 || scaleY != 1) {${line.separator}            this.g.drawArea((playn.core.CoreImage) image.getImage(), x, y, image.getWidth() * scaleX, image.getHeight() * scaleY);${line.separator}            return;${line.separator}        }" />
+                                <unzip src="${settings.localRepository}/org/allbinary/animation/AllBinaryHTML2ImageAnimationRotationJavaLibrary/1.0.0-SNAPSHOT/AllBinaryHTML2ImageAnimationRotationJavaLibrary-1.0.0-SNAPSHOT-sources.jar" dest="${overlay}" overwrite="true">
+                                    <patternset>
+                                        <include name="org/allbinary/animation/image/AllBinaryHTMLImageRotationAnimation.java" />
+                                    </patternset>
+                                </unzip>
+                                <replace file="${overlay}/org/allbinary/animation/image/AllBinaryHTMLImageRotationAnimation.java" failOnNoReplacements="true" token="    public void swap() {" value="    private float scaleX = 1;${line.separator}    private float scaleY = 1;${line.separator}${line.separator}    @Override${line.separator}    public void setScale(final float scaleX, final float scaleY) {${line.separator}        this.scaleX = Math.abs(scaleX);${line.separator}        this.scaleY = Math.abs(scaleY);${line.separator}    }${line.separator}${line.separator}    public void swap() {" />
+                                <replace file="${overlay}/org/allbinary/animation/image/AllBinaryHTMLImageRotationAnimation.java" failOnNoReplacements="true" token="        graphics.drawImage(this.imageToShow, x, y, this.anchor);" value="        if (graphics instanceof org.microemu.device.playn.PlaynCanvasDisplayGraphics) {${line.separator}            ((org.microemu.device.playn.PlaynCanvasDisplayGraphics) graphics).drawScaled(this.imageToShow, x, y, this.scaleX, this.scaleY, this.anchor);${line.separator}        } else {${line.separator}            graphics.drawImage(this.imageToShow, x, y, this.anchor);${line.separator}        }" />
                                 <!-- What the src folder answers for the browser wins over all of these. -->
                                 <copy todir="${overlay}" overwrite="true">
                                     <fileset dir="${basedir}/src/playn/webgl" />

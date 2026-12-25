@@ -261,6 +261,8 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             final GD<GD_CURRENT_INDEX>SpecialAnimationGlobals globals = GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate();
             worldWalker.setShares(globals.<xsl:value-of select="run" /> / 100f<xsl:if test="weatherRun" > * globals.<xsl:value-of select="weatherRun" /> / 100f</xsl:if>, globals.<xsl:value-of select="climb" /> / 100f<xsl:if test="weatherClimb" > * globals.<xsl:value-of select="weatherClimb" /> / 100f</xsl:if>, globals.<xsl:value-of select="turn" /> / 100f, globals.<xsl:value-of select="leap" /> / 100f, globals.<xsl:value-of select="fall" /> / 100f);
             worldHunter.setMore(globals.<xsl:value-of select="patience" /><xsl:if test="weatherPatience" > + globals.<xsl:value-of select="weatherPatience" /></xsl:if>, globals.<xsl:value-of select="rest" />);
+            <xsl:if test="safe" >worldWalker.setSafeShare(globals.<xsl:value-of select="safe" /> / 100f);</xsl:if>
+            <xsl:if test="dive" >worldHunter.setDiveShare(globals.<xsl:value-of select="dive" /> / 100f);</xsl:if>
         }
         </xsl:for-each>
         <xsl:for-each select="hunter" >

@@ -176,7 +176,7 @@ Created By: Travis Berthelot
                     this.<xsl:value-of select="name" />ProceduralAnimationInterfaceFactoryInterfaceArray,
                     this.<xsl:value-of select="name" />LayerInfo,
                     this.<xsl:value-of select="name" />RectangleArrayOfArrays
-                    <xsl:variable name="hasMoreThanOneImageOrRotationDisabled" ><xsl:if test="gdStaticSprite='true' or contains($hasMoreThanOneImage, 'found')" >found</xsl:if><xsl:if test="/game/properties/custom[name = name and rotation]" >found</xsl:if></xsl:variable>
+                    <xsl:variable name="hasMoreThanOneImageOrRotationDisabled" ><xsl:if test="gdStaticSprite='true' or fixedPanelSize='true' or contains($hasMoreThanOneImage, 'found')" >found</xsl:if><xsl:if test="/game/properties/custom[name = name and rotation]" >found</xsl:if></xsl:variable>
                     <xsl:choose>
                         <xsl:when test="type = 'PanelSpriteSlider::PanelSpriteSlider'" >, GDSliderAnimationBehaviorFactory.getInstance()</xsl:when>
                         <xsl:when test="type = 'TextInput::TextInputObject'" >, GDTextInputAnimationBehaviorFactory.getInstance()</xsl:when>

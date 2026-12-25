@@ -10,6 +10,7 @@ import com.google.gwt.core.client.EntryPoint;
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Style.Unit;
+import com.google.gwt.user.client.Window;
 
 import org.allbinary.game.gd.resource.GDResources;
 import org.allbinary.game.resource.GDThreedEarlyResourceInitializationFactory;
@@ -48,6 +49,8 @@ public final class GDGameThreedHtml implements EntryPoint
     private static final int FILES_PERCENT = 20;
     //What the page shows from the start
     private static final int START_PERCENT = 2;
+    //Milliseconds that the size of the window has to stay the same before the game takes it
+    private static final int SIZE_WAIT = 150;
 
     private List<String> files;
     private PlayNScene scene;
@@ -214,12 +217,40 @@ public final class GDGameThreedHtml implements EntryPoint
             (int) platform.graphics().viewWidth(), (int) platform.graphics().viewHeight(), false)
         {
             private boolean started;
+            private int width = (int) platform.graphics().viewWidth();
+            private int height = (int) platform.graphics().viewHeight();
+            private int windowWidth = this.width;
+            private int windowHeight = this.height;
+            private int changeTick;
+
+            /**
+             * The game always fills the window
+             */
+            private void followWindow(final int tick)
+            {
+                final int nextWidth = Window.getClientWidth();
+                final int nextHeight = Window.getClientHeight();
+                if (nextWidth != this.windowWidth || nextHeight != this.windowHeight)
+                {
+                    this.windowWidth = nextWidth;
+                    this.windowHeight = nextHeight;
+                    this.changeTick = tick;
+                }
+                else if ((nextWidth != this.width || nextHeight != this.height) && nextWidth > 0 && nextHeight > 0 && tick - this.changeTick > SIZE_WAIT)
+                {
+                    this.width = nextWidth;
+                    this.height = nextHeight;
+                    platform.graphics().setSize(nextWidth, nextHeight);
+                    this.setSize(nextWidth, nextHeight);
+                }
+            }
 
             @Override
             public void paint(final Clock clock)
             {
                 if (scene != null)
                 {
+                    this.followWindow(clock.tick);
                     scene.paint(this.getCurrentDisplayable());
                     if (!this.started && PlayNScene.isOverlay())
                     {

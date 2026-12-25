@@ -55,7 +55,10 @@ Created By: Travis Berthelot
             //type=<xsl:value-of select="type" />
             <xsl:if test="type = 'array'" >
             public int <xsl:value-of select="name" />Index = 0;
-            public Object[] <xsl:value-of select="name" /> = new Object[7];
+            public Object[] <xsl:value-of select="name" /> = <xsl:choose>
+                <xsl:when test="children and not(children[type!='number'])">new Object[]{<xsl:for-each select="children"><xsl:value-of select="number(value)"/>,</xsl:for-each>}</xsl:when>
+                <xsl:otherwise>new Object[7]</xsl:otherwise>
+            </xsl:choose>;
             </xsl:if>
             <xsl:if test="type = 'boolean'" >
             public boolean <xsl:if test="string-length(name) and contains('0123456789',substring(name,1,1))">_</xsl:if><xsl:value-of select="name" /> = <xsl:value-of select="value" />;

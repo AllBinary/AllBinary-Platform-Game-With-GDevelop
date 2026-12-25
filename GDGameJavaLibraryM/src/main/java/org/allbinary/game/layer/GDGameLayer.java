@@ -262,6 +262,15 @@ public class GDGameLayer
     }
 
     public int viewOriginX;
+    public GDLevelSelector selector = GDLevelSelector.NONE;
+
+    public void initSelector(final String resource, final int total, final int unlocked,
+            final boolean showStars, final int[] positions) throws Exception {
+        if (this.selector==GDLevelSelector.NONE) {
+            this.selector = new GDLevelSelector(resource,total,unlocked,showStars,positions);
+        }
+    }
+
     public GDMinimap minimap = GDMinimap.NONE;
     public GDChatBubble chatBubble = GDChatBubble.NONE;
 
@@ -967,6 +976,7 @@ public class GDGameLayer
                 if (this.sliderAngle!=0 || this.mirrored || zoom != 1.0) { projection.transform(graphics,1.0); }
             }
             
+            if (this.selector != GDLevelSelector.NONE) { this.selector.paint(graphics,x,y); }
             if (this.minimap != GDMinimap.NONE) { this.minimap.paint(graphics,x,y); }
             //this.paintPoints(graphics);
             // A bitmap font's atlas dimensions are unrelated to the visible text.

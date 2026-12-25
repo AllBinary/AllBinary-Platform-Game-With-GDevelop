@@ -166,8 +166,8 @@ final class GDScene3DFrameCode {
                         case "BoundingBoxTop": return owner+".y";
                         case "BoundingBoxBottom": return "("+owner+".y+"+owner+".height)";
                         case "BoundingBoxRight": return "("+owner+".x+"+owner+".width)";
-                        case "Width": return "this.marker("+literal(name.substring(0,dot))+").width";
-                        case "Height": return "this.marker("+literal(name.substring(0,dot))+").height";
+                        case "Width": return "this.dimension("+literal(name.substring(0,dot))+",true)";
+                        case "Height": return "this.dimension("+literal(name.substring(0,dot))+",false)";
                         case "CenterX": return "this.centerX("+literal(name.substring(0,dot))+")";
                         case "CenterY": return "this.centerY("+literal(name.substring(0,dot))+")";
                         case "Animation::Name": return "this.marker("+literal(name.substring(0,dot))+").animation";
@@ -549,6 +549,9 @@ final class GDScene3DFrameCode {
                     }
                     statement="this.restartAfter("+expression(p.getString(0))+")";
                     i++;
+                    break;
+                case "Terrain3D::Terrain3D::PutOnGround":
+                    statement="this.placeOnGround("+literal(p.getString(0))+","+literal(p.getString(1))+")";
                     break;
                 case "SetY":
                     if (!"=".equals(p.getString(1))) { throw new IllegalArgumentException(name); }

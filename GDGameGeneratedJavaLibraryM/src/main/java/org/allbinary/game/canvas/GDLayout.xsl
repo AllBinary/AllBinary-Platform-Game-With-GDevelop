@@ -505,6 +505,19 @@ Created By: Travis Berthelot
                             <xsl:choose><xsl:when test="content/InitialValue"><xsl:value-of select="content/InitialValue"/></xsl:when><xsl:otherwise>50</xsl:otherwise></xsl:choose>);
                         </xsl:for-each>
 
+                    <xsl:for-each select="objects[gdLevelSelector]">
+                        for (int index=0; index &lt; this.globals.<xsl:value-of select="name"/>GDGameLayerList.size(); index++) {
+                            final GDGameLayer grid = (GDGameLayer)this.globals.<xsl:value-of select="name"/>GDGameLayerList.get(index);
+                            grid.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations[1]/directions[1]/sprites[1]/image"/>");
+                            grid.initSelector("<xsl:value-of select="gdLevelSelector/atlas"/>",<xsl:value-of select="gdLevelSelector/LevelCount"/>,
+                                <xsl:value-of select="gdLevelSelector/UnlockedLevelCount"/>, <xsl:value-of select="gdLevelSelector/ShowStars='true'"/>,
+                                new int[]{<xsl:for-each select="gdLevelSelector/tiles"><xsl:value-of select="round(x)"/>,<xsl:value-of select="round(y)"/>,</xsl:for-each>
+                                <xsl:value-of select="round(gdLevelSelector/PreviousPage/x)"/>,<xsl:value-of select="round(gdLevelSelector/PreviousPage/y)"/>,
+                                <xsl:value-of select="round(gdLevelSelector/NextPage/x)"/>,<xsl:value-of select="round(gdLevelSelector/NextPage/y)"/>,
+                                <xsl:value-of select="round(gdLevelSelector/PageText/x+(gdLevelSelector/PageText/width - 96) div 2)"/>,<xsl:value-of select="round(gdLevelSelector/PageText/y)"/>});
+                            this.globals.instructions.updateSelector(grid);
+                        }
+                    </xsl:for-each>
                         this.gdNodes.process();
 
                         this.gdGlobalsSpecialAnimation.process(this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
@@ -691,7 +704,7 @@ Created By: Travis Berthelot
                                    </xsl:for-each>
                                    <xsl:variable name="tintTargets" select="../events//actions[type/value='ChangeColor']/parameters[1] | /game/externalEvents[associatedLayout=current()/../name]//actions[type/value='ChangeColor']/parameters[1]"/>
                                    <xsl:variable name="tintGroups" select="(../objectsGroups | /game/objectsGroups)[name=$tintTargets]/objects/name"/>
-                                   <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and (name=$tintTargets or name=$tintGroups or ../objects/behaviors[type='SmoothCamera::SmoothCamera'] or behaviors[type='DraggablePhysics::DraggablePhysics'] or (../objects[bakedTileMap='true'] and not(fixedPanelSize)) or behaviors[type='FaceForward::FaceForward'] or (behaviors[type='PlatformBehavior::PlatformerObjectBehavior'] and ../events//actions[type/value='CenterCameraOnObject']) or name=../events//actions[type/value='TourneVersPos']/parameters[1]) and not(gdBitmap)">
+                                   <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and (name=$tintTargets or name=$tintGroups or ../objects/behaviors[type='SmoothCamera::SmoothCamera' or type='MagneticEffect::MagneticEffect'] or behaviors[type='DraggablePhysics::DraggablePhysics'] or (../objects[bakedTileMap='true'] and not(fixedPanelSize)) or behaviors[type='FaceForward::FaceForward'] or (behaviors[type='PlatformBehavior::PlatformerObjectBehavior'] and ../events//actions[type/value='CenterCameraOnObject']) or name=../events//actions[type/value='TourneVersPos']/parameters[1]) and not(gdBitmap)">
                                    gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
                                    </xsl:if>
                                    <!-- Keep a linked single-frame overlay aligned with its owner's origin. -->

@@ -43,7 +43,10 @@ Created By: Travis Berthelot
                         public boolean process() throws Exception {
                             super.processStats();
                             
-                            if(this.gameGlobalsFactory.newCanvas) {
+                            if(<xsl:choose>
+                                <xsl:when test="../actions[starts-with(type/value,'LevelSelector::LevelSelector::')] and ancestor::layouts[1]/objects/gdLevelSelector">GD<xsl:value-of select="count(ancestor::layouts[1]/preceding-sibling::layouts)"/>SpecialAnimationGlobals.getInstance().instructions.startingSelectors()</xsl:when>
+                                <xsl:otherwise>this.gameGlobalsFactory.newCanvas</xsl:otherwise>
+                            </xsl:choose>) {
 
                               this.logUtil.putF(this.CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
 

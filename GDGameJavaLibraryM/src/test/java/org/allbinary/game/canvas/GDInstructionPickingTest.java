@@ -148,6 +148,21 @@ public final class GDInstructionPickingTest extends TestCase {
         assertEquals(-27,tapped.getYP());
     }
 
+    public void testGlobalProgressUsesComputedArrayIndex() throws Exception {
+        final GDInstructionState state = this.scene.instructions;
+        state.variables.set(this.game,"Progress.Stars",new Object[]{0,0,0});
+        state.variables.set(this.game,"CurrentLevel",2);
+        assertTrue(this.node("SetNumberVariable",false,"Progress.Stars[CurrentLevel - 1]","=",
+                "max(Progress.Stars[CurrentLevel - 1], 2)").execute());
+        final Object[] stars = (Object[])state.variables.get(this.game,"Progress.Stars");
+        assertEquals(0,((Number)stars[0]).intValue());
+        assertEquals(2,((Number)stars[1]).intValue());
+        assertEquals(0,((Number)stars[2]).intValue());
+        assertTrue(this.node("SetNumberVariable",false,"Progress.Stars[CurrentLevel - 1]","=",
+                "max(Progress.Stars[CurrentLevel - 1], 1)").execute());
+        assertEquals(2,((Number)stars[1]).intValue());
+    }
+
     public void testFractionalObjectCoordinates() throws Exception {
         final GDGameLayer target = this.layer(10);
         final GDInstructionState state = this.scene.instructions;

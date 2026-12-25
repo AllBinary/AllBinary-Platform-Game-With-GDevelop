@@ -220,8 +220,8 @@ class GDInstructionOperands {
             if (quoted && ch == '\\') { i++; continue; }
             if (ch == '"') { quoted = !quoted; }
             if (quoted) { continue; }
-            if (ch == '(') { depth++; }
-            if (ch == ')') { depth--; }
+            if (ch == '(' || ch == '[') { depth++; }
+            if (ch == ')' || ch == ']') { depth--; }
             if (depth < 0) { throw new IllegalArgumentException("Unbalanced expression " + expression); }
             if (depth == 0 && operators.indexOf(ch) >= 0) {
                 int previous = i - 1;
@@ -323,7 +323,8 @@ class GDInstructionOperands {
             if (end == -1) { return path; }
             final String identifier = path.substring(open + 1, end);
             final String base = path.substring(0,open);
-            if (start==0 && this.variables.has(this.scene,base) && this.variables.get(this.scene,base).getClass().isArray()) {
+            final Object arrayOwner = this.owner(base);
+            if (start==0 && this.variables.has(arrayOwner,base) && this.variables.get(arrayOwner,base).getClass().isArray()) {
                 result.append(base).append('.').append((int)this.number(identifier));
             } else if (this.arguments.containsKey(identifier)) {
                 result.append(path, start, open).append('.').append(this.arguments.get(identifier));
@@ -806,6 +807,7 @@ class GDInstructionOperands {
                             final GDObject target = this.other.get(0).gdObject;
                             return Math.hypot(target.CenterX() - layer.gdObject.CenterX(),target.CenterY() - layer.gdObject.CenterY());
                         }
+                        if ("ChosenLevel".equals(method)) { return layer.selector.chosen; }
                         if ("Value".equals(method) || "this.gdUtil.Value".equals(method)) { return this.state.panelControls.get(layer); }
                         if ("DraggableSliderControl::this.gdUtil.Value".equals(method)) {
                             return this.state.sliderValues.getOrDefault(layer,0.0);
@@ -867,6 +869,7 @@ class GDInstructionOperands {
             final int index = (int)this.number(expression.substring(bracketStart + 1,expression.length() - 1));
             if (!values.getClass().isArray() || index < 0 || index >= Array.getLength(values)) { return 0; }
             final Object entry = Array.get(values,index);
+            if (entry == null) { return 0; }
             if (entry instanceof Number) { return ((Number)entry).doubleValue(); }
             return Double.parseDouble(entry.toString());
         }

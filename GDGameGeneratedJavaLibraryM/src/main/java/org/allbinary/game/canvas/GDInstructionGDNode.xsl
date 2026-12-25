@@ -29,6 +29,7 @@
                     count(events)=1 and not(events/conditions) and count(events/actions)=1 and events/actions/type/value='SetReturnNumber' and
                     (normalize-space(events/actions/parameters[1]) = concat('SceneInstancesCount(', parameters/name, ')') or normalize-space(events/actions/parameters[1]) = concat('this.gdUtil.SceneInstancesCount(', parameters/name, ')')) and (contains($argument, concat(../name, '::', name, '(')) or contains($argument, concat(../name, '::this.gdUtil.', name, '(')))]"/>
             <xsl:choose>
+                <xsl:when test="../type/value='SetStringVariable' and contains($argument,'CurrentSceneName()')">\&quot;<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="ancestor::layouts[1]/name"/></xsl:call-template>\&quot;</xsl:when>
                 <xsl:when test="$wrapper">
                     <xsl:variable name="call" select="concat($wrapper/../name, '::', substring-before(substring-after($argument, concat($wrapper/../name, '::')), '('), '(')"/>
                     <xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="concat(substring-before($argument, $call), 'SceneInstancesCount(', substring-after($argument, $call))"/></xsl:call-template>
@@ -261,7 +262,7 @@
                         <xsl:when test="type/value='GroupExists'">
                             return <xsl:if test="type/inverted='true'">!</xsl:if>this.instruction.storageExists(GDGameSoftwareInfo.TEMP_HACK_CLIENT_INFORMATION);
                         </xsl:when>
-                        <xsl:when test="type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp'">
+                        <xsl:when test="type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='LireFichierTxt' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp'">
                             return this.instruction.storage(this.abeClientInformation);
                         </xsl:when>
                         <xsl:when test="type/value='SendAsyncRequest' and type/await='true' and not(../events) and not(../actions[type/value='Create' or type/value='CreateByName']) and count(../actions[type/await='true'])=1">
@@ -277,7 +278,7 @@
                 public boolean processIndex(final int index) throws Exception {
                     <xsl:choose>
                         <xsl:when test="type/value='GroupExists'">return this.process();</xsl:when>
-                        <xsl:when test="type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp' or type/value='SendAsyncRequest'">return this.process();</xsl:when>
+                        <xsl:when test="type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='LireFichierTxt' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp' or type/value='SendAsyncRequest'">return this.process();</xsl:when>
                         <xsl:otherwise>return this.instruction.executeIndex(index);</xsl:otherwise>
                     </xsl:choose>
                 }
@@ -288,10 +289,10 @@
                         <xsl:when test="type/value='GroupExists'">
                             return <xsl:if test="type/inverted='true'">!</xsl:if>this.instruction.storagePicked(GDGameSoftwareInfo.TEMP_HACK_CLIENT_INFORMATION,layers);
                         </xsl:when>
-                        <xsl:when test="type/value='ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='EcrireFichierTxt' or type/value='LireFichierExp' or type/value='EcrireFichierExp'">
+                        <xsl:when test="type/value='ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='LireFichierTxt' or type/value='EcrireFichierTxt' or type/value='LireFichierExp' or type/value='EcrireFichierExp'">
                             return this.instruction.storagePicked(this.abeClientInformation,layers);
                         </xsl:when>
-                        <xsl:when test="type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp' or type/value='SendAsyncRequest'">return this.process();</xsl:when>
+                        <xsl:when test="type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='LireFichierTxt' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp' or type/value='SendAsyncRequest'">return this.process();</xsl:when>
                         <xsl:otherwise>return this.instruction.executePicked(layers);</xsl:otherwise>
                     </xsl:choose>
                 }

@@ -103,6 +103,7 @@ final class GDSceneGridPath {
         if (!enabled) { this.clear(); }
     }
     void copySettings(final GDSceneGridPath original) {
+        if (original.followsSurface) { this.surface(Math.toDegrees(Math.atan(original.maxSlope)),original.stair,original.depth); }
         this.configure(original.dx,original.dy,original.acceleration,original.maxSpeed,original.angularSpeed,original.diagonals,original.rotate);
     }
 

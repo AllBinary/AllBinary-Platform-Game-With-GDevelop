@@ -87,6 +87,7 @@ public final class GDInstructionState {
     }
 
     public boolean touchStarted;
+    final WeakHashMap<GDGameLayer,Boolean> attracted=new WeakHashMap<>();
     final Swipe swipe = new Swipe();
     final Swipe objectSwipe = new Swipe();
 
@@ -310,6 +311,23 @@ public final class GDInstructionState {
             }
         }
         return fallback;
+    }
+
+    private long selectorStart = -1;
+
+    public boolean startingSelectors() {
+        return this.selectorStart>=0 && this.selectorStart==this.frameIndex;
+    }
+
+    public void updateSelector(final GDGameLayer layer) {
+        if (this.selectorStart<0) { this.selectorStart = this.frameIndex; }
+        layer.selector.chosen = 0;
+        for (int index=0; index<this.clickEnds.size(); index++) {
+            final GPoint point = this.clickEnds.get(index);
+            if (this.inside(layer,this.clickStarts.get(index)) && this.inside(layer,point)) {
+                layer.selector.click(point.getX()-layer.getXP(),point.getY()-layer.getYP());
+            }
+        }
     }
 
     public boolean pressingAny(final BasicArrayList objects) {
@@ -1159,6 +1177,7 @@ public final class GDInstructionState {
     public void reset() {
         this.initialDepthChecked=false;
         this.initialDepthPending=false;
+        this.selectorStart = -1;
         this.orbits.clear();
         this.sceneFractions.clear();
         this.attachments.clear();
@@ -1166,6 +1185,7 @@ public final class GDInstructionState {
         this.objectSwipe.enabled=false;
         this.objectSwipe.active=false;
         this.objectSwipe.endFrame=-1;
+        this.attracted.clear();
         this.swipe.enabled = false;
         this.swipe.active = false;
         this.swipe.endFrame = -1;
