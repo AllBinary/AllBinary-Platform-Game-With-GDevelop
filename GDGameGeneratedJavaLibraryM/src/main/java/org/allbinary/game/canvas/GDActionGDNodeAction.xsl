@@ -331,6 +331,12 @@ Created By: Travis Berthelot
                     <xsl:when test="($typeValue='Delete' and ../conditions[type/value='CollisionNP']/parameters[2]=ancestor::layouts[1]/objects[animations/directions/sprites[hasCustomCollisionMask='true' and count(customCollisionMask) &gt; 1]]/name) or starts-with($typeValue,'OrbitingObjects::OrbitingObjectEmitter::') and ancestor::layouts[1]/objects[name=current()/parameters[1]]/behaviors[type='OrbitingObjects::OrbitingObjectEmitter']">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
+                    <xsl:when test="starts-with($typeValue,'ChatBubble::ChatBubble::DrawChatBubble')">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="$typeValue='ModVarObjet' and parameters[3]='=' and (contains(parameters[4],'RandomFloat(') or contains(parameters[4],'RandomFloatInRange(') or contains(parameters[4],'pow('))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="$typeValue='ChangeAnimationSpeedScale' or $typeValue='PlatformBehavior::MaxSpeed' or $typeValue='FlipX' or
                             ($typeValue='TextObject::String' and contains(parameters[3], '.AnimationSpeedScale(')) or
                             ($typeValue='ResetTimer' and ancestor::layouts//actions/parameters[contains(.,'TimerElapsedTime(')])">
@@ -496,6 +502,7 @@ Created By: Travis Berthelot
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="($typeValue='ModVarGlobalTxt' and parameters[2]='=' and contains(parameters[1], '.VariableString(')) or
+                            ($typeValue='ModVarGlobalTxt' and parameters[2]='=' and contains(parameters[1],'.') and not(/game/variables/name=substring-before(current()/parameters[1],'.'))) or
                                     ($typeValue='TextObject::String' and parameters[2]='+') or
                                     ($typeValue='ModVarGlobal' and parameters[2]='=' and contains(parameters[3],'.DraggableSliderControl::')) or
                                     ($typeValue='JSONToGlobalVariableStructure' and contains(parameters[1],'VariableString(')) or
@@ -931,6 +938,9 @@ Created By: Travis Berthelot
 
                     </xsl:when>                    
 
+                <xsl:when test="$typeValue='TextObject::ChangeColor' and ancestor::layouts/objectsGroups/name=parameters[1]">
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$typeValue = 'TextObject::ChangeColor'" >
 
                     <xsl:call-template name="textObjectChangeColorActionProcess" >

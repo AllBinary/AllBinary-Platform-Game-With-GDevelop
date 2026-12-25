@@ -77,7 +77,7 @@ Created By: Travis Berthelot
                                 //stringBuilder.delete(0, stringBuilder.length());
                                 //this.logUtil.put(stringBuilder.append(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />).append(commonSeps.SPACE).append(<xsl:for-each select="parameters" ><xsl:if test="position() = 1" >(((GDGameLayer) <xsl:call-template name="globals"><xsl:with-param name="name" select="$gdObjectName"/></xsl:call-template>.<xsl:value-of select="text()" disable-output-escaping="yes" />GDGameLayerList.get(index))).gdObject.opacity</xsl:if><xsl:if test="position() != 1" ><xsl:text> </xsl:text><xsl:value-of select="text()" disable-output-escaping="yes" /></xsl:if></xsl:for-each>).toString(), this, this.commonStrings.PROCESS);
                                 <xsl:for-each select="parameters" ><xsl:if test="position() = 1" >final GDGameLayer gdGameLayer = (((GDGameLayer) <xsl:call-template name="globals"><xsl:with-param name="name" select="$gdObjectName"/></xsl:call-template>.<xsl:value-of select="text()" disable-output-escaping="yes" />GDGameLayerList.get(index)));</xsl:if></xsl:for-each>
-                                if(<xsl:if test="$inverted = 'true'" >!</xsl:if><xsl:for-each select="parameters" ><xsl:if test="position() = 1" >gdGameLayer.gdObject.opacity</xsl:if><xsl:if test="position() != 1" ><xsl:text> </xsl:text><xsl:value-of select="text()" disable-output-escaping="yes" /></xsl:if></xsl:for-each>) {
+                                if(<xsl:if test="$inverted = 'true'" >!</xsl:if>(gdGameLayer.gdObject.opacity <xsl:call-template name="replace-escaped-conditionals"><xsl:with-param name="text" select="parameters[2]"/></xsl:call-template> <xsl:value-of select="parameters[3]" disable-output-escaping="yes"/>)) {
                                     return true;
                                 }
                             }
@@ -91,7 +91,7 @@ Created By: Travis Berthelot
                 
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
                             <xsl:for-each select="parameters" ><xsl:if test="position() = 1" >final GDGameLayer gdGameLayer = (((GDGameLayer) <xsl:call-template name="globals"><xsl:with-param name="name" select="$gdObjectName"/></xsl:call-template>.<xsl:value-of select="text()" disable-output-escaping="yes" />GDGameLayerList.get(index)));</xsl:if></xsl:for-each>
-                            if(<xsl:if test="$inverted = 'true'" >!</xsl:if><xsl:for-each select="parameters" ><xsl:if test="position() = 1" >gdGameLayer.gdObject.opacity</xsl:if><xsl:if test="position() != 1" ><xsl:text> </xsl:text><xsl:value-of select="text()" disable-output-escaping="yes" /></xsl:if></xsl:for-each>) {
+                            if(<xsl:if test="$inverted = 'true'" >!</xsl:if>(gdGameLayer.gdObject.opacity <xsl:call-template name="replace-escaped-conditionals"><xsl:with-param name="text" select="parameters[2]"/></xsl:call-template> <xsl:value-of select="parameters[3]" disable-output-escaping="yes"/>)) {
                                 return true;
                             }
 
@@ -116,7 +116,7 @@ Created By: Travis Berthelot
 
                                 //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "GD", this, this.commonStrings.PROCESS);
                                 
-                                if(<xsl:if test="$inverted = 'true'" >!</xsl:if><xsl:value-of select="$param" />GDGameLayer.gdObject.opacity<xsl:for-each select="parameters" ><xsl:if test="position() != 1" ><xsl:text> </xsl:text><xsl:value-of select="text()" disable-output-escaping="yes" /></xsl:if></xsl:for-each>) {
+                                if(<xsl:if test="$inverted = 'true'" >!</xsl:if>(<xsl:value-of select="$param" />GDGameLayer.gdObject.opacity <xsl:call-template name="replace-escaped-conditionals"><xsl:with-param name="text" select="parameters[2]"/></xsl:call-template> <xsl:value-of select="parameters[3]" disable-output-escaping="yes"/>)) {
                                    return true;
                                 }
               

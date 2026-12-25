@@ -198,6 +198,8 @@ final class GDSceneGridPath {
     }
 
     void move(final double seconds) {
+        // A kinematic navigation character can initiate contact while its path drives its position.
+        if (this.followsSurface && this.enabled) { this.actor.collider=true; }
         if (!this.enabled || this.route.isEmpty()) { return; }
         final double[] next=this.route.getFirst();
         final double x=next[0]-GDJoglScene.centerX(this.actor);

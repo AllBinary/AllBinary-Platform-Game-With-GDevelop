@@ -596,7 +596,7 @@
                             </xsl:if>
                             <xsl:if test="type = 'string'" >
                                 <xsl:if test="value = '' or number(value) != value or contains(name, 'String')" >
-                        public String <xsl:value-of select="name" /> = <xsl:if test="value = ''" >this.stringUtil.EMPTY_STRING</xsl:if><xsl:if test="value != ''" >"<xsl:value-of select="value" />"</xsl:if>;
+                        public String <xsl:value-of select="name" /> = <xsl:if test="value = ''" >this.stringUtil.EMPTY_STRING</xsl:if><xsl:if test="value != ''" >"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="value"/></xsl:call-template>"</xsl:if>;
                                 </xsl:if>
                                 <xsl:if test="not(value = '' or number(value) != value or contains(name, 'String'))" ><xsl:call-template name="javaVariableNumber"><xsl:with-param name="declare" select="true()"/></xsl:call-template></xsl:if>
                             </xsl:if>
@@ -660,7 +660,7 @@
                                 </xsl:if>
                                 <xsl:if test="not(contains(name, 'Size2') or contains(name, 'Size3'))" >
                                 <xsl:for-each select="children" >
-                                    <xsl:if test="not(preceding::variables/children/value = value) and not(contains(value, '-'))" >
+                                    <xsl:if test="not(preceding::variables/children/value = value) and not(translate(value,'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_','')) and not(contains('0123456789',substring(value,1,1)))" >
                                         <xsl:if test="string-length(value) > 0" >
                         public final String <xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(translate(value, '.', '_'), ':', '_'), '\', '_')" /></xsl:with-param></xsl:call-template> = "<xsl:value-of select="value" />";
                                         </xsl:if>
@@ -671,8 +671,7 @@
                         public int <xsl:value-of select="name" />Index = 0;
                         public String[] <xsl:value-of select="name" /> = {
                                         <xsl:for-each select="children" >
-                                            <xsl:if test="string-length(value) > 0 and contains(value, '-')">"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="value"/></xsl:call-template>",</xsl:if>
-                                            <xsl:if test="string-length(value) > 0 and not(contains(value, '-'))" ><xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(translate(value, '.', '_'), ':', '_'), '\', '_')" /></xsl:with-param></xsl:call-template>,</xsl:if>
+                                            <xsl:if test="string-length(value) > 0">"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="value"/></xsl:call-template>",</xsl:if>
                                             <xsl:if test="string-length(value) = 0" >stringUtil.EMPTY_STRING,</xsl:if>
                                         <xsl:text>&#10;</xsl:text>
                                         </xsl:for-each>                                        

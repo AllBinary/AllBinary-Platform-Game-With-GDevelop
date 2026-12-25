@@ -186,6 +186,14 @@ public class GDGameForestWorld extends GDGameWorld
         return 0;
     }
 
+
+    /**
+     * @return true while a dialog of the scene is open: the animals wait, and the picture is darker
+     */
+    protected boolean isPaused()
+    {
+        return false;
+    }
     /**
      * Sets what the walker has learned from scene variables
      */
@@ -334,6 +342,12 @@ public class GDGameForestWorld extends GDGameWorld
         }
         this.forestWorldRenderer.setSeason(this.getSeason());
         this.forestWorldRenderer.setWeather(this.getWeather());
+        if (this.isPaused() && this.isPlaced) {
+            this.showAgain();
+            this.rest(seconds);
+            return;
+        }
+        this.forestWorldRenderer.setLight(1);
         this.moveWalker(seconds);
         //Whole turns and beats, so nothing jumps
         this.pointerSeconds = (this.pointerSeconds + seconds) % FULL_TURN;

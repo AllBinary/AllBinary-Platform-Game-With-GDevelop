@@ -710,6 +710,18 @@ Created By: Travis Berthelot
     <!-- Preserve qualified object expressions while binding standalone scene variables in coordinates. -->
     <xsl:template name="createCoordinate">
         <xsl:param name="expression"/>
+        <xsl:choose>
+            <xsl:when test="contains($expression,'.Variable(') and not(contains(.,'&quot;')) and not(contains($expression,'::'))">
+                this.globals.instructions.readDecimal(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$expression"/></xsl:call-template>")
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:call-template name="createCoordinateToken"><xsl:with-param name="expression" select="$expression"/></xsl:call-template>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <xsl:template name="createCoordinateToken">
+        <xsl:param name="expression"/>
         <xsl:variable name="token" select="substring-before(concat($expression, ' '), ' ')"/>
         <xsl:choose>
             <xsl:when test="contains($token,'.Swipe::') and (contains($token,'StartPointX()') or contains($token,'StartPointY()') or contains($token,'EndPointX()') or contains($token,'EndPointY()'))">this.globals.instructions.swipePoint("<xsl:value-of select="$token"/>")</xsl:when>
@@ -725,7 +737,7 @@ Created By: Travis Berthelot
         </xsl:choose>
         <xsl:if test="contains($expression, ' ')">
             <xsl:text> </xsl:text>
-            <xsl:call-template name="createCoordinate">
+            <xsl:call-template name="createCoordinateToken">
                 <xsl:with-param name="expression" select="substring-after($expression,' ')"/>
             </xsl:call-template>
         </xsl:if>

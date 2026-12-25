@@ -263,6 +263,7 @@ public class GDGameLayer
 
     public int viewOriginX;
     public GDMinimap minimap = GDMinimap.NONE;
+    public GDChatBubble chatBubble = GDChatBubble.NONE;
 
     public void beginMap(final boolean follow, final boolean round, final boolean rotate,
             final double padding, final double range, final double speed, final double left, final double top,
@@ -887,6 +888,7 @@ public class GDGameLayer
     public void paint(final Graphics graphics)
     {
         if (!this.sceneLayerVisible) { return; }
+        if (this.chatBubble != GDChatBubble.NONE) { this.chatBubble.paint(graphics,this); return; }
         try
         {
             super.paintFirst(graphics);

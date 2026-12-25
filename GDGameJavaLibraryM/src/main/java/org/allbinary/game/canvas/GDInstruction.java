@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.ArrayList;
 import org.allbinary.game.layer.AllBinaryGameLayerManager;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDChatBubble;
 import org.allbinary.game.layer.GDRichText;
 import org.allbinary.game.layer.GDPrimitiveDrawing;
 import org.allbinary.game.layer.SoftJoystickInterface;
@@ -44,6 +45,47 @@ public final class GDInstruction extends GDInstructionOperands {
 
     private static final GDInstructionState.Orbit NO_ORBIT = new GDInstructionState.Orbit();
     private GDInstructionState.Orbit orbitDefaults = GDInstruction.NO_ORBIT;
+
+    private GDChatBubble bubble = GDChatBubble.NONE;
+    private GDExtensionObjectList[] bubbleText = new GDExtensionObjectList[0];
+    private String[] bubbleInitial = new String[0];
+
+    public GDInstruction withBubbleText(final GDExtensionObjectList binding, final String initial) {
+        final int count = this.bubbleText.length;
+        final GDExtensionObjectList[] labels = new GDExtensionObjectList[count+1];
+        final String[] initialValues = new String[count+1];
+        System.arraycopy(this.bubbleText,0,labels,0,count);
+        System.arraycopy(this.bubbleInitial,0,initialValues,0,count);
+        labels[count] = binding;
+        initialValues[count] = initial;
+        this.bubbleText = labels;
+        this.bubbleInitial = initialValues;
+        return this;
+    }
+
+    public GDInstruction withBubbleColor(final String background, final String tag) {
+        this.bubble = new GDChatBubble(background,tag);
+        return this;
+    }
+
+    private String bubbleString(final int index) throws Exception {
+        if (index>=this.bubbleText.length) { return ""; }
+        final GDExtensionObjectList label = this.bubbleText[index];
+        if (label.instances.size()==0) {
+            final GDGameLayer layer = label.create(this.state,0,0,this.s(5));
+            layer.setText(this.bubbleInitial[index]);
+        }
+        // Absolute-coordinate drawers can be culled when their own origin lies
+        // off-screen. Paint the composite with its visible text instead.
+        final GDGameLayer layer = (GDGameLayer)label.instances.get(0);
+        if (index==0) { layer.chatBubble = this.bubble; }
+        else {
+            this.bubble.nameLayer(layer);
+            layer.gdObject.setX(-layer.gdObject.width-32);
+            layer.updatePosition();
+        }
+        return layer.Text();
+    }
 
     public GDInstruction withSatellite(final GDExtensionObjectList binding) {
         this.creationBindings.add(binding);
@@ -521,6 +563,12 @@ public final class GDInstruction extends GDInstructionOperands {
         if (this.sceneConditionArguments >= 0) { return this.evaluateSceneCondition(index,picked); }
         final String name = this.p(0);
         switch (this.type) {
+            case "ChatBubble::ChatBubble::DrawChatBubble":
+            case "ChatBubble::ChatBubble::DrawChatBubbleWithNameTag":
+                this.collect(name,this.selection);
+                if (this.selection.isEmpty() || this.bubble==GDChatBubble.NONE) { return false; }
+                this.bubble.update((int)this.n(2),(int)this.n(3),this.bubbleString(0),this.bubbleString(1));
+                return true;
             case "SpriteMasking::MaskWithShapePainter":
                 final ArrayList<GDGameLayer> painters = new ArrayList<>();
                 this.collect(this.p(2),painters);
@@ -709,7 +757,13 @@ public final class GDInstruction extends GDInstructionOperands {
                 }
                 return true;
             case "ModVarGlobalTxt":
-                this.variables.set(this.game, this.structurePath(name), this.s(2));
+                final String globalTextPath=this.structurePath(name);
+                final int fieldDot=globalTextPath.indexOf('.');
+                if (fieldDot>0 && !this.variables.has(this.game,globalTextPath.substring(0,fieldDot))) {
+                    this.game.implicitStructureStrings.put(globalTextPath,this.s(2));
+                    return true;
+                }
+                this.variables.set(this.game,globalTextPath,this.s(2));
                 return true;
             case "ModVarGlobal":
                 this.variables.set(this.game, name, this.n(2));
@@ -1044,6 +1098,21 @@ public final class GDInstruction extends GDInstructionOperands {
     public GDInstruction withStringFilter(final String name, final String operator, final String text, final boolean inverted) {
         this.stringFilters.add(new String[]{name, operator, text, Boolean.toString(inverted)});
         return this;
+    }
+
+    private final ArrayList<String[]> captionFilters=new ArrayList<>();
+
+    public GDInstruction withCaptionFilter(final String operator, final String text, final boolean inverted) {
+        this.captionFilters.add(new String[]{operator,text,Boolean.toString(inverted)});
+        return this;
+    }
+
+    private boolean matchesCaptions(final GDGameLayer layer) throws Exception {
+        for (final String[] filter : this.captionFilters) {
+            final int comparison=layer.Text().compareTo(this.text(filter[1]));
+            if (Boolean.parseBoolean(filter[2])==GDInstructionOperands.compare(comparison,filter[0],0)) { return false; }
+        }
+        return true;
     }
 
     private boolean matchesStrings(final GDObject object) throws Exception {
@@ -1452,7 +1521,7 @@ public final class GDInstruction extends GDInstructionOperands {
             final GDGameLayer layer = this.selection.get(this.selected);
             if (action) {
                 if (!this.buttonFilter.isEmpty() && this.buttonInverted == this.buttonMatches(layer,this.buttonFilter)) { continue; }
-                if (this.matchesStrings(layer.gdObject)) { this.change(layer); }
+                if (this.matchesStrings(layer.gdObject) && this.matchesCaptions(layer)) { this.change(layer); }
             } else if (this.pointerFilter && !this.state.overPointer(layer, this.util.MouseX(), this.util.MouseY())) {
                 continue;
             } else if (this.inverted != this.test(layer)) {
@@ -1591,6 +1660,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 return Boolean.TRUE.equals(this.variables.get(object, this.p(1))) == Boolean.parseBoolean(this.p(2));
             case "TextInput::TextInputObject::Focused":
                 return layer.getDimensionalBehavior().getAnimationBehavior().hasFocus();
+            case "CompareObjectText":
             case "TextInput::TextInputObject::Text":
                 return GDInstructionOperands.compare(layer.Text().compareTo(this.s(2)), this.p(1), 0);
             case "TextContainerCapability::TextContainerBehavior::Value":

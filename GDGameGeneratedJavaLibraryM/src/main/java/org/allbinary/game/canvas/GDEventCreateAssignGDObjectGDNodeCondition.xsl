@@ -243,7 +243,7 @@ Created By: Travis Berthelot
                        <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
-                <xsl:when test="($typeValue='CollisionNP' and ../actions[type/value='Delete'] and parameters[2]=ancestor::layouts[1]/objects[animations/directions/sprites[hasCustomCollisionMask='true' and count(customCollisionMask) &gt; 1]]/name) or ($typeValue='BuiltinCommonInstructions::CompareNumbers' and parameters[contains(.,'pow(')]) or $typeValue='HasNoForces' or ($typeValue='Opacity' and ancestor::layouts[1]/objectsGroups/name=parameters[1]) or
+                <xsl:when test="($typeValue='CollisionNP' and ../actions[type/value='Delete'] and parameters[2]=ancestor::layouts[1]/objects[animations/directions/sprites[hasCustomCollisionMask='true' and count(customCollisionMask) &gt; 1]]/name) or ($typeValue='BuiltinCommonInstructions::CompareNumbers' and parameters[contains(.,'pow(') or (contains(.,'.Variable(') and contains(.,'*'))]) or $typeValue='HasNoForces' or ($typeValue='Opacity' and ancestor::layouts[1]/objectsGroups/name=parameters[1]) or
                             ($typeValue='Distance' and (/game/layouts/objectsGroups/name=parameters[1] or ../subInstructions[type/value='LinkedObjects::PickObjectsLinkedTo'])) or
                             ($typeValue='LinkedObjects::PickObjectsLinkedTo' and (self::subInstructions or ../conditions[type/value='LinkedObjects::PickObjectsLinkedTo'][2] or /game/layouts/objectsGroups/name=parameters[3] or
                                     ../conditions[type/value='ObjectTimer' or type/value='BuiltinCommonInstructions::Once']))">
@@ -286,7 +286,7 @@ Created By: Travis Berthelot
                                 $typeValue = 'ObjectVariableAsBoolean' or $typeValue = 'MouseX' or $typeValue = 'MouseY' or
                                 $typeValue = 'FlippableCapability::FlippableBehavior::FlippedX' or $typeValue = 'AnimatableCapability::AnimatableBehavior::Name' or
                                 $typeValue = 'ButtonStates::ButtonFSM::IsPressed' or $typeValue = 'CollisionPoint' or
-                                $typeValue = 'AnimationName' or $typeValue = 'CompareTimer' or $typeValue='RepeatEveryXSeconds::Repeat' or
+                                $typeValue = 'AnimationName' or $typeValue = 'TextObject::String' or $typeValue = 'CompareTimer' or $typeValue='RepeatEveryXSeconds::Repeat' or
                                 $typeValue = 'TextInput::TextInputObject::Focused' or
                                 $typeValue = 'TextInput::TextInputObject::Text' or
                                 $typeValue = 'VarObjetTxt' or $typeValue = 'StringObjectVariable' or

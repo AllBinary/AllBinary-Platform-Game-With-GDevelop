@@ -105,7 +105,7 @@ public class XmlUnicodeReplacer {
                     : xml.substring(typeStart+"<value>".length(),typeEnd);
             if (!"TextObject::String".equals(type) && !"TextContainerCapability::TextContainerBehavior::SetValue".equals(type)
                     && !"BBText::SetBBText".equals(type) && !"BitmapText::BitmapTextObject::SetText".equals(type)
-                    && !"SetStringVariable".equals(type) && !"SetStringObjectVariable".equals(type)
+                    && !"SetStringVariable".equals(type) && !"SetStringObjectVariable".equals(type) && !"ModVarGlobalTxt".equals(type)
                     && !xml.substring(content,end).contains("Choose::RandomString(")) { continue; }
             boolean literal=false;
             boolean escaped=false;

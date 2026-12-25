@@ -236,6 +236,12 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
         }
         </xsl:if>
         </xsl:for-each>
+        <xsl:if test="pause" >
+        @Override
+        protected boolean isPaused() {
+            return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="pause" /> != 0;
+        }
+        </xsl:if>
         <xsl:if test="season" >
         @Override
         protected int getSeason() {

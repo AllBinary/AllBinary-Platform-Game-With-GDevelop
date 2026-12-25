@@ -148,6 +148,18 @@ public final class GDInstructionPickingTest extends TestCase {
         assertEquals(-27,tapped.getYP());
     }
 
+    public void testFractionalObjectCoordinates() throws Exception {
+        final GDGameLayer target = this.layer(10);
+        final GDInstructionState state = this.scene.instructions;
+        state.variables.set(target.gdObject,"Distance",12.5);
+        state.variables.set(target.gdObject,"Radians",Math.PI/2);
+        assertEquals(17.5,state.readDecimal(this.scene,this.game,
+                "Target.CenterY() + Target.Variable(Distance) * this.gdUtil.sin(Target.Variable(Radians))"),0.001);
+        assertEquals(156.25,state.readDecimal(this.scene,this.game,"pow(Target.Variable(Distance),2)"),0.001);
+        final double sample = state.readDecimal(this.scene,this.game,"RandomFloat(0.75)");
+        assertTrue(sample>=0 && sample<=0.75);
+    }
+
     public void testScaledDisjointPolygonsKeepTheGap() throws Exception {
         final GDGameLayer mask = this.layer(100);
         final GDGameLayer box = this.layer(95);

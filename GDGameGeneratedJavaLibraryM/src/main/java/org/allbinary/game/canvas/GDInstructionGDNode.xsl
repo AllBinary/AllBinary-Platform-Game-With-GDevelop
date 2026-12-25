@@ -8,6 +8,8 @@
             <xsl:when test="self::actions and (type/value = 'TextObject::Opacity' or type/value = 'BBText::SetOpacity')">Opacity</xsl:when>
             <xsl:when test="self::actions and type/value='BBText::SetBBText'">TextObject::String</xsl:when>
             <xsl:when test="type/value = 'Opacity' and not(self::actions)">CompareOpacity</xsl:when>
+            <xsl:when test="type/value='TextObject::String' and not(self::actions)">CompareObjectText</xsl:when>
+            <xsl:when test="type/value='TextObject::ChangeColor' and ancestor::layouts/objectsGroups/name=parameters[1]">ChangeColor</xsl:when>
             <xsl:when test="type/value = 'VarObjetTxt'">StringObjectVariable</xsl:when>
             <xsl:when test="type/value = 'ModVarObjet' and parameters[3]='='">SetNumberObjectVariable</xsl:when>
             <xsl:when test="type/value = 'TextEntryObject::String'">TextObject::String</xsl:when>
@@ -69,6 +71,18 @@
                 private final GDInstruction instruction = new GDInstruction(this.globals, this.gameGlobals,
                     this.gameGlobals.channelSoundArray, <xsl:call-template name="instructionParameters"/>)
                     <xsl:variable name="conditionType" select="type/value"/>
+                    <xsl:if test="self::actions and starts-with($conditionType,'ChatBubble::ChatBubble::DrawChatBubble')">
+                        <xsl:for-each select="parameters[position()=5 or position()=7][.=$scopeLayout/objects[type='TextObject::Text']/name]">
+                            <xsl:variable name="label" select="."/>
+                            .withBubbleText(new GDExtensionObjectList(<xsl:value-of select="count($scopeLayout/preceding-sibling::layouts)"/>, "<xsl:value-of select="$label"/>",
+                                this.gdObjectsFactory.<xsl:value-of select="$label"/>GDObjectFactory, this.resources.<xsl:value-of select="$label"/>GDGameLayerFactory,
+                                this.globals.<xsl:value-of select="$label"/>GDGameLayerList, 1,1,this.scale),
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$scopeLayout/objects[name=$label]/string"/></xsl:call-template>")
+                        </xsl:for-each>
+                        <xsl:for-each select="$scopeLayout/objects[name=$objectName]">
+                            .withBubbleColor("<xsl:value-of select="fillColor/r"/>;<xsl:value-of select="fillColor/g"/>;<xsl:value-of select="fillColor/b"/>","<xsl:value-of select="behaviors[type='ChatBubble::ChatBubble']/NameTagBackgroundColor"/>")
+                        </xsl:for-each>
+                    </xsl:if>
                     <xsl:if test="self::conditions and ancestor::layouts">
                         <xsl:for-each select="/game/eventsFunctionsExtensions[name=substring-before($conditionType,'::')]/eventsFunctions[name=substring-after($conditionType,'::') and functionType='Condition' and count(parameters)&lt;=1 and not(parameters[type!='objectList']) and .//actions[type/value='SetReturnBoolean'] and not(.//events[type='BuiltinCommonInstructions::JsCode'])]">
                             .withSceneCondition(GDExtensionGDNodes.getInstance().<xsl:value-of select="translate($conditionType,':','_')"/>GDNode, <xsl:value-of select="count(parameters)"/>)
@@ -124,6 +138,12 @@
                                     .withBehaviorExpression("<xsl:value-of select="concat($prefix,$method)"/>", GDExtensionGDNodes.getInstance().<xsl:value-of select="translate($qualified, ':', '_')"/>__<xsl:value-of select="$method"/>GDNode)
                                 </xsl:if>
                             </xsl:for-each>
+                        </xsl:for-each>
+                    </xsl:if>
+                    <xsl:if test="self::actions and type/value='TextObject::ChangeColor'">
+                        <xsl:for-each select="../conditions[type/value='TextObject::String' and parameters[1]=$objectName]">
+                            .withCaptionFilter("<xsl:value-of select="parameters[2]" disable-output-escaping="yes"/>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[3]"/></xsl:call-template>", <xsl:value-of select="type/inverted='true'"/>)
                         </xsl:for-each>
                     </xsl:if>
                     <xsl:if test="self::actions and (type/value='Tween::AddObjectPositionTween' or type/value='SetStringObjectVariable' or type/value='ChangeAnimation')">

@@ -399,7 +399,12 @@ class GDInstructionOperands {
                 case "NewLine": return "\n";
                 case "GetArgumentAsString": return GDInstructionOperands.stringValue(this.arguments.getOrDefault(GDInstructionOperands.unquote(arg), ""));
                 case "VariableString": return this.variableText(this.scope(arg), arg.contains("][") ? this.structurePath(arg) : GDInstructionOperands.path(arg));
-                case "GlobalVariableString": return this.variableText(this.game, GDInstructionOperands.path(arg));
+                case "GlobalVariableString":
+                    final String globalTextPath=arg.contains("][") || arg.contains(".") ? this.structurePath(arg) : GDInstructionOperands.path(arg);
+                    if (this.game.implicitStructureStrings.containsKey(globalTextPath)) {
+                        return this.game.implicitStructureStrings.get(globalTextPath);
+                    }
+                    return this.variableText(this.game,globalTextPath);
                 case "Choose::RandomString": case "Choose::this.gdUtil.RandomString": return this.choose(arg);
                 case "ArrayTools::Join": case "ArrayTools::this.gdUtil.Join":
                     final int comma = GDInstructionOperands.operator(arg, ",");
@@ -660,6 +665,7 @@ class GDInstructionOperands {
                     return this.util.RandomWithStep((int)this.number(arg.substring(0, limitSeparator)),
                             (int)this.number(arg.substring(limitSeparator + 1, stepSeparator)),
                             (int)this.number(arg.substring(stepSeparator + 1)));
+                case "RandomFloat": return this.util.RandomFloat(this.number(arg));
                 case "RandomFloatInRange":
                     final int floatComma = GDInstructionOperands.operator(arg, ",");
                     return this.util.RandomFloatInRange(this.number(arg.substring(0, floatComma)), this.number(arg.substring(floatComma + 1)));

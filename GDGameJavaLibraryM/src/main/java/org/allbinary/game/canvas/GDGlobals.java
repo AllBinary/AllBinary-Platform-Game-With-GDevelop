@@ -35,6 +35,7 @@ import org.allbinary.util.ArrayUtil;
  * @author User
  */
 public class GDGlobals {
+    final HashMap<String,String> implicitStructureStrings=new HashMap<>();
     public int selectedLeaderboardIndex;
     public String highScoresTitle = "";
     public String[] highScoresNameArray = new String[0];

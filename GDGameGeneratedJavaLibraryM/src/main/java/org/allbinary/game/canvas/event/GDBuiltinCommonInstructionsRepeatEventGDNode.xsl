@@ -526,7 +526,7 @@ Created By: Travis Berthelot
                     GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(substring-before($expression,'('),':','_')"/>GDNode,
                     "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="substring($expression,string-length(substring-before($expression,'(')) + 2,string-length(substring-after($expression,'(')) - 1)"/></xsl:call-template>")
             </xsl:when>
-            <xsl:when test="starts-with($expression, 'Variable(') or starts-with($expression, 'SceneWindowWidth(') or starts-with($expression, 'SceneWindowHeight(') or starts-with($expression, 'CameraWidth(') or starts-with($expression, 'CameraHeight(') or starts-with($expression, 'Inventory::Count(') or starts-with($expression, 'SceneInstancesCount(') or ancestor::layouts/objectsGroups/name=substring-before($expression,'.')">
+            <xsl:when test="contains($expression,'.Variable(') or starts-with($expression, 'Variable(') or starts-with($expression, 'SceneWindowWidth(') or starts-with($expression, 'SceneWindowHeight(') or starts-with($expression, 'CameraWidth(') or starts-with($expression, 'CameraHeight(') or starts-with($expression, 'Inventory::Count(') or starts-with($expression, 'SceneInstancesCount(') or ancestor::layouts/objectsGroups/name=substring-before($expression,'.')">
                 this.globals.instructions.repeatCount(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$expression"/></xsl:call-template>")
             </xsl:when>
             <xsl:otherwise><xsl:value-of select="repeatExpression"/></xsl:otherwise>
