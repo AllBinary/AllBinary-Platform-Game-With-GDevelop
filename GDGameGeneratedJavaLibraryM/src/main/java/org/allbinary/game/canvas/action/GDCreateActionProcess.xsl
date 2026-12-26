@@ -402,6 +402,7 @@ Created By: Travis Berthelot
                                 </xsl:variable>                                
                                 <xsl:if test="not(contains($param, 'SceneInstancesCount('))" >
                                     <xsl:choose>
+                                        <xsl:when test="position()=1 and ../type/value='Create'">this.stringUtil.EMPTY_STRING</xsl:when>
                                         <xsl:when test="(position()=3 or position()=4) and (not(contains(., '&quot;')) or contains(., '.PointX(') or contains(., '.PointY('))">
                                             <xsl:call-template name="createCoordinate"><xsl:with-param name="expression" select="string($param)"/></xsl:call-template>
                                         </xsl:when>

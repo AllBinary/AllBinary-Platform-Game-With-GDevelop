@@ -54,6 +54,8 @@ Created By: Travis Berthelot
                 package org.allbinary.game.canvas;
 
                 import javax.microedition.lcdui.Image;
+                import org.allbinary.util.BasicArrayList;
+                import org.allbinary.util.BasicArrayListD;
 
                 import org.allbinary.animation.AnimationBehavior;
                 import org.allbinary.animation.special.SpecialAnimation;
@@ -119,6 +121,12 @@ Created By: Travis Berthelot
                         </xsl:with-param>
                     </xsl:call-template>
 
+                    <xsl:for-each select="/game/objects[type='Sprite' and not(contains(name,'btn_')) and name=/game/layouts/objectsGroups/objects/name]">
+                    public Image[] get<xsl:value-of select="name"/>GroupImages() {
+                        return this.<xsl:value-of select="name"/>ImageArray;
+                    }
+                    </xsl:for-each>
+
                     public GDGlobalSpecialAnimationImageResources() throws Exception {
 
                         super(AnimationBehavior.getInstance());
@@ -153,9 +161,7 @@ Created By: Travis Berthelot
 
                     <xsl:text>&#10;</xsl:text>                    
 
-                    <xsl:for-each select="/game/objectsGroups" >
-                        ...
-                    </xsl:for-each>
+                    <!-- The group image arrays are populated by the member loop below. -->
 
                     //layout - objectsGroups - GlobalImageResources - START
                     <xsl:for-each select="objectsGroups" >

@@ -79,6 +79,7 @@ Created By: Travis Berthelot
                 import org.allbinary.animation.AnimationBehavior;
                 import org.allbinary.animation.special.SpecialAnimation;
                 import org.allbinary.game.canvas.GDExtensionGDNodes;
+                import org.allbinary.game.canvas.GDGlobalSpecialAnimationImageResources;
                 import org.allbinary.game.configuration.persistance.GDStructure;
                 import org.allbinary.game.configuration.persistance.JSONPersistance;
                 import org.allbinary.game.layer.GDGameLayer;

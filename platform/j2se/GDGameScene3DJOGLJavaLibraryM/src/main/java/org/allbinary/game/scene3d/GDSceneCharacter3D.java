@@ -37,6 +37,56 @@ final class GDSceneCharacter3D {
     private double sideways;
     private double verticalVelocity;
     private double remaining;
+    boolean platformCamera;
+    private int extraJumps;
+    private int usedJumps;
+    private double grace;
+    private double groundTime;
+    private boolean remember;
+    private double safeX;
+    private double safeY;
+    private double safeZ;
+    private String floorName="";
+    private double impulseX;
+    private double impulseY;
+
+    void advanced(final int extra,final double coyoteTime) {
+        this.extraJumps=extra;
+        this.grace=coyoteTime;
+    }
+    void rememberFloor() {
+        this.remember=true;
+        this.safeX=this.actor.x;
+        this.safeY=this.actor.y;
+        this.safeZ=this.actor.z;
+    }
+    boolean grounded() { return this.onFloor; }
+    boolean falling() { return !this.onFloor && this.verticalVelocity<0; }
+    boolean standingOn(final String name) { return this.onFloor && this.floorName.equals(name); }
+    boolean supportedBy(final Piece platform) {
+        return this.standingOn(platform.name) && Math.abs(this.actor.z-platform.z-platform.depth)<0.1
+            && Math.abs(this.actor.x-GDJoglScene.centerX(platform))<platform.width/2+this.actor.width/2
+            && Math.abs(this.actor.y-GDJoglScene.centerY(platform))<platform.height/2+this.actor.height/2;
+    }
+    void steam(final String type, final double seconds) {
+        for (final Piece p : this.scene.pieces) {
+            if (!p.matches(type) || Math.hypot(this.actor.x-GDJoglScene.centerX(p),this.actor.y-GDJoglScene.centerY(p))>=100) { continue; }
+            final double rise=this.actor.z-p.z-p.depth;
+            if (rise>0 && rise<500 && this.verticalVelocity<1000) {
+                final double force=80*(1-rise/500);
+                this.verticalVelocity+=force*force*seconds;
+                this.usedJumps=Math.max(0,this.usedJumps-1);
+            }
+        }
+    }
+    void pushBack(final Piece p,final double speed,final double lift) {
+        if (!p.physicsActive) { return; }
+        final double away=Math.atan2(this.actor.y-GDJoglScene.centerY(p),this.actor.x-GDJoglScene.centerX(p));
+        this.impulseX=Math.cos(away)*speed;
+        this.impulseY=Math.sin(away)*speed;
+        this.verticalVelocity+=lift;
+    }
+
     private boolean onFloor;
     private boolean held;
 
@@ -79,6 +129,10 @@ final class GDSceneCharacter3D {
         final double s=Math.sin(yaw);
         body.x+=(this.forward*c-this.sideways*s)*dt;
         body.y+=(this.forward*s+this.sideways*c)*dt;
+        body.x+=this.impulseX*dt;
+        body.y+=this.impulseY*dt;
+        this.impulseX*=Math.exp(-6*dt);
+        this.impulseY*=Math.exp(-6*dt);
         final boolean grounded=this.onFloor;
         for (final Piece box : this.scene.pieces) {
             if (box==body || !box.pushable || !box.physicsActive) { continue; }
@@ -129,6 +183,8 @@ final class GDSceneCharacter3D {
                 body.z=surface;
                 this.verticalVelocity=0;
                 this.onFloor=true;
+                this.floorName=box.name;
+                if (this.remember) { this.scene.touch(box); }
                 continue;
             }
             if (previous+body.depth<=box.z && body.z+body.depth>box.z) {
@@ -172,6 +228,27 @@ final class GDSceneCharacter3D {
 
     void update(final double seconds) {
         if (!this.actor.physicsActive) { this.reset(); return; }
+        if (this.platformCamera) {
+            if (!this.scene.targeted) { this.scene.targetAngle(this.actor.angle); }
+            if (this.scene.pointerLocked) {
+                this.scene.targetAngle(this.scene.targetAngle+this.scene.deltaX*180/this.scene.width);
+                this.scene.elevationOffset=Math.max(-85,Math.min(85,this.scene.elevationOffset+this.scene.deltaY*90/this.scene.height));
+            }
+        }
+        if (this.onFloor) {
+            this.usedJumps=0;
+            this.groundTime=this.grace;
+            if (this.remember && this.actor.z>=0) { this.rememberFloor(); }
+        } else { this.groundTime=Math.max(0,this.groundTime-seconds); }
+        if (this.remember && this.actor.z< -800) {
+            this.reset();
+            this.actor.x=this.safeX;
+            this.actor.y=this.safeY;
+            this.actor.z=this.safeZ;
+            this.impulseX=0;
+            this.impulseY=0;
+            this.scene.restarts++;
+        }
         if (!this.platformer && this.scene.pointerLocked && this.scene.axis(true)==0 && this.scene.axis(false)==0) {
             this.actor.angle+=this.scene.deltaX*this.horizontal/(this.scene.height*16.0/9.0);
             this.actor.rotationY=Math.max(this.minimum,Math.min(this.maximum,
@@ -187,7 +264,9 @@ final class GDSceneCharacter3D {
         final boolean jump=manual ? this.actor.simulated.contains("Jump") : (this.actor.keyboardMapped && this.scene.key(this.controls[4]))
                 || (this.actor.joystickMapped && this.scene.jumpingButton());
         this.actor.simulated.clear();
-        if (jump && this.onFloor && !this.held) {
+        if (jump && !this.held && (this.onFloor || this.groundTime>0 || this.usedJumps<this.extraJumps)) {
+            if (!this.onFloor && this.groundTime<=0) { this.usedJumps++; }
+            this.groundTime=0;
             final double sustainedDrop=this.gravity*this.sustain;
             this.verticalVelocity=Math.sqrt(sustainedDrop*sustainedDrop+2*this.gravity*this.jumpHeight)-sustainedDrop;
             this.remaining=this.sustain;
@@ -251,7 +330,7 @@ final class GDSceneCharacter3D {
         else { piece.y+=travel; }
     }
 
-    private static double hit(final Piece piece,final double[] origin,final double[] direction) {
+    static double hit(final Piece piece,final double[] origin,final double[] direction) {
         final double dx=GDJoglScene.centerX(piece)-origin[0];
         final double dy=GDJoglScene.centerY(piece)-origin[1];
         final double angle=Math.toRadians(piece.angle);

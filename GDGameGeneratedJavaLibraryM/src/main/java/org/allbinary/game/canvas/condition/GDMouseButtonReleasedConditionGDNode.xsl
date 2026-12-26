@@ -64,6 +64,11 @@ Created By: Travis Berthelot
                             if (motionGestureEvent.getMotionGesture() != this.touchMotionGestureFactory.RELEASED) {
                                 return false;
                             }
+                            <!-- Motion callbacks also fire outside the parent event's synchronous path. -->
+                            <xsl:for-each select="ancestor::events[2]/conditions[(type/value='IsCursorOnObject' or type/value='SourisSurObjet') and not(type/inverted='true') and parameters[1]=ancestor::layouts[1]/objects/name]">
+                            if (this.globals.instructions.pickAt(this.globals.<xsl:value-of select="parameters[1]"/>GDGameLayerList,
+                                motionGestureEvent.getCurrentPoint().getX(), motionGestureEvent.getCurrentPoint().getY()) == -1) { return false; }
+                            </xsl:for-each>
                             <xsl:if test="../events/conditions[type/value='RTSUnitSelection::IsSelected']">
                             if (!this.globals.instructions.pointerReleased("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")) { return false; }
                             <xsl:for-each select="ancestor::events[position() &gt; 1]/conditions[type/value='StringVariable']">

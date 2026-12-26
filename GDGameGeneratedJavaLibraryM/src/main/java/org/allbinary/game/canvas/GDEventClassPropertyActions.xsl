@@ -37,8 +37,8 @@ Created By: Travis Berthelot
             }
             
             public final GDStructure<xsl:value-of select="name" /><xsl:text> </xsl:text><xsl:if test="number(name) = name" >n</xsl:if><xsl:value-of select="name" /> = new GDStructure<xsl:value-of select="name" />();
-            public JSONObject <xsl:value-of select="name" />JSONObject = JSONObject.NULL_OBJECT;
-            public JSONArray <xsl:value-of select="name" />JSONArray = JSONArray.NULL_ARRAY;
+            public JSONObject <xsl:if test="number(name) = name">n</xsl:if><xsl:value-of select="name" />JSONObject = JSONObject.NULL_OBJECT;
+            public JSONArray <xsl:if test="number(name) = name">n</xsl:if><xsl:value-of select="name" />JSONArray = JSONArray.NULL_ARRAY;
             
             <xsl:if test="number(name) = name" >
             public GDStructure<xsl:value-of select="name" /> get<xsl:value-of select="$parentName" />Size() {
@@ -70,14 +70,15 @@ Created By: Travis Berthelot
             public int <xsl:value-of select="name"/> = 0;
             </xsl:if>
             <xsl:if test="not(number(value) = value) and not($swipeCoordinate)" >
-            public String <xsl:value-of select="name" /> = <xsl:if test="string-length(value) = 0" >stringUtil.EMPTY_STRING</xsl:if><xsl:if test="string-length(value) > 0" >"<xsl:value-of select="value" />"</xsl:if>;
+            public String <xsl:if test="string-length(name) and contains('0123456789',substring(name,1,1))">_</xsl:if><xsl:value-of select="name" /> = <xsl:if test="string-length(value) = 0" >stringUtil.EMPTY_STRING</xsl:if><xsl:if test="string-length(value) > 0" >"<xsl:value-of select="value" />"</xsl:if>;
             </xsl:if>
             <xsl:if test="number(value) = value" >
             public <xsl:choose><xsl:when test="number(value) != floor(number(value))">double</xsl:when><xsl:otherwise>int</xsl:otherwise></xsl:choose><xsl:text> </xsl:text><xsl:if test="string-length(name) and contains('0123456789',substring(name,1,1))">_</xsl:if><xsl:value-of select="name" /> = <xsl:value-of select="value" />;
             </xsl:if>
             </xsl:if>
             <xsl:if test="type = 'number'" >
-            public <xsl:choose><xsl:when test="number(value) != floor(number(value))">double</xsl:when><xsl:otherwise>int</xsl:otherwise></xsl:choose><xsl:text> </xsl:text><xsl:if test="string-length(name) and contains('0123456789',substring(name,1,1))">_</xsl:if><xsl:value-of select="name" /> = <xsl:value-of select="value" />;
+            <xsl:variable name="memberPath" select="concat(../name,'.',name)"/>
+            public <xsl:choose><xsl:when test="number(value) != floor(number(value)) or ancestor::layouts[1]//actions[type/value='SetNumberVariable' and parameters[1]=$memberPath and contains(parameters[3],'TimeDelta(')]">double</xsl:when><xsl:otherwise>int</xsl:otherwise></xsl:choose><xsl:text> </xsl:text><xsl:if test="string-length(name) and contains('0123456789',substring(name,1,1))">_</xsl:if><xsl:value-of select="name" /> = <xsl:value-of select="value" />;
             </xsl:if>
 
         </xsl:for-each>
@@ -90,7 +91,7 @@ Created By: Travis Berthelot
             <xsl:key name="uniqueValues" match="name" use="." />
             <xsl:for-each select="//children/name[not(. = preceding::children/name)]" >
                 <!-- Structure keys can be numeric or contain spaces. Only legal identifiers can be Java constants. -->
-                <xsl:if test="string-length(text()) > 0 and not(contains('0123456789',substring(.,1,1))) and not(string-length(translate(.,'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$','')))" >
+                <xsl:if test="not(/game/layouts/variables/name=translate(.,'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ')) and not(/game/variables/name=translate(.,'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ')) and string-length(text()) > 0 and not(contains('0123456789',substring(.,1,1))) and not(string-length(translate(.,'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$','')))" >
             public final String <xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="text()" /></xsl:with-param></xsl:call-template> = "<xsl:value-of select="text()" />";
                 </xsl:if>
             </xsl:for-each>
@@ -107,7 +108,9 @@ Created By: Travis Berthelot
     public class GDStructure<xsl:value-of select="name" /> extends GDStructure {
 
         public GDStructure<xsl:value-of select="name" />() {
+            <xsl:if test="not(children[name='Size'])">
             Size = <xsl:for-each select="children" ><xsl:if test="type = 'structure'" >1 + </xsl:if></xsl:for-each>0;
+            </xsl:if>
         }
 
         <xsl:call-template name="variablesStructuresChildren" >
@@ -368,7 +371,7 @@ Created By: Travis Berthelot
                                 <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
                                 //Action nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="$typeValue" /> inverted=<xsl:value-of select="type/inverted" /> parameters=<xsl:value-of select="$parametersAsString" />
                                 <xsl:text>&#10;</xsl:text>
-                                <xsl:if test="$typeValue = 'ModVarScene'" >
+                                <xsl:if test="$typeValue = 'ModVarScene' and not(contains(parameters[1],'VariableString('))" >
                                     //eventsClassPropertyArrayActions - //ModVarScene - 3
                                     <xsl:if test="parameters[2]/text() = '='" >
                                         <xsl:variable name="foundArray" ><xsl:for-each select="parameters" ><xsl:if test="position() = 1 and contains(text(), '[')" >found</xsl:if></xsl:for-each></xsl:variable>

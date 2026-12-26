@@ -92,6 +92,7 @@ Created By: Travis Berthelot
                 import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals;
                 import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />SpecialAnimationImageResources;
                 import org.allbinary.game.canvas.GDExtensionGDNodes;
+                import org.allbinary.game.canvas.GDGlobalSpecialAnimationImageResources;
                 import org.allbinary.TsUtil;
                 import org.allbinary.game.GDGameCommandFactory;
                 import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory;

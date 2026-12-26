@@ -96,7 +96,75 @@ public final class GDPathMotion {
     private final WeakHashMap<GDGameLayer,int[]> grids = new WeakHashMap<>();
     private final WeakHashMap<GDGameLayer,Route> routes = new WeakHashMap<>();
 
+    private String navigationCells = "";
+    private int originX;
+    private int originY;
+    private int columns;
+    private int rows;
+    private int cellWidth;
+    private int cellHeight;
+    private String navigationObstacles = "";
+
+    boolean containsObstacle(final GDGameLayer obstacle) {
+        return !this.navigationCells.isEmpty() && this.navigationObstacles.contains("|"+obstacle.gdObject.name+"|");
+    }
+
+    boolean traversable(final int x, final int y) throws Exception {
+        return this.cost(x,y,0,0)>0;
+    }
+
+    public void setNavigation(final String cells, final int x, final int y, final int width, final int height,
+            final int cellWidth, final int cellHeight, final String obstacles) {
+        if (this.navigationCells.equals(cells)) { return; }
+        if (cells.length() != width * height || cellWidth<1 || cellHeight<1) {
+            throw new IllegalArgumentException("Invalid scene navigation dimensions");
+        }
+        this.navigationCells = cells;
+        this.navigationObstacles = obstacles;
+        this.originX = x;
+        this.originY = y;
+        this.columns = width;
+        this.rows = height;
+        this.cellWidth = cellWidth;
+        this.cellHeight = cellHeight;
+    }
+
+    public int distanceSquared(final GDGameLayer layer) {
+        final Route route = this.routes.get(layer);
+        if (route==null) { return 0; }
+        final double dx = layer.gdObject.X()-route.targetX;
+        final double dy = layer.gdObject.Y()-route.targetY;
+        return (int)(dx*dx+dy*dy);
+    }
+
+    public boolean moving(final GDGameLayer layer) {
+        return this.found(layer) && this.speed(layer)>0;
+    }
+
+    public boolean reached(final GDGameLayer layer) {
+        return !this.routes.containsKey(layer);
+    }
+
+    public void stepNavigation(final GDGameLayer layer, final GDInstructionState state, final String behavior,
+            final long elapsed, final double speed, final double acceleration, final boolean rotate, final double rotation,
+            final double offset, final String prefix, final int directions, final double directionOffset) throws Exception {
+        if (!state.enabled(layer,behavior)) {
+            this.routes.remove(layer);
+            return;
+        }
+        final int width = Math.max(1,this.cellWidth);
+        final int height = Math.max(1,this.cellHeight);
+        this.step(layer,elapsed,width,height,true,speed,acceleration,rotate,rotation,offset,0,this.originX,this.originY);
+        if (!this.moving(layer) || directions<=0 || prefix.isEmpty()) { return; }
+        final Route route = this.routes.get(layer);
+        final double angle = route.heading-directionOffset;
+        final int direction = Math.floorMod((int)Math.round(angle*directions/360.0),directions);
+        final String animation = layer.gdObject.getAnimation(prefix+direction);
+        if (layer.gdObject.setAnimation(animation)) { layer.resetAnimation(); }
+    }
+
     public void clear() {
+        this.navigationCells = "";
         this.obstacles.clear();
         this.speedLimits.clear();
         this.grids.clear();
@@ -147,6 +215,12 @@ public final class GDPathMotion {
     }
 
     private double cost(final int x, final int y, final int borderX, final int borderY) throws Exception {
+        if (!this.navigationCells.isEmpty()) {
+            final int col = Math.floorDiv(x-this.originX,this.cellWidth);
+            final int row = Math.floorDiv(y-this.originY,this.cellHeight);
+            if (col<0 || row<0 || col>=this.columns || row>=this.rows) { return -1; }
+            return this.navigationCells.charAt(row*this.columns+col)=='1' ? -1 : 1;
+        }
         double rate = 1;
         for (final Obstacle set : this.obstacles) {
             for (int i=0;i<set.objects.size();i++) {
@@ -167,8 +241,8 @@ public final class GDPathMotion {
         route.pending = false;
         final GDObject obj = layer.gdObject;
         // A sprite anchored at its feet follows the path at its origin.
-        final int halfWidth = layer.hasPathOrigin() ? 0 : obj.width/2;
-        final int halfHeight = layer.hasPathOrigin() ? 0 : obj.height/2;
+        final int halfWidth = layer.hasPathOrigin() || !this.navigationCells.isEmpty() ? 0 : obj.width/2;
+        final int halfHeight = layer.hasPathOrigin() || !this.navigationCells.isEmpty() ? 0 : obj.height/2;
         final int borderX = halfWidth+border;
         final int borderY = halfHeight+border;
         final int sx = Math.floorDiv(obj.X()+halfWidth-offsetX,width);

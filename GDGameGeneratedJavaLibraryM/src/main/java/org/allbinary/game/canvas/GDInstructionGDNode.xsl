@@ -9,7 +9,7 @@
             <xsl:when test="self::actions and type/value='BBText::SetBBText'">TextObject::String</xsl:when>
             <xsl:when test="type/value = 'Opacity' and not(self::actions)">CompareOpacity</xsl:when>
             <xsl:when test="type/value='TextObject::String' and not(self::actions)">CompareObjectText</xsl:when>
-            <xsl:when test="type/value='TextObject::ChangeColor' and ancestor::layouts/objectsGroups/name=parameters[1]">ChangeColor</xsl:when>
+            <xsl:when test="type/value='TextObject::ChangeColor' and (ancestor::layouts/objectsGroups/name=parameters[1] or contains(parameters[2],'RandomColor::'))">ChangeColor</xsl:when>
             <xsl:when test="type/value = 'VarObjetTxt'">StringObjectVariable</xsl:when>
             <xsl:when test="type/value = 'ModVarObjet' and parameters[3]='='">SetNumberObjectVariable</xsl:when>
             <xsl:when test="type/value = 'TextEntryObject::String'">TextObject::String</xsl:when>
@@ -68,7 +68,7 @@
             </xsl:when>
             <xsl:otherwise>
                 <xsl:variable name="objectName"><xsl:choose>
-                    <xsl:when test="type/value = 'Raycaster3D::RaycastFromCameraCenter' or type/value='LinkedObjects::PickObjectsLinkedTo' or type/value='PickRandomInstance' or type/value='AjoutHasard'"><xsl:value-of select="parameters[2]"/></xsl:when>
+                    <xsl:when test="type/value='RenderToSprite::RenderScene' or type/value = 'Raycaster3D::RaycastFromCameraCenter' or type/value='LinkedObjects::PickObjectsLinkedTo' or type/value='PickRandomInstance' or type/value='AjoutHasard'"><xsl:value-of select="parameters[2]"/></xsl:when>
                     <xsl:otherwise><xsl:value-of select="parameters[1]"/></xsl:otherwise>
                 </xsl:choose></xsl:variable>
                 <xsl:variable name="scopeLayout" select="ancestor::layouts[1] | /game/layouts[name=current()/ancestor::externalEvents[1]/associatedLayout]"/>
@@ -76,7 +76,44 @@
                 private final GDInstruction instruction = new GDInstruction(this.globals, this.gameGlobals,
                     this.gameGlobals.channelSoundArray, <xsl:call-template name="instructionParameters"/>)
                     <xsl:variable name="conditionType" select="type/value"/>
-                    <xsl:if test="($conditionType='CenterCameraOnObject' or $conditionType='DragCameraWithPointer::DragCameraWithPointer') and $scopeLayout/objects[gdWorldMap='true']">.withRoomView()</xsl:if>
+                    <xsl:if test="$conditionType='SaveState::CreateGameSaveStateInStorage' or $conditionType='SaveState::RestoreGameSaveStateFromStorage'">
+                        <xsl:for-each select="($scopeLayout/variables | /game/variables)[type='number' or type='string' or type='boolean']">
+                            .withSavedVariable("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>",<xsl:value-of select="boolean(parent::game)"/>)
+                        </xsl:for-each>
+                        <xsl:for-each select="$scopeLayout/objects[type='Sprite' and animations]">
+                            <xsl:variable name="config" select="behaviors[type='SaveState::SaveConfiguration']"/>
+                            .withSavedSprite("<xsl:value-of select="name"/>",new GDExtensionObjectList(<xsl:value-of select="count($scopeLayout/preceding-sibling::layouts)"/>, "<xsl:value-of select="name"/>",
+                                this.gdObjectsFactory.<xsl:value-of select="name"/>GDObjectFactory, this.resources.<xsl:value-of select="name"/>GDGameLayerFactory,
+                                this.globals.<xsl:value-of select="name"/>GDGameLayerList, this.imageResources.<xsl:value-of select="name"/>Width(0),
+                                this.imageResources.<xsl:value-of select="name"/>Height(0), this.scale), <xsl:value-of select="not($config/defaultProfilePersistence='DoNotSave')"/>,
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$config/persistedInProfiles"/></xsl:call-template>")
+                        </xsl:for-each>
+                    </xsl:if>
+                    <xsl:if test="self::actions and starts-with($conditionType,'SettingsDialog::SettingsDialog::Add') and ancestor::layouts[1]/objects[gdDialog]">
+                        .withSettingsClient(this.abeClientInformation)
+                    </xsl:if>
+                    <xsl:variable name="floorEvent" select="ancestor::events[conditions[type/value='PlatformBehavior::IsOnFloor'] and conditions[type/value='CollisionNP'] and conditions[type/value='VarObjet' and parameters[1]=../conditions[type/value='CollisionNP']/parameters[2]]][1]"/>
+                    <xsl:if test="$floorEvent">
+                        <xsl:variable name="floorCollision" select="$floorEvent/conditions[type/value='CollisionNP'][1]"/>
+                        <xsl:variable name="floorFilter" select="$floorEvent/conditions[type/value='VarObjet' and parameters[1]=$floorCollision/parameters[2]][1]"/>
+                        <xsl:choose>
+                            <xsl:when test="generate-id()=generate-id($floorFilter)">
+                                .withInstanceFilters(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,new int[0])
+                            </xsl:when>
+                            <xsl:when test="generate-id()=generate-id($floorCollision)">
+                                .withInstanceFilters(-1,new int[]{<xsl:value-of select="number(substring(generate-id($floorFilter),2)-65536)"/>})
+                                .withCollisionActionContext(this.gameGlobals.tempGameLayerArray,<xsl:value-of select="count(//objectsGroups)+count(//objects)"/>)
+                                .withCollisionTargets(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,this.gameGlobals.tempGameLayerArray)
+                            </xsl:when>
+                            <xsl:when test="$conditionType='ModVarObjet' or $conditionType='ModVarScene' or $conditionType='VarObjet'">
+                                .withInstanceFilters(-1,new int[]{<xsl:value-of select="number(substring(generate-id($floorFilter),2)-65536)"/>,<xsl:value-of select="number(substring(generate-id($floorCollision),2)-65536)"/>})
+                            </xsl:when>
+                        </xsl:choose>
+                    </xsl:if>
+                    <xsl:if test="($conditionType='CenterCameraOnObject' or $conditionType='DragCameraWithPointer::DragCameraWithPointer') and
+                            ($scopeLayout/objects[gdWorldMap='true'] or
+                             ($conditionType='CenterCameraOnObject' and $scopeLayout/objects[bakedTileMap='true' and platformRectangles] and
+                              $scopeLayout/objects[name=current()/parameters[2] and behaviors[type='PlatformBehavior::PlatformerObjectBehavior']]))">.withRoomView()</xsl:if>
                     <xsl:if test="($conditionType='SetCameraCenterX' or $conditionType='SetCameraCenterY') and ancestor::events/conditions[type/value='CollisionNP'] and contains(parameters[3],'clamp(')">
                         .withRoomView()
                     </xsl:if>
@@ -150,6 +187,9 @@
                             this.imageResources.<xsl:value-of select="$tileName"/>Height(0), this.scale))
                     </xsl:if>
                     <xsl:if test="count(../conditions)=1 and ../conditions[type/value='CollisionNP' and parameters[5] and parameters[1]=current()/parameters[1]] and ../actions[type/value='Delete' and parameters[1]=current()/parameters[1]]">
+                        <xsl:if test="self::conditions and ../actions[type/value='Create']">
+                            .withCollisionActionContext(this.gameGlobals.tempGameLayerArray,<xsl:value-of select="count(//objectsGroups)+count(//objects)"/>)
+                        </xsl:if>
                         <xsl:choose>
                             <xsl:when test="self::conditions">.withInstanceFilters(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,new int[0])</xsl:when>
                             <xsl:when test="$conditionType='Delete'">.withInstanceFilters(-1,new int[]{<xsl:value-of select="number(substring(generate-id(../conditions[1]),2)-65536)"/>})</xsl:when>
@@ -182,7 +222,7 @@
                             .withBubbleColor("<xsl:value-of select="fillColor/r"/>;<xsl:value-of select="fillColor/g"/>;<xsl:value-of select="fillColor/b"/>","<xsl:value-of select="behaviors[type='ChatBubble::ChatBubble']/NameTagBackgroundColor"/>")
                         </xsl:for-each>
                     </xsl:if>
-                    <xsl:if test="self::conditions and ancestor::layouts and not(starts-with($conditionType,'RoomBasedCameraMovement::'))">
+                    <xsl:if test="self::conditions and ancestor::layouts and not(starts-with($conditionType,'RoomBasedCameraMovement::')) and $conditionType!='SwipeGesture::IsSwipeInProgress' and $conditionType!='SwipeGesture::HasSwipeJustEnded'">
                         <xsl:for-each select="/game/eventsFunctionsExtensions[name=substring-before($conditionType,'::')]/eventsFunctions[name=substring-after($conditionType,'::') and functionType='Condition' and count(parameters)&lt;=1 and not(parameters[type!='objectList']) and .//actions[type/value='SetReturnBoolean'] and not(.//events[type='BuiltinCommonInstructions::JsCode'])]">
                             .withSceneCondition(GDExtensionGDNodes.getInstance().<xsl:value-of select="translate($conditionType,':','_')"/>GDNode, <xsl:value-of select="count(parameters)"/>)
                         </xsl:for-each>
@@ -245,13 +285,13 @@
                                 "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[3]"/></xsl:call-template>", <xsl:value-of select="type/inverted='true'"/>)
                         </xsl:for-each>
                     </xsl:if>
-                    <xsl:if test="self::actions and (starts-with(type/value,'PlatformBehavior::Simulate') or type/value='FlipX' or type/value='FlippableCapability::FlippableBehavior::FlipX')">
+                    <xsl:if test="self::actions and (type/value='BehaviorRemapper::RemapForPlatformer::SetCustom' or starts-with(type/value,'PlatformBehavior::Simulate') or type/value='FlipX' or type/value='FlippableCapability::FlippableBehavior::FlipX')">
                         <xsl:for-each select="../conditions[(type/value='NumberObjectVariable' or type/value='VarObjet') and parameters[1]=$objectName]">
                             .withNumberFilter("<xsl:value-of select="parameters[2]"/>", "<xsl:value-of select="parameters[3]" disable-output-escaping="yes"/>",
                                 "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[4]"/></xsl:call-template>", <xsl:value-of select="type/inverted='true'"/>)
                         </xsl:for-each>
                     </xsl:if>
-                    <xsl:if test="self::actions and (type/value='Tween::AddObjectPositionTween' or type/value='SetStringObjectVariable' or type/value='ChangeAnimation')">
+                    <xsl:if test="self::actions and (type/value='Tween::AddObjectPositionTween' or type/value='SetStringObjectVariable' or type/value='ChangeAnimation' or type/value='TextObject::String')">
                         <xsl:for-each select="../conditions[(type/value='StringObjectVariable' or type/value='VarObjetTxt') and parameters[1]=$objectName]">
                             .withStringFilter("<xsl:value-of select="parameters[2]"/>", "<xsl:value-of select="parameters[3]" disable-output-escaping="yes"/>",
                                 "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[4]"/></xsl:call-template>", <xsl:value-of select="type/inverted='true'"/>)
@@ -274,6 +314,12 @@
                             (type/value='TextObject::String' and ancestor::events/conditions[type/value='IsCursorOnObject' and contains(current()/parameters[3],concat(parameters[1],'.VariableString('))]) or
                             (type/value='ChangeColor' and ancestor::events/conditions[type/value='IsCursorOnObject' and contains(current()/parameters[2],concat(parameters[1],'.VariableString('))])">
                         .withPointerSource()
+                    </xsl:if>
+                    <xsl:if test="type/value='ModVarScene' and (contains(parameters[3],'.Animation()') or contains(parameters[3],'.Sprite()')) and ancestor::events/conditions[type/value='IsCursorOnObject']">
+                        .withPointerSource()
+                    </xsl:if>
+                    <xsl:if test="starts-with(type/value,'PrimitiveDrawing::') and $scopeLayout//actions[type/value='PrimitiveDrawing::OutlineOpacity' and parameters[1]=$objectName]">
+                        .withDrawingStyle()
                     </xsl:if>
                     <xsl:if test="type/value='CollisionNP'">
                         <xsl:variable name="secondName" select="parameters[2]"/>
@@ -350,7 +396,9 @@
                             </xsl:for-each>
                         })
                     </xsl:if>
-                    <xsl:if test="(type/value='PutAroundObject' or type/value='ChangeDirection') and preceding-sibling::actions[type/value='Create' and parameters[2]=$objectName]">
+                    <xsl:if test="((type/value='PutAroundObject' or type/value='ChangeDirection') and preceding-sibling::actions[type/value='Create' and parameters[2]=$objectName]) or
+                                    ((type/value='SetXY' or type/value='AddForceAL' or type/value='SetAnimationName' or type/value='AnimationName') and
+                                    ancestor::events[conditions[type/value='RepeatEveryXSeconds::Repeat'] and actions[type/value='Create' and parameters[2]=$objectName]])">
                         .withCreatedOrbitTarget()
                     </xsl:if>
                     <xsl:variable name="groupLoop" select="../whileConditions[type/value='CollisionNP' and parameters[2]=ancestor::layouts[1]/objectsGroups/name]"/>
@@ -398,8 +446,11 @@
                             })
                         </xsl:if>
                     </xsl:if>
+                    <xsl:if test="type/value='Delete' and not(../conditions) and ../whileConditions[type/value='SceneInstancesCount' and parameters[2]=$objectName and parameters[3]='&gt;' and contains(parameters[4],'.Value()')]">
+                        .withNewestInstance()
+                    </xsl:if>
                     <xsl:variable name="attachmentPicks" select="../conditions[type/value='CollisionNP'] and ../actions[type/value='Sticker::Sticker::Stick']"/>
-                    <xsl:if test="(../conditions[type/value='CollisionNP']/parameters[2]=ancestor::layouts[1]/objects[animations/directions/sprites[hasCustomCollisionMask='true' and count(customCollisionMask) &gt; 1]]/name and ../actions[type/value='Delete']) or $groupPicks or $attachmentPicks or $platformPicks or $rayCount or $linkedVariable or $dragPicks or $healthPicks or $rayLinks or $linkedInput or (../conditions[(type/value='ObjectTimer' or type/value='VarObjet' or type/value='NumberObjectVariable')] and ../actions[type/value='Delete'] and not(../conditions[type/value='CollisionNP'])) or ../actions[type/value='LinkedObjects::PickObjectsLinkedTo'] or (../conditions[type/value='PickAllInstances'] and ../conditions[type/value='LinkedObjects::PickObjectsLinkedTo']) or $stackPicks or $physicsPicks or (../actions/parameters[contains(.,'Count(')] and ../conditions[type/value='CollisionNP']) or (../actions[type/value='SetAnimationName'] and ../conditions[type/value='IsCursorOnObject'] and ancestor::events/conditions[type/value='MouseButtonPressed']) or (../conditions[type/value='Animation'] and ../conditions[type/value='IsCursorOnObject'] and ancestor::events/conditions[type/value='MouseButtonReleased']) or ancestor::events[conditions[contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxCenterY|BoundingBoxLeft|BoundingBoxRight|BoundingBoxTop|BoundingBoxBottom|EstTourne|',concat('|',type/value,'|'))] or actions[type/value='PickRandomInstance' or type/value='AjoutHasard']]">
+                    <xsl:if test="(../conditions[type/value='CollisionNP']/parameters[2]=ancestor::layouts[1]/objects[animations/directions/sprites[hasCustomCollisionMask='true' and count(customCollisionMask) &gt; 1]]/name and ../actions[type/value='Delete']) or $groupPicks or $attachmentPicks or $platformPicks or $rayCount or $linkedVariable or $dragPicks or $healthPicks or $rayLinks or $linkedInput or (../conditions[(type/value='ObjectTimer' or type/value='VarObjet' or type/value='NumberObjectVariable')] and ../actions[type/value='Delete'] and not(../conditions[type/value='CollisionNP'])) or ../actions[type/value='LinkedObjects::PickObjectsLinkedTo'] or (../conditions[type/value='PickAllInstances'] and ../conditions[type/value='LinkedObjects::PickObjectsLinkedTo']) or $stackPicks or $physicsPicks or (not($floorEvent) and ../actions/parameters[contains(.,'Count(')] and ../conditions[type/value='CollisionNP']) or (../actions[type/value='SetAnimationName'] and ../conditions[type/value='IsCursorOnObject'] and ancestor::events/conditions[type/value='MouseButtonPressed']) or (../conditions[type/value='Animation'] and ../conditions[type/value='IsCursorOnObject'] and ancestor::events/conditions[type/value='MouseButtonReleased']) or ancestor::events[conditions[contains('|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxCenterY|BoundingBoxLeft|BoundingBoxRight|BoundingBoxTop|BoundingBoxBottom|EstTourne|',concat('|',type/value,'|'))] or actions[type/value='PickRandomInstance' or type/value='AjoutHasard']]">
                         <xsl:variable name="inputs" select="preceding-sibling::conditions | preceding-sibling::actions[current()/self::actions] | ../conditions[current()/self::actions] | ../ancestor::events/conditions | ../ancestor::events/actions"/>
                         <xsl:variable name="pickConditions"><xsl:if test="$groupPicks">|HasNoForces|Opacity</xsl:if><xsl:if test="$rayCount">|Raycast|RaycastToPosition</xsl:if><xsl:if test="$linkedVariable">|VarObjet|LinkedObjects::PickObjectsLinkedTo</xsl:if><xsl:if test="$dragPicks">|DraggableBehavior::Dragged|DraggableBehavior::Dropped|NumberObjectVariable</xsl:if><xsl:if test="$healthPicks">|CollisionPoint|Health::Health::IsDead</xsl:if><xsl:if test="$rayLinks">|Raycast|RaycastToPosition</xsl:if><xsl:if test="$linkedInput">|LinkedObjects::PickObjectsLinkedTo</xsl:if><xsl:if test="../actions[type/value='Delete']">|ObjectTimer|VarObjet|NumberObjectVariable</xsl:if><xsl:if test="../conditions[type/value='PickAllInstances']">|LinkedObjects::PickObjectsLinkedTo</xsl:if><xsl:if test="$stackPicks">|CollisionPoint|ObjectStack::ContainsAt|ObjectStack::Contains|ObjectStack::HasOnTop|ObjectStack::ContainsBetween|ButtonStates::ButtonFSM::IsClicked|ThreeDFlip::ThreeDFlip::IsFlipped</xsl:if><xsl:text>|PickRandomInstance|AjoutHasard|BoundingBoxCenterX|BoundingBoxCenterY|BoundingBoxLeft|BoundingBoxRight|BoundingBoxTop|BoundingBoxBottom|EstTourne|PosX|PosY|ObjectVariableAsBoolean|StringObjectVariable|IsCursorOnObject|Animation|CollisionNP|</xsl:text><xsl:if test="$physicsPicks">VarObjet|</xsl:if></xsl:variable>
                         <xsl:variable name="output" select="(self::conditions and contains($pickConditions,concat('|',type/value,'|'))) or type/value='LinkedObjects::PickObjectsLinkedTo' or type/value='PickRandomInstance' or type/value='AjoutHasard'"/>
@@ -443,7 +494,7 @@
                         <xsl:when test="type/value='GroupExists'">
                             return <xsl:if test="type/inverted='true'">!</xsl:if>this.instruction.storageExists(GDGameSoftwareInfo.TEMP_HACK_CLIENT_INFORMATION);
                         </xsl:when>
-                        <xsl:when test="type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='DeleteFichier' or type/value='LireFichierTxt' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp'">
+                        <xsl:when test="type/value='SaveState::CreateGameSaveStateInStorage' or type/value='SaveState::RestoreGameSaveStateFromStorage' or type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='DeleteFichier' or type/value='LireFichierTxt' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp'">
                             return this.instruction.storage(this.abeClientInformation);
                         </xsl:when>
                         <xsl:when test="type/value='SendAsyncRequest' and type/await='true' and not(../events) and not(../actions[type/value='Create' or type/value='CreateByName']) and count(../actions[type/await='true'])=1">
@@ -459,7 +510,7 @@
                 public boolean processIndex(final int index) throws Exception {
                     <xsl:choose>
                         <xsl:when test="type/value='GroupExists'">return this.process();</xsl:when>
-                        <xsl:when test="type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='DeleteFichier' or type/value='LireFichierTxt' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp' or type/value='SendAsyncRequest'">return this.process();</xsl:when>
+                        <xsl:when test="type/value='SaveState::CreateGameSaveStateInStorage' or type/value='SaveState::RestoreGameSaveStateFromStorage' or type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='DeleteFichier' or type/value='LireFichierTxt' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp' or type/value='SendAsyncRequest'">return this.process();</xsl:when>
                         <xsl:otherwise>return this.instruction.executeIndex(index);</xsl:otherwise>
                     </xsl:choose>
                 }
@@ -473,8 +524,11 @@
                         <xsl:when test="type/value='ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='DeleteFichier' or type/value='LireFichierTxt' or type/value='EcrireFichierTxt' or type/value='LireFichierExp' or type/value='EcrireFichierExp'">
                             return this.instruction.storagePicked(this.abeClientInformation,layers);
                         </xsl:when>
-                        <xsl:when test="type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='DeleteFichier' or type/value='LireFichierTxt' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp' or type/value='SendAsyncRequest'">return this.process();</xsl:when>
+                        <xsl:when test="type/value='SaveState::CreateGameSaveStateInStorage' or type/value='SaveState::RestoreGameSaveStateFromStorage' or type/value = 'LoadFile' or type/value = 'ReadNumberFromStorage' or type/value='ReadStringFromStorage' or type/value='DeleteFichier' or type/value='LireFichierTxt' or type/value='EcrireFichierTxt' or type/value = 'LireFichierExp' or type/value = 'EcrireFichierExp' or type/value='SendAsyncRequest'">return this.process();</xsl:when>
                         <xsl:when test="type/value='SetAnimationName' and ../conditions[type/value='Opacity'] and ../conditions[type/value='CollisionNP'] and ../actions[type/value='SetAnimationName']">return this.instruction.execute();</xsl:when>
+                        <!-- Dropped and CollisionNP already selected the released layer.
+                             A later Create may have left a different instance in the temporary object slot. -->
+                        <xsl:when test="type/value='Delete' and ../conditions[type/value='DraggableBehavior::Dropped' and parameters[1]=current()/parameters[1]] and ../conditions[type/value='CollisionNP' and parameters[1]=current()/parameters[1]]">return this.instruction.execute();</xsl:when>
                         <xsl:otherwise>return this.instruction.executePicked(layers);</xsl:otherwise>
                     </xsl:choose>
                 }

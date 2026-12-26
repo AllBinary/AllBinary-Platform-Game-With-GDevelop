@@ -353,6 +353,8 @@ public class GDUtil {
         return this.CameraY(layer,camera) + (int)Math.round(offset / zoom);
     }
 
+    public int CameraCenterX() { return this.CameraX("", 0); }
+    public int CameraCenterY() { return this.CameraY("", 0); }
     public int CameraX() { return this.CameraX("", 0); }
 
     public int CameraX(final String layer, final int camera) {

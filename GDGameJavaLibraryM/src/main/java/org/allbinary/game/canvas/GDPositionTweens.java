@@ -10,7 +10,7 @@ import org.allbinary.game.layout.GDObject;
 final class GDPositionTweens {
     private final ArrayList<Transition> active = new ArrayList<>();
 
-    private static final class Transition {
+    private static class Transition {
         final GDGameLayer layer;
         final GDObject owner;
         final String name;
@@ -78,6 +78,12 @@ final class GDPositionTweens {
             } else {
                 progress = t;
             }
+            this.apply(progress);
+            if (t >= 1 && this.destroy) { this.layer.setDestroyed(true); }
+            return t >= 1;
+        }
+
+        void apply(final double progress) throws Exception {
             final int amount = (int)Math.round(this.distance * progress);
             final int delta = amount - this.advanced;
             this.advanced = amount;
@@ -105,8 +111,43 @@ final class GDPositionTweens {
                         this.layer.getYP() + (this.horizontal ? otherDelta : delta), this.layer.getZP());
                 this.layer.updateGDObject(0);
             }
-            if (t >= 1 && this.destroy) { this.layer.setDestroyed(true); }
-            return t >= 1;
+        }
+    }
+
+    private static final class VariableTransition extends Transition {
+        private final GDInstructionVariables variables;
+        private final String path;
+        private final double initial;
+        private final double target;
+
+        VariableTransition(final GDGameLayer layer, final String name, final String path, final GDInstructionVariables variables,
+                final double target, final String easing, final long start, final long duration, final boolean destroy) throws Exception {
+            super(layer,name,true,layer.getXP(),easing,start,duration,destroy);
+            this.variables = variables;
+            this.path = path;
+            this.target = target;
+            final Object value = variables.get(this.owner,path);
+            this.initial = value instanceof Number ? ((Number)value).doubleValue() : 0.0;
+        }
+
+        @Override
+        void apply(final double progress) throws Exception {
+            this.variables.set(this.owner,this.path,progress==1.0 ? this.target : this.initial+(this.target-this.initial)*progress);
+        }
+    }
+
+    void startVariable(final GDGameLayer layer, final String name, final String path, final GDInstructionVariables variables,
+            final double target, final String easing, final long start, final long duration, final boolean destroy) throws Exception {
+        this.schedule(new VariableTransition(layer,name,path,variables,target,easing,start,duration,destroy));
+    }
+
+    void stop(final GDGameLayer layer, final String name, final boolean finish) throws Exception {
+        for (int index=this.active.size()-1; index>=0; index--) {
+            final Transition item = this.active.get(index);
+            if (item.layer==layer && item.name.equals(name)) {
+                this.active.remove(index);
+                if (finish && item.update(item.start+item.duration)) { this.complete(item); }
+            }
         }
     }
 

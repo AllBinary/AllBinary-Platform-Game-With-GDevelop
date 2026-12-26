@@ -6,6 +6,7 @@ import java.util.IdentityHashMap;
 import java.util.Iterator;
 import org.allbinary.game.layer.GDGameLayer;
 import org.allbinary.game.layout.GDObject;
+import org.allbinary.game.layout.GDUtil;
 import org.allbinary.util.BasicArrayList;
 import org.jbox2d.collision.shapes.CircleShape;
 import org.jbox2d.collision.shapes.PolygonShape;
@@ -32,6 +33,11 @@ public final class GDPhysicsWorld {
     private final Body fixed = this.world.createBody(new BodyDef());
     private final IdentityHashMap<GDGameLayer, Entry> bodies = new IdentityHashMap<>();
     private final HashMap<Integer, Joint> joints = new HashMap<>();
+    private final HashMap<String, GDGameLayer> cameraTargets = new HashMap<>();
+
+    void followCamera(final String name, final GDGameLayer layer) {
+        this.cameraTargets.put(name,layer);
+    }
     private final HashMap<String, Config> templates = new HashMap<>();
     private int sequence;
     private float scale = 100;
@@ -96,6 +102,7 @@ public final class GDPhysicsWorld {
     boolean ready() { return this.frame > 0; }
 
     public void begin(final double scale, final double gravityX, final double gravityY) {
+        this.cameraTargets.clear();
         if (this.frame == 0) {
             this.scale = scale > 0 ? (float)scale : 100;
             this.world.setGravity(new Vec2((float)gravityX,(float)gravityY));
@@ -212,10 +219,10 @@ public final class GDPhysicsWorld {
     // collision filtering, while a bounded impulse follows the requested relative pose.
     private static final class Drive {
         final Vec2 offset;
-        final float angle;
-        final float force;
-        final float torque;
-        final float correction;
+        float angle;
+        float force;
+        float torque;
+        float correction;
 
         Drive(final GDInstruction data, final float scale) throws Exception {
             this.offset = new Vec2((float)data.n(3)/scale,(float)data.n(4)/scale);
@@ -285,22 +292,76 @@ public final class GDPhysicsWorld {
         return this.add(this.world.createJoint(gear));
     }
 
+    private float inverseStep = 60;
+
+    boolean sleeping(final GDGameLayer layer) {
+        return this.bodies.containsKey(layer) && !this.body(layer).isAwake();
+    }
+
+    boolean firstJointBody(final GDGameLayer layer, final int id) {
+        return this.joints.containsKey(id) && this.bodies.containsKey(layer) && this.joints.get(id).getBodyA()==this.body(layer);
+    }
+
+    void changeGravityY(final GDInstruction data) throws Exception {
+        this.gravity(this.world.getGravity().x,data.speedValue(this.world.getGravity().y,2));
+    }
+
+    double jointValue(final String property, final int id) {
+        final Joint joint = this.joints.get(id);
+        if (this.drives.containsKey(joint)) {
+            final Drive drive = this.drives.get(joint);
+            switch (property) {
+                case "MotorJointOffsetX": return drive.offset.x*this.scale;
+                case "MotorJointOffsetY": return drive.offset.y*this.scale;
+                case "MotorJointAngularOffset": return Math.toDegrees(drive.angle);
+                case "MotorJointMaxForce": return drive.force;
+                case "MotorJointMaxTorque": return drive.torque;
+                case "MotorJointCorrectionFactor": return drive.correction;
+                default: return 0;
+            }
+        }
+        return GDPhysicsJointSettings.read(this.joints,joint,property,this.scale,this.inverseStep);
+    }
+
     void adjustJoint(final String type, final GDInstruction data) throws Exception {
-        final Joint joint = this.joints.get((int)data.n(2));
-        if (joint instanceof RevoluteJoint) {
-            final RevoluteJoint pivot = (RevoluteJoint)joint;
-            if (type.equals("Physics2::EnableRevoluteJointLimits")) {
-                pivot.enableLimit(GDPhysicsJoints.enabled(data.p(3)));
-            } else if (type.equals("Physics2::RevoluteJointMotorSpeed")) {
-                pivot.setMotorSpeed((float)Math.toRadians(data.speedValue(Math.toDegrees(pivot.getMotorSpeed()),3)));
+        final int id = (int)data.n(2);
+        if (!this.joints.containsKey(id)) { return; }
+        final Joint joint = this.joints.get(id);
+        final String property = type.substring("Physics2::".length());
+        joint.getBodyA().setAwake(true);
+        joint.getBodyB().setAwake(true);
+        if (property.startsWith("Enable")) {
+            final boolean enabled = GDPhysicsJoints.enabled(data.p(3));
+            if (joint instanceof RevoluteJoint) {
+                if (property.equals("EnableRevoluteJointLimits")) { ((RevoluteJoint)joint).enableLimit(enabled); }
+                else if (property.equals("EnableRevoluteJointMotor")) { ((RevoluteJoint)joint).enableMotor(enabled); }
+            } else if (joint instanceof PrismaticJoint) {
+                if (property.equals("EnablePrismaticJointLimits")) { ((PrismaticJoint)joint).enableLimit(enabled); }
+                else if (property.equals("EnablePrismaticJointMotor")) { ((PrismaticJoint)joint).enableMotor(enabled); }
+            } else if (joint instanceof WheelJoint && property.equals("EnableWheelJointMotor")) {
+                ((WheelJoint)joint).enableMotor(enabled);
             }
-        } else if (joint instanceof WheelJoint) {
-            final WheelJoint wheel = (WheelJoint)joint;
-            if (type.equals("Physics2::WheelJointMotorSpeed")) {
-                wheel.setMotorSpeed((float)Math.toRadians(data.speedValue(Math.toDegrees(wheel.getMotorSpeed()),3)));
-            } else if (type.equals("Physics2::WheelJointMaxMotorTorque")) {
-                wheel.setMaxMotorTorque((float)Math.max(0,data.speedValue(wheel.getMaxMotorTorque(),3)));
+        } else if (property.equals("RevoluteJointLimits") && joint instanceof RevoluteJoint) {
+            final float lower = (float)Math.toRadians(data.n(3));
+            final float upper = (float)Math.toRadians(data.n(4));
+            if (lower<=upper) { ((RevoluteJoint)joint).setLimits(lower,upper); }
+        } else if (property.equals("PrismaticJointLimits") && joint instanceof PrismaticJoint) {
+            final float lower = (float)data.n(3)/this.scale;
+            final float upper = (float)data.n(4)/this.scale;
+            if (lower<=upper) { ((PrismaticJoint)joint).setLimits(lower,upper); }
+        } else if (this.drives.containsKey(joint)) {
+            final Drive drive = this.drives.get(joint);
+            if (property.equals("MotorJointOffset")) {
+                drive.offset.set((float)data.n(3)/this.scale,(float)data.n(4)/this.scale);
+            } else {
+                final float value = (float)data.speedValue(this.jointValue(property,id),3);
+                if (property.equals("MotorJointMaxForce") && value>=0) { drive.force=value; }
+                else if (property.equals("MotorJointMaxTorque") && value>=0) { drive.torque=value; }
+                else if (property.equals("MotorJointCorrectionFactor") && value>=0 && value<=1) { drive.correction=value; }
+                else if (property.equals("MotorJointAngularOffset")) { drive.angle=(float)Math.toRadians(value); }
             }
+        } else {
+            GDPhysicsJointSettings.update(joint,property,data.speedValue(this.jointValue(property,id),3),this.scale);
         }
     }
 
@@ -497,6 +558,7 @@ public final class GDPhysicsWorld {
                     this.drives.get(joint).step(joint,seconds/steps);
                 }
             }
+            if (seconds>0) { this.inverseStep=steps/seconds; }
             this.world.step(seconds/steps,8,4);
         }
         this.world.clearForces();
@@ -513,5 +575,16 @@ public final class GDPhysicsWorld {
             layer.updateGDObject(elapsed);
             entry.angle = object.Angle();
         }
+        // A camera event sees the pre-step pose. Project the new pose for this frame's draw.
+        for (final String camera : this.cameraTargets.keySet()) {
+            final GDGameLayer target = this.cameraTargets.get(camera);
+            if (this.bodies.containsKey(target) && !target.isDestroyed()) {
+                final GDObject focus = target.gdObject;
+                final GDUtil util = GDUtil.getInstance();
+                state.centerWorldView(camera,focus.X()+focus.width/2-util.SceneWindowWidth()/2,
+                    focus.Y()+focus.height/2-util.SceneWindowHeight()/2);
+            }
+        }
+        this.cameraTargets.clear();
     }
 }

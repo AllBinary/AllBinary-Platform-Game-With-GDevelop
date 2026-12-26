@@ -87,7 +87,9 @@ final class GDSceneDynamics {
 
     boolean withinDistance(final String name,final String other,final double distance) {
         this.all(name);
+        this.all(other);
         final ArrayList<Piece> picked=new ArrayList<>();
+        final ArrayList<Piece> nearby=new ArrayList<>();
         for (final Piece a : this.scene.pieces) {
             if (!a.matches(name)) { continue; }
             for (final Piece b : this.scene.pieces) {
@@ -95,11 +97,15 @@ final class GDSceneDynamics {
                 final double x=GDJoglScene.centerX(a)-GDJoglScene.centerX(b);
                 final double y=GDJoglScene.centerY(a)-GDJoglScene.centerY(b);
                 final double z=a.centerZ()-b.centerZ();
-                if (x*x+y*y+z*z<=distance*distance) { picked.add(a); break; }
+                if (x*x+y*y+z*z<=distance*distance) {
+                    if (!picked.contains(a)) { picked.add(a); }
+                    if (!nearby.contains(b)) { nearby.add(b); }
+                }
             }
         }
         if (picked.isEmpty()) { return false; }
         this.groups.put(name,picked);
+        if (!name.equals(other)) { this.groups.put(other,nearby); }
         return true;
     }
 

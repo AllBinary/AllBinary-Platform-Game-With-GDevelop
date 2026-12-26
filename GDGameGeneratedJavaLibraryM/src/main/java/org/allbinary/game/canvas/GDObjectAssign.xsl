@@ -176,7 +176,7 @@ Created By: Travis Berthelot
                     this.<xsl:value-of select="name" />ProceduralAnimationInterfaceFactoryInterfaceArray,
                     this.<xsl:value-of select="name" />LayerInfo,
                     this.<xsl:value-of select="name" />RectangleArrayOfArrays
-                    <xsl:variable name="hasMoreThanOneImageOrRotationDisabled" ><xsl:if test="gdStaticSprite='true' or fixedPanelSize='true' or contains($hasMoreThanOneImage, 'found')" >found</xsl:if><xsl:if test="/game/properties/custom[name = name and rotation]" >found</xsl:if></xsl:variable>
+                    <xsl:variable name="hasMoreThanOneImageOrRotationDisabled" ><xsl:if test="gdStaticSprite='true' or (count(animations/directions/sprites)=1 and name=../events//actions[type/value='SetAngle' and parameters[contains(.,'DeviceSensors::')]]/parameters[1]) or fixedPanelSize='true' or contains($hasMoreThanOneImage, 'found')" >found</xsl:if><xsl:if test="/game/properties/custom[name = name and rotation]" >found</xsl:if></xsl:variable>
                     <xsl:choose>
                         <xsl:when test="type = 'PanelSpriteSlider::PanelSpriteSlider'" >, GDSliderAnimationBehaviorFactory.getInstance()</xsl:when>
                         <xsl:when test="type = 'TextInput::TextInputObject'" >, GDTextInputAnimationBehaviorFactory.getInstance()</xsl:when>
@@ -276,7 +276,7 @@ Created By: Travis Berthelot
                 <xsl:when test="ancestor::layouts[1]//actions[type/value='SwipeGesture::DrawSwipe' and parameters[2]=$name]">
                     new GDPrimitiveDrawingAnimationFactory(true,false,1,0xffffff,0),
                 </xsl:when>
-                <xsl:when test="(contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::Circle,') or contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::Line,')) and not(contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::Rectangle') or contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::LineV2'))">
+                <xsl:when test="contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::OutlineOpacity,') or (contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::Circle,') or contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::Line,')) and not(contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::Rectangle') or contains($primitiveDrawingEventsUsedByObject,'PrimitiveDrawing::LineV2'))">
                     <xsl:variable name="drawer" select="(/game/objects[name=$name] | /game/layouts/objects[name=$name])[1]"/>
                     new GDPrimitiveDrawingAnimationFactory(<xsl:value-of select="$drawer/absoluteCoordinates='true'"/>, <xsl:value-of select="not($drawer/fillOpacity=0)"/>,
                         <xsl:choose><xsl:when test="$drawer/outlineOpacity=0">0</xsl:when><xsl:when test="$drawer/outlineSize"><xsl:value-of select="round($drawer/outlineSize)"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>,

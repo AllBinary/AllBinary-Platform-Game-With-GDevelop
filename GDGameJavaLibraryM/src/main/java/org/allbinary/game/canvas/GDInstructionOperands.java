@@ -131,7 +131,9 @@ class GDInstructionOperands {
 
     Object owner(final String path) throws Exception {
         final int dot = path.indexOf('.');
-        final String root = dot < 0 ? path : path.substring(0, dot);
+        final int bracket = path.indexOf('[');
+        final int end = bracket<0 ? dot : dot<0 ? bracket : Math.min(dot,bracket);
+        final String root = end < 0 ? path : path.substring(0, end);
         if (!this.variables.has(this.scene, root) && this.variables.has(this.game, root)) {
             return this.game;
         }
@@ -326,6 +328,8 @@ class GDInstructionOperands {
             final Object arrayOwner = this.owner(base);
             if (start==0 && this.variables.has(arrayOwner,base) && this.variables.get(arrayOwner,base).getClass().isArray()) {
                 result.append(base).append('.').append((int)this.number(identifier));
+            } else if (identifier.indexOf('.')>0 && !identifier.startsWith("\"")) {
+                result.append(path,start,open).append('.').append(this.text(identifier));
             } else if (this.arguments.containsKey(identifier)) {
                 result.append(path, start, open).append('.').append(this.arguments.get(identifier));
             } else if (identifier.startsWith("\"") || identifier.endsWith(")")) {
@@ -384,10 +388,24 @@ class GDInstructionOperands {
         final int plus = GDInstructionOperands.operator(expression, "+");
         if (plus > 0) { return this.text(expression.substring(0, plus)) + this.text(expression.substring(plus + 1)); }
         if (expression.startsWith("\"")) { return GDInstructionOperands.unquote(expression); }
+        if (expression.endsWith(".ClickedButtonId()")) {
+            final String objectName = GDInstructionOperands.path(expression.substring(0,expression.indexOf(".ClickedButtonId()")));
+            return this.state.titleClicks.getOrDefault(objectName,"");
+        }
         final int open = expression.indexOf('(');
         if (open >= 0 && expression.endsWith(")")) {
             final String function = expression.substring(0, open);
             final String arg = expression.substring(open + 1, expression.length() - 1).trim();
+            if (function.endsWith(".ItemIcon") || function.endsWith(".EquippedItem") || function.endsWith(".FailureReason")) {
+                this.collect(function.substring(0,function.indexOf('.')),this.other);
+                if (this.other.isEmpty()) { return ""; }
+                final GDShopDialog shop=this.other.get(0).shop;
+                if (function.endsWith(".FailureReason")) { return shop.failure(); }
+                return function.endsWith(".ItemIcon") ? shop.image(this.text(arg)) : shop.equipped(this.text(arg));
+            }
+            if (function.equals("SettingsDialog::ChoiceValue") || function.equals("SettingsDialog::this.gdUtil.ChoiceValue")) {
+                return this.state.dialogs.label(this.text(arg));
+            }
             if (function.contains(".Swipe::") && function.endsWith("Average4Direction")) { return this.state.objectSwipe.average(false); }
             if (function.contains(".Swipe::") && function.endsWith("Average8Direction")) { return this.state.objectSwipe.average(true); }
             switch (function) {
@@ -399,7 +417,7 @@ class GDInstructionOperands {
                 case "LastPressedKey": return this.state.lastPressedKey();
                 case "NewLine": return "\n";
                 case "GetArgumentAsString": return GDInstructionOperands.stringValue(this.arguments.getOrDefault(GDInstructionOperands.unquote(arg), ""));
-                case "VariableString": return this.variableText(this.scope(arg), arg.contains("][") ? this.structurePath(arg) : GDInstructionOperands.path(arg));
+                case "VariableString": return this.variableText(this.scope(arg), arg.contains("[") ? this.structurePath(arg) : GDInstructionOperands.path(arg));
                 case "GlobalVariableString":
                     final String globalTextPath=arg.contains("][") || arg.contains(".") ? this.structurePath(arg) : GDInstructionOperands.path(arg);
                     if (this.game.implicitStructureStrings.containsKey(globalTextPath)) {
@@ -515,6 +533,9 @@ class GDInstructionOperands {
             }
         }
         final int bracket = name.indexOf('[');
+        if (bracket>0 && name.endsWith("]") && this.variables.has(this.owner(name),name.substring(0,bracket))) {
+            return this.variableText(this.owner(name),name);
+        }
         final int close = name.indexOf("].", bracket + 1);
         if (bracket > 0 && close > bracket) {
             final int index = (int)this.number(name.substring(bracket + 1, close));
@@ -588,8 +609,23 @@ class GDInstructionOperands {
             if (function.contains(".Swipe::")) { return this.state.objectSwipe.measure(function); }
             if (function.startsWith("SwipeGesture::")) { return this.state.swipe.value(function,this.state.sceneTime()); }
             switch (function) {
+                case "SettingsDialog::NumberValue": case "SettingsDialog::this.gdUtil.NumberValue":
+                    return this.state.dialogs.number(this.text(arg));
+                case "StrFind": {
+                    final int separator = GDInstructionOperands.operator(arg,",");
+                    if (separator<0) { return -1; }
+                    final String searched = this.text(arg.substring(0,separator));
+                    return searched.indexOf(this.text(arg.substring(separator+1)));
+                }
                 case "StrLength": return this.text(arg).length();
                 case "DistanceBetweenPositions": return this.betweenPositions(arg, true);
+                case "DeviceSensors::OrientationAlpha": case "DeviceSensors::this.gdUtil.OrientationAlpha": return this.state.orientationAlpha();
+                case "DeviceSensors::OrientationBeta": case "DeviceSensors::this.gdUtil.OrientationBeta": return this.state.orientationBeta();
+                case "DeviceSensors::OrientationGamma": case "DeviceSensors::this.gdUtil.OrientationGamma": return this.state.orientationGamma();
+                case "SaveState::TimeSinceLastSave": case "SaveState::this.gdUtil.TimeSinceLastSave":
+                    return this.state.saves.elapsed(true,this.state.sceneTime());
+                case "SaveState::TimeSinceLastLoad": case "SaveState::this.gdUtil.TimeSinceLastLoad":
+                    return this.state.saves.elapsed(false,this.state.sceneTime());
                 case "ToRad": return Math.toRadians(this.number(arg));
                 case "ToDeg": return Math.toDegrees(this.number(arg));
                 case "cos": return Math.cos(this.number(arg));
@@ -792,6 +828,9 @@ class GDInstructionOperands {
                         if (method.startsWith("Physics2::") || method.startsWith("Physics2Behavior::")) {
                             final String property = method.substring(method.indexOf("::")+2).replace("this.gdUtil.","");
                             if (property.equals("TimeScale")) { return this.state.physics().timeScale(); }
+                            if (property.contains("Joint") && !property.equals("JointReactionForce")) {
+                                return this.state.physics().jointValue(property,(int)this.number(arg));
+                            }
                             if (property.equals("MassCenterX")) { return layer.gdObject.CenterX(); }
                             if (property.equals("MassCenterY")) { return layer.gdObject.CenterY(); }
                             if (property.equals("LinearVelocity") || property.equals("LinearVelocityLength")) {
@@ -834,6 +873,7 @@ class GDInstructionOperands {
                         if (method.equals("VariableChildCount")) {
                             return this.variables.count(layer.gdObject, GDInstructionOperands.path(arg));
                         }
+                        if (method.equals("Sprite")) { return layer.getIndexedAnimationInterface().getFrame(); }
                         if (method.equals("Variable")) {
                             return this.numericVariable(layer.gdObject, arg);
                         }
@@ -851,6 +891,9 @@ class GDInstructionOperands {
                             return Math.hypot(target.CenterX() - layer.gdObject.CenterX(),target.CenterY() - layer.gdObject.CenterY());
                         }
                         if ("ChosenLevel".equals(method)) { return layer.selector.chosen; }
+                        if ("ItemLevel".equals(method)) { return layer.shop.level(this.text(arg)); }
+                        if ("Money".equals(method)) { return layer.shop.money(this.text(arg)); }
+                        if ("Scale::Value".equals(method) || "Scale::this.gdUtil.Value".equals(method)) { return layer.gdObject.scaleX; }
                         if ("Value".equals(method) || "this.gdUtil.Value".equals(method)) { return this.state.panelControls.get(layer); }
                         if ("DraggableSliderControl::this.gdUtil.Value".equals(method)) {
                             return this.state.sliderValues.getOrDefault(layer,0.0);
@@ -862,7 +905,7 @@ class GDInstructionOperands {
                         if ("PointX".equals(method) || "PointY".equals(method)) {
                             final boolean horizontal = "PointX".equals(method);
                             final String point = GDInstructionOperands.path(GDInstructionOperands.unquote(arg));
-                            if (this.state.hasOffsetOrigin(layer.gdObject,point)) {
+                            if (this.state.hasOffsetOrigin(layer.gdObject,point) && !this.state.platforms.usesLayerBounds(layer)) {
                                 return this.state.spriteWorldPoint(layer.gdObject,point,horizontal);
                             }
                             final int coordinate = this.state.pointOffset(layer, point, horizontal ? 0 : 1,
@@ -904,6 +947,9 @@ class GDInstructionOperands {
             final String field = GDInstructionOperands.path(container);
             if (!this.variables.has(parent,field)) { return 0; }
             final Object values = this.variables.get(parent,field);
+            if (!values.getClass().isArray() && expression.substring(bracketStart).contains(".")) {
+                return this.numericVariable(parent,this.structurePath(expression));
+            }
             final int nested = expression.indexOf("][",bracketStart+1);
             if (nested > 0 && values instanceof String[][]) {
                 final int row = (int)this.number(expression.substring(bracketStart+1,nested));

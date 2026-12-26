@@ -28,12 +28,15 @@ public class GDGameWorldSwimmer
     public final String animal;
     //True for the oasis and the canyon, false for the forest
     public final boolean dryLand;
+    //From the middle of the animal to its mouth
+    public final float reach;
 
-    public GDGameWorldSwimmer(final WorldSwimmer worldSwimmer, final ActorRig actorRig, final String animal, final boolean dryLand)
+    public GDGameWorldSwimmer(final WorldSwimmer worldSwimmer, final ActorRig actorRig, final String animal, final boolean dryLand, final float reach)
     {
         this.worldSwimmer = worldSwimmer;
         this.actorRig = actorRig;
         this.animal = animal;
         this.dryLand = dryLand;
+        this.reach = reach;
     }
 }

@@ -371,6 +371,7 @@ public class GDExtensionExpression extends GDNode {
                     return inverted != GDInstructionOperands.compare(this.state.eventForces.speed(this.target(parameters[0])), parameters[1], this.number(parameters[2]));
                 case "MouseButtonPressed": return inverted != this.state.pointerDown();
                 case "IsCursorOnObject": return inverted != this.state.hovered(this.target(parameters[0]),this.util.MouseX(),this.util.MouseY());
+                case "CompareObjectText":
                 case "TextObject::String":
                     return inverted != GDInstructionOperands.compare(this.target(parameters[0]).Text().compareTo(this.text(parameters[2])), parameters[1], 0);
                 case "VarObjet":

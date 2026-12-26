@@ -17,6 +17,10 @@ public class GDCameraProjection {
         return false;
     }
 
+    public boolean viewport(final Graphics graphics,final int x,final int y,final float scaleX,final float scaleY) {
+        return false;
+    }
+
     public boolean supportsSliderRotation() {
         return false;
     }

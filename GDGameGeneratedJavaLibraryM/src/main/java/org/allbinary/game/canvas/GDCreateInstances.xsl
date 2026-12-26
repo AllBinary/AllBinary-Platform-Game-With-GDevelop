@@ -104,7 +104,13 @@ Created By: Travis Berthelot
 
                             </xsl:if>
                             
+                        <xsl:variable name="dropTarget" select="../objects[name=$name and type='Sprite' and count(animations/directions/sprites)=1 and name=../events//conditions[type/value='CollisionNP' and ancestor::events/conditions[type/value='DraggableBehavior::Dropped']]/parameters[2]]"/>
+                        <xsl:variable name="dropOrigin" select="$dropTarget/animations/directions/sprites/originPoint"/>
                         <xsl:choose>
+                            <xsl:when test="$dropOrigin[x!=0 or y!=0] and customSize='true'">
+                                final double tempX = (<xsl:value-of select="x"/> - <xsl:value-of select="$dropOrigin/x"/> * (double)width / Math.max(1,imageResources.<xsl:value-of select="$name"/>Rectangle.getWidth())) * baseLayerScale;
+                                final double tempY = (<xsl:value-of select="y"/> - <xsl:value-of select="$dropOrigin/y"/> * (double)height / Math.max(1,imageResources.<xsl:value-of select="$name"/>Rectangle.getHeight())) * baseLayerScale;
+                            </xsl:when>
                             <xsl:when test="../objects[name=$name and gdWorldMap='true']">
                                 final double tempX = <xsl:value-of select="x"/>;
                                 final double tempY = <xsl:value-of select="y"/>;
@@ -141,6 +147,7 @@ Created By: Travis Berthelot
                     //layer=<xsl:value-of select="layer" /> (Base Layer is emtpy)
                     <xsl:choose>
                         <xsl:when test="contains(layer, 'Below') or contains(layer, 'touch') or (string(layer) and ../layers[1]/name=layer and (layer='Background' or ../layers[name='']/preceding-sibling::layers/name=layer))"><xsl:value-of select="zOrder"/></xsl:when>
+                        <xsl:when test="zOrder=0 and layer='' and ../objects[name=current()/name and type='TiledSpriteObject::TiledSprite'] and ../events//actions[type/value='SnapToGrid::SnapObjectToVirtualGrid']">0</xsl:when>
                         <xsl:when test="../objects[name=current()/name and gdChoices] and ../layers[name='']/following-sibling::layers/name=layer"><xsl:value-of select="1000000 + zOrder"/></xsl:when>
                         <xsl:when test="contains(layer, 'Above')"><xsl:value-of select="zOrder + 400"/></xsl:when>
                         <xsl:when test="contains(layer, 'Overlay') or contains(layer, 'UI') or contains(layer, 'gui')"><xsl:value-of select="zOrder + 600"/></xsl:when>
@@ -296,6 +303,23 @@ Created By: Travis Berthelot
                                 ((GDPrimitiveDrawing)<xsl:value-of select="$gameLayer"/>.primitiveDrawing).fillOpacity = <xsl:value-of select="round(../objects[name=$name]/fillOpacity)"/>;
                             }
                         </xsl:if>
+                        <xsl:for-each select="../objects[name=$name]/gdDialog">
+                            <xsl:value-of select="$gameLayer"/>.dialog = new GDSettingsDialog(
+                                <xsl:value-of select="pause='true'"/>, <xsl:value-of select="options/ShouldPauseGame='true'"/>,
+                                <xsl:value-of select="options/ShouldAutoSave='true'"/>, <xsl:value-of select="not(options/ShouldCloseWithEscape='false')"/>,
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="options/TitleText"/></xsl:call-template>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="options/StorageName"/></xsl:call-template>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="options/ResetText"/></xsl:call-template>",
+                                new int[]{<xsl:value-of select="width"/>,<xsl:value-of select="height"/>,<xsl:value-of select="spacing"/>,<xsl:for-each select="areas"><xsl:value-of select="."/>,</xsl:for-each>},
+                                new String[]{<xsl:for-each select="buttons">"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="."/></xsl:call-template>",</xsl:for-each>});
+                            <xsl:value-of select="$gameLayer"/>.setVisible(<xsl:value-of select="options/ShouldOpenOnCreation='true'"/>);
+                        </xsl:for-each>
+                        <xsl:for-each select="../objects[name=$name]/gdTitleMenu">
+                            <xsl:value-of select="$gameLayer"/>.titleMenu = new GDTitleMenu(<xsl:value-of select="horizontal='true'"/>, <xsl:value-of select="keyboard='true'"/>,
+                                new String[]{<xsl:for-each select="buttons">"<xsl:value-of select="id"/>",</xsl:for-each>},
+                                new int[]{<xsl:value-of select="width"/>,<xsl:value-of select="height"/>,<xsl:for-each select="buttons"><xsl:value-of select="x"/>,<xsl:value-of select="y"/>,<xsl:value-of select="w"/>,<xsl:value-of select="h"/>,</xsl:for-each>});
+                            <xsl:value-of select="$gameLayer"/>.titleMenu.show(<xsl:value-of select="$gameLayer"/>,<xsl:value-of select="visible='true'"/>);
+                        </xsl:for-each>
                         <xsl:if test="../objects/behaviors[type='RectangleMovement::RectangleMovement']">
                             <xsl:for-each select="../objects[name=$name and type='PrimitiveDrawing::Drawer' and not(behaviors) and fillColor/r and outlineColor/r]">
                                 <xsl:value-of select="$gameLayer"/>.initPathDrawing(<xsl:value-of select="absoluteCoordinates='true'"/>,
@@ -315,7 +339,7 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$gameLayer"/>.initScrollView("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="scrollAtlas"/></xsl:call-template>",<xsl:value-of select="scrollWidth"/>,<xsl:value-of select="scrollHeight"/>,<xsl:value-of select="scrollTrack"/>,<xsl:value-of select="scrollThumb"/>);
                         </xsl:for-each>
                         <xsl:variable name="bb" select="$initialLabel/.."/>
-                        <xsl:if test="not($bb/bbText='true') and (((contains($initialLabel,'&#10;') or ../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera']) and not(string($bb/font))) or (/game/properties/gdSourceResolution='true' and ../events//actions[type/value='CenterCameraOnObject'] and $bb/characterSize &gt;= 48)) and $bb/characterSize &gt; 0 and $bb/color/r and $bb/color/g and $bb/color/b">
+                        <xsl:if test="not($bb/bbText='true') and ((../events//actions[type/value='TextContainerCapability::TextContainerBehavior::SetValue' and parameters[1]=$name and contains(parameters[4],'NewLine(')]) or ((contains($initialLabel,'&#10;') or ../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera']) and not(string($bb/font))) or (/game/properties/gdSourceResolution='true' and ../events//actions[type/value='CenterCameraOnObject'] and $bb/characterSize &gt;= 48)) and $bb/characterSize &gt; 0 and $bb/color/r and $bb/color/g and $bb/color/b">
                         <xsl:value-of select="$gameLayer"/>.textStyle().size = <xsl:value-of select="round($bb/characterSize)"/>;
                         <xsl:value-of select="$gameLayer"/>.textStyle().color = <xsl:value-of select="$bb/color/r * 65536 + $bb/color/g * 256 + $bb/color/b"/>;
                         </xsl:if>

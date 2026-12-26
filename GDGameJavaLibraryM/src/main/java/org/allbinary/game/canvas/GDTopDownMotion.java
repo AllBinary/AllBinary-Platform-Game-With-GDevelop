@@ -22,6 +22,8 @@ public final class GDTopDownMotion {
         int offsetY;
         boolean brakingX;
         boolean brakingY;
+        boolean pixelIsometric;
+        boolean navigationCollision;
         int targetX;
         int targetY;
         final ArrayList<GDGameLayer> barriers = new ArrayList<>();
@@ -89,6 +91,10 @@ public final class GDTopDownMotion {
         return false;
     }
 
+    public void usePixelIsometry(final GDGameLayer layer) {
+        this.motion(layer).pixelIsometric = true;
+    }
+
     public boolean needsBounds() { return this.bounds.isEmpty(); }
 
     public void registerBounds(final String name, final int animation, final double originX,
@@ -137,6 +143,10 @@ public final class GDTopDownMotion {
         if ("Right".equalsIgnoreCase(name)) { body.controls |= 2; }
         if ("Up".equalsIgnoreCase(name)) { body.controls |= 4; }
         if ("Down".equalsIgnoreCase(name)) { body.controls |= 8; }
+    }
+
+    void useNavigationCollision(final GDGameLayer layer) {
+        this.motion(layer).navigationCollision = true;
     }
 
     void separate(final GDGameLayer layer, final GDGameLayer obstacle) {
@@ -263,8 +273,14 @@ public final class GDTopDownMotion {
             if (!diagonals) { body.vx = 0; }
         }
         if (!this.moving(layer)) { body.barriers.clear(); return; }
-        body.remainderX += body.vx*dt;
-        body.remainderY += body.vy*dt;
+        if (body.pixelIsometric) {
+            final double projected = Math.sqrt(0.5)*dt;
+            body.remainderX += (body.vx-body.vy)*projected;
+            body.remainderY += (body.vx+body.vy)*projected*0.5;
+        } else {
+            body.remainderX += body.vx*dt;
+            body.remainderY += body.vy*dt;
+        }
         final int dx = (int)body.remainderX;
         final int dy = (int)body.remainderY;
         body.remainderX -= dx;
@@ -278,7 +294,15 @@ public final class GDTopDownMotion {
         }
         if (brakeX && layer.getXP()+dx==body.targetX) { body.vx=0; body.remainderX=0; }
         if (brakeY && layer.getYP()+dy==body.targetY) { body.vy=0; body.remainderY=0; }
-        layer.setPosition(layer.getXP()+dx,layer.getYP()+dy,layer.getZP());
+        int nextX = layer.getXP()+dx;
+        int nextY = layer.getYP()+dy;
+        if (body.navigationCollision && !state.navigation.traversable(nextX,nextY)) {
+            if (state.navigation.traversable(nextX,layer.getYP())) { nextY=layer.getYP(); }
+            else if (state.navigation.traversable(layer.getXP(),nextY)) { nextX=layer.getXP(); }
+            else { nextX=layer.getXP(); nextY=layer.getYP(); }
+        }
+        body.navigationCollision = false;
+        layer.setPosition(nextX,nextY,layer.getZP());
         layer.updateGDObject(elapsed);
         for (final GDGameLayer barrier : body.barriers) {
             if (!barrier.isDestroyed()) { this.pushOut(layer,barrier,body); }

@@ -98,6 +98,12 @@ final class GDScene3DFrameCode {
             return "(this.numbers.containsKey("+literal(name)+") ? this.variable("+literal(name)+") : "
                     +reference(name.substring(0,dot))+".variables.getOrDefault("+literal(name.substring(dot+1))+",0.0))";
         }
+        if (dot>0 && name.endsWith(".Variable")) {
+            final int end=this.source.indexOf(')',this.index);
+            final String variable=this.source.substring(this.index,end).trim();
+            this.index=end+1;
+            return reference(name.substring(0,dot))+".variables.getOrDefault("+literal(variable)+",0.0)";
+        }
         if (name.equals("ObjectVarToJSON") || name.endsWith(".VariableChildCount")) {
             final int end=this.source.indexOf(')',this.index);
             final String argument=this.source.substring(this.index,end).trim();
@@ -188,6 +194,7 @@ final class GDScene3DFrameCode {
             case "SpriteMultitouchJoystick::StickAngle": return "this.stickAngle("+args.get(1)+")";
             case "atan": return "Math.atan("+args.get(0)+")";
             case "ToDeg": return "Math.toDegrees("+args.get(0)+")";
+            case "Random": return "Math.floor(Math.random()*("+args.get(0)+"+1))";
             case "RandomInRange": return "Math.floor(this.lerp("+args.get(0)+",("+args.get(1)+"+1),Math.random()))";
             case "RandomFloat": return "(Math.random()*("+args.get(0)+"))";
             case "RandomFloatInRange": return "this.lerp("+args.get(0)+","+args.get(1)+",Math.random())";
@@ -200,6 +207,9 @@ final class GDScene3DFrameCode {
             case "TimeFromStart": return "this.timeFromStart()";
             case "TimerElapsedTime": return "this.timer("+args.get(0)+")";
             case "ScreenWidth": return "this.width";
+            case "round": return "Math.round("+args.get(0)+")";
+            // This SWT launcher has no registered gamepad provider.
+            case "Gamepads::StickForceX": case "Gamepads::StickForceY": return "0.0";
             case "ceil": return "Math.ceil("+args.get(0)+")";
             case "floor": return "Math.floor("+args.get(0)+")";
             case "CursorX": return "this.cursorX";
@@ -214,6 +224,9 @@ final class GDScene3DFrameCode {
                 if (dot>=0) {
                     final String owner=reference(name.substring(0,dot));
                     switch (name.substring(dot+1)) {
+                        case "PlayerBehavior::Id": case "ExplosionBehavior::PlayerId": return "this.bombs.id("+owner+")";
+                        case "Value": return owner+".variables.getOrDefault(\"Value\",0.0)";
+                        case "TweenBehavior::Progress": return "this.tweens.progress("+owner+","+args.get(0)+")";
                         case "StickForceX": case "StickForceY": return "this.stick("+literal(name.substring(0,dot))+")."+(name.endsWith("X")?"dx":"dy");
                         case "Physics3D::LinearVelocityX": return owner+".vx";
                         case "Physics3D::LinearVelocityY": return owner+".vy";
@@ -262,6 +275,39 @@ final class GDScene3DFrameCode {
                 }
                 throw new IllegalArgumentException(this.source);
         }
+    }
+
+    private static String tween(final String name,final JSONArray p) {
+        final String action=name.substring(name.lastIndexOf("::")+2);
+        final String kind=action.substring(action.startsWith("AddTextObject")?13:9,action.lastIndexOf("Tween"));
+        final boolean spatial=p.getString(2).equals("Object3D");
+        final int id=spatial?3:2;
+        final int first=id+1;
+        final String object=reference(p.getString(0));
+        final String key=expression(p.getString(id));
+        final boolean old=!spatial && name.startsWith("Tween::Add");
+        final boolean pair=kind.equals("Position") || kind.equals("Scale") && !action.endsWith("3");
+        final boolean variable=kind.equals("Variable");
+        final int ease=first+(pair?2:variable?(old?3:2):1);
+        final String tail=","+expression(p.getString(ease))+",("+expression(p.getString(ease+1))+")"+(old?"/1000.0":"")+")";
+        final String call="this.tweens.start("+object+","+key+",";
+        if (kind.equals("Color")) {
+            return "this.tweens.tint("+object+","+key+","+textExpression(p.getString(first))+tail;
+        }
+        if (variable) {
+            final String field=literal(p.getString(first));
+            final String initial=old ? object+".variables.put("+field+",(double)("+expression(p.getString(first+1))+")); " : "";
+            return initial+call+field+","+expression(p.getString(ease-1))+tail;
+        }
+        if (pair) {
+            final String stem=kind.equals("Scale")?"Scale":"";
+            return call+literal(stem+"X")+","+expression(p.getString(first))+tail+"; "
+                    +call+literal(stem+"Y")+","+expression(p.getString(first+1))+tail;
+        }
+        String field=kind;
+        if (kind.startsWith("Position")) { field=kind.substring("Position".length()); }
+        if (kind.equals("CharacterSize")) { field="Height"; }
+        return call+literal(field)+","+expression(p.getString(first))+tail;
     }
 
     static String expression(final String value) {
@@ -347,6 +393,10 @@ final class GDScene3DFrameCode {
                 case "NumberObjectVariable":
                     test=reference(p.getString(0))+".variables.getOrDefault("+literal(p.getString(1))+",0.0).doubleValue()"
                             +comparison(p.getString(2))+expression(p.getString(3)); break;
+                case "PanelSpriteSlider::PanelSpriteSlider::IsBeingDragged":
+                    test="this.widgets.dragging("+literal(p.getString(0))+")"; break;
+                case "Tween::IsPlaying": test="this.tweens.playing("+reference(p.getString(0))+","+expression(p.getString(2))+")"; break;
+                case "ObjectVariableAsBoolean":
                 case "BooleanObjectVariable":
                     test="("+reference(p.getString(0))+".variables.getOrDefault("+literal(p.getString(1))+",0.0)!=0)=="
                             +Boolean.parseBoolean(p.getString(2)); break;
@@ -370,6 +420,14 @@ final class GDScene3DFrameCode {
                     test="this.inRange("+subject+","+other+","+expression(p.getString(2))+","+nearest+")"; break;
                 case "Physics3D::Collision":
                     test="this.spheres.collision("+literal(p.getString(0))+","+literal(p.getString(2))+")"; break;
+                case "Physics3D::PhysicsCharacter3D::IsOnFloor":
+                    test="this.controller("+reference(p.getString(0))+").grounded()"; break;
+                case "Physics3D::PhysicsCharacter3D::IsFalling":
+                    test="this.controller("+reference(p.getString(0))+").falling()"; break;
+                case "Physics3D::IsObjectOnGivenFloor":
+                    test="this.controller("+reference(p.getString(0))+").standingOn("+literal(p.getString(2))+")"; break;
+                case "SpriteMultitouchJoystick::IsButtonPressed":
+                    test="this.jumpingButton()"; break;
                 case "Physics3D::CollisionStarted":
                     test="this.startedContact("+literal(p.getString(0))+","+literal(p.getString(2))+")"; break;
                 case "NavMeshPathfinding::PathFound":
@@ -381,11 +439,28 @@ final class GDScene3DFrameCode {
                 case "Raycaster3D::RaycastFromCameraCenter":
                     test="GDSceneCharacter3D.raycast(this,"+literal(p.getString(1))+","+expression(p.getString(2))+")";
                     break;
+                case "Player::PlayerBehavior::Id":
+                case "Bomb::ExplosionBehavior::PlayerId":
+                    test="this.bombs.id("+reference(p.getString(0))+")"+comparison(p.getString(2))+expression(p.getString(3)); break;
+                case "Player::PlayerBehavior::CanPutBomb":
+                    test="this.bombs.canPlace("+reference(p.getString(0))+")"; break;
+                case "Player::PlayerBehavior::IsDead":
+                    test="this.bombs.dead("+reference(p.getString(0))+")"; break;
+                case "Player::PlayerAnimator::CanRespawn":
+                    test="this.bombs.canRespawn(this.bombs.currentPlayer())"; break;
+                case "Respawn::Respawn::IsInvincible":
+                    test="this.bombs.invincible("+reference(p.getString(0))+")"; break;
+                case "Bomb::BombBehavior::IsReadyToExplode":
+                    test="this.bombs.ready("+literal(p.getString(0))+")"; break;
                 case "SystemInfo::HasTouchScreen":
+                case "Gamepads::C_Button_pressed":
                 case "Gamepads::C_Button_released":
                 case "SpriteMultitouchJoystick::MultitouchButton::IsReleased":
                     // No native touchscreen or gamepad provider is registered on this SWT path.
                     test="false"; break;
+                case "InteractPrompt::InteractPrompt::WasTriggered":
+                    test="this.prompts.get("+literal(p.getString(0))+").triggered"; break;
+                case "PanelSpriteButton::PanelSpriteButton::IsPressed":
                 case "SpriteMultitouchJoystick::MultitouchButton::IsPressed":
                     test="this.heldButton("+literal(p.getString(0))+")"; break;
                 case "SpriteMultitouchJoystick::HasTouchStartedOnScreenSide":
@@ -436,7 +511,8 @@ final class GDScene3DFrameCode {
                     test="this.clickName.equals("+literal(p.getString(0))+") && this.clickFlipped"; break;
                 case "LayerVisible": test="this.visibleLayer("+expression(p.getString(1))+")"; break;
                 case "PanelSpriteButton::PanelSpriteButton::IsClicked":
-                case "ButtonStates::ButtonFSM::IsClicked": test="this.clickName.equals("+literal(p.getString(0))+")"; break;
+                case "ButtonStates::ButtonFSM::IsClicked":
+                    test="(this.tweens.click("+literal(p.getString(0))+") || this.belongs(this.clickName,"+literal(p.getString(0))+"))"; break;
                 case "TwoChoicesDialogBoxes::TwoChoicesDialogBox::IsYesClicked":
                 case "TwoChoicesDialogBoxes::TwoChoicesDialogBox::IsNoClicked":
                     test="this.dialogChoice("+literal(p.getString(0))+","+(name.endsWith("IsYesClicked")?0:1)+")";
@@ -489,7 +565,7 @@ final class GDScene3DFrameCode {
                     test="this.keyEdge("+expression(p.getString(1))+")"; break;
                 case "KeyFromTextPressed":
                     final String key=p.getString(1);
-                    test="this.key("+(key.contains(".") && !key.contains("(") ? "this.textValue("+literal(key)+")" : expression(key))+")";
+                    test="this.key("+(key.contains(".") && !key.contains("(") ? textExpression(key) : expression(key))+")";
                     break;
                 case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsDirectionPushed4Way":
                     test="this.stick("+literal(p.getString(0))+").points("+expression(p.getString(1))+")";
@@ -517,6 +593,10 @@ final class GDScene3DFrameCode {
             final String inherited,final String branch) {
         final String eventType=event.getString("type");
         if (eventType.endsWith("::Comment") || event.optBoolean("disabled",false)) { return; }
+        if (eventType.endsWith("::Link")) {
+            emitChildren(code,generator.linkedEvents(event.getString("target")),generator,inherited);
+            return;
+        }
         if (eventType.endsWith("::Group")) {
             emitChildren(code,event.getJSONArray("events"),generator,inherited);
             return;
@@ -542,11 +622,28 @@ final class GDScene3DFrameCode {
             final JSONObject condition=criteria.getJSONObject(i);
             final String type=condition.getJSONObject("type").getString("value");
             if (("PosY".equals(type) && !generator.heightMap(condition.getJSONArray("parameters").getString(0)))
-                    || "StringObjectVariable".equals(type) || "BooleanObjectVariable".equals(type) || "NumberObjectVariable".equals(type) || "Tween::HasFinished".equals(type)
+                    || "Player::PlayerBehavior::Id".equals(type) || "StringObjectVariable".equals(type) || "BooleanObjectVariable".equals(type) || "ObjectVariableAsBoolean".equals(type) || "NumberObjectVariable".equals(type) || "Tween::HasFinished".equals(type)
                     || "CompareObjectTimer".equals(type) && generator.isTeam(condition.getJSONArray("parameters").getString(0))) {
                 if (generator.widgetLayout() && inherited.equals(condition.getJSONArray("parameters").getString(0))) { continue; }
                 filter=condition.getJSONArray("parameters").getString(0);
                 break;
+            }
+        }
+        if (eventType.endsWith("::ForEach") && !filter.isEmpty() && !filter.equals(event.getString("object"))) {
+            // A condition on another object still picks its matching instances per loop owner.
+            final JSONObject inner=new JSONObject(event.toString());
+            inner.put("type","BuiltinCommonInstructions::Standard");
+            final JSONObject loop=new JSONObject().put("type",eventType).put("object",event.getString("object"))
+                    .put("conditions",new JSONArray()).put("actions",new JSONArray()).put("events",new JSONArray().put(inner));
+            GDScene3DFrameCode.emit(code,loop,generator,inherited,branch);
+            return;
+        }
+        if (generator.dynamicLayouts && !eventType.endsWith("::ForEach") && filter.isEmpty()) {
+            for (int i=0;i<criteria.length();i++) {
+                final JSONObject criterion=criteria.getJSONObject(i);
+                if ("CollisionNP".equals(criterion.getJSONObject("type").getString("value"))) {
+                    filter=criterion.getJSONArray("parameters").getString(1);
+                }
             }
         }
         if (eventType.endsWith("::ForEach")) { filter=event.getString("object"); }
@@ -555,7 +652,7 @@ final class GDScene3DFrameCode {
             if ("Raycaster3D::RaycastFromCameraCenter".equals(criterion.getJSONObject("type").getString("value"))
                     && filter.equals(criterion.getJSONArray("parameters").getString(1))) { filter=""; }
         }
-        final boolean objectState=!filter.isEmpty() && !filter.equals(inherited);
+        final boolean objectState=!filter.isEmpty() && (!filter.equals(inherited) || eventType.endsWith("::ForEach"));
         String active=objectState ? filter : inherited;
         final String suffix=String.valueOf(code.length());
         final String selected=literal(filter);
@@ -569,6 +666,9 @@ final class GDScene3DFrameCode {
         for (int c=0;c<criteria.length();c++) {
             final JSONObject criterion=criteria.getJSONObject(c);
             final String operation=criterion.getJSONObject("type").getString("value");
+            if ("ButtonStates::ButtonFSM::IsClicked".equals(operation) && generator.tweenLayout) {
+                restorePicks.append("        this.selection.remove("+literal(criterion.getJSONArray("parameters").getString(0))+");\n");
+            }
             if ("Raycaster3D::RaycastFromCameraCursor".equals(operation) || "LinkedObjects::PickObjectsLinkedTo".equals(operation)) {
                 restorePicks.append("        this.selection.remove("+literal(criterion.getJSONArray("parameters").getString(1))+");\n");
             }
@@ -578,11 +678,17 @@ final class GDScene3DFrameCode {
                 code.append("        final Piece "+previous+"=this.selection.get("+name+");\n");
                 restorePicks.append("        if ("+previous+"!=null) { this.selection.put("+name+","+previous+"); }\n");
             }
+            if (generator.dynamicLayouts && "CollisionNP".equals(operation) && filter.equals(criterion.getJSONArray("parameters").getString(1))) {
+                restorePicks.append("        this.selection.remove("+literal(criterion.getJSONArray("parameters").getString(0))+");\n");
+            }
             if (generator.panelLayout() && "CollisionNP".equals(operation)) {
                 restorePicks.append("        this.selection.remove("+literal(criterion.getJSONArray("parameters").getString(1))+");\n");
             }
             if (generator.panelLayout() && "Raycaster3D::RaycastFromCameraCenter".equals(operation)) {
                 restorePicks.append("        this.selection.remove("+literal(criterion.getJSONArray("parameters").getString(1))+");\n");
+            }
+            if ("Collision3D::AreWithinDistance".equals(operation)) {
+                restorePicks.append("        this.events.all("+literal(criterion.getJSONArray("parameters").getString(2))+");\n");
             }
             if ("Physics3D::Collision".equals(operation)) {
                 for (final int index : new int[]{0,2}) {
@@ -620,7 +726,8 @@ final class GDScene3DFrameCode {
         String tests=pair ? "this.overlapPair(actor"+suffix+",partner"+suffix+")" : conditions(criteria," && ");
         for (int c=0;c<criteria.length();c++) {
             if (criteria.getJSONObject(c).getJSONObject("type").getString("value").endsWith("::Once")) {
-                tests="this.once("+code.length()+","+(tests.isEmpty()?"true":tests)+")";
+                final String node=generator.dynamicLayouts && objectState ? "("+code.length()+"*31+actor"+suffix+".hashCode())" : String.valueOf(code.length());
+                tests="this.once("+node+","+(tests.isEmpty()?"true":tests)+")";
             }
         }
         if (!tests.isEmpty()) { code.append("        if (").append(tests).append(") {\n"); }
@@ -678,13 +785,97 @@ final class GDScene3DFrameCode {
             final String name=op.getJSONObject("type").getString("value");
             final JSONArray p=op.getJSONArray("parameters");
             final String owner=reference(p.getString(0));
+            final String prompt="this.prompts.get("+literal(p.getString(0))+")";
             final String statement;
-            if (generator.heightMap(p.getString(0)) && ("SetX".equals(name) || "SetY".equals(name))) {
+            if (generator.tweenLayout && name.startsWith("Tween::") && (name.contains("::AddObject") || name.contains("::AddTextObject"))) {
+                statement=tween(name,p);
+            } else if (generator.tweenText(p.getString(0)) && "TextContainerCapability::TextContainerBehavior::SetValue".equals(name)) {
+                statement="this.tweens.text("+literal(p.getString(0))+","+textExpression(p.getString(3))+")";
+            } else if (generator.heightMap(p.getString(0)) && ("SetX".equals(name) || "SetY".equals(name))) {
                 statement="this.fields.move("+literal(p.getString(0))+","+name.equals("SetX")+","+literal(p.getString(1))+","+expression(p.getString(2))+")";
             } else if (generator.heightMap(p.getString(0)) && "ResizableCapability::ResizableBehavior::SetSize".equals(name)) {
                 statement="this.fields.size("+literal(p.getString(0))+","+expression(p.getString(2))+","+expression(p.getString(3))+")";
             } else {
             switch (name) {
+                case "Player::PlayerBehavior::SetInitialBombCapacity":
+                case "Player::PlayerBehavior::SetInitialBombRange":
+                    statement="this.bombs.configure("+literal(p.getString(0))+","+name.endsWith("Capacity")+",(int)("+expression(p.getString(3))+"))"; break;
+                case "Player::PlayerBehavior::PutBomb":
+                    statement="this.bombs.place("+owner+","+literal(p.getString(2))+")"; break;
+                case "Player::PlayerBehavior::AllowToWalkOnBomb":
+                    statement="this.bombs.allow("+owner+","+reference(p.getString(2))+")"; break;
+                case "Player::PlayerBehavior::SeparateFromBomb":
+                    statement="this.bombs.separate("+literal(p.getString(0))+")"; break;
+                case "Bomb::BombBehavior::Explode":
+                    statement="this.bombs.explode("+literal(p.getString(0))+","+literal(p.getString(2))+","+literal(p.getString(4))+","+literal(p.getString(5))+")"; break;
+                case "Bomb::ExplodeByChainReaction":
+                    statement="this.bombs.chain("+literal(p.getString(1))+","+literal(p.getString(3))+","+literal(p.getString(5))+","+literal(p.getString(6))+")"; break;
+                case "Player::PlayerBehavior::SetIsDead":
+                    statement="this.bombs.dead("+owner+","+!"no".equals(p.getString(2))+")"; break;
+                case "Player::PlayerAnimator::PlayDeathAnimationFromExplosion":
+                    statement="this.bombs.hide("+owner+","+reference(p.getString(4))+")"; break;
+                case "Player::PlayerAnimator::PlayRespawnAnimation":
+                    statement=owner+".visible=true"; break;
+                case "Player::PlayerAnimator::UpdatePosition":
+                    statement="this.bombs.follow("+owner+","+reference(p.getString(2))+")"; break;
+                case "Respawn::Respawn::Respawn":
+                    statement="this.bombs.respawn("+owner+")"; break;
+                case "Player::PlayerBehavior::PickUpBonus":
+                    statement="this.bombs.collect("+owner+","+reference(p.getString(2))+")"; break;
+                case "Player::PlayerBehavior::GiveBackBonuses":
+                    statement="this.bombs.resetPowers("+owner+","+literal(p.getString(2))+")"; break;
+                case "Player::CreateBonus":
+                    statement="this.bombs.bonus("+literal(p.getString(1))+","+expression(p.getString(2))+","+expression(p.getString(3))+",(int)("+expression(p.getString(4))+"))"; break;
+                case "Sticker::Sticker::Stick":
+                    if (generator.isEmitter(p.getString(0))) { statement="this.bombs.bindBurst("+literal(p.getString(0))+","+reference(p.getString(2))+")"; }
+                    else { statement="this.bombs.attach("+owner+","+reference(p.getString(2))+")"; }
+                    break;
+                case "SetObjectVariableAsBoolean":
+                    statement="this.tweens.flag("+literal(p.getString(0))+","+literal(p.getString(1))+","+Boolean.parseBoolean(p.getString(2))+")"; break;
+                case "PushScene":
+                    final String layoutName=p.getString(1);
+                    statement="this.pushScene("+generator.layoutIndex(layoutName.substring(1,layoutName.length()-1))+")"; break;
+                case "PopScene": statement="this.popScene()"; break;
+                case "Background::CreateObjectOnCylinder":
+                    statement="this.platformMotion.cylinder("+literal(p.getString(1))+",(int)("+expression(p.getString(4))+"),"
+                        +expression(p.getString(5))+","+expression(p.getString(6))+","+expression(p.getString(7))+","
+                        +expression(p.getString(8))+","+expression(p.getString(9))+","+expression(p.getString(10))+")"; break;
+                case "Collectible::Collectible::Explode":
+                    statement="this.platformMotion.explode("+literal(p.getString(0))+","+literal(p.getString(2))+")"; break;
+                case "SteamPipe::PushCharacterUpward":
+                    statement="this.controller("+reference(p.getString(1))+").steam("+literal(p.getString(5))+",seconds)"; break;
+                case "Crab::Flatten":
+                    statement="this.platformMotion.flatten("+reference(p.getString(1))+")"; break;
+                case "Player::PushBack":
+                    statement="this.controller("+reference(p.getString(1))+").pushBack("+reference(p.getString(3))+","+expression(p.getString(4))+","+expression(p.getString(5))+")"; break;
+                case "ThirdPersonCamera::ThirdPersonCamera::MoveCameraCloser":
+                    statement="this.platformMotion.avoidOcclusion("+owner+")"; break;
+                case "BuiltinExternalLayouts::CreateObjectsFromExternalLayout":
+                    if (generator.dynamicLayouts) {
+                        statement="this.placements.insert("+textExpression(p.getString(1))+","+expression(p.getString(2))+","+expression(p.getString(3))+")";
+                        break;
+                    }
+                    if (!event.getJSONArray("conditions").toString().contains("SystemInfo::HasTouchScreen")) { throw new IllegalArgumentException(name); }
+                    // The SWT renderer has no touchscreen and this branch cannot run.
+                    continue;
+                case "PanelSpriteButton::PanelSpriteButton::SetLabelText":
+                    statement="this.labels.get("+literal(p.getString(0))+").update("+textExpression(p.getString(1))+")"; break;
+                case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl":
+                    statement="this.stick("+literal(p.getString(0))+").enabled="+("yes".equals(p.getString(1))); break;
+                case "InteractPrompt::WorldAnchor::ClearAnchor":
+                    statement=prompt+".clear()"; break;
+                case "InteractPrompt::WorldAnchor::ShowAt3DPosition":
+                    statement=prompt+".anchor("+expression(p.getString(2))+","+expression(p.getString(3))+","+expression(p.getString(4))+","+textExpression(p.getString(6))+",seconds)"; break;
+                case "InteractPrompt::InteractPrompt::ShowPrompt":
+                    statement=prompt+".show("+textExpression(p.getString(1))+",false,seconds)"; break;
+                case "InteractPrompt::InteractPrompt::SetKey":
+                    statement=prompt+".key="+textExpression(p.getString(1))+"; "+prompt+".keyLabel="+textExpression(p.getString(2)); break;
+                case "InteractPrompt::InteractPrompt::SetGamepadButton":
+                    statement=prompt+".gamepad="+textExpression(p.getString(1))+"; "+prompt+".gamepadLabel="+textExpression(p.getString(2)); break;
+                case "InteractPrompt::InteractPrompt::SetHoldDuration":
+                    statement=prompt+".duration="+expression(p.getString(1)); break;
+                case "InteractPrompt::InteractPrompt::SetDisabled":
+                    statement=prompt+".disabled="+("yes".equals(p.getString(1)))+"; "+prompt+".disabledReason="+textExpression(p.getString(2)); break;
                 case "Scene3D::Base3DBehavior::SetDepth":
                     if (!generator.heightMap(p.getString(0)) || !"=".equals(p.getString(2))) { throw new IllegalArgumentException(op.toString()); }
                     statement="this.fields.depth("+literal(p.getString(0))+","+expression(p.getString(3))+")"; break;
@@ -696,7 +887,9 @@ final class GDScene3DFrameCode {
                 case "ObjectVariableRemoveAt":
                     statement="this.records.remove("+owner+","+literal(p.getString(1))+",(int)("+expression(p.getString(2))+"))"; break;
                 case "LinkedObjects::LinkObjects":
-                    statement="this.widgets.link("+reference(p.getString(1))+","+reference(p.getString(2))+")"; break;
+                    final String link="this.widgets.link("+reference(p.getString(1))+","+reference(p.getString(2))+")";
+                    statement=generator.dynamicLayouts ? "if (this.count("+literal(p.getString(1))+")>0 && this.count("+literal(p.getString(2))+")>0) { "+link+"; }" : link;
+                    break;
                 case "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetValue":
                     statement="this.widgets.set("+owner+","+expression(p.getString(2))+")"; break;
                 case "Tween::TweenBehavior::AddObjectVariableTween3":
@@ -768,7 +961,12 @@ final class GDScene3DFrameCode {
                 case "Physics3D::PhysicsCar3D::SimulateAcceleratorStick":
                     statement=owner+".carControllers.get(0).simulate("+name.endsWith("AcceleratorStick")+","+expression(p.getString(2))+")";
                     break;
-                case "PickAllInstances": statement="this.events.all("+literal(p.getString(1))+")"; break;
+                case "PickAllInstances":
+                    final String allName=literal(p.getString(1));
+                    final String keep="prior"+suffix+"_"+i;
+                    code.append("        final Piece "+keep+"=this.selection.get("+allName+");\n");
+                    restorePicks.append("        if ("+keep+"!=null) { this.selection.put("+allName+","+keep+"); }\n");
+                    statement="this.events.all("+allName+")"; break;
                 case "CameraShake::SetLayerZoomAmplitude":
                     statement="this.setZoomShake("+(p.optString(2).isEmpty()?literal(""):expression(p.getString(2)))+","+expression(p.getString(1))+")";
                     break;
@@ -1009,6 +1207,7 @@ final class GDScene3DFrameCode {
                     if (!"=".equals(p.getString(2))) { throw new IllegalArgumentException(name); }
                     statement="this.setCenterZ("+literal(p.getString(0))+","+expression(p.getString(3))+")";
                     break;
+                case "MettreXY":
                 case "SetXY":
                     if (!"=".equals(p.getString(1)) || !"=".equals(p.getString(3))) { throw new IllegalArgumentException(name); }
                     final String identifier=literal(p.getString(0));
@@ -1070,6 +1269,9 @@ final class GDScene3DFrameCode {
                     statement=owner+".variables.put("+field+",(double)("+old+"("+expression(p.getString(3))+")))";
                     break;
                 case "Scene3D::Base3DBehavior::SetZ":
+                    if ("+".equals(p.getString(2)) || "-".equals(p.getString(2))) {
+                        statement=owner+".z"+p.getString(2)+"="+expression(p.getString(3)); break;
+                    }
                     if (!"=".equals(p.getString(2))) { throw new IllegalArgumentException(name); }
                     statement="this.setZ("+literal(p.getString(0))+","+expression(p.getString(3))+")";
                     break;
@@ -1086,8 +1288,11 @@ final class GDScene3DFrameCode {
                 case "ThirdPersonCamera::ThirdPersonCamera::JumpToTargetedRotation":
                     statement="this.snapRotation("+owner+")"; break;
                 case "ThirdPersonCamera::ThirdPersonCamera::SetTargetedRotationAngle":
-                    if (!"=".equals(p.getString(2))) { throw new IllegalArgumentException(name); }
-                    statement="this.targetAngle("+expression(p.getString(3))+")"; break;
+                    if ("=".equals(p.getString(2))) { statement="this.targetAngle("+expression(p.getString(3))+")"; }
+                    else if ("+".equals(p.getString(2)) || "-".equals(p.getString(2))) {
+                        statement="this.targetAngle(this.targetAngle"+p.getString(2)+"("+expression(p.getString(3))+"))";
+                    } else { throw new IllegalArgumentException(name); }
+                    break;
                 case "ThirdPersonCamera::ThirdPersonCamera::SetDistance":
                     if (!"=".equals(p.getString(2))) { throw new IllegalArgumentException(name); }
                     statement="if (this.count("+literal(p.getString(0))+")>0) { "+owner+".distance="+expression(p.getString(3))+"; }";

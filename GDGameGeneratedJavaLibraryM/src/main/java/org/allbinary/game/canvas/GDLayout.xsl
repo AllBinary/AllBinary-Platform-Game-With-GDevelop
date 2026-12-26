@@ -176,6 +176,9 @@ Created By: Travis Berthelot
                         private final GDNodes gdNodes = GDNodeUtil.getInstance().getOrCreateInstance(<xsl:value-of select="$layoutIndex" />);
 
                         private final GDUtil gdUtil = GDUtil.getInstance();
+                        <xsl:for-each select="objects[gdSlopeEdges]">
+                        private final GDHedgehogMotion.Profile <xsl:value-of select="name"/>Ground = new GDHedgehogMotion.Profile("<xsl:value-of select="gdSlopeEdges"/>");
+                        </xsl:for-each>
                         <xsl:for-each select="objects[platformRectangles and behaviors/type = 'PlatformBehavior::PlatformBehavior']">
                         private final int[] <xsl:value-of select="name"/>SurfaceBounds = new int[] {
                             <xsl:for-each select="platformRectangles">
@@ -451,6 +454,12 @@ Created By: Travis Berthelot
                         </xsl:if>
                         <xsl:call-template name="physicsBindings"/>
                         this.globals.instructions.update(this.globals);
+                        <xsl:for-each select="gdNavigation">
+                        this.globals.instructions.navigation.setNavigation("<xsl:value-of select="cells"/>",
+                            <xsl:value-of select="left"/>,<xsl:value-of select="top"/>,<xsl:value-of select="columns"/>,<xsl:value-of select="rows"/>,
+                            <xsl:value-of select="width"/>,<xsl:value-of select="height"/>,
+                            "|<xsl:for-each select="../objects[behaviors/type='NavMeshPathfinding::NavMeshObstacleBehavior']"><xsl:value-of select="name"/>|</xsl:for-each>");
+                        </xsl:for-each>
                     <xsl:if test="objects/behaviors[type='FPS::FPSDisplayer'] or .//parameters[contains(.,'FPS::FPS(') or contains(.,'FPS::PreciseFPS(')]">
                         this.globals.instructions.recordFrame(System.currentTimeMillis());
                         <xsl:for-each select="objects[type='TextObject::Text']/behaviors[type='FPS::FPSDisplayer']">
@@ -459,7 +468,7 @@ Created By: Travis Berthelot
                         </xsl:for-each>
                     </xsl:if>
                     // Publish motion to the event sheet before post-event cleanup.
-                    <xsl:for-each select="objects[behaviors/type='AdvancedProjectile::AdvancedProjectile' or name=../events//actions[type/value='FireBullet::FireBullet::FireTowardPosition' or type/value='FireBullet::FireBullet::Fire']/parameters[5] or name=../events//actions[type/value='AddForceTowardObject' and parameters[4]='1']/parameters[1] or name=../events//actions[type/value='AddForceTowardPosition']/parameters[1] or name=../events//actions[type/value='AddForceAL' and parameters[4]='1' and contains(parameters[3],'.Value(')]/parameters[1] or name=../events//actions[type/value='AddForceXY' and parameters[4]='1']/parameters[1]]">
+                    <xsl:for-each select="objects[behaviors/type='AdvancedProjectile::AdvancedProjectile' or name=../events//actions[type/value='FireBullet::FireBullet::FireTowardPosition' or type/value='FireBullet::FireBullet::Fire']/parameters[5] or name=../events//actions[type/value='AddForceTowardObject' and parameters[4]='1']/parameters[1] or name=../events//actions[type/value='AddForceTowardPosition']/parameters[1] or name=../events//actions[type/value='AddForceAL' and parameters[4]='1' and (contains(parameters[3],'.Value(') or ancestor::events[conditions/type/value='RepeatEveryXSeconds::Repeat']/actions[type/value='Create']/parameters[2]=parameters[1])]/parameters[1] or name=../events//actions[type/value='AddForceXY' and parameters[4]='1']/parameters[1]]">
                         this.globals.instructions.eventForces.step(this.globals.<xsl:value-of select="name"/>GDGameLayerList, this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
                     </xsl:for-each>
                         <xsl:for-each select="objects/behaviors">
@@ -738,9 +747,19 @@ Created By: Travis Berthelot
                                    "<xsl:choose><xsl:when test="stringParameters/color"><xsl:value-of select="stringParameters/color"/></xsl:when><xsl:otherwise>255;255;255</xsl:otherwise></xsl:choose>");
                                </xsl:for-each>
                                </xsl:if>
+                               <xsl:if test="behaviors[type='BoidsMovement::BoidsMovement'] and ../events//actions[type/value='BoidsMovement::BoidsMovement::MoveToObject']">
+                                   if (index==0) {
+                                       this.globals.instructions.flock.step(this.globals.<xsl:value-of select="name"/>GDGameLayerList,
+                                           this.globals.instructions.frameIndex(),layerDelta,<xsl:value-of select="not(behaviors[type='BoidsMovement::BoidsMovement']/ShouldRotate='false')"/>);
+                                   }
+                                   <xsl:if test="count(animations/directions/sprites)=1">
+                                       gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
+                                   </xsl:if>
+                               </xsl:if>
                                <xsl:variable name="curvePath" select="behaviors[type='CurvedMovement::SpeedPathMovement'] and ../events//actions[type/value='CurvedMovement::SpeedPathMovement::SetPath']"/>
                                <xsl:variable name="tilePush" select="../objects[bakedTileMap='true'] and ../events//whileConditions[type/value='CollisionNP' and parameters[2]=ancestor::layouts[1]/objectsGroups/name]"/>
-                               <xsl:if test="$curvePath or $tilePush">
+                               <xsl:if test="$curvePath or $tilePush or ../events//actions[type/value='SnapToGrid::SnapObjectToVirtualGrid'] or
+                                             (../events//conditions[type/value='RepeatEveryXSeconds::Repeat'] and animations/directions/sprites/originPoint[x!=0 or y!=0])">
                                    <xsl:if test="$curvePath">this.globals.instructions.curves.step(gameLayer,layerDelta);</xsl:if>
                                    <xsl:if test="type='Sprite' and (count(animations)&gt;1 or ($tilePush and animations)) and not(animations[count(directions/sprites)!=1])">
                                        switch (gameLayer.gdObject.animation) {
@@ -774,6 +793,9 @@ Created By: Travis Berthelot
                                            <xsl:value-of select="scale"/>,<xsl:value-of select="wrap"/>,<xsl:value-of select="tint"/>,"<xsl:value-of select="initial"/>");
                                    </xsl:for-each>
                                    <xsl:variable name="tintTargets" select="../events//actions[type/value='ChangeColor']/parameters[1] | /game/externalEvents[associatedLayout=current()/../name]//actions[type/value='ChangeColor']/parameters[1]"/>
+                                   <xsl:if test="type='Sprite' and (count(animations/directions/sprites)=1 and name=../events//actions[type/value='SetAngle' and parameters[contains(.,'DeviceSensors::')]]/parameters[1])">
+                                       gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
+                                   </xsl:if>
                                    <xsl:variable name="orbitSurfaces" select="../events//actions[type/value='PutAroundObject']/parameters[1]"/>
                                    <xsl:variable name="orbitBounces" select="../events//actions[type/value='Bounce::Bounce::BounceOff' and parameters[3]=$orbitSurfaces]"/>
                                    <xsl:if test="name=$orbitBounces/parameters[3] and name=../events//actions[type/value='SetAngle']/parameters[1]">
@@ -801,8 +823,14 @@ Created By: Travis Berthelot
                                    gameLayer.viewOriginY = <xsl:value-of select="round($origin/y - $ownerOrigin/y)"/>;
                                        </xsl:if>
                                    </xsl:if>
-                                   <xsl:if test="type='Sprite' and animations and not(animations[count(directions/sprites)!=1]) and (../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera'] or
+                                   <xsl:if test="type='Sprite' and animations and not(animations[count(directions/sprites)!=1]) and ((../gdNavigation and count(animations)>1) or ../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera'] or
                                            name=../events//actions[type/value='RoomBasedCameraMovement::MoveCameraToActiveRoom']/parameters[3] or
+                                           gdDialog or
+                                           (barMaximum and name=../events//actions[type/value='PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetValue']/parameters[1]) or
+                                           (../events//actions[type/value='Tween::TweenBehavior::AddObjectVariableTween3'] and
+                                             (behaviors[type='DraggableBehavior::Draggable'] or name=../instances[numberProperties[name='animation']]/name or name=../events//actions[type/value='Tween::TweenBehavior::AddObjectVariableTween3']/parameters[1])) or
+                                           (behaviors[type='DraggableBehavior::Draggable'] and name=../events//conditions[type/value='DraggableBehavior::Dropped']/parameters[1] and name=../events//actions[type/value='AnimatableCapability::AnimatableBehavior::SetName']/parameters[1]) or
+                                           (variables[type='array'] and name=../events//actions[type/value='ArrayTools::ObjectShuffle']/parameters[2]) or
                                        (count(animations)>1 and not(behaviors) and name=../events//actions[type/value='Create']/parameters[2] and name=../events//actions[type/value='SetAnimationName']/parameters[1]) or
                                            (count(animations)>1 and not(gdBitmap) and name=../events//actions[type/value='Opacity']/parameters[1]))">
                                    switch (gameLayer.gdObject.animation) {
@@ -844,7 +872,7 @@ Created By: Travis Berthelot
                                        </xsl:if>
                                    gameLayer.pathFrame(gameLayer.worldImage,<xsl:value-of select="sum(animations/directions/sprites/originPoint/x)"/>,<xsl:value-of select="sum(animations/directions/sprites/originPoint/y)"/>);
                                    </xsl:if>
-                                   <xsl:if test="gdWorldMap='true'">
+                                   <xsl:if test="gdWorldMap='true' or (type='Sprite' and count(animations/directions/sprites)=1 and ../events//actions[type/value='RenderToSprite::RenderScene'] and (behaviors[type='BehaviorRemapper::RemapForPlatformer'] or name=../events//actions[type/value='RenderToSprite::RenderScene']/parameters[2]))">
                                    gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
                                    gameLayer.viewOriginX = this.globals.instructions.cameraLeft(gameLayer.gdObject.gdLayerName);
                                    gameLayer.viewOriginY = this.globals.instructions.cameraTop(gameLayer.gdObject.gdLayerName);
@@ -882,7 +910,10 @@ Created By: Travis Berthelot
                                        </xsl:for-each>
                                    }
                                    </xsl:if>
-                                   <xsl:for-each select="behaviors[type='TopDownMovementBehavior::TopDownMovementBehavior' and (not(viewpoint) or viewpoint='TopDown')]">
+                                   <xsl:for-each select="behaviors[type='TopDownMovementBehavior::TopDownMovementBehavior' and (not(viewpoint) or viewpoint='TopDown' or viewpoint='PixelIsometry')]">
+                                   <xsl:if test="viewpoint='PixelIsometry'">
+                                   this.globals.instructions.topDown.usePixelIsometry(gameLayer);
+                                   </xsl:if>
                                    if (this.globals.instructions.topDown.active(gameLayer,this.globals.instructions,"<xsl:value-of select="name"/>")) {
                                    this.globals.instructions.topDown.step(gameLayer,this.globals.instructions,layerDelta,
                                            <xsl:value-of select="not(ignoreDefaultControls='true')"/>,<xsl:value-of select="not(allowDiagonals='false')"/>,
@@ -905,6 +936,14 @@ Created By: Travis Berthelot
                                        gameLayer.pathFrame(this.globals.instructions.worldImage("<xsl:value-of select="$tile/image"/>"),<xsl:value-of select="sum($tile/originPoint/x)"/>,<xsl:value-of select="sum($tile/originPoint/y)"/>);
                                    </xsl:if>
                                    </xsl:if>
+                                   <xsl:for-each select="behaviors[type='NavMeshPathfinding::NavMeshCharacterBehavior' and ../../gdNavigation]">
+                                   <xsl:variable name="animator" select="../behaviors[type='NavMeshCharacterAnimator::NavMeshCharacterAnimator' and NavMeshCharacter=current()/name]"/>
+                                   this.globals.instructions.navigation.stepNavigation(gameLayer,this.globals.instructions,
+                                       "<xsl:value-of select="name"/>",layerDelta,<xsl:value-of select="sum(maxSpeed)"/>,<xsl:value-of select="sum(acceleration)"/>,
+                                       <xsl:value-of select="rotateObject='true'"/>,<xsl:value-of select="sum(angularMaxSpeed)"/>,<xsl:value-of select="sum(angleOffset)"/>,
+                                       "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$animator/AnimationName"/></xsl:call-template>",
+                                       <xsl:value-of select="sum($animator/DirectionCount)"/>,<xsl:value-of select="sum($animator/AngleOffset)"/>);
+                                   </xsl:for-each>
                                    <xsl:for-each select="behaviors[type='PathfindingBehavior::PathfindingBehavior']">
                                    this.globals.instructions.paths.step(gameLayer,layerDelta,
                                        <xsl:choose><xsl:when test="cellWidth"><xsl:value-of select="cellWidth"/></xsl:when><xsl:otherwise>20</xsl:otherwise></xsl:choose>,
@@ -919,10 +958,25 @@ Created By: Travis Berthelot
                                        <xsl:choose><xsl:when test="gridOffsetX"><xsl:value-of select="gridOffsetX"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
                                        <xsl:choose><xsl:when test="gridOffsetY"><xsl:value-of select="gridOffsetY"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>);
                                    </xsl:for-each>
+                                   <xsl:for-each select="behaviors[type='HedgehogPlatformer::HedgehogCharacter' and CollisionLayer=../../objects[gdSlopeEdges]/gdSlopeLayer]">
+                                   <xsl:variable name="ground" select="../../objects[gdSlopeLayer=current()/CollisionLayer][1]/name"/>
+                                   this.globals.instructions.hedgehog.step(gameLayer,this.globals.instructions,this.<xsl:value-of select="$ground"/>Ground,
+                                       layerDelta,"<xsl:value-of select="name"/>",<xsl:value-of select="IsDefaultControlsEnabled='true'"/>,
+                                       <xsl:value-of select="sum(Gravity)"/>,<xsl:value-of select="sum(JumpSpeed)"/>,<xsl:value-of select="sum(MaxSpeed)"/>,
+                                       <xsl:value-of select="sum(MaxFallingSpeed)"/>,<xsl:value-of select="sum(GroundAcceleration)"/>,<xsl:value-of select="sum(AirAcceleration)"/>,
+                                       <xsl:value-of select="sum(Friction)"/>,<xsl:value-of select="sum(Deceleration)"/>,<xsl:value-of select="sum(JumpHeightReducer)"/>,
+                                       gameLayer.gdObject.height - <xsl:value-of select="sum(../animations[1]/directions[1]/sprites[1]/originPoint/y)"/>,
+                                       gameLayer.gdObject.width * 0.5);
+                                   </xsl:for-each>
                                    <xsl:for-each select="behaviors[type = 'PlatformBehavior::PlatformerObjectBehavior']">
-                                   <xsl:if test="not(ignoreDefaultControls='true')">
+                                   <xsl:choose>
+                                       <xsl:when test="../behaviors[type='BehaviorRemapper::RemapForPlatformer']">
+                                   this.globals.instructions.platforms.remappedControls(gameLayer, this.globals.instructions,<xsl:value-of select="not(ignoreDefaultControls='true')"/>);
+                                       </xsl:when>
+                                       <xsl:when test="not(ignoreDefaultControls='true')">
                                    this.globals.instructions.platforms.defaultControls(gameLayer, this.globals.instructions);
-                                   </xsl:if>
+                                       </xsl:when>
+                                   </xsl:choose>
                                    <xsl:if test="number(jumpSustainTime) &gt; 0">
                                    this.globals.instructions.platforms.setJumpSustain(gameLayer,<xsl:value-of select="number(jumpSustainTime)"/>);
                                    </xsl:if>

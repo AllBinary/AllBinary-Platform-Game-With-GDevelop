@@ -1,0 +1,80 @@
+package org.allbinary.game.scene3d;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.allbinary.game.scene3d.GDJoglScene.Button;
+import org.allbinary.game.scene3d.GDJoglScene.Piece;
+
+/** External placements and per-instance variables on sprite controls. */
+final class GDScenePlacements {
+    private final GDJoglScene scene;
+    private final HashMap<String,ArrayList<Piece>> layouts=new HashMap<>();
+    private final HashMap<Button,Piece> buttons=new HashMap<>();
+    private final HashSet<String> globals=new HashSet<>();
+
+    GDScenePlacements(final GDJoglScene scene) { this.scene=scene; }
+    void declare(final String name) { this.globals.add(name); }
+
+    void transfer(final GDJoglScene next) {
+        for (final String key : this.globals) {
+            if (this.scene.numbers.containsKey(key)) { next.numbers.put(key,this.scene.numbers.get(key)); }
+            if (this.scene.strings.containsKey(key)) { next.strings.put(key,this.scene.strings.get(key)); }
+        }
+    }
+
+    void reserve(final String name) {
+        final Piece p=this.scene.pieces.remove(this.scene.pieces.size()-1);
+        this.layouts.computeIfAbsent(name,k -> new ArrayList<>()).add(p);
+    }
+
+    void insert(final String layout,final double x,final double y) {
+        if (!this.layouts.containsKey(layout)) { throw new IllegalArgumentException("Missing external layout "+layout); }
+        final ArrayList<Piece> list=this.layouts.get(layout);
+        if (list.isEmpty()) { throw new IllegalArgumentException("Already inserted "+layout); }
+        for (final Piece p : list) {
+            p.x+=x;
+            p.y+=y;
+            this.scene.add(p);
+        }
+        list.clear();
+    }
+
+    void bind(final Button button) {
+        this.scene.overlayProxy(button.name,button.x,button.y,button.width,button.height);
+        this.buttons.put(button,this.scene.last());
+    }
+    private int clickedIndex=-1;
+    void choose(final Button button) {
+        if (this.buttons.containsKey(button)) { this.clickedIndex=this.scene.buttons.indexOf(button); }
+    }
+    void begin() {
+        if (this.clickedIndex<0) { return; }
+        final Button button=this.scene.buttons.get(this.clickedIndex);
+        this.clickedIndex=-1;
+        final Piece target=this.buttons.get(button);
+        this.scene.selection.put(target.name,target);
+        for (final String group : this.scene.members.keySet()) {
+            if (this.scene.belongs(target.name,group)) { this.scene.selection.put(group,target); }
+        }
+    }
+    void release() {
+        if (!this.buttons.isEmpty()) { this.scene.selection.values().removeIf(this.buttons::containsValue); }
+    }
+    boolean visible(final String name, final boolean show) {
+        boolean found=false;
+        for (final Button button : this.buttons.keySet()) {
+            if (!this.scene.belongs(button.name,name)) { continue; }
+            if (!this.scene.selection.containsKey(name) || this.scene.selection.get(name)==this.buttons.get(button)) {
+                button.visible=show;
+                found=true;
+            }
+        }
+        return found;
+    }
+    void removeAbsent() {
+        if (!this.buttons.isEmpty()) {
+            this.scene.buttons.removeIf(b -> this.buttons.containsKey(b) && !this.scene.pieces.contains(this.buttons.get(b)));
+        }
+    }
+}

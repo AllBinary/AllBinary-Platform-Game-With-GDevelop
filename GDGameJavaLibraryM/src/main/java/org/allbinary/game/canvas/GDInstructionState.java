@@ -49,6 +49,10 @@ public final class GDInstructionState {
     }
 
     final HashMap<String, Double> cameraAngles = new HashMap<>();
+
+    public void copyCameraAngle(final String source, final String destination) {
+        this.cameraAngles.put(destination,this.cameraAngles.getOrDefault(source,0.0));
+    }
     final HashMap<String, Integer> cameraX = new HashMap<>();
     final HashMap<String, Integer> cameraY = new HashMap<>();
 
@@ -487,6 +491,32 @@ public final class GDInstructionState {
                 && y>=bounds[start+1]*height && y<(bounds[start+1]+bounds[start+3])*height;
     }
 
+    public final GDSettingsDialog.Values dialogs = new GDSettingsDialog.Values();
+
+    int dialogCoordinate(final GDGameLayer layer, final boolean horizontal) {
+        if (this.clickEnds.isEmpty()) { return -1; }
+        final int index = this.clickEnds.size()-1;
+        final GPoint start = this.clickStarts.get(index);
+        if (start.getX()<layer.getXP() || start.getX()>=layer.getX2() || start.getY()<layer.getYP() || start.getY()>=layer.getY2()) { return -1; }
+        final GPoint end = this.clickEnds.get(index);
+        return horizontal ? end.getX()-layer.getXP() : end.getY()-layer.getYP();
+    }
+
+    final HashMap<String,String> titleClicks = new HashMap<>();
+
+    int titleHit(final GDGameLayer layer, final int[] bounds) {
+        if (!this.layerVisible(layer.gdObject.gdLayerName)) { return -1; }
+        for (int i=0; i<this.clickEnds.size(); i++) {
+            for (int start=2; start+3<bounds.length; start+=4) {
+                if (GDInstructionState.insideChoice(layer,this.clickStarts.get(i),bounds,start)
+                        && GDInstructionState.insideChoice(layer,this.clickEnds.get(i),bounds,start)) {
+                    return (start-2)/4;
+                }
+            }
+        }
+        return -1;
+    }
+
     boolean choiceClicked(final GDGameLayer layer, final int[] bounds) {
         if (!this.layerVisible(layer.gdObject.gdLayerName)) { return false; }
         for (int i=0; i<this.clickEnds.size(); i++) {
@@ -850,6 +880,55 @@ public final class GDInstructionState {
     int pointerDeltaX;
     int pointerDeltaY;
     public double timeScale = 1;
+    private volatile boolean orientationListening;
+    private volatile boolean orientationAvailable;
+    private volatile boolean orientationFromDevice;
+    private volatile double alpha;
+    private volatile double beta;
+    private volatile double gamma;
+
+    public void listenForOrientation(final boolean enabled) {
+        this.orientationListening = enabled;
+        if (!enabled) {
+            this.orientationAvailable = false;
+            this.orientationFromDevice = false;
+            this.alpha = 0;
+            this.beta = 0;
+            this.gamma = 0;
+        }
+    }
+
+    public boolean orientationActive() { return this.orientationListening && this.orientationAvailable; }
+
+    // A platform listener supplies the three DeviceOrientation angles in degrees.
+    public void orientationSample(final double heading, final double pitch, final double roll) {
+        if (!this.orientationListening || !Double.isFinite(heading) || !Double.isFinite(pitch) || !Double.isFinite(roll)) { return; }
+        this.orientationFromDevice = true;
+        this.alpha = ((heading % 360) + 360) % 360;
+        this.beta = pitch;
+        this.gamma = roll;
+        this.orientationAvailable = true;
+    }
+
+    // Until the host delivers a sensor sample, allow keyboard tilt and compass input.
+    private void keyboardOrientation(final long elapsed) {
+        if (!this.orientationListening || this.orientationFromDevice) { return; }
+        final int spin = (this.held("E") ? 1 : 0) - (this.held("Q") ? 1 : 0);
+        final int roll = (this.held("Right") ? 1 : 0) - (this.held("Left") ? 1 : 0);
+        final int pitch = (this.held("Down") ? 1 : 0) - (this.held("Up") ? 1 : 0);
+        if (spin!=0 || roll!=0 || pitch!=0) { this.orientationAvailable = true; }
+        this.alpha = (this.alpha + 360 + spin * Math.min(100L,elapsed) * 0.12) % 360;
+        this.beta = 20 * pitch;
+        this.gamma = 20 * roll;
+    }
+
+    double orientationAlpha() { return this.alpha; }
+    double orientationBeta() { return this.beta; }
+    double orientationGamma() { return this.gamma; }
+
+    final GDSceneSave saves = new GDSceneSave();
+    public final GDFlock flock = new GDFlock();
+    public final GDDeviceVibration vibration = new GDDeviceVibration();
     private volatile long sceneMillis;
     private static final class ObjectTimer {
         long start;
@@ -1048,6 +1127,8 @@ public final class GDInstructionState {
         final long delta = (long) scaled;
         this.sceneRemainder = scaled - delta;
         this.sceneMillis += delta;
+        this.vibration.advance(elapsed);
+        this.keyboardOrientation(elapsed);
         return delta;
     }
 
@@ -1076,6 +1157,7 @@ public final class GDInstructionState {
     final GDRtsSelection unitSelection = new GDRtsSelection();
     final HashMap<String, Double> sliderNumbers = new HashMap<>();
     public final GDPathMotion paths = new GDPathMotion();
+    public final GDPathMotion navigation = new GDPathMotion();
     private final WeakHashMap<GDGameLayer, HashMap<String, GDFlash>> flashes = new WeakHashMap<>();
 
     GDFlash flash(final GDGameLayer layer, final String behavior, final String kind, final double period) {
@@ -1103,6 +1185,7 @@ public final class GDInstructionState {
     }
 
     public final GDPlatformMotion platforms = new GDPlatformMotion();
+    public final GDHedgehogMotion hedgehog = new GDHedgehogMotion();
     private final ArrayList<GDPhysicsWorld> worlds = new ArrayList<>(1);
 
     boolean hasPhysics() { return !this.worlds.isEmpty(); }
@@ -1271,13 +1354,16 @@ public final class GDInstructionState {
         this.unitSelection.reset();
         this.sliderNumbers.clear();
         this.paths.clear();
+        this.navigation.clear();
         this.spritePoints.clear();
         this.reflections.clear();
         this.releasedGroups.clear();
         this.stacks.clear();
+        this.dialogs.clear();
         this.flipNames.clear();
         this.flashes.clear();
         this.platforms.reset();
+        this.hedgehog.reset();
         this.worlds.clear();
         this.generation++;
         this.opened = false;
@@ -1315,6 +1401,11 @@ public final class GDInstructionState {
         this.layerDeltas.clear();
         this.layerRemainders.clear();
         this.sceneRemainder = 0;
+        this.listenForOrientation(false);
+        this.saves.clear();
+        this.flock.clear();
+        this.titleClicks.clear();
+        this.vibration.stop();
         this.sceneMillis = 0;
         this.frameTimes.clear();
         this.framesPerSecond = 0;
@@ -1402,9 +1493,12 @@ public final class GDInstructionState {
     private boolean hasKey(final HashSet<Integer> keys, final String name) {
         if ("Add".equalsIgnoreCase(name)) { return keys.contains(107) || keys.contains(43); }
         if ("Subtract".equalsIgnoreCase(name)) { return keys.contains(109) || keys.contains(45); }
-        if ("LShift".equalsIgnoreCase(name)) { return keys.contains(16); }
+        if ("LShift".equalsIgnoreCase(name) || "RShift".equalsIgnoreCase(name)) { return keys.contains(16); }
         if ("LControl".equalsIgnoreCase(name)) { return keys.contains(17); }
         if ("Back".equalsIgnoreCase(name) || "Backspace".equalsIgnoreCase(name)) { return keys.contains(8); }
+        if (name.length()==4 && name.startsWith("Num") && Character.isDigit(name.charAt(3))) {
+            return keys.contains((int)name.charAt(3));
+        }
         if ("Escape".equalsIgnoreCase(name)) { return keys.contains(27); }
         if ("Delete".equalsIgnoreCase(name)) { return keys.contains(127); }
         if ("Space".equalsIgnoreCase(name)) { return keys.contains(32); }

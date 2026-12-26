@@ -20,6 +20,13 @@ public final class GDRichText {
     public String family = "Arial";
     public String align = "left";
     public int size = 24;
+    public double fontScale = 1;
+    public double fontPixels = 24;
+    public double naturalWrap;
+    public void refreshDimensions() {
+        this.size = Math.max(1,(int)Math.round(this.fontPixels*this.fontScale));
+        this.wrap = Math.max(0,(int)Math.round(this.naturalWrap*this.fontScale));
+    }
     public int wrap;
     public int color = 0xffffff;
     public int outline;
@@ -37,6 +44,8 @@ public final class GDRichText {
         this.family = font;
         this.align = alignment;
         this.size = fontSize;
+        this.fontPixels = fontSize;
+        this.naturalWrap = width;
         this.color = color;
         this.wrap = width;
     }

@@ -61,6 +61,47 @@ public class GDPrimitiveDrawing extends Animation {
         int thickness;
         int opacity;
         boolean circle;
+        boolean rectangle;
+        int outlineAlpha;
+
+        private void paintWithOutline(final Graphics graphics,final int ax,final int ay,final int bx,final int by) {
+            final double sizeRadius=this.rectangle?0:(this.circle?this.size:this.size*0.5);
+            final int extent=(int)Math.ceil(sizeRadius)+this.thickness;
+            final int minX=Math.min(ax,bx);
+            final int minY=Math.min(ay,by);
+            final int maxX=Math.max(ax,bx);
+            final int maxY=Math.max(ay,by);
+            final int left=Math.max(graphics.getClipX(),minX-extent);
+            final int top=Math.max(graphics.getClipY(),minY-extent);
+            final int right=Math.min(graphics.getClipX()+graphics.getClipWidth(),maxX+extent+1);
+            final int bottom=Math.min(graphics.getClipY()+graphics.getClipHeight(),maxY+extent+1);
+            final int width=right-left;
+            final int height=bottom-top;
+            if (width<=0 || height<=0) { return; }
+            if (this.pixels.length<width*height) { this.pixels=new int[width*height]; }
+            final int inside=this.fill<0?0:(this.opacity<<24)|(this.fill&0xffffff);
+            final int outside=this.outline<0?0:(this.outlineAlpha<<24)|(this.outline&0xffffff);
+            final double dx=bx-ax;
+            final double dy=by-ay;
+            final double length=dx*dx+dy*dy;
+            final double edge=sizeRadius+this.thickness;
+            int index=0;
+            for (int row=top;row<bottom;row++) {
+                for (int col=left;col<right;col++) {
+                    if (this.rectangle) {
+                        final int distance=Math.max(Math.max(minX-col,col-maxX+1),Math.max(minY-row,row-maxY+1));
+                        this.pixels[index++]=distance<=0?inside:distance<=this.thickness?outside:0;
+                    } else {
+                        final double s=length==0?0:Math.min(1,Math.max(0,((col-ax)*dx+(row-ay)*dy)/length));
+                        final double x=col-ax-s*dx;
+                        final double y=row-ay-s*dy;
+                        final double square=x*x+y*y;
+                        this.pixels[index++]=square<=sizeRadius*sizeRadius?inside:square<=edge*edge?outside:0;
+                    }
+                }
+            }
+            graphics.drawRGB(this.pixels,0,width,left,top,width,height,true);
+        }
         private int[] pixels = new int[0];
 
         private void paintFill(final Graphics graphics, final int ax, final int ay, final int bx, final int by) {
@@ -112,6 +153,10 @@ public class GDPrimitiveDrawing extends Animation {
         public void paintXY(final Graphics graphics, final int x, final int y) {
             final int ax = x+this.x1;
             final int ay = y+this.y1;
+            if (this.rectangle || this.outlineAlpha<255) {
+                this.paintWithOutline(graphics,ax,ay,this.circle?ax:x+this.x2,this.circle?ay:y+this.y2);
+                return;
+            }
             if (this.opacity < 255) {
                 this.paintFill(graphics,ax,ay,this.circle ? ax : x+this.x2,this.circle ? ay : y+this.y2);
             }
@@ -168,7 +213,7 @@ public class GDPrimitiveDrawing extends Animation {
         int bottom = Integer.MIN_VALUE;
         while (end<list.size() && list.get(end) instanceof Stroke) {
             final Stroke stroke = (Stroke)list.get(end);
-            if ((stroke.opacity==255 && this.clearBetweenFrames) || stroke.thickness>0 || stroke.fill<0) { break; }
+            if (stroke.rectangle || stroke.outlineAlpha<255 || (stroke.opacity==255 && this.clearBetweenFrames) || stroke.thickness>0 || stroke.fill<0) { break; }
             final int radius = stroke.circle ? stroke.size : (stroke.size+1)/2;
             final int bx = stroke.circle ? stroke.x1 : stroke.x2;
             final int by = stroke.circle ? stroke.y1 : stroke.y2;
@@ -206,6 +251,12 @@ public class GDPrimitiveDrawing extends Animation {
     public boolean filled = true;
     public int fillOpacity = 255;
     public int outlineSize = 1;
+    public int outlineOpacity = 255;
+
+    public void rectangle(final int x,final int y,final int x2,final int y2) {
+        this.draw(false,x,y,x2,y2,1);
+        this.strokes.get(this.strokeIndex-2).rectangle=true;
+    }
 
     public void color(final boolean changeFill, final int value) {
         if (changeFill) { this.fill = value; }
@@ -218,6 +269,8 @@ public class GDPrimitiveDrawing extends Animation {
         final Stroke stroke = this.strokes.get(this.strokeIndex);
         this.strokeIndex += 2;
         stroke.circle = circle;
+        stroke.rectangle=false;
+        stroke.outlineAlpha=this.outlineOpacity;
         stroke.x1 = x;
         stroke.y1 = y;
         stroke.x2 = endX;

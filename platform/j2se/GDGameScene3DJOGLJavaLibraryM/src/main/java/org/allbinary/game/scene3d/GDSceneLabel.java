@@ -4,6 +4,7 @@ import com.jogamp.opengl.GL;
 import com.jogamp.opengl.GL2;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.FontFormatException;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
@@ -25,6 +26,17 @@ final class GDSceneLabel {
     boolean centered;
     String layer="";
 
+    private static Font openFont(final String font, final double size) throws Exception {
+        if (!font.isEmpty()) {
+            try {
+                return Font.createFont(Font.TRUETYPE_FONT,new ByteArrayInputStream(GDGlbMesh.bytes(font))).deriveFont((float)size);
+            } catch (final FontFormatException malformed) {
+                System.out.println("Using system sans serif for "+font+" ("+malformed.getMessage()+")");
+            }
+        }
+        return new Font(Font.SANS_SERIF,Font.PLAIN,(int)size);
+    }
+
     GDSceneLabel(final String name,final double x,final double y,final String font,final double size,final String color,final String value) throws Exception {
         this(name,x,y,font,size,color,value,0,false);
     }
@@ -35,7 +47,7 @@ final class GDSceneLabel {
         this.centered=centered;
         this.x=x;
         this.y=y;
-        this.font=font.isEmpty() ? new Font(Font.SANS_SERIF,Font.PLAIN,(int)size) : Font.createFont(Font.TRUETYPE_FONT,new ByteArrayInputStream(GDGlbMesh.bytes(font))).deriveFont((float)size);
+        this.font=GDSceneLabel.openFont(font,size);
         final float[] rgb=GDLighting3D.color(color);
         this.tint=new Color(rgb[0],rgb[1],rgb[2]);
         final String[] lines=value.split("\n",-1);

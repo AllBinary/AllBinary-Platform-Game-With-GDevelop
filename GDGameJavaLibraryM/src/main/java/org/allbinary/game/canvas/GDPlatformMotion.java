@@ -11,6 +11,7 @@ import org.allbinary.util.BasicArrayList;
 /** Rectangular GDevelop platforms and per-instance motion in scene coordinates. */
 public final class GDPlatformMotion {
     private static final class Body {
+        private String[] controls=new String[0];
         double vx;
         double vy;
         double remainderX;
@@ -23,6 +24,8 @@ public final class GDPlatformMotion {
         boolean canJump = true;
         boolean jump;
         boolean jumpHeld;
+        double jumpSpeed;
+        boolean customJumpSpeed;
         double sustainLeft;
         double sustainDuration;
         boolean diving;
@@ -135,6 +138,14 @@ public final class GDPlatformMotion {
 
     void allowJump(final GDGameLayer layer) { this.body(layer).canJump = true; }
 
+    double jumpSpeed(final GDGameLayer layer) { return this.body(layer).jumpSpeed; }
+
+    void jumpSpeed(final GDGameLayer layer, final double value) {
+        final Body body = this.body(layer);
+        body.jumpSpeed = Math.max(0,value);
+        body.customJumpSpeed = true;
+    }
+
     public void coyoteTime(final GDGameLayer layer, final double seconds) {
         final Body body = this.body(layer);
         if (body.initialStep) { body.canJump = false; }
@@ -147,6 +158,11 @@ public final class GDPlatformMotion {
 
     boolean jumping(final GDGameLayer layer) { return !this.onLadder(layer) && this.body(layer).vy < 0; }
     boolean hasBodies() { return !this.bodies.isEmpty(); }
+
+    // Platform movement integrates layer bounds from the upper left.
+    boolean usesLayerBounds(final GDGameLayer layer) {
+        return this.bodies.containsKey(layer) && this.body(layer).maxSpeed>0;
+    }
     double horizontalSpeed(final GDGameLayer layer) { return this.body(layer).vx; }
 
     boolean moving(final GDGameLayer layer) {
@@ -196,6 +212,25 @@ public final class GDPlatformMotion {
         this.body(layer).sustainDuration = Math.max(0,seconds);
     }
 
+    void mapControls(final GDGameLayer layer,final String up,final String left,final String down,final String right,final String jump) {
+        this.body(layer).controls=new String[]{up,left,down,right,jump};
+    }
+
+    public void remappedControls(final GDGameLayer layer,final GDInstructionState state,final boolean defaults) {
+        final Body body=this.body(layer);
+        if (body.controls.length==0) {
+            if (defaults) { this.defaultControls(layer,state); }
+            return;
+        }
+        if (body.ignoreControls || body.paused) { return; }
+        if (state.held(body.controls[0])) { this.control(layer,"Up"); }
+        if (state.held(body.controls[1])) { this.control(layer,"Left"); }
+        if (state.held(body.controls[2])) { this.control(layer,"Down"); }
+        if (state.held(body.controls[3])) { this.control(layer,"Right"); }
+        body.jumpHeld=state.held(body.controls[4]);
+        if (state.justPressed(body.controls[4])) { this.control(layer,"Jump"); }
+    }
+
     public void defaultControls(final GDGameLayer layer, final GDInstructionState state) {
         final Body body = this.body(layer);
         if (body.ignoreControls || body.paused) { return; }
@@ -226,6 +261,7 @@ public final class GDPlatformMotion {
             final double jump, final double maxSpeed, final double acceleration, final double deceleration) throws Exception {
         if (elapsed <= 0 || layer.isDestroyed()) { return; }
         final Body body = this.body(layer);
+        if (!body.customJumpSpeed) { body.jumpSpeed = jump; }
         if (body.paused) { return; }
         body.maxSpeed = maxSpeed;
         final double limit = this.maximumSpeed(layer);
@@ -245,7 +281,7 @@ public final class GDPlatformMotion {
         final boolean takingOff = (body.canJump || body.remainingMillis > 0) && body.jump;
         if (takingOff) {
             body.remainingMillis = 0;
-            body.vy = -jump;
+            body.vy = -body.jumpSpeed;
             body.sustainLeft = body.sustainDuration;
             body.canJump = false;
         }

@@ -16,6 +16,9 @@ package org.allbinary.game.layer;
 import javax.microedition.khronos.opengles.GL;
 import javax.microedition.lcdui.Graphics;
 import org.allbinary.game.canvas.GDPathMotion;
+import org.allbinary.game.canvas.GDTitleMenu;
+import org.allbinary.game.canvas.GDSettingsDialog;
+import org.allbinary.game.canvas.GDShopDialog;
 import javax.microedition.lcdui.NullGraphics;
 
 import org.allbinary.animation.Animation;
@@ -347,6 +350,7 @@ public class GDGameLayer
     }
 
     public int viewOriginX;
+    public GDRenderView renderView=GDRenderView.EMPTY;
     public GDLightMap lightMap = GDLightMap.NONE;
     public GDLevelSelector selector = GDLevelSelector.NONE;
 
@@ -370,6 +374,10 @@ public class GDGameLayer
     public double viewZoom = 1.0;
     private boolean projectWidth;
     // Keep the layer flag separate from visibility set by individual Hide / Show events.
+    public GDTitleMenu titleMenu = GDTitleMenu.EMPTY;
+    public GDSettingsDialog dialog = GDSettingsDialog.EMPTY;
+    public GDShopDialog shop = GDShopDialog.EMPTY;
+    public String floatingLabel = "";
     public volatile boolean sceneLayerVisible = true;
     public GDObject gdObject;
 
@@ -485,6 +493,7 @@ public class GDGameLayer
         this.behaviorList = behaviorList;
         
         this.gdObject = gdObject;
+        this.animationPaused = false;
         this.projectWidth = false;
 
         //final GameTickDisplayInfoSingleton gameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance();
@@ -583,6 +592,7 @@ public class GDGameLayer
         this.dimensionalBehavior.reset(this, gdObject);
         
         this.gdObject = gdObject;
+        this.animationPaused = false;
         this.projectWidth = false;
         this.mirrored = false;
         this.emitters = GDGameLayer.NO_EMITTERS;
@@ -852,6 +862,10 @@ public class GDGameLayer
     }
 
     public void restorePlacement() {
+        if (this.titleMenu!=GDTitleMenu.EMPTY) { this.titleMenu.reset(this); }
+        if (this.dialog!=GDSettingsDialog.EMPTY) { this.dialog.reset(this); }
+        if (this.shop!=GDShopDialog.EMPTY) { this.shop.reset(this); }
+        this.floatingLabel = "";
         if (this.hasPlacement) {
             this.gdObject.setX(this.placementX);
             this.gdObject.setY(this.placementY);
@@ -921,6 +935,18 @@ public class GDGameLayer
     }
 
     private int timedAnimation = -1;
+    public boolean animationPaused;
+    private int pausedFrame;
+
+    public void pauseAnimation() {
+        this.pausedFrame = this.getIndexedAnimationInterface().getFrame();
+        this.animationPaused = true;
+    }
+
+    public void changeFrame(final int frame) {
+        this.getIndexedAnimationInterface().setFrame(frame);
+        this.pausedFrame = frame;
+    }
     private long singleFrameElapsed;
     private int singleFrameDuration;
 
@@ -930,7 +956,7 @@ public class GDGameLayer
             this.singleFrameElapsed = 0;
         }
         this.singleFrameDuration = duration;
-        if (duration >= 0 && this.singleFrameElapsed < duration) {
+        if (!this.animationPaused && duration >= 0 && this.singleFrameElapsed < duration) {
             this.singleFrameElapsed += Math.round(delta * Math.abs((double)this.gdObject.timeScale));
         }
     }
@@ -941,6 +967,7 @@ public class GDGameLayer
     }
 
     public void resetAnimation() {
+        this.pausedFrame = 0;
         this.timedAnimation = -1;
         this.resetFrameTime(this.initIndexedAnimationInterfaceArrayP[this.gdObject.animation]);
         this.resetAnimationBehavior.resetAnimation(this.indexedAnimationInterfaceArrayP, this.gdObject.animation);
@@ -950,7 +977,15 @@ public class GDGameLayer
         
         this.velocityBehavior.reduce(this.velocityInterface, 30, 100);
 
-        this.dimensionalBehavior.getAnimationBehavior().animate(this.gdObject, this.initIndexedAnimationInterfaceArrayP, timeDelta);
+        if (this.animationPaused) {
+            // Lazy image loading can replace an animation after its frame was selected.
+            final IndexedAnimation current = this.getIndexedAnimationInterface();
+            if (current.getFrame() != this.pausedFrame && this.pausedFrame >= 0 && this.pausedFrame < current.getSize()) {
+                current.setFrame(this.pausedFrame);
+            }
+        } else {
+            this.dimensionalBehavior.getAnimationBehavior().animate(this.gdObject, this.initIndexedAnimationInterfaceArrayP, timeDelta);
+        }
         this.primitiveDrawing.nextFrame();
     }
 
@@ -1003,6 +1038,10 @@ public class GDGameLayer
     @Override
     public void paint(final Graphics graphics)
     {
+        this.paintView(graphics,this.viewOriginX,this.viewOriginY,false);
+    }
+
+    void paintView(final Graphics graphics,final int originX,final int originY,final boolean captured) {
         if (!this.sceneLayerVisible) { return; }
         if (this.lightMap != GDLightMap.NONE) { this.lightMap.paint(graphics); return; }
         if (this.chatBubble != GDChatBubble.NONE) { this.chatBubble.paint(graphics,this); return; }
@@ -1013,9 +1052,11 @@ public class GDGameLayer
             //int x = this.x - quarterWidth;
             //int y = this.y - quarterHeight;
             final ViewPositionBase viewPosition = this.getViewPosition();
-            final int x = viewPosition.getX()-this.viewOriginX;
-            final int y = viewPosition.getY()-this.viewOriginY;
-            
+            final int x = viewPosition.getX()-originX;
+            final int y = viewPosition.getY()-originY;
+            if (!captured && this.renderView!=GDRenderView.EMPTY
+                    && this.renderView.paint(graphics,x,y,this.gdObject.width,this.gdObject.height)) { return; }
+
             //if(animationBehaviorBase.getInstance() == this.animationBehavior) {
             //if(this.indexedAnimationInterfaceArray[this.gdObject.animation] instanceof CustomTextAnimation) {
                 //logUtil.put(new StringMaker().append(this.gdObject.name).append(viewPosition.getX()).append(commonSeps.SPACE).append(viewPosition.getY()).append(this.getWidth()).toString(), this, PAINT);
@@ -1031,7 +1072,7 @@ public class GDGameLayer
 //            }
 
             //for (int index = 0; index < SIZE; index++) {
-            final double zoom = this.viewZoom;
+            final double zoom = captured ? 1.0 : this.viewZoom;
             final GDCameraProjection projection = GDCameraProjection.getInstance();
             final float widthScale=this.projectWidth ? Math.abs(this.gdObject.scaleX) : 1.0f;
             if (widthScale==0) { return; }
@@ -1089,11 +1130,15 @@ public class GDGameLayer
                 if (this.sliderAngle!=0 || this.mirrored || zoom != 1.0) { projection.transform(graphics,1.0); }
             }
             
+            if (this.titleMenu != GDTitleMenu.EMPTY) { this.titleMenu.paint(graphics,x,y); }
+            if (this.dialog != GDSettingsDialog.EMPTY) { this.dialog.paint(graphics,x,y); }
+            if (this.shop != GDShopDialog.EMPTY) { this.shop.paint(graphics,x,y); }
+            if (!this.floatingLabel.isEmpty()) { GDShopDialog.paintNotice(graphics,x,y,this.floatingLabel); }
             if (this.selector != GDLevelSelector.NONE) { this.selector.paint(graphics,x,y); }
             if (this.minimap != GDMinimap.NONE) { this.minimap.paint(graphics,x,y); }
             //this.paintPoints(graphics);
             // A bitmap font's atlas dimensions are unrelated to the visible text.
-            if (this.bitmapText == GDBitmapText.EMPTY && this.worldImage.length==0) { this.paintDebug(graphics); }
+            if (!captured && this.bitmapText == GDBitmapText.EMPTY && this.worldImage.length==0) { this.paintDebug(graphics); }
             
             //if(this.gdObject instanceof GD1GDObjectsFactory.Icons) graphics.drawString(Integer.toString(((GD1GDObjectsFactory.Icons)this.gdObject).itemIndex), x, y, 0);
         }

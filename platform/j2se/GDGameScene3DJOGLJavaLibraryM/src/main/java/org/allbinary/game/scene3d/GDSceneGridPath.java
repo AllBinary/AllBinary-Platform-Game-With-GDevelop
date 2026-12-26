@@ -138,6 +138,7 @@ final class GDSceneGridPath {
                     && Math.abs(v*Math.cos(angle)-u*Math.sin(angle))<piece.height/2) { column.add(piece); }
         }
         for (final Piece surface : column) {
+            if (surface.navObstacleOnly) { continue; }
             final double top=surface.z+surface.depth;
             boolean open=true;
             for (final Piece box : column) {
@@ -155,14 +156,52 @@ final class GDSceneGridPath {
         return false;
     }
 
+    // GDevelop looks up the nearest point on the navigation mesh within 100
+    // scene units. Include one raster cell for boundaries rounded to the grid.
+    private static final int SEARCH_HALF_EXTENT = 100;
+
+    private Landing closestFloor(final double x, final double y, final double z) {
+        final int gx=(int)Math.floor(x/this.dx);
+        final int gy=(int)Math.floor(y/this.dy);
+        final int reachX=(int)Math.ceil(GDSceneGridPath.SEARCH_HALF_EXTENT/this.dx);
+        final int reachY=(int)Math.ceil(GDSceneGridPath.SEARCH_HALF_EXTENT/this.dy);
+        Landing closest=new Landing(gx,gy,Double.NaN);
+        double best=Double.POSITIVE_INFINITY;
+        for (int i=-reachX;i<=reachX;i++) {
+            for (int j=-reachY;j<=reachY;j++) {
+                final double deltaX=(gx+i+0.5)*this.dx-x;
+                final double deltaY=(gy+j+0.5)*this.dy-y;
+                if (Math.abs(deltaX)>GDSceneGridPath.SEARCH_HALF_EXTENT+this.dx
+                        || Math.abs(deltaY)>GDSceneGridPath.SEARCH_HALF_EXTENT+this.dy) { continue; }
+                for (final Landing floor : this.landings(gx+i,gy+j)) {
+                    final double dz=floor.z-z;
+                    if (Math.abs(dz)>GDSceneGridPath.SEARCH_HALF_EXTENT) { continue; }
+                    final double distance=deltaX*deltaX+deltaY*deltaY+dz*dz;
+                    if (distance<best) {
+                        closest=floor;
+                        best=distance;
+                    }
+                }
+            }
+        }
+        return closest;
+    }
+
     private void indoorRoute(final double x,final double y,final double z) {
         final double previousSpeed=this.speed;
         this.clear();
         this.targetX=x;
         this.targetY=y;
         this.levels.clear();
-        final int gx=(int)Math.floor(x/this.dx);
-        final int gy=(int)Math.floor(y/this.dy);
+        final Landing goal=this.closestFloor(x,y,z);
+        if (!Double.isFinite(goal.z)) { return; }
+        final int gx=goal.x;
+        final int gy=goal.y;
+        final boolean exact=gx==(int)Math.floor(x/this.dx) && gy==(int)Math.floor(y/this.dy);
+        if (!exact) {
+            this.targetX=(gx+0.5)*this.dx;
+            this.targetY=(gy+0.5)*this.dy;
+        }
         final int sx=(int)Math.floor(GDJoglScene.centerX(this.actor)/this.dx);
         final int sy=(int)Math.floor(GDJoglScene.centerY(this.actor)/this.dy);
         final PriorityQueue<Landing> open=new PriorityQueue<>();
@@ -171,8 +210,8 @@ final class GDSceneGridPath {
         }
         while (!open.isEmpty() && this.levels.size()<65536) {
             final Landing node=open.remove();
-            if (node.x==gx && node.y==gy && Math.abs(node.z-z)<this.depth) {
-                this.route.addFirst(new double[]{x,y,node.z});
+            if (node==goal) {
+                this.route.addFirst(new double[]{this.targetX,this.targetY,node.z});
                 for (Landing step=node.previous;step.previous!=step;step=step.previous) {
                     this.route.addFirst(new double[]{(step.x+0.5)*this.dx,(step.y+0.5)*this.dy,step.z});
                 }

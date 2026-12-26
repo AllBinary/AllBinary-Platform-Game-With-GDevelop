@@ -93,7 +93,7 @@ Created By: Travis Berthelot
                     //public final BasicArrayList <xsl:value-of select="$name" />GDObjectList = new BasicArrayListD();
                     </xsl:if>
                 </xsl:if>
-                <xsl:if test="$typeValue = 'ModVarSceneTxt'" >
+                <xsl:if test="$typeValue = 'ModVarSceneTxt' and not(contains(parameters[1],'.')) and not(contains(parameters[1],'['))">
                     <xsl:if test="contains($hasQualifyingParentConditions, 'found')">
                     <xsl:variable name="name" ><xsl:for-each select="parameters" ><xsl:if test="position() = 1" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
                     //ModVarSceneTxt

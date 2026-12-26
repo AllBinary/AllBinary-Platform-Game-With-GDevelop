@@ -28,14 +28,17 @@ public class GDGameWorldProwler
     public final String animal;
     //In the oasis and the canyon, not in the forest
     public final boolean dryLand;
+    //From the middle of the animal to its mouth
+    public final float reach;
     public final int firstLevel;
 
-    public GDGameWorldProwler(final WorldProwler worldProwler, final ActorRig actorRig, final String animal, final boolean dryLand, final int firstLevel)
+    public GDGameWorldProwler(final WorldProwler worldProwler, final ActorRig actorRig, final String animal, final boolean dryLand, final int firstLevel, final float reach)
     {
         this.worldProwler = worldProwler;
         this.actorRig = actorRig;
         this.animal = animal;
         this.dryLand = dryLand;
+        this.reach = reach;
         this.firstLevel = firstLevel;
     }
 }

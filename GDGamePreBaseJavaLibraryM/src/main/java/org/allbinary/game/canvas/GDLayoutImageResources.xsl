@@ -175,7 +175,14 @@ Created By: Travis Berthelot
                             <xsl:variable name="isTextInput" ><xsl:for-each select="//objects" ><xsl:if test="name = $name" ><xsl:if test="type = 'TextInput::TextInputObject'" >found</xsl:if></xsl:if></xsl:for-each></xsl:variable>
                             <xsl:variable name="isPrimitiveDrawingDrawer" ><xsl:for-each select="//objects" ><xsl:if test="name = $name" ><xsl:if test="type = 'PrimitiveDrawing::Drawer'" >found</xsl:if></xsl:if></xsl:for-each></xsl:variable>
                             <xsl:if test="not(contains(name, 'btn_') or contains($isTextObject, 'found') or contains($isTextInput, 'found') or contains($isPrimitiveDrawingDrawer, 'found'))" >
+                                <xsl:choose>
+                                    <xsl:when test="not(ancestor::layouts[1]/objects[name=$name]) and /game/objects[type='Sprite' and name=$name]">
+                                this.<xsl:value-of select="$objectGroupName"/>ImageArrayList.add(GDGlobalSpecialAnimationImageResources.getInstanceOrCreate().get<xsl:value-of select="name"/>GroupImages());
+                                    </xsl:when>
+                                    <xsl:otherwise>
                                 this.<xsl:value-of select="$objectGroupName" />ImageArrayList.add(this.<xsl:value-of select="name" />ImageArray);
+                                    </xsl:otherwise>
+                                </xsl:choose>
                             </xsl:if>
                         </xsl:for-each>
                     </xsl:for-each>

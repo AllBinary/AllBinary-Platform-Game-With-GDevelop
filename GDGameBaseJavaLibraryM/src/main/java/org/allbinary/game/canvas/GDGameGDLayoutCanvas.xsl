@@ -222,7 +222,8 @@ public class GDGame<xsl:value-of select="$layoutClassName" />Canvas extends Comb
                </xsl:for-each>
         </xsl:variable>
             
-        <xsl:if test="contains($foundSceneBackground, 'found')" >
+        <!-- Multiple choices are conditional. Their action nodes apply the selected color at run time. -->
+        <xsl:if test="normalize-space($foundSceneBackground) = 'found'" >
                <xsl:for-each select="events" >
                    <xsl:for-each select="events" >
                        <xsl:for-each select="events" >
@@ -245,7 +246,7 @@ public class GDGame<xsl:value-of select="$layoutClassName" />Canvas extends Comb
                </xsl:for-each>
         </xsl:if>
 
-        <xsl:if test="not(contains($foundSceneBackground, 'found'))" >
+        <xsl:if test="not(normalize-space($foundSceneBackground) = 'found')" >
         //Using Layout Color before any - //SceneBackground Action
         final BasicColor backgroundBasicColor = this.smallBasicColorCacheFactory.getAndOrCreate(
                                 this.basicColorUtil.getARGB(255,

@@ -42,6 +42,7 @@ import javax.microedition.lcdui.Displayable;
 import org.allbinary.canvas.RunnableCanvas;
 import org.allbinary.game.canvas.GDGameInputMappingHelpPaintable;
 import org.allbinary.game.canvas.GDGameSoftwareInfo;
+import org.allbinary.game.canvas.GDDeviceVibration;
 import org.allbinary.game.commands.GameCommandsFactory;
 import org.allbinary.game.layer.GDGameLayerManager;
 import org.allbinary.media.audio.GDGameSoundsFactory;
@@ -103,6 +104,14 @@ public class GDGameMIDlet extends
    public GDGameMIDlet(final ClientInformationFactory clientInformationFactory)
    {
        super(clientInformationFactory, LicenseLoadingTypeFactory.getIntance().OTHER, new LicensedDemoSetupFactory(), new LicenseCheckRunnableFactory());
+       <xsl:if test="//actions[starts-with(type/value,'DeviceVibration::')]">
+       GDDeviceVibration.output = new GDDeviceVibration.Output() {
+           @Override
+           public void vibrate(final int milliseconds) {
+               GDGameMIDlet.this.getDisplay().vibrate(milliseconds);
+           }
+       };
+       </xsl:if>
        <xsl:if test="properties/gdSourceResolution='true' and number(properties/windowWidth) &gt; 0 and number(properties/windowHeight) &gt; 0">
        <xsl:variable name="startupResolution" select="layouts[1]/events[not(disabled='true') and count(conditions)=1 and conditions[(type/value='SceneJustBegins' or type/value='DepartScene') and not(type/inverted='true')]]/actions[type/value='SetGameResolutionSize' and not(disabled='true')]"/>
        <xsl:variable name="initialWidth" select="floor(properties/windowWidth)"/>

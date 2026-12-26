@@ -50,7 +50,8 @@ Created By: Travis Berthelot
                     <xsl:variable name="countGuard" select="count(../conditions)=2 and ../conditions[type/value='NbObjet'] and not(type/inverted='true') and not(contains($forExtension,'found'))"/>
                     <xsl:variable name="held" select="(count(../conditions)=1 or $countGuard) and not(type/inverted='true') and not(contains($forExtension,'found'))"/>
                     <xsl:variable name="groupPress" select="count(../conditions)=3 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and not(../conditions[type/inverted='true']) and ancestor::layouts[1]/objectsGroups/name=$pressObject and ../events"/>
-                    <xsl:if test="$directPress or $pressOnce or $groupPress">
+                    <xsl:variable name="releasedOnce" select="type/inverted='true' and count(../conditions)=2 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and not(contains($forExtension,'found'))"/>
+                    <xsl:if test="$directPress or $pressOnce or $groupPress or $releasedOnce">
                     private long previousPress = -1;
                     </xsl:if>
                     //mouseButtonPressedConditionGDNode - action
@@ -68,6 +69,13 @@ Created By: Travis Berthelot
                         <xsl:for-each select="ancestor::events[position() &gt; 1]/conditions[type/value='LayerVisible']">
                             if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()) { return false; }
                         </xsl:for-each>
+                        <xsl:if test="$releasedOnce or (type/inverted='true' and count(../conditions)=1 and not(contains($forExtension,'found')))">
+                            if (this.globals.instructions.pointerDown("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")) { return false; }
+                        </xsl:if>
+                        <xsl:if test="$releasedOnce">
+                            if (this.previousPress == this.globals.instructions.pressNumber()) { return false; }
+                            this.previousPress = this.globals.instructions.pressNumber();
+                        </xsl:if>
                         <xsl:if test="$held">
                             if (!this.globals.instructions.pointerDown("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")) { return false; }
                         </xsl:if>
@@ -129,6 +137,13 @@ Created By: Travis Berthelot
                         <xsl:for-each select="ancestor::events[position() &gt; 1]/conditions[type/value='LayerVisible']">
                             if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()) { return false; }
                         </xsl:for-each>
+                        <xsl:if test="$releasedOnce or (type/inverted='true' and count(../conditions)=1 and not(contains($forExtension,'found')))">
+                            if (this.globals.instructions.pointerDown("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")) { return false; }
+                        </xsl:if>
+                        <xsl:if test="$releasedOnce">
+                            if (this.previousPress == this.globals.instructions.pressNumber()) { return false; }
+                            this.previousPress = this.globals.instructions.pressNumber();
+                        </xsl:if>
                         <xsl:if test="$held">
                             if (!this.globals.instructions.pointerDown("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")) { return false; }
                         </xsl:if>

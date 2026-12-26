@@ -40,6 +40,19 @@ public final class GDSwtCameraProjection extends GDCameraProjection {
     }
 
     @Override
+    public boolean viewport(final Graphics graphics,final int x,final int y,final float scaleX,final float scaleY) {
+        if (!(graphics instanceof SwtDisplayGraphics)) { return false; }
+        final Transform transform=new Transform(Display.getDefault());
+        try {
+            transform.setElements(scaleX,0,0,scaleY,x,y);
+            ((SwtDisplayGraphics)graphics).g.setTransform(transform);
+        } finally {
+            transform.dispose();
+        }
+        return true;
+    }
+
+    @Override
     public boolean supportsSliderRotation() {
         return true;
     }

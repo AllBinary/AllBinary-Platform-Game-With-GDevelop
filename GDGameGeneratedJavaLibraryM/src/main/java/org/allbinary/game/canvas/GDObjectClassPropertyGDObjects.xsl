@@ -47,6 +47,15 @@ Created By: Travis Berthelot
                         </xsl:if>
                         <xsl:variable name="name" ><xsl:call-template name="lower-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template></xsl:variable>
                     //Object - //variable - //<xsl:value-of select="type" /> - name=<xsl:value-of select="name" /> - value=<xsl:value-of select="value" />
+                        <xsl:if test="type='structure' and children and not(children[type!='string']) and ancestor::layouts[1]//actions[type/value='SetStringObjectVariable' and parameters[1]=current()/../name and starts-with(parameters[2],concat(current()/name,'.'))]">
+                    public final class GDObjectStructure<xsl:value-of select="name"/> {
+                        private final StringUtil stringUtil = StringUtil.getInstance();
+                            <xsl:for-each select="children">
+                        public String <xsl:value-of select="name"/> = <xsl:call-template name="objectStringValue"/>;
+                            </xsl:for-each>
+                    }
+                    public final GDObjectStructure<xsl:value-of select="name"/><xsl:text> </xsl:text><xsl:value-of select="name"/> = new GDObjectStructure<xsl:value-of select="name"/>();
+                        </xsl:if>
                         <xsl:if test="type = 'string'" >
                             <xsl:variable name="assignedString" select="/game//actions[type/value='SetStringObjectVariable' and parameters[1]=current()/../name and parameters[2]=current()/name]"/>
                             <xsl:if test="number(value) != value or $assignedString" >
@@ -69,7 +78,7 @@ Created By: Travis Berthelot
                             </xsl:if>
                             <xsl:if test="not(contains(name, 'Time') or contains(name, 'Delay') or contains(name, 'MAX_VALUE') or contains($name, 'speed') or contains(name, 'score'))" >
                                 <xsl:variable name="fractional" select="ancestor::layouts[1]//actions[(type/value = 'ModVarObjet' or type/value = 'SetNumberObjectVariable') and parameters[1] = current()/../name and parameters[2] = current()/name and (contains(parameters[4], 'RandomFloat') or contains(parameters[4], 'sqrt(') or contains(parameters[4], 'pow(') or (contains(parameters[4],'/') and ancestor::layouts[1]//conditions[type/value='ObjectTimer' and contains(parameters[3],current()/name)]) or (parameters[3]='+' and contains(parameters[4], ' / ') and ancestor::layouts[1]//actions[type/value='PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetValue' and parameters[3]=concat(current()/../name,'.',current()/name)]))]"/>
-                    public <xsl:choose><xsl:when test="$fractional or number(value)!=floor(number(value))">double</xsl:when><xsl:otherwise>int</xsl:otherwise></xsl:choose><xsl:text> </xsl:text><xsl:value-of select="name" /> = <xsl:value-of select="value" />;
+                    public <xsl:choose><xsl:when test="$fractional or number(value)!=floor(number(value)) or ancestor::layouts[1]/instances[name=current()/../name]/initialVariables[name=current()/name and type='number' and number(value)!=floor(number(value))]">double</xsl:when><xsl:otherwise>int</xsl:otherwise></xsl:choose><xsl:text> </xsl:text><xsl:value-of select="name" /> = <xsl:value-of select="value" />;
                             </xsl:if>
                             <xsl:if test="contains(name, 'Time') or contains(name, 'Delay') or contains(name, 'MAX_VALUE') or contains(name, 'score')" >
                                 <xsl:if test="value != '9223372036854776000'" >
@@ -131,6 +140,11 @@ Created By: Travis Berthelot
                         </xsl:if>
                         <xsl:variable name="name" ><xsl:call-template name="lower-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template></xsl:variable>
                     //Object - //reset - //variable - //<xsl:value-of select="type" /> - name=<xsl:value-of select="name" /> - value=<xsl:value-of select="value" />
+                        <xsl:if test="type='structure' and children and not(children[type!='string']) and ancestor::layouts[1]//actions[type/value='SetStringObjectVariable' and parameters[1]=current()/../name and starts-with(parameters[2],concat(current()/name,'.'))]">
+                            <xsl:for-each select="children">
+                    this.<xsl:value-of select="../name"/>.<xsl:value-of select="name"/> = <xsl:call-template name="objectStringValue"/>;
+                            </xsl:for-each>
+                        </xsl:if>
                         <xsl:if test="type = 'string'" >
                             <xsl:variable name="assignedString" select="/game//actions[type/value='SetStringObjectVariable' and parameters[1]=current()/../name and parameters[2]=current()/name]"/>
                             <xsl:if test="number(value) != value or $assignedString" >

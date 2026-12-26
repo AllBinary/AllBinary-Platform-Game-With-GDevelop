@@ -152,6 +152,10 @@ Created By: Travis Berthelot
                                 
                                 this.gameGlobals.tempGameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id])" />] = gameLayer;
                                 this.gameGlobals.tempGameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id2]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id2]) + (count(//objectsGroups) + count(//objects))" />] = gameLayer2;
+                                <xsl:if test="$param1 != $param2">
+                                    <!-- Later expressions read a distinct target through its ordinary object slot. -->
+                                    this.gameGlobals.tempGameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id2]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id2])" />] = gameLayer2;
+                                </xsl:if>
 
                                 return true;
                             }
@@ -210,6 +214,10 @@ Created By: Travis Berthelot
 
                                 gameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id])" />] = <xsl:value-of select="$param1" />GDGameLayer;
                                 gameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id2]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id2]) + (count(//objectsGroups) + count(//objects))" />] = <xsl:value-of select="$param2" />GDGameLayer<xsl:value-of select="count(//objectsGroups) + count(//objects)" />;
+                                <xsl:if test="$param1 != $param2">
+                                    <!-- Later expressions read a distinct target through its ordinary object slot. -->
+                                    gameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id2]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id2])" />] = <xsl:value-of select="$param2" />GDGameLayer<xsl:value-of select="count(//objectsGroups) + count(//objects)" />;
+                                </xsl:if>
 
                                 return true;
                             }

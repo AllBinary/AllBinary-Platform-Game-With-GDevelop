@@ -116,7 +116,7 @@ Created By: Travis Berthelot
                                 ((int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$name" />Height(0))) :
                                 ((int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$name" />Height(0)) * scale)
 -->
-                                ((int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$name" />Height(0)))
+                                ((int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$name" /><xsl:choose><xsl:when test="ancestor::layouts[1]/objects[name=$name and behaviors[type='DraggableBehavior::Draggable'] and animations and not(animations[count(directions/sprites)!=1])]">Width</xsl:when><xsl:otherwise>Height</xsl:otherwise></xsl:choose>(0)))
                                 ,
 <!--                                ((int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$name" />Width(0))) ==
                                 ((int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$name" />Height(0))) ? 
@@ -174,6 +174,7 @@ Created By: Travis Berthelot
                                 </xsl:variable>                                
                                 <xsl:if test="not(contains($param, 'SceneInstancesCount('))" >
                                     <xsl:choose>
+                                        <xsl:when test="position()=1 and ../type/value='Create'">this.stringUtil.EMPTY_STRING</xsl:when>
                                         <xsl:when test="(position()=3 or position()=4) and (not(contains(., '&quot;')) or contains(., '.PointX(') or contains(., '.PointY('))">
                                             <xsl:call-template name="createCoordinate"><xsl:with-param name="expression" select="string($param)"/></xsl:call-template>
                                         </xsl:when>
@@ -764,7 +765,7 @@ Created By: Travis Berthelot
                 </xsl:for-each>
                 <xsl:if test="not($back)">1</xsl:if>
             </xsl:when>
-            <xsl:when test="normalize-space(translate(.,'&quot;',''))='' and ($creationScene/objects[bakedTileMap='true'] or $creationScene/layers[1]/name='Background')">
+            <xsl:when test="normalize-space(translate(.,'&quot;',''))='' and ($creationScene/objects[bakedTileMap='true'] or $creationScene/layers[1]/name='Background' or $creationScene/events//actions[type/value='RenderToSprite::RenderScene'] or $creationScene/objects[name=current()/../parameters[2]]/behaviors[type='BoidsMovement::BoidsMovement'])">
                 <xsl:variable name="base" select="$creationScene/instances[not(string(layer)) and number(zOrder)=number(zOrder)]"/>
                 <xsl:for-each select="$base">
                     <xsl:sort select="zOrder" data-type="number" order="descending"/>

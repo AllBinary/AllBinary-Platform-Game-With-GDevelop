@@ -33,6 +33,33 @@ final class GDSceneWidgets {
     private final HashMap<String,Bar> bars=new HashMap<>();
     private final HashMap<String,GDSceneLabel> labels=new HashMap<>();
     private final HashMap<Piece,Piece> links=new HashMap<>();
+    private final HashMap<String,String[]> sliders=new HashMap<>();
+    void slider(final String name,final String track,final String fill,final String thumb,final double x,final double y,
+            final double width,final double height,final double min,final double max,final double step,final double initial) {
+        this.scene.overlayProxy(name,x,y,width,height);
+        final Piece p=this.scene.last();
+        p.visible=true;
+        p.variables.put("Max",max);
+        p.variables.put("Min",min);
+        p.variables.put("Step",step);
+        p.variables.put("Value",initial);
+        this.sliders.put(name,new String[]{track,fill,thumb});
+    }
+
+    boolean dragging(final String name) {
+        final Piece p=this.scene.first(name);
+        final double x=this.scene.pointerOnLayerX()-p.x;
+        final double y=this.scene.pointerOnLayerY()-p.y;
+        if (!this.scene.pressed) { p.variables.put("Dragging",0.0); return false; }
+        if (this.scene.justPressed && x>=0 && x<=p.width && y>=0 && y<=p.height) { p.variables.put("Dragging",1.0); }
+        if (p.variables.getOrDefault("Dragging",0.0)==0) { return false; }
+        final double min=p.variables.get("Min");
+        final double max=p.variables.get("Max");
+        final double step=p.variables.get("Step");
+        final double range=(max-min)*(x-p.height*0.5)/Math.max(1,p.width-p.height);
+        p.variables.put("Value",Math.max(min,Math.min(max,min+(step>0?Math.round(range/step)*step:range))));
+        return true;
+    }
     GDSceneWidgets(final GDJoglScene scene) { this.scene=scene; }
     boolean enabled() { return !this.bars.isEmpty(); }
     void define(final String name,final String background,final String fill,final double width,final double height,
@@ -43,6 +70,9 @@ final class GDSceneWidgets {
         this.labels.put(name,new GDSceneLabel(name,0,0,font,size,color,""));
     }
     void collect(final HashSet<String> assets,final HashMap<String,BufferedImage> images) {
+        for (final String[] parts : this.sliders.values()) {
+            for (final String asset : parts) { assets.add(asset); }
+        }
         for (final Bar bar : this.bars.values()) { assets.add(bar.background); assets.add(bar.fill); }
         for (final GDSceneLabel label : this.labels.values()) { assets.add(label.name); images.put(label.name,label.bitmap); }
     }
@@ -96,7 +126,7 @@ final class GDSceneWidgets {
             p.variables.put("Displayed",old+(p.variables.get("Value")-old)*fraction);
         }
     }
-    private void image(final GL2 gl,final String name,final double x,final double y,final double width,
+    void image(final GL2 gl,final String name,final double x,final double y,final double width,
             final double height,final BufferedImage image) {
         if (width<=0 || height<=0) { return; }
         gl.glPushMatrix();
@@ -106,6 +136,17 @@ final class GDSceneWidgets {
         gl.glPopMatrix();
     }
     void draw(final GL2 gl,final HashMap<String,Integer> textures,final HashMap<String,BufferedImage> images) {
+        for (final String name : this.sliders.keySet()) {
+            final String[] parts=this.sliders.get(name);
+            final Piece p=this.scene.first(name);
+            if (!p.visible || !this.scene.visibleLayer(p.layer)) { continue; }
+            final double min=p.variables.get("Min");
+            final double range=p.variables.get("Max")-min;
+            final double ratio=range>0 ? (p.variables.get("Value")-min)/range : 0;
+            this.image(gl,parts[0],p.x,p.y,p.width,p.height,images.get(parts[0]));
+            this.image(gl,parts[1],p.x+6,p.y+6,(p.width-12)*ratio,p.height-12,images.get(parts[1]));
+            this.image(gl,parts[2],p.x+(p.width-p.height)*ratio,p.y,p.height,p.height,images.get(parts[2]));
+        }
         if (this.bars.isEmpty() && this.labels.isEmpty()) { return; }
         for (final Piece p : this.scene.pieces) {
             if (!p.visible || !this.scene.visibleLayer(p.layer)) { continue; }
