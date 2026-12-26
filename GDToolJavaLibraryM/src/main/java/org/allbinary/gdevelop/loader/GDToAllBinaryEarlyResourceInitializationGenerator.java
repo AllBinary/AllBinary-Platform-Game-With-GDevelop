@@ -92,6 +92,9 @@ public class GDToAllBinaryEarlyResourceInitializationGenerator
         for(int index = 0; index < size; index++) {
             
             resource = (String) resourceList.get(index);
+            if (GDToAllBinaryResourcesGenerator.isIcon((String) this.gdResources.resourceList.get(index))) {
+                continue;
+            }
 
             prefixStringMaker.delete(0, prefixStringMaker.length());
             
@@ -100,7 +103,7 @@ public class GDToAllBinaryEarlyResourceInitializationGenerator
             }
             
             //hasRotationImages?
-            if (!hasRotationImages) {
+            if (!hasRotationImages && !this.gdResourceSelection.isFirstFrame(resource)) {
                 for (int index2 = 2; index2 < size2; index2++) {
                     if (resource.endsWith(commonSeps.UNDERSCORE + index2) && resource.indexOf(this.gdToolStrings._TOUCH_) < 0) {
                         prefixStringMaker.append(this.commonSeps.COMMENT);

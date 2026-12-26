@@ -3,11 +3,10 @@ package org.allbinary.game.scene3d;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import org.allbinary.game.scene3d.GDJoglScene.Piece;
 
 /** Shared event state for object selections and scene camera/variable tweens. */
-final class GDSceneDynamics {
-    private final GDJoglScene scene;
+final class GDSceneDynamics<Piece extends GDSceneBody> {
+    private final GDSceneEventState<Piece> scene;
     private final HashMap<String,ArrayList<Piece>> groups=new HashMap<>();
     private final HashMap<String,Tween> tweens=new HashMap<>();
     private final ArrayList<Piece> initial=new ArrayList<>();
@@ -19,7 +18,7 @@ final class GDSceneDynamics {
     private double initialPitch;
     private double initialYaw;
 
-    GDSceneDynamics(final GDJoglScene scene) { this.scene=scene; }
+    GDSceneDynamics(final GDSceneEventState<Piece> scene) { this.scene=scene; }
 
     void save() {
         this.initial.addAll(this.scene.pieces);
@@ -94,8 +93,8 @@ final class GDSceneDynamics {
             if (!a.matches(name)) { continue; }
             for (final Piece b : this.scene.pieces) {
                 if (!b.matches(other) || a==b) { continue; }
-                final double x=GDJoglScene.centerX(a)-GDJoglScene.centerX(b);
-                final double y=GDJoglScene.centerY(a)-GDJoglScene.centerY(b);
+                final double x=a.centerX()-b.centerX();
+                final double y=a.centerY()-b.centerY();
                 final double z=a.centerZ()-b.centerZ();
                 if (x*x+y*y+z*z<=distance*distance) {
                     if (!picked.contains(a)) { picked.add(a); }
@@ -116,8 +115,8 @@ final class GDSceneDynamics {
             if (!a.matches(name)) { continue; }
             for (final Piece b : this.scene.pieces) {
                 if (!b.matches(other) || a==b) { continue; }
-                final double dx=Math.abs(GDJoglScene.centerX(a)-GDJoglScene.centerX(b));
-                final double dy=Math.abs(GDJoglScene.centerY(a)-GDJoglScene.centerY(b));
+                final double dx=Math.abs(a.centerX()-b.centerX());
+                final double dy=Math.abs(a.centerY()-b.centerY());
                 if (dx>=(a.width+b.width)/2 || dy>=(a.height+b.height)/2) { continue; }
                 this.select(name,a);
                 this.select(other,b);

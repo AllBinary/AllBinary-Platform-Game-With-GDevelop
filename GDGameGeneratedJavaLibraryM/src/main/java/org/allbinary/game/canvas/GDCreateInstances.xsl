@@ -154,10 +154,8 @@ Created By: Travis Berthelot
                         <xsl:when test="contains(layer, 'Top')"><xsl:value-of select="zOrder + 800"/></xsl:when>
                         <xsl:otherwise><xsl:value-of select="zOrder + 200"/></xsl:otherwise>
                     </xsl:choose>);
-                    <xsl:if test="zOrder and ../events//actions[type/value='SetZOrder' and contains(parameters[3],'.Y()')]">
-                    <xsl:value-of select="name"/>.placementDepthBase = <xsl:value-of select="name"/>.zOrder - (<xsl:value-of select="zOrder"/>);
-                    </xsl:if>
                     <xsl:value-of select="name"/>.gdLayerName = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(layer, '&#13;&#10;', '  ')"/></xsl:call-template>";
+                    this.globals.instructions.registerPlacementDepth(<xsl:value-of select="name"/>, <xsl:value-of select="sum(zOrder)"/>, <xsl:value-of select="/game/properties/useDeprecatedZeroAsDefaultZOrder='true'"/>);
                                                 
                         <xsl:value-of select="name" />.customScale = customScale;
 
@@ -210,6 +208,14 @@ Created By: Travis Berthelot
                         </xsl:if>
                         <xsl:variable name="initialAnimation" select="numberProperties[name='animation']/value"/>
                         <xsl:variable name="sprite" select="ancestor::layouts[1]/objects[name=current()/name and type='Sprite'] | /game/objects[name=current()/name and type='Sprite']"/>
+                        <xsl:variable name="centeredText" select="../objects[type='TextObject::Text' and (content/textAlignment='center' or textAlignment='center') and content/verticalTextAlignment='center']"/>
+                        <xsl:if test="customSize='true' and width&gt;0 and height&gt;0 and name=$centeredText/name">
+                        <xsl:value-of select="name"/>GDGameLayer.configureCenteredText(width, height);
+                        </xsl:if>
+                        <xsl:if test="$sprite[leftMargin and rightMargin and topMargin and bottomMargin] and count($sprite/animations/directions/sprites)=1 and
+                                ../instances[name=$centeredText/name and layer=current()/layer and x=current()/x and width=current()/width and height=current()/height and number(y)=current()/y+current()/height div 2]">
+                        <xsl:value-of select="name"/>GDGameLayer.configureTextBackdrop("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$sprite/animations/directions/sprites/image"/></xsl:call-template>");
+                        </xsl:if>
                         <xsl:if test="$initialAnimation &gt; 0 and $initialAnimation &lt; count($sprite/animations)">
                         <xsl:value-of select="name" />.animation = <xsl:value-of select="floor($initialAnimation)"/>;
                         </xsl:if>
@@ -342,6 +348,12 @@ Created By: Travis Berthelot
                         <xsl:if test="not($bb/bbText='true') and ((../events//actions[type/value='TextContainerCapability::TextContainerBehavior::SetValue' and parameters[1]=$name and contains(parameters[4],'NewLine(')]) or ((contains($initialLabel,'&#10;') or ../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera']) and not(string($bb/font))) or (/game/properties/gdSourceResolution='true' and ../events//actions[type/value='CenterCameraOnObject'] and $bb/characterSize &gt;= 48)) and $bb/characterSize &gt; 0 and $bb/color/r and $bb/color/g and $bb/color/b">
                         <xsl:value-of select="$gameLayer"/>.textStyle().size = <xsl:value-of select="round($bb/characterSize)"/>;
                         <xsl:value-of select="$gameLayer"/>.textStyle().color = <xsl:value-of select="$bb/color/r * 65536 + $bb/color/g * 256 + $bb/color/b"/>;
+                        </xsl:if>
+                        <xsl:if test="not($bb/bbText='true') and $bb/content/isOutlineEnabled='true' and $bb/content/outlineThickness&gt;0 and $bb/content/outlineColor and $bb/characterSize&gt;0 and $bb/color/r and $bb/color/g and $bb/color/b and not($bb/content/verticalTextAlignment='center' or $bb/content/verticalTextAlignment='bottom')">
+                        <xsl:value-of select="$gameLayer"/>.textStyle().configureOutlined("<xsl:value-of select="$bb/content/textAlignment"/>",
+                            <xsl:value-of select="round($bb/characterSize)"/>, <xsl:value-of select="$bb/color/r * 65536 + $bb/color/g * 256 + $bb/color/b"/>,
+                            <xsl:choose><xsl:when test="customSize='true' and number(width)&gt;0"><xsl:value-of select="round(width)"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                            "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$bb/content/outlineColor"/></xsl:call-template>", <xsl:value-of select="round($bb/content/outlineThickness)"/>);
                         </xsl:if>
                         <xsl:if test="$bb/bbText='true'">
                         <xsl:value-of select="$gameLayer"/>.textStyle().configure("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$bb/content/fontFamily"/></xsl:call-template>", "<xsl:value-of select="$bb/content/align"/>",

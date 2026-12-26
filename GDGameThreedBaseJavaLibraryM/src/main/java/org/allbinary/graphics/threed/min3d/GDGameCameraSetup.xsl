@@ -293,7 +293,7 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             <xsl:if test="dive" >worldHunter.setDiveShare(globals.<xsl:value-of select="dive" /> / 100f);</xsl:if>
         }
         </xsl:for-each>
-        <xsl:for-each select="hunter" >
+        <xsl:for-each select="(hunter | hunters)[hunting][1]" >
         @Override
         protected void setHunting(final boolean isHunting) {
             GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="hunting" /> = isHunting ? 1 : 0;
@@ -303,6 +303,13 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
         protected void setCaught() {
             GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="caught" /> = 1;
         }
+        <xsl:if test="kind" >
+        //The number of the bird that hunts
+        @Override
+        protected void setHunterKind(final int kind) {
+            GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="kind" /> = kind;
+        }
+        </xsl:if>
         </xsl:for-each>
         <xsl:if test="swimmers" >
         //The number of the animal of the lake that hunts
@@ -318,6 +325,15 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="prowlers[1]/hunting" /> = prowler;
         }
         </xsl:if>
+        <xsl:for-each select="prowlers[barking]" >
+        <xsl:if test="position() = 1" >
+        //1 while an animal stands below the walker and barks
+        @Override
+        protected void setProwlerBarking(final boolean isBarking) {
+            GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="barking" /> = isBarking ? 1 : 0;
+        }
+        </xsl:if>
+        </xsl:for-each>
         @Override
         protected void load() throws Exception {
         <xsl:if test="hardestLevel" >
@@ -326,17 +342,32 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
         <xsl:for-each select="walker" >
             this.addWalker("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="size" />, <xsl:value-of select="runSpeed" />, <xsl:value-of select="climbSpeed" />, <xsl:value-of select="turnSpeed" />, <xsl:value-of select="leapSpeed" />, <xsl:value-of select="furLength" />, <xsl:value-of select="furShells" />, <xsl:value-of select="furDensity" />, <xsl:value-of select="furDroop" />);
         </xsl:for-each>
-        <xsl:for-each select="hunter" >
-            this.addHunter("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="speed" />, <xsl:value-of select="diveSpeed" />, <xsl:value-of select="patience" />, <xsl:value-of select="rest" />);
+        <xsl:for-each select="hunter | hunters" >
+            this.addHunter("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="speed" />, <xsl:value-of select="diveSpeed" />, <xsl:value-of select="patience" />, <xsl:value-of select="rest" /><xsl:if test="firstLevel" >, <xsl:value-of select="firstLevel" /></xsl:if>);
+            <xsl:if test="lands" >this.setHunterLands(new int[] {<xsl:value-of select="lands" />});</xsl:if>
+            <xsl:if test="startHour" >this.setHunterHours(<xsl:value-of select="startHour" />, <xsl:value-of select="endHour" />);</xsl:if>
+            <xsl:if test="circleRadius" >this.setHunterCircle(<xsl:value-of select="circleRadius" />, <xsl:value-of select="circleHeight" />);</xsl:if>
+            <xsl:if test="cover" >this.setHunterCover(<xsl:value-of select="cover" />);</xsl:if>
+            <xsl:if test="limbLevels" >this.setHunterLimbs(new int[] {<xsl:value-of select="limbLevels" />});</xsl:if>
+            <xsl:if test="moreLevels" >this.setHunterMore(new int[] {<xsl:value-of select="moreLevels" />});</xsl:if>
             <xsl:if test="lastDiveSpeed" >this.setHunterLast(<xsl:value-of select="lastDiveSpeed" />, <xsl:value-of select="lastPatience" />, <xsl:value-of select="lastRest" />);</xsl:if>
         </xsl:for-each>
         <xsl:for-each select="swimmers" >
             this.addSwimmer("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="dryLand" />, <xsl:value-of select="speed" />, <xsl:value-of select="chaseSpeed" />, <xsl:value-of select="patience" />, <xsl:value-of select="rest" />, <xsl:value-of select="reach" />);
+            <xsl:if test="moreLevels" >this.setSwimmerMore(new int[] {<xsl:value-of select="moreLevels" />});</xsl:if>
             <xsl:if test="lastChaseSpeed" >this.setSwimmerLast(<xsl:value-of select="lastChaseSpeed" />, <xsl:value-of select="lastPatience" />);</xsl:if>
+            <xsl:if test="leapHeight" >this.setSwimmerLeap(<xsl:value-of select="leapHeight" />);</xsl:if>
+            <xsl:if test="landSpeed" >this.setSwimmerLand(<xsl:value-of select="landDistance" />, <xsl:value-of select="landSpeed" />, <xsl:value-of select="lastLandSpeed" />, <xsl:value-of select="landHeight" />);</xsl:if>
         </xsl:for-each>
         <xsl:for-each select="prowlers" >
             this.addProwler("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="dryLand" />, <xsl:value-of select="speed" />, <xsl:value-of select="chaseSpeed" />, <xsl:value-of select="rest" />, <xsl:value-of select="reach" />, <xsl:value-of select="calm" />, <xsl:value-of select="firstLevel" />);
+            <xsl:if test="moreLevels" >this.setProwlerMore(new int[] {<xsl:value-of select="moreLevels" />});</xsl:if>
             <xsl:if test="lastChaseSpeed" >this.setProwlerLast(<xsl:value-of select="lastChaseSpeed" />, <xsl:value-of select="lastRest" />);</xsl:if>
+            <xsl:if test="land" >this.setProwlerLand(<xsl:value-of select="land" />);</xsl:if>
+            <xsl:if test="sight" >this.setProwlerSenses(<xsl:value-of select="sight" />, <xsl:value-of select="near" />, <xsl:value-of select="chaseSeconds" />);</xsl:if>
+            <xsl:if test="ambush" >this.setProwlerAmbush();</xsl:if>
+            <xsl:if test="barking" >this.setProwlerBarks();</xsl:if>
+            <xsl:if test="climbHeight" >this.setProwlerClimb(<xsl:value-of select="climbHeight" />, <xsl:value-of select="climbSpeed" />, <xsl:value-of select="crossHeight" />);</xsl:if>
         </xsl:for-each>
         <xsl:for-each select="models" >
             this.addModel(new GDGameWorldModel(<xsl:value-of select="scale" />, <xsl:value-of select="height" /><xsl:if test="pointer" >, true</xsl:if>) {

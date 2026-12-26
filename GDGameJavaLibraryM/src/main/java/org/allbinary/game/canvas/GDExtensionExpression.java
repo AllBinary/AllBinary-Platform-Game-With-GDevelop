@@ -573,6 +573,10 @@ public class GDExtensionExpression extends GDNode {
         @Override
         String text(final String value) throws Exception {
             final String expression = value.trim();
+            if (!this.arguments.containsKey(expression) && this.hasBehaviorField(expression)) {
+                final Object field = this.behaviorField(expression);
+                if (field instanceof String) { return (String) field; }
+            }
             final int dot = expression.indexOf('.');
             final int separator = expression.indexOf("::");
             if (dot>0 && separator>dot && expression.endsWith("()") && expression.indexOf('(')==expression.length()-2

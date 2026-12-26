@@ -50,6 +50,14 @@ public final class GDRichText {
         this.wrap = width;
     }
 
+    public void configureOutlined(final String alignment, final int fontSize, final int color,
+            final int width, final String strokeColor, final int strokeWidth) {
+        this.configure(this.family, alignment, fontSize, color, width);
+        this.markup = false;
+        this.outline = GDRichText.rgb(strokeColor);
+        this.outlineWidth = strokeWidth;
+    }
+
     public static int rgb(final String value) {
         if (value.startsWith("#")) { return Integer.parseInt(value.substring(1),16); }
         final int first = value.indexOf(';');

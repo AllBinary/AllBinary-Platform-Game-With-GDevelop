@@ -43,15 +43,18 @@ public final class GDExtensionObjectList {
         for (int row=0; row<rows; row++) {
             for (int column=0; column<columns; column++) {
                 final GDGameLayer item = this.create(state,target.X()+(int)(column*stepX),target.Y()+(int)(row*stepY),layer);
-                item.gdObject.zOrder = depth;
+                item.gdObject.zOrder = item.gdObject.placementDepthBase + depth;
+                item.moveDXYZ(0, 0, item.gdObject.zOrder - item.getZP());
+                state.updateDepth(item);
             }
         }
     }
 
     public GDGameLayer create(final GDInstructionState state, final int x, final int y, final String layer) throws Exception {
         final GDObject object = this.objects.get(this.width, this.height, this.name);
-        object.set("", x, y, 0);
+        object.set("", x, y, state.creationDepth(layer));
         object.gdLayerName = layer;
+        object.placementDepthBase = state.layerDepthOffset(layer);
         final GDGameLayer instance = this.layers.create(this.layout, this.name + "_extension_" + this.sequence++,
                 object, this.scale, this.scale, GDConditionWithGroupActions.NULL_GD_CONDITION_WITH_GROUP_ACTIONS);
         instance.setAllBinaryGameLayerManager(state.layerManager);

@@ -57,8 +57,8 @@ public class GDToAllBinaryResourcesGenerator
     private final String TSJ = ".tsj";
     private final String IMAGE = "image";
 
-    private final String DASH_ICON_DASH = "-icon-";
-    private final String WINDOWS_ICON = "windowsplashscreenanimatedicon";
+    private static final String DASH_ICON_DASH = "-icon-";
+    private static final String WINDOWS_ICON = "windowsplashscreenanimatedicon";
 
     public GDToAllBinaryResourcesGenerator() {
     }
@@ -71,8 +71,8 @@ public class GDToAllBinaryResourcesGenerator
         this.gdResources.resourceList.add(resource);
     }
 
-    private boolean isIcon(final String resource) {
-        return resource.indexOf(this.DASH_ICON_DASH) >= 0 || resource.indexOf(this.WINDOWS_ICON) >= 0;
+    static boolean isIcon(final String resource) {
+        return resource.indexOf(GDToAllBinaryResourcesGenerator.DASH_ICON_DASH) >= 0 || resource.indexOf(GDToAllBinaryResourcesGenerator.WINDOWS_ICON) >= 0;
     }
 
     public void appendResource(final boolean hasRotationImages, final String name, final String resource, final GDTemplateData templateData) {
@@ -80,7 +80,7 @@ public class GDToAllBinaryResourcesGenerator
         final StringMaker prefixStringMaker = new StringMaker();
         this.gdResourceSelection.appendCommentIfNeeded0(name, resource, prefixStringMaker, hasRotationImages);
 
-        final String icon = this.isIcon(resource) ? this.TRUE : StringUtil.getInstance().EMPTY_STRING;
+        final String icon = GDToAllBinaryResourcesGenerator.isIcon(resource) ? this.TRUE : StringUtil.getInstance().EMPTY_STRING;
         templateData.add(this.RESOURCE, this.RESOURCE_ATTRIBUTE_NAME_ARRAY, new String[] {name, resource, prefixStringMaker.toString(), icon});
 
     }
@@ -104,7 +104,7 @@ public class GDToAllBinaryResourcesGenerator
             name = (String) this.gdResources.resourceNameList.get(index);
             resource = (String) this.gdResources.resourceList.get(index);
 
-            if(this.isIcon(resource)) {
+            if(GDToAllBinaryResourcesGenerator.isIcon(resource)) {
             } else {
                 final StringMaker prefixStringMaker = new StringMaker();
                 used = this.gdResourceSelection.appendCommentIfNeeded(name, resource, prefixStringMaker, hasRotationImages);

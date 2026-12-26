@@ -112,6 +112,7 @@
                     </xsl:if>
                     <xsl:if test="($conditionType='CenterCameraOnObject' or $conditionType='DragCameraWithPointer::DragCameraWithPointer') and
                             ($scopeLayout/objects[gdWorldMap='true'] or
+                             ($conditionType='CenterCameraOnObject' and $scopeLayout/objects[name=current()/parameters[2] and behaviors/type='MagneticEffect::MagneticEffect']) or
                              ($conditionType='CenterCameraOnObject' and $scopeLayout/objects[bakedTileMap='true' and platformRectangles] and
                               $scopeLayout/objects[name=current()/parameters[2] and behaviors[type='PlatformBehavior::PlatformerObjectBehavior']]))">.withRoomView()</xsl:if>
                     <xsl:if test="($conditionType='SetCameraCenterX' or $conditionType='SetCameraCenterY') and ancestor::events/conditions[type/value='CollisionNP'] and contains(parameters[3],'clamp(')">
@@ -356,6 +357,17 @@
                         <xsl:for-each select="($scopeLayout/objects[name=$pointObject]/animations/directions/sprites/points[name=$pointName])[1]">
                             .withPoint(<xsl:value-of select="round(x)"/>, <xsl:value-of select="round(y)"/>)
                         </xsl:for-each>
+                    </xsl:if>
+                    <!-- Preserve a parent position pick across child events. A sibling PickAllInstances
+                         must not replace the original selection, including when the target is a group member. -->
+                    <xsl:if test="self::conditions and ($conditionType='PosX' or $conditionType='PosY') and ../events/conditions[type/value='PickedInstancesCount']">
+                        .withInstanceFilters(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,new int[0])
+                    </xsl:if>
+                    <xsl:if test="($conditionType='PickedInstancesCount' or $conditionType='SetX' or $conditionType='SetY') and ../conditions[type/value='PickedInstancesCount' and parameters[1]=current()/parameters[1]] and not(../conditions[type/value='PickAllInstances'])">
+                        <xsl:variable name="positionParents" select="../../conditions[(type/value='PosX' or type/value='PosY') and (parameters[1]=current()/parameters[1] or parameters[1]=$scopeLayout/objectsGroups[objects/name=current()/parameters[1]]/name or parameters[1]=/game/objectsGroups[objects/name=current()/parameters[1]]/name)]"/>
+                        <xsl:if test="$positionParents">
+                            .withInstanceFilters(-1,new int[]{<xsl:for-each select="$positionParents"><xsl:if test="position()!=1">,</xsl:if><xsl:value-of select="number(substring(generate-id(),2)-65536)"/></xsl:for-each>})
+                        </xsl:if>
                     </xsl:if>
                     <xsl:if test="type/value='PickedInstancesCount' or parameters[contains(., 'PickedInstancesCount(')]">
                         <xsl:for-each select="preceding-sibling::conditions[type/value='PosX' or type/value='PosY']">

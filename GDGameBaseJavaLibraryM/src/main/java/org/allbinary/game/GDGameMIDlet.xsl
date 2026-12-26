@@ -77,7 +77,8 @@ import org.allbinary.game.score.displayable.HighScoresCanvas;
 import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory;
 import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.graphics.color.BasicColorFactory;
-<xsl:if test="properties/gdSourceResolution='true'">import org.allbinary.graphics.displayable.DisplayInfoSingleton;</xsl:if>
+<xsl:if test="properties/gdSourceResolution='true'">import org.allbinary.AndroidUtil;
+import org.allbinary.graphics.displayable.DisplayInfoSingleton;</xsl:if>
 import org.allbinary.image.opengles.OpenGLESImageExclusionUtil;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.string.StringMaker;
@@ -116,7 +117,10 @@ public class GDGameMIDlet extends
        <xsl:variable name="startupResolution" select="layouts[1]/events[not(disabled='true') and count(conditions)=1 and conditions[(type/value='SceneJustBegins' or type/value='DepartScene') and not(type/inverted='true')]]/actions[type/value='SetGameResolutionSize' and not(disabled='true')]"/>
        <xsl:variable name="initialWidth" select="floor(properties/windowWidth)"/>
        <xsl:variable name="initialHeight" select="floor(properties/windowHeight)"/>
-       DisplayInfoSingleton.getInstance().setScaleLargestTo(Math.max(<xsl:value-of select="$initialWidth"/>, <xsl:value-of select="$initialHeight"/>));
+       // The Android activity fits both dimensions to the hardware viewport before MIDlet startup.
+       if (!AndroidUtil.isAndroid()) {
+           DisplayInfoSingleton.getInstance().setScaleLargestTo(Math.max(<xsl:value-of select="$initialWidth"/>, <xsl:value-of select="$initialHeight"/>));
+       }
        <!-- The framebuffer cap is established before startup events run. A
             constant resolution request may be larger than the editor canvas. -->
        <xsl:for-each select="$startupResolution[last()]">

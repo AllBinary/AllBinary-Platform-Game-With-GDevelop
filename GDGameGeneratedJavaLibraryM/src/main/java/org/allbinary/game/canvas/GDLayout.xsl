@@ -94,6 +94,7 @@ Created By: Travis Berthelot
                 import org.allbinary.game.input.event.RawKeyEventHandler;
                 import org.allbinary.game.layer.AllBinaryGameLayerManager;
                 import org.allbinary.game.layer.GDGameLayer;
+                import org.allbinary.game.layer.GDCameraProjection;
                 import org.allbinary.game.layer.GDParticleEmitter;
                 import org.allbinary.game.layer.form.GDFormInputProcessor;
                 import org.allbinary.game.layout.BaseGDNodeStats;
@@ -808,8 +809,12 @@ Created By: Travis Berthelot
                                    <xsl:if test="gdStaticSprite='true' and count(animations/directions/sprites)=1 and ../events//actions[type/value='ChangeScaleWidth']/parameters[1]=name">
                                        gameLayer.pathFrame(this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>"),0,0);
                                    </xsl:if>
-                                   <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and (name=$tintTargets or name=$tintGroups or ../objects/behaviors[type='SmoothCamera::SmoothCamera' or type='MagneticEffect::MagneticEffect'] or behaviors[type='DraggablePhysics::DraggablePhysics'] or (../objects[bakedTileMap='true'] and not(fixedPanelSize)) or behaviors[type='FaceForward::FaceForward'] or (behaviors[type='PlatformBehavior::PlatformerObjectBehavior'] and ../events//actions[type/value='CenterCameraOnObject']) or name=../events//actions[type/value='TourneVersPos']/parameters[1]) and not(gdBitmap)">
+                                   <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and (name=$tintTargets or name=$tintGroups or ../objects/behaviors[type='SmoothCamera::SmoothCamera' or type='MagneticEffect::MagneticEffect'] or behaviors[type='DraggablePhysics::DraggablePhysics'] or (../objects[bakedTileMap='true'] and not(fixedPanelSize)) or behaviors[type='FaceForward::FaceForward'] or (behaviors[type='PlatformBehavior::PlatformerObjectBehavior'] and ../events//actions[type/value='CenterCameraOnObject']) or name=../events//actions[type/value='TourneVersPos' or type/value='TourneVers']/parameters[1]) and not(gdBitmap)">
                                    gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
+                                   <xsl:if test="name=../events//actions[type/value='TourneVers']/parameters[1] and animations/directions/sprites[centerPoint/automatic='false' and centerPoint/x=originPoint/x and centerPoint/y=originPoint/y]">
+                                   gameLayer.gdObject.rotateAboutOrigin(<xsl:value-of select="animations/directions/sprites/originPoint/x"/>, <xsl:value-of select="animations/directions/sprites/originPoint/y"/>);
+                                   gameLayer.pathFrame(gameLayer.worldImage, gameLayer.gdObject.boxOriginX, gameLayer.gdObject.boxOriginY);
+                                   </xsl:if>
                                    </xsl:if>
                                    <!-- Keep a linked single-frame overlay aligned with its owner's origin. -->
                                    <xsl:variable name="overlayLink" select="../events//conditions[type/value='LinkedObjects::PickObjectsLinkedTo' and parameters[2]=current()/name and ../actions[type/value='SetXY' and parameters[1]=current()/name]][1]"/>
@@ -1009,6 +1014,9 @@ Created By: Travis Berthelot
                                    gameLayer.animate(layerDelta);
                                }
                            }
+                           <xsl:if test="type='Sprite' and behaviors[type='ButtonStates::ButtonFSM'] and count(animations[string-length(name)&gt;0])&gt;1 and not(animations[count(directions/sprites)!=1]) and count(../instances[name=current()/name])&gt;1">
+                           GDCameraProjection.getInstance().labelButtons(<xsl:call-template name="globals"><xsl:with-param name="name" select="name"/></xsl:call-template>.<xsl:value-of select="name"/>GDGameLayerList);
+                           </xsl:if>
 
                         }
                     </xsl:for-each>

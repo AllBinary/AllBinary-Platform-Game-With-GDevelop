@@ -30,7 +30,7 @@ extends ResourceInitialization
                 TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.createFactory());
         
         featuredAnimationInterfaceFactoryInterfaceFactory.add(
-                new GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory());
+                new GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory.DEFAULT_IMAGE_ANIMATIONS));
 
         featuredAnimationInterfaceFactoryInterfaceFactory.add(
                 new TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory());

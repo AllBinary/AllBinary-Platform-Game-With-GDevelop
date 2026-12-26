@@ -103,7 +103,7 @@ public class AndroidResources&#13;
         <xsl:for-each select="/template/sound" >
             <xsl:text>&#10;    public final int </xsl:text><xsl:value-of select="@name" /><xsl:text> = R.raw.</xsl:text><xsl:value-of select="@name" /><xsl:text>;&#10;</xsl:text>
         </xsl:for-each>
-        <xsl:if test="/template/blank" >
+        <xsl:if test="not(/template/resource[@name='blank'])" >
             <xsl:text>&#10;public final int blank = R.raw.blank;&#10;</xsl:text>
         </xsl:if>
     </xsl:template>

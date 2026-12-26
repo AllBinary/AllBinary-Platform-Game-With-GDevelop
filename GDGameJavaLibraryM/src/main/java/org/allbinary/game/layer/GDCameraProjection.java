@@ -1,6 +1,7 @@
 package org.allbinary.game.layer;
 
 import javax.microedition.lcdui.Graphics;
+import org.allbinary.util.BasicArrayList;
 
 public class GDCameraProjection {
     private static GDCameraProjection instance = new GDCameraProjection();
@@ -13,8 +14,30 @@ public class GDCameraProjection {
         GDCameraProjection.instance = projection;
     }
 
+    public void textBackdrop(final GDGameLayer layer, final String resource) throws Exception {
+    }
+
+    public void labelButtons(final BasicArrayList buttons) {
+    }
+
+    public Graphics beginLighting(final Graphics graphics) {
+        return graphics;
+    }
+
+    public void finishLighting(final Graphics screen, final Graphics scene) {
+    }
+
     public boolean readFrame(final Graphics graphics, final int[] pixels, final int width, final int height) {
         return false;
+    }
+
+    public int clipViewport(final Graphics graphics, final int x, final int y, final int width, final int height) {
+        graphics.clipRect(x, y, width, height);
+        return 0;
+    }
+
+    public void restoreViewport(final Graphics graphics, final int saved, final int x, final int y, final int width, final int height) {
+        graphics.setClip(x, y, width, height);
     }
 
     public boolean viewport(final Graphics graphics,final int x,final int y,final float scaleX,final float scaleY) {

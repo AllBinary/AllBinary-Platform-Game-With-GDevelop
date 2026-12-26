@@ -30,7 +30,7 @@ public final class GDRenderView {
         final int clipH=graphics.getClipHeight();
         if (x>=clipX+clipW || y>=clipY+clipH || x+width<=clipX || y+height<=clipY) { return true; }
         final GDCameraProjection projection=GDCameraProjection.getInstance();
-        graphics.clipRect(x,y,width,height);
+        final int saved = projection.clipViewport(graphics,x,y,width,height);
         boolean mapped=false;
         try {
             mapped=projection.viewport(graphics,x,y,(float)width/this.width,(float)height/this.height);
@@ -43,7 +43,7 @@ public final class GDRenderView {
             }
         } finally {
             if (mapped) { projection.transform(graphics,1.0); }
-            graphics.setClip(clipX,clipY,clipW,clipH);
+            projection.restoreViewport(graphics,saved,clipX,clipY,clipW,clipH);
         }
         return true;
     }

@@ -5,7 +5,15 @@ import javax.microedition.lcdui.Image;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.view.InputDevice;
+import android.view.KeyEvent;
+import android.widget.EditText;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
 import android.view.View;
 
 import org.allbinary.AllBinaryAndroidGameInitializationUtil;
@@ -18,6 +26,8 @@ import org.allbinary.business.advertisement.GameAdStateFactory;
 import org.allbinary.configuration.ApplicationConfiguration;
 import org.allbinary.emulator.InitEmulatorFactory;
 import org.allbinary.game.canvas.GDGameSoftwareInfo;
+import org.allbinary.game.canvas.GDGameInputProcessor;
+import org.allbinary.game.layout.GDPointer;
 
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.game.configuration.GameConfigurationCentral;
@@ -39,6 +49,142 @@ public class GDGameAndroidActivityBase extends GameMidletActivity
 //        return GDGameClientInformationInterfaceFactory.getInstance();
 //    }
     
+    // Only the button state is installed globally. A pending touch belongs to this activity.
+    private static final class AndroidPointer extends GDPointer {
+        private void press(final int button) {
+            this.recordButton(button);
+        }
+    }
+
+    private final AndroidPointer pointer = new AndroidPointer();
+    private final Handler touchHandler = new Handler();
+    private final ArrayList<MotionEvent> pendingTouch = new ArrayList<MotionEvent>(1);
+    private final Runnable rightPress = new Runnable() {
+        @Override
+        public void run() {
+            GDGameAndroidActivityBase.this.sendPendingTouch(3);
+        }
+    };
+    private int touchSlop;
+
+    private void sendPendingTouch(final int button) {
+        this.touchHandler.removeCallbacks(this.rightPress);
+        if (this.pendingTouch.isEmpty()) { return; }
+        final MotionEvent down = this.pendingTouch.remove(0);
+        try {
+            if (button != 0) {
+                this.pointer.press(button);
+                super.dispatchTouchEvent(down);
+            }
+        } finally {
+            down.recycle();
+        }
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(final MotionEvent event) {
+        final int action = event.getAction() & MotionEvent.ACTION_MASK;
+        if (action == MotionEvent.ACTION_DOWN) {
+            this.sendPendingTouch(0);
+            final int buttons = Build.VERSION.SDK_INT >= 14 ? event.getButtonState() : 0;
+            final boolean mouse = Build.VERSION.SDK_INT >= 9
+                    && (event.getSource() & InputDevice.SOURCE_MOUSE) == InputDevice.SOURCE_MOUSE;
+            if (GDGameSoftwareInfo.USES_RIGHT_MOUSE_BUTTON && buttons == 0 && !mouse) {
+                this.pendingTouch.add(MotionEvent.obtain(event));
+                this.touchHandler.postAtTime(this.rightPress, event.getDownTime() + ViewConfiguration.getLongPressTimeout());
+                return true;
+            }
+            this.pointer.press((buttons & MotionEvent.BUTTON_SECONDARY) != 0 ? 3
+                    : (buttons & MotionEvent.BUTTON_TERTIARY) != 0 ? 2 : 1);
+        } else if (!this.pendingTouch.isEmpty()) {
+            if (action == MotionEvent.ACTION_CANCEL) {
+                this.sendPendingTouch(0);
+                return true;
+            }
+            final MotionEvent down = this.pendingTouch.get(0);
+            final float dx = event.getX() - down.getX();
+            final float dy = event.getY() - down.getY();
+            final boolean moved = dx * dx + dy * dy > this.touchSlop * this.touchSlop;
+            if (action == MotionEvent.ACTION_MOVE && !moved) { return true; }
+            // A drag or second finger commits a normal press. A delayed UP may beat the timeout callback.
+            final boolean held = action == MotionEvent.ACTION_UP && !moved
+                    && event.getEventTime() - down.getDownTime() >= ViewConfiguration.getLongPressTimeout();
+            this.sendPendingTouch(held ? 3 : 1);
+        }
+        return super.dispatchTouchEvent(event);
+    }
+
+    private final boolean[] physicalLetters = new boolean[26];
+    private boolean physicalSpaceDown;
+
+    private boolean acceptsGameTyping(final KeyEvent event) {
+        final View focus = this.getCurrentFocus();
+        if (focus instanceof EditText || (focus != null && focus.onCheckIsTextEditor())) { return false; }
+        if (event.isAltPressed() || (event.getMetaState() & (KeyEvent.META_CTRL_ON | KeyEvent.META_META_ON)) != 0) { return false; }
+        if (Build.VERSION.SDK_INT >= 9) {
+            final int source = event.getSource();
+            if ((source & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD
+                    || (source & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK) { return false; }
+        }
+        return true;
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(final KeyEvent event) {
+        final int code = event.getKeyCode();
+        if (code >= KeyEvent.KEYCODE_A && code <= KeyEvent.KEYCODE_Z) {
+            final int index = code - KeyEvent.KEYCODE_A;
+            if (event.getAction() == KeyEvent.ACTION_UP && this.physicalLetters[index]) {
+                this.physicalLetters[index] = false;
+                GDGameInputProcessor.enqueueLetter('A' + index, false);
+                return true;
+            }
+            if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                if (this.physicalLetters[index]) { return true; }
+                if (event.getRepeatCount() == 0 && this.acceptsGameTyping(event)
+                        && GDGameInputProcessor.enqueueLetter('A' + index, true)) {
+                    this.physicalLetters[index] = true;
+                    return true;
+                }
+            }
+        }
+        if (code == KeyEvent.KEYCODE_SPACE) {
+            if (event.getAction() == KeyEvent.ACTION_UP && this.physicalSpaceDown) {
+                this.releaseSpace();
+                return true;
+            }
+            if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                if (this.physicalSpaceDown) { return true; }
+                if (event.getRepeatCount() == 0 && this.acceptsGameTyping(event)
+                        && GDGameInputProcessor.enqueueSpace(true)) {
+                    this.physicalSpaceDown = true;
+                    return true;
+                }
+            }
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
+    private void releaseSpace() {
+        if (this.physicalSpaceDown) {
+            this.physicalSpaceDown = false;
+            GDGameInputProcessor.enqueueSpace(false);
+        }
+    }
+
+    @Override
+    public void onPause() {
+        for (int index = 0; index < this.physicalLetters.length; index++) {
+            if (this.physicalLetters[index]) {
+                this.physicalLetters[index] = false;
+                GDGameInputProcessor.enqueueLetter('A' + index, false);
+            }
+        }
+        this.releaseSpace();
+        this.sendPendingTouch(0);
+        super.onPause();
+    }
+
     public GDGameAndroidActivityBase()
     {
         //super(new ProgressHelper(AndroidResources.id.progressbar));
@@ -131,6 +277,8 @@ public class GDGameAndroidActivityBase extends GameMidletActivity
             //InApplicationPurchaseFactory.getInstance().init(this, bundle);
             //InApplicationPurchaseFactory.getInstance().add(new LockableFeature(UNLOCKED));
             
+            GDPointer.install(this.pointer);
+            this.touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
             super.onCreate(icicle);
 
             if (this.isStartable())

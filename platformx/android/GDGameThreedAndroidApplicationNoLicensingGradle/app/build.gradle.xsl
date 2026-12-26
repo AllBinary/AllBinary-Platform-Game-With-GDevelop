@@ -67,6 +67,40 @@ android {&#13;
 &#13;
 dependencies {&#13;
     //implementation "androidx.core:core:1.17.0"&#13;
-}</xsl:text></xsl:template>
+}
+
+// GDGenerator -Dgd.scene3d.java=true -Dgd.scene3d.android=true
+if (providers.gradleProperty('gdScene3d').isPresent()) {
+    def runtime = file('../../../../platform/android/GDGameThreedAndroidJavaLibraryM/src/scene3d')
+    android.defaultConfig.minSdkVersion 24
+    android.sourceSets.main {
+        manifest.srcFile new File(runtime, 'AndroidManifest.xml')
+        java.srcDirs = [new File(runtime, 'java'), 'src/scene3d/java']
+        assets.srcDirs = ['src/scene3d/assets']
+        res.srcDirs = []
+        resources.srcDirs = []
+    }
+    def shared = file('../../../../platform/j2se/GDGameScene3DJOGLJavaLibraryM/src/main/java/org/allbinary/game/scene3d')
+    def core = tasks.register('compileSceneCore', JavaCompile) {
+        source new File(shared, 'GDSceneCar3D.java'), new File(shared, 'GDSceneTerrainData.java'),
+                new File(shared, 'GDSceneTerrainBrush.java'), new File(shared, 'GDSceneBody.java'), new File(shared, 'GDSceneSphereMotion.java'),
+                new File(shared, 'GDSceneTweenTracks.java'), new File(shared, 'GDSceneGridPath.java'),
+                new File(shared, 'GDSceneSelection.java'), new File(shared, 'GDSceneRecords.java'),
+                new File(shared, 'GDSceneLights.java'), new File(shared, 'GDSceneScatter.java'),
+                new File(shared, 'GDSceneWaveSurface.java'), new File(shared, 'GDSceneDynamics.java'),
+                new File(shared, 'GDSceneEventState.java'), new File(shared, 'GDScenePromptState.java'),
+                new File(shared, 'GDSceneCharacterMotion.java'), new File(shared, 'GDSceneGlyphs.java')
+        classpath = files()
+        options.release = 8
+        destinationDirectory = layout.buildDirectory.dir('scene3d/core')
+    }
+    def library = tasks.register('sceneCoreJar', Jar) {
+        from core
+        archiveFileName = 'scene3d-core.jar'
+        destinationDirectory = layout.buildDirectory.dir('scene3d/libs')
+    }
+    dependencies { implementation files(library) }
+}
+</xsl:text></xsl:template>
 
 </xsl:stylesheet>

@@ -1,9 +1,8 @@
 package org.allbinary.game.scene3d;
 
-import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Arrays;
-import org.json.me.JSONArray;
-import org.json.me.JSONObject;
 
 /** Terrain3D Edits use normalized horizontal coordinates, before sculpt residuals. */
 final class GDSceneTerrainBrush {
@@ -26,9 +25,8 @@ final class GDSceneTerrainBrush {
         for (int i=0;i<heights.length;i++) { this.splat[i*4]=(byte)255; }
     }
 
-    private static double number(final JSONObject edit,final String key,final double fallback) throws Exception {
-        // The mobile JSONObject.optDouble expects strings. Strokes store JSON numbers.
-        return edit.has(key) ? edit.getDouble(key) : fallback;
+    private static double number(final HashMap<String,String> edit,final String key,final double fallback) throws Exception {
+        return edit.containsKey(key) ? Double.parseDouble(edit.get(key)) : fallback;
     }
 
     private static double clamp(final double value) { return Math.max(0,Math.min(1,value)); }
@@ -48,14 +46,14 @@ final class GDSceneTerrainBrush {
         return sum/9;
     }
 
-    void apply(final String resource) throws Exception {
-        if (resource.isEmpty()) { return; }
-        final JSONArray edits=new JSONArray(new String(GDGlbMesh.bytes(resource),StandardCharsets.UTF_8));
-        for (int n=0;n<edits.length();n++) { this.stroke(edits.getJSONObject(n)); }
+    static final String[] KEYS={"tool","x","y","toX","toY","radius","strength","height","z","toZ","layer","color","amount"};
+
+    void apply(final ArrayList<HashMap<String,String>> edits) throws Exception {
+        for (final HashMap<String,String> edit:edits) { this.stroke(edit); }
     }
 
-    private void stroke(final JSONObject edit) throws Exception {
-        final String tool=edit.getString("tool");
+    private void stroke(final HashMap<String,String> edit) throws Exception {
+        final String tool=edit.get("tool");
         final double ax=number(edit,"x",0.5);
         final double ay=number(edit,"y",0.5);
         final double bx=number(edit,"toX",ax);
@@ -70,7 +68,7 @@ final class GDSceneTerrainBrush {
         final double start=clamp(number(edit,"z",0));
         final double end=clamp(number(edit,"toZ",start));
         final int layer=Math.max(0,Math.min(3,(int)number(edit,"layer",1)-1));
-        final float[] tint=GDLighting3D.color(edit.optString("color","255;255;255"));
+        final float[] tint=GDSceneLights.color(edit.getOrDefault("color","255;255;255"));
         final int wetness=(int)Math.round(255*clamp(number(edit,"amount",1)));
         final boolean smoothing="smooth".equals(tool);
         final int passes=smoothing ? Math.max(1,(int)Math.round((1+9*strength)*this.cells/256)) : 1;

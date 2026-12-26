@@ -213,7 +213,7 @@ public final class GDInstructionState {
     private boolean inside(final GDGameLayer layer, final GPoint point) {
         if (!this.layerVisible(layer.gdObject.gdLayerName)) { return false; }
         if (layer.hasPathOrigin()) { return layer.pathContains(point.getX(),point.getY()); }
-        return RectangleCollisionUtil.getInstance().isInside(layer.getXP(), layer.getYP(), layer.getX2(), layer.getY2(),
+        return RectangleCollisionUtil.getInstance().isInside(layer.getXP(), layer.hitTop(), layer.getX2(), layer.hitBottom(),
                 layer.sliderCoordinate(point.getX(),point.getY(),true),layer.sliderCoordinate(point.getX(),point.getY(),false));
     }
 
@@ -462,7 +462,7 @@ public final class GDInstructionState {
             if (this.inside(layer, point)) { return true; }
         }
         if (layer.hasPathOrigin()) { return layer.pathContains(x,y); }
-        return RectangleCollisionUtil.getInstance().isInside(layer.getXP(), layer.getYP(), layer.getX2(), layer.getY2(), x, y);
+        return RectangleCollisionUtil.getInstance().isInside(layer.getXP(), layer.hitTop(), layer.getX2(), layer.hitBottom(), x, y);
     }
 
     public int clickedIndex(final BasicArrayList layers) throws Exception {
@@ -1563,7 +1563,7 @@ public final class GDInstructionState {
         for (int i = layers.size() - 1; i >= 0; i--) {
             final GDGameLayer layer = (GDGameLayer) layers.get(i);
             if (this.layerVisible(layer.gdObject.gdLayerName) && (selected < 0 || layer.getZP() > top) && !layer.isDestroyed()
-                    && rectangles.isInside(layer.getXP(), layer.getYP(), layer.getX2(), layer.getY2(),
+                    && rectangles.isInside(layer.getXP(), layer.hitTop(), layer.getX2(), layer.hitBottom(),
                         this.groupCoordinate(layer,x,true), this.groupCoordinate(layer,y,false))) {
                 selected = i;
                 top = layer.getZP();
@@ -1725,6 +1725,29 @@ public final class GDInstructionState {
                 if (!child.isDestroyed() && !attachment.base.isDestroyed()) { attachment.apply(child); }
             }
         }
+    }
+
+    // Scene placements use separate numeric bands for layers. Events see logical Z values.
+    private final HashMap<String, Integer> depthOffsets = new HashMap<>();
+    private final HashMap<String, Integer> creationDepths = new HashMap<>();
+
+    public void registerPlacementDepth(final GDObject object, final int logicalDepth, final boolean zeroDefault) {
+        final String layer = object.gdLayerName;
+        final int offset = object.zOrder - logicalDepth;
+        object.placementDepthBase = offset;
+        this.depthOffsets.put(layer, offset);
+        final int next = zeroDefault ? offset : object.zOrder == Integer.MAX_VALUE ? Integer.MAX_VALUE : object.zOrder + 1;
+        if (!this.creationDepths.containsKey(layer) || next > this.creationDepths.get(layer)) {
+            this.creationDepths.put(layer, next);
+        }
+    }
+
+    public int layerDepthOffset(final String layer) {
+        return this.depthOffsets.getOrDefault(layer, layer.isEmpty() ? 200 : 0);
+    }
+
+    int creationDepth(final String layer) {
+        return this.creationDepths.getOrDefault(layer, this.layerDepthOffset(layer));
     }
 
     private boolean initialDepthPending;

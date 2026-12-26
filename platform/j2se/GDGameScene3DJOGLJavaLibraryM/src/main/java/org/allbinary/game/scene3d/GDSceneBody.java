@@ -1,0 +1,306 @@
+package org.allbinary.game.scene3d;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+
+/** Shared generated body state for Scene3D renderers and collision resolution. */
+public class GDSceneBody {
+    public boolean selectedUnit;
+    public boolean pendingUnit;
+    double traversalCost=1;
+    boolean barrier;
+    final HashMap<String,double[]> points=new HashMap<>();
+    double point(final String key,final boolean horizontal) {
+        final double[] point=this.points.get(key);
+        if (point==null) { throw new IllegalArgumentException("Missing object point "+key); }
+        final double angle=Math.toRadians(this.angle);
+        final double dx=point[0]-this.width/2;
+        final double dy=point[1]-this.height/2;
+        return horizontal ? this.centerX()+Math.cos(angle)*dx-Math.sin(angle)*dy
+                : this.centerY()+Math.sin(angle)*dx+Math.cos(angle)*dy;
+    }
+    double trunk;
+    public void move(final double x,final double y) {
+        this.x=x;
+        this.y=y;
+    }
+    boolean navSurface;
+    boolean navObstacleOnly;
+    void resize(final double width,final double height) {
+        this.width=Math.max(0,width);
+        this.height=Math.max(0,height);
+    }
+
+    static final int JUMPED=1;
+    static final int LANDED=2;
+    boolean followX=true;
+    boolean followY=true;
+    boolean wantsJump;
+    boolean wantsRight;
+    boolean platform;
+    boolean jumpThrough;
+    boolean grounded;
+    boolean jumpHeld;
+    double gravity;
+    double jumpSpeed;
+    double sustain;
+    double jumpRemaining;
+    double fallLimit;
+    double shakeUntil;
+    double maximum;
+    double acceleration;
+    double deceleration;
+    double smooth;
+    double offsetX;
+    double offsetY;
+
+    int advancePlatform(final ArrayList<? extends GDSceneBody> pieces,final double seconds) {
+        int result=0;
+        if (this.wantsJump && !this.jumpHeld && this.grounded) {
+            this.vy=-this.jumpSpeed;
+            this.jumpRemaining=this.sustain;
+            this.grounded=false;
+            result|=GDSceneBody.JUMPED;
+        }
+        this.jumpHeld=this.wantsJump;
+        if (!this.wantsJump) { this.jumpRemaining=0; }
+        this.wantsJump=false;
+        if (this.jumpRemaining>0) { this.jumpRemaining=Math.max(0,this.jumpRemaining-seconds); }
+        else { this.vy=Math.min(this.fallLimit,this.vy+this.gravity*seconds); }
+        if (this.wantsRight) { this.vx=Math.min(this.maximum,this.vx+this.acceleration*seconds); }
+        else { this.vx=Math.max(0,this.vx-this.deceleration*seconds); }
+        this.wantsRight=false;
+        final double previousBottom=this.y+this.height/2;
+        final double previousTop=this.y-this.height/2;
+        this.x+=this.vx*seconds;
+        this.y+=this.vy*seconds;
+        final boolean wasGrounded=this.grounded;
+        this.grounded=false;
+        for (final GDSceneBody ground : pieces) {
+            if (!ground.platform || this.x+this.width/2<=ground.x || this.x-this.width/2>=ground.x+ground.width) { continue; }
+            if (this.vy>=0 && previousBottom<=ground.y+0.01 && this.y+this.height/2>=ground.y) {
+                this.y=ground.y-this.height/2;
+                this.vy=0;
+                this.grounded=true;
+            } else if (!ground.jumpThrough && this.vy<0 && previousTop>=ground.y+ground.height && this.y-this.height/2<=ground.y+ground.height) {
+                this.y=ground.y+ground.height+this.height/2;
+                this.vy=0;
+                this.jumpRemaining=0;
+            }
+        }
+        if (!wasGrounded && this.grounded) { result|=GDSceneBody.LANDED; }
+        return result;
+    }
+
+    boolean capsule;
+    boolean sphere;
+    boolean kinematic;
+    boolean meshCollider;
+    double restitution;
+    final double[] spin=new double[3];
+    boolean bullet;
+    double bodyGravity;
+    public final boolean model;
+    public double x;
+    public double y;
+    public double z;
+    double width;
+    double height;
+    double depth;
+    public double angle;
+    public double rotationX;
+    public double rotationY;
+    double modelRotationX;
+    double persistentX;
+    double persistentY;
+    private double angleFrom;
+    private double angleTo;
+    private double angleStart;
+    double angleDuration;
+
+    void turn(final double target,final double duration,final double now) {
+        this.angleFrom=this.angle;
+        this.angleTo=target;
+        this.angleStart=now;
+        this.angleDuration=duration;
+        if (duration<=0) { this.angle=target; }
+    }
+
+    void advanceTurn(final double elapsed) {
+        if (this.angleDuration<=0) { return; }
+        final double progress=Math.min(1,(elapsed-this.angleStart)/this.angleDuration);
+        this.angle=this.angleFrom+(this.angleTo-this.angleFrom)*progress;
+        if (progress==1) { this.angleDuration=0; }
+    }
+    boolean centeredZ;
+    boolean centerAtOrigin;
+    double meshShiftY;
+    double meshShiftZ;
+
+    // Some Y-up replacements for tall, origin-based scenery are entirely above
+    // the local XY plane and centered on both horizontal axes. Restore their base
+    // only when the authored height and the mesh proportions agree on Y-up.
+    void fitUpright(final double left,final double front,final double low,
+            final double width,final double height,final double depth) {
+        if (!this.centerAtOrigin || this.meshCollider || this.modelRotationX!=0 || this.modelRotationZ!=0
+                || this.depth<=Math.max(this.width,this.height) || this.width<=0 || this.height<=0
+                || height<=Math.max(width,depth) || low<depth/2 || depth<=0
+                || Math.abs(2*left+width)>width*0.01 || Math.abs(2*front+height)>height*0.01) { return; }
+        this.modelRotationX=90;
+        this.meshShiftY=-front;
+        this.meshShiftZ=-(low+depth/2);
+    }
+    public double centerZ() { return this.centeredZ || this.centerAtOrigin ? this.z : this.z+this.depth/2; }
+    boolean collider;
+    boolean pushable;
+    double falling;
+    double worldScale=100;
+    double density=1;
+    double massOverride;
+    double drag;
+    final HashMap<String,Double> clocks=new HashMap<>();
+    int layers=1;
+    int masks=1;
+    boolean visible=true;
+    double modelRotationZ;
+    public boolean physicsActive=true;
+    double originX;
+    double originY;
+    boolean fixedRotation;
+    double vx;
+    double vy;
+
+    public final HashMap<String,Double> variables=new HashMap<>();
+    double scale=1;
+
+    public double currentScale() { return this.scale; }
+    void scaleTo(final double value,final boolean center) {
+        if (value<=0) { throw new IllegalArgumentException("Invalid scale "+value); }
+        final double previous=this.centerZ();
+        final double ratio=value/this.scale;
+        this.width*=ratio;
+        this.height*=ratio;
+        this.depth*=ratio;
+        if (center) { this.z+=previous-this.centerZ(); }
+        this.scale=value;
+    }
+
+    final HashMap<String,String> strings=new HashMap<>();
+    final HashMap<String,String> initialStrings=new HashMap<>();
+    public String text(final String key) {
+        if (this.variables.containsKey(key)) {
+            final double value=this.variables.get(key);
+            return value==Math.rint(value) ? Long.toString((long)value) : Double.toString(value);
+        }
+        return this.strings.getOrDefault(key,this.initialStrings.getOrDefault(key,""));
+    }
+    String valueKey="";
+    private String property="";
+    private double valueDuration;
+    private double valueTime;
+    private double startValue;
+    private double targetValue;
+    void animateValue(final String key,final String property,final double target,final double duration) {
+        this.valueKey=key;
+        this.property=property;
+        this.startValue=this.variables.getOrDefault(property,0.0);
+        this.targetValue=target;
+        this.valueDuration=duration;
+        this.valueTime=0;
+        if (duration<=0) { this.variables.put(property,target); }
+    }
+    void advanceValue(final double dt) {
+        if (this.valueKey.isEmpty() || this.valueTime>=this.valueDuration) { return; }
+        this.valueTime=Math.min(this.valueDuration,this.valueTime+dt);
+        this.variables.put(this.property,this.startValue+(this.targetValue-this.startValue)*(this.valueTime/this.valueDuration));
+    }
+    void stopValue(final String key,final boolean finish) {
+        if (!this.valueKey.equals(key)) { return; }
+        if (finish) { this.variables.put(this.property,this.targetValue); }
+        this.valueKey="";
+    }
+
+    boolean valueFinished(final String key) {
+        return this.valueKey.equals(key) && this.valueTime>=this.valueDuration;
+    }
+
+    double hit(final double[] origin,final double[] direction) {
+        final double dx=this.centerX()-origin[0];
+        final double dy=this.centerY()-origin[1];
+        final double angle=Math.toRadians(this.angle);
+        final double c=Math.cos(angle);
+        final double s=Math.sin(angle);
+        final double[] center={dx*c+dy*s,dy*c-dx*s,this.z+this.depth/2-origin[2]};
+        final double[] vector={direction[0]*c+direction[1]*s,direction[1]*c-direction[0]*s,direction[2]};
+        final double[] half={this.width/2,this.height/2,this.depth/2};
+        double first=0;
+        double last=Double.POSITIVE_INFINITY;
+        for (int i=0;i<3;i++) {
+            final double from=center[i];
+            if (Math.abs(vector[i])<1e-9) {
+                if (Math.abs(from)>half[i]) { return Double.POSITIVE_INFINITY; }
+                continue;
+            }
+            final double a=(from-half[i])/vector[i];
+            final double b=(from+half[i])/vector[i];
+            first=Math.max(first,Math.min(a,b));
+            last=Math.min(last,Math.max(a,b));
+            if (first>last) { return Double.POSITIVE_INFINITY; }
+        }
+        return first;
+    }
+
+    final double startAngle;
+
+    public final String name;
+    public boolean keyboardMapped=true;
+    public boolean joystickMapped=true;
+    double angularSpeed;
+    final HashSet<String> simulated=new HashSet<>();
+
+    protected GDSceneBody(final String name,final boolean model,final double angle) {
+        this.name=name;
+        this.model=model;
+        this.startAngle=angle;
+    }
+    boolean matches(final String type) { return false; }
+    double centerX() { return this.model ? this.x : this.x+this.width/2-this.originX; }
+    double centerY() { return this.model ? this.y : this.y+this.height/2-this.originY; }
+
+    void snapHex(final double width,final double height,final double offsetX,final double offsetY) {
+        final double r=(this.x-offsetX)*4/(3*width);
+        final double q=(this.y-offsetY)/height-r/2;
+        final double s=-q-r;
+        long column=Math.round(r);
+        long row=Math.round(q);
+        final long diagonal=Math.round(s);
+        final double dq=Math.abs(row-q);
+        final double dr=Math.abs(column-r);
+        final double ds=Math.abs(diagonal-s);
+        if (dq>dr && dq>ds) { row=-column-diagonal; }
+        else if (dr>=ds) { column=-row-diagonal; }
+        this.move(offsetX+column*width*0.75,offsetY+(row+column/2.0)*height);
+    }
+
+    boolean encloses(final double eyeX,final double eyeY,final double eyeZ) {
+        if (this.model || this.rotationX!=0 || this.rotationY!=0 || eyeZ<=this.z || eyeZ>=this.z+this.depth) { return false; }
+        final double a=Math.toRadians(this.angle);
+        final double dx=eyeX-this.centerX();
+        final double dy=eyeY-this.centerY();
+        return Math.abs(dx*Math.cos(a)+dy*Math.sin(a))<this.width/2
+                && Math.abs(dy*Math.cos(a)-dx*Math.sin(a))<this.height/2;
+    }
+
+    double mass() {
+        if (this.massOverride>0) { return this.massOverride; }
+        double volume=this.width*this.depth*this.height;
+        if (this.sphere) { volume*=Math.PI/6; }
+        if (this.capsule) {
+            final double radius=Math.min(this.width,Math.min(this.height,this.depth))/2;
+            final double length=Math.max(this.width,Math.max(this.height,this.depth));
+            volume=Math.PI*radius*radius*(length-2*radius/3);
+        }
+        return volume*this.density/Math.pow(this.worldScale,3);
+    }
+}

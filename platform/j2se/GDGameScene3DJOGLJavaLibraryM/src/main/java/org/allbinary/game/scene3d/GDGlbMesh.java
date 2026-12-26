@@ -20,6 +20,9 @@ import org.json.me.JSONObject;
 /** Static, uncompressed glTF 2 mesh. Coordinate axes are retained as authored. */
 final class GDGlbMesh {
     private final Part[] parts;
+    final double left;
+    final double front;
+    final double low;
     final double width;
     final double height;
     final double depth;
@@ -178,6 +181,9 @@ final class GDGlbMesh {
         GDGlbMesh.descend(asset,roots,identity,data,file,bounds,new boolean[nodes.length()],parts,0);
         this.parts=parts.toArray(new Part[parts.size()]);
         if (this.parts.length==0) { throw new IOException("Empty glTF mesh"); }
+        this.left=bounds[0];
+        this.front=bounds[1];
+        this.low=bounds[2];
         this.width=bounds[3]-bounds[0];
         this.height=bounds[4]-bounds[1];
         this.depth=bounds[5]-bounds[2];

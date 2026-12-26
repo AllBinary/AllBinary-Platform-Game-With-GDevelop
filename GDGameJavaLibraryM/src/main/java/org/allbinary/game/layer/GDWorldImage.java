@@ -28,7 +28,9 @@ public final class GDWorldImage {
         this.height = this.source.getHeight();
     }
 
-    private GDWorldImage(final Image image) {
+    public Image getSource() { return this.source; }
+
+    public GDWorldImage(final Image image) {
         this.source = image;
         this.width = image.getWidth();
         this.height = image.getHeight();

@@ -59,6 +59,10 @@ public class GDResourceSelection {
         this.collectFrames(game, "eventsFunctionsExtensions");
     }
 
+    boolean isFirstFrame(final String name) {
+        return this.firstFrames.contains(name.toUpperCase(Locale.ROOT));
+    }
+
     private void collectFrames(final JSONObject parent, final String key) {
         final JSONArray items = parent.optJSONArray(key);
         if (items == null) { return; }

@@ -1,11 +1,20 @@
 package org.allbinary.game.scene3d;
 
-import org.allbinary.game.scene3d.GDJoglScene.Piece;
+import java.util.ArrayList;
 
-/** Desktop PhysicsCar3D controller. Wheelbase kinematics and ground contacts use scene units. */
+/** Wheelbase kinematics and ground contacts use scene units on every renderer. */
 final class GDSceneCar3D {
-    private final GDJoglScene scene;
-    private final Piece body;
+    interface World {
+        boolean key(final String name);
+        double axis(final boolean horizontal,final String id);
+        double terrainZ(final double x,final double y);
+        ArrayList<? extends GDSceneBody> bodies();
+        void vehicleMotion(final double speed,final double steering);
+        void contact();
+    }
+
+    private final World scene;
+    private final GDSceneBody body;
     private final String[] controls;
     private final double limit;
     private final double startSteer;
@@ -33,7 +42,7 @@ final class GDSceneCar3D {
     private double speed;
     private boolean grounded;
 
-    GDSceneCar3D(final GDJoglScene scene,final Piece body,final String[] controls,final double[] settings,final double[] gears) {
+    GDSceneCar3D(final World scene,final GDSceneBody body,final String[] controls,final double[] settings,final double[] gears) {
         this.scene=scene;
         this.body=body;
         this.controls=controls;
@@ -61,8 +70,49 @@ final class GDSceneCar3D {
         }
     }
 
-    GDSceneCar3D copyFor(final Piece piece) {
+    GDSceneCar3D copyFor(final GDSceneBody piece) {
         return new GDSceneCar3D(this.scene,piece,this.controls,this.settings,this.gears);
+    }
+
+    private double liftAboveWall;
+    private double pitchCorrection;
+    double cameraPitch;
+    double cameraHeight;
+
+    double restorePitch(final double current) {
+        return current==this.cameraPitch ? current-this.pitchCorrection : current;
+    }
+
+    // A long wall can separate the car and camera even if the eye is outside the wall.
+    // Test the horizontal sight segment in each wall's local frame. Raise immediately
+    // when blocked, then ease back to the authored pose after the obstruction clears.
+    void clearView(final double eyeX,final double eyeY,final double eyeZ,final double pitch,final double seconds) {
+        final double x=eyeX-this.body.x;
+        final double y=eyeY-this.body.y;
+        final double distance=Math.hypot(x,y);
+        final double target=this.body.z;
+        double lift=0;
+        if (distance>1) {
+            final double[] direction={x/distance,y/distance,0};
+            final double[] origin={this.body.x,this.body.y,target};
+            for (final GDSceneBody wall:this.scene.bodies()) {
+                if (wall==this.body || wall.model || !wall.visible || !wall.collider || !wall.physicsActive
+                        || wall.pushable || wall.rotationX!=0 || wall.rotationY!=0 || wall.z>Math.max(target,eyeZ)) { continue; }
+                final double top=wall.z+wall.depth;
+                if (top<=target+1) { continue; }
+                origin[2]=wall.z+wall.depth/2;
+                final double entry=wall.hit(origin,direction);
+                if (entry<1 || entry>distance) { continue; }
+                final double padding=Math.max(4,this.body.depth*0.25);
+                final double required=target+(top+padding)*distance/entry;
+                lift=Math.max(lift,required-eyeZ);
+            }
+        }
+        this.liftAboveWall=Math.max(lift,this.liftAboveWall*Math.exp(-8*seconds));
+        if (this.liftAboveWall<0.01) { this.liftAboveWall=0; }
+        this.cameraHeight=eyeZ+this.liftAboveWall;
+        this.pitchCorrection=Math.atan2(this.cameraHeight-target,distance)-Math.atan2(eyeZ-target,distance);
+        this.cameraPitch=pitch+this.pitchCorrection;
     }
 
     private static double toward(final double current,final double target,final double amount) {
@@ -70,6 +120,8 @@ final class GDSceneCar3D {
     }
 
     void reset() {
+        this.pitchCorrection=0;
+        this.liftAboveWall=0;
         this.gear=1;
         this.shifting=0;
         this.steering=0;
@@ -89,7 +141,7 @@ final class GDSceneCar3D {
 
     void update(final double seconds) {
         final double steer=Math.max(-1,Math.min(1,(this.scene.key(this.controls[3])?1:0)
-                -(this.scene.key(this.controls[2])?1:0)+(this.steeringSet ? this.steeringInput : this.scene.axis(true))));
+                -(this.scene.key(this.controls[2])?1:0)+(this.steeringSet ? this.steeringInput : this.scene.axis(true,"Primary"))));
         final int drive=(int)Math.signum((this.scene.key(this.controls[0])?1:0)-(this.scene.key(this.controls[1])?1:0)
                 +(this.driveSet ? this.driveInput : -this.scene.axis(false,"Secondary")));
         this.steeringSet=false;
@@ -97,8 +149,7 @@ final class GDSceneCar3D {
         final boolean hand=this.scene.key(this.controls[4]);
         final int steps=Math.max(1,(int)Math.ceil(seconds*120));
         for (int i=0;i<steps;i++) { this.move(seconds/steps,drive,steer,hand); }
-        this.scene.vehicleSpeed=this.speed;
-        this.scene.steerAngle=this.steering;
+        this.scene.vehicleMotion(this.speed,this.steering);
     }
 
     private void move(final double dt,final int throttle,final double turn,final boolean hand) {
@@ -141,17 +192,17 @@ final class GDSceneCar3D {
         final double oldY=this.body.y;
         this.body.x+=c*this.speed*dt;
         this.body.y+=s*this.speed*dt;
-        for (final Piece obstacle : this.scene.pieces) {
+        for (final GDSceneBody obstacle : this.scene.bodies()) {
             if (obstacle==this.body || !obstacle.physicsActive || !obstacle.collider || (this.body.layers&obstacle.masks)==0 || (obstacle.layers&this.body.masks)==0) { continue; }
             if (obstacle.pushable) {
                 this.displace(obstacle,dt,c,s);
             } else if (obstacle.rotationY==0 && obstacle.z+obstacle.depth>this.body.z+this.radius
                     && obstacle.z<this.body.z+this.body.depth
-                    && Math.abs(this.body.x-GDJoglScene.centerX(obstacle))<((obstacle.trunk>0?obstacle.trunk:obstacle.width)+Math.abs(c)*this.body.width+Math.abs(s)*this.body.height)/2
-                    && Math.abs(this.body.y-GDJoglScene.centerY(obstacle))<((obstacle.trunk>0?obstacle.trunk:obstacle.height)+Math.abs(s)*this.body.width+Math.abs(c)*this.body.height)/2) {
+                    && Math.abs(this.body.x-obstacle.centerX())<((obstacle.trunk>0?obstacle.trunk:obstacle.width)+Math.abs(c)*this.body.width+Math.abs(s)*this.body.height)/2
+                    && Math.abs(this.body.y-obstacle.centerY())<((obstacle.trunk>0?obstacle.trunk:obstacle.height)+Math.abs(s)*this.body.width+Math.abs(c)*this.body.height)/2) {
                 this.body.move(oldX,oldY);
                 this.speed=0;
-                this.scene.contacts++;
+                this.scene.contact();
             }
         }
         final double half=this.wheelbase/2;
@@ -172,11 +223,11 @@ final class GDSceneCar3D {
 
     private double support(final double x,final double y) {
         double z=this.scene.terrainZ(x,y);
-        for (final Piece ramp : this.scene.pieces) {
+        for (final GDSceneBody ramp : this.scene.bodies()) {
             if (!ramp.collider || ramp.pushable || ramp.model) { continue; }
             final double angle=Math.toRadians(ramp.angle);
-            final double dx=x-GDJoglScene.centerX(ramp);
-            final double dy=y-GDJoglScene.centerY(ramp);
+            final double dx=x-ramp.centerX();
+            final double dy=y-ramp.centerY();
             final double along=dx*Math.cos(angle)+dy*Math.sin(angle);
             if (Math.abs(dy*Math.cos(angle)-dx*Math.sin(angle))>ramp.height/2) { continue; }
             if (ramp.rotationY==0) {
@@ -195,9 +246,9 @@ final class GDSceneCar3D {
         return z;
     }
 
-    private void displace(final Piece other,final double dt,final double c,final double s) {
-        final double dx=GDJoglScene.centerX(other)-this.body.x;
-        final double dy=GDJoglScene.centerY(other)-this.body.y;
+    private void displace(final GDSceneBody other,final double dt,final double c,final double s) {
+        final double dx=other.centerX()-this.body.x;
+        final double dy=other.centerY()-this.body.y;
         final double front=c*dx+s*dy;
         final double side=c*dy-s*dx;
         final double radius=Math.min(other.height,other.width)/2;
@@ -208,14 +259,14 @@ final class GDSceneCar3D {
                 other.vx=c*this.speed*0.85-s*Math.copySign(impulse/2,side);
                 other.vy=s*this.speed*0.85+c*Math.copySign(impulse/2,side);
                 other.falling=-impulse*0.35;
-                this.scene.contacts++;
+                this.scene.contact();
             }
         }
         other.x+=other.vx*dt;
         other.y+=other.vy*dt;
         other.falling+=this.gravity*dt;
         other.z-=other.falling*dt;
-        final double floor=this.support(GDJoglScene.centerX(other),GDJoglScene.centerY(other));
+        final double floor=this.support(other.centerX(),other.centerY());
         if (other.z<floor) {
             other.z=floor;
             other.falling=0;

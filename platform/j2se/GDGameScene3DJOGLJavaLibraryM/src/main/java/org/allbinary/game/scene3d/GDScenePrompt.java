@@ -7,38 +7,16 @@ import java.util.HashSet;
 import org.allbinary.game.scene3d.GDJoglScene.Piece;
 
 /** A named interaction, optionally anchored to a projected world location. */
-final class GDScenePrompt {
+final class GDScenePrompt extends GDScenePromptState<Piece> {
     private final GDJoglScene scene;
-    private final Piece box;
     private final GDSceneLabel shortcut;
     private final GDSceneLabel message;
-    private final String[] art;
-    private final double[][] parts;
-    private final boolean clickable;
-    private final boolean pointer;
-    private String previous="";
-    private double held;
-    private boolean consumed;
-    private boolean anchored;
-    boolean triggered;
-    String key="e";
-    String keyLabel="E";
-    String gamepad="";
-    String gamepadLabel="";
-    String disabledReason="";
-    boolean disabled;
-    double duration;
-
     GDScenePrompt(final GDJoglScene scene, final Piece box, final String[] art, final double[][] parts,
             final GDSceneLabel shortcut, final GDSceneLabel message, final boolean clickable, final boolean pointer) {
+        super(box,art,parts,clickable,pointer);
         this.scene=scene;
-        this.box=box;
-        this.art=art;
-        this.parts=parts;
         this.shortcut=shortcut;
         this.message=message;
-        this.clickable=clickable;
-        this.pointer=pointer;
     }
 
     void collect(final HashSet<String> assets, final HashMap<String,BufferedImage> images) {
@@ -49,47 +27,18 @@ final class GDScenePrompt {
         }
     }
 
-    void begin() {
-        this.box.visible=false;
-        this.triggered=false;
-    }
-
-    void clear() {
-        this.begin();
-        this.held=0;
-        this.consumed=false;
-        this.previous="";
-    }
-
     void anchor(final double x, final double y, final double z, final String text, final double seconds) {
         final int[] view=this.scene.project(x,y,z);
-        this.box.x=view[0]*this.scene.width/(double)this.scene.viewportWidth()-this.box.width/2;
-        this.box.y=view[1]*this.scene.height/(double)this.scene.viewportHeight()-this.box.height-(this.pointer?this.parts[4][3]:0);
+        this.place(view[0]*this.scene.width/(double)this.scene.viewportWidth(),
+                view[1]*this.scene.height/(double)this.scene.viewportHeight());
         this.show(text,true,seconds);
     }
 
     void show(final String text, final boolean world, final double seconds) {
-        this.anchored=world;
-        this.box.visible=true;
         this.shortcut.update(this.keyLabel);
         this.message.update(this.disabled && !this.disabledReason.isEmpty()?this.disabledReason:text);
-        final double x=this.scene.pointerOnLayerX()-this.box.x;
-        final double y=this.scene.pointerOnLayerY()-this.box.y;
-        final boolean over=this.clickable && x>=0 && x<this.box.width && y>=0 && y<this.box.height;
-        final boolean down=this.scene.key(this.key) || over && this.scene.pressed;
-        if (!down || this.disabled || !this.previous.equals(text)) {
-            this.held=0;
-            this.consumed=false;
-        }
-        this.previous=text;
-        if (this.disabled || this.consumed) { return; }
-        if (this.duration>0) {
-            if (down) { this.held+=seconds; }
-            this.triggered=this.held>=this.duration;
-        } else {
-            this.triggered=this.scene.keyEdge(this.key) || over && this.scene.justPressed;
-        }
-        if (this.triggered) { this.consumed=true; }
+        this.update(text,world,seconds,this.scene.pointerOnLayerX(),this.scene.pointerOnLayerY(),
+                this.scene.key(this.key),this.scene.keyEdge(this.key),this.scene.pressed,this.scene.justPressed);
     }
 
     private void drawPart(final GL2 gl, final HashMap<String,BufferedImage> images, final int index, final double ratio) {

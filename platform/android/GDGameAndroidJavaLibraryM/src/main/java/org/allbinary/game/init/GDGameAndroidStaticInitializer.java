@@ -4,6 +4,8 @@ import org.allbinary.game.resource.ResourceInitialization;
 import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory;
 import javax.microedition.lcdui.CommandListener;
 import org.allbinary.game.configuration.GDGameGameFeatures;
+import org.allbinary.game.layer.GDCameraProjection;
+import org.allbinary.game.layer.GDRichText;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 
 public class GDGameAndroidStaticInitializer 
@@ -15,6 +17,8 @@ extends GDGameStaticInitializer
             final ResourceInitialization[] resourceInitializationArray, final int portion)
     {
         super(resourceInitializationArray, portion);
+        GDCameraProjection.install(new GDAndroidCameraProjection());
+        GDRichText.install(new GDAndroidRichText());
     }
     
     @Override

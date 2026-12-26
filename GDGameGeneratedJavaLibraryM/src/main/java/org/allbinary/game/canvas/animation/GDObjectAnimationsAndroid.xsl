@@ -38,7 +38,7 @@ Created By: Travis Berthelot
                 this.add<xsl:value-of select="name" />SpriteAnimations(imageCache);
             </xsl:when>
 
-            <xsl:when test="$typeValue = 'TileMap::CollisionMask' or $typeValue = 'TileMap::TileMap' or type = 'TiledSpriteObject::TiledSprite' or $typeValue = 'ParticleSystem::ParticleEmitter'" >
+            <xsl:when test="$typeValue = 'TileMap::CollisionMask' or $typeValue = 'TileMap::TileMap' or type = 'TiledSpriteObject::TiledSprite' or type = 'PanelSpriteObject::PanelSprite' or $typeValue = 'ParticleSystem::ParticleEmitter'" >
                 this.add<xsl:value-of select="name" />TileMapAndParticleSystemAnimations(imageCache);
             </xsl:when>
 
@@ -163,7 +163,8 @@ Created By: Travis Berthelot
                     <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getHeight(),
                     angleIncrement
                     </xsl:if>
-                    <xsl:for-each select="directions" >,
+                    <!-- The rotation factory has one timing policy per animation, even for directional sheets. -->
+                    <xsl:for-each select="directions[1]" >,
                     new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="round(timeBetweenFrames * 1000)" />)
                     </xsl:for-each>
                     <xsl:if test="not(contains($hasMoreThanOneImageOrRotationDisabled, 'found'))" >, true</xsl:if>)
@@ -233,7 +234,7 @@ Created By: Travis Berthelot
                                     <xsl:if test="not(contains($hasInstance, 'found'))" >
                                         //No instance available - probably should not set instance values here anyways.
                                         <xsl:if test="contains($hasOriginPointX, 'found')" >
-                                        <xsl:value-of select="$name" />ImageArray[0].getHeight(), <xsl:value-of select="$name" />ImageArray[0].getHeight()
+                                        <xsl:value-of select="$name" />ImageArray[0].<xsl:choose><xsl:when test="objects[name=$name and animations and not(animations[count(directions/sprites)!=1])]">getWidth</xsl:when><xsl:otherwise>getHeight</xsl:otherwise></xsl:choose>(), <xsl:value-of select="$name" />ImageArray[0].getHeight()
                                         </xsl:if>
                                     </xsl:if>
                                     <xsl:for-each select="instances[name = $name][1]" >
@@ -251,7 +252,7 @@ Created By: Travis Berthelot
                                                     </xsl:if>
                                                 </xsl:if>
                                                 <xsl:if test="height != 0 and width != 0 and contains($hasOriginPointX, 'found')" >
-                                                    <xsl:value-of select="width" />, <xsl:value-of select="height" />
+                                                    <xsl:value-of select="round(width)" />, <xsl:value-of select="round(height)" />
                                                 </xsl:if>
                                             </xsl:if>
                                         </xsl:if>
@@ -327,9 +328,12 @@ Created By: Travis Berthelot
                             <xsl:variable name="last" ><xsl:value-of select="last()" /></xsl:variable>
                             <xsl:if test="hasCustomCollisionMask = 'true'" >
 
-                            <xsl:for-each select="customCollisionMask" >
+                            <xsl:for-each select="customCollisionMask[1]" >
                 //customCollisionMask - <xsl:value-of select="$image" />
                                     <xsl:if test="$position = 1" >
+                <xsl:variable name="sourceSizedMask" select="count(ancestor::objects[1]/animations/directions/sprites)=1
+                    and ../originPoint[x=0 and y=0] and not(ancestor::layouts[1]/instances[name=$name and (width &gt; 0 or height &gt; 0)])"/>
+                <xsl:if test="not($sourceSizedMask)">
                                     <xsl:if test="$name != 'Player'" >
                                         //non Player
                                         final float hackScale = this.scale * 0.67f;
@@ -338,13 +342,30 @@ Created By: Travis Berthelot
                                         //Player
                                         final float hackScale = 0.125f * scale;
                                     </xsl:if>
+                </xsl:if>
                 //this.logUtil.putF("<xsl:value-of select="$name" /> hackScale: " + hackScale, this, this.commonStrings.INIT);
 
-                final float widthF = ((<xsl:value-of select="array[3]/x" /> - <xsl:value-of select="array[1]/x" />) * hackScale);
-                final float heightF = ((<xsl:value-of select="array[4]/y" /> - <xsl:value-of select="array[1]/y" />) * hackScale);
+                <!-- The Android rectangle table stores one bounding box per frame. Include all polygon vertices. -->
+                <xsl:variable name="minx"><xsl:for-each select="../customCollisionMask/array/x"><xsl:sort select="." data-type="number" order="ascending"/><xsl:if test="position() = 1"><xsl:value-of select="."/></xsl:if></xsl:for-each></xsl:variable>
+                <xsl:variable name="maxx"><xsl:for-each select="../customCollisionMask/array/x"><xsl:sort select="." data-type="number" order="descending"/><xsl:if test="position() = 1"><xsl:value-of select="."/></xsl:if></xsl:for-each></xsl:variable>
+                <xsl:variable name="miny"><xsl:for-each select="../customCollisionMask/array/y"><xsl:sort select="." data-type="number" order="ascending"/><xsl:if test="position() = 1"><xsl:value-of select="."/></xsl:if></xsl:for-each></xsl:variable>
+                <xsl:variable name="maxy"><xsl:for-each select="../customCollisionMask/array/y"><xsl:sort select="." data-type="number" order="descending"/><xsl:if test="position() = 1"><xsl:value-of select="."/></xsl:if></xsl:for-each></xsl:variable>
+                <xsl:choose>
+                    <xsl:when test="$sourceSizedMask">
+                        // The visible sprite uses native coordinates, excluding transparent rotation padding.
+                        final Rectangle <xsl:value-of select="$name" /><xsl:value-of select="$animationName" /><xsl:value-of select="$position" />CollisionMask = new Rectangle(
+                            this.pointFactory.createXY((int) (<xsl:value-of select="$minx" /> * this.scale), (int) (<xsl:value-of select="$miny" /> * this.scale)),
+                            (int) ((<xsl:value-of select="$maxx" /> - <xsl:value-of select="$minx" />) * this.scale),
+                            (int) ((<xsl:value-of select="$maxy" /> - <xsl:value-of select="$miny" />) * this.scale));
+                    </xsl:when>
+                    <xsl:otherwise>
+                final float widthF = (float) ((<xsl:value-of select="$maxx" /> - <xsl:value-of select="$minx" />) * hackScale);
+                final float heightF = (float) ((<xsl:value-of select="$maxy" /> - <xsl:value-of select="$miny" />) * hackScale);
                 final Rectangle <xsl:value-of select="$name" /><xsl:value-of select="$animationName" /><xsl:value-of select="$position" />CollisionMask = new Rectangle(
-                                this.pointFactory.createXY((int) (<xsl:value-of select="array[1]/x" /> + widthF / 4), (int) (<xsl:value-of select="array[1]/y" /> + heightF / 4)), 
+                                this.pointFactory.createXY((int) (<xsl:value-of select="$minx" /> + widthF / 4), (int) (<xsl:value-of select="$miny" /> + heightF / 4)),
                                 (int) widthF, (int) heightF);
+                    </xsl:otherwise>
+                </xsl:choose>
 
 //                this.logUtil.putF("Rectangle: " + <xsl:value-of select="$name" /><xsl:value-of select="$animationName" /><xsl:value-of select="$position" />CollisionMask, this, this.commonStrings.PROCESS);
 
@@ -371,7 +392,7 @@ Created By: Travis Berthelot
                                 </xsl:if>
                             </xsl:if>
 
-                            <xsl:for-each select="customCollisionMask" >
+                            <xsl:for-each select="customCollisionMask[1]" >
                                 <xsl:if test="contains($hasMoreThanOneImageOrRotationDisabled, 'found')" >
                 rectangleArrayOfArrays[<xsl:value-of select="$animationPosition - 1" />][<xsl:value-of select="$position - 1" />] = <xsl:value-of select="$animationName1" />CollisionMask;
                                 </xsl:if>
@@ -452,13 +473,18 @@ Created By: Travis Berthelot
                                 </xsl:if>
                             </xsl:if>
                             
-                            <xsl:for-each select="customCollisionMask" >
+                            <xsl:for-each select="customCollisionMask[1]" >
                 //this.logUtil.putF("<xsl:value-of select="$name" /> scale: " + scale, this, this.commonStrings.INIT);
                 
-                final float widthF = ((<xsl:value-of select="array[3]/x" /> - <xsl:value-of select="array[1]/x" />) * hackScale);
-                final float heightF = ((<xsl:value-of select="array[4]/y" /> - <xsl:value-of select="array[1]/y" />) * hackScale);
+                <!-- The Android rectangle table stores one bounding box per frame. Include all polygon vertices. -->
+                <xsl:variable name="minx"><xsl:for-each select="../customCollisionMask/array/x"><xsl:sort select="." data-type="number" order="ascending"/><xsl:if test="position() = 1"><xsl:value-of select="."/></xsl:if></xsl:for-each></xsl:variable>
+                <xsl:variable name="maxx"><xsl:for-each select="../customCollisionMask/array/x"><xsl:sort select="." data-type="number" order="descending"/><xsl:if test="position() = 1"><xsl:value-of select="."/></xsl:if></xsl:for-each></xsl:variable>
+                <xsl:variable name="miny"><xsl:for-each select="../customCollisionMask/array/y"><xsl:sort select="." data-type="number" order="ascending"/><xsl:if test="position() = 1"><xsl:value-of select="."/></xsl:if></xsl:for-each></xsl:variable>
+                <xsl:variable name="maxy"><xsl:for-each select="../customCollisionMask/array/y"><xsl:sort select="." data-type="number" order="descending"/><xsl:if test="position() = 1"><xsl:value-of select="."/></xsl:if></xsl:for-each></xsl:variable>
+                final float widthF = (float) ((<xsl:value-of select="$maxx" /> - <xsl:value-of select="$minx" />) * hackScale);
+                final float heightF = (float) ((<xsl:value-of select="$maxy" /> - <xsl:value-of select="$miny" />) * hackScale);
                 final Rectangle <xsl:value-of select="$name" /><xsl:value-of select="$animationName" /><xsl:value-of select="$position" />CollisionMask = new Rectangle(
-                                pointFactory.createXY((int) (<xsl:value-of select="array[1]/x" /> + widthF / 4), (int) (<xsl:value-of select="array[1]/y" /> + heightF / 4)), 
+                                pointFactory.createXY((int) (<xsl:value-of select="$minx" /> + widthF / 4), (int) (<xsl:value-of select="$miny" /> + heightF / 4)),
                                 (int) widthF, (int) heightF);
                 
 <!--  
@@ -510,12 +536,13 @@ Created By: Travis Berthelot
             }
             </xsl:when>
 
-            <xsl:when test="$typeValue = 'TileMap::CollisionMask' or $typeValue = 'TileMap::TileMap' or type = 'TiledSpriteObject::TiledSprite' or $typeValue = 'ParticleSystem::ParticleEmitter'" >
+            <xsl:when test="$typeValue = 'TileMap::CollisionMask' or $typeValue = 'TileMap::TileMap' or type = 'TiledSpriteObject::TiledSprite' or type = 'PanelSpriteObject::PanelSprite' or $typeValue = 'ParticleSystem::ParticleEmitter'" >
                 <xsl:variable name="stringValue" select="string" />
             private void add<xsl:value-of select="name" />TileMapAndParticleSystemAnimations(final ImageCache imageCache) throws Exception {
                 <xsl:if test="not(contains($name, 'btn_'))" >
                 //Animation Total: <xsl:value-of select="count(animations)" />
 
+                <xsl:if test="type != 'PanelSpriteObject::PanelSprite'">
                 final Image[] <xsl:value-of select="name" />ImageArray = (Image[]) imageCache.getHashtableP().get(this.specialAnimationResources.<xsl:value-of select="$nameInUpperCase" />_IMAGE_ARRAY_NAME);
 
                 if(<xsl:value-of select="name" />ImageArray == null) {
@@ -524,6 +551,7 @@ Created By: Travis Berthelot
                     this.logUtil.putF("<xsl:value-of select="name" />ImageArray found", this, this.commonStrings.INIT);
                 }
 
+                </xsl:if>
                 final AnimationInterfaceFactoryInterface[] <xsl:value-of select="name" />AnimationInterfaceFactoryInterfaceArray = new AnimationInterfaceFactoryInterface[] {
                     NullRotationAnimationFactory.getFactoryInstance()
                 };
@@ -651,7 +679,7 @@ Created By: Travis Berthelot
                             final int fontSize = scaleProperties.scaleHeight;
                             scaleProperties.scaleHeight = (int) fontSize - (fontSize / 4);
                             this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, scaleProperties.scaleHeight);
-                            this.logUtil.putF(new StringMaker().append("setInitialScale - font: ").appendint(font.getSize()).toString(), this, this.commonStrings.PROCESS);
+                            this.logUtil.putF(new StringMaker().append("setInitialScale - font: ").appendint(this.font.getSize()).toString(), this, CommonStrings.getInstance().PROCESS);
                         }
 
                     },
@@ -717,7 +745,7 @@ Created By: Travis Berthelot
                                 pointFactory.createXY(0, 0),
                 <xsl:for-each select="childrenContent" >
                     <xsl:for-each select="Background" >
-                        <xsl:value-of select="width" />, <xsl:value-of select="height" />
+                        <xsl:value-of select="round(width)" />, <xsl:value-of select="round(height)" />
                     </xsl:for-each>
                </xsl:for-each>
                                 );

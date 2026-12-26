@@ -2,16 +2,23 @@ package org.allbinary.game.scene3d;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import org.allbinary.game.scene3d.GDJoglScene.Piece;
+import java.util.function.Function;
 
 /** Physics3D spheres, with contact selection retained until the end of each event. */
-final class GDSceneSphereMotion {
-    private final GDJoglScene scene;
+final class GDSceneSphereMotion<Piece extends GDSceneBody> {
+    private final ArrayList<Piece> pieces;
+    private final HashMap<String,Piece> selection;
+    private final Function<Piece,ArrayList<double[]>> meshBounds;
     private final ArrayList<Piece> contacts=new ArrayList<>();
     private final HashMap<Piece,ArrayList<double[]>> faces=new HashMap<>();
     boolean active;
     int strikes;
-    GDSceneSphereMotion(final GDJoglScene scene) { this.scene=scene; }
+    GDSceneSphereMotion(final ArrayList<Piece> pieces,final HashMap<String,Piece> selection,
+            final Function<Piece,ArrayList<double[]>> meshBounds) {
+        this.pieces=pieces;
+        this.selection=selection;
+        this.meshBounds=meshBounds;
+    }
 
     void velocity(final Piece piece,final boolean angular,final int axis,final double speed) {
         if (angular) { piece.spin[axis]=speed; }
@@ -26,8 +33,8 @@ final class GDSceneSphereMotion {
             final Piece q=this.contacts.get(i+1);
             final boolean forward=p.matches(name) && q.matches(other);
             if (forward || (q.matches(name) && p.matches(other))) {
-                this.scene.selection.put(name,forward?p:q);
-                this.scene.selection.put(other,forward?q:p);
+                this.selection.put(name,forward?p:q);
+                this.selection.put(other,forward?q:p);
                 return true;
             }
         }
@@ -35,8 +42,8 @@ final class GDSceneSphereMotion {
     }
 
     private void resolve(final Piece ball,final Piece obstacle,final double radius) {
-        final double dx=ball.x-GDJoglScene.centerX(obstacle);
-        final double dy=ball.y-GDJoglScene.centerY(obstacle);
+        final double dx=ball.x-obstacle.centerX();
+        final double dy=ball.y-obstacle.centerY();
         final double dz=ball.centerZ()-obstacle.centerZ();
         if (Math.abs(dx)>obstacle.width/2+radius && Math.abs(dx)>obstacle.height/2+radius) { return; }
         final double heading=Math.toRadians(obstacle.angle);
@@ -45,8 +52,7 @@ final class GDSceneSphereMotion {
         final double x=c*dx+s*dy;
         final double y=c*dy-s*dx;
         if (obstacle.meshCollider && obstacle.model) {
-            final ArrayList<double[]> bounds=this.faces.computeIfAbsent(obstacle,p -> this.scene.meshes.get(p.asset)
-                    .collisionFaces(p.width,p.height,p.depth,p.modelRotationZ,p.modelRotationX));
+            final ArrayList<double[]> bounds=this.faces.computeIfAbsent(obstacle,this.meshBounds);
             final double height=ball.centerZ()-obstacle.z;
             for (final double[] box : bounds) {
                 final double u=x-Math.max(box[0],Math.min(x,box[3]));
@@ -91,7 +97,7 @@ final class GDSceneSphereMotion {
     void update(final double seconds) {
         this.contacts.clear();
         if (!this.active || seconds<=0) { return; }
-        for (final Piece ball : this.scene.pieces) {
+        for (final Piece ball : this.pieces) {
             ball.rotationX+=ball.spin[0]*seconds;
             ball.rotationY+=ball.spin[1]*seconds;
             ball.angle+=ball.spin[2]*seconds;
@@ -109,7 +115,7 @@ final class GDSceneSphereMotion {
                 ball.vx*=drag;
                 ball.vy*=drag;
                 ball.falling*=drag;
-                for (final Piece other : this.scene.pieces) {
+                for (final Piece other : this.pieces) {
                     if (other==ball || (!other.collider && !other.kinematic)
                             || (ball.layers&other.masks)==0 || (other.layers&ball.masks)==0) { continue; }
                     this.resolve(ball,other,radius);

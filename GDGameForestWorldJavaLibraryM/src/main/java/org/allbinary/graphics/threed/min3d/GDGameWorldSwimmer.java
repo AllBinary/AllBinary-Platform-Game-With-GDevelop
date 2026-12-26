@@ -30,13 +30,22 @@ public class GDGameWorldSwimmer
     public final boolean dryLand;
     //From the middle of the animal to its mouth
     public final float reach;
+    //1 for the first animal of the settings, 2 for the second. The same for all that are like it
+    public final int kind;
+    public final int firstLevel;
+    //One more like it from each of these levels on, and how many there are
+    public int[] moreLevelArray = new int[0];
+    public int more;
 
-    public GDGameWorldSwimmer(final WorldSwimmer worldSwimmer, final ActorRig actorRig, final String animal, final boolean dryLand, final float reach)
+    public GDGameWorldSwimmer(final WorldSwimmer worldSwimmer, final ActorRig actorRig, final String animal, final boolean dryLand, final float reach,
+        final int kind, final int firstLevel)
     {
         this.worldSwimmer = worldSwimmer;
         this.actorRig = actorRig;
         this.animal = animal;
         this.dryLand = dryLand;
         this.reach = reach;
+        this.kind = kind;
+        this.firstLevel = firstLevel;
     }
 }

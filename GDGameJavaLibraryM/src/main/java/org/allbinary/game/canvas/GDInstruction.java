@@ -40,6 +40,10 @@ public final class GDInstruction extends GDInstructionOperands {
             final String type, final boolean inverted, final String[] parameters) {
         super(scene, game);
         this.type = type;
+        if ("KeyFromTextPressed".equals(type) || "KeyFromTextReleased".equals(type)
+                || "AnyKeyPressed".equals(type) || "AnyKeyReleased".equals(type)) {
+            GDGameInputProcessor.registerLetterInput(scene);
+        }
         this.inverted = inverted;
         this.channels = channels;
         this.parameters = parameters;
@@ -2270,7 +2274,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 || this.type.equals("Checkbox::Checkbox::SetChecked")
                 || this.type.equals("DraggableSliderControl::DraggableSliderControl::SetValue")
                 || this.type.equals("BitmapText::SetTint") || this.type.equals("BitmapText::BitmapTextObject::SetText")
-                || this.type.equals("ScalableCapability::ScalableBehavior::SetValue") || this.type.equals("ChangeColor") || this.type.equals("Opacity") || this.type.equals("Rotate") || this.type.equals("RotateTowardPosition") || this.type.equals("TourneVersPos") || this.type.equals("MultitouchJoystick::MultitouchJoystick::ActivateJoystick") || this.type.equals("RotateTowardAngle")
+                || this.type.equals("ScalableCapability::ScalableBehavior::SetValue") || this.type.equals("ChangeColor") || this.type.equals("Opacity") || this.type.equals("Rotate") || this.type.equals("RotateTowardPosition") || this.type.equals("TourneVersPos") || this.type.equals("TourneVers") || this.type.equals("MultitouchJoystick::MultitouchJoystick::ActivateJoystick") || this.type.equals("RotateTowardAngle")
                 || this.type.equals("TiledUnitsBar::TiledUnitsBar::SetValue") || this.type.equals("TiledSpriteObject::Width") || this.type.equals("TiledSpriteObject::SetOpacity") || this.type.equals("TiledSpriteObject::XOffset") || this.type.equals("TiledSpriteObject::YOffset")
                 || this.type.equals("SeparateFromObjects") || this.type.equals("AddForceTowardPosition") || this.type.equals("PathfindingBehavior::MaxSpeed") || this.type.equals("PathfindingBehavior::SetDestination")
                 || this.type.equals("NavMeshPathfinding::MoveTo") || this.type.equals("CharacterMovement::ChooseAnimationDirection")
@@ -2432,7 +2436,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 }
                 return false;
             case "ZOrder":
-            case "Plan": return this.matches(object.zOrder,1);
+            case "Plan": return this.matches(object.zOrder - object.placementDepthBase,1);
             case "TileMap::TilemapJsonFile": return layer.tiledScene.file.equals(this.p(1));
             case "TileMap::DisplayMode": return layer.tiledScene.mode.equals(this.s(1));
             case "TileMap::LayerIndex": return this.matches(layer.tiledScene.index,1);
@@ -3146,11 +3150,11 @@ public final class GDInstruction extends GDInstructionOperands {
                 final double operandZ = this.n(2);
                 layer.gdObject.zOrder = (int) ("+".equals(this.p(1)) ? layer.gdObject.zOrder + operandZ :
                         "-".equals(this.p(1)) ? layer.gdObject.zOrder - operandZ : operandZ);
-                if ("=".equals(this.p(1)) && this.p(2).contains(".Y()") && !this.p(2).contains(".ZOrder()")) {
-                    layer.gdObject.zOrder+=layer.gdObject.placementDepthBase;
+                if ("=".equals(this.p(1))) {
+                    layer.gdObject.zOrder += layer.gdObject.placementDepthBase;
                 }
                 if (layer.getZP()!=layer.gdObject.zOrder) {
-                    layer.setPosition(layer.getXP(),layer.getYP(),layer.gdObject.zOrder);
+                    layer.moveDXYZ(0, 0, layer.gdObject.zOrder - layer.getZP());
                     this.state.updateDepth(layer);
                 }
                 break;
@@ -3228,6 +3232,7 @@ public final class GDInstruction extends GDInstructionOperands {
             case "CurvedMovement::SpeedPathMovement::AccelarateAt":
                 this.state.curves.accelerate(layer,this.n(2),this.n(3));
                 break;
+            case "TourneVers":
             case "AddForceTowardObject":
             case "AddForceVers":
                 final ArrayList<GDGameLayer> destinations = new ArrayList<>();
@@ -3235,6 +3240,12 @@ public final class GDInstruction extends GDInstructionOperands {
                 if (destinations.isEmpty()) { break; }
                 final GDObject target = destinations.get(0).gdObject;
                 final double heading = Math.toDegrees(Math.atan2(target.CenterY()-layer.gdObject.CenterY(),target.CenterX()-layer.gdObject.CenterX()));
+                if ("TourneVers".equals(this.type)) {
+                    if (target.CenterX() != layer.gdObject.CenterX() || target.CenterY() != layer.gdObject.CenterY()) {
+                        layer.gdObject.setAngle((short) Math.round(heading), layer);
+                    }
+                    break;
+                }
                 if (this.n(3) == 0) {
                     this.state.eventForces.impulse(layer,heading,this.n(2),this.util.globalsGameTickTimeDelayHelper.timeDelta);
                 } else if (this.type.equals("AddForceTowardObject") && "1".equals(this.p(3))) {

@@ -62,16 +62,19 @@ public class GDToAndroidResourcesGradleGenerator
     }
     
     public void processResource(final String fileAsString, final String resourceString) {
-        final String resource = resourceString.substring(0, resourceString.length() - 4).toLowerCase();
+        final String resource = fileAsString;
         
-        if(resource.indexOf(this.BLANK) >= 0) {
+        if (this.BLANK.equals(resource)) {
             this.isBlank = true;
         }
         
         final boolean hasRotationImages = this.gdResourceSelection.hasRotationImages();
         
         final StringMaker prefixStringMaker = new StringMaker();
-        this.gdResourceSelection.appendCommentIfNeeded2(resource.toUpperCase(), resource, prefixStringMaker, hasRotationImages);
+        // Android's raw table also supplies bitmap fonts and map data to early initialization.
+        if (!this.BLANK.equals(resource)) {
+            this.gdResourceSelection.appendCommentIfNeeded0(resource.toUpperCase(), resourceString, prefixStringMaker, hasRotationImages);
+        }
         
         this.templateData.add(this.RESOURCE, this.RESOURCE_ATTRIBUTE_NAME_ARRAY, new String[] {resource, prefixStringMaker.toString()});
     }

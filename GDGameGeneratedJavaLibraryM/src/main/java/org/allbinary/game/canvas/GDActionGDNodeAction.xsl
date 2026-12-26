@@ -525,6 +525,9 @@ Created By: Travis Berthelot
                         @Override
                         public boolean processGD(final GDGameLayer[] picked) throws Exception { return this.spawn(-1,picked); }
                     </xsl:when>
+                    <xsl:when test="($typeValue='SetX' or $typeValue='SetY') and ../../conditions[type/value='PosX' or type/value='PosY'] and ../conditions[type/value='PickedInstancesCount' and parameters[1]=current()/parameters[1]] and not(../conditions[type/value='PickAllInstances'])">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="$typeValue='ObjectSpawner::ObjectSpawner::SetSpawnerCapacity' or $typeValue='ObjectSpawner::ObjectSpawner::SetSpawnPeriod'">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
@@ -3036,7 +3039,7 @@ Created By: Travis Berthelot
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>
                 <xsl:when test="$typeValue = 'TourneVers'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                 </xsl:when>
                 <xsl:when test="$typeValue = 'ChangeColor'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA

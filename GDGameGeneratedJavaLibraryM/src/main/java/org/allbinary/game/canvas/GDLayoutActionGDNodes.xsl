@@ -201,7 +201,14 @@ Created By: Travis Berthelot
                         
                         private final AbeClientInformationInterface abeClientInformation = (AbeClientInformationInterface) GDGameSoftwareInfo.TEMP_HACK_CLIENT_INFORMATION;
 
-                    private GD<xsl:value-of select="$layoutIndex" />SpecialAnimationActionGDNodes() {
+                    <xsl:if test="count(.//actions) > 1000" >private void setNode(final int index, final GDNode node) {
+                        if(this.gameGlobals.nodeArray[index] != null) {
+                            throw new RuntimeException(Integer.toString(index));
+                        }
+                        this.gameGlobals.nodeArray[index] = node;
+                    }
+
+                    </xsl:if>private GD<xsl:value-of select="$layoutIndex" />SpecialAnimationActionGDNodes() {
 
                         super(AnimationBehavior.getInstance());
 
@@ -222,6 +229,7 @@ Created By: Travis Berthelot
                                                                                         
                     //actionLayout - //eventsCreateAssignGDObjectGDNodesAction - START
                     <xsl:call-template name="eventsCreateAssignGDObjectGDNodesAction" >
+                        <xsl:with-param name="nodeSetter" ><xsl:if test="count(.//actions) > 1000" >setNode</xsl:if></xsl:with-param>
                         <xsl:with-param name="caller" >actionLayout</xsl:with-param>
                         <xsl:with-param name="totalRecursions" >
                             <xsl:value-of select="0" />

@@ -26,6 +26,8 @@ Created By: Travis Berthelot
         <xsl:param name="objectsGroupsAsString" />
         <xsl:param name="createdObjectsAsString" />
         <xsl:param name="conditionEventPosition" />
+        <!-- The name of a method of the class that checks and sets a node, so that the constructor of a scene with very many actions stays below 64 KB. Empty: written out for each action. -->
+        <xsl:param name="nodeSetter" />
          
         <xsl:variable name="quote" >"</xsl:variable>
         
@@ -71,15 +73,16 @@ Created By: Travis Berthelot
                 //Action - GDNode - nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="$typeValue" /> inverted=<xsl:value-of select="type/inverted" /> parameters=<xsl:value-of select="$parametersAsString" />
                 <xsl:text>&#10;</xsl:text>
 
-                    //Action - GDNode - for Condition totalRecursions=<xsl:value-of select="$totalRecursions" /> eventPosition=<xsl:value-of select="$eventPosition" /> conditionEventPosition=<xsl:value-of select="$conditionEventPosition" />
+                    //Action - GDNode - for Condition totalRecursions=<xsl:value-of select="$totalRecursions" /> eventPosition=<xsl:value-of select="$eventPosition" /> conditionEventPosition=<xsl:value-of select="$conditionEventPosition" /><xsl:if test="string($nodeSetter) = ''" >
                     if(this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />] != null) {
                         throw new RuntimeException("<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />");
                     }
 
-                    <xsl:variable name="selectedNodeId" select="number(substring(generate-id(), 2) - 65536)" />
+                    </xsl:if><xsl:variable name="selectedNodeId" select="number(substring(generate-id(), 2) - 65536)" />
                     <xsl:variable name="lastDigit" ><xsl:value-of select="substring($selectedNodeId, string-length($selectedNodeId))" /></xsl:variable>
-                    <xsl:variable name="lastDigit2" ><xsl:if test="4 >= $lastDigit" >0</xsl:if><xsl:if test="$lastDigit > 4" >1</xsl:if></xsl:variable>
-                    this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />] = GD<xsl:value-of select="$layoutIndex" /><xsl:if test="$caller = 'externalEventsCreateAssignGDObject'" >External</xsl:if>Action<xsl:value-of select="$lastDigit2" />GDNodes.getInstance().NODE_<xsl:value-of select="$selectedNodeId" />;
+                    <xsl:variable name="lastDigit2" ><xsl:if test="4 >= $lastDigit" >0</xsl:if><xsl:if test="$lastDigit > 4" >1</xsl:if></xsl:variable><xsl:if test="string($nodeSetter) = ''" >
+                    this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />] = </xsl:if><xsl:if test="not(string($nodeSetter) = '')" >
+                    this.<xsl:value-of select="$nodeSetter" />(this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, </xsl:if>GD<xsl:value-of select="$layoutIndex" /><xsl:if test="$caller = 'externalEventsCreateAssignGDObject'" >External</xsl:if>Action<xsl:value-of select="$lastDigit2" />GDNodes.getInstance().NODE_<xsl:value-of select="$selectedNodeId" /><xsl:if test="not(string($nodeSetter) = '')" >)</xsl:if>;
 
             </xsl:for-each>
             <!-- actions - END -->
@@ -108,6 +111,9 @@ Created By: Travis Berthelot
                 </xsl:with-param>
                 <xsl:with-param name="createdObjectsAsString" >
                     <xsl:value-of select="$createdObjectsAsString" />
+                </xsl:with-param>
+                <xsl:with-param name="nodeSetter" >
+                    <xsl:value-of select="$nodeSetter" />
                 </xsl:with-param>
                 <xsl:with-param name="conditionEventPosition" >
                     <xsl:value-of select="$eventPosition" />

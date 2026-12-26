@@ -15,6 +15,7 @@ import org.allbinary.logic.system.security.licensing.ClientInformation;
 
 public class GDGameSoftwareInfo
 {
+    public static final boolean USES_RIGHT_MOUSE_BUTTON = <xsl:value-of select="boolean(.//conditions[(type/value='MouseButtonPressed' or type/value='MouseButtonReleased' or type/value='MouseButtonFromTextPressed' or type/value='MouseButtonFromTextReleased') and translate(normalize-space(parameters[2]),'RIGHT&quot;','right')='right'])" />;
     public static Object TEMP_HACK_CLIENT_INFORMATION = NullUtil.getInstance().NULL_OBJECT;
         
     public static void setTempClientInformation(final ClientInformation clientInformation) {

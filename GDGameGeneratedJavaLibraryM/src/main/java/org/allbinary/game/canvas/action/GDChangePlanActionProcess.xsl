@@ -16,6 +16,16 @@ Created By: Travis Berthelot
 <xsl:stylesheet version="1.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
 
+    <!-- LayerManager sorts on getZP(). Preserve the layer's fractional X/Y movement. -->
+    <xsl:template name="synchronizeLayerZOrder">
+        <xsl:param name="layer" />
+        <xsl:if test="parameters[2]='='">
+            <xsl:value-of select="$layer" />.gdObject.zOrder += <xsl:value-of select="$layer" />.gdObject.placementDepthBase;
+        </xsl:if>
+        <xsl:value-of select="$layer" />.moveDXYZ(0, 0, <xsl:value-of select="$layer" />.gdObject.zOrder - <xsl:value-of select="$layer" />.getZP());
+                        allBinaryGameLayerManager.update(<xsl:value-of select="$layer" />);
+    </xsl:template>
+
     <xsl:template name="setZOrderActionProcess" >
         <xsl:param name="forExtension" />
         <xsl:param name="layoutIndex" />
@@ -99,7 +109,9 @@ Created By: Travis Berthelot
                         <xsl:text>&#10;</xsl:text>
                             final ABToGBUtil abToGBUtil = ABToGBUtil.getInstance();
                             final AllBinaryGameLayerManager allBinaryGameLayerManager = abToGBUtil.allBinaryGameLayerManager;
-                            allBinaryGameLayerManager.update(<xsl:value-of select="$paramOneNameObjectsGroups" />GDGameLayer);
+                            <xsl:call-template name="synchronizeLayerZOrder">
+                            <xsl:with-param name="layer" select="concat($paramOneNameObjectsGroups, 'GDGameLayer')" />
+                        </xsl:call-template>
                         
                         } else {
                             //Needs Impl
@@ -181,7 +193,9 @@ Created By: Travis Berthelot
 
                         final ABToGBUtil abToGBUtil = ABToGBUtil.getInstance();
                         final AllBinaryGameLayerManager allBinaryGameLayerManager = abToGBUtil.allBinaryGameLayerManager;
-                        allBinaryGameLayerManager.update(<xsl:value-of select="$name" />GDGameLayer);
+                        <xsl:call-template name="synchronizeLayerZOrder">
+                            <xsl:with-param name="layer" select="concat($name, 'GDGameLayer')" />
+                        </xsl:call-template>
                         <xsl:text>&#10;</xsl:text>
 
                     <xsl:if test="contains($hasObjectGroup, 'found')" >
@@ -213,7 +227,9 @@ Created By: Travis Berthelot
                         <xsl:text>&#10;</xsl:text>
                         final ABToGBUtil abToGBUtil = ABToGBUtil.getInstance();
                         final AllBinaryGameLayerManager allBinaryGameLayerManager = abToGBUtil.allBinaryGameLayerManager;
-                        allBinaryGameLayerManager.update(<xsl:value-of select="$name" />GDGameLayer);
+                        <xsl:call-template name="synchronizeLayerZOrder">
+                            <xsl:with-param name="layer" select="concat($name, 'GDGameLayer')" />
+                        </xsl:call-template>
                         <xsl:text>&#10;</xsl:text>
 
                         <xsl:call-template name="listEndings" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param></xsl:call-template>

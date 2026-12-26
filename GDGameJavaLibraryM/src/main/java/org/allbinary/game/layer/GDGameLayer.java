@@ -15,6 +15,7 @@ package org.allbinary.game.layer;
 
 import javax.microedition.khronos.opengles.GL;
 import javax.microedition.lcdui.Graphics;
+import org.allbinary.AndroidUtil;
 import org.allbinary.game.canvas.GDPathMotion;
 import org.allbinary.game.canvas.GDTitleMenu;
 import org.allbinary.game.canvas.GDSettingsDialog;
@@ -422,6 +423,27 @@ public class GDGameLayer
 //    private float lastScaleX = 1;
 //    private float lastScaleY = 1;
 
+    private boolean centeredTextBox;
+
+    public void configureCenteredText(final int width, final int height) {
+        this.centeredTextBox = true;
+        this.gdObject.width = width;
+        this.gdObject.height = height;
+        this.updateSize();
+    }
+
+    public int hitTop() {
+        return this.getYP() - (this.centeredTextBox ? this.gdObject.height / 2 : 0);
+    }
+
+    public int hitBottom() {
+        return this.getY2() - (this.centeredTextBox ? this.gdObject.height / 2 : 0);
+    }
+
+    public void configureTextBackdrop(final String resource) throws Exception {
+        GDCameraProjection.getInstance().textBackdrop(this, resource);
+    }
+
     class GDTextChangeListener extends TextChangeListener {
         
         private final GDGameLayer gameLayer;
@@ -432,7 +454,7 @@ public class GDGameLayer
         
         @Override
         public void onMeasure() {
-            this.gameLayer.onMeasure();
+            if (!this.gameLayer.centeredTextBox) { this.gameLayer.onMeasure(); }
         }
 
     };
@@ -1121,7 +1143,14 @@ public class GDGameLayer
                                 opacity<<24 | rgb);
                     }
                 } else if (this.bitmapText == GDBitmapText.EMPTY) {
-                    this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintXY(spriteGraphics, x, y);
+                    if (this.centeredTextBox) {
+                        final TextInterface text = (TextInterface) this.initIndexedAnimationInterfaceArrayP[0];
+                        final int textX = x + (this.gdObject.width - text.getWidth()) / 2;
+                        final int textY = y - text.getFontHeight() / 2;
+                        this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintXY(spriteGraphics, textX, textY);
+                    } else {
+                        this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintXY(spriteGraphics, x, y);
+                    }
                     this.primitiveDrawing.paintXY(graphics, x, y);
                 } else {
                     this.bitmapText.paint(graphics,x,y);
@@ -1138,7 +1167,9 @@ public class GDGameLayer
             if (this.minimap != GDMinimap.NONE) { this.minimap.paint(graphics,x,y); }
             //this.paintPoints(graphics);
             // A bitmap font's atlas dimensions are unrelated to the visible text.
-            if (!captured && this.bitmapText == GDBitmapText.EMPTY && this.worldImage.length==0) { this.paintDebug(graphics); }
+            if (!captured && !AndroidUtil.isAndroid() && this.bitmapText == GDBitmapText.EMPTY && this.worldImage.length==0) {
+                this.paintDebug(graphics);
+            }
             
             //if(this.gdObject instanceof GD1GDObjectsFactory.Icons) graphics.drawString(Integer.toString(((GD1GDObjectsFactory.Icons)this.gdObject).itemIndex), x, y, 0);
         }

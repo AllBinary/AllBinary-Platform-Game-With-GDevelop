@@ -88,7 +88,18 @@ Created By: Travis Berthelot
 
                     <xsl:variable name="hasDistance" ><xsl:for-each select="conditions" ><xsl:if test="type/value = 'Distance'" >found</xsl:if></xsl:for-each></xsl:variable>
                     <xsl:variable name="hasCollisionNP" ><xsl:for-each select="conditions[not(../actions/parameters[contains(.,'Count(')])]" ><xsl:if test="type/value = 'CollisionNP' or type/value = 'Collision'" >found</xsl:if></xsl:for-each></xsl:variable>
-                    <xsl:variable name="process" ><xsl:choose><xsl:when test="contains($hasDistance, 'found')" >processGD(this.gameGlobals.tempGameLayerArray)</xsl:when><xsl:when test="contains($hasCollisionNP, 'found')" >processGD(this.gameGlobals.tempGameLayerArray)</xsl:when><xsl:otherwise>process()</xsl:otherwise></xsl:choose></xsl:variable>
+                    <xsl:variable name="process">
+                        <xsl:choose>
+                            <!-- ZOrder and Distance already restrict Delete via instance filters.
+                                 A previous Create can leave an unrelated layer in the temporary slot. -->
+                            <xsl:when test="count(actions)=1 and actions/type/value='Delete' and count(conditions)=2
+                                and conditions[type/value='ZOrder' and parameters[1]=../actions/parameters[1]]
+                                and conditions[type/value='Distance' and parameters[1]=../actions/parameters[1]]
+                                and not(ancestor::events[type='BuiltinCommonInstructions::ForEach'])">process()</xsl:when>
+                            <xsl:when test="contains($hasDistance, 'found') or contains($hasCollisionNP, 'found')">processGD(this.gameGlobals.tempGameLayerArray)</xsl:when>
+                            <xsl:otherwise>process()</xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:variable>
 
                     <xsl:variable name="deleteName" select="actions[1][type/value='Delete' or type/value='MettreX' or type/value='MettreY']/parameters[1]"/>
                     <xsl:variable name="positionUpdate" select="count(actions)=1 and not(events) and actions[type/value='MettreX' or type/value='MettreY'] and count(conditions)=1 and conditions[parameters[1]=$deleteName and (type/value='BoundingBoxRight' or type/value='BoundingBoxBottom' or type/value='CenterX' or type/value='CenterY')]"/>
@@ -98,6 +109,12 @@ Created By: Travis Berthelot
                         and count(conditions)=1 and conditions[parameters[1]=$deleteName and not(type/inverted='true') and (type/value='IsCursorOnObject' or type/value='SourisSurObjet')]
                         and ../conditions[(type/value='MouseButtonPressed' or type/value='SourisBouton') and not(type/inverted='true')]"/>
                     <xsl:variable name="animationDelete" select="$deleteObject and count(actions)=1 and not(events) and conditions[type/value='AnimationEnded2'] and not(conditions[not((type/value='AnimationName' or type/value='AnimationEnded2') and parameters[1]=$deleteName)])"/>
+                    <xsl:variable name="heldPlatformButton" select="count(conditions)=1 and not(events)
+                        and conditions[not(type/inverted='true') and (type/value='IsCursorOnObject' or type/value='SourisSurObjet')]
+                        and ancestor::layouts/objects/name=conditions/parameters[1] and actions
+                        and not(actions[not(type/value='PlatformBehavior::SimulateLeftKey' or type/value='PlatformBehavior::SimulateRightKey'
+                            or type/value='PlatformBehavior::SimulateJumpKey' or type/value='PlatformBehavior::SimulateUpKey'
+                            or type/value='PlatformBehavior::SimulateDownKey')])"/>
                     <xsl:choose>
                         <xsl:when test="conditions[type/value='SourisBouton' or type/value='MouseButtonPressed' or type/value='SourisSurObjet' or type/value='IsCursorOnObject' or type/value='MouseButtonReleased'] and (.//actions[starts-with(type/value,'Physics2::')] or (ancestor::layouts/objects/behaviors/type='Physics2::Physics2Behavior' and conditions[type/value='MouseButtonReleased'])) and not(conditions[type/value='BuiltinCommonInstructions::Once'])">
                     if (<xsl:for-each select="conditions">
@@ -177,6 +194,17 @@ Created By: Travis Berthelot
                         </xsl:for-each>
                     }
                         </xsl:when>
+                        <xsl:when test="$heldPlatformButton"><xsl:text disable-output-escaping="yes">
+                        // Platform controls are consumed once per tick, including while a finger is stationary.
+                        final BasicArrayList buttons = this.globals.</xsl:text><xsl:value-of select="conditions/parameters[1]"/><xsl:text disable-output-escaping="yes">GDGameLayerList;
+                        for (int index = 0; index &lt; buttons.size(); index++) {
+                            final GDGameLayer button = (GDGameLayer) buttons.get(index);
+                            if (!button.isDestroyed() &amp;&amp; button.sceneLayerVisible &amp;&amp; this.globals.instructions.pressing(button)) {
+                                </xsl:text><xsl:call-template name="actionsProcessing"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="methodCall">process()</xsl:with-param></xsl:call-template><xsl:text disable-output-escaping="yes">
+                                break;
+                            }
+                        }
+                        </xsl:text></xsl:when>
                         <xsl:when test="count(conditions)=1 and conditions[type/value='IsCursorOnObject' or type/value='SourisSurObjet'] and actions[type/value='UnPauseObjectTimer' or type/value='PauseObjectTimer'] and not(events)">
                         if (this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(conditions[1]),2)-65536)"/>].process()) {
                             <xsl:call-template name="actionsProcessing"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="methodCall">process()</xsl:with-param></xsl:call-template>
@@ -446,6 +474,7 @@ Created By: Travis Berthelot
                     //this.logUtil.putF(EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "motion", this, this.commonStrings.PROCESS);
 
                     <xsl:choose>
+                        <xsl:when test="$heldPlatformButton">return false;</xsl:when>
                         <xsl:when test="conditions[type/value='KeyPressed'] and conditions[type/value='BuiltinCommonInstructions::Once'] and not(conditions[not(type/value='KeyPressed' or type/value='MouseButtonPressed' or type/value='BuiltinCommonInstructions::Once')]) and not(events) and actions and not(actions[not(type/value='Hide' or type/value='Show' or starts-with(type/value,'BBText::'))])">return false;</xsl:when>
                         <xsl:when test="count(conditions)=4 and conditions[type/value='MouseButtonPressed'] and conditions[type/value='IsCursorOnObject'] and conditions[type/value='VarObjetTxt' and parameters[1]=../conditions[type/value='IsCursorOnObject']/parameters[1]] and conditions[type/value='BuiltinCommonInstructions::Once'] and not(events)">return false;</xsl:when>
                         <xsl:when test="count(conditions)=1 and conditions[type/value='KeyFromTextPressed' and (contains(parameters[2],'VariableString(') or ../actions[type/value='Physics2::ApplyPolarForce' or type/value='Physics2::ApplyTorque'])]">

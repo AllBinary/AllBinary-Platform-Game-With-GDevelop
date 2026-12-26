@@ -323,9 +323,24 @@ public class GDObject
         return false;
     }
 
-    public int CenterX() { return this.X() + this.width / 2; }
+    private boolean centerAtOrigin;
 
-    public int CenterY() { return this.Y() + this.height / 2; }
+    // A sprite whose rotation center is its origin keeps that point fixed as it
+    // turns. GDWorldImage rotates about the middle, so offset its destination.
+    public void rotateAboutOrigin(final double originX, final double originY) {
+        this.centerAtOrigin = true;
+        final double radians = Math.toRadians(this.Angle());
+        final double cosine = Math.cos(radians);
+        final double sine = Math.sin(radians);
+        final double x = this.width * 0.5 - originX;
+        final double y = this.height * 0.5 - originY;
+        this.boxOriginX = this.width * 0.5 - (x * cosine - y * sine);
+        this.boxOriginY = this.height * 0.5 - (x * sine + y * cosine);
+    }
+
+    public int CenterX() { return this.centerAtOrigin ? this.X() : this.X() + this.width / 2; }
+
+    public int CenterY() { return this.centerAtOrigin ? this.Y() : this.Y() + this.height / 2; }
 
     public int X2() {
         return this.xP + this.width;

@@ -7,6 +7,7 @@
 package org.allbinary.gdevelop.loader;
 
 import org.allbinary.data.CamelCaseUtil;
+import org.allbinary.gdevelop.json.GDProject;
 import org.allbinary.logic.io.BufferedWriterUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -23,6 +24,16 @@ public class GDToAndroidGameActivityGenerator extends GDNameGenerator
     private final GDPaths gdPaths = GDPaths.getInstance();
     private final GDToolStrings gdToolStrings = GDToolStrings.getInstance();
     
+    private int windowWidth;
+    private int windowHeight;
+
+    @Override
+    public void process(final GDProject project) {
+        super.process(project);
+        this.windowWidth = project.gameResolutionSize.getWidth();
+        this.windowHeight = project.gameResolutionSize.getHeight();
+    }
+
     public GDToAndroidGameActivityGenerator() {
     }
     
@@ -38,7 +49,10 @@ public class GDToAndroidGameActivityGenerator extends GDNameGenerator
         stringMaker.append(this.gdPaths.GEN_PATH + "platform\\android\\GDGameAndroidActivityJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\gd\\").append(name);
         final String R = this.gdPaths.getOutputPath(stringMaker.append("\\GDGameAndroidActivity.java").toString());
         
-        final String newFileAsString = GDTemplateUtil.getInstance().process(R_ORIGINAL, this.GD_KEY, this.NAME, name);
+        final String newFileAsString = GDTemplateUtil.getInstance().process(R_ORIGINAL,
+                new String[] {this.GD_KEY, "<windowWidth>", "<windowHeight>"},
+                new String[] {this.NAME, "windowWidth", "windowHeight"},
+                new String[] {name, Integer.toString(this.windowWidth), Integer.toString(this.windowHeight)});
 
         this.logUtil.putF(this.gdToolStrings.FILENAME + R, this, this.commonStrings.PROCESS);
         

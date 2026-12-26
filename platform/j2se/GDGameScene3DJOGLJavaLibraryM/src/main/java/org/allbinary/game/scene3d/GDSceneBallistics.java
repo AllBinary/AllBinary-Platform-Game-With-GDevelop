@@ -10,17 +10,7 @@ final class GDSceneBallistics {
 
     GDSceneBallistics(final GDJoglScene scene) { this.scene=scene; }
 
-    static double mass(final Piece piece) {
-        if (piece.massOverride>0) { return piece.massOverride; }
-        double volume=piece.width*piece.depth*piece.height;
-        if (piece.sphere) { volume*=Math.PI/6; }
-        if (piece.capsule) {
-            final double radius=Math.min(piece.width,Math.min(piece.height,piece.depth))/2;
-            final double length=Math.max(piece.width,Math.max(piece.height,piece.depth));
-            volume=Math.PI*radius*radius*(length-2*radius/3);
-        }
-        return volume*piece.density/Math.pow(piece.worldScale,3);
-    }
+    static double mass(final Piece piece) { return piece.mass(); }
 
     boolean contact(final String first,final String second) {
         for (final Piece piece : this.hits.keySet()) {

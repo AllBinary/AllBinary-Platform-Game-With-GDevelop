@@ -20,6 +20,15 @@ Created By: Travis Berthelot
     <xsl:import href="./GDEventLogicConstruction.xsl" />
     <xsl:import href="./condition/GDConditionUtils.xsl" />
             
+    <!-- One image per animation uses the full bitmap. Do not use a sprite strip's entire width. -->
+    <xsl:template name="createdSpriteWidth">
+        <xsl:param name="name"/>
+        <xsl:choose>
+            <xsl:when test="ancestor::layouts[1]/objects[name=$name and animations and not(animations[count(directions/sprites)!=1])]">Width</xsl:when>
+            <xsl:otherwise>Height</xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
     <xsl:template name="createGDObject" >
         <xsl:param name="layoutIndex" />
         <xsl:param name="objectsAsString" />
@@ -116,7 +125,7 @@ Created By: Travis Berthelot
                                 ((int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$name" />Height(0))) :
                                 ((int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$name" />Height(0)) * scale)
 -->
-                                ((int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$name" /><xsl:choose><xsl:when test="ancestor::layouts[1]/objects[name=$name and behaviors[type='DraggableBehavior::Draggable'] and animations and not(animations[count(directions/sprites)!=1])]">Width</xsl:when><xsl:otherwise>Height</xsl:otherwise></xsl:choose>(0)))
+                                ((int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$name" /><xsl:call-template name="createdSpriteWidth"><xsl:with-param name="name" select="$name"/></xsl:call-template>(0)))
                                 ,
 <!--                                ((int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$name" />Width(0))) ==
                                 ((int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$name" />Height(0))) ? 
@@ -205,6 +214,7 @@ Created By: Travis Berthelot
                         </xsl:if>
                     </xsl:for-each>);
                     <xsl:value-of select="$name"/>.gdLayerName = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(parameters[last()], '&quot;&#13;&#10;', '')"/></xsl:call-template>";
+                    <xsl:value-of select="$name"/>.placementDepthBase = this.globals.instructions.layerDepthOffset(<xsl:value-of select="$name"/>.gdLayerName);
                     
                     <xsl:if test="not(contains($objectsAsString, $spriteName) or contains($objectsGroupsAsString, $name))" >
                         //this.logUtil.putF("GDObject:<xsl:value-of select="$name" /> != <xsl:value-of select="$spriteName" />", this, this.commonStrings.PROCESS);
@@ -349,6 +359,7 @@ Created By: Travis Berthelot
                         </xsl:if>
                     </xsl:for-each>);
                     <xsl:value-of select="$name"/>.gdLayerName = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(parameters[last()], '&quot;&#13;&#10;', '')"/></xsl:call-template>";
+                    <xsl:value-of select="$name"/>.placementDepthBase = this.globals.instructions.layerDepthOffset(<xsl:value-of select="$name"/>.gdLayerName);
 
                     <xsl:if test="$name = 'player_bullet'" >
                     //TWB - Hack
@@ -488,6 +499,7 @@ Created By: Travis Berthelot
                         </xsl:if>
                     </xsl:for-each>);
                     <xsl:value-of select="$name"/>.gdLayerName = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(parameters[last()], '&quot;&#13;&#10;', '')"/></xsl:call-template>";
+                    <xsl:value-of select="$name"/>.placementDepthBase = this.globals.instructions.layerDepthOffset(<xsl:value-of select="$name"/>.gdLayerName);
                                         
                     <xsl:if test="contains($objectsAsString, $spriteName)" >
                     //We may need to set a dimension for each image/animation. CreateAssign 
@@ -765,13 +777,16 @@ Created By: Travis Berthelot
                 </xsl:for-each>
                 <xsl:if test="not($back)">1</xsl:if>
             </xsl:when>
-            <xsl:when test="normalize-space(translate(.,'&quot;',''))='' and ($creationScene/objects[bakedTileMap='true'] or $creationScene/layers[1]/name='Background' or $creationScene/events//actions[type/value='RenderToSprite::RenderScene'] or $creationScene/objects[name=current()/../parameters[2]]/behaviors[type='BoidsMovement::BoidsMovement'])">
-                <xsl:variable name="base" select="$creationScene/instances[not(string(layer)) and number(zOrder)=number(zOrder)]"/>
+            <!-- Match the scene's 200 base-layer offset. GDevelop defaults to the highest
+                 initial Z plus one unless the project uses the legacy zero default. -->
+            <xsl:when test="normalize-space(translate(.,'&quot;',''))=''">
+                <xsl:variable name="legacy" select="/game/properties/useDeprecatedZeroAsDefaultZOrder='true'"/>
+                <xsl:variable name="base" select="$creationScene/instances[not($legacy) and not(string(layer)) and number(zOrder)=number(zOrder)]"/>
                 <xsl:for-each select="$base">
                     <xsl:sort select="zOrder" data-type="number" order="descending"/>
                     <xsl:if test="position()=1"><xsl:value-of select="201 + number(zOrder)"/></xsl:if>
                 </xsl:for-each>
-                <xsl:if test="not($base)">206</xsl:if>
+                <xsl:if test="not($base)">200</xsl:if>
             </xsl:when>
             <xsl:otherwise>6</xsl:otherwise>
         </xsl:choose>

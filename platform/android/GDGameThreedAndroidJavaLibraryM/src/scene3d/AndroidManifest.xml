@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:glEsVersion="0x00010001" android:required="true" />
+    <application android:label="Scene3D" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <activity android:name="org.allbinary.game.scene3d.GDAndroidProject$Launcher"
+                  android:exported="true"
+                  android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -120,7 +120,8 @@ import org.allbinary.game.displayable.canvas.InitGameProcessor;
         <xsl:for-each select="layouts" >
             <xsl:variable name="layoutIndex" select="position() - 1" />
             <xsl:if test="number($layoutIndex) = <GD_CURRENT_INDEX>" >
-import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />LayoutUtil;
+<xsl:if test="objects/gdLight">import org.allbinary.game.layer.GDCameraProjection;
+</xsl:if>import org.allbinary.game.canvas.GD<xsl:value-of select="$layoutIndex" />LayoutUtil;
 import org.allbinary.media.audio.GD<xsl:value-of select="$layoutIndex" />GameMusicFactory;
             </xsl:if>
         </xsl:for-each>
@@ -695,7 +696,10 @@ public class GDGame<xsl:value-of select="$layoutClassName" />Canvas extends Comb
             //this.logUtil.put(this.commonStrings.START, this, DRAW);
         //}
 
-        this.clear(graphics);
+<xsl:if test="objects/gdLight">        final Graphics screenGraphics = graphics;
+        final GDCameraProjection projection = GDCameraProjection.getInstance();
+        graphics = projection.beginLighting(screenGraphics);
+</xsl:if>        this.clear(graphics);
 
         this.basicSetColorUtil.setBasicColorP(graphics, this.gameLayerManager.getForegroundBasicColor());
 
@@ -706,6 +710,9 @@ public class GDGame<xsl:value-of select="$layoutClassName" />Canvas extends Comb
         this.tileLayerPaintable.paint(graphics);
 
     	this.gameLayerManager.paint(graphics, 0, 0);
+<xsl:if test="objects/gdLight">        projection.finishLighting(screenGraphics, graphics);
+        graphics = screenGraphics;
+</xsl:if>
 
     	this.nonBotPaintable.paint(graphics);
 
