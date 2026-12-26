@@ -318,7 +318,24 @@ Created By: Travis Berthelot
                 
                 //Generic GDObject
                 public final class <xsl:value-of select="name" /> extends <xsl:call-template name="gdObject" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template> 
-                <xsl:if test="type = 'SpriteMultitouchJoystick::SpriteMultitouchJoystick'" > implements SoftJoystickInterface </xsl:if>{
+                <xsl:variable name="namedVariables" select="/game/properties/variablesByName = 'true' and variables[type='number' or type='string' or type='boolean']"/>
+                <xsl:variable name="joystick" select="type = 'SpriteMultitouchJoystick::SpriteMultitouchJoystick'"/>
+                <xsl:if test="$joystick or $namedVariables"> implements </xsl:if>
+                <xsl:if test="$joystick">SoftJoystickInterface</xsl:if>
+                <xsl:if test="$joystick and $namedVariables">, </xsl:if>
+                <xsl:if test="$namedVariables">GDVariableNames</xsl:if>{
+                    <xsl:if test="$namedVariables">
+                        <!-- Exclude numeric placeholders promoted to arrays by a group push. -->
+                        <xsl:variable name="arrayFields">
+                            <xsl:for-each select="variables[type='number']">
+                                <xsl:variable name="push"><xsl:call-template name="objectNumericPush"/></xsl:variable>
+                                <xsl:if test="$push='true'">,<xsl:value-of select="name"/>,</xsl:if>
+                            </xsl:for-each>
+                        </xsl:variable>
+                        <xsl:call-template name="variablesByName">
+                            <xsl:with-param name="excludedFields" select="string($arrayFields)"/>
+                        </xsl:call-template>
+                    </xsl:if>
 
                     private final GDGameGlobals gameGlobals = GDGameGlobals.getInstance();
                     <xsl:if test="string(number($layoutIndex)) != 'NaN'">

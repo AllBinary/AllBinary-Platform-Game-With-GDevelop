@@ -68,7 +68,7 @@ public final class GDAbilityBar {
         this.stepY=vertical ? size+spacing : 0;
         this.useKeys=keys;
         for (final String icon : names.split(",")) { this.icons.add(icon); }
-        final Image image=Image.createImage("/"+atlas);
+        final Image image=GDWorldImage.load(atlas);
         this.stride=image.getWidth();
         this.pixels=new int[this.stride*image.getHeight()];
         image.getRGB(this.pixels,0,this.stride,0,0,this.stride,image.getHeight());

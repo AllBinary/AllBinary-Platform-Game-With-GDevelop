@@ -23,7 +23,7 @@ public final class GDMutableGrid {
         this.columns = columns;
         this.rows = rows;
         this.size = size;
-        final Image image = Image.createImage("/"+resource);
+        final Image image = GDWorldImage.load(resource);
         this.stride = image.getWidth();
         this.source = new int[this.stride*image.getHeight()];
         image.getRGB(this.source,0,this.stride,0,0,this.stride,image.getHeight());
@@ -71,7 +71,7 @@ public final class GDMutableGrid {
             rectangles[used++] = (y+1)*map.gdObject.height/this.rows-top;
         }
         this.bounds = Arrays.copyOf(rectangles,used);
-        map.tileSurfaces = this.bounds.clone();
+        map.tileSurfaces = Arrays.copyOf(this.bounds, this.bounds.length);
         for (int r=0;r<used;r+=4) {
             map.tileSurfaces[r+2]+=map.tileSurfaces[r];
             map.tileSurfaces[r+3]+=map.tileSurfaces[r+1];

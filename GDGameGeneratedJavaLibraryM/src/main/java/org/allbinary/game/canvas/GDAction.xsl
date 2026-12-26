@@ -19,6 +19,7 @@ Created By: Travis Berthelot
     <xsl:template name="actionsWithUndefinedVariables" >
         <xsl:param name="totalRecursions" />
         <xsl:param name="variables" />
+        <xsl:param name="access" select="'declare'"/>
         
         <xsl:for-each select="events" >
             <xsl:for-each select="actions" >
@@ -32,6 +33,17 @@ Created By: Travis Berthelot
                     <xsl:variable name="hasPriorUndefinedVariable" ><xsl:if test="//actions[type/value/text() = 'ModVarScene' and number(substring(generate-id(), 2) - 65536) &lt; $nodeId]/parameters[1]/text() = parameters[1]/text()">found</xsl:if></xsl:variable>
 <!--                    //hasPriorUndefinedVariable=<xsl:value-of select="$hasPriorUndefinedVariable" />-->
                     <xsl:if test="not(contains($hasPriorUndefinedVariable, 'found'))" >
+                    <xsl:choose>
+                    <xsl:when test="$access = 'get'">
+                        if (name.equals("<xsl:value-of select="parameters[1]"/>")) { return this.<xsl:value-of select="parameters[1]"/>; }
+                    </xsl:when>
+                    <xsl:when test="$access = 'set'">
+                        if (name.equals("<xsl:value-of select="parameters[1]"/>")) {
+                            this.<xsl:value-of select="parameters[1]"/> = gdVariableNameUtil.convert(this.<xsl:value-of select="parameters[1]"/>, value);
+                            return true;
+                        }
+                    </xsl:when>
+                    <xsl:otherwise>
                     //Action - GDNode - nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="type/value" /> inverted=<xsl:value-of select="type/inverted" /> parameters=<xsl:value-of select="$parametersAsString" /> totalRecursions=<xsl:value-of select="$totalRecursions" />
                     <xsl:if test="contains(parameters[3]/text(), '.') and number(parameters[3]/text())" >
                     public double <xsl:value-of select="parameters[1]/text()" /> = 0;    
@@ -39,6 +51,8 @@ Created By: Travis Berthelot
                     <xsl:if test="not(contains(parameters[3]/text(), '.') and number(parameters[3]/text()))" >
                     public int <xsl:value-of select="parameters[1]/text()" /> = 0;    
                     </xsl:if>                    
+                    </xsl:otherwise>
+                    </xsl:choose>
                     <xsl:text>&#10;</xsl:text>
                     </xsl:if>
 
@@ -47,6 +61,7 @@ Created By: Travis Berthelot
             </xsl:for-each>
             
             <xsl:call-template name="actionsWithUndefinedVariables" >
+                <xsl:with-param name="access" select="$access"/>
                 <xsl:with-param name="totalRecursions" >
                     <xsl:value-of select="number($totalRecursions) + 1" />
                 </xsl:with-param>

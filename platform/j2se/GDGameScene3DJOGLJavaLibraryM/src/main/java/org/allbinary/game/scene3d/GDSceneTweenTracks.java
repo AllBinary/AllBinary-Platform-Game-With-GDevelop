@@ -123,6 +123,13 @@ class GDSceneTweenTracks<Piece extends GDSceneBody> {
         return 0;
     }
 
+    void cancel(final Piece piece, final String key) {
+        for (int index = this.active.size() - 1; index >= 0; index--) {
+            final Channel channel = this.active.get(index);
+            if (channel.piece == piece && channel.key.equals(key)) { this.active.remove(index); }
+        }
+    }
+
     void start(final Piece p, final String key, final String field, final double to, final String easing, final double seconds) {
         this.active.removeIf(c -> c.piece==p && c.key.equals(key) && c.field.equals(field));
         this.active.add(new Channel(p,key,field,this.value(p,field),to,easing,seconds));

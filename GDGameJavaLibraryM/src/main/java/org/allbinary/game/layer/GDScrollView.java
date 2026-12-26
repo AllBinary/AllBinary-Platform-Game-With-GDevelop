@@ -24,7 +24,7 @@ public final class GDScrollView {
     private GDScrollView() { }
 
     public GDScrollView(final String asset, final int width, final int height, final int track, final int thumb) throws Exception {
-        final Image atlas=Image.createImage("/"+asset);
+        final Image atlas=GDWorldImage.load(asset);
         this.width=width;
         this.height=height;
         this.track=track;

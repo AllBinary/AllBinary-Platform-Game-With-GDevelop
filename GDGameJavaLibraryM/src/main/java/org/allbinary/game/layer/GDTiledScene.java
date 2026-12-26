@@ -55,7 +55,7 @@ public final class GDTiledScene {
     public void add(final String file, final String texture, final int w, final int h, final int tileSize,
             final boolean animated, final String[] layers) throws Exception {
         if (this.atlas.length==0) {
-            final Image source = Image.createImage("/"+texture);
+            final Image source = GDWorldImage.load(texture);
             this.stride = source.getWidth();
             this.atlas = new int[this.stride*source.getHeight()];
             source.getRGB(this.atlas,0,this.stride,0,0,this.stride,source.getHeight());

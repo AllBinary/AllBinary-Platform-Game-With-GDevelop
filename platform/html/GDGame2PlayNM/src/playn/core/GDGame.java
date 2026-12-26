@@ -1,5 +1,13 @@
 package playn.core;
 
+import javax.microedition.lcdui.Image;
+import javax.microedition.lcdui.Graphics;
+import org.allbinary.game.layer.GDCameraProjection;
+import org.allbinary.game.layer.GDRichText;
+import org.allbinary.game.layer.GDWorldImage;
+import org.allbinary.game.layout.GDPointer;
+import org.allbinary.game.canvas.GDGameInputProcessor;
+import org.allbinary.image.ImageCacheFactory;
 import org.allbinary.game.canvas.GDGameSoftwareInfo;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -31,6 +39,19 @@ public class GDGame
 {
 
     private final int DEVICE_ID = 0;
+    private boolean physicalSpaceDown;
+    private final BrowserPointer pointer = new BrowserPointer();
+
+    private static final class BrowserPointer extends GDPointer {
+        void pressed(final Mouse.ButtonEvent.Id button) {
+            switch (button) {
+                case LEFT: this.recordButton(1); break;
+                case MIDDLE: this.recordButton(2); break;
+                case RIGHT: this.recordButton(3); break;
+                default: this.recordButton(button.ordinal() + 1);
+            }
+        }
+    }
     private final PlayNToAllBinaryKeyInputUtil playNToAllBinaryKeyInputUtil = PlayNToAllBinaryKeyInputUtil.getInstance();
     private final RawKeyEventHandler rawKeyEventHandler = RawKeyEventHandler.getInstance();
     private final AllMotionRecognizer motionRecognizer = new AllMotionRecognizer();
@@ -38,6 +59,27 @@ public class GDGame
     public GDGame()
     {
         super(GDGameClientInformationInterfaceFactory.getFactoryInstance());
+        GDPointer.install(this.pointer);
+        GDRichText.install(new GDPlayNRichText());
+        GDCameraProjection.install(new GDCameraProjection() {
+            @Override
+            public float beginOpacity(final Graphics graphics, final float fraction) {
+                return graphics.beginOpacity(fraction);
+            }
+
+            @Override
+            public void endOpacity(final Graphics graphics, final float previous) {
+                graphics.endOpacity(previous);
+            }
+        });
+        // A second PlayN request would return before the pixels are ready for tinting.
+        GDWorldImage.install(new GDWorldImage.Source() {
+            @Override
+            public Image load(final String resource) throws Exception {
+                final Object cached = ImageCacheFactory.getInstance().getHashtableP().get(resource);
+                return cached instanceof Image ? (Image)cached : super.load(resource);
+            }
+        });
         GDGameSoftwareInfo.setTempClientInformation(GDGameClientInformationInterfaceFactory.getFactoryInstance().getInstance());
 
         final BasicMotionGesturesHandler motionGesturesHandler =
@@ -139,7 +181,7 @@ public class GDGame
     
     //TWB - Added for custom playn 1.0.3
     @Override
-    public void onKeyTyped(final Keyboard.TypedEvent event) {
+    public void onKeyTyped(final CoreKeyboard.TypedEvent event) {
         
         //logUtil.put(CommonLabels.getInstance().START_LABEL + event.typedChar(), this, "onKeyTyped");
         
@@ -147,8 +189,9 @@ public class GDGame
     }
 
     @Override
-    public void onKeyDown(final Keyboard.KeyEvent event)
+    public void onKeyDown(final CoreKeyboard.KeyEvent event)
     {
+        if (event.key == Key.SPACE && this.physicalSpaceDown) { return; }
         //logUtil.put(CommonLabels.getInstance().START_LABEL + event.key(), this, "onKeyDown");
     
         try {
@@ -158,6 +201,10 @@ public class GDGame
         }
         
         final Key key = event.key;
+        if (key == Key.SPACE && GDGameInputProcessor.enqueueSpace(true)) {
+            this.physicalSpaceDown = true;
+            return;
+        }
         final int abKey = this.playNToAllBinaryKeyInputUtil.PLAYN_KEY_ORDINAL_TO_CANVAS_KEY[key.ordinal()];
         if(abKey != -1) {
             this.getCurrentDisplayable().keyPressed(abKey);
@@ -165,8 +212,13 @@ public class GDGame
     }
 
     @Override
-    public void onKeyUp(final Keyboard.KeyEvent event)
+    public void onKeyUp(final CoreKeyboard.KeyEvent event)
     {
+        if (event.key == Key.SPACE && this.physicalSpaceDown) {
+            this.physicalSpaceDown = false;
+            GDGameInputProcessor.enqueueSpace(false);
+            return;
+        }
         //logUtil.put(CommonLabels.getInstance().START_LABEL + event.key(), this, "onKeyUp");
         
         final Key key = event.key;
@@ -225,13 +277,14 @@ public class GDGame
     }
 
     @Override
-    public void onPointerCancel(playn.scene.Pointer.Event event) {
+    public void onPointerCancel(final Pointer.Event event) {
         
     }
 
     @Override
     public void onMouseDown(final Mouse.ButtonEvent mouseEvent)
     {
+        this.pointer.pressed(mouseEvent.button);
         try
         {
             //logUtil.putF(commonStrings.START, this, "onMouseDown");

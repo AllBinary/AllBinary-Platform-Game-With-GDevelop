@@ -21,6 +21,12 @@
     </properties>
 
     <dependencies>
+        <dependency>
+            <groupId>org.jbox2d</groupId>
+            <artifactId>jbox2d-library</artifactId>
+            <version>2.2.1.1</version>
+            <optional>true</optional>
+        </dependency>
    
 <!--        <dependency>
             <groupId>org.allbinary</groupId>
@@ -85,6 +91,24 @@
 
         <plugins>            
             <plugin>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>gwt-json-source</id>
+                        <phase>process-sources</phase>
+                        <goals><goal>run</goal></goals>
+                        <configuration>
+                            <target>
+                                <!-- GWT Object lacks clone. Keep the JSON implementation intact. -->
+                                <replaceregexp file="${project.basedir}/src/org/json/me/JSONObject.java"
+                                    match="@Override\s+protected final Object clone" replace="protected final Object clone"/>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.8.1</version>
@@ -95,7 +119,13 @@
                 <configuration> 
                     <source>1.8</source>
                     <target>1.8</target>
-                    <compilerArgument>-Xlint:all</compilerArgument>
+                    <!-- GWT consumes the emulated JRE through resources. javac needs the JDK APIs. -->
+                    <excludes><exclude>java/**</exclude></excludes>
+                    <compilerArgs>
+                        <arg>-Xlint:all</arg>
+                        <arg>-sourcepath</arg>
+                        <arg>${project.build.directory}/generated-sources/annotations</arg>
+                    </compilerArgs>
                     <showWarnings>true</showWarnings>
                     <showDeprecation>true</showDeprecation>
                 </configuration>

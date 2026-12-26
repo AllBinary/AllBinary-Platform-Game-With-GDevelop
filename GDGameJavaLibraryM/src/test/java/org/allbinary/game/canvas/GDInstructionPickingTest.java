@@ -42,6 +42,8 @@ public final class GDInstructionPickingTest extends TestCase {
         return this.layer(x, new IndexedAnimation(new IndexedAnimationBehavior(1, 100)) {});
     }
 
+    private int displayedAngle;
+
     private GDGameLayer layer(final int x, final IndexedAnimation animation) throws Exception {
         final GDObject object = new GDObject(10, 10, "Target", "Sprite") {
             @Override
@@ -68,6 +70,11 @@ public final class GDInstructionPickingTest extends TestCase {
         object.set("", x, 0, 0);
         final GDAnimationBehaviorBase behavior = new GDAnimationBehaviorBase() {
             @Override
+            public void setRotation(final GDGameLayer target, final short change) {
+                GDInstructionPickingTest.this.displayedAngle += change;
+            }
+
+            @Override
             public IndexedAnimation[] init(final GDObject target, final AnimationInterfaceFactoryInterface[] factories) {
                 return new IndexedAnimation[] {animation, new PopAnimation(false)};
             }
@@ -79,6 +86,15 @@ public final class GDInstructionPickingTest extends TestCase {
                 new Rectangle[0][0], ViewPosition.getInstanceD(), object, behavior, false);
         this.scene.TargetGDGameLayerList.add(layer);
         return layer;
+    }
+
+    public void testAbsoluteHeadingDoesNotAccumulate() throws Exception {
+        final GDGameLayer target = this.layer(0);
+        for (final short angle : new short[]{90, 90, 180, -10, 5, 5, 0}) {
+            target.gdObject.setAngle(angle, target);
+            assertEquals((angle + 360) % 360, this.displayedAngle);
+            assertEquals(this.displayedAngle, target.gdObject.Angle());
+        }
     }
 
     public void testSelectedDeleteDecreasesCountUntilRequestedLimit() throws Exception {

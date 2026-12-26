@@ -12,14 +12,15 @@ import java.util.Base64;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Compile the same Scene3D data and event blocks for JOGL or opt-in Android GLES. */
+/** Compile the same Scene3D data and event blocks for JOGL, Android GLES or PlayN WebGL. */
 public final class GDScene3DJavaGenerator {
     private final boolean android=Boolean.getBoolean("gd.scene3d.android");
-    private final String actorType=this.android ? "GlesActor" : "Piece";
+    private final boolean web = Boolean.getBoolean("gd.scene3d.web");
+    private final String actorType=this.web ? "Actor" : this.android ? "GlesActor" : "Piece";
     private final String buttonType=this.android ? "GlesButton" : "Button";
-    private final String sceneType=this.android ? "GDGlesScene" : "GDJoglScene";
-    private final String projectType=this.android ? "GDAndroidProject" : "GDScene3DProject";
-    private final String lightingType=this.android ? "GDGlesScene" : "GDLighting3D";
+    private final String sceneType=this.web ? "GDWebScene" : this.android ? "GDGlesScene" : "GDJoglScene";
+    private final String projectType=this.web ? "GDWebProject" : this.android ? "GDAndroidProject" : "GDScene3DProject";
+    private final String lightingType=this.web ? "GDWebScene" : this.android ? "GDGlesScene" : "GDLighting3D";
     private final StringBuilder start = new StringBuilder();
     private final StringBuilder placements = new StringBuilder();
     void enablePinch() { this.start.append("        this.pinchEnabled=true;\n"); }
@@ -610,7 +611,11 @@ public final class GDScene3DJavaGenerator {
                     }
                 }
             }
-            Files.copy(directory.resolve(file),out.resolve(file),StandardCopyOption.REPLACE_EXISTING);
+            if (this.web && "model3D".equals(kind)) {
+                GDScene3DWebAssets.prepare(directory.resolve(file), out);
+            } else {
+                Files.copy(directory.resolve(file),out.resolve(file),StandardCopyOption.REPLACE_EXISTING);
+            }
             this.files.put(name,file);
             this.files.put(entry.getString("file").replace('\\','/'),file);
         }
@@ -1821,7 +1826,9 @@ public final class GDScene3DJavaGenerator {
     public void generate() throws IOException {
         final GDPaths paths=GDPaths.getInstance();
         final Path source=Paths.get(paths.GAME_JSON_PATH).toAbsolutePath().normalize();
-        final Path sceneLibrary=source.getParent().resolve(this.android
+        if (this.web && this.android) { throw new IllegalArgumentException("Choose one Scene3D backend"); }
+        final Path sceneLibrary=source.getParent().resolve(this.web
+                ? "platform/html/GDGameThreedPlayN2M/scene3d" : this.android
                 ? "platformx/android/GDGameThreedAndroidApplicationNoLicensingGradle/app/src/scene3d"
                 : "platform/j2se/GDGameScene3DJOGLJavaLibraryM/src/main");
         final JSONObject game=new JSONObject(new String(Files.readAllBytes(source),StandardCharsets.UTF_8));
@@ -1856,7 +1863,8 @@ public final class GDScene3DJavaGenerator {
                     .append("    }\n");
         }
         code.append("    private final int layout;\n");
-        code.append("    public "+this.projectType+"() throws Exception { this(Integer.getInteger(\"gd.scene3d.layout\",").append(initial).append(")); }\n")
+        code.append("    public "+this.projectType+"() throws Exception { this(")
+                .append(this.web ? Integer.toString(initial) : "Integer.getInteger(\"gd.scene3d.layout\"," + initial + ")").append("); }\n")
                 .append("    @Override protected "+this.sceneType+" nextScene(final int index) throws Exception { return new "+this.projectType+"(index); }\n")
                 .append("    private "+this.projectType+"(final int index) throws Exception {\n");
         code.append("        this.title=").append(literal(properties.getString("name"))).append(";\n");
@@ -2023,6 +2031,6 @@ public final class GDScene3DJavaGenerator {
         final Path target=sceneLibrary.resolve("java/org/allbinary/game/scene3d/"+this.projectType+".java");
         Files.createDirectories(target.getParent());
         Files.write(target,code.toString().getBytes(StandardCharsets.UTF_8));
-        System.out.println("Generated "+(this.android ? "GLES" : "JOGL")+" project "+target);
+        System.out.println("Generated "+(this.web ? "WebGL" : this.android ? "GLES" : "JOGL")+" project "+target);
     }
 }

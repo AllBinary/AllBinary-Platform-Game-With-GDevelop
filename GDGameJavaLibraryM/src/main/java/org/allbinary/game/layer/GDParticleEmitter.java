@@ -73,7 +73,7 @@ public final class GDParticleEmitter {
         this.initialSize = initialSize * 0.01;
         this.sizeChange = (finalSize - initialSize) * 0.01;
         if (!line && !resource.isEmpty()) {
-            final Image image = Image.createImage("/" + resource);
+            final Image image = GDWorldImage.load(resource);
             this.textureWidth = image.getWidth();
             this.textureHeight = image.getHeight();
             this.texture = new int[this.textureWidth * this.textureHeight];

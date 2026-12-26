@@ -10,9 +10,11 @@ import com.google.gwt.core.client.EntryPoint;
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Style.Unit;
+import com.google.gwt.dom.client.Style.Display;
 import com.google.gwt.user.client.Window;
 
 import org.allbinary.game.gd.resource.GDResources;
+import org.allbinary.game.scene3d.GDWebScene;
 import org.allbinary.game.resource.GDThreedEarlyResourceInitializationFactory;
 import org.allbinary.game.resource.ResourceInitialization;
 import org.allbinary.game.GDGameAllBinarySceneControllerFactory;
@@ -79,6 +81,24 @@ public final class GDGameThreedHtml implements EntryPoint
         return !!$doc.createElement("canvas").getContext("webgl2");
     }-*/;
 
+    private void showLoadingArt() {
+        final String base = GWT.getModuleBaseForStaticFiles() + "res/";
+        if (this.files.contains("loading_tip.png")) {
+            Document.get().getElementById("tip").setAttribute("src", base + "loading_tip.png");
+            Document.get().getElementById("tip").getStyle().clearDisplay();
+        }
+        final List<String> choices = new ArrayList<String>();
+        for (int index = 1; index <= 5; index++) {
+            final String name = "loading_" + index + ".jpg";
+            if (this.files.contains(name)) { choices.add(name); }
+        }
+        if (choices.isEmpty() && this.files.contains("loading.jpg")) { choices.add("loading.jpg"); }
+        if (!choices.isEmpty()) {
+            final String name = choices.get((int)(Math.random() * choices.size()));
+            Document.get().getElementById("loading").getStyle().setBackgroundImage("url(" + base + name + ")");
+        }
+    }
+
     private void load(final String[] nameArray, final boolean all)
     {
         final WebGLResources webGLResources = WebGLResources.getInstance();
@@ -96,8 +116,10 @@ public final class GDGameThreedHtml implements EntryPoint
                     }
                     else
                     {
-                        final String[] fileArray = webGLResources.getText(GDGameThreedHtml.FILES).trim().split("[\\r\\n]+");
-                        files = Arrays.asList(fileArray);
+                        final String manifest = webGLResources.getText(GDGameThreedHtml.FILES).trim();
+                        final String[] fileArray = manifest.isEmpty() ? new String[0] : manifest.split("[\\r\\n]+");
+                        GDGameThreedHtml.this.files = Arrays.asList(fileArray);
+                        GDGameThreedHtml.this.showLoadingArt();
                         addModels();
                         load(fileArray, true);
                     }
@@ -192,6 +214,12 @@ public final class GDGameThreedHtml implements EntryPoint
         PlayN.create(platform);
         this.watchContext();
         platform.assets().setPathPrefix(GWT.getModuleBaseForStaticFiles() + "res/");
+        final GDWebScene generated = GWT.create(GDWebScene.class);
+        if (generated.launch(platform)) {
+            Document.get().getElementById("loading").getStyle().setDisplay(Display.NONE);
+            platform.start();
+            return;
+        }
         try
         {
             SmallIntegerSingletonFactory.getInstance().init();

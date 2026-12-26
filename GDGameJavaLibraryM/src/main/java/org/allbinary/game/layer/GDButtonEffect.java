@@ -36,7 +36,7 @@ public final class GDButtonEffect {
         this.thickness=thickness;
         if (!outline.isEmpty()) { this.edge=GDRichText.rgb(outline); }
         if (mode.endsWith("ButtonAnimationName") || mode.endsWith("ButtonAngleTween")) { return; }
-        final Image image=Image.createImage("/"+asset);
+        final Image image=GDWorldImage.load(asset);
         this.width=image.getWidth();
         this.height=image.getHeight();
         this.source=new int[this.width*this.height];

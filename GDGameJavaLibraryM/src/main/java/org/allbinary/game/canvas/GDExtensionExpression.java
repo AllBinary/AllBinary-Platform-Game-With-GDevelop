@@ -2,6 +2,7 @@ package org.allbinary.game.canvas;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import org.allbinary.game.layer.GDGameLayer;
@@ -299,7 +300,7 @@ public class GDExtensionExpression extends GDNode {
         }
 
         private Object dispatch(final String type, final String[] parameters) throws Exception {
-            final GDNode function = (GDNode) this.registry.getClass().getField(type.replace("::", "__") + "GDNode").get(this.registry);
+            final GDNode function = this.game.extensionNode(type.replace("::", "__") + "GDNode", this.registry);
             // Free functions may receive the caller's object as a hidden scene argument.
             final boolean callerSlot = function instanceof GDExtensionExpression && type.indexOf("::") == type.lastIndexOf("::")
                     && parameters.length > ((GDExtensionExpression)function).names.length
@@ -334,7 +335,7 @@ public class GDExtensionExpression extends GDNode {
                     System.arraycopy(args,3,args,1,target-1);
                     double value = operand;
                     if (!"=".equals(operator)) {
-                        final GDNode getter = (GDNode)this.registry.getClass().getField(getterName).get(this.registry);
+                        final GDNode getter = this.game.extensionNode(getterName, this.registry);
                         getter.processExtensionParams(args,new int[args.length],new long[args.length],new float[args.length]);
                         final double previous = ((Number)getter.getReturnValue()).doubleValue();
                         switch (operator) {
@@ -599,7 +600,7 @@ public class GDExtensionExpression extends GDNode {
                 return this.variables.get(owner.gdObject, this.propertyPath(behavior, member.substring(8)));
             }
             final String type = "Behavior".equals(name) && !this.behaviorType.isEmpty() ? this.behaviorType : behavior;
-            final GDNode node = (GDNode) this.registry.getClass().getField(this.extension + "__" + type + "__" + member + "GDNode").get(this.registry);
+            final GDNode node = this.game.extensionNode(this.extension + "__" + type + "__" + member + "GDNode", this.registry);
             node.processExtensionParams(new Object[]{this, owner, behavior}, new int[3], new long[3], new float[3]);
             return node.getReturnValue();
         }
@@ -719,7 +720,7 @@ public class GDExtensionExpression extends GDNode {
                 case "SetY":
                     final String eventAction = type.equals("SetX") ? "MettreX" : type.equals("SetY") ? "MettreY" :
                             type.equals("TiledSpriteObject::Opacity") ? "Opacity" : type;
-                    final String[] actionArgs = parameters.clone();
+                    final String[] actionArgs = Arrays.copyOf(parameters, parameters.length);
                     if (type.equals("SetX") || type.equals("SetY")) {
                         actionArgs[2] = Double.toString(this.number(parameters[2]));
                     }
@@ -918,7 +919,7 @@ public class GDExtensionExpression extends GDNode {
                     return;
                 }
                 if (parameters.length >= 4 && parameters[2].equals("=")) {
-                    final GDNode node = (GDNode) this.registry.getClass().getField(type.replace("::", "__") + "GDNode").get(this.registry);
+                    final GDNode node = this.game.extensionNode(type.replace("::", "__") + "GDNode", this.registry);
                     final Object[] objects = {this, this.target(parameters[0]), parameters[1], Double.valueOf(this.number(parameters[3]))};
                     node.processExtensionParams(objects, new int[4], new long[4], new float[4]);
                     return;

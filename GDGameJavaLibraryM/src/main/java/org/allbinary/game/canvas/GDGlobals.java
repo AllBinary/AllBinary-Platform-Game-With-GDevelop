@@ -35,6 +35,17 @@ import org.allbinary.util.ArrayUtil;
  * @author User
  */
 public class GDGlobals {
+    private final HashMap<String, GDNode> extensionNodes = new HashMap<>();
+
+    public void registerExtensionNode(final String name, final GDNode node) {
+        if (node != null) { this.extensionNodes.put(name, node); }
+    }
+
+    GDNode extensionNode(final String name, final Object registry) throws Exception {
+        if (this.extensionNodes.containsKey(name)) { return this.extensionNodes.get(name); }
+        // Older generated projects expose the functions as public fields.
+        return (GDNode)registry.getClass().getField(name).get(registry);
+    }
     final HashMap<String,String> implicitStructureStrings=new HashMap<>();
     public int selectedLeaderboardIndex;
     public String highScoresTitle = "";

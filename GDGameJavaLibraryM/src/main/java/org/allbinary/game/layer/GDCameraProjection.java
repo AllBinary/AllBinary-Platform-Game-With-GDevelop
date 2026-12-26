@@ -14,6 +14,13 @@ public class GDCameraProjection {
         GDCameraProjection.instance = projection;
     }
 
+    public float beginOpacity(final Graphics graphics, final float fraction) {
+        return 1.0f;
+    }
+
+    public void endOpacity(final Graphics graphics, final float previous) {
+    }
+
     public void textBackdrop(final GDGameLayer layer, final String resource) throws Exception {
     }
 

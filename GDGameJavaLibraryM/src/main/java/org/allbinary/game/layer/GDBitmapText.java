@@ -26,7 +26,7 @@ public final class GDBitmapText {
 
     public GDBitmapText(final String asset, final String metrics, final double scale, final int wrap,
             final int tint, final String initial) throws Exception {
-        final Image image = Image.createImage("/" + asset);
+        final Image image = GDWorldImage.load(asset);
         this.atlasWidth = image.getWidth();
         this.atlas = new int[this.atlasWidth*image.getHeight()];
         image.getRGB(this.atlas,0,this.atlasWidth,0,0,this.atlasWidth,image.getHeight());

@@ -22,8 +22,24 @@ public final class GDWorldImage {
     private int lastHeight;
     private int lastAngle = -1;
 
+    public static class Source {
+        public Image load(final String resource) throws Exception {
+            return Image.createImage("/" + resource);
+        }
+    }
+
+    private static Source loader = new Source();
+
+    public static void install(final Source loader) {
+        GDWorldImage.loader = loader;
+    }
+
+    public static Image load(final String resource) throws Exception {
+        return GDWorldImage.loader.load(resource);
+    }
+
     public GDWorldImage(final String resource) throws Exception {
-        this.source = Image.createImage("/"+resource);
+        this.source = GDWorldImage.load(resource);
         this.width = this.source.getWidth();
         this.height = this.source.getHeight();
     }

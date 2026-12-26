@@ -19,15 +19,7 @@
 </head>
 <body>
   <div id="playn-root"></div>
-  <div id="loading"><div id="track"><div id="bar"><img id="tip" src="gd3d/res/loading_tip.png" alt="" onerror="this.style.display='none'"></div></div></div>
-  <script>
-    (function() {
-      var image = new Image();
-      image.onload = function() { document.getElementById('loading').style.backgroundImage = 'url(' + image.src + ')'; };
-      image.onerror = function() { image.onerror = null; image.src = 'gd3d/res/loading.jpg'; };
-      image.src = 'gd3d/res/loading_' + (1 + Math.floor(Math.random() * 5)) + '.jpg';
-    })();
-  </script>
+  <div id="loading"><div id="track"><div id="bar"><img id="tip" alt="" style="display:none"></div></div></div>
   <script src="gd3d/gd3d.nocache.js"></script>
 </body>
 </html>

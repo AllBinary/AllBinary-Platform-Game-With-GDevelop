@@ -347,7 +347,22 @@ Created By: Travis Berthelot
 
                     //variables - START
                     <xsl:call-template name="variables" />
-                    <xsl:if test="/game/properties/variablesByName = 'true'" ><xsl:call-template name="variablesByName" /></xsl:if>
+                    <xsl:if test="/game/properties/variablesByName = 'true'">
+                        <xsl:call-template name="variablesByName">
+                            <xsl:with-param name="implicitGet">
+                                <xsl:call-template name="actionsWithUndefinedVariables">
+                                    <xsl:with-param name="variables" select="$variables"/>
+                                    <xsl:with-param name="access" select="'get'"/>
+                                </xsl:call-template>
+                            </xsl:with-param>
+                            <xsl:with-param name="implicitSet">
+                                <xsl:call-template name="actionsWithUndefinedVariables">
+                                    <xsl:with-param name="variables" select="$variables"/>
+                                    <xsl:with-param name="access" select="'set'"/>
+                                </xsl:call-template>
+                            </xsl:with-param>
+                        </xsl:call-template>
+                    </xsl:if>
                     
                     <xsl:call-template name="resetVariables" />
                     //variables - END
@@ -455,14 +470,13 @@ Created By: Travis Berthelot
                     private final LayerManagerEventListener layerManagerEventListener;
                  
                     private GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals() {
-                        <xsl:if test="/game/properties/variablesByName = 'true'" >
+                        <!-- Object picking also needs the lists when the runtime cannot enumerate Java fields. -->
                         <xsl:for-each select="objectsGroups" >
                         this.instructions.layerListMap.put("<xsl:value-of select="name" />", this.<xsl:value-of select="name" />GDGameLayerListOfList);
                         </xsl:for-each>
                         <xsl:for-each select="objects[string-length(initialVariables/value) = 0]" >
                         this.instructions.layerListMap.put("<xsl:value-of select="name" />", this.<xsl:value-of select="name" />GDGameLayerList);
                         </xsl:for-each>
-                        </xsl:if>
                         <xsl:for-each select="variables[type='array']/children[type='structure']/children[type='string' or type='number']">
                         this.instructions.structureStrings.put("<xsl:value-of select="../../name"/>[<xsl:value-of select="count(../preceding-sibling::children)"/>].<xsl:value-of select="name"/>", "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value, '&#10;&#13;', '  ')"/></xsl:call-template>");
                         </xsl:for-each>

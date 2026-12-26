@@ -164,7 +164,8 @@ Created By: Travis Berthelot
                     <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getHeight(),
                     angleIncrement
                     </xsl:if>
-                    <xsl:for-each select="directions" >,
+                    <!-- The combined sprite sheet has one timing factory, including multi-direction animations. -->
+                    <xsl:for-each select="directions[1]" >,
                     new IndexedAnimationBehaviorFactory(<xsl:if test="looping = 'true'" >-1</xsl:if><xsl:if test="looping = 'false'" >1</xsl:if>, <xsl:value-of select="round(timeBetweenFrames * 1000)" />)
                     </xsl:for-each>
                     )
@@ -300,7 +301,8 @@ Created By: Travis Berthelot
                             <xsl:variable name="last" ><xsl:value-of select="last()" /></xsl:variable>
                             <xsl:if test="hasCustomCollisionMask = 'true'" >
 
-                            <xsl:for-each select="customCollisionMask" >
+                            <!-- The rotation factory stores one rectangle per frame, as on Android. -->
+                            <xsl:for-each select="customCollisionMask[1]" >
                 //customCollisionMask - <xsl:value-of select="$image" />
                                     <xsl:if test="$position = 1" >
                                     <xsl:if test="$name != 'Player'" >
@@ -341,7 +343,7 @@ Created By: Travis Berthelot
                                 </xsl:if>
                             </xsl:if>
 
-                            <xsl:for-each select="customCollisionMask" >
+                            <xsl:for-each select="customCollisionMask[1]" >
                                 
                                 <xsl:if test="contains($hasMoreThanOneImageOrRotationDisabled, 'found')" >
                 rectangleArrayOfArrays[<xsl:value-of select="$animationPosition - 1" />][<xsl:value-of select="$position - 1" />] = <xsl:value-of select="$animationName1" />CollisionMask;
@@ -410,7 +412,7 @@ Created By: Travis Berthelot
                                 </xsl:if>
                             </xsl:if>
                             
-                            <xsl:for-each select="customCollisionMask" >
+                            <xsl:for-each select="customCollisionMask[1]" >
                 final Rectangle <xsl:value-of select="$name" /><xsl:value-of select="$animationName" /><xsl:value-of select="$position" />CollisionMask = new Rectangle(
                                 pointFactory.createXY((int) (<xsl:value-of select="array[1]/x" /> * scale), (int) (<xsl:value-of select="array[1]/y" /> * scale)),
                                     (int) ((<xsl:value-of select="array[3]/x" /> - <xsl:value-of select="array[1]/x" />) * scale), (int) ((<xsl:value-of select="array[4]/y" /> - <xsl:value-of select="array[1]/y" />) * scale)
@@ -435,11 +437,24 @@ Created By: Travis Berthelot
                         </xsl:for-each>
                     </xsl:for-each>
 
+                    <!-- Fill missing projectile and attack frames with the layer bounds. -->
+                    <xsl:if test="contains($hasMoreThanOneImageOrRotationDisabled, 'found')">
+                if (rectangleArrayOfArrays[<xsl:value-of select="$animationPosition - 1"/>].length == 0) {
+                    rectangleArrayOfArrays[<xsl:value-of select="$animationPosition - 1"/>] = new Rectangle[Math.max(1, <xsl:value-of select="count(directions/sprites)"/>)];
+                }
+                    </xsl:if>
                     <xsl:if test="$animationPosition = last()" >
+                final Rectangle frameBounds = new Rectangle(this.pointFactory.createXY(0, 0),
+                        <xsl:value-of select="$name"/>LayerInfo.getWidth(), <xsl:value-of select="$name"/>LayerInfo.getHeight());
+                for (final Rectangle[] frames : rectangleArrayOfArrays) {
+                    for (int frame = 0; frame <xsl:text disable-output-escaping="yes">&lt;</xsl:text> frames.length; frame++) {
+                        if (frames[frame] == null) { frames[frame] = frameBounds; }
+                    }
+                }
                 this.addRectangleArrayOfArrays(this.specialAnimationResources.<xsl:value-of select="$nameInUpperCase" />_ANIMATION_NAME, rectangleArrayOfArrays);
                     </xsl:if>
-                                                                                        
-                    </xsl:if>                    
+
+                    </xsl:if>
                     </xsl:if>
                     </xsl:if>
                 </xsl:for-each>

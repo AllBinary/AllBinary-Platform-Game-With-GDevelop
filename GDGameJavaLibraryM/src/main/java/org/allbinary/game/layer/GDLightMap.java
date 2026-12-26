@@ -129,7 +129,7 @@ public final class GDLightMap {
             int height = 1;
             int[] source = new int[]{-1};
             if (!texture.isEmpty()) {
-                final Image image = Image.createImage("/"+texture);
+                final Image image = GDWorldImage.load(texture);
                 width = image.getWidth();
                 height = image.getHeight();
                 source = new int[width*height];

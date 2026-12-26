@@ -48,6 +48,19 @@
                         <configuration>
                             <target>
                                 <property name="overlay" location="${project.build.outputDirectory}/playn/webgl" />
+                                <condition property="scene.binding" value="&lt;replace-with class='org.allbinary.game.scene3d.GDWebProject'&gt;&lt;when-type-is class='org.allbinary.game.scene3d.GDWebScene'/&gt;&lt;/replace-with&gt;" else="">
+                                    <and>
+                                        <istrue value="${gd.scene3d.web}"/>
+                                        <available file="${basedir}/scene3d/java/org/allbinary/game/scene3d/GDWebProject.java"/>
+                                    </and>
+                                </condition>
+                                <mkdir dir="${project.build.outputDirectory}/playn" />
+                                <echo file="${project.build.outputDirectory}/playn/GeneratedScene.gwt.xml" message="&lt;module&gt;${scene.binding}&lt;/module&gt;"/>
+                                <copy todir="${project.build.outputDirectory}">
+                                    <fileset dir="${basedir}/scene3d/java" includes="**/*.java" erroronmissingdir="false"/>
+                                    <fileset dir="${gd.root}/platform/j2se/GDGameScene3DJOGLJavaLibraryM/src/main/java"
+                                             includes="**/GDSceneBody.java,**/GDSceneEventState.java,**/GDScenePointer.java,**/GDSceneTweenTracks.java,**/GDSceneTurret.java,**/GDSceneCar3D.java,**/GDSceneDynamics.java,**/GDSceneBombs.java,**/GDSceneBallistics.java"/>
+                                </copy>
                                 <delete dir="${overlay}" />
                                 <!-- The modules of the game as they are, not in the overlay: a WebGL binding with the same name wins.
                                      No JOGL classes or native libraries are linked into the War. -->
@@ -145,6 +158,7 @@
                         <exclude>playn/webgl/**</exclude>
                         <!-- The page uses bindings that only GWT sees. GWT compiles it with the game. -->
                         <exclude>playn/threed/**</exclude>
+                        <exclude>org/allbinary/game/scene3d/**</exclude>
                     </excludes>
                 </configuration>
             </plugin>

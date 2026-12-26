@@ -148,6 +148,8 @@ Created By: Travis Berthelot
                 </xsl:choose><xsl:if test="/game/properties/variablesByName = 'true'" > implements GDVariableNames</xsl:if>
                 {
 
+                    public static final int WINDOW_WIDTH = <xsl:choose><xsl:when test="number(/game/properties/windowWidth) &gt; 0"><xsl:value-of select="round(/game/properties/windowWidth)"/></xsl:when><xsl:otherwise>960</xsl:otherwise></xsl:choose>;
+                    public static final int WINDOW_HEIGHT = <xsl:choose><xsl:when test="number(/game/properties/windowHeight) &gt; 0"><xsl:value-of select="round(/game/properties/windowHeight)"/></xsl:when><xsl:otherwise>550</xsl:otherwise></xsl:choose>;
                     private static final GDGameGlobals instance = new GDGameGlobals();
 <!--                
                     private static GDGameGlobals instance;

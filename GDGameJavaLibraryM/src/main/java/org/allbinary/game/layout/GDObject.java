@@ -429,11 +429,12 @@ public class GDObject
 //            .append(objectStrings.ANGLE).append(angle)
 //            .append(objectStrings.ANGLE).append(adjustedAngle).toString(), this, objectStrings.ANGLE);
 
-        //this.setAngle(adjustedAngle);
+        // The animation advances by a relative rotation, even when the event sets an absolute heading.
+        final short change = (short)(adjustedAngle - this.angleP);
         this.angleP = adjustedAngle;
 
 //        if (gameLayer != CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER) {
-            gameLayer.setRotation(adjustedAngle);
+            gameLayer.setRotation(change);
 //        } else {
 //            final GraphicsStrings graphicsStrings = GraphicsStrings.getInstance();
 //            final GDObjectStrings objectStrings = GDObjectStrings.getInstance();

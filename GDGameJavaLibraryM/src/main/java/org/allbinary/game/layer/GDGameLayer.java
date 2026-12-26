@@ -1104,6 +1104,9 @@ public class GDGameLayer
             if (this.sliderAngle!=0) {
                 projection.rotateSlider(graphics,zoom,this.sliderAngle,x+(this.getX2()-this.getXP())/2,y+(this.getY2()-this.getYP())/2);
             }
+            // World images already include the opacity in their pixel data.
+            final boolean fade = this.worldImage.length == 0 && this.gdObject.opacity < 255;
+            final float previousAlpha = fade ? projection.beginOpacity(graphics, Math.max(0f, this.gdObject.opacity / 255f)) : 1f;
             try {
                 if (this.field != GDMarchingField.EMPTY) { this.field.paintFill(graphics); }
                 if (this.fieldMask != GDMarchingField.EMPTY && this.worldImage.length > 0) {
@@ -1156,6 +1159,7 @@ public class GDGameLayer
                     this.bitmapText.paint(graphics,x,y);
                 }
             } finally {
+                if (fade) { projection.endOpacity(graphics, previousAlpha); }
                 if (this.sliderAngle!=0 || this.mirrored || zoom != 1.0) { projection.transform(graphics,1.0); }
             }
             

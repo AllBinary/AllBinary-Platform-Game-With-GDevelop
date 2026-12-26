@@ -31,7 +31,7 @@ public final class GDLevelSelector {
         this.unlocked = available;
         this.slots = positions.length/2-3;
         this.showStars = showStars;
-        this.atlas = new Image[]{Image.createImage("/"+resource)};
+        this.atlas = new Image[]{GDWorldImage.load(resource)};
     }
 
     public void setStars(final Object[] values) {

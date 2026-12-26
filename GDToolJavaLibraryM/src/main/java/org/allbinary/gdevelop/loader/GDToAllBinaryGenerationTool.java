@@ -300,6 +300,10 @@ public class GDToAllBinaryGenerationTool
     public void xmlConversionHack(JSONObject gameAsConfigurationJSONObject) {
         
         final JSONObject properties = gameAsConfigurationJSONObject.getJSONObject(this.gdProjectStrings.PROPERTIES);
+        // GWT cannot look up generated fields through Class.getFields().
+        if (Boolean.getBoolean("gd.variablesByName")) {
+            properties.put("variablesByName", true);
+        }
         if(!properties.has(this.SCALE)) {
             final JSONObject scaleJSONObject = new JSONObject();
             scaleJSONObject.put(this.ANDROID, this.ONEX);
