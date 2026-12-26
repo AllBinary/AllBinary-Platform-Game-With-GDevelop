@@ -1,6 +1,8 @@
 package org.allbinary.game.layout;
 
-/** Capture the game's published frame through the current desktop backend. */
+import java.io.File;
+
+/** Capture the game's published frame through the current rendering backend. */
 public class GDScreenshot {
     private static GDScreenshot backend = new GDScreenshot();
 
@@ -10,6 +12,10 @@ public class GDScreenshot {
 
     public static GDScreenshot getInstance() {
         return GDScreenshot.backend;
+    }
+
+    public String desktopPath() {
+        return new File(System.getProperty("user.home"), "Desktop").getPath();
     }
 
     public void save(final String filename) throws Exception {

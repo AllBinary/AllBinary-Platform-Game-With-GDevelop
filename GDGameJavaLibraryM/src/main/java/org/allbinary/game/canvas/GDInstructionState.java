@@ -880,6 +880,11 @@ public final class GDInstructionState {
     int pointerDeltaX;
     int pointerDeltaY;
     public double timeScale = 1;
+    public static class OrientationSource {
+        public void update(final GDInstructionState state, final boolean listening) { }
+    }
+
+    public static volatile OrientationSource orientationSource = new OrientationSource();
     private volatile boolean orientationListening;
     private volatile boolean orientationAvailable;
     private volatile boolean orientationFromDevice;
@@ -1128,6 +1133,7 @@ public final class GDInstructionState {
         this.sceneRemainder = scaled - delta;
         this.sceneMillis += delta;
         this.vibration.advance(elapsed);
+        GDInstructionState.orientationSource.update(this, this.orientationListening);
         this.keyboardOrientation(elapsed);
         return delta;
     }
@@ -1490,6 +1496,13 @@ public final class GDInstructionState {
         return this.hasKey(this.released, name);
     }
 
+    // Extensions may poll Space without generating a separate KeyPressed node.
+    private boolean pollsSpace;
+
+    boolean pollsPhysicalKey(final int code) {
+        return code == 32 && this.pollsSpace;
+    }
+
     private boolean hasKey(final HashSet<Integer> keys, final String name) {
         if ("Add".equalsIgnoreCase(name)) { return keys.contains(107) || keys.contains(43); }
         if ("Subtract".equalsIgnoreCase(name)) { return keys.contains(109) || keys.contains(45); }
@@ -1501,7 +1514,10 @@ public final class GDInstructionState {
         }
         if ("Escape".equalsIgnoreCase(name)) { return keys.contains(27); }
         if ("Delete".equalsIgnoreCase(name)) { return keys.contains(127); }
-        if ("Space".equalsIgnoreCase(name)) { return keys.contains(32); }
+        if ("Space".equalsIgnoreCase(name)) {
+            this.pollsSpace = true;
+            return keys.contains(32);
+        }
         if ("Up".equalsIgnoreCase(name)) { return keys.contains(Canvas.UP); }
         if ("Down".equalsIgnoreCase(name)) { return keys.contains(Canvas.DOWN); }
         if ("Left".equalsIgnoreCase(name)) { return keys.contains(Canvas.LEFT); }
@@ -1522,6 +1538,64 @@ public final class GDInstructionState {
 
     /** Return one foreground instance, preferring the most recent on equal Z. */
     final HashMap<String,GDGameLayer> releasedGroups = new HashMap<>();
+
+    // A nested linked pick must be visible to both instruction lookups and generated
+    // Create expressions. Restore both contexts even if a child deletes a target.
+    private final ArrayDeque<LinkedPress> linkedPresses = new ArrayDeque<>();
+
+    private static final class LinkedPress {
+        private final GDGameLayer[] slots;
+        private final int sourceSlot;
+        private final int targetSlot;
+        private final GDGameLayer previousSource;
+        private final GDGameLayer previousTarget;
+        private final HashMap<String,GDGameLayer> previousPicks;
+
+        private LinkedPress(final GDGameLayer[] slots, final int sourceSlot, final int targetSlot,
+                final HashMap<String,GDGameLayer> picks) {
+            this.slots = slots;
+            this.sourceSlot = sourceSlot;
+            this.targetSlot = targetSlot;
+            this.previousSource = slots[sourceSlot];
+            this.previousTarget = slots[targetSlot];
+            this.previousPicks = new HashMap<>(picks);
+        }
+    }
+
+    public boolean beginLinkedPress(final GDSceneGlobals scene, final String sourceName, final String targetName,
+            final int pointerId, final GDGameLayer[] slots, final int sourceSlot, final int targetSlot) throws Exception {
+        if (!this.pressedPoints.containsKey(pointerId) || !this.touchPoints.containsKey(pointerId)) { return false; }
+        final ArrayList<GDGameLayer> sources = new ArrayList<>();
+        this.variables.collect(scene, sourceName, sources);
+        final ArrayList<GDGameLayer> targets = new ArrayList<>();
+        this.variables.collect(scene, targetName, targets);
+        for (int index = sources.size() - 1; index >= 0; index--) {
+            final GDGameLayer source = sources.get(index);
+            if (source.isDestroyed() || !source.isVisible() || !source.sceneLayerVisible
+                    || !this.inside(source, this.pressedPoints.get(pointerId))
+                    || !this.inside(source, this.touchPoints.get(pointerId))) { continue; }
+            for (final GDGameLayer target : targets) {
+                if (target.isDestroyed() || !(source.linkedGDGameLayerList.contains(target)
+                        || target.linkedGDGameLayerList.contains(source))) { continue; }
+                this.linkedPresses.push(new LinkedPress(slots, sourceSlot, targetSlot, this.releasedGroups));
+                this.releasedGroups.put(sourceName, source);
+                this.releasedGroups.put(targetName, target);
+                slots[sourceSlot] = source;
+                slots[targetSlot] = target;
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public void endLinkedPress() {
+        final LinkedPress saved = this.linkedPresses.pop();
+        saved.slots[saved.sourceSlot] = saved.previousSource;
+        saved.slots[saved.targetSlot] = saved.previousTarget;
+        this.releasedGroups.clear();
+        this.releasedGroups.putAll(saved.previousPicks);
+    }
 
     public boolean pickPressedGroup(final GDSceneGlobals scene, final GDGlobals game, final String group, final String button) throws Exception {
         if (!this.pointerDown(button)) { return false; }

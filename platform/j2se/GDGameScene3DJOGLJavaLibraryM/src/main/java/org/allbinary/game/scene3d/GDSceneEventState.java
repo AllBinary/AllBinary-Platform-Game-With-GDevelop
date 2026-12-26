@@ -47,7 +47,261 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         }
         return size;
     }
+    static class Dialog {
+        final String name;
+        final String layer;
+        final int x;
+        final int y;
+        final int width;
+        final int height;
+        final int[] yes;
+        final int[] no;
+        int choice=-1;
+
+        Dialog(final String name,final String layer,final int x,final int y,final int width,final int height,
+                final int[] positive,final int[] negative) {
+            this.name=name;
+            this.layer=layer;
+            this.x=x;
+            this.y=y;
+            this.width=width;
+            this.height=height;
+            this.yes=positive;
+            this.no=negative;
+        }
+
+        private static boolean contains(final int[] box,final double x,final double y) {
+            return x>=box[0] && x<box[0]+box[2] && y>=box[1] && y<box[1]+box[3];
+        }
+
+        void release(final double x,final double y) {
+            if (Dialog.contains(this.yes,x-this.x,y-this.y)) { this.choice=0; }
+            else if (Dialog.contains(this.no,x-this.x,y-this.y)) { this.choice=1; }
+        }
+    }
+
     public int forces;
+    final GDSceneBombs<Actor> bombs=new GDSceneBombs<>(this);
+
+    void overlayProxy(final String name,final double x,final double y,final double width,final double height) {}
+    ArrayList<Actor> matching(final String name) { return this.events.selected(name); }
+    protected void add(final Actor actor) { this.pieces.add(actor); }
+    protected Actor last() { return this.pieces.get(this.pieces.size()-1); }
+    protected boolean overlapPair(final Actor a,final Actor b) {
+        return a!=b && Math.abs(a.centerX()-b.centerX())<(a.width+b.width)/2
+                && Math.abs(a.centerY()-b.centerY())<(a.height+b.height)/2;
+    }
+    protected void removeBody(final Actor actor) { this.pieces.remove(actor); }
+    void createObject(final String name,final double x,final double y) {}
+
+    protected double directionTo(final Actor source,final double x,final double y) {
+        return Math.toDegrees(Math.atan2(y-source.centerY(),x-source.centerX()));
+    }
+
+    protected final HashSet<String> fired=new HashSet<>();
+    public int shots;
+    public int expired;
+
+    protected void fire(final Actor actor,final String projectile,final double x,final double y,final double angle,final double speed) {
+        if (actor.nextShot>this.elapsed) { return; }
+        actor.nextShot=this.elapsed+actor.shotCooldown;
+        this.fired.add(actor.name);
+        final int before=this.pieces.size();
+        this.createObject(projectile,x,y);
+        if (this.pieces.size()<=before) { return; }
+        final Actor shot=this.pieces.get(this.pieces.size()-1);
+        shot.layer=actor.shotLayer;
+        if (actor.rotateShot) { shot.angle=angle; }
+        shot.retainForce(angle,speed);
+        this.shots++;
+    }
+
+    protected void moveToward(final String name,final double x,final double y,final double speed,
+            final boolean persistent,final boolean selected,final double seconds) {
+        for (final Actor piece : this.pieces) {
+            if (!piece.matches(name) || (selected && piece!=this.selection.get(name))) { continue; }
+            final double dx=x-piece.centerX();
+            final double dy=y-piece.centerY();
+            if (dx==0 && dy==0) { continue; }
+            final double angle=Math.toDegrees(Math.atan2(dy,dx));
+            if (persistent) { piece.retainForce(angle,speed); }
+            else { piece.force(angle,speed,seconds); }
+        }
+    }
+
+
+    protected void clearForces(final String name) {
+        for (final Actor target : this.events.selected(name)) {
+            target.persistentX=0;
+            target.persistentY=0;
+        }
+    }
+    protected final HashMap<String,Double> layerZoom=new HashMap<>();
+    boolean hasProjectileBodies;
+    protected double shakeFrequency;
+    protected double shakeAmplitude;
+    protected double shakeUntil;
+    final GDSceneBallistics<Actor> ballistics=new GDSceneBallistics<>(this);
+
+    boolean belongs(final String member,final String group) { return member.equals(group); }
+    double terrainZ(final String name,final double x,final double y) { return Double.NEGATIVE_INFINITY; }
+    public int impulses;
+    protected Runnable withSelection(final Runnable callback) {
+        final HashMap<String,Actor> pickedAtWait=new HashMap<>(this.selection);
+        return () -> {
+            final HashMap<String,Actor> previous=new HashMap<>(this.selection);
+            this.selection.clear();
+            this.selection.putAll(pickedAtWait);
+            try { callback.run(); }
+            finally {
+                this.selection.clear();
+                this.selection.putAll(previous);
+            }
+        };
+    }
+    protected void launchImpulse(final Actor piece,final double x,final double y,final double z) {
+        this.impulse(piece,x,y,z,piece.centerX(),piece.centerY(),piece.centerZ());
+    }
+
+    protected void impulse(final Actor piece,final double x,final double y,final double z,
+            final double px,final double py,final double pz) {
+        if (!piece.pushable) { return; }
+        final double mass=GDSceneBallistics.mass(piece);
+        if (!(mass>0)) { return; }
+        final double scale=piece.worldScale/mass;
+        piece.vx+=x*scale;
+        piece.vy+=y*scale;
+        piece.falling-=z*scale;
+        final double dx=px-piece.centerX();
+        final double dy=py-piece.centerY();
+        if (!piece.fixedRotation) {
+            piece.angularSpeed+=Math.toDegrees(12*scale*(dx*y-dy*x)/(piece.width*piece.width+piece.height*piece.height));
+        }
+        this.impulses++;
+    }
+
+    protected double overlayDistance(final Actor actor) {
+        return this.height/(2*Math.tan(Math.toRadians(actor.overlayFov/2))*this.overlayZoom(actor.layer));
+    }
+
+    protected void impulseToward(final Actor piece,final double magnitude,final double x,final double y,final double z) {
+        final double dx=x-piece.centerX();
+        final double dy=y-piece.centerY();
+        final double dz=z-piece.centerZ();
+        final double length=Math.sqrt(dx*dx+dy*dy+dz*dz);
+        if (length>0) { this.launchImpulse(piece,magnitude*dx/length,magnitude*dy/length,magnitude*dz/length); }
+    }
+
+    protected void setZoomShake(final String layer,final double amplitude) {
+        this.layerShake.put(layer,true);
+        this.layerZoom.put(layer,amplitude);
+        this.shakeFrequency=30;
+    }
+    protected double overlayZoom(final String layer) {
+        if (this.elapsed>=this.shakeUntil || !this.layerShake.getOrDefault(layer,false)) { return 1; }
+        return 1+0.01*this.layerZoom.getOrDefault(layer,0.0)*Math.sin(this.elapsed*this.shakeFrequency*2*Math.PI);
+    }
+    public int bursts;
+
+    protected static final class Emitter {
+        final String image;
+        final double lifeMin;
+        final double lifeMax;
+        final double speedMin;
+        final double speedMax;
+        final double gravity;
+        final double size;
+        final int count;
+        float[] startColor={1,1,1};
+        float[] endColor={1,1,1};
+        double duration;
+        double stream;
+        double emitted;
+        double centerX;
+        double centerY;
+        double centerZ;
+        Emitter(final String image,final double lifeMin,final double lifeMax,final double speedMin,final double speedMax,
+                final double gravity,final double size,final int count) {
+            this.image=image;
+            this.lifeMin=lifeMin;
+            this.lifeMax=lifeMax;
+            this.speedMin=speedMin;
+            this.speedMax=speedMax;
+            this.gravity=gravity;
+            this.size=size;
+            this.count=count;
+        }
+    }
+
+    protected static final class Particle {
+        final Emitter emitter;
+        final String name;
+        double x;
+        double y;
+        double z;
+        double vx;
+        double vy;
+        double vz;
+        double life;
+        double age;
+        Particle(final Emitter emitter,final String name,final double x,final double y) {
+            this.emitter=emitter;
+            this.name=name;
+            this.x=x;
+            this.y=y;
+            this.life=emitter.lifeMin+Math.random()*(emitter.lifeMax-emitter.lifeMin);
+            final double angle=Math.random()*Math.PI*2;
+            final double elevation=(Math.random()-0.5)*Math.PI;
+            final double speed=emitter.speedMin+Math.random()*(emitter.speedMax-emitter.speedMin);
+            this.vx=Math.cos(angle)*Math.cos(elevation)*speed;
+            this.vy=Math.sin(angle)*Math.cos(elevation)*speed;
+            this.vz=Math.sin(elevation)*speed;
+        }
+    }
+
+    protected final HashMap<String,Emitter> emitters=new HashMap<>();
+    protected final ArrayList<Particle> particles=new ArrayList<>();
+
+    protected void emit(final String name,final double x,final double y) {
+        final Emitter emitter=this.emitters.get(name);
+        for (int i=0;i<emitter.count;i++) { this.particles.add(new Particle(emitter,name,x,y)); }
+        emitter.centerX=x;
+        emitter.centerY=y;
+        emitter.stream=emitter.duration;
+        emitter.emitted=0;
+        this.bursts++;
+    }
+
+    protected void emitterHeight(final String name,final double z) {
+        this.emitters.get(name).centerZ=z;
+        for (final Particle particle : this.particles) {
+            if (particle.age==0 && particle.name.equals(name)) { particle.z=z; }
+        }
+    }
+
+    protected void advanceParticles(final double seconds) {
+        for (final String name : this.emitters.keySet()) {
+            final Emitter emitter=this.emitters.get(name);
+            if (emitter.stream<=0 || emitter.duration<=1) { continue; }
+            emitter.stream-=seconds;
+            emitter.emitted+=seconds*emitter.count;
+            while (emitter.emitted>=1) {
+                final Particle particle=new Particle(emitter,name,emitter.centerX,emitter.centerY);
+                particle.z=emitter.centerZ;
+                this.particles.add(particle);
+                emitter.emitted--;
+            }
+        }
+        for (int i=this.particles.size()-1;i>=0;i--) {
+            final Particle p=this.particles.get(i);
+            p.age+=seconds;
+            p.x+=p.vx*seconds;
+            p.y+=p.vy*seconds;
+            p.z+=p.vz*seconds-p.emitter.gravity*seconds*seconds/2;
+            p.vz-=p.emitter.gravity*seconds;
+            if (p.age>=p.life) { this.particles.remove(i); }
+        }
+    }
 
     protected void forceToward(final Actor piece,final double magnitude,final double x,final double y,final double z,final double dt) {
         final double dx=x-piece.centerX();
@@ -127,6 +381,10 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
 
     public boolean key(final String name) { return false; }
     double axis(final boolean horizontal) { return 0; }
+    public double axis(final boolean horizontal,final String name,final int controller) { return 0; }
+    double stickAngle(final String name,final int controller) {
+        return Math.toDegrees(Math.atan2(this.axis(false,name,controller),this.axis(true,name,controller)));
+    }
     boolean jumpingButton() { return false; }
     void touch(final Actor other) {}
     public double terrainZ(final double x,final double y) { return Double.NEGATIVE_INFINITY; }

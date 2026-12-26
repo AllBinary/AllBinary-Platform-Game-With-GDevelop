@@ -3,6 +3,12 @@ package org.allbinary.game;
 import javax.microedition.lcdui.Image;
 
 import android.graphics.Bitmap;
+import android.util.Log;
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
@@ -27,6 +33,7 @@ import org.allbinary.configuration.ApplicationConfiguration;
 import org.allbinary.emulator.InitEmulatorFactory;
 import org.allbinary.game.canvas.GDGameSoftwareInfo;
 import org.allbinary.game.canvas.GDGameInputProcessor;
+import org.allbinary.game.canvas.GDInstructionState;
 import org.allbinary.game.layout.GDPointer;
 
 import org.allbinary.logic.communication.log.LogUtil;
@@ -116,6 +123,69 @@ public class GDGameAndroidActivityBase extends GameMidletActivity
 
     private final boolean[] physicalLetters = new boolean[26];
     private boolean physicalSpaceDown;
+    private boolean physicalReturnDown;
+
+    private static final class RotationInput extends GDInstructionState.OrientationSource implements SensorEventListener {
+        private final SensorManager manager;
+        private final float[] matrix = new float[9];
+        private final float[] angles = new float[3];
+        private boolean stopped;
+        private boolean requested;
+        private boolean ready;
+
+        private RotationInput(final SensorManager manager) {
+            this.manager = manager;
+        }
+
+        @Override
+        public synchronized void update(final GDInstructionState state, final boolean listening) {
+            if (this.stopped) { return; }
+            if (listening != this.requested) {
+                this.requested = listening;
+                this.ready = false;
+                if (listening) {
+                    final Sensor sensor = this.manager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
+                    if (sensor != null) {
+                        this.manager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_GAME);
+                    }
+                } else {
+                    this.manager.unregisterListener(this);
+                }
+            }
+            if (this.ready) {
+                state.orientationSample(-Math.toDegrees(this.angles[0]), -Math.toDegrees(this.angles[1]), Math.toDegrees(this.angles[2]));
+            }
+        }
+
+        @Override
+        public synchronized void onSensorChanged(final SensorEvent event) {
+            if (this.stopped || !this.requested) { return; }
+            SensorManager.getRotationMatrixFromVector(this.matrix, event.values);
+            SensorManager.getOrientation(this.matrix, this.angles);
+            if (!this.ready) { Log.d("AllBinary", "Orientation input active"); }
+            this.ready = true;
+        }
+
+        @Override
+        public void onAccuracyChanged(final Sensor sensor, final int accuracy) { }
+
+        private synchronized void stop() {
+            this.stopped = true;
+            this.manager.unregisterListener(this);
+        }
+    }
+
+    private GDInstructionState.OrientationSource orientation = new GDInstructionState.OrientationSource();
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        final Object service = this.getSystemService(Context.SENSOR_SERVICE);
+        if (Build.VERSION.SDK_INT >= 9 && service instanceof SensorManager) {
+            this.orientation = new RotationInput((SensorManager) service);
+            GDInstructionState.orientationSource = this.orientation;
+        }
+    }
 
     private boolean acceptsGameTyping(final KeyEvent event) {
         final View focus = this.getCurrentFocus();
@@ -148,6 +218,20 @@ public class GDGameAndroidActivityBase extends GameMidletActivity
                 }
             }
         }
+        if (code == KeyEvent.KEYCODE_ENTER) {
+            if (event.getAction() == KeyEvent.ACTION_UP && this.physicalReturnDown) {
+                this.releaseReturn();
+                return true;
+            }
+            if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                if (this.physicalReturnDown) { return true; }
+                if (event.getRepeatCount() == 0 && this.acceptsGameTyping(event)
+                        && GDGameInputProcessor.enqueueReturn(true)) {
+                    this.physicalReturnDown = true;
+                    return true;
+                }
+            }
+        }
         if (code == KeyEvent.KEYCODE_SPACE) {
             if (event.getAction() == KeyEvent.ACTION_UP && this.physicalSpaceDown) {
                 this.releaseSpace();
@@ -165,6 +249,13 @@ public class GDGameAndroidActivityBase extends GameMidletActivity
         return super.dispatchKeyEvent(event);
     }
 
+    private void releaseReturn() {
+        if (this.physicalReturnDown) {
+            this.physicalReturnDown = false;
+            GDGameInputProcessor.enqueueReturn(false);
+        }
+    }
+
     private void releaseSpace() {
         if (this.physicalSpaceDown) {
             this.physicalSpaceDown = false;
@@ -174,6 +265,12 @@ public class GDGameAndroidActivityBase extends GameMidletActivity
 
     @Override
     public void onPause() {
+        if (this.orientation instanceof RotationInput) {
+            ((RotationInput) this.orientation).stop();
+            if (GDInstructionState.orientationSource == this.orientation) {
+                GDInstructionState.orientationSource = new GDInstructionState.OrientationSource();
+            }
+        }
         for (int index = 0; index < this.physicalLetters.length; index++) {
             if (this.physicalLetters[index]) {
                 this.physicalLetters[index] = false;
@@ -181,6 +278,7 @@ public class GDGameAndroidActivityBase extends GameMidletActivity
             }
         }
         this.releaseSpace();
+        this.releaseReturn();
         this.sendPendingTouch(0);
         super.onPause();
     }

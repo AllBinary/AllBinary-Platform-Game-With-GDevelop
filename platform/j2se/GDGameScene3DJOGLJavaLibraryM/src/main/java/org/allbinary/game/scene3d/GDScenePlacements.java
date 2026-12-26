@@ -3,20 +3,32 @@ package org.allbinary.game.scene3d;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import org.allbinary.game.scene3d.GDJoglScene.Button;
-import org.allbinary.game.scene3d.GDJoglScene.Piece;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 /** External placements and per-instance variables on sprite controls. */
-final class GDScenePlacements {
-    private final GDJoglScene scene;
+final class GDScenePlacements<Piece extends GDSceneBody,Button> {
+    private final GDSceneEventState<Piece> scene;
     private final HashMap<String,ArrayList<Piece>> layouts=new HashMap<>();
     private final HashMap<Button,Piece> buttons=new HashMap<>();
     private final HashSet<String> globals=new HashSet<>();
 
-    GDScenePlacements(final GDJoglScene scene) { this.scene=scene; }
+    private final ArrayList<Button> controls;
+    private final Iterable<String> groups;
+    private final Consumer<Button> proxy;
+    private final BiConsumer<Button,Boolean> setVisible;
+
+    GDScenePlacements(final GDSceneEventState<Piece> scene,final ArrayList<Button> controls,
+            final Iterable<String> groups,final Consumer<Button> proxy,final BiConsumer<Button,Boolean> setVisible) {
+        this.scene=scene;
+        this.controls=controls;
+        this.groups=groups;
+        this.proxy=proxy;
+        this.setVisible=setVisible;
+    }
     void declare(final String name) { this.globals.add(name); }
 
-    void transfer(final GDJoglScene next) {
+    void transfer(final GDSceneEventState<Piece> next) {
         for (final String key : this.globals) {
             if (this.scene.numbers.containsKey(key)) { next.numbers.put(key,this.scene.numbers.get(key)); }
             if (this.scene.strings.containsKey(key)) { next.strings.put(key,this.scene.strings.get(key)); }
@@ -41,20 +53,20 @@ final class GDScenePlacements {
     }
 
     void bind(final Button button) {
-        this.scene.overlayProxy(button.name,button.x,button.y,button.width,button.height);
+        this.proxy.accept(button);
         this.buttons.put(button,this.scene.last());
     }
     private int clickedIndex=-1;
     void choose(final Button button) {
-        if (this.buttons.containsKey(button)) { this.clickedIndex=this.scene.buttons.indexOf(button); }
+        if (this.buttons.containsKey(button)) { this.clickedIndex=this.controls.indexOf(button); }
     }
     void begin() {
         if (this.clickedIndex<0) { return; }
-        final Button button=this.scene.buttons.get(this.clickedIndex);
+        final Button button=this.controls.get(this.clickedIndex);
         this.clickedIndex=-1;
         final Piece target=this.buttons.get(button);
         this.scene.selection.put(target.name,target);
-        for (final String group : this.scene.members.keySet()) {
+        for (final String group : this.groups) {
             if (this.scene.belongs(target.name,group)) { this.scene.selection.put(group,target); }
         }
     }
@@ -64,9 +76,9 @@ final class GDScenePlacements {
     boolean visible(final String name, final boolean show) {
         boolean found=false;
         for (final Button button : this.buttons.keySet()) {
-            if (!this.scene.belongs(button.name,name)) { continue; }
+            if (!this.scene.belongs(this.buttons.get(button).name,name)) { continue; }
             if (!this.scene.selection.containsKey(name) || this.scene.selection.get(name)==this.buttons.get(button)) {
-                button.visible=show;
+                this.setVisible.accept(button,show);
                 found=true;
             }
         }
@@ -74,7 +86,7 @@ final class GDScenePlacements {
     }
     void removeAbsent() {
         if (!this.buttons.isEmpty()) {
-            this.scene.buttons.removeIf(b -> this.buttons.containsKey(b) && !this.scene.pieces.contains(this.buttons.get(b)));
+            this.controls.removeIf(b -> this.buttons.containsKey(b) && !this.scene.pieces.contains(this.buttons.get(b)));
         }
     }
 }

@@ -13,8 +13,7 @@
  */
 package org.allbinary.logic.io.file;
 
-import java.io.File;
-
+import org.allbinary.game.layout.GDScreenshot;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.io.path.AbPathData;
 import org.allbinary.logic.string.StringMaker;
@@ -90,7 +89,7 @@ public class FileSystem {
     }
 
     public static String DesktopPath() {
-        return new File(System.getProperty("user.home"), "Desktop").getPath();
+        return GDScreenshot.getInstance().desktopPath();
     }
 
     public static String UserHomePath() {

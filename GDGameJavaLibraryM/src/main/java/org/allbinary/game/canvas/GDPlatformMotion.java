@@ -24,6 +24,7 @@ public final class GDPlatformMotion {
         boolean canJump = true;
         boolean jump;
         boolean jumpHeld;
+        boolean touchJumpHeld;
         double jumpSpeed;
         boolean customJumpSpeed;
         double sustainLeft;
@@ -242,6 +243,31 @@ public final class GDPlatformMotion {
         if (state.held("Right")) { this.control(layer,"Right"); }
         body.jumpHeld = state.held("Space") || state.held("Up") || state.held("LShift");
         if (state.justPressed("Space") || state.justPressed("Up") || state.justPressed("LShift")) { this.control(layer,"Jump"); }
+    }
+
+    public void touchControls(final GDGameLayer layer, final GDInstructionState state,
+            final String mapper, final BasicArrayList sticks, final BasicArrayList buttons) {
+        final Body body = this.body(layer);
+        if (body.paused || !state.enabled(layer, mapper)) {
+            body.touchJumpHeld = false;
+            return;
+        }
+        for (int i = 0; i < sticks.size(); i++) {
+            final GDGameLayer stick = (GDGameLayer) sticks.get(i);
+            if (state.joystick(stick, false) <= 0.2) { continue; }
+            final double direction = state.joystick(stick, true);
+            final double angle = Math.abs(direction);
+            if (angle < 67.5) { this.control(layer, "Right"); }
+            if (angle > 112.5) { this.control(layer, "Left"); }
+            if (!this.ladders.isEmpty() && angle > 22.5 && angle < 157.5) {
+                this.control(layer, direction < 0 ? "Up" : "Down");
+            }
+            break;
+        }
+        final boolean pressed = state.pressingAny(buttons);
+        if (pressed && !body.touchJumpHeld) { this.control(layer, "Jump"); }
+        body.touchJumpHeld = pressed;
+        body.jumpHeld |= pressed;
     }
 
     void control(final GDGameLayer layer, final String command) {

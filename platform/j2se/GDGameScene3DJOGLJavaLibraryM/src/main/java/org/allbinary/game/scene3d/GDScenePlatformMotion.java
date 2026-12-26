@@ -3,11 +3,10 @@ package org.allbinary.game.scene3d;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.concurrent.ThreadLocalRandom;
-import org.allbinary.game.scene3d.GDJoglScene.Piece;
 
 /** Motions in the XY, XZ and YZ planes, plus the related platform contacts. */
-final class GDScenePlatformMotion {
-    private static final class Ellipse {
+final class GDScenePlatformMotion<Piece extends GDSceneBody> {
+    private final class Ellipse {
         final Piece item;
         final String plane;
         final double radiusX;
@@ -42,10 +41,14 @@ final class GDScenePlatformMotion {
             }
         }
     }
-    private final GDJoglScene scene;
+    private final GDSceneEventState<Piece> scene;
+    private final ArrayList<? extends GDSceneCharacterMotion<Piece>> controllers;
     private final HashMap<Piece,Ellipse> motion=new HashMap<>();
     private final ArrayList<Piece> collectibles=new ArrayList<>();
-    GDScenePlatformMotion(final GDJoglScene scene) { this.scene=scene; }
+    GDScenePlatformMotion(final GDSceneEventState<Piece> scene,final ArrayList<? extends GDSceneCharacterMotion<Piece>> controllers) {
+        this.scene=scene;
+        this.controllers=controllers;
+    }
 
     void ellipse(final Piece p,final String plane,final double width,final double height,final double duration,
             final double initial,final boolean left,final boolean rotate,final double offset) {
@@ -60,7 +63,7 @@ final class GDScenePlatformMotion {
             final double y=p.y;
             final double z=p.z;
             orbit.step(seconds);
-            for (final GDSceneCharacter3D controller : this.scene.controllers) {
+            for (final GDSceneCharacterMotion<Piece> controller : this.controllers) {
                 if (controller.supportedBy(p)) {
                     controller.actor.x+=p.x-x;
                     controller.actor.y+=p.y-y;
@@ -72,10 +75,10 @@ final class GDScenePlatformMotion {
 
     void explode(final String group,final String emitter) {
         for (final Piece p : new ArrayList<>(this.scene.events.selected(group))) {
-            this.scene.emit(emitter,GDJoglScene.centerX(p),GDJoglScene.centerY(p));
+            this.scene.emit(emitter,p.centerX(),p.centerY());
             this.scene.emitterHeight(emitter,p.centerZ());
             this.collectibles.remove(p);
-            this.scene.pieces.remove(p);
+            this.scene.removeBody(p);
         }
     }
     void flatten(final Piece p) {
@@ -94,7 +97,7 @@ final class GDScenePlatformMotion {
             final double angle=2*Math.PI*(i+random.nextDouble())/count;
             final double radius=near+(far-near)*random.nextDouble();
             this.scene.createObject(type,x+Math.cos(angle)*radius,y+Math.sin(angle)*radius);
-            this.scene.last().z=low+(high-low)*random.nextDouble();
+            this.scene.pieces.get(this.scene.pieces.size()-1).z=low+(high-low)*random.nextDouble();
         }
         this.scene.selection.remove(type);
     }
@@ -110,7 +113,7 @@ final class GDScenePlatformMotion {
         double distance=p.cameraConfig[2];
         for (final Piece box : this.scene.pieces) {
             if (box==p || !box.collider || !box.physicsActive) { continue; }
-            final double hit=GDSceneCharacter3D.hit(box,origin,direction);
+            final double hit=box.hit(origin,direction);
             if (hit>0 && hit<distance) { distance=Math.max(32,hit-8); }
         }
         p.distance=distance;

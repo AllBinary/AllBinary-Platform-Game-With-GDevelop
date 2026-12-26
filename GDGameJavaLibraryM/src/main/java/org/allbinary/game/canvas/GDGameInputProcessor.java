@@ -15,6 +15,7 @@ package org.allbinary.game.canvas;
 
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import javax.microedition.lcdui.Canvas;
 import org.allbinary.animation.Animation;
 import org.allbinary.game.input.GDRGameInputProcessor;
 import org.allbinary.animation.special.SpecialAnimation;
@@ -105,42 +106,60 @@ public class GDGameInputProcessor {
         }
     }
 
-    private static final int SPACE = 32;
-    private static final ConcurrentLinkedQueue<Boolean> SPACE_EVENTS = new ConcurrentLinkedQueue<>();
-    private static volatile boolean spaceBound;
-    private final GameKeyEvent physicalSpace = GameKeyEvent.createEvent(this, 0, GDGameInputProcessor.SPACE);
-    private boolean spaceHeld;
+    // Deliver physical keys to the active scene, one edge per game tick.
+    private static final class PhysicalKey {
+        private final int code;
+        private final ConcurrentLinkedQueue<Boolean> edges = new ConcurrentLinkedQueue<>();
+        private volatile boolean bound;
+        private boolean held;
 
-    // Android dispatches physical keys on the UI thread. The active scene and its
-    // generated actions are owned by the game thread.
-    public static boolean enqueueSpace(final boolean down) {
-        if (!GDGameInputProcessor.spaceBound) { return false; }
-        GDGameInputProcessor.SPACE_EVENTS.offer(down);
-        return true;
+        private PhysicalKey(final int code) {
+            this.code = code;
+        }
+
+        private boolean enqueue(final boolean down) {
+            if (!this.bound) { return false; }
+            this.edges.offer(down);
+            return true;
+        }
+
+        private void process(final GDSceneGlobals globals, final AllBinaryLayerManager manager, final GameKeyEvent key) throws Exception {
+            final boolean hasHandler = globals.inputProcessorArray[this.code] instanceof GDRGameInputProcessor;
+            if (!hasHandler && !globals.instructions.pollsPhysicalKey(this.code)) {
+                if (this.bound) {
+                    this.bound = false;
+                    this.edges.clear();
+                }
+                this.held = false;
+                return;
+            }
+            this.bound = true;
+            // Consume one edge per tick so an immediate down/up still gets a pressed frame.
+            final Boolean edge = this.edges.poll();
+            if (edge != null) {
+                this.held = edge;
+                globals.instructions.key(this.code, this.held);
+                if (!this.held && hasHandler) {
+                    globals.inputProcessorArray[this.code].processReleasedEvent(manager, key);
+                }
+            }
+            if (this.held && hasHandler) {
+                globals.inputProcessorArray[this.code].processEvent(manager, key);
+            }
+        }
     }
 
-    private void processSpace(final GDSceneGlobals globals, final AllBinaryLayerManager manager) throws Exception {
-        if (!(globals.inputProcessorArray[GDGameInputProcessor.SPACE] instanceof GDRGameInputProcessor)) {
-            if (GDGameInputProcessor.spaceBound) {
-                GDGameInputProcessor.spaceBound = false;
-                GDGameInputProcessor.SPACE_EVENTS.clear();
-            }
-            this.spaceHeld = false;
-            return;
-        }
-        GDGameInputProcessor.spaceBound = true;
-        // Consume one edge per tick so an immediate down/up still gets a pressed frame.
-        final Boolean edge = GDGameInputProcessor.SPACE_EVENTS.poll();
-        if (edge != null) {
-            this.spaceHeld = edge;
-            globals.instructions.key(GDGameInputProcessor.SPACE, this.spaceHeld);
-            if (!this.spaceHeld) {
-                globals.inputProcessorArray[GDGameInputProcessor.SPACE].processReleasedEvent(manager, this.physicalSpace);
-            }
-        }
-        if (this.spaceHeld) {
-            globals.inputProcessorArray[GDGameInputProcessor.SPACE].processEvent(manager, this.physicalSpace);
-        }
+    private static final PhysicalKey SPACE = new PhysicalKey(32);
+    private static final PhysicalKey RETURN = new PhysicalKey(Canvas.KEY_NUM0);
+    private final GameKeyEvent physicalSpace = GameKeyEvent.createEvent(this, 0, GDGameInputProcessor.SPACE.code);
+    private final GameKeyEvent physicalReturn = GameKeyEvent.createEvent(this, 0, GDGameInputProcessor.RETURN.code);
+
+    public static boolean enqueueSpace(final boolean down) {
+        return GDGameInputProcessor.SPACE.enqueue(down);
+    }
+
+    public static boolean enqueueReturn(final boolean down) {
+        return GDGameInputProcessor.RETURN.enqueue(down);
     }
     
     //protected final boolean isSingleKeyProcessing = 
@@ -177,7 +196,8 @@ public class GDGameInputProcessor {
 //        }
         
         this.processLetters(globals, allbinaryLayerManager);
-        this.processSpace(globals, allbinaryLayerManager);
+        GDGameInputProcessor.SPACE.process(globals, allbinaryLayerManager, this.physicalSpace);
+        GDGameInputProcessor.RETURN.process(globals, allbinaryLayerManager, this.physicalReturn);
 
         GameKeyEvent gameKeyEvent;
         

@@ -1,5 +1,8 @@
 package org.allbinary.game.scene3d;
 
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
 import android.util.Log;
 import android.view.MotionEvent;
 import java.nio.FloatBuffer;
@@ -268,6 +271,21 @@ final class GDGlesWidgets {
             return true;
         }
         return false;
+    }
+
+    void drawReticle(final Canvas canvas,final Paint paint) {
+        if (!this.crossVisible || !this.scene.layerVisible(this.reticleLayer)) { return; }
+        final int saved=paint.getColor();
+        paint.setColor(Color.rgb(Math.round(255*this.tint[0]),Math.round(255*this.tint[1]),Math.round(255*this.tint[2])));
+        canvas.save();
+        canvas.translate((float)(this.followsPointer ? this.scene.pointerX : this.reticleX),
+                (float)(this.followsPointer ? this.scene.pointerY : this.reticleY));
+        for (int i=0;i<4;i++) {
+            canvas.drawRect(3,-1,11,1,paint);
+            canvas.rotate(90);
+        }
+        canvas.restore();
+        paint.setColor(saved);
     }
 
     void draw(final GL10 gl) {

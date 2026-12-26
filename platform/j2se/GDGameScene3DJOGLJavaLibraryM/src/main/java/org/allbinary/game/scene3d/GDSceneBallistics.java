@@ -1,16 +1,15 @@
 package org.allbinary.game.scene3d;
 
 import java.util.LinkedHashMap;
-import org.allbinary.game.scene3d.GDJoglScene.Piece;
 
 /** Substepped projectile contacts and impulse-driven movement for Physics3D vehicles. */
-final class GDSceneBallistics {
-    private final GDJoglScene scene;
+final class GDSceneBallistics<Piece extends GDSceneBody> {
+    private final GDSceneEventState<Piece> scene;
     private final LinkedHashMap<Piece,String> hits=new LinkedHashMap<>();
 
-    GDSceneBallistics(final GDJoglScene scene) { this.scene=scene; }
+    GDSceneBallistics(final GDSceneEventState<Piece> scene) { this.scene=scene; }
 
-    static double mass(final Piece piece) { return piece.mass(); }
+    static double mass(final GDSceneBody piece) { return piece.mass(); }
 
     boolean contact(final String first,final String second) {
         for (final Piece piece : this.hits.keySet()) {
@@ -24,8 +23,8 @@ final class GDSceneBallistics {
 
     private boolean intersects(final Piece shot,final Piece body,final double radius) {
         if (body==shot || !body.collider || (body.masks&shot.layers)==0 || (shot.masks&body.layers)==0) { return false; }
-        final double x=shot.x-GDJoglScene.centerX(body);
-        final double y=shot.y-GDJoglScene.centerY(body);
+        final double x=shot.x-body.centerX();
+        final double y=shot.y-body.centerY();
         final double z=shot.z-body.centerZ();
         final double yaw=Math.toRadians(body.angle);
         final double pitch=Math.toRadians(body.rotationY);
@@ -35,7 +34,7 @@ final class GDSceneBallistics {
                 && Math.abs(along*Math.sin(pitch)+z*Math.cos(pitch))<=body.depth/2+radius;
     }
 
-    void update(final double seconds) {
+    void update(final double seconds,final Iterable<String> grounds) {
         this.hits.keySet().retainAll(this.scene.pieces);
         if (!this.scene.hasProjectileBodies) { return; }
         for (final Piece body : this.scene.pieces) {
@@ -58,7 +57,7 @@ final class GDSceneBallistics {
                         if (this.intersects(body,obstacle,radius)) { this.hits.put(body,obstacle.name); break; }
                     }
                     if (!this.hits.containsKey(body)) {
-                        for (final String name : this.scene.grounds.keySet()) {
+                        for (final String name : grounds) {
                             if (body.z-radius<=this.scene.terrainZ(name,body.x,body.y)) { this.hits.put(body,name); break; }
                         }
                     }

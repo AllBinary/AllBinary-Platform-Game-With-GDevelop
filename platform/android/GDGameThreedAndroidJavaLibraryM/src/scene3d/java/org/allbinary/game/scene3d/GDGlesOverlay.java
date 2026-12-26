@@ -5,6 +5,8 @@ import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.opengl.GLES30;
@@ -12,6 +14,8 @@ import android.opengl.GLUtils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
+import org.allbinary.game.scene3d.GDSceneEventState.Emitter;
+import org.allbinary.game.scene3d.GDSceneEventState.Particle;
 import org.allbinary.game.scene3d.GDGlesScene.GlesButton;
 import org.allbinary.game.scene3d.GDGlesScene.GlesStick;
 
@@ -29,6 +33,7 @@ final class GDGlesOverlay {
     private final HashMap<String,Bitmap> icons=new HashMap<>();
     private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF box=new RectF();
+    private final Paint particlePaint=new Paint(Paint.FILTER_BITMAP_FLAG);
     private Bitmap frame=Bitmap.createBitmap(1,1,Bitmap.Config.ARGB_8888);
     private Canvas canvas=new Canvas(this.frame);
     private int program;
@@ -51,6 +56,7 @@ final class GDGlesOverlay {
         this.frame=Bitmap.createBitmap(scene.width,scene.height,Bitmap.Config.ARGB_8888);
         this.canvas=new Canvas(this.frame);
         this.previous="";
+        for (final Emitter emitter:scene.emitters.values()) { this.load(scene,emitter.image); }
         for (final GlesButton button:scene.buttons) {
             final Bitmap icon=this.load(scene,button.asset);
             if (button.width<=0) { button.width=icon.getWidth(); }
@@ -94,6 +100,24 @@ final class GDGlesOverlay {
 
     private void compose(final GDGlesScene scene,final int hit) {
         this.frame.eraseColor(Color.TRANSPARENT);
+        for (final Particle particle:scene.particles) {
+            final float x=(float)scene.project(particle.x,particle.y,particle.z,true);
+            final float y=(float)scene.project(particle.x,particle.y,particle.z,false);
+            if (x<0 || y<0 || x>scene.width || y>scene.height) { continue; }
+            final Emitter emitter=particle.emitter;
+            final float radius=(float)emitter.size/2;
+            final double progress=particle.age/particle.life;
+            final int color=Color.rgb(
+                    (int)(255*scene.lerp(emitter.startColor[0],emitter.endColor[0],progress)),
+                    (int)(255*scene.lerp(emitter.startColor[1],emitter.endColor[1],progress)),
+                    (int)(255*scene.lerp(emitter.startColor[2],emitter.endColor[2],progress)));
+            this.particlePaint.setColorFilter(new PorterDuffColorFilter(color,PorterDuff.Mode.SRC_IN));
+            this.particlePaint.setAlpha((int)(255*(1-progress)));
+            this.box.set(x-radius,y-radius,x+radius,y+radius);
+            final Bitmap image=this.icons.get(emitter.image);
+            this.canvas.drawBitmap(image,new Rect(0,0,image.getWidth(),image.getHeight()),this.box,this.particlePaint);
+        }
+        scene.widgets.drawReticle(this.canvas,this.paint);
         for (int i=0;i<scene.buttons.size();i++) {
             final GlesButton button=scene.buttons.get(i);
             if (!button.visible || !scene.layerVisible(button.layer)) { continue; }
@@ -129,6 +153,7 @@ final class GDGlesOverlay {
             signature.append(stick.visible).append((int)stick.thumb.x).append(',').append((int)stick.thumb.y);
         }
         for (final GDGlesLabel label:scene.labels.values()) { signature.append('|').append(label.visible).append(label.value); }
+        if (!scene.particles.isEmpty()) { signature.append('|').append(elapsed); }
         final String next=signature.toString();
         if (!next.equals(this.previous)) {
             this.previous=next;

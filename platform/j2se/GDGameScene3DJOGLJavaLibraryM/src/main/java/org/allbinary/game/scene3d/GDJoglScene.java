@@ -43,11 +43,11 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         this.steerAngle=steering;
     }
     public static final class Piece extends GDSceneBody {
-        public final ArrayList<GDSceneTurret> turrets=new ArrayList<>();
+
         public final String asset;
         public final boolean draggable;
         final String[] groups;
-        public double distance;
+
         double tileScale=1;
         float[] tint={1,1,1};
         boolean casts;
@@ -56,14 +56,12 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         boolean transparent;
         boolean front=true;
         boolean hasFace=true;
-        double overlayFov;
-        double overlayAmbient=1;
-        String layer="";
+
         int lampOffset;
         double brightness;
-        public boolean enabled=true;
-        final ArrayList<GDSceneCar3D> carControllers=new ArrayList<>();
-        double[] cameraConfig=new double[0];
+
+
+
         String leftTexture="";
         String rightTexture="";
         String topTexture="";
@@ -71,22 +69,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         final double startX;
         final double startY;
         final double startZValue;
-        boolean diagonals;
-        String mapper="";
 
-        double outsideBorder=-1;
-        double nextShot;
-        double shotCooldown;
-        boolean rotateShot;
-        String shotLayer="";
-        void retainForce(final double angle,final double speed) {
-            this.persistentX+=Math.cos(Math.toRadians(angle))*speed;
-            this.persistentY+=Math.sin(Math.toRadians(angle))*speed;
-        }
-
-        void force(final double degrees,final double speed,final double seconds) {
-            this.move(this.x+Math.cos(Math.toRadians(degrees))*speed*seconds,this.y+Math.sin(Math.toRadians(degrees))*speed*seconds);
-        }
         final boolean repeat;
         String tween = "";
         long began;
@@ -129,29 +112,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
             this.move(width*Math.round((this.x-offsetX)/width)+offsetX, height*Math.round((this.y-offsetY)/height)+offsetY);
         }
 
-        private String scaleKey="";
-        private double scaleTime;
-        private double scaleDuration;
-        private double initialScale;
-        private double targetScale;
-        private boolean keepCenter;
-        void animateScale(final String key,final double target,final double duration,final boolean center) {
-            this.scaleKey=key;
-            this.scaleTime=0;
-            this.scaleDuration=duration;
-            this.initialScale=this.scale;
-            this.targetScale=target;
-            this.keepCenter=center;
-            if (duration<=0) { this.scaleTo(target,center); }
-        }
-        void advanceScale(final double seconds) {
-            if (this.scaleKey.isEmpty() || this.scaleTime>=this.scaleDuration) { return; }
-            this.scaleTime=Math.min(this.scaleDuration,this.scaleTime+seconds);
-            final double t=this.scaleTime/this.scaleDuration;
-            final double weight=t==1 ? 1 : 1-Math.cos(t*Math.PI/2);
-            this.scaleTo(this.initialScale+weight*(this.targetScale-this.initialScale),this.keepCenter);
-        }
-        boolean scaleFinished(final String key) { return this.scaleKey.equals(key) && this.scaleTime>=this.scaleDuration; }
+
         boolean finished(final String key) {
             return this.scaleFinished(key) || this.valueFinished(key);
         }
@@ -207,17 +168,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     }
 
     protected void delay(final double seconds,final Runnable callback) {
-        final HashMap<String,Piece> pickedAtWait=new HashMap<>(this.selection);
-        this.scheduled.add(new Pending(this.elapsed+Math.max(0,seconds),() -> {
-            final HashMap<String,Piece> previous=new HashMap<>(this.selection);
-            this.selection.clear();
-            this.selection.putAll(pickedAtWait);
-            try { callback.run(); }
-            finally {
-                this.selection.clear();
-                this.selection.putAll(previous);
-            }
-        }));
+        this.scheduled.add(new Pending(this.elapsed+Math.max(0,seconds),this.withSelection(callback)));
     }
 
     private void resumeDue() {
@@ -279,10 +230,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         return this.displayNumber(this.variable(name));
     }
     protected double modulo(final double x,final double y) { return x-y*Math.floor(x/y); }
-    protected boolean overlapPair(final Piece a,final Piece b) {
-        return a!=b && Math.abs(GDJoglScene.centerX(a)-GDJoglScene.centerX(b))<(a.width+b.width)/2
-                && Math.abs(GDJoglScene.centerY(a)-GDJoglScene.centerY(b))<(a.height+b.height)/2;
-    }
+
 
     protected void effect(final String name,final boolean enabled) {
         final String type=this.effects.getOrDefault(name,"");
@@ -378,9 +326,12 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     double axis(final boolean horizontal) {
         return this.axis(horizontal,"Primary");
     }
-    @Override public double axis(final boolean horizontal,final String id) {
+    public double axis(final boolean horizontal,final String id) {
+        return this.axis(horizontal,id,1);
+    }
+    @Override public double axis(final boolean horizontal,final String id,final int controller) {
         for (final Stick stick : this.sticks) {
-            if (stick.held && stick.enabled && this.visibleLayer(stick.layer) && id.equals(stick.identifier)) {
+            if (stick.controller==controller && stick.held && stick.enabled && this.visibleLayer(stick.layer) && id.equals(stick.identifier)) {
                 return horizontal ? stick.dx : stick.dy;
             }
         }
@@ -403,7 +354,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     public int paths;
     final HashMap<String,Piece> bounds=new HashMap<>();
     final HashMap<String,GDSceneTerrain> grounds=new HashMap<>();
-    boolean hasProjectileBodies;
+
     protected double terrainZ(final String name,final double x,final double y) {
         return this.grounds.get(name).ground(x,y);
     }
@@ -430,7 +381,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     private final HashMap<Piece,GDSceneGridPath> navigation=new HashMap<>();
     private final HashSet<Piece> lastContacts=new HashSet<>();
     private final HashSet<Piece> newContacts=new HashSet<>();
-    final GDScenePlatformMotion platformMotion=new GDScenePlatformMotion(this);
+
     GDSceneCharacter3D controller(final Piece p) {
         for (final GDSceneCharacter3D movement : this.controllers) {
             if (movement.actor==p) { return movement; }
@@ -438,6 +389,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         throw new IllegalArgumentException("No 3D character controller for "+p.name);
     }
     protected final ArrayList<GDSceneCharacter3D> controllers=new ArrayList<>();
+    final GDScenePlatformMotion<Piece> platformMotion=new GDScenePlatformMotion<>(this,this.controllers);
 
     protected void registerBounds(final String name,final double x,final double y,final double width,final double height) {
         this.grounds.put(name,this.terrains.get(this.terrains.size()-1));
@@ -473,9 +425,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         return false;
     }
 
-    protected double directionTo(final Piece source,final double x,final double y) {
-        return Math.toDegrees(Math.atan2(y-GDJoglScene.centerY(source),x-GDJoglScene.centerX(source)));
-    }
+
 
     protected double separation(final String a,final String b) {
         return Math.hypot(this.centerX(a)-this.centerX(b),this.centerY(a)-this.centerY(b));
@@ -497,7 +447,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     }
 
     public int rayHits;
-    public int impulses;
+
     public double rayX;
     public double rayY;
     public double rayZ;
@@ -507,7 +457,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     protected void snapRotation(final Piece actor) {
         this.yaw=Math.toRadians((this.targeted ? this.targetAngle : actor.angle)+this.angleOffset);
     }
-    protected final HashMap<String,Double> layerZoom=new HashMap<>();
+
     private String reticleLayer="";
     private boolean hasReticle;
     private boolean followsCursor;
@@ -524,15 +474,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         this.hasReticle=true;
     }
 
-    protected void setZoomShake(final String layer,final double amplitude) {
-        this.layerShake.put(layer,true);
-        this.layerZoom.put(layer,amplitude);
-        this.shakeFrequency=30;
-    }
-    private double overlayZoom(final String layer) {
-        if (this.elapsed>=this.shakeUntil || !this.layerShake.getOrDefault(layer,false)) { return 1; }
-        return 1+0.01*this.layerZoom.getOrDefault(layer,0.0)*Math.sin(this.elapsed*this.shakeFrequency*2*Math.PI);
-    }
+
 
     void selectRay(final Piece piece) {
         this.picked.clear();
@@ -540,7 +482,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         this.selection.put(piece.name,piece);
     }
 
-    final GDSceneBallistics ballistics=new GDSceneBallistics(this);
+
     public int sphereStrikes() { return this.spheres.strikes; }
     protected void aimAt(final String name) {
         final double x=this.centerX(name)-this.cameraX;
@@ -549,32 +491,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         this.pitch=Math.atan2(this.cameraZ-this.first(name).centerZ(),Math.hypot(x,y));
         this.cameraConfigured=true;
     }
-    protected void launchImpulse(final Piece piece,final double x,final double y,final double z) {
-        this.impulse(piece,x,y,z,GDJoglScene.centerX(piece),GDJoglScene.centerY(piece),piece.centerZ());
-    }
-    protected void impulseToward(final Piece piece,final double magnitude,final double x,final double y,final double z) {
-        final double dx=x-GDJoglScene.centerX(piece);
-        final double dy=y-GDJoglScene.centerY(piece);
-        final double dz=z-piece.centerZ();
-        final double length=Math.sqrt(dx*dx+dy*dy+dz*dz);
-        if (length>0) { this.launchImpulse(piece,magnitude*dx/length,magnitude*dy/length,magnitude*dz/length); }
-    }
-    protected void impulse(final Piece piece,final double x,final double y,final double z,
-            final double px,final double py,final double pz) {
-        if (!piece.pushable) { return; }
-        final double mass=GDSceneBallistics.mass(piece);
-        if (!(mass>0)) { return; }
-        final double scale=piece.worldScale/mass;
-        piece.vx+=x*scale;
-        piece.vy+=y*scale;
-        piece.falling-=z*scale;
-        final double dx=px-GDJoglScene.centerX(piece);
-        final double dy=py-GDJoglScene.centerY(piece);
-        if (!piece.fixedRotation) {
-            piece.angularSpeed+=Math.toDegrees(12*scale*(dx*y-dy*x)/(piece.width*piece.width+piece.height*piece.height));
-        }
-        this.impulses++;
-    }
+
     public double eyeX() { return this.cameraX; }
     public double eyeY() { return this.cameraY; }
     public double eyeZ() { return this.cameraZ; }
@@ -583,9 +500,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     private final ArrayList<Piece> picked=new ArrayList<>();
     protected String backdrop="";
     protected double backgroundOffset;
-    protected double shakeFrequency;
-    protected double shakeAmplitude;
-    protected double shakeUntil;
+
     private final HashSet<String> hiddenLabels=new HashSet<>();
 
     protected void centerLabel(final String name,final double x) {
@@ -884,7 +799,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     final GDSceneSphereMotion<Piece> spheres=new GDSceneSphereMotion<>(this.pieces,this.selection,
             piece -> this.meshes.get(piece.asset).collisionFaces(piece.width,piece.height,piece.depth,piece.modelRotationZ,piece.modelRotationX));
     protected String clickName="";
-    public int bursts;
+
 
     public boolean visibleLayer(final String name) { return !this.hiddenLayers.contains(name); }
     protected boolean dialogChoice(final String name,final int index) {
@@ -897,74 +812,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         if (visible) { this.hiddenLayers.remove(name); } else { this.hiddenLayers.add(name); }
     }
 
-    protected static final class Emitter {
-        final String image;
-        final double lifeMin;
-        final double lifeMax;
-        final double speedMin;
-        final double speedMax;
-        final double gravity;
-        final double size;
-        final int count;
-        float[] startColor={1,1,1};
-        float[] endColor={1,1,1};
-        double duration;
-        double stream;
-        double emitted;
-        double centerX;
-        double centerY;
-        double centerZ;
-        Emitter(final String image,final double lifeMin,final double lifeMax,final double speedMin,final double speedMax,
-                final double gravity,final double size,final int count) {
-            this.image=image;
-            this.lifeMin=lifeMin;
-            this.lifeMax=lifeMax;
-            this.speedMin=speedMin;
-            this.speedMax=speedMax;
-            this.gravity=gravity;
-            this.size=size;
-            this.count=count;
-        }
-    }
 
-    private static final class Particle {
-        final Emitter emitter;
-        final String name;
-        double x;
-        double y;
-        double z;
-        double vx;
-        double vy;
-        double vz;
-        double life;
-        double age;
-        Particle(final Emitter emitter,final String name,final double x,final double y) {
-            this.emitter=emitter;
-            this.name=name;
-            this.x=x;
-            this.y=y;
-            this.life=emitter.lifeMin+Math.random()*(emitter.lifeMax-emitter.lifeMin);
-            final double angle=Math.random()*Math.PI*2;
-            final double elevation=(Math.random()-0.5)*Math.PI;
-            final double speed=emitter.speedMin+Math.random()*(emitter.speedMax-emitter.speedMin);
-            this.vx=Math.cos(angle)*Math.cos(elevation)*speed;
-            this.vy=Math.sin(angle)*Math.cos(elevation)*speed;
-            this.vz=Math.sin(elevation)*speed;
-        }
-    }
-
-    protected final HashMap<String,Emitter> emitters=new HashMap<>();
-    private final ArrayList<Particle> particles=new ArrayList<>();
-
-    protected void emit(final String name,final double x,final double y) {
-        final Emitter emitter=this.emitters.get(name);
-        for (int i=0;i<emitter.count;i++) { this.particles.add(new Particle(emitter,name,x,y)); }
-        emitter.centerX=x;
-        emitter.centerY=y;
-        emitter.stream=emitter.duration;
-        emitter.emitted=0;
-        this.bursts++;
-    }
     protected void setCenter(final String name,final double x,final double y) {
         if (this.emitters.containsKey(name)) { this.emit(name,x,y); return; }
         final Piece p=this.first(name);
@@ -985,12 +833,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         }
     }
 
-    protected void emitterHeight(final String name,final double z) {
-        this.emitters.get(name).centerZ=z;
-        for (final Particle particle : this.particles) {
-            if (particle.age==0 && particle.name.equals(name)) { particle.z=z; }
-        }
-    }
+
     protected boolean nearest(final String name,final double x,final double y) {
         this.selection.remove(name);
         double best=Double.MAX_VALUE;
@@ -1060,50 +903,16 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         }
     }
 
-    protected final HashSet<String> fired=new HashSet<>();
-    public int shots;
-    public int expired;
-
-    protected void fire(final Piece actor,final String projectile,final double x,final double y,final double angle,final double speed) {
-        if (actor.nextShot>this.elapsed) { return; }
-        actor.nextShot=this.elapsed+actor.shotCooldown;
-        this.fired.add(actor.name);
-        this.createObject(projectile,x,y);
-        final Piece shot=this.last();
-        shot.layer=actor.shotLayer;
-        if (actor.rotateShot) { shot.angle=angle; }
-        shot.retainForce(angle,speed);
-        this.shots++;
-    }
-
     protected void moveTowardObject(final String name,final String targetName,final double speed,
             final boolean persistent,final boolean selected,final double seconds) {
         if (this.count(targetName)==0) { return; }
-        final double x=this.centerX(targetName);
-        final double y=this.centerY(targetName);
-        for (final Piece piece : this.pieces) {
-            if (!piece.matches(name) || (selected && piece!=this.selection.get(name))) { continue; }
-            final double dx=x-GDJoglScene.centerX(piece);
-            final double dy=y-GDJoglScene.centerY(piece);
-            if (dx==0 && dy==0) { continue; }
-            final double angle=Math.toDegrees(Math.atan2(dy,dx));
-            if (persistent) { piece.retainForce(angle,speed); }
-            else { piece.force(angle,speed,seconds); }
-        }
-    }
-
-
-    protected void clearForces(final String name) {
-        for (final Piece target : this.events.selected(name)) {
-            target.persistentX=0;
-            target.persistentY=0;
-        }
+        this.moveToward(name,this.centerX(targetName),this.centerY(targetName),speed,persistent,selected,seconds);
     }
 
     private void motion(final double seconds) {
         this.bombs.advance(seconds);
         this.platformMotion.advance(seconds);
-        this.ballistics.update(seconds);
+        this.ballistics.update(seconds,this.grounds.keySet());
         this.spheres.update(seconds);
         this.fired.clear();
         for (int i=this.pieces.size()-1;i>=0;i--) {
@@ -1114,9 +923,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
             final int[] pos=this.project(GDJoglScene.centerX(target),GDJoglScene.centerY(target),target.centerZ());
             final double x=pos[0]*this.width/(double)this.screenWidth;
             final double y=pos[1]*this.height/(double)this.screenHeight;
-            final double border=target.outsideBorder;
-            if (x+target.width/2< -border || y+target.height/2< -border
-                    || x-target.width/2>this.width+border || y-target.height/2>this.height+border) {
+            if (target.outside(x,y,this.width,this.height)) {
                 this.pieces.remove(i);
                 this.expired++;
             }
@@ -1130,52 +937,18 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
             if (!actor.physicsActive || actor.carControllers.isEmpty()) { continue; }
             for (final GDSceneCar3D car : actor.carControllers) { car.update(seconds); }
         }
-        for (final String name : this.emitters.keySet()) {
-            final Emitter emitter=this.emitters.get(name);
-            if (emitter.stream<=0 || emitter.duration<=1) { continue; }
-            emitter.stream-=seconds;
-            emitter.emitted+=seconds*emitter.count;
-            while (emitter.emitted>=1) {
-                final Particle particle=new Particle(emitter,name,emitter.centerX,emitter.centerY);
-                particle.z=emitter.centerZ;
-                this.particles.add(particle);
-                emitter.emitted--;
-            }
-        }
-        for (int i=this.particles.size()-1;i>=0;i--) {
-            final Particle p=this.particles.get(i);
-            p.age+=seconds;
-            p.x+=p.vx*seconds;
-            p.y+=p.vy*seconds;
-            p.z+=p.vz*seconds-p.emitter.gravity*seconds*seconds/2;
-            p.vz-=p.emitter.gravity*seconds;
-            if (p.age>=p.life) { this.particles.remove(i); }
-        }
+        this.advanceParticles(seconds);
         for (final Piece piece : this.pieces) {
             if (piece.gravity>0) { this.platform(piece,seconds); continue; }
             if (piece.maximum<=0) { continue; }
-            if (!piece.enabled) { piece.vx=0; piece.vy=0; continue; }
+
             double x=(this.key("Right")?1:0)-(this.key("Left")?1:0);
             double y=(this.key("Down")?1:0)-(this.key("Up")?1:0);
             if (!piece.mapper.isEmpty()) {
                 final Stick stick=this.stick(piece.mapper);
                 if (stick.held) { x=stick.dx; y=stick.dy; }
             }
-            if (!piece.diagonals && x!=0 && y!=0) {
-                if (Math.abs(x)>=Math.abs(y)) { y=0; } else { x=0; }
-            }
-            final double magnitude=Math.max(1,Math.hypot(x,y));
-            final double dx=piece.maximum*x/magnitude-piece.vx;
-            final double dy=piece.maximum*y/magnitude-piece.vy;
-            final double difference=Math.hypot(dx,dy);
-            if (difference>0) {
-                final double rate=x==0 && y==0 ? piece.deceleration : piece.acceleration;
-                final double ratio=Math.min(1,rate*seconds/difference);
-                piece.vx+=dx*ratio;
-                piece.vy+=dy*ratio;
-            }
-            piece.x+=piece.vx*seconds;
-            piece.y+=piece.vy*seconds;
+            piece.advanceTopDown(x,y,seconds);
         }
     }
     private void smoothFollow(final double seconds) {
@@ -1384,9 +1157,10 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         return -1;
     }
 
-    final GDSceneBombs bombs=new GDSceneBombs(this);
-    final GDScenePlacements placements=new GDScenePlacements(this);
     final HashMap<String,HashSet<String>> members=new HashMap<>();
+    final GDScenePlacements<Piece,Button> placements=new GDScenePlacements<>(this,this.buttons,this.members.keySet(),
+            button -> this.overlayProxy(button.name,button.x,button.y,button.width,button.height),
+            (button,visible) -> button.visible=visible);
     protected void addToGroup(final String group,final String name) {
         this.members.computeIfAbsent(group,k -> new HashSet<>()).add(name);
     }
@@ -1543,6 +1317,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         final HashSet<String> groups=new HashSet<>();
         final String name;
         final String identifier;
+        int controller=1;
         boolean visible=true;
         boolean enabled=true;
         boolean followPointer;
@@ -1602,7 +1377,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         this.sunlight[2]=(float)Math.sin(Math.toRadians(elevation));
     }
 
-    protected Piece last() { return this.pieces.get(this.pieces.size()-1); }
+
     protected Piece first(final String name) {
         if (this.bounds.containsKey(name)) { return this.bounds.get(name); }
         for (final Piece lamp : this.lamps) { if (name.equals(lamp.name)) { return lamp; } }
@@ -1884,7 +1659,30 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         gl.glEnable(GL.GL_DEPTH_TEST);
     }
 
-    protected void add(final Piece piece) { this.pieces.add(piece); }
+
+    private void turretPart(final GL2 gl,final Piece actor,final GDSceneTurret joint,final String asset,
+            final int index,final double angle) {
+        final GDGlbMesh mesh=this.meshes.get(asset);
+        final double[] g=joint.geometry;
+        gl.glPushMatrix();
+        gl.glTranslated(g[index],-g[index+1],g[index+2]);
+        gl.glRotated(angle,0,1,0);
+        final double scale=joint.scale(index,mesh.width,mesh.height,mesh.depth);
+        gl.glScaled(scale,scale,scale);
+        mesh.draw(gl,this.lighting,actor.tint);
+        gl.glPopMatrix();
+    }
+
+    private void drawTurret(final GL2 gl,final Piece actor,final GDSceneTurret joint) {
+        this.turretPart(gl,actor,joint,actor.asset,0,0);
+        final double[] g=joint.geometry;
+        gl.glTranslated(g[6],-g[7],g[8]);
+        gl.glRotated(-joint.yaw,0,0,1);
+        gl.glScaled(g[9],g[10],g[11]);
+        this.turretPart(gl,actor,joint,joint.top,12,0);
+        this.turretPart(gl,actor,joint,joint.barrel,18,joint.elevation);
+    }
+
     protected void fitModel(final Piece piece) throws Exception {
         if (!this.meshes.containsKey(piece.asset)) { this.meshes.put(piece.asset,new GDGlbMesh(piece.asset)); }
         final GDGlbMesh mesh=this.meshes.get(piece.asset);
@@ -2346,7 +2144,20 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
             gl.glFogfv(GL2.GL_FOG_COLOR,new float[]{this.fogColor[0],this.fogColor[1],this.fogColor[2],1},0);
         }
         for (final GDSceneTerrain terrain : this.terrains) { terrain.draw(gl,this.textures); }
-        this.fields.draw(gl);
+        if (!this.fields.empty()) {
+            gl.glDisable(GL.GL_TEXTURE_2D);
+            gl.glEnableClientState(GL2.GL_VERTEX_ARRAY);
+            gl.glEnableClientState(GL2.GL_COLOR_ARRAY);
+            this.fields.draw((points,colors,indices,count) -> {
+                gl.glVertexPointer(3,GL.GL_FLOAT,0,points);
+                gl.glColorPointer(4,GL.GL_FLOAT,0,colors);
+                gl.glDrawElements(GL.GL_TRIANGLES,count,GL.GL_UNSIGNED_SHORT,indices);
+            });
+            gl.glDisableClientState(GL2.GL_COLOR_ARRAY);
+            gl.glDisableClientState(GL2.GL_VERTEX_ARRAY);
+            gl.glColor4f(1,1,1,1);
+            gl.glEnable(GL.GL_TEXTURE_2D);
+        }
         this.vegetation.draw(gl);
         for (final GDSceneWater surface : this.water) { surface.draw(gl,this.elapsed); }
         gl.glEnable(GL2.GL_ALPHA_TEST);
@@ -2419,7 +2230,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
                 gl.glMatrixMode(GL2.GL_MODELVIEW);
                 gl.glPushMatrix();
                 gl.glLoadIdentity();
-                final double distance=this.height/(2*Math.tan(Math.toRadians(p.overlayFov/2))*this.overlayZoom(p.layer));
+                final double distance=this.overlayDistance(p);
                 gl.glTranslated(-this.width/2.0,this.height/2.0,-distance);
             }
             gl.glPushMatrix();
@@ -2429,7 +2240,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
             gl.glRotated(p.rotationY,0,1,0);
             gl.glRotated(p.rotationX,1,0,0);
             if (!p.turrets.isEmpty()) {
-                p.turrets.get(0).draw(gl,this.lighting,this.meshes);
+                this.drawTurret(gl,p,p.turrets.get(0));
                 gl.glPopMatrix();
                 continue;
             }

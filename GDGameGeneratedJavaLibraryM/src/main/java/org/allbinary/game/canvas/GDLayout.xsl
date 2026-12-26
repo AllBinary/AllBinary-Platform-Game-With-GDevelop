@@ -982,6 +982,17 @@ Created By: Travis Berthelot
                                    this.globals.instructions.platforms.defaultControls(gameLayer, this.globals.instructions);
                                        </xsl:when>
                                    </xsl:choose>
+                                   <xsl:for-each select="../behaviors[type='SpriteMultitouchJoystick::PlatformerMultitouchMapper' and Property=current()/name]">
+                                       <xsl:variable name="controller" select="ControllerIdentifier"/>
+                                       <xsl:variable name="stickId" select="JoystickIdentifier"/>
+                                       <xsl:variable name="jumpId" select="JumpButton"/>
+                                       <xsl:variable name="sticks" select="../../objects[type='SpriteMultitouchJoystick::SpriteMultitouchJoystick' and (content/ControllerIdentifier=$controller or (not(content/ControllerIdentifier) and $controller=1)) and (content/JoystickIdentifier=$stickId or (not(content/JoystickIdentifier) and $stickId='Primary'))]"/>
+                                       <xsl:variable name="buttons" select="../../objects[behaviors[type='SpriteMultitouchJoystick::MultitouchButton' and ControllerIdentifier=$controller and ButtonIdentifier=$jumpId]]"/>
+                                       <xsl:if test="count($sticks)=1 and count($buttons)=1">
+                                   this.globals.instructions.platforms.touchControls(gameLayer, this.globals.instructions, "<xsl:value-of select="name"/>",
+                                           this.globals.<xsl:value-of select="$sticks/name"/>GDGameLayerList, this.globals.<xsl:value-of select="$buttons/name"/>GDGameLayerList);
+                                       </xsl:if>
+                                   </xsl:for-each>
                                    <xsl:if test="number(jumpSustainTime) &gt; 0">
                                    this.globals.instructions.platforms.setJumpSustain(gameLayer,<xsl:value-of select="number(jumpSustainTime)"/>);
                                    </xsl:if>

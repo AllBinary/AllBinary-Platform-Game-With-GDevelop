@@ -89,6 +89,9 @@ if (providers.gradleProperty('gdScene3d').isPresent()) {
                 new File(shared, 'GDSceneLights.java'), new File(shared, 'GDSceneScatter.java'),
                 new File(shared, 'GDSceneWaveSurface.java'), new File(shared, 'GDSceneDynamics.java'),
                 new File(shared, 'GDSceneEventState.java'), new File(shared, 'GDScenePromptState.java'),
+                new File(shared, 'GDSceneBombs.java'), new File(shared, 'GDScenePlacements.java'),
+                new File(shared, 'GDSceneBallistics.java'), new File(shared, 'GDSceneTurret.java'),
+                new File(shared, 'GDSceneHeightFields.java'), new File(shared, 'GDScenePlatformMotion.java'),
                 new File(shared, 'GDSceneCharacterMotion.java'), new File(shared, 'GDSceneGlyphs.java')
         classpath = files()
         options.release = 8

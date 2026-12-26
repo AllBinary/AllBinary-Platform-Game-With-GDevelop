@@ -14,11 +14,18 @@ import org.allbinary.game.layer.GDWorldImage;
 import org.allbinary.util.BasicArrayList;
 import javax.microedition.lcdui.Image;
 import org.allbinary.game.layer.GDCameraProjection;
+import org.allbinary.game.layout.GDScreenshot;
 import org.allbinary.game.layout.GDUtil;
 import org.microemu.android.device.AndroidDisplayGraphicsBase;
 
-/** Android's window canvas is write-only. Render lit scenes into a reusable logical-size bitmap. */
+/** Android's window canvas is write-only. Render lit or captured scenes at logical size. */
 public final class GDAndroidCameraProjection extends GDCameraProjection {
+    private final GDAndroidScreenshot screenshots = new GDAndroidScreenshot();
+
+    public GDAndroidCameraProjection() {
+        GDScreenshot.install(this.screenshots);
+    }
+
     private final HashMap<String, GDWorldImage[]> backdrops = new HashMap<>();
 
     @Override
@@ -162,6 +169,13 @@ public final class GDAndroidCameraProjection extends GDCameraProjection {
         if (graphics != this.frame.getGraphics() || width != this.width || height != this.height) { return false; }
         this.frame.getRGB(pixels, 0, width, 0, 0, width, height);
         return true;
+    }
+
+    @Override
+    public void publishFrame(final Graphics scene) {
+        if (this.width > 0 && this.height > 0 && scene == this.frame.getGraphics()) {
+            this.frame = this.screenshots.publish(this.frame);
+        }
     }
 
     @Override

@@ -29,6 +29,7 @@ import org.allbinary.view.ViewPosition;
 public final class GDInstructionPickingTest extends TestCase {
     public static final class Scene extends GDSceneGlobals {
         public final BasicArrayList TargetGDGameLayerList = new BasicArrayListD();
+        public final BasicArrayList LabelGDGameLayerList = new BasicArrayListD();
         public int velocity;
         public double hitX = -1;
         public double hitY = -1;
@@ -244,6 +245,38 @@ public final class GDInstructionPickingTest extends TestCase {
             drawing.nextFrame();
             assertEquals(1-clear,drawing.animationList.size());
         }
+    }
+
+    public void testLinkedPressPicksTheTouchedSourceAndRestoresBothSlots() throws Exception {
+        final GDGameLayer other = this.layer(12);
+        final GDGameLayer source = this.layer(42);
+        final GDGameLayer label = this.layer(100);
+        this.scene.LabelGDGameLayerList.add(label);
+        other.setVisible(true);
+        source.setVisible(true);
+        final GDInstructionState state = this.scene.instructions;
+        final GDGameLayer[] slots = {other, other};
+        final PointFactory points = PointFactory.getInstance();
+        state.startTouch(7, points.createXY(45, 4));
+        other.linkedGDGameLayerList.add(label);
+        assertFalse(state.beginLinkedPress(this.scene, "Target", "Label", 7, slots, 0, 1));
+        assertSame(other, slots[0]);
+        label.linkedGDGameLayerList.add(source);
+        assertTrue(state.beginLinkedPress(this.scene, "Target", "Label", 7, slots, 0, 1));
+        try {
+            assertSame(source, slots[0]);
+            assertSame(label, slots[1]);
+            assertSame(source, state.releasedGroups.get("Target"));
+            assertSame(label, state.releasedGroups.get("Label"));
+        } finally {
+            state.endLinkedPress();
+        }
+        assertSame(other, slots[0]);
+        assertSame(other, slots[1]);
+        assertFalse(state.releasedGroups.containsKey("Label"));
+        assertFalse(state.releasedGroups.containsKey("Target"));
+        state.moveTouch(7, points.createXY(45, 4), true);
+        assertFalse(state.beginLinkedPress(this.scene, "Target", "Label", 7, slots, 0, 1));
     }
 
     public void testReleaseAtLastPointerPreservesSnap() throws Exception {

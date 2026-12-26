@@ -27,6 +27,9 @@ public class GDCameraProjection {
     public void finishLighting(final Graphics screen, final Graphics scene) {
     }
 
+    public void publishFrame(final Graphics scene) {
+    }
+
     public boolean readFrame(final Graphics graphics, final int[] pixels, final int width, final int height) {
         return false;
     }

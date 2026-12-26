@@ -1,11 +1,9 @@
 package org.allbinary.game.scene3d;
 
-import com.jogamp.opengl.GL;
-import com.jogamp.opengl.GL2;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
-import java.nio.IntBuffer;
+import java.nio.ShortBuffer;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
@@ -17,7 +15,8 @@ public final class GDSceneHeightFields {
         final int rows;
         final float[] color;
         final boolean physical;
-        final IntBuffer indices;
+        final ShortBuffer indices;
+        final int bandHeight;
         final ArrayList<Tile> tiles=new ArrayList<>();
         final ArrayList<Tile> selected=new ArrayList<>();
         boolean filtered;
@@ -26,13 +25,15 @@ public final class GDSceneHeightFields {
             if (columns<2 || rows<2 || columns>1025 || rows>1025) { throw new IllegalArgumentException("Invalid height field grid"); }
             this.columns=columns;
             this.rows=rows;
-            this.color=GDLighting3D.color(color);
+            this.color=GDSceneLights.color(color);
             this.physical=physical;
-            this.indices=ByteBuffer.allocateDirect(24*(columns-1)*(rows-1)).order(ByteOrder.nativeOrder()).asIntBuffer();
-            for (int j=0;j<rows-1;j++) {
+            this.bandHeight=Math.min(rows-1,65536/columns-1);
+            this.indices=ByteBuffer.allocateDirect(12*(columns-1)*this.bandHeight).order(ByteOrder.nativeOrder()).asShortBuffer();
+            for (int j=0;j<this.bandHeight;j++) {
                 for (int i=0;i<columns-1;i++) {
                     final int k=j*columns+i;
-                    this.indices.put(k).put(k+columns).put(k+1).put(k+1).put(k+columns).put(k+columns+1);
+                    this.indices.put((short)k).put((short)(k+columns)).put((short)(k+1));
+                    this.indices.put((short)(k+1)).put((short)(k+columns)).put((short)(k+columns+1));
                 }
             }
             this.indices.rewind();
@@ -58,7 +59,7 @@ public final class GDSceneHeightFields {
             this.y=y;
             this.z=new float[grid.columns*grid.rows];
             this.points=ByteBuffer.allocateDirect(12*this.z.length).order(ByteOrder.nativeOrder()).asFloatBuffer();
-            this.colors=ByteBuffer.allocateDirect(12*this.z.length).order(ByteOrder.nativeOrder()).asFloatBuffer();
+            this.colors=ByteBuffer.allocateDirect(16*this.z.length).order(ByteOrder.nativeOrder()).asFloatBuffer();
         }
 
         double ground(final double x,final double y) {
@@ -91,6 +92,7 @@ public final class GDSceneHeightFields {
                 final float light=(float)(0.35+Math.max(0,(0.8-sx*0.6-sy*0.5)/Math.sqrt(1+sx*sx+sy*sy)));
                 this.points.put((float)(this.x+x*dx)).put((float)(-this.y-y*dy)).put(this.z[k]);
                 for (final float channel : this.grid.color) { this.colors.put(channel*light); }
+                this.colors.put(1);
             }
             this.points.rewind();
             this.colors.rewind();
@@ -239,22 +241,27 @@ public final class GDSceneHeightFields {
         }
         return z;
     }
-    void draw(final GL2 gl) {
-        if (this.grids.isEmpty()) { return; }
-        gl.glDisable(GL.GL_TEXTURE_2D);
-        gl.glEnableClientState(GL2.GL_VERTEX_ARRAY);
-        gl.glEnableClientState(GL2.GL_COLOR_ARRAY);
-        for (final Grid grid : this.grids.values()) {
-            for (final Tile tile : grid.tiles) {
+    interface Draw {
+        void triangles(final FloatBuffer points,final FloatBuffer colors,final ShortBuffer indices,final int count);
+    }
+
+    boolean empty() { return this.grids.isEmpty(); }
+
+    void draw(final Draw renderer) {
+        for (final Grid grid:this.grids.values()) {
+            for (final Tile tile:grid.tiles) {
                 tile.refresh();
-                gl.glVertexPointer(3,GL.GL_FLOAT,0,tile.points);
-                gl.glColorPointer(3,GL.GL_FLOAT,0,tile.colors);
-                gl.glDrawElements(GL.GL_TRIANGLES,grid.indices.capacity(),GL.GL_UNSIGNED_INT,grid.indices);
+                // Consecutive bands share the boundary row, keeping indices within 16 bits.
+                for (int row=0;row<grid.rows-1;row+=grid.bandHeight) {
+                    final int offset=row*grid.columns;
+                    final int count=6*(grid.columns-1)*Math.min(grid.bandHeight,grid.rows-1-row);
+                    tile.points.position(offset*3);
+                    tile.colors.position(offset*4);
+                    renderer.triangles(tile.points,tile.colors,grid.indices,count);
+                }
+                tile.points.rewind();
+                tile.colors.rewind();
             }
         }
-        gl.glDisableClientState(GL2.GL_COLOR_ARRAY);
-        gl.glDisableClientState(GL2.GL_VERTEX_ARRAY);
-        gl.glColor4f(1,1,1,1);
-        gl.glEnable(GL.GL_TEXTURE_2D);
     }
 }

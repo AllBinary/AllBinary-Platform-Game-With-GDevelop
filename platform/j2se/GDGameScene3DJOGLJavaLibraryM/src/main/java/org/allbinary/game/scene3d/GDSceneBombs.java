@@ -4,10 +4,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-import org.allbinary.game.scene3d.GDJoglScene.Piece;
 
 /** BombBehavior and PlayerBehavior state for local grid arenas. */
-final class GDSceneBombs {
+final class GDSceneBombs<Piece extends GDSceneBody> {
     private static final class Player {
         final int id;
         final double x;
@@ -21,7 +20,7 @@ final class GDSceneBombs {
         boolean dead;
         double previousX;
         double previousY;
-        Player(final Piece body, final int id) {
+        Player(final GDSceneBody body, final int id) {
             this.id=id;
             this.x=body.x;
             this.y=body.y;
@@ -30,7 +29,7 @@ final class GDSceneBombs {
         }
     }
 
-    private final GDJoglScene scene;
+    private final GDSceneEventState<Piece> scene;
     private final HashMap<Piece,Player> players=new HashMap<>();
     private final HashSet<Piece> barriers=new HashSet<>();
     private final HashSet<Piece> charges=new HashSet<>();
@@ -41,7 +40,7 @@ final class GDSceneBombs {
     double fuse=3;
     private double cell=60;
 
-    GDSceneBombs(final GDJoglScene scene) { this.scene=scene; }
+    GDSceneBombs(final GDSceneEventState<Piece> scene) { this.scene=scene; }
     void body(final String name,final double x,final double y,final double width,final double height) {
         this.scene.overlayProxy(name,x,y,width,height);
     }
@@ -86,7 +85,7 @@ final class GDSceneBombs {
         state.invincibleUntil=this.scene.timeFromStart()+p.variables.getOrDefault("InvincibilityTime",0.0);
     }
     void follow(final Piece model,final Piece p) {
-        model.move(GDJoglScene.centerX(p),GDJoglScene.centerY(p));
+        model.move(p.centerX(),p.centerY());
         model.visible=!this.dead(p) && (!this.invincible(p) || ((int)(this.scene.timeFromStart()*10))%2==0);
         model.angle=p.angle;
     }
@@ -177,8 +176,8 @@ final class GDSceneBombs {
         }
     }
     private Piece ignite(final Piece charge,final String flame,final String emitter,final int step,final int dx,final int dy) {
-        final double x=GDJoglScene.centerX(charge)+step*dx*this.cell;
-        final double y=GDJoglScene.centerY(charge)+step*dy*this.cell;
+        final double x=charge.centerX()+step*dx*this.cell;
+        final double y=charge.centerY()+step*dy*this.cell;
         this.body(flame,x-this.cell/4,y-this.cell/4,this.cell/2,this.cell/2);
         final Piece box=this.scene.last();
         box.variables.put("PlayerId",(double)this.id(charge));
@@ -207,7 +206,7 @@ final class GDSceneBombs {
         state.capacity=state.initialCapacity;
         state.range=state.initialRange;
     }
-    private final HashMap<GDJoglScene.Emitter,Piece> follows=new HashMap<>();
+    private final HashMap<GDSceneEventState.Emitter,Piece> follows=new HashMap<>();
     void bindBurst(final String name,final Piece p) { this.follows.put(this.scene.emitters.get(name),p); }
 
     void advance(final double seconds) {
@@ -232,18 +231,18 @@ final class GDSceneBombs {
             if (x!=0) { this.move(p,x*step,true); }
             if (y!=0) { this.move(p,y*step,false); }
         }
-        for (final GDJoglScene.Emitter e : this.follows.keySet()) {
+        for (final GDSceneEventState.Emitter e : this.follows.keySet()) {
             final Piece actor=this.follows.get(e);
-            e.centerX=GDJoglScene.centerX(actor);
-            e.centerY=GDJoglScene.centerY(actor)-15;
+            e.centerX=actor.centerX();
+            e.centerY=actor.centerY()-15;
         }
     }
 
     private void move(final Piece player,final double step, final boolean horizontal) {
         double allowed=step;
         for (final Piece barrier : this.barriers) {
-            final double x=GDJoglScene.centerX(barrier)-GDJoglScene.centerX(player);
-            final double y=GDJoglScene.centerY(barrier)-GDJoglScene.centerY(player);
+            final double x=barrier.centerX()-player.centerX();
+            final double y=barrier.centerY()-player.centerY();
             final double rad=Math.toRadians(barrier.angle);
             final double w=Math.abs(Math.cos(rad))*barrier.width+Math.abs(Math.sin(rad))*barrier.height;
             final double h=Math.abs(Math.sin(rad))*barrier.width+Math.abs(Math.cos(rad))*barrier.height;

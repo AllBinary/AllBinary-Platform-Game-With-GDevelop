@@ -6,6 +6,7 @@ import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.SoftJoystickInterface;
 import org.allbinary.game.layout.GDObject;
 import org.allbinary.game.layout.GDUtil;
 
@@ -821,6 +822,9 @@ class GDInstructionOperands {
                             this.collect(name, this.other);
                             if (this.other.isEmpty()) { return 0; }
                             layer = this.sourceLayer(this.other);
+                        }
+                        if ("StickForce".equals(method) && layer.gdObject instanceof SoftJoystickInterface) {
+                            return this.state.joystick(layer, false);
                         }
                         if (method.endsWith("::CurrentSpeed") || method.endsWith("::this.gdUtil.CurrentSpeed")) {
                             return this.state.platforms.horizontalSpeed(layer);

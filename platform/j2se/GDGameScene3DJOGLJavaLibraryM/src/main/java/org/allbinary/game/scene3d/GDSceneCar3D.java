@@ -6,7 +6,7 @@ import java.util.ArrayList;
 final class GDSceneCar3D {
     interface World {
         boolean key(final String name);
-        double axis(final boolean horizontal,final String id);
+        double axis(final boolean horizontal,final String id,final int controller);
         double terrainZ(final double x,final double y);
         ArrayList<? extends GDSceneBody> bodies();
         void vehicleMotion(final double speed,final double steering);
@@ -35,6 +35,16 @@ final class GDSceneCar3D {
     private final double gravity;
     private final double[] gears;
     private final double[] settings;
+    private int inputController=1;
+    private String steeringAxis="Primary";
+    private String driveAxis="Secondary";
+
+    void mapAxes(final int controller,final String steering,final String drive) {
+        this.inputController=controller;
+        this.steeringAxis=steering;
+        this.driveAxis=drive;
+    }
+
     private int gear=1;
     private double shifting;
     private double steering;
@@ -71,7 +81,9 @@ final class GDSceneCar3D {
     }
 
     GDSceneCar3D copyFor(final GDSceneBody piece) {
-        return new GDSceneCar3D(this.scene,piece,this.controls,this.settings,this.gears);
+        final GDSceneCar3D copy=new GDSceneCar3D(this.scene,piece,this.controls,this.settings,this.gears);
+        copy.mapAxes(this.inputController,this.steeringAxis,this.driveAxis);
+        return copy;
     }
 
     private double liftAboveWall;
@@ -141,9 +153,9 @@ final class GDSceneCar3D {
 
     void update(final double seconds) {
         final double steer=Math.max(-1,Math.min(1,(this.scene.key(this.controls[3])?1:0)
-                -(this.scene.key(this.controls[2])?1:0)+(this.steeringSet ? this.steeringInput : this.scene.axis(true,"Primary"))));
+                -(this.scene.key(this.controls[2])?1:0)+(this.steeringSet ? this.steeringInput : this.scene.axis(true,this.steeringAxis,this.inputController))));
         final int drive=(int)Math.signum((this.scene.key(this.controls[0])?1:0)-(this.scene.key(this.controls[1])?1:0)
-                +(this.driveSet ? this.driveInput : -this.scene.axis(false,"Secondary")));
+                +(this.driveSet ? this.driveInput : -this.scene.axis(false,this.driveAxis,this.inputController)));
         this.steeringSet=false;
         this.driveSet=false;
         final boolean hand=this.scene.key(this.controls[4]);

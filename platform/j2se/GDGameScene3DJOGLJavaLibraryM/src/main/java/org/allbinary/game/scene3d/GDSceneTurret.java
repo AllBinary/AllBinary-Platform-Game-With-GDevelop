@@ -1,19 +1,15 @@
 package org.allbinary.game.scene3d;
 
-import com.jogamp.opengl.GL2;
-import java.util.HashMap;
-import org.allbinary.game.scene3d.GDJoglScene.Piece;
-
 /** Model hierarchy and parent-space transforms for the TankConfiguration extension. */
 public final class GDSceneTurret {
-    private final Piece body;
+    private final GDSceneBody body;
     final String top;
     final String barrel;
-    private final double[] geometry;
+    final double[] geometry;
     public double yaw;
     public double elevation;
 
-    GDSceneTurret(final Piece body,final String top,final String barrel,final double[] geometry) {
+    GDSceneTurret(final GDSceneBody body,final String top,final String barrel,final double[] geometry) {
         this.body=body;
         this.top=top;
         this.barrel=barrel;
@@ -48,24 +44,8 @@ public final class GDSceneTurret {
                 (position ? this.body.z : 0)+(z*Math.cos(tilt)-x*Math.sin(tilt))/scale};
     }
 
-    private void part(final GL2 gl,final GDLighting3D lighting,final GDGlbMesh mesh,final int index,final double angle) {
+    double scale(final int index,final double width,final double height,final double depth) {
         final double[] g=this.geometry;
-        gl.glPushMatrix();
-        gl.glTranslated(g[index],-g[index+1],g[index+2]);
-        gl.glRotated(angle,0,1,0);
-        final double scale=Math.min(g[index+3]/mesh.width,Math.min(g[index+4]/mesh.height,g[index+5]/mesh.depth));
-        gl.glScaled(scale,scale,scale);
-        mesh.draw(gl,lighting,this.body.tint);
-        gl.glPopMatrix();
-    }
-
-    void draw(final GL2 gl,final GDLighting3D lighting,final HashMap<String,GDGlbMesh> meshes) {
-        this.part(gl,lighting,meshes.get(this.body.asset),0,0);
-        final double[] g=this.geometry;
-        gl.glTranslated(g[6],-g[7],g[8]);
-        gl.glRotated(-this.yaw,0,0,1);
-        gl.glScaled(g[9],g[10],g[11]);
-        this.part(gl,lighting,meshes.get(this.top),12,0);
-        this.part(gl,lighting,meshes.get(this.barrel),18,this.elevation);
+        return Math.min(g[index+3]/width,Math.min(g[index+4]/height,g[index+5]/depth));
     }
 }

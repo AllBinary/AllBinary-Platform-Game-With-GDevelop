@@ -488,6 +488,22 @@ Created By: Travis Berthelot
                     return this.process();
                         </xsl:when>
                         <xsl:otherwise>
+                    <xsl:variable name="link" select="conditions[type/value='LinkedObjects::PickObjectsLinkedTo' and not(type/inverted='true')][1]"/>
+                    <xsl:variable name="linkedSource" select="ancestor::layouts[1]/objects[name=$link/parameters[3]][1]"/>
+                    <xsl:variable name="linkedTarget" select="ancestor::layouts[1]/objects[name=$link/parameters[2]][1]"/>
+                    <xsl:variable name="linkedPress" select="$linkedSource and $linkedTarget and not(conditions[type/value='PickAllInstances'])
+                        and ancestor::events[conditions[type/value='MouseButtonFromTextPressed' and not(type/inverted='true')]
+                        and conditions[type/value='BuiltinCommonInstructions::Once']
+                        and conditions[type/value='Visible' and not(type/inverted='true') and parameters[1]=$linkedSource/name]
+                        and conditions[(type/value='IsCursorOnObject' or type/value='SourisSurObjet') and not(type/inverted='true') and parameters[1]=$linkedSource/name]]"/>
+                    <xsl:if test="$linkedPress">
+                    if (motionGestureEvent == null || !this.globals.instructions.beginLinkedPress(this.globals,
+                            "<xsl:value-of select="$linkedSource/name"/>", "<xsl:value-of select="$linkedTarget/name"/>",
+                            motionGestureEvent.getId(), this.gameGlobals.tempGameLayerArray,
+                            <xsl:value-of select="count($linkedSource/preceding::objects) + count($linkedSource/preceding::objectsGroups)"/>,
+                            <xsl:value-of select="count($linkedTarget/preceding::objects) + count($linkedTarget/preceding::objectsGroups)"/>)) { return false; }
+                    try {
+                    </xsl:if>
                     <xsl:for-each select="conditions" >
                         <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
                         <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
@@ -499,7 +515,7 @@ Created By: Travis Berthelot
                             <xsl:when test="type/value = 'BuiltinCommonInstructions::Or'" >
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput);
                             </xsl:when>
-                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances'])" >
+                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances']) and not($linkedPress)" >
                         this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput);
                             </xsl:when>
                             <xsl:otherwise>
@@ -538,7 +554,7 @@ Created By: Travis Berthelot
                             </xsl:when>
                             <xsl:when test="type/value = 'BuiltinCommonInstructions::Or'" >
                             </xsl:when>
-                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances'])" >
+                            <xsl:when test="type/value = 'LinkedObjects::PickObjectsLinkedTo' and not(../conditions[type/value='PickAllInstances']) and not($linkedPress)" >
                             </xsl:when>
                             <xsl:otherwise>
                         }
@@ -546,7 +562,12 @@ Created By: Travis Berthelot
                         </xsl:choose>
                     </xsl:for-each>
 
-                    return true;                           
+                    return true;
+                    <xsl:if test="$linkedPress">
+                    } finally {
+                        this.globals.instructions.endLinkedPress();
+                    }
+                    </xsl:if>
                     </xsl:otherwise></xsl:choose>
                 }
 

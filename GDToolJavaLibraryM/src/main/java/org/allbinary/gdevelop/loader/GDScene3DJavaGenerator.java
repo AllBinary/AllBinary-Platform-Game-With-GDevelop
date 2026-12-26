@@ -446,10 +446,14 @@ public final class GDScene3DJavaGenerator {
             if (kind.endsWith("::While") || kind.endsWith("::ForEach")) { GDScene3DFrameCode.emit(parent,event,this); continue; }
             if (!kind.endsWith("::Standard")) { throw new IllegalArgumentException("Unsupported native Scene3D event " + kind); }
             final JSONArray conditions = rows(event,"conditions");
-            // This launcher exposes desktop pointer and keyboard controls. Mobile-only layout creation is inactive.
-            if (conditions.length()>0 && !conditions.getJSONObject(0).getJSONObject("type").optBoolean("inverted",false)
-                    && ("SystemInfo::IsMobile".equals(type(conditions.getJSONObject(0)))
-                    || "SpriteMultitouchJoystick::HasTouchStartedOnScreenSide".equals(type(conditions.getJSONObject(0))))) { continue; }
+            if (conditions.length()>0 && !conditions.getJSONObject(0).getJSONObject("type").optBoolean("inverted",false)) {
+                final String firstCondition=type(conditions.getJSONObject(0));
+                if ("SpriteMultitouchJoystick::HasTouchStartedOnScreenSide".equals(firstCondition)) {
+                    if (this.android) { GDScene3DFrameCode.emit(parent,event,this); }
+                    continue;
+                }
+                if ("SystemInfo::IsMobile".equals(firstCondition)) { continue; }
+            }
             boolean excludesTouch=false;
             boolean requiresTouch=false;
             for (int conditionIndex=0;conditionIndex<conditions.length();conditionIndex++) {
@@ -690,7 +694,7 @@ public final class GDScene3DJavaGenerator {
         final int height=instance.getInt("height");
         final int dx=width-data.getInt("areaMaxX");
         final int dy=height-data.getInt("areaMaxY");
-        code.append("        this.dialogs.add(new GDChoiceDialog(").append(literal(object.getString("name")))
+        code.append("        this.dialogs.add(new ").append(this.android ? "GDGlesChoiceDialog" : "GDChoiceDialog").append("(").append(literal(object.getString("name")))
                 .append(", ").append(literal(instance.getString("layer"))).append(", ").append(instance.getInt("x"))
                 .append(", ").append(instance.getInt("y")).append(", ").append(width).append(", ").append(height)
                 .append(", ").append(this.asset(frame.getString("texture"))).append(", ").append(frame.getInt("leftMargin"))
@@ -832,6 +836,52 @@ public final class GDScene3DJavaGenerator {
         return new JSONObject(definition.toString()).put("type",box.getString("type")).put("content",box.getJSONObject("content"));
     }
 
+    boolean preplaced(final JSONObject action) { return this.placedLayouts.containsKey(action); }
+
+    private void placeInitialLayouts(final JSONArray events,final JSONArray placed,final boolean atStart) {
+        for (int n=0;n<events.length();n++) {
+            final JSONObject event=events.getJSONObject(n);
+            if (event.optBoolean("disabled",false)) { continue; }
+            final String kind=event.optString("type");
+            if (kind.endsWith("::Group")) {
+                this.placeInitialLayouts(rows(event,"events"),placed,atStart);
+                continue;
+            }
+            if (!kind.endsWith("::Standard")) { continue; }
+            final JSONArray conditions=rows(event,"conditions");
+            boolean begins=atStart;
+            boolean active=true;
+            for (int i=0;i<conditions.length();i++) {
+                final JSONObject condition=conditions.getJSONObject(i);
+                final String name=type(condition);
+                final boolean inverted=condition.getJSONObject("type").optBoolean("inverted",false);
+                if ("SceneJustBegins".equals(name) && !inverted) { begins=true; }
+                else if (!"SystemInfo::HasTouchScreen".equals(name) || inverted==this.android) { active=false; break; }
+            }
+            if (!active) { continue; }
+            if (begins) {
+                final JSONArray actions=rows(event,"actions");
+                for (int a=0;a<actions.length();a++) {
+                    final JSONObject action=actions.getJSONObject(a);
+                    if (!"BuiltinExternalLayouts::CreateObjectsFromExternalLayout".equals(type(action))) { continue; }
+                    final JSONArray args=action.getJSONArray("parameters");
+                    final String layout=unquote(args.getString(1));
+                    final JSONArray placements=rows(named(this.externalLayouts,layout),"instances");
+                    final double x=args.optString(2).isEmpty()?0:args.getDouble(2);
+                    final double y=args.optString(3).isEmpty()?0:args.getDouble(3);
+                    for (int k=0;k<placements.length();k++) {
+                        final JSONObject item=new JSONObject(placements.getJSONObject(k).toString());
+                        item.put("x",item.getDouble("x")+x);
+                        item.put("y",item.getDouble("y")+y);
+                        placed.put(item);
+                    }
+                    this.placedLayouts.put(action,true);
+                }
+            }
+            this.placeInitialLayouts(rows(event,"events"),placed,begins);
+        }
+    }
+
     private void instances(final JSONObject scene, final StringBuilder constructor) throws IOException {
         StringBuilder code=constructor;
         final JSONArray objects=scene.getJSONArray("objects");
@@ -861,30 +911,7 @@ public final class GDScene3DJavaGenerator {
                 }
             }
         }
-        for (int n=0;n<events.length();n++) {
-            final JSONObject event=events.getJSONObject(n);
-            final JSONArray conditions=rows(event,"conditions");
-            if (event.optBoolean("disabled",false) || conditions.length()!=1
-                    || !"SceneJustBegins".equals(type(conditions.getJSONObject(0)))
-                    || conditions.getJSONObject(0).getJSONObject("type").optBoolean("inverted",false)) { continue; }
-            final JSONArray actions=rows(event,"actions");
-            for (int a=0;a<actions.length();a++) {
-                final JSONObject action=actions.getJSONObject(a);
-                if (this.dynamicLayouts || !"BuiltinExternalLayouts::CreateObjectsFromExternalLayout".equals(type(action))) { continue; }
-                final JSONArray args=action.getJSONArray("parameters");
-                final String layout=unquote(args.getString(1));
-                final JSONArray placements=rows(named(this.externalLayouts,layout),"instances");
-                final double x=args.optString(2).isEmpty()?0:args.getDouble(2);
-                final double y=args.optString(3).isEmpty()?0:args.getDouble(3);
-                for (int k=0;k<placements.length();k++) {
-                    final JSONObject item=new JSONObject(placements.getJSONObject(k).toString());
-                    item.put("x",item.getDouble("x")+x);
-                    item.put("y",item.getDouble("y")+y);
-                    placed.put(item);
-                }
-                this.placedLayouts.put(action,true);
-            }
-        }
+        if (!this.dynamicLayouts) { this.placeInitialLayouts(events,placed,false); }
         final JSONArray originals=scene.getJSONArray("instances");
         for (int n=0;n<originals.length();n++) { placed.put(originals.getJSONObject(n)); }
         this.heightMaps(code,objects);
@@ -1371,6 +1398,8 @@ public final class GDScene3DJavaGenerator {
                         .append(this.spriteAsset(parts.getJSONObject("Border"))).append(", ")
                         .append(this.spriteAsset(parts.getJSONObject("Thumb"))).append(");\n");
                 code.append("        this.stick(").append(literal(name)).append(").layer=").append(literal(instance.optString("layer"))).append(";\n");
+                code.append("        this.stick(").append(literal(name)).append(").controller=")
+                        .append((int)decimal(config,"ControllerIdentifier",1)).append(";\n");
                 for (int iGroup=0;iGroup<groups.length();iGroup++) {
                     final JSONObject group=groups.getJSONObject(iGroup);
                     final JSONArray members=rows(group,"objects");
@@ -1384,6 +1413,9 @@ public final class GDScene3DJavaGenerator {
                 }
                 continue;
             }
+            // The native surface host already enforces the authored screen orientation.
+            if (this.android && "ScreenOrientationChecker::ScreenOrientationChecker".equals(type)
+                    && !object.getJSONObject("content").optBoolean("IsForceShown",false)) { continue; }
             final boolean articulated="TankConfiguration::CombinedTank".equals(type);
             final boolean model="Scene3D::Model3DObject".equals(type) || articulated;
             if (!model && !"Scene3D::Cube3DObject".equals(type)) { throw new IllegalArgumentException("Unsupported object " + type); }
@@ -1606,6 +1638,18 @@ public final class GDScene3DJavaGenerator {
                             .append(spec.getDouble("reverseGearRatio1"));
                     for (int n=1;n<=6;n++) { code.append(",").append(decimal(spec,"gearRatio"+n,0)); }
                     code.append("}));\n");
+                    for (int m=0;m<behaviors.length();m++) {
+                        final JSONObject mapper=behaviors.getJSONObject(m);
+                        if (!"SpriteMultitouchJoystick::PhysicsCar3DMultitouchMapper".equals(mapper.getString("type"))
+                                || !spec.getString("name").equals(mapper.optString("PhysicsCar3D",""))) { continue; }
+                        final int controller=(int)decimal(mapper,"ControllerIdentifier",1);
+                        final String steer=mapper.optString("SteerJoystickIdentifier","Primary");
+                        final String speed=mapper.optString("SpeedJoystickIdentifier","Secondary");
+                        if (controller!=1 || !"Primary".equals(steer) || !"Secondary".equals(speed)) {
+                            code.append("        this.last().carControllers.get(this.last().carControllers.size()-1).mapAxes(")
+                                    .append(controller).append(",").append(literal(steer)).append(",").append(literal(speed)).append(");\n");
+                        }
+                    }
                 }
                 if ("Physics3D::PhysicsCharacter3D".equals(spec.getString("type"))) {
                     boolean platformer=false;

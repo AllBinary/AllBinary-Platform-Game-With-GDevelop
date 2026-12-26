@@ -17,6 +17,9 @@
             <xsl:when test="type/value='SetNumberVariable' and parameters[2]!='=' and ancestor::layouts[1]/variables/name=parameters[1] and not(ancestor::events/variables/name=parameters[1])">ModVarScene</xsl:when>
             <xsl:when test="type/value='BuiltinCommonInstructions::Not' and subInstructions/type/value='CollisionNP'"><xsl:choose><xsl:when test="subInstructions/type/inverted='true'">AllCollide</xsl:when><xsl:otherwise>NoneCollide</xsl:otherwise></xsl:choose></xsl:when>
             <xsl:when test="type/value='BuiltinCommonInstructions::Not' and subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed'">NoJoystickPressed</xsl:when>
+            <xsl:when test="type/value='BuiltinCommonInstructions::Not' and count(subInstructions)=2
+                and not(subInstructions/type/inverted='true')
+                and subInstructions[type/value='Visible']/parameters[1]=subInstructions[type/value='IsCursorOnObject']/parameters[1]">NoCursorOnVisibleObject</xsl:when>
             <xsl:when test="type/value='BuiltinCommonInstructions::Not' and subInstructions/type/value='IsCursorOnObject'"><xsl:choose><xsl:when test="subInstructions/type/inverted='true'">CursorOnAny</xsl:when><xsl:otherwise>NoCursorOnObject</xsl:otherwise></xsl:choose></xsl:when>
             <xsl:when test="type/value='EffectCapability::EffectBehavior::IsEffectEnabled'">IsEffectEnabled</xsl:when>
             <xsl:when test="$capabilityEffect">EnableEffect</xsl:when>

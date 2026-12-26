@@ -46,7 +46,15 @@ final class GDGlesTweens extends GDSceneTweenTracks<GlesActor> {
     }
 
     void draw(final GL10 gl) {
+        this.texts.entrySet().removeIf(entry -> {
+            if (this.scene.pieces.contains(entry.getKey())) { return false; }
+            final String key="#text:"+entry.getValue().name;
+            if (this.scene.meshes.containsKey(key)) { this.scene.meshes.remove(key).release(gl); }
+            this.views.remove(entry.getKey());
+            return true;
+        });
         for (final GlesActor actor:this.texts.keySet()) {
+            if (!actor.visible || !this.scene.layerVisible(actor.layer)) { continue; }
             final GDGlesLabel text=this.texts.get(actor);
             text.x=actor.x;
             text.y=actor.y;
@@ -57,7 +65,13 @@ final class GDGlesTweens extends GDSceneTweenTracks<GlesActor> {
 
     void text(final String name,final String value) {
         for (final GlesActor actor:this.texts.keySet()) {
-            if (actor.matches(name)) { this.texts.get(actor).update(value); }
+            if (!actor.matches(name) || !this.scene.pieces.contains(actor)) { continue; }
+            if (this.scene.selection.containsKey(name) && this.scene.selection.get(name)!=actor) { continue; }
+            final GDGlesLabel label=this.texts.get(actor);
+            if (!value.equals(label.value)) {
+                label.update(value);
+                Log.d(GDGlesScene.TAG,"Updated "+label.name+" at "+actor.x+","+actor.y);
+            }
         }
     }
 
@@ -65,7 +79,7 @@ final class GDGlesTweens extends GDSceneTweenTracks<GlesActor> {
         if (!this.enabled || !this.scene.releasedLeft) { return false; }
         if (!this.scene.clickName.isEmpty() && !this.scene.belongs(this.scene.clickName,group)) { return false; }
         for (final GlesActor actor:this.views.keySet()) {
-            if (!this.scene.belongs(actor.name,group)) { continue; }
+            if (!actor.visible || !this.scene.layerVisible(actor.layer) || !this.scene.belongs(actor.name,group)) { continue; }
             if (this.scene.pointerX>=actor.x && this.scene.pointerX<actor.x+actor.width
                     && this.scene.pointerY>=actor.y && this.scene.pointerY<actor.y+actor.height) {
                 this.scene.selection.put(group,actor);

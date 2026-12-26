@@ -6,6 +6,52 @@ import java.util.HashSet;
 
 /** Shared generated body state for Scene3D renderers and collision resolution. */
 public class GDSceneBody {
+    public final ArrayList<GDSceneTurret> turrets=new ArrayList<>();
+    final ArrayList<GDSceneCar3D> carControllers=new ArrayList<>();
+    public boolean enabled=true;
+    String layer="";
+    boolean diagonals;
+    String mapper="";
+
+    double outsideBorder=-1;
+    double nextShot;
+    double shotCooldown;
+    boolean rotateShot;
+    String shotLayer="";
+    void retainForce(final double angle,final double speed) {
+        this.persistentX+=Math.cos(Math.toRadians(angle))*speed;
+        this.persistentY+=Math.sin(Math.toRadians(angle))*speed;
+    }
+
+    void force(final double degrees,final double speed,final double seconds) {
+        this.move(this.x+Math.cos(Math.toRadians(degrees))*speed*seconds,this.y+Math.sin(Math.toRadians(degrees))*speed*seconds);
+    }
+
+    void advanceTopDown(double x,double y,final double seconds) {
+        if (!this.enabled) { this.vx=0; this.vy=0; return; }
+        if (!this.diagonals && x!=0 && y!=0) {
+            if (Math.abs(x)>=Math.abs(y)) { y=0; } else { x=0; }
+        }
+        final double magnitude=Math.max(1,Math.hypot(x,y));
+        final double dx=this.maximum*x/magnitude-this.vx;
+        final double dy=this.maximum*y/magnitude-this.vy;
+        final double difference=Math.hypot(dx,dy);
+        if (difference>0) {
+            final double rate=x==0 && y==0 ? this.deceleration : this.acceleration;
+            final double ratio=Math.min(1,rate*seconds/difference);
+            this.vx+=dx*ratio;
+            this.vy+=dy*ratio;
+        }
+        this.x+=this.vx*seconds;
+        this.y+=this.vy*seconds;
+    }
+
+    boolean outside(final double x,final double y,final int width,final int height) {
+        final double border=this.outsideBorder;
+        return x+this.width/2< -border || y+this.height/2< -border
+                || x-this.width/2>width+border || y-this.height/2>height+border;
+    }
+
     public boolean selectedUnit;
     public boolean pendingUnit;
     double traversalCost=1;
@@ -112,6 +158,10 @@ public class GDSceneBody {
     public double rotationX;
     public double rotationY;
     double modelRotationX;
+    public double distance;
+    double[] cameraConfig=new double[0];
+    double overlayFov;
+    double overlayAmbient=1;
     double persistentX;
     double persistentY;
     private double angleFrom;
@@ -138,13 +188,13 @@ public class GDSceneBody {
     double meshShiftY;
     double meshShiftZ;
 
-    // Some Y-up replacements for tall, origin-based scenery are entirely above
-    // the local XY plane and centered on both horizontal axes. Restore their base
-    // only when the authored height and the mesh proportions agree on Y-up.
+    // Some Y-up models with a bottom or model origin sit entirely above
+    // the local XY plane. A cube-sized box has no preferred vertical axis,
+    // so use mesh proportions when the authored box is at least as tall as wide.
     void fitUpright(final double left,final double front,final double low,
             final double width,final double height,final double depth) {
-        if (!this.centerAtOrigin || this.meshCollider || this.modelRotationX!=0 || this.modelRotationZ!=0
-                || this.depth<=Math.max(this.width,this.height) || this.width<=0 || this.height<=0
+        if (!this.model || this.centeredZ || this.meshCollider || this.modelRotationX!=0 || this.modelRotationZ!=0
+                || this.depth<Math.max(this.width,this.height) || this.width<=0 || this.height<=0
                 || height<=Math.max(width,depth) || low<depth/2 || depth<=0
                 || Math.abs(2*left+width)>width*0.01 || Math.abs(2*front+height)>height*0.01) { return; }
         this.modelRotationX=90;
@@ -175,6 +225,30 @@ public class GDSceneBody {
     double scale=1;
 
     public double currentScale() { return this.scale; }
+    String scaleKey="";
+    private double scaleTime;
+    private double scaleDuration;
+    private double initialScale;
+    private double targetScale;
+    private boolean keepCenter;
+    void animateScale(final String key,final double target,final double duration,final boolean center) {
+        this.scaleKey=key;
+        this.scaleTime=0;
+        this.scaleDuration=duration;
+        this.initialScale=this.scale;
+        this.targetScale=target;
+        this.keepCenter=center;
+        if (duration<=0) { this.scaleTo(target,center); }
+    }
+    void advanceScale(final double seconds) {
+        if (this.scaleKey.isEmpty() || this.scaleTime>=this.scaleDuration) { return; }
+        this.scaleTime=Math.min(this.scaleDuration,this.scaleTime+seconds);
+        final double t=this.scaleTime/this.scaleDuration;
+        final double weight=t==1 ? 1 : 1-Math.cos(t*Math.PI/2);
+        this.scaleTo(this.initialScale+weight*(this.targetScale-this.initialScale),this.keepCenter);
+    }
+    boolean scaleFinished(final String key) { return this.scaleKey.equals(key) && this.scaleTime>=this.scaleDuration; }
+
     void scaleTo(final double value,final boolean center) {
         if (value<=0) { throw new IllegalArgumentException("Invalid scale "+value); }
         final double previous=this.centerZ();

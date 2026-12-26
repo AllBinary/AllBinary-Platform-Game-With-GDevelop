@@ -146,6 +146,14 @@ Created By: Travis Berthelot
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
+                <xsl:when test="$typeValue='BuiltinCommonInstructions::Not' and count(subInstructions)=2
+                    and not(subInstructions/type/inverted='true')
+                    and subInstructions[type/value='Visible']/parameters[1]=subInstructions[type/value='IsCursorOnObject']/parameters[1]">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$typeValue='SpriteToggleSwitch::SpriteToggleSwitch::IsChecked' or $typeValue='DraggablePhysics::DraggablePhysics::IsBeingDragged'">
                     <xsl:call-template name="instructionConditionGDNode">
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>

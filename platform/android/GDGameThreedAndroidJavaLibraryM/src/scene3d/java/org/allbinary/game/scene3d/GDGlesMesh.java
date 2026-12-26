@@ -526,6 +526,34 @@ final class GDGlesMesh {
         return result;
     }
 
+    private void turretPart(final GL10 gl,final GlesActor actor,final GDSceneTurret joint,final int index,final double angle) {
+        final double[] g=joint.geometry;
+        gl.glPushMatrix();
+        gl.glTranslatef((float)g[index],(float)-g[index+1],(float)g[index+2]);
+        gl.glRotatef((float)angle,0,1,0);
+        final float scale=(float)joint.scale(index,this.extent[0],this.extent[1],this.extent[2]);
+        gl.glScalef(scale,scale,scale);
+        for (final Batch batch:this.batches) { batch.draw(gl,actor); }
+        gl.glPopMatrix();
+    }
+
+    void drawTurret(final GL10 gl,final GlesActor actor,final GDSceneTurret joint,
+            final GDGlesMesh top,final GDGlesMesh barrel) {
+        gl.glPushMatrix();
+        gl.glTranslatef((float)actor.x,(float)-actor.y,(float)actor.z);
+        gl.glRotatef((float)-actor.angle,0,0,1);
+        gl.glRotatef((float)actor.rotationY,0,1,0);
+        gl.glRotatef((float)actor.rotationX,1,0,0);
+        this.turretPart(gl,actor,joint,0,0);
+        final double[] g=joint.geometry;
+        gl.glTranslatef((float)g[6],(float)-g[7],(float)g[8]);
+        gl.glRotatef((float)-joint.yaw,0,0,1);
+        gl.glScalef((float)g[9],(float)g[10],(float)g[11]);
+        top.turretPart(gl,actor,joint,12,0);
+        barrel.turretPart(gl,actor,joint,18,joint.elevation);
+        gl.glPopMatrix();
+    }
+
     void draw(final GL10 gl,final GlesActor actor) {
         gl.glPushMatrix();
         final boolean sprite=!actor.model && !actor.overlay && actor.depth==0;
@@ -544,7 +572,8 @@ final class GDGlesMesh {
             gl.glTranslatef(0,(float)actor.meshShiftY,(float)actor.meshShiftZ);
         }
         // Some imported models were exported in map coordinates, away from their own origin.
-        if (actor.model && actor.centerAtOrigin && (this.minimum[0]>0 || this.maximum[0]<0
+        // Models on a camera layer use the authored local origin to position the mesh.
+        if (actor.model && actor.overlayFov==0 && actor.centerAtOrigin && (this.minimum[0]>0 || this.maximum[0]<0
                 || this.minimum[1]>0 || this.maximum[1]<0)) {
             gl.glTranslatef(-(this.minimum[0]+this.maximum[0])/2,-(this.minimum[1]+this.maximum[1])/2,
                     -(this.minimum[2]+this.maximum[2])/2);

@@ -192,7 +192,7 @@ final class GDScene3DFrameCode {
             case "SubStr": return "this.substring("+String.join(",",args)+")";
             case "roundTo": return "this.roundDigits("+args.get(0)+","+args.get(1)+")";
             case "AngleDifference": return "Math.IEEEremainder(("+args.get(0)+")-("+args.get(1)+"),360)";
-            case "SpriteMultitouchJoystick::StickAngle": return "this.stickAngle("+args.get(1)+")";
+            case "SpriteMultitouchJoystick::StickAngle": return "this.stickAngle("+args.get(1)+",(int)("+args.get(0)+"))";
             case "atan": return "Math.atan("+args.get(0)+")";
             case "ToDeg": return "Math.toDegrees("+args.get(0)+")";
             case "Random": return "Math.floor(Math.random()*("+args.get(0)+"+1))";
@@ -220,7 +220,7 @@ final class GDScene3DFrameCode {
             case "PinchGesture::CurrentCenterX": return "this.pinchCenter(true)";
             case "PinchGesture::CurrentCenterY": return "this.pinchCenter(false)";
             case "SpriteMultitouchJoystick::StickForceX": case "SpriteMultitouchJoystick::StickForceY":
-                return "this.stick("+args.get(1)+")."+(name.endsWith("X")?"dx":"dy");
+                return "this.axis("+name.endsWith("X")+","+args.get(1)+",(int)("+args.get(0)+"))";
             default:
                 if (dot>=0) {
                     final String owner=reference(name.substring(0,dot));
@@ -858,6 +858,7 @@ final class GDScene3DFrameCode {
                 case "ThirdPersonCamera::ThirdPersonCamera::MoveCameraCloser":
                     statement="this.platformMotion.avoidOcclusion("+owner+")"; break;
                 case "BuiltinExternalLayouts::CreateObjectsFromExternalLayout":
+                    if (generator.preplaced(op)) { continue; }
                     if (generator.dynamicLayouts) {
                         statement="this.placements.insert("+textExpression(p.getString(1))+","+expression(p.getString(2))+","+expression(p.getString(3))+")";
                         break;
@@ -982,7 +983,7 @@ final class GDScene3DFrameCode {
                     final String allName=literal(p.getString(1));
                     final String keep="prior"+suffix+"_"+i;
                     code.append("        final "+GDScene3DFrameCode.ACTOR_TYPE+" "+keep+"=this.selection.get("+allName+");\n");
-                    restorePicks.append("        if ("+keep+"!=null) { this.selection.put("+allName+","+keep+"); }\n");
+                    restore.insert(0,"        if ("+keep+"!=null) { this.selection.put("+allName+","+keep+"); } else { this.selection.remove("+allName+"); }\n");
                     statement="this.events.all("+allName+")"; break;
                 case "CameraShake::SetLayerZoomAmplitude":
                     statement="this.setZoomShake("+(p.optString(2).isEmpty()?literal(""):expression(p.getString(2)))+","+expression(p.getString(1))+")";

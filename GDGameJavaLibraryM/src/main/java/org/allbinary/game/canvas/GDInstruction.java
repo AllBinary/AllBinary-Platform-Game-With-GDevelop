@@ -1313,14 +1313,17 @@ public final class GDInstruction extends GDInstructionOperands {
             case "DeviceSensors::OrientationSensorActive": return this.inverted != this.state.orientationActive();
             case "DeviceVibration::StopVibration": this.state.vibration.stop(); return true;
             case "ResetTimer": this.state.resetTimer(this.s(1)); return true;
-            case "NoCursorOnObject": case "CursorOnAny":
+            case "NoCursorOnVisibleObject": case "NoCursorOnObject": case "CursorOnAny":
+                final boolean matchRequired = this.type.equals("CursorOnAny");
+                final boolean visibleOnly = this.type.equals("NoCursorOnVisibleObject");
                 this.collect(name, this.selection);
                 for (final GDGameLayer candidate : this.selection) {
+                    if (visibleOnly && !candidate.isVisible()) { continue; }
                     if (!candidate.isDestroyed() && this.state.overPointer(candidate, this.util.MouseX(), this.util.MouseY())) {
-                        return this.inverted != this.type.equals("CursorOnAny");
+                        return this.inverted != matchRequired;
                     }
                 }
-                return this.inverted != this.type.equals("NoCursorOnObject");
+                return this.inverted == matchRequired;
             case "NoJoystickPressed": case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed":
                 this.collect(name,this.selection);
                 boolean joystickPressed = false;

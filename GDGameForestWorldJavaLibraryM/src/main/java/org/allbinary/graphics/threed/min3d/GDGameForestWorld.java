@@ -896,6 +896,10 @@ public class GDGameForestWorld extends GDGameWorld
             return false;
         }
         this.peaceSeconds = PEACE_SECONDS;
+        //The others stop too, else one that gives up later would count as an escape
+        for (int index = 0; index < this.prowlerList.size(); index++) {
+            this.prowlerList.get(index).worldProwler.giveUp(this.worldWalker.getX(), this.worldWalker.getZ());
+        }
         this.setCaught();
         return true;
     }
@@ -1135,7 +1139,11 @@ public class GDGameForestWorld extends GDGameWorld
         final float height = this.forestWorld.getLand() == ForestWorld.NEIGHBORHOOD ? this.worldWalker.getHeightOverGround() : 0;
         final TreeTrunk preyTrunk = this.worldWalker.getMode() == WorldWalker.TRUNK && !this.isAtNest() && !this.isPeace() ? this.worldWalker.getTreeTrunk() : TreeTrunk.NULL_OBJECT;
         int hunting = 0;
+        int lastKind = 0;
         boolean isBarking = false;
+        for (int index = 0; index < size; index++) {
+            lastKind = Math.max(lastKind, this.prowlerList.get(index).kind);
+        }
         for (int index = 0; index < size; index++) {
             final GDGameWorldProwler prowler = this.prowlerList.get(index);
             final WorldProwler worldProwler = prowler.worldProwler;
@@ -1151,10 +1159,13 @@ public class GDGameForestWorld extends GDGameWorld
                 worldProwler.move(seconds, this.worldWalker.getX(), this.worldWalker.getY(), this.worldWalker.getZ(), isOnGround && height < worldProwler.getReachHeight() && !this.isPeace());
                 final boolean isCaught = this.catchWalker(worldProwler.isCaught());
                 if (worldProwler.isHunting()) {
-                    hunting = prowler.kind;
+                    //One number more than the last kind when two kinds hunt at the same time
+                    hunting = hunting == 0 || hunting == prowler.kind ? prowler.kind : lastKind + 1;
                 }
                 isBarking = isBarking || worldProwler.isBarking();
-                if (this.countHunt(prowler, prowler.animal, worldProwler.isHunting(), isCaught) && worldProwler.wasClose()) {
+                //While it waits for the walker the hunt is not over
+                final boolean isAfterWalker = worldProwler.isHunting() || worldProwler.isWaiting() && this.huntingList.contains(prowler);
+                if (this.countHunt(prowler, prowler.animal, isAfterWalker, isCaught) && worldProwler.wasClose()) {
                     this.getAchievementScene().add(CLOSE_ESCAPES, 1);
                 }
                 worldProwler.getMatrix(this.matrixArray);
@@ -1410,8 +1421,8 @@ public class GDGameForestWorld extends GDGameWorld
         }
         float distance = cameraDistance;
         float height = cameraHeight;
-        if (this.worldWalker.getMode() == WorldWalker.TRUNK) {
-            //Looks up along the trunk from the side
+        if (this.worldWalker.getMode() == WorldWalker.TRUNK || this.worldWalker.isOnWall()) {
+            //Looks up along the trunk or the wall from the side
             distance *= .65f;
             height *= 2.3f;
         }

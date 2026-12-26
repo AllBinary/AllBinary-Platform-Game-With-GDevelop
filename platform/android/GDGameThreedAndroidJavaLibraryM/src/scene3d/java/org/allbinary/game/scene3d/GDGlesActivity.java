@@ -48,6 +48,7 @@ public class GDGlesActivity extends Activity implements GLSurfaceView.Renderer {
         if (old.pop && this.stack.isEmpty()) { old.pop=false; return; }
         try {
             final GDGlesScene next=old.pop ? this.stack.remove(this.stack.size()-1) : old.pendingScene==-2 ? this.scene() : old.nextScene(old.pendingScene);
+            if (!old.pop && old.pendingScene>=0) { old.placements.transfer(next); }
             old.freeTextures(gl);
             if (old.push) { this.stack.add(old); }
             else { old.release(); }
@@ -137,6 +138,13 @@ public class GDGlesActivity extends Activity implements GLSurfaceView.Renderer {
     public boolean dispatchKeyEvent(final KeyEvent event) {
         final String name;
         switch (event.getKeyCode()) {
+            case KeyEvent.KEYCODE_SHIFT_LEFT: name="LShift"; break;
+            case KeyEvent.KEYCODE_SHIFT_RIGHT: name="RShift"; break;
+            case KeyEvent.KEYCODE_NUMPAD_0: name="Numpad0"; break;
+            case KeyEvent.KEYCODE_NUMPAD_4: name="Numpad4"; break;
+            case KeyEvent.KEYCODE_NUMPAD_5: name="Numpad5"; break;
+            case KeyEvent.KEYCODE_NUMPAD_6: name="Numpad6"; break;
+            case KeyEvent.KEYCODE_NUMPAD_8: name="Numpad8"; break;
             case KeyEvent.KEYCODE_ESCAPE: name="Escape"; break;
             case KeyEvent.KEYCODE_SPACE: name="Space"; break;
             case KeyEvent.KEYCODE_DPAD_LEFT: name="Left"; break;

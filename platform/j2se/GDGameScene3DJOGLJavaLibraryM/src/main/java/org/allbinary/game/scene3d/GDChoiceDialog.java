@@ -7,18 +7,11 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 /** Build the dialogue texture from the source bitmap font and nine-slice panels. */
-final class GDChoiceDialog {
-    final String name;
-    final String layer;
-    final int x;
-    final int y;
-    final int width;
-    final int height;
+final class GDChoiceDialog extends GDSceneEventState.Dialog {
+
     final BufferedImage image;
     private final GDSceneBitmapFont glyphs;
-    private final int[] yes;
-    private final int[] no;
-    int choice=-1;
+
 
     private static BufferedImage texture(final String file) throws IOException {
         return ImageIO.read(new ByteArrayInputStream(GDGlbMesh.bytes(file)));
@@ -46,14 +39,7 @@ final class GDChoiceDialog {
     GDChoiceDialog(final String name,final String layer, final int x,final int y,final int width,final int height,
             final String background,final int margin,final String buttonArt,final String descriptor,final String font,
             final String message,final int scale,final String yes,final String no,final int[] positive,final int[] negative) throws IOException {
-        this.name=name;
-        this.layer=layer;
-        this.x=x;
-        this.y=y;
-        this.width=width;
-        this.height=height;
-        this.yes=positive;
-        this.no=negative;
+        super(name,layer,x,y,width,height,positive,negative);
         this.glyphs=new GDSceneBitmapFont(descriptor,font);
         this.image=new BufferedImage(width,height,BufferedImage.TYPE_INT_ARGB);
         final Graphics2D graphics=this.image.createGraphics();
@@ -66,12 +52,5 @@ final class GDChoiceDialog {
         } finally { graphics.dispose(); }
     }
 
-    private static boolean contains(final int[] box,final double x,final double y) {
-        return x>=box[0] && x<box[0]+box[2] && y>=box[1] && y<box[1]+box[3];
-    }
 
-    void release(final double x,final double y) {
-        if (GDChoiceDialog.contains(this.yes,x-this.x,y-this.y)) { this.choice=0; }
-        else if (GDChoiceDialog.contains(this.no,x-this.x,y-this.y)) { this.choice=1; }
-    }
 }

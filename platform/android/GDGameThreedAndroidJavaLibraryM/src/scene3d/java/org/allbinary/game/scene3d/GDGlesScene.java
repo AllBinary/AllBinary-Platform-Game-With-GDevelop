@@ -36,7 +36,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
 
     @Override public ArrayList<GlesActor> bodies() { return this.pieces; }
     @Override public double terrainZ(final double x,final double y) {
-        double height=Double.NEGATIVE_INFINITY;
+        double height=this.fields.ground(x,y);
         for (final GDGlesTerrain surface:this.surfaces) { height=Math.max(height,surface.ground(x,y)); }
         return height;
     }
@@ -48,9 +48,12 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         this.steering=angle;
     }
 
-    @Override public double axis(final boolean horizontal,final String id) {
+    public double axis(final boolean horizontal,final String id) {
+        return this.axis(horizontal,id,1);
+    }
+    @Override public double axis(final boolean horizontal,final String id,final int controller) {
         for (final GlesStick stick:this.sticks) {
-            if (stick.enabled && stick.visible && this.layerVisible(stick.layer) && stick.pointer>=0 && stick.id.equals(id)) { return horizontal ? stick.dx : stick.dy; }
+            if (stick.controller==controller && stick.enabled && stick.visible && this.layerVisible(stick.layer) && stick.pointer>=0 && stick.id.equals(id)) { return horizontal ? stick.dx : stick.dy; }
         }
         return 0;
     }
@@ -58,6 +61,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     private final HashMap<String,Integer> terrainIndices=new HashMap<>();
 
     double terrainZ(final String name,final double x,final double y) {
+        if (this.fields.has(name)) { return this.fields.height(name,x,y); }
         if (!this.terrainIndices.containsKey(name)) { return Double.NEGATIVE_INFINITY; }
         final int index=this.terrainIndices.get(name);
         return index>=0 && index<this.surfaces.size() ? this.surfaces.get(index).ground(x,y) : Double.NEGATIVE_INFINITY;
@@ -201,6 +205,11 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     }
 
     boolean startedContact(final String first,final String second) {
+        if (this.ballistics.contact(first,second)) {
+            final GlesActor actor=this.first(first);
+            Log.d(GDGlesScene.TAG,"Contact "+first+" with "+second+" xyz="+actor.x+","+actor.y+","+actor.z);
+            return true;
+        }
         for (final GDSceneCharacterMotion<GlesActor> controller:this.controllers) {
             for (final GlesActor other:this.contactsNow) {
                 if (this.contactsLast.contains(other)) { continue; }
@@ -261,10 +270,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
 
     double modulo(final double value,final double divisor) { return ((value%divisor)+divisor)%divisor; }
 
-    boolean overlapPair(final GlesActor a,final GlesActor b) {
-        return a!=b && Math.abs(a.centerX()-b.centerX())<(a.width+b.width)/2
-                && Math.abs(a.centerY()-b.centerY())<(a.height+b.height)/2;
-    }
+
 
     private void updateLights() {
         for (final int index:this.lightObjects.keySet()) {
@@ -339,7 +345,9 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     double pointerX;
     double pointerY;
 
-    void delay(final double seconds,final Runnable action) { this.tweens.delay(seconds,action); }
+    void delay(final double seconds,final Runnable action) {
+        this.tweens.delay(Math.max(0,seconds),this.withSelection(action));
+    }
 
     boolean pickModel(final String group) {
         for (final GlesActor actor:this.matching(group)) {
@@ -359,9 +367,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     }
     String backdrop="";
     double backgroundOffset;
-    double shakeFrequency;
-    double shakeAmplitude;
-    double shakeUntil;
+
     private double restartTime=-1;
     private final ArrayList<GlesActor> backgrounds=new ArrayList<>();
     private final ArrayList<GlesActor> picked=new ArrayList<>();
@@ -398,6 +404,20 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     }
 
     final ArrayList<GDSceneCharacterMotion<GlesActor>> controllers=new ArrayList<>();
+    final GDScenePlatformMotion<GlesActor> platformMotion=new GDScenePlatformMotion<>(this,this.controllers);
+
+    GDSceneCharacterMotion<GlesActor> controller(final GlesActor actor) {
+        for (final GDSceneCharacterMotion<GlesActor> motion:this.controllers) {
+            if (motion.actor==actor) { return motion; }
+        }
+        throw new IllegalArgumentException("No 3D character controller for "+actor.name);
+    }
+
+    @Override protected void removeBody(final GlesActor actor) {
+        super.removeBody(actor);
+        this.sets.clear();
+        Log.d(GDGlesScene.TAG,"Removed "+actor.name+" remaining="+this.count(actor.name));
+    }
     private final HashMap<String,String> tools=new HashMap<>();
     boolean justPressed;
 
@@ -426,7 +446,13 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     private final ArrayList<String> keyEdges=new ArrayList<>();
     boolean anyKey() { return this.keys.containsValue(Boolean.TRUE); }
     boolean keyEdge(final String name) { return this.keyEdges.contains(name); }
-    boolean holdingStick(final String name) { return this.stick(name).pointer>=0; }
+    boolean holdingStick(final String name) {
+        for (final GlesStick stick:this.sticks) {
+            if (stick.pointer>=0 && stick.enabled && stick.visible && this.layerVisible(stick.layer)
+                    && (name.equals(stick.id) || name.equals(stick.base.name) || stick.groups.contains(name))) { return true; }
+        }
+        return false;
+    }
     double stickAngle(final String id) { return Math.toDegrees(Math.atan2(this.axis(false,id),this.axis(true,id))); }
     void turnCamera(final double degrees) { this.yaw+=Math.toRadians(degrees); }
     double distance3D(final String a,final String b) {
@@ -447,7 +473,17 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
 
     private void platforms(final double seconds) {
         for (final GlesActor actor:this.pieces) {
-            if (actor.gravity<=0) { continue; }
+            if (actor.gravity<=0) {
+                if (actor.maximum<=0) { continue; }
+                double x=(this.key("Right")?1:0)-(this.key("Left")?1:0);
+                double y=(this.key("Down")?1:0)-(this.key("Up")?1:0);
+                if (!actor.mapper.isEmpty() && this.holdingStick(actor.mapper)) {
+                    x=this.axis(true,actor.mapper);
+                    y=this.axis(false,actor.mapper);
+                }
+                actor.advanceTopDown(x,y,seconds);
+                continue;
+            }
             final int contact=actor.advancePlatform(this.pieces,seconds);
             if (contact!=0) {
                 Log.i(GDGlesScene.TAG,actor.name+" "+((contact&GDSceneBody.JUMPED)!=0?"jump":"land")
@@ -516,14 +552,16 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         actor.clocks.putIfAbsent(key,this.elapsed);
         return this.elapsed-actor.clocks.get(key);
     }
-    void launchImpulse(final GlesActor actor,final double x,final double y,final double z) {
-        if (!actor.pushable || actor.mass()<=0) { return; }
-        final double factor=actor.worldScale/actor.mass();
-        actor.vx+=x*factor;
-        actor.vy+=y*factor;
-        actor.falling-=z*factor;
-        Log.d(GDGlesScene.TAG,"Impulse "+actor.name+" "+actor.vx+","+actor.vy);
+    @Override
+    protected void impulse(final GlesActor actor,final double x,final double y,final double z,
+            final double px,final double py,final double pz) {
+        final int previous=this.impulses;
+        super.impulse(actor,x,y,z,px,py,pz);
+        if (this.impulses!=previous) { Log.d(GDGlesScene.TAG,"Impulse "+actor.name+" "+actor.vx+","+actor.vy); }
     }
+
+    double pointerOnLayerX() { return this.pointerX; }
+    double pointerOnLayerY() { return this.pointerY; }
     void aimAt(final String name) {
         final GlesActor target=this.first(name);
         final double x=target.centerX()-this.cameraX;
@@ -553,6 +591,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
 
     static final class GlesStick {
         final String id;
+        int controller=1;
         final GlesActor base;
         final GlesActor thumb;
         double x;
@@ -646,7 +685,8 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     @Override public boolean key(final String name) { return Boolean.TRUE.equals(this.keys.get(name)); }
 
     ArrayList<GlesActor> matching(final String name) {
-        if ((this.spheres.active || this.widgets.hasBars()) && this.selection.containsKey(name)) {
+        if (this.bombs.enabled()) { this.sets.remove(name); }
+        if ((this.spheres.active || this.widgets.hasBars() || this.bombs.enabled()) && this.selection.containsKey(name)) {
             final ArrayList<GlesActor> result=new ArrayList<>(1);
             result.add(this.selection.get(name));
             return result;
@@ -668,17 +708,32 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         if (matches.isEmpty()) { throw new IllegalArgumentException("Missing object "+name); }
         return matches.get(0);
     }
-    int count(final String name) { return this.matching(name).size(); }
+    int count(final String name) {
+        if (!this.selection.containsKey(name)) { return this.matching(name).size(); }
+        int total=0;
+        for (final GlesActor actor:this.pieces) {
+            if (actor.matches(name) || this.belongs(actor.name,name)) { total++; }
+        }
+        return total;
+    }
     private boolean unplaced(final String name) {
         return this.templates.containsKey(name) && !this.selection.containsKey(name) && this.count(name)==0;
     }
 
     double objectZ(final String name) { return this.unplaced(name) ? 0 : this.first(name).z; }
     void setCenterZ(final String name,final double value) {
+        if (this.emitters.containsKey(name)) { this.emitterHeight(name,value); return; }
+        if (this.selection.containsKey(name)) {
+            final GlesActor actor=this.selection.get(name);
+            actor.z+=value-actor.centerZ();
+            return;
+        }
         for (final GlesActor actor:this.events.selected(name)) { actor.z+=value-actor.centerZ(); }
     }
 
     void setZ(final String name,final double value) {
+        if (this.emitters.containsKey(name)) { this.emitterHeight(name,value); return; }
+        if (this.selection.containsKey(name)) { this.selection.get(name).z=value; return; }
         for (final GlesActor actor:this.matching(name)) { actor.z=value; }
     }
 
@@ -725,6 +780,9 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
             this.lastReport=0;
             Log.d(GDGlesScene.TAG,"Tracking "+actor.name+" xyz="+actor.x+","+actor.y+","+actor.z+" yaw="+actor.angle+" distance="+actor.distance+" speed="+this.driveSpeed+" steer="+this.steering+" contacts="+this.contacts+" eyeZ="+this.cameraZ
                     +" obstructions="+this.occluders());
+            for (final GDSceneTurret joint:actor.turrets) {
+                Log.d(GDGlesScene.TAG,"Turret "+actor.name+" yaw="+joint.yaw+" elevation="+joint.elevation);
+            }
         }
     }
 
@@ -871,7 +929,11 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     double rayZ;
 
     void overlayProxy(final String name,final double x,final double y,final double width,final double height) {
-        final GlesActor proxy=new GlesActor(name,"",new String[0],false,false,false,x,y,0,width,height,0,0,0);
+        final ArrayList<String> aliases=new ArrayList<>();
+        for (final String group:this.groups.keySet()) {
+            if (this.belongs(name,group)) { aliases.add(group); }
+        }
+        final GlesActor proxy=new GlesActor(name,"",aliases.toArray(new String[0]),false,false,false,x,y,0,width,height,0,0,0);
         proxy.overlay=true;
         proxy.hasFace=false;
         this.add(proxy);
@@ -890,6 +952,15 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         this.add(slot);
     }
 
+    final ArrayList<GDGlesChoiceDialog> dialogs=new ArrayList<>();
+
+    boolean dialogChoice(final String name,final int index) {
+        for (final GDGlesChoiceDialog dialog:this.dialogs) {
+            if (dialog.name.equals(name) && this.layerVisible(dialog.layer) && dialog.choice==index) { return true; }
+        }
+        return false;
+    }
+
     boolean layerVisible(final String name) { return !this.hiddenLayers.contains(name); }
     void openLayer(final String name,final boolean show) {
         if (show) { this.hiddenLayers.remove(name); }
@@ -898,6 +969,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     String labelText(final String name) { return this.labels.get(name).value; }
 
     void setCenter(final String name,final double x,final double y) {
+        if (this.emitters.containsKey(name)) { this.emit(name,x,y); return; }
         final GlesActor item=this.first(name);
         item.move(item.x+x-item.centerX(),item.y+y-item.centerY());
     }
@@ -1048,7 +1120,22 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         }
     }
 
+    final GDSceneHeightFields fields=new GDSceneHeightFields();
+    final HashMap<String,String> unresolved=new HashMap<>();
+
+    boolean atCoordinate(final String name,final boolean horizontal,final double coordinate) {
+        if (this.fields.has(name)) { return this.fields.pick(name,horizontal,coordinate); }
+        return (horizontal ? this.first(name).x : this.first(name).y)==coordinate;
+    }
+
     void createObject(final String name,final double x,final double y) {
+        if (this.fields.has(name)) { this.fields.create(name,x,y); return; }
+        if (this.unresolved.containsKey(name)) { throw new IllegalArgumentException("Undeclared resource "+this.unresolved.get(name)+" for "+name); }
+        if (this.emitters.containsKey(name)) {
+            this.emit(name,x,y);
+            Log.i(GDGlesScene.TAG,"Particle burst "+name+" count="+this.emitters.get(name).count+" xy="+x+","+y);
+            return;
+        }
         if (this.floatingLabels.contains(name)) {
             this.captions.add(new Caption(name,x,y,this.elapsed));
             return;
@@ -1063,8 +1150,39 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
             this.navigation.remove(actor);
             this.tracking.remove(actor);
         }
-        this.events.remove(name);
+        // Keep a picked object's variables readable by subsequent actions in the same event.
+        if (this.overlays.enabled && this.selection.containsKey(name)) {
+            this.pieces.remove(this.selection.get(name));
+        } else {
+            this.events.remove(name);
+        }
         this.sets.clear();
+        this.placements.removeAbsent();
+        Log.d(GDGlesScene.TAG,"Delete "+name+" remaining="+this.count(name));
+    }
+
+    protected void moveTowardObject(final String name,final String targetName,final double speed,
+            final boolean persistent,final boolean selected,final double seconds) {
+        if (this.count(targetName)==0) { return; }
+        this.moveToward(name,this.centerX(targetName),this.centerY(targetName),speed,persistent,selected,seconds);
+    }
+
+    private void forces(final double seconds) {
+        this.fired.clear();
+        for (int i=this.pieces.size()-1;i>=0;i--) {
+            final GlesActor actor=this.pieces.get(i);
+            actor.x+=actor.persistentX*seconds;
+            actor.y+=actor.persistentY*seconds;
+            if (actor.outsideBorder<0 || this.screenWidth<=0 || this.screenHeight<=0) { continue; }
+            final double x=this.project(actor.centerX(),actor.centerY(),actor.centerZ(),true);
+            final double y=this.project(actor.centerX(),actor.centerY(),actor.centerZ(),false);
+            if (actor.outside(x,y,this.width,this.height)) {
+                this.pieces.remove(i);
+                this.sets.clear();
+                this.selection.values().removeIf(item -> item==actor);
+                this.expired++;
+            }
+        }
     }
 
     private void advanceRoutes(final double seconds) {
@@ -1118,6 +1236,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     }
 
     void visible(final String name,final boolean visible) {
+        if (this.placements.visible(name,visible)) { return; }
         for (final GlesStick stick:this.sticks) {
             if (stick.base.matches(name)) { stick.visible=visible; }
         }
@@ -1142,7 +1261,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     }
 
     void baseLayer(final String name) {
-        for (final GlesActor actor:this.matching(name)) { actor.layer=""; }
+        for (final GlesActor actor:this.matching(name)) { actor.layer=""; actor.overlayFov=0; }
     }
 
     void intensity(final String name,final double value) {
@@ -1169,9 +1288,17 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     }
 
     void position(final String name,final double x,final double y) {
+        for (final GlesButton button:this.buttons) {
+            if (button.name.equals(name)) {
+                button.move(x-button.originX,y-button.originY);
+                return;
+            }
+        }
         if (this.markers.containsKey(name)) {
             this.marker(name).x=x;
             this.marker(name).y=y;
+        } else if (this.selection.containsKey(name)) {
+            this.selection.get(name).move(x,y);
         } else {
             for (final GlesActor actor:this.matching(name)) { actor.move(x,y); }
         }
@@ -1211,6 +1338,27 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     }
 
     boolean overlaps(final String name,final String group) {
+        if (this.fields.has(group)) { return Double.isFinite(this.fields.height(group,this.centerX(name),this.centerY(name))); }
+        if (this.bombs.enabled() && this.selection.containsKey(group) && !this.selection.containsKey(name)) {
+            final GlesActor selected=this.selection.get(group);
+            for (final GlesActor other : this.pieces) {
+                if (other.matches(name) && this.overlapPair(selected,other)) {
+                    this.selection.put(name,other);
+                    return true;
+                }
+            }
+            return false;
+        }
+        if ((this.overlays.enabled || this.bombs.enabled()) && this.selection.containsKey(name)) {
+            final GlesActor selected=this.selection.get(name);
+            for (final GlesActor other : this.pieces) {
+                if (other!=selected && other.matches(group) && this.overlapPair(selected,other)) {
+                    this.selection.put(group,other);
+                    return true;
+                }
+            }
+            return false;
+        }
         if (!this.markers.containsKey(name)) { return this.events.overlap(name,group); }
         final GlesActor image=this.marker(name).item();
         for (final GlesActor piece:this.pieces) {
@@ -1233,7 +1381,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         actor.meshShiftY=template.meshShiftY;
         actor.meshShiftZ=template.meshShiftZ;
         actor.modelRotationZ=template.modelRotationZ;
-        actor.variables.putAll(template.variables);
+        actor.variables.putAll(this.templateDefaults.getOrDefault(template,template.variables));
         actor.textureKey=template.textureKey;
         actor.originX=template.originX;
         actor.originY=template.originY;
@@ -1244,6 +1392,12 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         actor.leftTexture=template.leftTexture;
         actor.rightTexture=template.rightTexture;
         actor.tileScale=template.tileScale;
+        actor.overlayFov=template.overlayFov;
+        actor.overlayAmbient=template.overlayAmbient;
+        actor.outsideBorder=template.outsideBorder;
+        actor.shotCooldown=template.shotCooldown;
+        actor.rotateShot=template.rotateShot;
+        actor.shotLayer=template.shotLayer;
         actor.topRepeat=template.topRepeat;
         actor.transparent=template.transparent;
         actor.centerAtOrigin=template.centerAtOrigin;
@@ -1265,6 +1419,9 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         actor.cameraConfig=template.cameraConfig;
         if (actor.cameraConfig.length>0) { this.activateCamera(actor,true); }
         this.add(actor);
+        if (this.navigation.containsKey(template)) {
+            this.navigator(actor).copySettings(this.navigation.get(template));
+        }
         this.selection.put(group,actor);
         Log.i(GDGlesScene.TAG,"Create "+animation+" "+x+","+y+" actors="+this.pieces.size());
     }
@@ -1349,6 +1506,15 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         }
     }
 
+    void prepareTemplates(final GL10 gl) throws Exception {
+        for (final GlesActor template:this.templates.values()) {
+            this.hasProjectileBodies|=template.bullet;
+            if (!template.eye && !template.asset.isEmpty() && (template.model || !this.meshes.containsKey(template.textureKey))) {
+                this.prepare(gl,template);
+            }
+        }
+    }
+
     void prepare(final GL10 gl,final GlesActor actor) throws Exception {
         if (!actor.model && actor.depth>1) {
             actor.textureKey=actor.asset+"#box:"+actor.topTexture+":"+actor.width+":"+actor.height+":"+actor.depth;
@@ -1362,6 +1528,26 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         if (actor.height<=0) { actor.height=mesh.imageHeight; }
     }
 
+    private final HashMap<GlesActor,HashMap<String,Double>> templateDefaults=new HashMap<>();
+    private final HashMap<Emitter,GlesActor> particleImages=new HashMap<>();
+
+    private void drawParticles(final GL10 gl) {
+        for (final Particle particle:this.particles) {
+            final double x=this.project(particle.x,particle.y,particle.z,true);
+            final double y=this.project(particle.x,particle.y,particle.z,false);
+            if (x<0 || y<0 || x>this.width || y>this.height) { continue; }
+            final Emitter emitter=particle.emitter;
+            final GlesActor image=this.particleImages.get(emitter);
+            final float progress=(float)(particle.age/particle.life);
+            for (int i=0;i<3;i++) {
+                image.tint[i]=emitter.startColor[i]+progress*(emitter.endColor[i]-emitter.startColor[i]);
+            }
+            image.opacity=1-progress;
+            image.move(x-image.width/2,y-image.height/2);
+            this.meshes.get(image.textureKey).draw(gl,image);
+        }
+    }
+
     private void drawControls(final GL10 gl) {
         for (final GlesMarker marker:this.markers.values()) {
             if (!marker.visible) { continue; }
@@ -1369,7 +1555,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
             image.move(marker.x,marker.y);
             this.meshes.get(image.textureKey).draw(gl,image);
         }
-        if (!this.overlays.enabled && this.buttons.isEmpty() && this.sticks.isEmpty() && this.labels.isEmpty() && this.prompts.isEmpty()) { return; }
+        if (!this.overlays.enabled && this.buttons.isEmpty() && this.sticks.isEmpty() && this.labels.isEmpty() && this.prompts.isEmpty() && this.particles.isEmpty() && this.dialogs.isEmpty()) { return; }
         gl.glDisable(GL10.GL_DEPTH_TEST);
         gl.glMatrixMode(GL10.GL_PROJECTION);
         gl.glPushMatrix();
@@ -1411,9 +1597,13 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
             }
             gl.glPopMatrix();
         }
+        this.drawParticles(gl);
         this.widgets.draw(gl);
         for (final GDGlesPrompt prompt:this.prompts.values()) { prompt.draw(gl); }
         this.tweens.draw(gl);
+        for (final GDGlesChoiceDialog dialog:this.dialogs) {
+            if (this.layerVisible(dialog.layer)) { dialog.draw(gl,this); }
+        }
         for (final GDGlesLabel label:this.labels.values()) {
             if (this.layerVisible(label.layer) && !this.floatingLabels.contains(label.name)) { label.draw(gl,this); }
         }
@@ -1441,7 +1631,6 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     static class GlesActor extends GDSceneBody {
         final String asset;
         String textureKey;
-        String layer="";
         String caption="";
         boolean borderOnly;
         boolean panelBackground;
@@ -1461,12 +1650,8 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         boolean casts;
         boolean eye;
         boolean fit;
-        double distance;
-        double[] cameraConfig=new double[0];
-        void force(final double angle,final double speed,final double seconds) {
-            this.move(this.x+speed*seconds*Math.cos(Math.toRadians(angle)),
-                    this.y+speed*seconds*Math.sin(Math.toRadians(angle)));
-        }
+
+
         double tileScale=1;
         float[] tint={1,1,1};
         double brightness;
@@ -1503,16 +1688,17 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
             return false;
         }
 
-        final ArrayList<GDSceneCar3D> carControllers=new ArrayList<>();
+
 
         void snap(final double width,final double height,final double dx,final double dy) {
             this.move(dx+width*Math.round((this.x-dx)/width),dy+height*Math.round((this.y-dy)/height));
         }
 
-        boolean finished(final String name) { return this.valueFinished(name); }
-        boolean hasTween(final String name) { return this.valueKey.equals(name) || this.key.equals(name); }
+        boolean finished(final String name) { return this.scaleFinished(name) || this.valueFinished(name); }
+        boolean hasTween(final String name) { return this.valueKey.equals(name) || this.scaleKey.equals(name) || this.key.equals(name); }
         void removeTween(final String name) {
             this.stopValue(name,false);
+            if (name.equals(this.scaleKey)) { this.scaleKey=""; }
             if (name.equals(this.key)) { this.key=""; }
         }
 
@@ -1527,8 +1713,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
 
         void tick(final GDGlesScene scene,final double seconds) {
             this.advanceTurn(scene.elapsed);
-            this.x+=this.persistentX*seconds;
-            this.y+=this.persistentY*seconds;
+
             if (this.key.isEmpty()) { return; }
             this.elapsed+=seconds;
             final double progress=this.duration<=0 ? 1 : Math.min(1,this.elapsed/this.duration);
@@ -1575,13 +1760,16 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     }
 
     private final HashMap<String,ArrayList<String>> groups=new HashMap<>();
+    final GDScenePlacements<GlesActor,GlesButton> placements=new GDScenePlacements<>(this,this.buttons,this.groups.keySet(),
+            button -> this.overlayProxy(button.name,button.x,button.y,button.width,button.height),
+            (button,visible) -> button.visible=visible);
     void addToGroup(final String name,final String member) {
         if (!this.groups.containsKey(name)) { this.groups.put(name,new ArrayList<>()); }
         this.groups.get(name).add(member);
     }
 
-    void add(final GlesActor piece) { this.pieces.add(piece); this.sets.clear(); }
-    GlesActor last() { return this.pieces.get(this.pieces.size()-1); }
+    @Override protected void add(final GlesActor piece) { super.add(piece); this.sets.clear(); }
+
     void fitModel(final GlesActor actor) { actor.fit=true; }
 
     void camera(final GlesActor view) {
@@ -1617,12 +1805,17 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
                     this.cameraZ=this.height/(2*Math.tan(Math.toRadians(this.fov/2)));
                 }
                 for (final String name:this.assets.list("gdscene3d")) {
-                    if (name.endsWith(".wav") || name.endsWith(".ogg")) {
+                    if (name.endsWith(".wav") || name.endsWith(".ogg") || name.endsWith(".mp3")) {
                         try (final AssetFileDescriptor fd=this.assets.openFd(GDGlesScene.ROOT+name)) {
                             this.audio.put(name,this.sounds.load(fd,1));
                         } catch (final IOException failure) {
                             Log.w(GDGlesScene.TAG,"Cannot preload "+name,failure);
                         }
+                    }
+                }
+                if (this.overlays.enabled) {
+                    for (final GlesActor template:this.templates.values()) {
+                        this.templateDefaults.put(template,new HashMap<>(template.variables));
                     }
                 }
                 this.start();
@@ -1672,13 +1865,23 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
                 }
                 if (piece.eye || piece.overlay || piece.asset.isEmpty()) { continue; }
                 this.prepare(gl,piece);
-            }
-            for (final GlesActor template:this.templates.values()) {
-                if (!template.eye && !template.asset.isEmpty() && (template.model || !this.meshes.containsKey(template.textureKey))) {
-                    this.prepare(gl,template);
+                for (final GDSceneTurret joint:piece.turrets) {
+                    for (final String file:new String[]{joint.top,joint.barrel}) {
+                        this.prepare(gl,new GlesActor("",file,new String[0],true,false,false,0,0,0,1,1,1,0,0));
+                    }
                 }
             }
+            this.prepareTemplates(gl);
+            this.particleImages.clear();
+            for (final Emitter emitter:this.emitters.values()) {
+                final GlesActor image=new GlesActor("",emitter.image,new String[0],false,false,false,
+                        0,0,0,emitter.size,emitter.size,0,0,0);
+                image.overlay=true;
+                this.prepare(gl,image);
+                this.particleImages.put(emitter,image);
+            }
             this.widgets.prepare(gl);
+            for (final GDGlesChoiceDialog dialog:this.dialogs) { dialog.prepare(gl,this); }
             for (final GDGlesPrompt prompt:this.prompts.values()) { prompt.prepare(gl); }
             this.resolveCaptions();
             for (final GlesButton button:this.buttons) {
@@ -1741,13 +1944,24 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         this.events.update();
         this.tweens.advance(dt*this.clockScale);
         this.widgets.update(dt*this.clockScale);
-        for (final GlesActor actor:this.pieces) { actor.advanceValue(dt*this.clockScale); }
+        for (final GlesActor actor:this.pieces) {
+            actor.advanceScale(dt*this.clockScale);
+            actor.advanceValue(dt*this.clockScale);
+        }
+        this.advanceParticles(dt*this.clockScale);
+        this.platformMotion.advance(dt*this.clockScale);
+        this.ballistics.update(dt*this.clockScale,this.terrainIndices.keySet());
         this.spheres.update(dt*this.clockScale);
+        this.bombs.advance(dt*this.clockScale);
+        this.forces(dt*this.clockScale);
         this.advanceRoutes(dt*this.clockScale);
         this.picked.clear();
         this.visited.clear();
         for (final GDGlesPrompt prompt:this.prompts.values()) { prompt.begin(); }
+        this.placements.begin();
         this.frame(dt*this.clockScale);
+        this.placements.release();
+        for (final GDGlesChoiceDialog dialog:this.dialogs) { dialog.choice=-1; }
         this.pendingStick=-1;
         this.justPressed=false;
         this.firstFrame=false;
@@ -1768,6 +1982,9 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         }
         this.triggers.keySet().retainAll(this.visited);
         this.platforms(dt*this.clockScale);
+        if (this.shots>0 && !this.fired.isEmpty()) {
+            Log.d(GDGlesScene.TAG,"Fire "+this.fired+" shots="+this.shots+" expired="+this.expired+" bursts="+this.bursts);
+        }
         if (this.restartTime>=0 && this.elapsed>=this.restartTime) {
             Log.i(GDGlesScene.TAG,"Restart "+this.title);
             this.pendingScene=-2;
@@ -1822,24 +2039,44 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         }
         if (this.cameraRoll!=0) { gl.glRotatef((float)this.cameraRoll,0,0,1); }
         if (this.elapsed<this.shakeUntil) {
+            final float zoom=(float)this.overlayZoom("");
+            gl.glScalef(zoom,zoom,1);
             gl.glTranslatef((float)(this.shakeX*Math.sin(97*this.elapsed)),(float)(this.shakeY*Math.sin(127*this.elapsed)),0);
             gl.glRotatef((float)(this.shakeAmplitude*Math.sin(this.elapsed*this.shakeFrequency*2*Math.PI)),0,0,1);
         }
         GLU.gluLookAt(gl,x,y,z,x+a*c,y+b*c,z-s,a*s,b*s,c);
         if (!this.faces.isEmpty()) { this.drawSky(gl); }
         for (final GDGlesTerrain terrain:this.surfaces) { terrain.draw(gl); }
+        if (!this.fields.empty()) {
+            gl.glDisable(GL10.GL_TEXTURE_2D);
+            gl.glDisableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
+            gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
+            gl.glEnableClientState(GL10.GL_COLOR_ARRAY);
+            this.fields.draw((points,colors,indices,count) -> {
+                gl.glVertexPointer(3,GL10.GL_FLOAT,0,points);
+                gl.glColorPointer(4,GL10.GL_FLOAT,0,colors);
+                gl.glDrawElements(GL10.GL_TRIANGLES,count,GL10.GL_UNSIGNED_SHORT,indices);
+            });
+            gl.glDisableClientState(GL10.GL_COLOR_ARRAY);
+            gl.glColor4f(1,1,1,1);
+        }
         for (final GlesActor actor:this.pieces) { actor.tick(this,dt); }
         for (int pass=0;pass<2;pass++) {
             gl.glDepthMask(pass==0);
             for (final GlesActor actor:this.pieces) {
                 if (actor.transparent!=(pass==1)) { continue; }
-                if (actor.overlay || (this.overlays.enabled && !actor.model && actor.depth==0)) { continue; }
+                if (actor.overlayFov>0 || actor.overlay || (this.overlays.enabled && !actor.model && actor.depth==0)) { continue; }
                 if (actor.model && !this.tracking.isEmpty() && this.occluded(actor)) { continue; }
                 if (!actor.transparent && actor.encloses(this.cameraX,this.cameraY,this.cameraZ)) { continue; }
                 if (!actor.eye && actor.hasFace && actor.visible && !actor.asset.isEmpty()) {
                     final double base=actor.angle;
                     if (actor.shakeUntil>this.elapsed) { actor.angle+=4*Math.sin(380*this.elapsed); }
-                    this.meshes.get(actor.textureKey).draw(gl,actor);
+                    final GDGlesMesh mesh=this.meshes.get(actor.textureKey);
+                    if (actor.turrets.isEmpty()) { mesh.draw(gl,actor); }
+                    else {
+                        final GDSceneTurret joint=actor.turrets.get(0);
+                        mesh.drawTurret(gl,actor,joint,this.meshes.get(joint.top),this.meshes.get(joint.barrel));
+                    }
                     actor.angle=base;
                 }
             }
@@ -1848,7 +2085,38 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         this.vegetation.draw(gl);
         for (final GDGlesWater surface:this.waves) { surface.draw(gl,this.elapsed); }
         if (this.fogDensity>0 || this.fogFar>this.fogNear) { gl.glDisable(GL10.GL_FOG); }
+        this.drawForeground(gl);
         this.drawControls(gl);
+    }
+
+    double screenAspect() { return (double)this.screenWidth/Math.max(1,this.screenHeight); }
+
+    private void drawForeground(final GL10 gl) {
+        boolean started=false;
+        for (final GlesActor actor:this.pieces) {
+            if (!actor.model || actor.overlayFov<=0 || !actor.visible || !this.layerVisible(actor.layer) || actor.eye || actor.asset.isEmpty()) { continue; }
+            if (!started) {
+                gl.glClear(GL10.GL_DEPTH_BUFFER_BIT);
+                gl.glMatrixMode(GL10.GL_PROJECTION);
+                gl.glPushMatrix();
+                gl.glMatrixMode(GL10.GL_MODELVIEW);
+                gl.glPushMatrix();
+                started=true;
+            }
+            gl.glMatrixMode(GL10.GL_PROJECTION);
+            gl.glLoadIdentity();
+            GLU.gluPerspective(gl,(float)actor.overlayFov,(float)this.screenAspect(),(float)this.near,(float)this.far);
+            gl.glMatrixMode(GL10.GL_MODELVIEW);
+            gl.glLoadIdentity();
+            gl.glTranslatef(-this.width/2f,this.height/2f,(float)-this.overlayDistance(actor));
+            this.meshes.get(actor.textureKey).draw(gl,actor);
+        }
+        if (started) {
+            gl.glPopMatrix();
+            gl.glMatrixMode(GL10.GL_PROJECTION);
+            gl.glPopMatrix();
+            gl.glMatrixMode(GL10.GL_MODELVIEW);
+        }
     }
 
     float brightness(final float x,final float y,final float z) {
@@ -1876,6 +2144,13 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         this.pointerY=y*this.height/this.screenHeight;
         if (this.widgets.touch(action,this.pointerX,this.pointerY)) { return; }
         this.releasedLeft=action==MotionEvent.ACTION_UP;
+        if (this.releasedLeft) {
+            for (final GDGlesChoiceDialog dialog:this.dialogs) {
+                if (!this.layerVisible(dialog.layer)) { continue; }
+                dialog.release(this.pointerX,this.pointerY);
+                if (dialog.choice>=0) { Log.i(GDGlesScene.TAG,"Dialog "+dialog.name+" choice="+dialog.choice); }
+            }
+        }
         final double[] ground=this.plane(x,y,0);
         this.cursorX=ground[0];
         this.cursorY=ground[1];
@@ -1896,6 +2171,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
             if (!button.checked.isEmpty()) {
                 this.tool(button.name,this.tool(button.name).equals(button.animation) ? "None" : button.animation);
             }
+            this.placements.choose(button);
             this.clicked(button);
             Log.i(GDGlesScene.TAG,"Button "+button.name+" "+button.animation+" outlined="+button.outlined);
         }

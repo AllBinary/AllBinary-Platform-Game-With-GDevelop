@@ -26,6 +26,7 @@ final class GDGlesLighting extends GDSceneLights {
             +"tint=color*vec4(multiplier,1.0); uv=texcoord; }\n";
 
     private final float[] projection=new float[16];
+    private final float[] overlayProjection=new float[16];
     private final float[] view=new float[16];
     private final float[] combined=new float[16];
     private final float[] model=new float[16];
@@ -70,6 +71,7 @@ final class GDGlesLighting extends GDSceneLights {
             if (actor.visible && actor.casts && !actor.model) { occluders.add(actor); }
             if (!actor.asset.isEmpty()) { scene.prepare(gl,actor); }
         }
+        scene.prepareTemplates(gl);
         for (final GDGlesTerrain terrain:scene.surfaces) { terrain.uploadLit(scene.assets); }
         scene.vegetation.uploadLit();
         this.sky.clear();
@@ -153,6 +155,9 @@ final class GDGlesLighting extends GDSceneLights {
     void draw(final GDGlesScene scene,final float x,final float y,final float z,final float a,
             final float b,final float c,final float s) {
         GLES30.glUseProgram(this.program);
+        GLES30.glUniform1i(this.uniform("lights"),this.count);
+        final float ambient=(float)scene.ambient;
+        GLES30.glUniform3f(this.uniform("ambient"),ambient,ambient,ambient);
         GLES30.glUniform4fv(this.uniform("light"),this.count,this.positions,0);
         GLES30.glUniform4fv(this.uniform("power"),this.count,this.colors,0);
         GLES30.glUniform4fv(this.uniform("cone"),this.count,this.cones,0);
@@ -186,15 +191,37 @@ final class GDGlesLighting extends GDSceneLights {
             for (final GDGlesTerrain terrain:scene.surfaces) { terrain.drawLit(this.uniform("textured")); }
             scene.vegetation.drawLit(this.uniform("textured"));
         }
-        for (int pass=0;pass<2;pass++) {
+        boolean foreground=false;
+        for (int pass=0;pass<3;pass++) {
+            if (pass==2) {
+                GLES30.glDisable(GLES30.GL_BLEND);
+                GLES30.glDepthMask(true);
+            }
             if (pass==1) {
                 GLES30.glEnable(GLES30.GL_BLEND);
                 GLES30.glBlendFunc(GLES30.GL_SRC_ALPHA,GLES30.GL_ONE_MINUS_SRC_ALPHA);
                 GLES30.glDepthMask(false);
             }
             for (final GlesActor actor:scene.pieces) {
-                if (actor.transparent!=(pass==1) || !actor.hasFace || !actor.visible || !scene.layerVisible(actor.layer) || actor.eye || actor.asset.isEmpty()) { continue; }
-                if (!actor.transparent && actor.encloses(x,-y,z)) { continue; }
+                if (!actor.hasFace || !actor.visible || !scene.layerVisible(actor.layer) || actor.eye || actor.asset.isEmpty()) { continue; }
+                if (pass==2) {
+                    if (!actor.model || actor.overlayFov<=0) { continue; }
+                    if (!foreground) {
+                        foreground=true;
+                        GLES30.glClear(GLES30.GL_DEPTH_BUFFER_BIT);
+                        GLES30.glUniform1i(this.uniform("lights"),0);
+                        GLES30.glUniform1f(this.uniform("density"),0);
+                        GLES30.glUniform2f(this.uniform("fogDistances"),0,0);
+                    }
+                    final float intensity=(float)actor.overlayAmbient;
+                    GLES30.glUniform3f(this.uniform("ambient"),intensity,intensity,intensity);
+                    Matrix.perspectiveM(this.overlayProjection,0,(float)actor.overlayFov,(float)scene.screenAspect(),(float)scene.near,(float)scene.far);
+                    Matrix.translateM(this.overlayProjection,0,-scene.width/2f,scene.height/2f,(float)-scene.overlayDistance(actor));
+                    GLES30.glUniformMatrix4fv(this.uniform("projectionView"),1,false,this.overlayProjection,0);
+                } else {
+                    if (actor.overlayFov>0 || actor.transparent!=(pass==1)) { continue; }
+                    if (!actor.transparent && actor.encloses(x,-y,z)) { continue; }
+                }
                 final GDGlesMesh mesh=scene.meshes.get(actor.textureKey);
                 Matrix.setIdentityM(this.model,0);
                 Matrix.translateM(this.model,0,(float)actor.x,(float)-actor.y,(float)actor.z);
