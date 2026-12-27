@@ -64,6 +64,12 @@ Created By: Travis Berthelot
                                 public void processEvent(final AllBinaryLayerManager allbinaryLayerManager, final GameKeyEvent gameKeyEvent) throws Exception
                                 {
                                     this.releasedGameInputProcessor.processEvent(allbinaryLayerManager, gameKeyEvent);
+                                    <!-- Test scalar guards before any child events or actions on each held frame. -->
+                                    <xsl:for-each select="../conditions[not(disabled='true') and (type/value='VarScene' or type/value='SceneVariableAsBoolean' or type/value='CompareTimer')]">
+                                    if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process()) {
+                                        return;
+                                    }
+                                    </xsl:for-each>
                                 
                             <xsl:for-each select="../events" >
                                 <xsl:if test="type = 'BuiltinCommonInstructions::Standard'" >
@@ -76,15 +82,6 @@ Created By: Travis Berthelot
                                 </xsl:if>
                             </xsl:for-each>
 
-                            <xsl:for-each select="conditions" >
-                                <xsl:variable name="typeValue" select="type/value" />
-                                <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
-                                <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
-                                    //Condition nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="$typeValue" /> parameters=<xsl:for-each select="parameters" >
-                                    <xsl:value-of select="text()" />,</xsl:for-each>
-                                    //Condition - //<xsl:value-of select="type/value" /> - call
-                                    this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process();
-                            </xsl:for-each>
 
                             <xsl:for-each select=".." >
                                 <xsl:call-template name="actionsProcessing" >

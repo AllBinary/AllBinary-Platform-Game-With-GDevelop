@@ -1,5 +1,8 @@
 package playn.core;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import react.Slot;
 import javax.microedition.lcdui.Image;
 import javax.microedition.lcdui.Graphics;
 import org.microemu.device.playn.PlaynCanvasDisplayGraphics;
@@ -41,7 +44,9 @@ public class GDGame
 
     private final int DEVICE_ID = 0;
     private boolean physicalSpaceDown;
+    private boolean physicalControlDown;
     private final boolean[] physicalDigitsDown = new boolean[10];
+    private final boolean[] physicalLettersDown = new boolean[26];
     private final BrowserPointer pointer = new BrowserPointer();
 
     private static final class BrowserPointer extends GDPointer {
@@ -57,6 +62,29 @@ public class GDGame
     private final PlayNToAllBinaryKeyInputUtil playNToAllBinaryKeyInputUtil = PlayNToAllBinaryKeyInputUtil.getInstance();
     private final RawKeyEventHandler rawKeyEventHandler = RawKeyEventHandler.getInstance();
     private final AllMotionRecognizer motionRecognizer = new AllMotionRecognizer();
+    private final HashMap<Integer, AllMotionRecognizer> contacts = new HashMap<>();
+    private final ArrayList<AllMotionRecognizer> spareContacts = new ArrayList<>();
+
+    private void touch(final CoreTouch.Event event) throws Exception {
+        final int x = (int) event.x();
+        final int y = (int) event.y();
+        if (event.kind.isStart) {
+            if (this.contacts.containsKey(event.id)) { return; }
+            final AllMotionRecognizer recognizer = this.spareContacts.isEmpty()
+                    ? new AllMotionRecognizer() : this.spareContacts.remove(this.spareContacts.size() - 1);
+            this.contacts.put(event.id, recognizer);
+            this.pointer.pressed(Mouse.ButtonEvent.Id.LEFT);
+            recognizer.processStartMotionEvent(x, y, this.DEVICE_ID, 0);
+        } else if (this.contacts.containsKey(event.id)) {
+            if (event.kind.isEnd) {
+                final AllMotionRecognizer recognizer = this.contacts.remove(event.id);
+                recognizer.processEndMotionEvent(x, y, this.DEVICE_ID, 0);
+                this.spareContacts.add(recognizer);
+            } else {
+                this.contacts.get(event.id).processDraggedMotionEvent(x, y, this.DEVICE_ID, 0);
+            }
+        }
+    }
     
     public GDGame()
     {
@@ -106,6 +134,19 @@ public class GDGame
         motionGesturesHandler.addListenerInterface(new GDGameMotionGestureListener());
         
         PlayN2InputConnector.getInstance().init(this);
+        // ScenePointer forwards just the first contact. Preserve each native touch independently.
+        PlayN.getInstance().input().touchEvents.connect(new Slot<CoreTouch.Event[]>() {
+            @Override
+            public void onEmit(final CoreTouch.Event[] events) {
+                for (final CoreTouch.Event event : events) {
+                    try {
+                        GDGame.this.touch(event);
+                    } catch (final Exception error) {
+                        GDGame.this.logUtil.put(GDGame.this.commonStrings.EXCEPTION, GDGame.this, "touch", error);
+                    }
+                }
+            }
+        });
         
         new DefaultGameInitializationListener();
 
@@ -207,6 +248,7 @@ public class GDGame
     public void onKeyDown(final CoreKeyboard.KeyEvent event)
     {
         if (event.key == Key.SPACE && this.physicalSpaceDown) { return; }
+        if (event.key == Key.CONTROL && this.physicalControlDown) { return; }
         //logUtil.put(CommonLabels.getInstance().START_LABEL + event.key(), this, "onKeyDown");
     
         try {
@@ -216,6 +258,16 @@ public class GDGame
         }
         
         final Key key = event.key;
+        final int letter = key.ordinal() - Key.A.ordinal();
+        if (letter >= 0 && letter < this.physicalLettersDown.length
+                && (this.physicalLettersDown[letter] || GDGameInputProcessor.enqueueBoundLetter('A' + letter, true))) {
+            this.physicalLettersDown[letter] = true;
+            return;
+        }
+        if (key == Key.CONTROL && GDGameInputProcessor.enqueueControl(true)) {
+            this.physicalControlDown = true;
+            return;
+        }
         if (key == Key.SPACE && GDGameInputProcessor.enqueueSpace(true)) {
             this.physicalSpaceDown = true;
             return;
@@ -236,6 +288,11 @@ public class GDGame
     @Override
     public void onKeyUp(final CoreKeyboard.KeyEvent event)
     {
+        if (event.key == Key.CONTROL && this.physicalControlDown) {
+            this.physicalControlDown = false;
+            GDGameInputProcessor.enqueueControl(false);
+            return;
+        }
         if (event.key == Key.SPACE && this.physicalSpaceDown) {
             this.physicalSpaceDown = false;
             GDGameInputProcessor.enqueueSpace(false);
@@ -244,7 +301,12 @@ public class GDGame
         //logUtil.put(CommonLabels.getInstance().START_LABEL + event.key(), this, "onKeyUp");
         
         final Key key = event.key;
-
+        final int letter = key.ordinal() - Key.A.ordinal();
+        if (letter >= 0 && letter < this.physicalLettersDown.length && this.physicalLettersDown[letter]) {
+            this.physicalLettersDown[letter] = false;
+            GDGameInputProcessor.enqueueBoundLetter('A' + letter, false);
+            return;
+        }
         final int abKey = this.playNToAllBinaryKeyInputUtil.PLAYN_KEY_ORDINAL_TO_CANVAS_KEY[key.ordinal()];
         if (abKey >= '0' && abKey <= '9' && this.physicalDigitsDown[abKey - '0']) {
             this.physicalDigitsDown[abKey - '0'] = false;
@@ -259,6 +321,7 @@ public class GDGame
     @Override
     public void onPointerStart(final Pointer.Event mouseEvent)
     {
+        if (mouseEvent.isTouch) { return; }
         try
         {
             //logUtil.put(CommonStrings.getInstance().START, this, "onPointerStart");
@@ -274,6 +337,7 @@ public class GDGame
 
     public void onPointerEnd(final Pointer.Event mouseEvent)
     {
+        if (mouseEvent.isTouch) { return; }
         try
         {
             //logUtil.put(CommonStrings.getInstance().START, this, "onPointerEnd");
@@ -290,6 +354,7 @@ public class GDGame
     @Override
     public void onPointerDrag(final Pointer.Event mouseEvent)
     {
+        if (mouseEvent.isTouch) { return; }
         try
         {
             //logUtil.put(CommonStrings.getInstance().START, this, "onPointerDrag");

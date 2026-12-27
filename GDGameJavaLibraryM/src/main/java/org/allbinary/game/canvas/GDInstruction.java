@@ -2038,6 +2038,9 @@ public final class GDInstruction extends GDInstructionOperands {
                 if (first == second || second.isDestroyed()) { continue; }
                 if (GDInstruction.intersects(first, second)) {
                     if (this.inverted) { return false; }
+                    if (this.collisionActionOffset >= 0) {
+                        this.saveActionPair(first, second);
+                    }
                     this.pick(picked, first);
                     if (this.collisionSlot >= 0 && this.collisionSlot < picked.length) { picked[this.collisionSlot] = second; }
                     return true;

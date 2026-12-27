@@ -25,7 +25,7 @@ Created By: Travis Berthelot
         <xsl:for-each select="children" >
             <xsl:if test="type = 'structure'" >
             //structure
-            public class GDStructure<xsl:value-of select="name" /> extends GDStructure {
+            public class GDStructure<xsl:value-of select="name" /> extends GDStructure<xsl:call-template name="structureNamedAccess"/>
 
             <xsl:call-template name="variablesStructuresChildren" >
                 <xsl:with-param name="totalRecursions" >
@@ -85,6 +85,44 @@ Created By: Travis Berthelot
 
     </xsl:template>
 
+    <!-- GWT cannot enumerate the public members of a generated structure. -->
+    <xsl:template name="structureNamedAccess">
+        <xsl:choose>
+            <xsl:when test="/game/properties/variablesByName = 'true'">
+            implements GDVariableNames {
+                <xsl:variable name="members" select="children[string-length(name) and not(contains(name,' '))]"/>
+                @Override
+                public Object getVariableByName(final String name) {
+                    <xsl:for-each select="$members[type='structure' or type='array' or type='number' or type='string' or type='boolean']">
+                    if (name.equals("<xsl:value-of select="name"/>")) { return this.<xsl:call-template name="structureMemberField"/>; }
+                    </xsl:for-each>
+                    return GDVariableNameUtil.getInstance().NOT_FOUND;
+                }
+
+                @Override
+                public boolean setVariableByName(final String name, final Object value) {
+                    <xsl:for-each select="$members[type='number' or type='string' or type='boolean']">
+                    <xsl:variable name="field"><xsl:call-template name="structureMemberField"/></xsl:variable>
+                    if (name.equals("<xsl:value-of select="name"/>")) {
+                        this.<xsl:value-of select="$field"/> = GDVariableNameUtil.getInstance().convert(this.<xsl:value-of select="$field"/>, value);
+                        return true;
+                    }
+                    </xsl:for-each>
+                    return false;
+                }
+            </xsl:when>
+            <xsl:otherwise><xsl:text> {</xsl:text></xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <xsl:template name="structureMemberField">
+        <xsl:choose>
+            <xsl:when test="type='structure' and number(name)=name">n</xsl:when>
+            <xsl:when test="type!='structure' and type!='array' and contains('0123456789',substring(name,1,1))">_</xsl:when>
+        </xsl:choose>
+        <xsl:value-of select="name"/>
+    </xsl:template>
+
     <xsl:template name="variablesStructuresChildrenNames" >
         <xsl:param name="totalRecursions" />
         
@@ -105,7 +143,7 @@ Created By: Travis Berthelot
             <xsl:if test="type = 'structure'" >
             //variablesStructures - //variable - //<xsl:value-of select="type" /> - name=<xsl:value-of select="name" /> - value=<xsl:value-of select="value" />
             <xsl:if test="name" >
-    public class GDStructure<xsl:value-of select="name" /> extends GDStructure {
+    public class GDStructure<xsl:value-of select="name" /> extends GDStructure<xsl:call-template name="structureNamedAccess"/>
 
         public GDStructure<xsl:value-of select="name" />() {
             <xsl:if test="not(children[name='Size'])">

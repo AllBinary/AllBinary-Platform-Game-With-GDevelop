@@ -1428,8 +1428,15 @@ public final class GDInstructionState {
 
     private int lastPressedCode;
     private boolean keySeen;
+    private int polledLetters;
+
+    int polledLetterMask() {
+        return this.polledLetters;
+    }
 
     String lastPressedKey() {
+        // A remapping screen needs the next letter even if no action is bound to it yet.
+        this.polledLetters = (1 << 26) - 1;
         if (!this.keySeen) { return ""; }
         // Game actions use control codes that SWT would otherwise display as control characters.
         if (this.lastPressedCode == Canvas.UP) { return "Up"; }
@@ -1498,16 +1505,26 @@ public final class GDInstructionState {
 
     // Extensions may poll Space without generating a separate KeyPressed node.
     private boolean pollsSpace;
+    private boolean pollsControl;
 
     boolean pollsPhysicalKey(final int code) {
-        return code == 32 && this.pollsSpace;
+        return (code == 32 && this.pollsSpace) || (code == 17 && this.pollsControl);
     }
 
     private boolean hasKey(final HashSet<Integer> keys, final String name) {
+        if (name.length() == 1) {
+            final char letter = Character.toUpperCase(name.charAt(0));
+            if (letter >= 'A' && letter <= 'Z') {
+                this.polledLetters |= 1 << (letter - 'A');
+            }
+        }
         if ("Add".equalsIgnoreCase(name)) { return keys.contains(107) || keys.contains(43); }
         if ("Subtract".equalsIgnoreCase(name)) { return keys.contains(109) || keys.contains(45); }
         if ("LShift".equalsIgnoreCase(name) || "RShift".equalsIgnoreCase(name)) { return keys.contains(16); }
-        if ("LControl".equalsIgnoreCase(name)) { return keys.contains(17); }
+        if ("LControl".equalsIgnoreCase(name)) {
+            this.pollsControl = true;
+            return keys.contains(17);
+        }
         if ("Back".equalsIgnoreCase(name) || "Backspace".equalsIgnoreCase(name)) { return keys.contains(8); }
         if (name.length()==4 && name.startsWith("Num") && Character.isDigit(name.charAt(3))) {
             return keys.contains((int)name.charAt(3));

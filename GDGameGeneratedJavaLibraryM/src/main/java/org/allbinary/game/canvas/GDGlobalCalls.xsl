@@ -789,7 +789,7 @@
                     @Override
                     public Object getVariableByName(final String name) {
                         <!-- Return the original scene or game array so indexed reads use the same values as generated actions. -->
-                        <xsl:for-each select="variables[type='array' and (../self::layouts or ../self::game) and not(contains(name, ' '))]">
+                        <xsl:for-each select="variables[(type='array' or type='structure') and (../self::layouts or ../self::game) and not(contains(name, ' '))]">
                         if (name.equals("<xsl:value-of select="name"/>")) { return this.<xsl:value-of select="name"/>; }
                         </xsl:for-each>
                         <xsl:for-each select="$scalars">

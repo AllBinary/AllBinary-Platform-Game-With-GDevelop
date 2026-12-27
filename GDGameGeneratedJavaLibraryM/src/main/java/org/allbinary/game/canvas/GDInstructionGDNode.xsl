@@ -328,6 +328,10 @@
                     <xsl:if test="type/value='CollisionNP'">
                         <xsl:variable name="secondName" select="parameters[2]"/>
                         <xsl:variable name="secondObject" select="($scopeLayout/objects[name=$secondName] | $scopeLayout/objectsGroups[name=$secondName] | /game/objects[name=$secondName] | /game/objectsGroups[name=$secondName])[1]"/>
+                        <!-- A positive collision can feed actions even when the condition runs without a picked array. -->
+                        <xsl:if test="$secondObject and not(type/inverted='true') and ../actions[parameters=$secondName and not(disabled='true')]">
+                            .withCollisionActionContext(this.gameGlobals.tempGameLayerArray,<xsl:value-of select="count(//objectsGroups)+count(//objects)"/>)
+                        </xsl:if>
                         <xsl:if test="$secondObject">.withCollisionSlot(<xsl:value-of select="count($secondObject/preceding::objects) + count($secondObject/preceding::objectsGroups)"/>)</xsl:if>
                     </xsl:if>
                     <xsl:if test="(type/value='PosX' or type/value='PosY' or type/value='SetXY') and contains(parameters[3], '.Point')">

@@ -125,9 +125,6 @@ class GDInstructionOperands {
         }
         this.variables.collect(this.scene, name, list);
         if (list.isEmpty()) { this.variables.collect(this.game, name, list); }
-        if (list.isEmpty() && this.state.layerListMap.containsKey(name)) {
-            this.variables.collectList(this.state.layerListMap.get(name), list);
-        }
     }
 
     Object owner(final String path) throws Exception {

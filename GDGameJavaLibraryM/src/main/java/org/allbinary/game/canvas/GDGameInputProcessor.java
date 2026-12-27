@@ -42,6 +42,14 @@ public class GDGameInputProcessor {
     private static final WeakHashMap<GDSceneGlobals, ConcurrentLinkedQueue<Integer>> LETTER_SCENES = new WeakHashMap<>();
     private static final ConcurrentLinkedQueue<Integer> NO_LETTERS = new ConcurrentLinkedQueue<>();
     private static volatile ConcurrentLinkedQueue<Integer> activeLetters = GDGameInputProcessor.NO_LETTERS;
+    private static volatile int boundLetters;
+
+    public static boolean enqueueBoundLetter(final int letter, final boolean down) {
+        if (letter < 'A' || letter > 'Z' || (GDGameInputProcessor.boundLetters & (1 << (letter - 'A'))) == 0) {
+            return false;
+        }
+        return GDGameInputProcessor.enqueueLetter(letter, down);
+    }
 
     static void registerLetterInput(final GDSceneGlobals scene) {
         synchronized (GDGameInputProcessor.LETTER_SCENES) {
@@ -63,7 +71,11 @@ public class GDGameInputProcessor {
 
     private void processLetters(final GDSceneGlobals globals, final AllBinaryLayerManager manager) throws Exception {
         final ConcurrentLinkedQueue<Integer> events;
+        final int polled = globals.instructions.polledLetterMask();
         synchronized (GDGameInputProcessor.LETTER_SCENES) {
+            if (polled != 0 && !GDGameInputProcessor.LETTER_SCENES.containsKey(globals)) {
+                GDGameInputProcessor.registerLetterInput(globals);
+            }
             if (!GDGameInputProcessor.LETTER_SCENES.containsKey(globals)) {
                 for (int key = 'a'; key <= 'z' && key < globals.inputProcessorArray.length; key++) {
                     if (globals.inputProcessorArray[key] instanceof GDRGameInputProcessor) {
@@ -81,7 +93,10 @@ public class GDGameInputProcessor {
             this.currentLetters = events;
         }
         GDGameInputProcessor.activeLetters = events;
-        if (events == GDGameInputProcessor.NO_LETTERS) { return; }
+        if (events == GDGameInputProcessor.NO_LETTERS) {
+            GDGameInputProcessor.boundLetters = 0;
+            return;
+        }
         // The polling conditions read GDInstructionState on this thread. Defer
         // the next edge so even a quick tap gets a full pressed frame.
         final Integer edge = events.poll();
@@ -91,12 +106,14 @@ public class GDGameInputProcessor {
             this.heldLetters[letter - 'A'] = edge > 0;
         }
         // Generated KeyPressed and KeyReleased nodes use lowercase character codes.
+        int bindings = polled;
         for (int i = 0; i < this.heldLetters.length; i++) {
-            final boolean released = edge != null && edge == -('A' + i);
-            if (!this.heldLetters[i] && !released) { continue; }
             final int code = 'a' + i;
             if (code >= globals.inputProcessorArray.length
                     || !(globals.inputProcessorArray[code] instanceof GDRGameInputProcessor)) { continue; }
+            bindings |= 1 << i;
+            final boolean released = edge != null && edge == -('A' + i);
+            if (!this.heldLetters[i] && !released) { continue; }
             final GameKeyEvent key = GameKeyEvent.createEvent(this, 0, code);
             if (released) {
                 globals.inputProcessorArray[code].processReleasedEvent(manager, key);
@@ -104,6 +121,7 @@ public class GDGameInputProcessor {
                 globals.inputProcessorArray[code].processEvent(manager, key);
             }
         }
+        GDGameInputProcessor.boundLetters = bindings;
     }
 
     // Deliver physical keys to the active scene, one edge per game tick.
@@ -150,6 +168,7 @@ public class GDGameInputProcessor {
     }
 
     private static final PhysicalKey SPACE = new PhysicalKey(32);
+    private static final PhysicalKey CONTROL = new PhysicalKey(17);
     private static final PhysicalKey RETURN = new PhysicalKey(Canvas.KEY_NUM0);
     private static final PhysicalKey[] DIGITS = GDGameInputProcessor.createDigitKeys();
     private final GameKeyEvent[] digitEvents = this.createDigitEvents();
@@ -175,6 +194,11 @@ public class GDGameInputProcessor {
         return GDGameInputProcessor.DIGITS[digit].enqueue(down);
     }
     private final GameKeyEvent physicalSpace = GameKeyEvent.createEvent(this, 0, GDGameInputProcessor.SPACE.code);
+    private final GameKeyEvent physicalControl = GameKeyEvent.createEvent(this, 0, GDGameInputProcessor.CONTROL.code);
+
+    public static boolean enqueueControl(final boolean down) {
+        return GDGameInputProcessor.CONTROL.enqueue(down);
+    }
 
     public static boolean enqueueSpace(final boolean down) {
         return GDGameInputProcessor.SPACE.enqueue(down);
@@ -219,6 +243,7 @@ public class GDGameInputProcessor {
         
         this.processLetters(globals, allbinaryLayerManager);
         GDGameInputProcessor.SPACE.process(globals, allbinaryLayerManager, this.physicalSpace);
+        GDGameInputProcessor.CONTROL.process(globals, allbinaryLayerManager, this.physicalControl);
         for (int digit = 0; digit < GDGameInputProcessor.DIGITS.length; digit++) {
             GDGameInputProcessor.DIGITS[digit].process(globals, allbinaryLayerManager, this.digitEvents[digit]);
         }

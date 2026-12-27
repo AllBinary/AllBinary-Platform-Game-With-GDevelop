@@ -42,6 +42,10 @@ final class GDInstructionVariables {
     }
 
     Object get(final Object owner, final String path) throws Exception {
+        // A missing intermediate key cannot supply a child field (for example a new inventory item).
+        if (owner == null || owner == this.removed) {
+            return this.removed;
+        }
         final int dot = path.indexOf('.');
         if (dot > 0) {
             return this.get(this.get(owner, path.substring(0, dot)), path.substring(dot + 1));
@@ -259,6 +263,12 @@ final class GDInstructionVariables {
             this.collectList((BasicArrayList) this.get(owner, list), layers);
         } else if (this.has(owner, list + "OfList")) {
             this.collectList((BasicArrayList) this.get(owner, list + "OfList"), layers);
+        } else if (owner instanceof GDSceneGlobals) {
+            // GWT cannot enumerate fields. Use the same registered lists for picks and expressions.
+            final GDInstructionState state = ((GDSceneGlobals) owner).instructions;
+            if (state.layerListMap.containsKey(object)) {
+                this.collectList(state.layerListMap.get(object), layers);
+            }
         }
     }
 
