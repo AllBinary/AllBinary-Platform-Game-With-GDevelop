@@ -2,6 +2,7 @@ package playn.core;
 
 import javax.microedition.lcdui.Image;
 import javax.microedition.lcdui.Graphics;
+import org.microemu.device.playn.PlaynCanvasDisplayGraphics;
 import org.allbinary.game.layer.GDCameraProjection;
 import org.allbinary.game.layer.GDRichText;
 import org.allbinary.game.layer.GDWorldImage;
@@ -40,6 +41,7 @@ public class GDGame
 
     private final int DEVICE_ID = 0;
     private boolean physicalSpaceDown;
+    private final boolean[] physicalDigitsDown = new boolean[10];
     private final BrowserPointer pointer = new BrowserPointer();
 
     private static final class BrowserPointer extends GDPointer {
@@ -62,6 +64,19 @@ public class GDGame
         GDPointer.install(this.pointer);
         GDRichText.install(new GDPlayNRichText());
         GDCameraProjection.install(new GDCameraProjection() {
+            @Override
+            public boolean readFrame(final Graphics graphics, final int[] pixels, final int width, final int height) {
+                if (!(graphics instanceof PlaynCanvasDisplayGraphics)) {
+                    return false;
+                }
+                final CoreImage image = ((PlaynCanvasDisplayGraphics) graphics).getCanvas().image;
+                if (width > image.pixelWidth() || height > image.pixelHeight()) {
+                    return false;
+                }
+                image.getRgb(0, 0, width, height, pixels, 0, width);
+                return true;
+            }
+
             @Override
             public float beginOpacity(final Graphics graphics, final float fraction) {
                 return graphics.beginOpacity(fraction);
@@ -206,6 +221,13 @@ public class GDGame
             return;
         }
         final int abKey = this.playNToAllBinaryKeyInputUtil.PLAYN_KEY_ORDINAL_TO_CANVAS_KEY[key.ordinal()];
+        if (abKey >= '0' && abKey <= '9') {
+            final int digit = abKey - '0';
+            if (this.physicalDigitsDown[digit] || GDGameInputProcessor.enqueueDigit(digit, true)) {
+                this.physicalDigitsDown[digit] = true;
+                return;
+            }
+        }
         if(abKey != -1) {
             this.getCurrentDisplayable().keyPressed(abKey);
         }
@@ -224,6 +246,11 @@ public class GDGame
         final Key key = event.key;
 
         final int abKey = this.playNToAllBinaryKeyInputUtil.PLAYN_KEY_ORDINAL_TO_CANVAS_KEY[key.ordinal()];
+        if (abKey >= '0' && abKey <= '9' && this.physicalDigitsDown[abKey - '0']) {
+            this.physicalDigitsDown[abKey - '0'] = false;
+            GDGameInputProcessor.enqueueDigit(abKey - '0', false);
+            return;
+        }
         if(abKey != -1) {
             this.getCurrentDisplayable().keyReleased(abKey);
         }

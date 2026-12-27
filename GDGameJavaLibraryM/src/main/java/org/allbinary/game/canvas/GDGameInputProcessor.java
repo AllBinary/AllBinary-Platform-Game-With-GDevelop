@@ -151,8 +151,30 @@ public class GDGameInputProcessor {
 
     private static final PhysicalKey SPACE = new PhysicalKey(32);
     private static final PhysicalKey RETURN = new PhysicalKey(Canvas.KEY_NUM0);
+    private static final PhysicalKey[] DIGITS = GDGameInputProcessor.createDigitKeys();
+    private final GameKeyEvent[] digitEvents = this.createDigitEvents();
+
+    private static PhysicalKey[] createDigitKeys() {
+        final PhysicalKey[] keys = new PhysicalKey[10];
+        keys[0] = GDGameInputProcessor.RETURN;
+        for (int digit = 1; digit < keys.length; digit++) {
+            keys[digit] = new PhysicalKey(Canvas.KEY_NUM0 + digit);
+        }
+        return keys;
+    }
+
+    private GameKeyEvent[] createDigitEvents() {
+        final GameKeyEvent[] events = new GameKeyEvent[GDGameInputProcessor.DIGITS.length];
+        for (int digit = 0; digit < events.length; digit++) {
+            events[digit] = GameKeyEvent.createEvent(this, 0, GDGameInputProcessor.DIGITS[digit].code);
+        }
+        return events;
+    }
+
+    public static boolean enqueueDigit(final int digit, final boolean down) {
+        return GDGameInputProcessor.DIGITS[digit].enqueue(down);
+    }
     private final GameKeyEvent physicalSpace = GameKeyEvent.createEvent(this, 0, GDGameInputProcessor.SPACE.code);
-    private final GameKeyEvent physicalReturn = GameKeyEvent.createEvent(this, 0, GDGameInputProcessor.RETURN.code);
 
     public static boolean enqueueSpace(final boolean down) {
         return GDGameInputProcessor.SPACE.enqueue(down);
@@ -197,7 +219,9 @@ public class GDGameInputProcessor {
         
         this.processLetters(globals, allbinaryLayerManager);
         GDGameInputProcessor.SPACE.process(globals, allbinaryLayerManager, this.physicalSpace);
-        GDGameInputProcessor.RETURN.process(globals, allbinaryLayerManager, this.physicalReturn);
+        for (int digit = 0; digit < GDGameInputProcessor.DIGITS.length; digit++) {
+            GDGameInputProcessor.DIGITS[digit].process(globals, allbinaryLayerManager, this.digitEvents[digit]);
+        }
 
         GameKeyEvent gameKeyEvent;
         
