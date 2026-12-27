@@ -150,7 +150,7 @@ Created By: Travis Berthelot
 <!--                    //ends-with=<xsl:value-of select="$ends-with" />-->
                     <xsl:variable name="image" ><xsl:if test="contains($ends-with, 'found')" ><xsl:call-template name="string-replace-all" ><xsl:with-param name="text" ><xsl:value-of select="$image2" /></xsl:with-param><xsl:with-param name="find" >_0</xsl:with-param><xsl:with-param name="replacementText" >_1</xsl:with-param></xsl:call-template></xsl:if><xsl:if test="not(contains($ends-with, 'found'))" ><xsl:value-of select="$image2" /></xsl:if></xsl:variable>
                     <xsl:if test="string-length($image) > 0" >
-                    this.gdResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="$image" /></xsl:with-param></xsl:call-template>,
+                    this.gdResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate($image, ' -.', '___')" /></xsl:with-param></xsl:call-template>,
                     </xsl:if>
                     <xsl:if test="string-length($image) = 0" >
                     //Named animation without Sprites/Images.
@@ -171,7 +171,7 @@ Created By: Travis Berthelot
 <!--                    //ends-with=<xsl:value-of select="$ends-with" />-->
                     <xsl:variable name="image" ><xsl:if test="contains($ends-with, 'found')" ><xsl:call-template name="string-replace-all" ><xsl:with-param name="text" ><xsl:value-of select="$image2" /></xsl:with-param><xsl:with-param name="find" >_0</xsl:with-param><xsl:with-param name="replacementText" >_1</xsl:with-param></xsl:call-template></xsl:if><xsl:if test="not(contains($ends-with, 'found'))" ><xsl:value-of select="$image2" /></xsl:if></xsl:variable>
                     <xsl:if test="string-length($image) > 0" >
-                    this.gdResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="$image" /></xsl:with-param></xsl:call-template>,
+                    this.gdResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate($image, ' -.', '___')" /></xsl:with-param></xsl:call-template>,
                     </xsl:if>
                     </xsl:for-each>
                 
@@ -182,7 +182,7 @@ Created By: Travis Berthelot
 <!--                    //ends-with=<xsl:value-of select="$ends-with" />-->
                     <xsl:variable name="image" ><xsl:if test="contains($ends-with, 'found')" ><xsl:call-template name="string-replace-all" ><xsl:with-param name="text" ><xsl:value-of select="$image2" /></xsl:with-param><xsl:with-param name="find" >_0</xsl:with-param><xsl:with-param name="replacementText" >_1</xsl:with-param></xsl:call-template></xsl:if><xsl:if test="not(contains($ends-with, 'found'))" ><xsl:value-of select="$image2" /></xsl:if></xsl:variable>
                     <xsl:if test="string-length($image) > 0" >
-                    this.gdResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="$image" /></xsl:with-param></xsl:call-template>,
+                    this.gdResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate($image, ' -.', '___')" /></xsl:with-param></xsl:call-template>,
                     </xsl:if>
                     <xsl:if test="not(contains($hasMirrorFillBarBehavior, 'found'))" >
                     null,
@@ -194,7 +194,7 @@ Created By: Travis Berthelot
 <!--                    //ends-with=<xsl:value-of select="$ends-with" />-->
                     <xsl:variable name="image" ><xsl:if test="contains($ends-with, 'found')" ><xsl:call-template name="string-replace-all" ><xsl:with-param name="text" ><xsl:value-of select="$image2" /></xsl:with-param><xsl:with-param name="find" >_0</xsl:with-param><xsl:with-param name="replacementText" >_1</xsl:with-param></xsl:call-template></xsl:if><xsl:if test="not(contains($ends-with, 'found'))" ><xsl:value-of select="$image2" /></xsl:if></xsl:variable>
                     <xsl:if test="string-length($image) > 0" >
-                    this.gdResources.MIRROR_<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="$image" /></xsl:with-param></xsl:call-template>,
+                    this.gdResources.MIRROR_<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate($image, ' -.', '___')" /></xsl:with-param></xsl:call-template>,
                     </xsl:if>
                     </xsl:if>
                     </xsl:for-each>
@@ -206,7 +206,7 @@ Created By: Travis Berthelot
 <!--                    //ends-with=<xsl:value-of select="$ends-with" />-->
                     <xsl:variable name="image" ><xsl:if test="contains($ends-with, 'found')" ><xsl:call-template name="string-replace-all" ><xsl:with-param name="text" ><xsl:value-of select="$image2" /></xsl:with-param><xsl:with-param name="find" >_0</xsl:with-param><xsl:with-param name="replacementText" >_1</xsl:with-param></xsl:call-template></xsl:if><xsl:if test="not(contains($ends-with, 'found'))" ><xsl:value-of select="$image2" /></xsl:if></xsl:variable>
                     <xsl:if test="string-length($image) > 0" >
-                    this.gdResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="$image" /></xsl:with-param></xsl:call-template>,
+                    this.gdResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate($image, ' -.', '___')" /></xsl:with-param></xsl:call-template>,
                     </xsl:if>
                     </xsl:for-each>
                 </xsl:for-each>
@@ -220,7 +220,7 @@ Created By: Travis Berthelot
                     //TileMap::TileMap:content
                     <xsl:variable name="imageWithExtension" select="content/tilemapAtlasImage" />
                     <xsl:variable name="image" select="substring-before($imageWithExtension, '.')" />
-                    this.gdResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="$image" /></xsl:with-param></xsl:call-template>,
+                    this.gdResources.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate($image, ' -.', '___')" /></xsl:with-param></xsl:call-template>,
                 </xsl:if>
                 };
                 </xsl:if>

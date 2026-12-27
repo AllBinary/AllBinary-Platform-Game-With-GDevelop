@@ -132,8 +132,9 @@ public final class GDSceneSave {
             object.zOrder=row.getInt("z");
             layer.setPosition(x,y,object.zOrder);
             layer.updateGDObject(0);
-            if (object.setAnimation(object.getAnimationFromIndex(row.getInt("animation")))) { layer.resetAnimation(); }
+            if (object.setAnimationByIndex(row.getInt("animation"))) { layer.resetAnimation(); }
             object.setAngle((short)row.getInt("angle"),layer);
+            if (state.hasPhysics()) { state.physics().restorePlacement(layer); }
             layer.setVisible(row.getBoolean("visible"));
         }
     }

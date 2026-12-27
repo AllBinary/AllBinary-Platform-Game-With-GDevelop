@@ -84,10 +84,6 @@ Created By: Travis Berthelot
                     <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                 </xsl:call-template>
             </xsl:when>
-            <xsl:when test="type = 'BuiltinCommonInstructions::Else'" >
-            //<xsl:value-of select="type" /> NOT_IMPLEMENTED
-            throw new RuntimeException();
-            </xsl:when>
 
             <xsl:when test="type = 'BuiltinCommonInstructions::ForEachChildVariable'" >
 
@@ -289,7 +285,7 @@ Created By: Travis Berthelot
                 </xsl:call-template>
 
             </xsl:when>
-            <xsl:when test="type = 'BuiltinCommonInstructions::Standard'" >
+            <xsl:when test="type = 'BuiltinCommonInstructions::Standard' or type = 'BuiltinCommonInstructions::Else'" >
 
                 <xsl:call-template name="builtinCommonInstructionsStandardEventGDNode" >
                     <xsl:with-param name="caller" >

@@ -247,6 +247,28 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="pause" /> != 0;
         }
         </xsl:if>
+        <!-- Options with sliders for the volumes, only when the settings of the world name a scene variable for them -->
+        <xsl:if test="options" >
+        @Override
+        protected boolean hasOptions() {
+            return true;
+        }
+
+        @Override
+        protected int getOptions() {
+            return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="options" />;
+        }
+
+        @Override
+        protected void setOptions(final int options) {
+            GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="options" /> = options;
+        }
+
+        @Override
+        protected void setVolumes(final int musicShare, final int soundShare) {
+            GDGameGlobals.getInstance().setVolumeShares(musicShare, soundShare);
+        }
+        </xsl:if>
         <xsl:if test="dead" >
         @Override
         protected boolean hasDeathScene() {
@@ -339,6 +361,9 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
         <xsl:if test="hardestLevel" >
             this.setHardestLevel(<xsl:value-of select="hardestLevel" />);
         </xsl:if>
+        <xsl:for-each select="menuColors" >
+            this.setMenuColors(<xsl:value-of select="text" />, <xsl:value-of select="button" />, <xsl:value-of select="selected" />);
+        </xsl:for-each>
         <xsl:for-each select="walker" >
             this.addWalker("<xsl:value-of select="animal" />", "<xsl:value-of select="texture" />", <xsl:value-of select="size" />, <xsl:value-of select="runSpeed" />, <xsl:value-of select="climbSpeed" />, <xsl:value-of select="turnSpeed" />, <xsl:value-of select="leapSpeed" />, <xsl:value-of select="furLength" />, <xsl:value-of select="furShells" />, <xsl:value-of select="furDensity" />, <xsl:value-of select="furDroop" />);
         </xsl:for-each>

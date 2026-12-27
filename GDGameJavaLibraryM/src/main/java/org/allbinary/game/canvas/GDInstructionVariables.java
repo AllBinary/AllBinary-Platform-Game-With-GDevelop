@@ -134,14 +134,29 @@ final class GDInstructionVariables {
             field.set(owner, GDInstructionVariables.convert(field.getType(), value));
             if (this.dynamic.containsKey(owner)) { this.dynamic.get(owner).remove(path); }
         } else {
-            if (!this.dynamic.containsKey(owner)) { this.dynamic.put(owner, new HashMap<String, Object>()); }
-            this.dynamic.get(owner).put(path, value);
+            this.putDynamic(owner, path, value);
         }
+    }
+
+    void putDynamic(final Object owner, final String path, final Object value) {
+        if (!this.dynamic.containsKey(owner)) { this.dynamic.put(owner, new HashMap<String, Object>()); }
+        this.dynamic.get(owner).put(path, value);
     }
 
     void appendAll(final Object owner, final String source, final String name) throws Exception {
         final Object array = this.get(owner,source);
         final Object target = this.get(owner,name);
+        if (array instanceof String[][] && target instanceof String[][]) {
+            final String[][] rows = (String[][]) array;
+            final String[][] previous = (String[][]) target;
+            final String[][] joined = new String[previous.length + rows.length][];
+            System.arraycopy(previous, 0, joined, 0, previous.length);
+            for (int index = 0; index < rows.length; index++) {
+                joined[previous.length + index] = Arrays.copyOf(rows[index], rows[index].length);
+            }
+            this.set(owner, name, joined);
+            return;
+        }
         final int start = Array.getLength(target);
         final int size = Array.getLength(array);
         final Object result = Array.newInstance(target.getClass().getComponentType(),start+size);

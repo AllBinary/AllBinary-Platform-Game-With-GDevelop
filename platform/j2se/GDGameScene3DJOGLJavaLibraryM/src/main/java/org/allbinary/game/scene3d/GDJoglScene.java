@@ -35,7 +35,7 @@ import org.eclipse.swt.widgets.Event;
 import org.eclipse.swt.widgets.Shell;
 
 /** J2SE renderer and input services for generated native Scene3D layouts. */
-public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements GLEventListener, GDSceneCar3D.World {
+public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implements GLEventListener, GDSceneCar3D.World {
     @Override public ArrayList<Piece> bodies() { return this.pieces; }
     @Override public void contact() { this.contacts++; }
     @Override public void vehicleMotion(final double speed,final double steering) {
@@ -151,48 +151,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     protected final GDLighting3D lighting=new GDLighting3D();
     protected final HashMap<String,String> effects=new HashMap<>();
     private final ArrayList<Piece> lamps=new ArrayList<>();
-    private final ArrayList<Pending> scheduled=new ArrayList<>();
-    private boolean linearFog=true;
-    private boolean exponentialFog=true;
-    private double hemisphere;
-    public int lightChanges;
-    public int callbacks;
 
-    private static final class Pending {
-        final double time;
-        final Runnable resume;
-        Pending(final double time,final Runnable resume) {
-            this.time=time;
-            this.resume=resume;
-        }
-    }
-
-    protected void delay(final double seconds,final Runnable callback) {
-        this.scheduled.add(new Pending(this.elapsed+Math.max(0,seconds),this.withSelection(callback)));
-    }
-
-    private void resumeDue() {
-        int size=this.scheduled.size();
-        for (int i=0;i<size;i++) {
-            final Pending pending=this.scheduled.get(i);
-            if (pending.time<=this.elapsed) {
-                this.scheduled.remove(i);
-                size--;
-                i--;
-                this.callbacks++;
-                pending.resume.run();
-            }
-        }
-    }
-
-    protected void restartClock(final String name,final String clock) {
-        this.first(name).clocks.put(clock,this.elapsed);
-    }
-    protected double clock(final String name,final String clock) {
-        final Piece piece=this.first(name);
-        piece.clocks.putIfAbsent(clock,this.elapsed);
-        return this.elapsed-piece.clocks.get(clock);
-    }
     protected void registerLamp(final String name) {
         this.litBoxes=true;
         final Piece light=new Piece(name,"",new String[0],false,false,false,0,0,0,0,0,0,0,0);
@@ -272,14 +231,12 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     public int drags;
     public int drops;
 
-    private boolean cameraConfigured;
     protected double cameraRoll;
     protected double backgroundY;
     protected double backgroundZoom=1;
     protected double fogDensity;
     protected boolean firstFrame=true;
 
-    protected double clockScale=1;
     protected final ArrayList<GDSceneTerrain> terrains=new ArrayList<>();
     protected boolean justPressed;
     public final GDSceneHeightFields fields=new GDSceneHeightFields();
@@ -323,20 +280,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         }
         return false;
     }
-    double axis(final boolean horizontal) {
-        return this.axis(horizontal,"Primary");
-    }
-    public double axis(final boolean horizontal,final String id) {
-        return this.axis(horizontal,id,1);
-    }
-    @Override public double axis(final boolean horizontal,final String id,final int controller) {
-        for (final Stick stick : this.sticks) {
-            if (stick.controller==controller && stick.held && stick.enabled && this.visibleLayer(stick.layer) && id.equals(stick.identifier)) {
-                return horizontal ? stick.dx : stick.dy;
-            }
-        }
-        return 0;
-    }
     boolean jumpingButton() {
         return this.pressedButton>=0 && this.buttons.get(this.pressedButton).jumpControl;
     }
@@ -352,8 +295,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     public double vehicleSpeed;
     public double steerAngle;
     public int paths;
-    final HashMap<String,Piece> bounds=new HashMap<>();
-    final HashMap<String,GDSceneTerrain> grounds=new HashMap<>();
 
     protected double terrainZ(final String name,final double x,final double y) {
         return this.grounds.get(name).ground(x,y);
@@ -371,7 +312,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         return horizontal ? item.width : item.height;
     }
     protected void placeOnGround(final String terrain,final String name) {
-        final GDSceneTerrain ground=this.grounds.get(terrain);
+        final GDSceneTerrainData ground=this.grounds.get(terrain);
         for (final Piece actor : this.pieces) {
             if (!actor.matches(name) || (this.selection.containsKey(name) && actor!=this.selection.get(name))) { continue; }
             final double z=ground.ground(GDJoglScene.centerX(actor),GDJoglScene.centerY(actor));
@@ -382,13 +323,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     private final HashSet<Piece> lastContacts=new HashSet<>();
     private final HashSet<Piece> newContacts=new HashSet<>();
 
-    GDSceneCharacter3D controller(final Piece p) {
-        for (final GDSceneCharacter3D movement : this.controllers) {
-            if (movement.actor==p) { return movement; }
-        }
-        throw new IllegalArgumentException("No 3D character controller for "+p.name);
-    }
-    protected final ArrayList<GDSceneCharacter3D> controllers=new ArrayList<>();
     final GDScenePlatformMotion<Piece> platformMotion=new GDScenePlatformMotion<>(this,this.controllers);
 
     protected void registerBounds(final String name,final double x,final double y,final double width,final double height) {
@@ -433,7 +367,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     void touch(final Piece other) { this.newContacts.add(other); }
     protected boolean startedContact(final String a,final String b) {
         if (this.ballistics.contact(a,b)) { return true; }
-        for (final GDSceneCharacter3D controller : this.controllers) {
+        for (final GDSceneCharacter3D<Piece> controller : this.controllers) {
             for (final Piece other : this.newContacts) {
                 if (this.selection.containsKey(other.name) && this.selection.get(other.name)!=other) { continue; }
                 if (!this.lastContacts.contains(other) && ((controller.actor.matches(a) && other.matches(b))
@@ -446,12 +380,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         return false;
     }
 
-    public int rayHits;
-
-    public double rayX;
-    public double rayY;
-    public double rayZ;
-    public double rayDistance;
     protected boolean rightHeld;
     protected boolean fullscreen;
     protected void snapRotation(final Piece actor) {
@@ -476,11 +404,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
 
 
 
-    void selectRay(final Piece piece) {
-        this.picked.clear();
-        this.picked.add(piece);
-        this.selection.put(piece.name,piece);
-    }
 
 
     public int sphereStrikes() { return this.spheres.strikes; }
@@ -497,7 +420,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     public double eyeZ() { return this.cameraZ; }
     public int wraps;
     private double restartAt=-1;
-    private final ArrayList<Piece> picked=new ArrayList<>();
     protected String backdrop="";
     protected double backgroundOffset;
 
@@ -568,7 +490,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         this.newContacts.clear();
         this.lastContacts.clear();
         for (final GDSceneGridPath path : this.navigation.values()) { path.clear(); }
-        for (final GDSceneCharacter3D character : this.controllers) { character.reset(); }
+        for (final GDSceneCharacter3D<Piece> character : this.controllers) { character.reset(); }
         for (final Piece actor : this.pieces) {
             for (final GDSceneCar3D car : actor.carControllers) { car.reset(); }
         }
@@ -679,8 +601,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
             return rows.toString();
         } catch (final Exception failure) { throw new IllegalStateException("Cannot serialize scene records",failure); }
     });
-    private final HashMap<String,Double> timers=new HashMap<>();
-    private final HashSet<Integer> triggered=new HashSet<>();
     private final HashMap<String,String> tools=new HashMap<>();
     protected boolean releasedLeft;
     protected boolean releasedRight;
@@ -698,23 +618,9 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     protected void selectUnits(final String name,final String addKey,final String subtractKey) {
         this.rectangleSelection.update(this.pieces,name,this.pressed,this.cursorX,this.cursorY,this.key(addKey),this.key(subtractKey));
     }
-    protected void removeTimer(final String name) { this.timers.remove(name); }
-    protected void resetTimer(final String name) { this.timers.put(name,this.elapsed); }
-    protected double timer(final String name) {
-        if (!this.timers.containsKey(name)) { this.resetTimer(name); }
-        return this.elapsed-this.timers.get(name);
-    }
-    protected boolean once(final int node,final boolean enabled) {
-        this.events.visited.add(node);
-        if (!enabled) { this.triggered.remove(node); return false; }
-        return this.triggered.add(node);
-    }
     protected double roundDigits(final double value,final double places) {
         final double scale=Math.pow(10,places);
         return Math.round(value*scale)/scale;
-    }
-    protected String displayNumber(final double value) {
-        return value==Math.rint(value) ? Long.toString((long)value) : Double.toString(value);
     }
     protected void label(final String name,final String prefix,final double value) {
         this.labels.get(name).update(prefix+(value==Math.rint(value) ? Long.toString((long)value) : Double.toString(value)));
@@ -798,7 +704,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     protected final ArrayList<GDChoiceDialog> dialogs=new ArrayList<>();
     final GDSceneSphereMotion<Piece> spheres=new GDSceneSphereMotion<>(this.pieces,this.selection,
             piece -> this.meshes.get(piece.asset).collisionFaces(piece.width,piece.height,piece.depth,piece.modelRotationZ,piece.modelRotationX));
-    protected String clickName="";
 
 
     public boolean visibleLayer(final String name) { return !this.hiddenLayers.contains(name); }
@@ -847,13 +752,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         }
         return this.selection.containsKey(name);
     }
-    protected void flag(final String name,final String key,final boolean value) {
-        final double flag=value ? 1.0 : 0.0;
-        if (this.selection.containsKey(name)) { this.selection.get(name).variables.put(key,flag); }
-        else {
-            for (final Piece piece : this.events.selected(name)) { piece.variables.put(key,flag); }
-        }
-    }
     protected void discard(final String name) {
         this.pieces.removeIf(piece -> piece.matches(name));
         this.buttons.removeIf(button -> button.name.equals(name));
@@ -884,24 +782,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     static double centerX(final Piece piece) { return piece.model ? piece.x : piece.x+piece.width/2-piece.originX; }
     static double centerY(final Piece piece) { return piece.model ? piece.y : piece.y+piece.height/2-piece.originY; }
 
-    protected void separate(final String name,final String obstacle) {
-        final Piece moving=this.first(name);
-        for (final Piece wall : this.pieces) {
-            if (!wall.matches(obstacle)) { continue; }
-            final double dx=GDJoglScene.centerX(moving)-GDJoglScene.centerX(wall);
-            final double dy=GDJoglScene.centerY(moving)-GDJoglScene.centerY(wall);
-            final double overlapX=(moving.width+wall.width)/2-Math.abs(dx);
-            final double overlapY=(moving.height+wall.height)/2-Math.abs(dy);
-            if (overlapX<=0 || overlapY<=0) { continue; }
-            if (overlapX<overlapY) {
-                moving.x+=Math.copySign(overlapX,dx);
-                moving.vx=0;
-            } else {
-                moving.y+=Math.copySign(overlapY,dy);
-                moving.vy=0;
-            }
-        }
-    }
 
     protected void moveTowardObject(final String name,final String targetName,final double speed,
             final boolean persistent,final boolean selected,final double seconds) {
@@ -932,7 +812,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         this.lastContacts.addAll(this.newContacts);
         this.newContacts.clear();
         for (final GDSceneGridPath path : this.navigation.values()) { path.move(seconds); }
-        for (final GDSceneCharacter3D controller : this.controllers) { controller.update(seconds); }
+        for (final GDSceneCharacter3D<Piece> controller : this.controllers) { controller.update(seconds); }
         for (final Piece actor : this.pieces) {
             if (!actor.physicsActive || actor.carControllers.isEmpty()) { continue; }
             for (final GDSceneCar3D car : actor.carControllers) { car.update(seconds); }
@@ -951,15 +831,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
             piece.advanceTopDown(x,y,seconds);
         }
     }
-    private void smoothFollow(final double seconds) {
-        for (final Piece piece : this.pieces) {
-            if (piece.smooth>0) {
-                final double weight=1-Math.pow(1-Math.min(1,piece.smooth),seconds);
-                if (piece.followX) { this.cameraX=this.lerp(this.cameraX,piece.x+piece.offsetX,weight); }
-                if (piece.followY) { this.cameraY=this.lerp(this.cameraY,piece.y+piece.offsetY,weight); }
-            }
-        }
-    }
 
     protected void addPanel(final String name,final double x,final double y,final double width,final double height,
             final String idle,final String hover,final String pressed,final String label,final double size,final String color,
@@ -973,73 +844,7 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         this.images.put(button.pressedImage,GDScenePanel.render(pressed,(int)width,(int)height,margins,label,(int)size,color,(int)offset));
         this.buttons.add(button);
     }
-    protected void activatePanel(final String name,final boolean active) {
-        for (final Button button : this.buttons) {
-            if (button.name.equals(name)) { button.interactive=active; }
-        }
-    }
-    protected static final class Button {
-        String pressedImage="";
-        final String name;
-        final String animation;
-        final String image;
-        double x;
-        double y;
-        boolean outlined;
-        boolean centered;
-        boolean interactive=true;
-        boolean flippedX;
-        int order;
-        String hover="";
-        String layer="";
-        boolean visible=true;
-        boolean jumpControl;
-        String checked="";
-        final double width;
-        final double height;
-        final double originX;
-        final double originY;
-        Button(final String name, final String animation, final String image, final double x, final double y,
-                final double width, final double height, final double originX, final double originY) {
-            this.width=width;
-            this.height=height;
-            this.originX=originX;
-            this.originY=originY;
-            this.name=name;
-            this.animation=animation;
-            this.image=image;
-            this.x=x;
-            this.y=y;
-        }
-    }
-    protected static final class Marker {
-        final HashMap<String,String> frames=new HashMap<>();
-        String animation="";
-        boolean visible=true;
-        double x;
-        double y;
-        double z;
-        double width;
-        double height;
-        Marker(final double x,final double y,final double z) {
-            this.x=x;
-            this.y=y;
-            this.z=z;
-        }
-        void pose(final String animation,final String image) {
-            if (this.animation.isEmpty()) { this.animation=animation; }
-            this.frames.put(animation,image);
-        }
-        double centerX() { return this.x+this.width/2; }
-        double centerY() { return this.y+this.height/2; }
-        void snap(final double w,final double h,final double dx,final double dy) {
-            this.x=w*Math.round((this.x-dx)/w)+dx;
-            this.y=h*Math.round((this.y-dy)/h)+dy;
-        }
-    }
     protected final HashMap<String,Piece> templates=new HashMap<>();
-    protected final ArrayList<Button> buttons=new ArrayList<>();
-    protected final HashMap<String,Marker> markers=new HashMap<>();
     private int pressedButton=-1;
     private int pointerX;
     private int pointerY;
@@ -1290,14 +1095,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         gl.glVertex3d(x,y,z);
     }
 
-    protected void cameraPose(final double x,final double y,final double z,final double rotationX,final double rotationZ) {
-        this.cameraX=x;
-        this.cameraY=y;
-        this.cameraZ=z;
-        this.cameraConfigured=true;
-        this.pitch=Math.toRadians(90-rotationX);
-        this.yaw=Math.toRadians(rotationZ-90);
-    }
 
     private void drawMarker(final GL2 gl, final Marker marker) {
         if (!marker.visible) { return; }
@@ -1313,61 +1110,16 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         gl.glPopMatrix();
     }
 
-    protected static final class Stick {
-        final HashSet<String> groups=new HashSet<>();
-        final String name;
-        final String identifier;
-        int controller=1;
-        boolean visible=true;
-        boolean enabled=true;
-        boolean followPointer;
-        String layer="";
-        double x;
-        double y;
-        final double dead;
-        final String base;
-        final String thumb;
-        double dx;
-        double dy;
-        boolean held;
-        Stick(final String name, final String identifier, final double x, final double y, final double dead,
-                final String base, final String thumb) {
-            this.name=name;
-            this.identifier=identifier;
-            this.x=x;
-            this.y=y;
-            this.dead=dead;
-            this.base=base;
-            this.thumb=thumb;
-        }
-        boolean points(final String direction) {
-            if (Math.abs(this.dy)>Math.abs(this.dx)) { return (this.dy<0 ? "Up" : "Down").equals(direction); }
-            if (this.dx!=0) { return (this.dx<0 ? "Left" : "Right").equals(direction); }
-            return false;
-        }
-    }
-
-    private final ArrayList<Stick> sticks=new ArrayList<>();
     private final HashSet<String> keys=new HashSet<>();
     private final HashSet<String> keyEdges=new HashSet<>();
     protected boolean keyEdge(final String name) { return this.keyEdges.contains(name); }
-    protected final ArrayList<String> sky=new ArrayList<>();
     private final float[] sunlight={0,0,1,0};
-    private final ArrayList<Piece> tracked=new ArrayList<>();
-    private double trackOffsetZ;
-    protected double trackAhead;
-    protected boolean followElevation=true;
     protected void turnCamera(final double degrees) { this.yaw+=Math.toRadians(degrees); }
     protected boolean anyKey() { return !this.keys.isEmpty(); }
     protected double stickAngle(final String id) {
         final Stick stick=this.stick(id);
         return Math.toDegrees(Math.atan2(stick.dy,stick.dx));
     }
-    private double angleOffset;
-    protected double rotationHalf;
-    private double pitchHalf;
-    private double zHalf;
-    private double focusZ;
     private long previous;
     protected void frame(final double seconds) {}
     protected void light(final double elevation,final double rotation) {
@@ -1387,38 +1139,13 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
         }
         throw new IllegalArgumentException("Missing object "+name);
     }
-    protected boolean holdingStick(final String name) {
-        for (final Stick stick : this.sticks) {
-            if (stick.held && stick.enabled && stick.visible
-                    && (stick.name.equals(name) || stick.identifier.equals(name) || stick.groups.contains(name))) { return true; }
-        }
-        return false;
-    }
-    protected Stick stick(final String name) {
-        for (final Stick stick : this.sticks) {
-            if (stick.name.equals(name) || stick.identifier.equals(name)) { return stick; }
-        }
-        throw new IllegalArgumentException("Missing joystick "+name);
-    }
-    protected void addStick(final String name,final String identifier,final double x,final double y,final double dead,
-            final String base,final String thumb) {
-        this.sticks.add(new Stick(name,identifier,x,y,dead,base,thumb));
-    }
 
     private boolean stickInput(final Event event) {
         for (final Stick stick : this.sticks) {
             if (!stick.enabled || !stick.visible || !this.visibleLayer(stick.layer)) { continue; }
             final double x=(event.x*this.width/(double)this.screenWidth-stick.x)/(this.images.get(stick.base).getWidth()*0.5);
             final double y=(event.y*this.height/(double)this.screenHeight-stick.y)/(this.images.get(stick.base).getHeight()*0.5);
-            final double length=Math.hypot(x,y);
-            if (event.type==SWT.MouseDown && length<=1) { stick.held=true; }
-            if (stick.held) {
-                if (event.type==SWT.MouseUp) { stick.held=false; if (stick.followPointer) { stick.visible=false; } }
-                final double scale=stick.held && length>stick.dead ? 1/Math.max(1,length) : 0;
-                stick.dx=x*scale;
-                stick.dy=y*scale;
-                return true;
-            }
+            if (stick.move(x, y, event.type == SWT.MouseDown, event.type == SWT.MouseUp)) { return true; }
         }
         return false;
     }
@@ -1479,60 +1206,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     }
     @Override public boolean key(final String name) { return this.keys.contains(name); }
 
-    protected void activateCamera(final Piece actor,final boolean enable) {
-        if (!enable) {
-            this.tracked.remove(actor);
-            return;
-        }
-        final double[] config=actor.cameraConfig;
-        if (config.length!=9) { throw new IllegalStateException("No camera on "+actor.name); }
-        this.trackAhead=config[0];
-        this.followElevation=config[1]!=0;
-        this.targeted=false;
-        this.track(actor,config[2],config[3],config[4],config[5],config[6],config[7],config[8]);
-    }
-
-    protected void track(final Piece piece, final double distance, final double elevation, final double rotation,
-            final double yawHalf, final double elevationHalf, final double zHalf,final double offsetZ) {
-        this.tracked.clear();
-        this.tracked.add(piece);
-        this.cameraConfigured=true;
-        this.trackOffsetZ=offsetZ;
-        this.targetAngle=piece.angle;
-        this.elevationOffset=elevation;
-        this.angleOffset=rotation;
-        this.rotationHalf=yawHalf;
-        this.pitchHalf=elevationHalf;
-        this.zHalf=zHalf;
-        piece.distance=distance;
-        this.yaw=Math.toRadians(piece.angle+rotation);
-        this.pitch=Math.toRadians(piece.rotationY+elevation);
-        this.focusZ=piece.z;
-    }
-
-    private static double fraction(final double seconds,final double half) {
-        return half<=0 ? 1 : 1-Math.pow(0.5,seconds/half);
-    }
-
-    private void follow(final double seconds) {
-        final Piece piece=this.tracked.get(0);
-        if (!piece.carControllers.isEmpty()) { this.pitch=piece.carControllers.get(0).restorePitch(this.pitch); }
-        final double diff=Math.toRadians((this.targeted ? this.targetAngle : piece.angle)+this.angleOffset)-this.yaw;
-        this.yaw+=Math.IEEEremainder(diff,2*Math.PI)*GDJoglScene.fraction(seconds,this.rotationHalf);
-        this.pitch=this.lerp(this.pitch,Math.toRadians((this.followElevation ? piece.rotationY : 0)+this.elevationOffset),GDJoglScene.fraction(seconds,this.pitchHalf));
-        this.focusZ=this.lerp(this.focusZ,piece.z,GDJoglScene.fraction(seconds,this.zHalf));
-        final double range=piece.distance*Math.cos(this.pitch)-this.trackAhead;
-        this.cameraX=piece.x-range*Math.cos(this.yaw);
-        this.cameraY=piece.y-range*Math.sin(this.yaw);
-        this.cameraZ=this.focusZ+this.trackOffsetZ+piece.distance*Math.sin(this.pitch);
-        if (!piece.carControllers.isEmpty()) {
-            final GDSceneCar3D car=piece.carControllers.get(0);
-            car.clearView(this.cameraX,this.cameraY,this.cameraZ,this.pitch,seconds);
-            this.cameraZ=car.cameraHeight;
-            this.pitch=car.cameraPitch;
-        }
-        this.cameraObstacles(piece);
-    }
 
     private void skybox(final GL2 gl) {
         gl.glPushMatrix();
@@ -1904,7 +1577,6 @@ public class GDJoglScene extends GDSceneEventState<GDJoglScene.Piece> implements
     }
 
     private GDJoglScene current=this;
-    protected int pendingScene=-1;
     private final ArrayList<GDJoglScene> pausedScenes=new ArrayList<>();
     private boolean saveScene;
     private boolean restoreScene;

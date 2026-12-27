@@ -106,12 +106,12 @@ public class GDGameMIDlet extends
    {
        super(clientInformationFactory, LicenseLoadingTypeFactory.getIntance().OTHER, new LicensedDemoSetupFactory(), new LicenseCheckRunnableFactory());
        <xsl:if test="//actions[starts-with(type/value,'DeviceVibration::')]">
-       GDDeviceVibration.output = new GDDeviceVibration.Output() {
+       GDDeviceVibration.installDisplay(new GDDeviceVibration.Output() {
            @Override
            public void vibrate(final int milliseconds) {
                GDGameMIDlet.this.getDisplay().vibrate(milliseconds);
            }
-       };
+       });
        </xsl:if>
        <xsl:if test="properties/gdSourceResolution='true' and number(properties/windowWidth) &gt; 0 and number(properties/windowHeight) &gt; 0">
        <xsl:variable name="startupResolution" select="layouts[1]/events[not(disabled='true') and count(conditions)=1 and conditions[(type/value='SceneJustBegins' or type/value='DepartScene') and not(type/inverted='true')]]/actions[type/value='SetGameResolutionSize' and not(disabled='true')]"/>

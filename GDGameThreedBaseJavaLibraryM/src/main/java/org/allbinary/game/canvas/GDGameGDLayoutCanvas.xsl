@@ -115,6 +115,8 @@ import org.allbinary.graphics.paint.NullInitUpdatePaintable;
 import org.allbinary.graphics.paint.Paintable;
 import org.allbinary.graphics.paint.PaintableInterface;
 import org.allbinary.graphics.threed.min3d.AllBinarySceneController;
+<xsl:if test="/game/properties/cameras/world/options" >import org.allbinary.graphics.threed.min3d.GDGameOptions;
+</xsl:if>
 import org.allbinary.image.ImageCache;
 import org.allbinary.image.ImageCacheFactory;
 import org.allbinary.layer.Layer;
@@ -740,6 +742,9 @@ public class GDGame<xsl:value-of select="$layoutClassName" />Canvas extends Comb
         screenCapture.saveFrame();
 
         this.getTouchPaintableP().paint(graphics);
+        <xsl:if test="/game/properties/cameras[position() = $layoutIndex + 1]/world/options" >
+        GDGameOptions.getInstance().paint(graphics);
+        </xsl:if>
     }
 
     public void paintThreed(Graphics graphics)
@@ -859,6 +864,10 @@ public class GDGame<xsl:value-of select="$layoutClassName" />Canvas extends Comb
         this.addCommand(myCommandsFactory.PAUSE_COMMAND);
 
         this.addCommand(gameCommandsFactory.QUIT_COMMAND);
+
+        <xsl:if test="/game/properties/cameras[position() = $layoutIndex + 1]/world/options" >
+        this.addCommand(GDGameOptions.getInstance().DISPLAY_COMMAND);
+        </xsl:if>
 
         <xsl:for-each select="../layouts" >
             <xsl:variable name="name2" ><xsl:value-of select="translate(name, '_', ' ')" /></xsl:variable>

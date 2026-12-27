@@ -184,6 +184,13 @@ Created By: Travis Berthelot
 
                         final int initialSize = gdGameLayerList.size();
                         <xsl:value-of select="$object" />GDGameLayer = (GDGameLayer) gdGameLayerList.get(index);
+                        <xsl:for-each select="../../conditions[type/value='CollisionNP' and parameters[2]=$object and
+                                ../../conditions[type/value='AnimatableCapability::AnimatableBehavior::Name' and parameters[1]=$object]]">
+                        if (!this.globals.instructions.isPicked(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>, <xsl:value-of select="$object"/>GDGameLayer)) {
+                            index++;
+                            continue;
+                        }
+                        </xsl:for-each>
                         //id=<xsl:value-of select="$id" />
                         this.gameGlobals.tempGameLayerArray[<xsl:value-of select="count(//objectsGroups[number(substring(generate-id(), 2) - 65536) &lt; $id]) + count(//objects[number(substring(generate-id(), 2) - 65536) &lt; $id])" />] = <xsl:value-of select="$object" />GDGameLayer;
                         

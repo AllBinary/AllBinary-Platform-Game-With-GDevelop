@@ -7,6 +7,18 @@ public final class GDDeviceVibration {
     }
 
     public static Output output = new Output();
+    private static boolean platformInstalled;
+
+    public static void installPlatform(final Output output) {
+        GDDeviceVibration.output = output;
+        GDDeviceVibration.platformInstalled = true;
+    }
+
+    public static void installDisplay(final Output output) {
+        if (!GDDeviceVibration.platformInstalled) {
+            GDDeviceVibration.output = output;
+        }
+    }
     private static final int[] EMPTY = new int[0];
     private int[] pattern = GDDeviceVibration.EMPTY;
     private int index;

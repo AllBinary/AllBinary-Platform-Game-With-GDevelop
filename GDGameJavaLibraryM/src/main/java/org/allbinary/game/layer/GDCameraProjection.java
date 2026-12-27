@@ -1,6 +1,7 @@
 package org.allbinary.game.layer;
 
 import javax.microedition.lcdui.Graphics;
+import org.allbinary.animation.IndexedAnimation;
 import org.allbinary.util.BasicArrayList;
 
 public class GDCameraProjection {
@@ -12,6 +13,9 @@ public class GDCameraProjection {
 
     public static void install(final GDCameraProjection projection) {
         GDCameraProjection.instance = projection;
+    }
+
+    public void prepareSprite(final IndexedAnimation animation) {
     }
 
     public float beginOpacity(final Graphics graphics, final float fraction) {

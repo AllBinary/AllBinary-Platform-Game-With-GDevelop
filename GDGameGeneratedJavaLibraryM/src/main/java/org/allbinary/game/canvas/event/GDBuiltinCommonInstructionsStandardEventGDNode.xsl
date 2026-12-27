@@ -28,6 +28,8 @@ Created By: Travis Berthelot
         <xsl:param name="createdObjectsAsString" />
         <xsl:param name="conditionEventPosition" />
 
+                <xsl:variable name="previousEvent" select="preceding-sibling::events[not(disabled='true') and type!='BuiltinCommonInstructions::Comment'][1]"/>
+                <xsl:variable name="hasElse" select="following-sibling::events[not(disabled='true') and type!='BuiltinCommonInstructions::Comment'][1][type='BuiltinCommonInstructions::Else']"/>
         <xsl:variable name="quote" >"</xsl:variable>
         <xsl:variable name="inverted" ><xsl:value-of select="type/inverted" /></xsl:variable>
             
@@ -44,6 +46,10 @@ Created By: Travis Berthelot
                 @Override
                 public boolean process() throws Exception {
                     super.processStats();
+                    <xsl:if test="$hasElse">this.matchedForElse = false;</xsl:if>
+                    <xsl:if test="type='BuiltinCommonInstructions::Else' and $previousEvent">
+                    if (this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id($previousEvent),2)-65536)"/>].matchedForElse) { return false; }
+                    </xsl:if>
                     
                     //this.logUtil.putF(EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
                     
@@ -321,6 +327,7 @@ Created By: Travis Berthelot
 
                     <xsl:if test="not(contains($foundSubProcessingOrInputOrTimer, 'found'))" >
                         
+                    <xsl:if test="$hasElse">this.matchedForElse = true;</xsl:if>
                         <xsl:call-template name="actionsProcessing" >
                             <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                             <xsl:with-param name="methodCall" ><xsl:value-of select="$process" /></xsl:with-param>
@@ -381,6 +388,10 @@ Created By: Travis Berthelot
                 @Override
                 public boolean processIndex(final int index3) throws Exception {
                     super.processStats();
+                    <xsl:if test="$hasElse">this.matchedForElse = false;</xsl:if>
+                    <xsl:if test="type='BuiltinCommonInstructions::Else' and $previousEvent">
+                    if (this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id($previousEvent),2)-65536)"/>].matchedForElse) { return false; }
+                    </xsl:if>
                     
                     //this.logUtil.putF(EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
 
@@ -419,6 +430,7 @@ Created By: Travis Berthelot
 
                     <xsl:if test="not(contains($foundSubProcessingOrInputOrTimer, 'found'))" >
                         
+                    <xsl:if test="$hasElse">this.matchedForElse = true;</xsl:if>
                         <xsl:call-template name="actionsProcessing" >
                             <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                             <xsl:with-param name="methodCall" >processIndex(index3)</xsl:with-param>
@@ -470,6 +482,10 @@ Created By: Travis Berthelot
                 @Override
                 public boolean processMotion(final MotionGestureEvent motionGestureEvent, final MotionGestureInput lastMotionGestureInput) throws Exception {
                     super.processMotionStats(motionGestureEvent);
+                    <xsl:if test="$hasElse">this.matchedForElse = false;</xsl:if>
+                    <xsl:if test="type='BuiltinCommonInstructions::Else' and $previousEvent">
+                    if (this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id($previousEvent),2)-65536)"/>].matchedForElse) { return false; }
+                    </xsl:if>
 
                     //this.logUtil.putF(EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "motion", this, this.commonStrings.PROCESS);
 
@@ -526,6 +542,7 @@ Created By: Travis Berthelot
 
                     <xsl:if test="not(contains($foundSubProcessing, 'found'))" >
                         
+                    <xsl:if test="$hasElse">this.matchedForElse = true;</xsl:if>
                         <xsl:call-template name="actionsProcessing" >
                             <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                             <xsl:with-param name="methodCall" >processMotion(motionGestureEvent, lastMotionGestureInput)</xsl:with-param>
@@ -574,6 +591,10 @@ Created By: Travis Berthelot
                 @Override
                 public boolean processGD(final GDGameLayer[] gameLayerArray) throws Exception {
                     super.processGDStats(gameLayerArray);
+                    <xsl:if test="$hasElse">this.matchedForElse = false;</xsl:if>
+                    <xsl:if test="type='BuiltinCommonInstructions::Else' and $previousEvent">
+                    if (this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id($previousEvent),2)-65536)"/>].matchedForElse) { return false; }
+                    </xsl:if>
                         
                     //this.logUtil.putF(EVENT_AS_STRING_GD_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
                     
@@ -606,6 +627,7 @@ Created By: Travis Berthelot
                     <!-- A standalone linked-object condition runs the actions for each matching layer. -->
                     <xsl:if test="not(contains($foundSubProcessing, 'found')) and not(count(conditions) = 1 and conditions/type/value='LinkedObjects::PickObjectsLinkedTo')" >
                         
+                    <xsl:if test="$hasElse">this.matchedForElse = true;</xsl:if>
                         <xsl:call-template name="actionsProcessing" >
                             <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                             <xsl:with-param name="methodCall" >processGD(gameLayerArray)</xsl:with-param>
@@ -649,6 +671,10 @@ Created By: Travis Berthelot
                 @Override
                 public boolean processReleased() throws Exception {
                     super.processReleasedStats();
+                    <xsl:if test="$hasElse">this.matchedForElse = false;</xsl:if>
+                    <xsl:if test="type='BuiltinCommonInstructions::Else' and $previousEvent">
+                    if (this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id($previousEvent),2)-65536)"/>].matchedForElse) { return false; }
+                    </xsl:if>
 
                     //this.logUtil.putF(EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "release, this, this.globals.PROCESS_RELEASE);
 
@@ -677,6 +703,7 @@ Created By: Travis Berthelot
 
                     <xsl:if test="not(contains($foundSubProcessing, 'found'))" >
                         
+                    <xsl:if test="$hasElse">this.matchedForElse = true;</xsl:if>
                     <xsl:call-template name="actionsProcessing" >
                             <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                             <xsl:with-param name="methodCall" >processReleased()</xsl:with-param>

@@ -521,6 +521,9 @@ Created By: Travis Berthelot
         <xsl:if test="starts-with($expression, 'StartedTouchCount(') or starts-with($expression, 'GlobalVariable(')">this.gdUtil.</xsl:if>
         <xsl:choose>
             <xsl:when test="$expression='StartedTouchOrMouseCount()'">this.globals.instructions.startedTouches()</xsl:when>
+            <xsl:when test="starts-with($expression, 'VariableChildCount(')">
+                this.globals.instructions.repeatCount(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$expression"/></xsl:call-template>")
+            </xsl:when>
             <xsl:when test="contains($expression,'::') and /game/eventsFunctionsExtensions[name=substring-before($expression,'::')]/eventsFunctions[name=substring-before(substring-after($expression,'::'),'(') and functionType='Expression']">
                 this.globals.instructions.repeatExtensionCount(this.globals, this.gameGlobals,
                     GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(substring-before($expression,'('),':','_')"/>GDNode,

@@ -54,6 +54,7 @@ class GDSceneTweenTracks<Piece extends GDSceneBody> {
             case "bounce": case "easeOutBounce": return GDSceneTweenTracks.bounce(t);
             case "bouncePast": return t*2.75<1?GDSceneTweenTracks.bounce(t):2-GDSceneTweenTracks.bounce(t);
             case "easeInQuad": return t*t;
+            case "easeInCubic": return t*t*t;
             case "easeOutQuad": return 1-(1-t)*(1-t);
             case "easeOutCubic": return 1-Math.pow(1-t,3);
             case "easeOutQuart": return 1-Math.pow(1-t,4);

@@ -176,6 +176,10 @@ public class GDObject
 
     public int animationFrameCount() { return 0; }
 
+    public boolean setAnimationByIndex(final int index) {
+        return this.setAnimation(this.getAnimationFromIndex(index));
+    }
+
     public String getAnimationFromIndex(final int index) {
         return StringUtil.getInstance().EMPTY_STRING;
     }
@@ -273,6 +277,14 @@ public class GDObject
     public int BoundingBoxLeft() { return this.X(); }
     public int BoundingBoxBottom() { return this.Y2(); }
     public int BoundingBoxTop() { return this.Y(); }
+    public double XFromAngleAndDistance(final double degrees, final double distance) {
+        return this.CenterX() + distance * Math.cos(Math.toRadians(degrees));
+    }
+
+    public double YFromAngleAndDistance(final double degrees, final double distance) {
+        return this.CenterY() + distance * Math.sin(Math.toRadians(degrees));
+    }
+
     public int BoundingBoxCenterX() { return this.CenterX(); }
     public int BoundingBoxCenterY() { return this.CenterY(); }
 

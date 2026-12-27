@@ -3,15 +3,12 @@ package org.allbinary.game.scene3d;
 /** Linear light attenuation and opaque box shadows shared by desktop GLSL and GLSL ES. */
 class GDSceneLights {
     private static final int MAX_LIGHTS=8;
-    private static final String FRAGMENT =
-            "#version 120\n" +
+    private static final String LIGHTING =
             "uniform vec4 light[8], power[8], cone[8], params[8], lo[SHAPE_COUNT], hi[SHAPE_COUNT];\n" +
-            "uniform vec2 fogDistances; uniform vec3 fogColor; uniform float density;\n" +
-            "uniform int lights, shapes, textured; uniform vec3 ambient; uniform sampler2D surface;\n" +
-            "varying vec3 point, normal; varying vec4 tint;\n" +
+            "uniform int lights, shapes; uniform vec3 ambient;\n" +
             "bool blocked(vec3 origin,vec3 direction,float reach){\n" +
             " vec3 inverseDir=1.0/(direction+vec3(1e-7));\n" +
-            " for(int j=0;j<shapes;j++){\n" +
+            " for(int j=0;j<SHAPE_COUNT;j++){ if (j>=shapes) break;\n" +
             "  vec3 d0=(lo[j].xyz-origin)*inverseDir; vec3 d1=(hi[j].xyz-origin)*inverseDir;\n" +
             "  vec3 nearPlane=min(d0,d1), farPlane=max(d0,d1);\n" +
             "  float first=max(max(nearPlane.x,nearPlane.y),nearPlane.z);\n" +
@@ -19,10 +16,10 @@ class GDSceneLights {
             "  if(first>0.0 && first<reach && first<=last) return true;\n" +
             " } return false;\n" +
             "}\n" +
-            "void main(){\n" +
-            " vec3 N=normalize(normal); vec3 amount=ambient;\n" +
-            " for(int i=0;i<lights;i++){\n" +
-            "  bool sun=light[i].w<0.0; vec3 delta=sun?light[i].xyz:light[i].xyz-point;\n" +
+            "vec3 illumination(vec3 pos,vec3 surfaceNormal){\n" +
+            " vec3 N=normalize(surfaceNormal); vec3 amount=ambient;\n" +
+            " for(int i=0;i<8;i++){ if (i>=lights) break;\n" +
+            "  bool sun=light[i].w<0.0; vec3 delta=sun?light[i].xyz:light[i].xyz-pos;\n" +
             "  float distanceToLight=sun?100000.0:max(0.001,length(delta));\n" +
             "  vec3 L=normalize(delta); float cosine=max(dot(L,N),0.0); if(cosine<=0.0) continue;\n" +
             "  float strength=power[i].w*cosine;\n" +
@@ -35,10 +32,18 @@ class GDSceneLights {
             "    strength*=smoothstep(edge,max(edge+0.0001,cos(cone[i].w*(1.0-params[i].y))),c);\n" +
             "   }\n" +
             "  }\n" +
-            "  if(strength>0.0 && !(params[i].z>0.5 && blocked(point+N*0.08,L,distanceToLight))) amount+=power[i].rgb*strength;\n" +
+            "  if(strength>0.0 && !(params[i].z>0.5 && blocked(pos+N*0.08,L,distanceToLight))) amount+=power[i].rgb*strength;\n" +
             " }\n" +
+            " return pow(max(amount,vec3(0.0)),vec3(1.0/2.2));\n" +
+            "}\n";
+    private static final String FRAGMENT =
+            "#version 120\n" + GDSceneLights.LIGHTING +
+            "uniform vec2 fogDistances; uniform vec3 fogColor; uniform float density;\n" +
+            "uniform int textured; uniform sampler2D surface;\n" +
+            "varying vec3 point, normal; varying vec4 tint;\n" +
+            "void main(){\n" +
             " vec4 base=tint; if(textured!=0) base*=texture2D(surface,gl_TexCoord[0].xy);\n" +
-            " vec3 lit=base.rgb*pow(max(amount,vec3(0.0)),vec3(1.0/2.2));\n" +
+            " vec3 lit=base.rgb*illumination(point,normal);\n" +
             " if(fogDistances.y>fogDistances.x) lit=mix(lit,fogColor,smoothstep(fogDistances.x,fogDistances.y,1.0/gl_FragCoord.w));\n" +
             " if(density>0.0) lit=mix(lit,fogColor,1.0-exp(-pow(density/gl_FragCoord.w,2.0)));\n" +
             " gl_FragColor=vec4(lit,base.a);\n" +
@@ -77,6 +82,10 @@ class GDSceneLights {
         this.cones[index+3]=(float)Math.toRadians(radius);
     }
 
+
+    static String lighting(final int capacity) {
+        return GDSceneLights.LIGHTING.replace("SHAPE_COUNT", String.valueOf(capacity));
+    }
 
     static String fragment(final int capacity,final boolean mobile) {
         final String shader=GDSceneLights.FRAGMENT.replace("SHAPE_COUNT",String.valueOf(capacity));

@@ -607,7 +607,7 @@ Created By: Travis Berthelot
                         <xsl:variable name="behaviorName" select="substring-after(type, '::')"/>
                         <xsl:variable name="definition" select="/game/eventsFunctionsExtensions[name=$extensionName]/eventsBasedBehaviors[name=$behaviorName]"/>
                         <xsl:variable name="post" select="$definition/eventsFunctions[name='doStepPostEvents']"/>
-                        <xsl:if test="$post//actions and (type='FaceForward::FaceForward' or type='AutoTyping::Text_AutoTyping' or type='AdvancedProjectile::AdvancedProjectile' or type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement' or type='ScreenWrap::ScreenWrap' or not($post//actions[type/value!='SetStringVariable'])) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
+                        <xsl:if test="$post//actions and (type='FaceForward::FaceForward' or type='AutoTyping::Text_AutoTyping' or type='AdvancedProjectile::AdvancedProjectile' or type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement' or type='ScreenWrap::ScreenWrap' or type='StayOnScreen::StayOnScreen' or not($post//actions[type/value!='SetStringVariable'])) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
                         ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__doStepPostEventsGDNode)
                             .stepBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
                             <xsl:for-each select="$definition/propertyDescriptors">
@@ -867,6 +867,14 @@ Created By: Travis Berthelot
                                            break;
                                        </xsl:for-each>
                                    }
+                                   </xsl:if>
+                                   <!-- Rotate attached box sprites about the same center as their physics bodies.
+                                        The normal frame-sized rotation buffer clips the ends of long walls. -->
+                                   <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and not(effects)
+                                                 and animations/directions/sprites/centerPoint/automatic='true'
+                                                 and behaviors[type='Physics2::Physics2Behavior' and bodyType='Kinematic' and shape='Box']
+                                                 and behaviors[type='Sticker::Sticker' and not(OnlyFollowPosition='true')]">
+                                   gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
                                    </xsl:if>
                                    <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1 and name=../events//actions[type/value='RTSUnitSelection::RTSUnitSelection']/parameters[2]">
                                        <xsl:for-each select="effects[effectType='Outline'][1]">

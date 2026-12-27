@@ -3,9 +3,130 @@ package org.allbinary.game.scene3d;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 
 /** Native scene state that generated event blocks access on both backends. */
 public class GDSceneEventState<Actor extends GDSceneBody> {
+
+    static class OverlayState {
+        static final class Frame {
+            final String image;
+            final double x;
+            final double y;
+            Frame(final String image,final double x,final double y) {
+                this.image=image;
+                this.x=x;
+                this.y=y;
+            }
+        }
+        static final class Instance {
+            final String name;
+            final String layer;
+            final double x;
+            final double y;
+            String value="";
+            Instance(final String name,final String layer,final double x,final double y) {
+                this.name=name;
+                this.layer=layer;
+                this.x=x;
+                this.y=y;
+            }
+        }
+        boolean enabled;
+        final HashMap<String,LinkedHashMap<String,Frame>> sprites=new HashMap<>();
+        final HashSet<String> labelNames = new HashSet<>();
+        final ArrayList<Instance> instances=new ArrayList<>();
+
+        void sprite(final String name,final String animation,final String image,final double ox,final double oy) {
+            this.sprites.computeIfAbsent(name,key -> new LinkedHashMap<>()).put(animation,new Frame(image,ox,oy));
+        }
+        void create(final String name,final double x,final double y,final String layer) {
+            final Instance instance=new Instance(name,layer,x,y);
+            if (this.sprites.containsKey(name)) { instance.value=this.sprites.get(name).keySet().iterator().next(); }
+            this.instances.add(instance);
+        }
+        void value(final String name,final String value) {
+            for (int i=this.instances.size()-1;i>=0;i--) {
+                final Instance item=this.instances.get(i);
+                if (item.name.equals(name)) { item.value=value; return; }
+            }
+        }
+        String valueAt(final String name,final int index) {
+            int found=0;
+            for (final Instance item : this.instances) {
+                if (item.name.equals(name) && found++==index) { return item.value; }
+            }
+            return "";
+        }
+        boolean delete(final String name) {
+            if (!this.sprites.containsKey(name) && !this.labelNames.contains(name)) { return false; }
+            this.instances.removeIf(item -> item.name.equals(name));
+            return true;
+        }
+    }
+
+    protected static final class Button {
+        String pressedImage="";
+        final String name;
+        final String animation;
+        final String image;
+        double x;
+        double y;
+        boolean outlined;
+        boolean centered;
+        boolean interactive=true;
+        boolean flippedX;
+        int order;
+        String hover="";
+        String layer="";
+        boolean visible=true;
+        boolean jumpControl;
+        String checked="";
+        final double width;
+        final double height;
+        final double originX;
+        final double originY;
+        Button(final String name, final String animation, final String image, final double x, final double y,
+                final double width, final double height, final double originX, final double originY) {
+            this.width=width;
+            this.height=height;
+            this.originX=originX;
+            this.originY=originY;
+            this.name=name;
+            this.animation=animation;
+            this.image=image;
+            this.x=x;
+            this.y=y;
+        }
+    }
+    protected static final class Marker {
+        final HashMap<String,String> frames=new HashMap<>();
+        String animation="";
+        boolean visible=true;
+        double x;
+        double y;
+        double z;
+        double width;
+        double height;
+        Marker(final double x,final double y,final double z) {
+            this.x=x;
+            this.y=y;
+            this.z=z;
+        }
+        void pose(final String animation,final String image) {
+            if (this.animation.isEmpty()) { this.animation=animation; }
+            this.frames.put(animation,image);
+        }
+        double centerX() { return this.x+this.width/2; }
+        double centerY() { return this.y+this.height/2; }
+        void snap(final double w,final double h,final double dx,final double dy) {
+            this.x=w*Math.round((this.x-dx)/w)+dx;
+            this.y=h*Math.round((this.y-dy)/h)+dy;
+        }
+    }
+    protected final ArrayList<Button> buttons = new ArrayList<>();
+    protected final HashMap<String, Marker> markers = new HashMap<>();
+
     public final ArrayList<Actor> pieces=new ArrayList<>();
     public final HashMap<String,Double> numbers=new HashMap<>();
     protected final HashMap<String,Actor> selection=new HashMap<>();

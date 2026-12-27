@@ -16,6 +16,15 @@ Created By: Travis Berthelot
 <xsl:stylesheet version="1.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
 
+    <!-- processGD already binds picked operands. The other entry points use the first live object. -->
+    <xsl:template name="bindAngleSource">
+        <xsl:param name="source"/>
+        <xsl:param name="layoutIndex"/>
+        <xsl:variable name="sourceType">GD<xsl:call-template name="objectFactory"><xsl:with-param name="name" select="$source/name"/><xsl:with-param name="layoutIndex" select="$layoutIndex"/></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$source/name"/></xsl:variable>
+                        if (this.globals.<xsl:value-of select="$source/name"/>GDGameLayerList.size() == 0) { return false; }
+                        final <xsl:value-of select="$sourceType"/><xsl:text> </xsl:text><xsl:value-of select="$source/name"/> = (<xsl:value-of select="$sourceType"/>) ((GDGameLayer) this.globals.<xsl:value-of select="$source/name"/>GDGameLayerList.get(0)).gdObject;
+    </xsl:template>
+
     <xsl:template name="setAngleActionProcess" >
         <xsl:param name="forExtension" />
         <xsl:param name="layoutIndex" />
@@ -30,6 +39,16 @@ Created By: Travis Berthelot
 
                         <!-- Dotted utility calls and decimal literals are already valid Java expressions. -->
                         <xsl:variable name="angleOwner" select="substring-before(parameters[3], '.')" />
+                        <xsl:variable name="aimName" select="substring-before(substring-after(parameters[3], 'atan2('), '.AimDirectionY()')"/>
+                        <xsl:variable name="aimCall">this.gdUtil.ToDeg(this.gdUtil.atan2(<xsl:value-of select="$aimName"/>.AimDirectionY(),<xsl:value-of select="$aimName"/>.AimDirectionX()))</xsl:variable>
+                        <xsl:variable name="aimExpression" select="translate(parameters[3],' ','')"/>
+                        <xsl:variable name="aimSource" select="ancestor::layouts[1]/objects[type='TankConfiguration::CombinedTank' and name=$aimName and $aimExpression=string($aimCall)]"/>
+                        <xsl:variable name="angleExpression">
+                            <xsl:choose>
+                                <xsl:when test="$aimSource">Math.toDegrees(Math.atan2(<xsl:value-of select="$aimName"/>.AimDirectionY(), <xsl:value-of select="$aimName"/>.AimDirectionX()))</xsl:when>
+                                <xsl:otherwise><xsl:value-of select="parameters[3]"/></xsl:otherwise>
+                            </xsl:choose>
+                        </xsl:variable>
                         <xsl:variable name="angleUsesObject" select="$angleOwner != '' and (key('objectsByName', $angleOwner) or key('objectsGroupsByName', $angleOwner))" />
 
                         <xsl:variable name="beforeSecondParam0" ><xsl:value-of select="substring-before($param, '.')" /></xsl:variable>
@@ -121,11 +140,17 @@ Created By: Travis Berthelot
                         </xsl:if>
                         </xsl:for-each>
 
-                        final short angle = (short)                         <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
+                        <xsl:if test="$aimSource">
+                            <xsl:call-template name="bindAngleSource">
+                                <xsl:with-param name="source" select="$aimSource"/>
+                                <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                            </xsl:call-template>
+                        </xsl:if>
+                        final short angle = (short)(                         <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
                             <xsl:if test="contains(text(), 'Variable(')" ><xsl:value-of select="substring-before(text(), 'Variable(')" />Variable(<xsl:value-of select="substring-after(text(), 'Variable(')" /></xsl:if>
                             <xsl:if test="not(contains(text(), 'Variable('))" >
                             <xsl:if test="not($angleUsesObject)" >
-                                <xsl:value-of select="text()" />
+                                <xsl:value-of select="$angleExpression" />
                             </xsl:if>
                             <xsl:if test="$angleUsesObject" >
                                 (((GDGameLayer) <xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayer)).gdObject.<xsl:value-of select="substring-after(text(), '.')" />
@@ -135,7 +160,7 @@ Created By: Travis Berthelot
                         <xsl:if test="position() != last()" >
                             <xsl:text> </xsl:text>
                         </xsl:if>
-                        </xsl:for-each>;
+                        </xsl:for-each>);
                                         
 <xsl:text>                        </xsl:text><xsl:value-of select="$paramOneNameObjectsGroups" />GDGameLayer<xsl:for-each select="parameters" ><xsl:if test="position() = 1" >.gdObject.setAngle(angle</xsl:if><xsl:if test="position() = last()" >, <xsl:value-of select="$paramOneNameObjectsGroups" />GDGameLayer);<xsl:text>&#10;</xsl:text>
 
@@ -238,11 +263,17 @@ Created By: Travis Berthelot
                         </xsl:if>
                         </xsl:for-each>
 
-                        final short angle = (short)                         <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
+                        <xsl:if test="$aimSource">
+                            <xsl:call-template name="bindAngleSource">
+                                <xsl:with-param name="source" select="$aimSource"/>
+                                <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                            </xsl:call-template>
+                        </xsl:if>
+                        final short angle = (short)(                         <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
                             <xsl:if test="contains(text(), 'Variable(')" ><xsl:value-of select="substring-before(text(), 'Variable(')" />Variable(<xsl:value-of select="substring-after(text(), 'Variable(')" /></xsl:if>
                             <xsl:if test="not(contains(text(), 'Variable('))" >
                             <xsl:if test="not($angleUsesObject)" >
-                                <xsl:value-of select="text()" />
+                                <xsl:value-of select="$angleExpression" />
                             </xsl:if>
                             <xsl:if test="$angleUsesObject" >
                                 (((GDGameLayer) <xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>GDGameLayer)).gdObject.<xsl:value-of select="substring-after(text(), '.')" />
@@ -252,7 +283,7 @@ Created By: Travis Berthelot
                         <xsl:if test="position() != last()" >
                             <xsl:text> </xsl:text>
                         </xsl:if>
-                        </xsl:for-each>;
+                        </xsl:for-each>);
                         
                     <xsl:for-each select="parameters" >
                         <xsl:if test="position() = 1" >final GDGameLayer <xsl:value-of select="$paramOneNameObjectsGroups" />GDGameLayer = (GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="text()" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="text()" />GDGameLayerList.get(index);<xsl:text>&#10;</xsl:text></xsl:if>
@@ -295,11 +326,11 @@ Created By: Travis Berthelot
                         <xsl:variable name="params" ><xsl:for-each select="parameters" >//<xsl:value-of select="translate(translate(text(), '&#10;', ''), '\&#34;', '')" />,</xsl:for-each></xsl:variable>
                         <xsl:call-template name="siblingOrParentOrList" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param></xsl:call-template>
 
-                        final short angle = (short) <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
+                        final short angle = (short)( <xsl:for-each select="parameters" ><xsl:if test="position() = 3" >
                             <xsl:if test="contains(text(), 'Variable(')" ><xsl:value-of select="substring-before(text(), 'Variable(')" />Variable(<xsl:value-of select="substring-after(text(), 'Variable(')" /></xsl:if>
                             <xsl:if test="not(contains(text(), 'Variable('))" >
                             <xsl:if test="not($angleUsesObject)" >
-                                <xsl:value-of select="text()" />
+                                <xsl:value-of select="$angleExpression" />
                             </xsl:if>
                             <xsl:if test="$angleUsesObject" >
                                 <xsl:call-template name="paramIndexedArray" ><xsl:with-param name="createdObjectsAsString" ><xsl:value-of select="$createdObjectsAsString" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="substring-after(text(), '.')" />
@@ -309,7 +340,7 @@ Created By: Travis Berthelot
                         <xsl:if test="position() != last()" >
                             <xsl:text> </xsl:text>
                         </xsl:if>
-                        </xsl:for-each>;
+                        </xsl:for-each>);
 
                         <xsl:value-of select="$name" />.setAngle(angle, <xsl:value-of select="$name" />GDGameLayer);<xsl:text>&#10;</xsl:text>
 

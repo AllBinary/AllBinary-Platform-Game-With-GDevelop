@@ -79,6 +79,7 @@ public final class GDPhysicsWorld {
         short angle;
         int seen;
         int dragId;
+        int dragPointer = GDInstructionState.NO_PHYSICS_POINTER;
         boolean trackingContacts;
         final IdentityHashMap<Body,Boolean> previousContacts = new IdentityHashMap<>();
 
@@ -100,6 +101,21 @@ public final class GDPhysicsWorld {
     }
 
     boolean ready() { return this.frame > 0; }
+
+    // Loads run after bind and before step. Reused bodies must start at the restored
+    // pose with the same resting velocity as freshly created sprite instances.
+    void restorePlacement(final GDGameLayer layer) {
+        if (!this.bodies.containsKey(layer)) { return; }
+        final Entry entry = this.bodies.get(layer);
+        final GDObject object = layer.gdObject;
+        entry.x = object.X();
+        entry.y = object.Y();
+        entry.angle = object.Angle();
+        entry.body.setTransform(this.center(object), (float)Math.toRadians(entry.angle));
+        entry.body.setLinearVelocity(new Vec2());
+        entry.body.setAngularVelocity(0);
+        entry.body.setAwake(true);
+    }
 
     public void begin(final double scale, final double gravityX, final double gravityY) {
         this.cameraTargets.clear();
@@ -516,10 +532,17 @@ public final class GDPhysicsWorld {
         while (it.hasNext()) {
             final GDGameLayer layer = it.next();
             final Entry entry = this.bodies.get(layer);
-            // Bindings precede scene events. Honor angle assignments made in those events before integrating.
-            if (entry.seen == this.frame && !layer.isDestroyed() && entry.angle != layer.gdObject.Angle()) {
-                entry.body.setTransform(entry.body.getPosition(),(float)Math.toRadians(layer.gdObject.Angle()));
-                entry.body.setAwake(true);
+            // Persistent event forces move the sprite after bind. Integrate from the moved
+            // position so the body writeback does not discard each frame's displacement.
+            if (entry.seen == this.frame && !layer.isDestroyed()) {
+                final GDObject object = layer.gdObject;
+                final boolean moved = (entry.x != object.X() || entry.y != object.Y())
+                        && state.eventForces.speed(layer) > 0;
+                if (moved || entry.angle != object.Angle()) {
+                    final Vec2 position = moved ? this.center(object) : entry.body.getPosition();
+                    entry.body.setTransform(position, (float)Math.toRadians(object.Angle()));
+                    entry.body.setAwake(true);
+                }
             }
             if (entry.seen != this.frame || layer.isDestroyed()) {
                 final Iterator<Joint> joints = this.joints.values().iterator();
@@ -537,11 +560,18 @@ public final class GDPhysicsWorld {
             entry.rememberContacts();
             final Config config = entry.config;
             if (!config.draggable) { continue; }
-            if (entry.dragId == 0 && state.touchStarted && state.pointerDown(config.button) && state.pressing(layer)) {
-                entry.dragId = this.mouse(layer,state.pointerX(),state.pointerY(),config.force,config.frequency,config.damping);
+            if (entry.dragId == 0 && state.touchStarted && state.pointerDown(config.button)) {
+                entry.dragPointer = state.physicsPress(layer);
+                if (entry.dragPointer != GDInstructionState.NO_PHYSICS_POINTER) {
+                    entry.dragId = this.mouse(layer, state.physicsPointer(layer, entry.dragPointer, true, true),
+                            state.physicsPointer(layer, entry.dragPointer, true, false), config.force, config.frequency, config.damping);
+                }
             }
             if (entry.dragId > 0) {
-                if (state.pointerDown(config.button)) { this.target(entry.dragId,state.pointerX(),state.pointerY()); }
+                if (state.pointerDown(config.button) && state.physicsHeld(entry.dragPointer)) {
+                    this.target(entry.dragId, state.physicsPointer(layer, entry.dragPointer, false, true),
+                            state.physicsPointer(layer, entry.dragPointer, false, false));
+                }
                 else { this.remove(entry.dragId); entry.dragId = 0; }
             }
         }

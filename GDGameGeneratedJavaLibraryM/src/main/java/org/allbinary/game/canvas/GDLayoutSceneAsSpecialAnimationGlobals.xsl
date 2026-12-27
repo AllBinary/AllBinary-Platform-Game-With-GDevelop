@@ -251,7 +251,9 @@ Created By: Travis Berthelot
 
                         <xsl:for-each select="animations" >
                             <xsl:variable name="animationName"><xsl:call-template name="javaAnimationConstant"/></xsl:variable>
-                            <xsl:if test="string-length($animationName) and not(/game//children/name = current()/name and translate(name,'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ') = $animationName)" >
+                            <!-- The layout already exposes an identical constant for an object type such as Sprite. -->
+                            <xsl:if test="string-length($animationName) and not(ancestor::layouts[1]/objects/type = name)
+                                          and not(/game//children/name = current()/name and translate(name,'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ') = $animationName)" >
                                 <xsl:variable name="nodeId" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:variable>
                                 <xsl:variable name="name" ><xsl:value-of select="name" /></xsl:variable>
 

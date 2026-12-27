@@ -213,56 +213,32 @@ Created By: Travis Berthelot
                 
                 final Rectangle <xsl:value-of select="name" />LayerInfo = new Rectangle(
                                 this.pointFactory.createXY(
-                                <xsl:if test="animations/directions/sprites/originPoint/x != 0" >
+                                <xsl:if test="(animations/directions/sprites/originPoint/x)[1] != 0" >
                                 (<xsl:value-of select="animations/directions/sprites/originPoint/x" /> * 36 / 25) - (<xsl:value-of select="animations/directions/sprites/originPoint/x" />), 
                                 </xsl:if>
-                                <xsl:if test="animations/directions/sprites/originPoint/x = 0" >
+                                <xsl:if test="not((animations/directions/sprites/originPoint/x)[1] != 0)" >
                                 0, 
                                 </xsl:if>
-                                <xsl:if test="animations/directions/sprites/originPoint/y != 0" >
+                                <xsl:if test="(animations/directions/sprites/originPoint/y)[1] != 0" >
                                 (<xsl:value-of select="animations/directions/sprites/originPoint/y" /> * 36 / 25) - (<xsl:value-of select="animations/directions/sprites/originPoint/y" />)
                                 </xsl:if>
-                                <xsl:if test="animations/directions/sprites/originPoint/y = 0" >
+                                <xsl:if test="not((animations/directions/sprites/originPoint/y)[1] != 0)" >
                                 0
                                 </xsl:if>
                                 ),
-                                <xsl:if test="not(animations/directions/sprites/originPoint) or animations/directions/sprites/originPoint/x = 0" >//</xsl:if>(int) (<xsl:value-of select="animations/directions/sprites/originPoint/x" /> * animationScale), (int) (<xsl:value-of select="animations/directions/sprites/originPoint/y" /> * animationScale)
-                                //old - <xsl:for-each select=".." ><xsl:for-each select="instances" ><xsl:if test="name = $name" ><xsl:if test="height = 0 or width = 0 or not(height) or not(width)" ><xsl:if test="animations/directions/sprites/originPoint/x = 0" ><xsl:value-of select="$name" />ImageArray[0].getWidth(), <xsl:value-of select="$name" />ImageArray[0].getHeight()</xsl:if></xsl:if><xsl:if test="height != 0 and width != 0" ><xsl:value-of select="width" />, <xsl:value-of select="height" /></xsl:if></xsl:if></xsl:for-each></xsl:for-each>
-                                <!--
-                                -->
-                                <xsl:variable name="hasOriginPointX" ><xsl:if test="animations/directions/sprites/originPoint/x = 0" >found</xsl:if></xsl:variable>
-                                <xsl:for-each select=".." >
-                                    <xsl:variable name="hasInstance" ><xsl:for-each select="instances" ><xsl:if test="name = $name" >found</xsl:if></xsl:for-each></xsl:variable>
-                                    <xsl:if test="not(contains($hasInstance, 'found'))" >
-                                        //No instance available - probably should not set instance values here anyways.
-                                        <xsl:if test="contains($hasOriginPointX, 'found')" >
-                                        //<xsl:value-of select="$name" />ImageArray[0].getHeight(), <xsl:value-of select="$name" />ImageArray[0].getHeight()<xsl:text>&#10;</xsl:text>
-                                        0, 0
-                                        </xsl:if>                                    
-                                    </xsl:if>
-                                    <xsl:for-each select="instances" >
-                                        <xsl:if test="name = $name" >
-                                        <xsl:if test="not(preceding-sibling::instances[name = $name])" >
-                                            <xsl:if test="contains(name, 'btn_')" >
-                                                //btn_ - found
-                                                (int) (<xsl:value-of select="$name" />ImageArray[0].getWidth() * scaleTouchButtons), (int) (<xsl:value-of select="$name" />ImageArray[0].getHeight() * scaleTouchButtons)
-                                            </xsl:if>
-                                            <xsl:if test="not(contains(name, 'btn_'))" >
-                                                //btn_ - not 2
-                                                <xsl:if test="height = 0 or width = 0 or not(height) or not(width)" >
-                                                    <xsl:if test="contains($hasOriginPointX, 'found')" >
-                                                        //<xsl:value-of select="$name" />ImageArray[0].getWidth(), <xsl:value-of select="$name" />ImageArray[0].getHeight()<xsl:text>&#10;</xsl:text>
-                                                        0, 0
-                                                    </xsl:if>
-                                                </xsl:if>
-                                                <xsl:if test="height != 0 and width != 0" >
-                                                    <xsl:value-of select="width" />, <xsl:value-of select="height" />
-                                                </xsl:if>
-                                            </xsl:if>
-                                        </xsl:if>
-                                        </xsl:if>
-                                    </xsl:for-each>
-                                </xsl:for-each>
+                                <xsl:variable name="placed" select="../instances[name = $name][1]"/>
+                                <xsl:choose>
+                                    <xsl:when test="$placed and contains($name, 'btn_')">
+                                        (int) (<xsl:value-of select="$name"/>ImageArray[0].getWidth() * scaleTouchButtons), (int) (<xsl:value-of select="$name"/>ImageArray[0].getHeight() * scaleTouchButtons)
+                                    </xsl:when>
+                                    <xsl:when test="$placed/width &gt; 0 and $placed/height &gt; 0">
+                                        <xsl:value-of select="$placed/width"/>, <xsl:value-of select="$placed/height"/>
+                                    </xsl:when>
+                                    <xsl:when test="(animations/directions/sprites/originPoint/x)[1] != 0">
+                                        (int) (<xsl:value-of select="animations/directions/sprites/originPoint/x"/> * animationScale), (int) (<xsl:value-of select="animations/directions/sprites/originPoint/y"/> * animationScale)
+                                    </xsl:when>
+                                    <xsl:otherwise>0, 0</xsl:otherwise>
+                                </xsl:choose>
                                 );
 
                                 <xsl:variable name="layerName" ><xsl:value-of select="name" /></xsl:variable>
@@ -930,21 +906,21 @@ Created By: Travis Berthelot
                 
                 final Rectangle <xsl:value-of select="name" />LayerInfo = new Rectangle(
                                 pointFactory.createXY(
-                                <xsl:if test="animations/directions/sprites/originPoint/x != 0" >
+                                <xsl:if test="(animations/directions/sprites/originPoint/x)[1] != 0" >
                                 (<xsl:value-of select="animations/directions/sprites/originPoint/x" /> * 36 / 25) - (<xsl:value-of select="animations/directions/sprites/originPoint/x" />), 
                                 </xsl:if>
-                                <xsl:if test="animations/directions/sprites/originPoint/x = 0" >
+                                <xsl:if test="not((animations/directions/sprites/originPoint/x)[1] != 0)" >
                                 0, 
                                 </xsl:if>
-                                <xsl:if test="animations/directions/sprites/originPoint/y != 0" >
+                                <xsl:if test="(animations/directions/sprites/originPoint/y)[1] != 0" >
                                 (<xsl:value-of select="animations/directions/sprites/originPoint/y" /> * 36 / 25) - (<xsl:value-of select="animations/directions/sprites/originPoint/y" />)
                                 </xsl:if>
-                                <xsl:if test="animations/directions/sprites/originPoint/y = 0" >
+                                <xsl:if test="not((animations/directions/sprites/originPoint/y)[1] != 0)" >
                                 0
                                 </xsl:if>
                                 ),
-                                <xsl:if test="animations/directions/sprites/originPoint/x = 0" >//</xsl:if>(int) (<xsl:value-of select="animations/directions/sprites/originPoint/x" /> / scale), (int) (<xsl:value-of select="animations/directions/sprites/originPoint/y" /> / scale)
-                                <xsl:if test="animations/directions/sprites/originPoint/x = 0" ><xsl:value-of select="$name" />ImageArray[0].getWidth(), <xsl:value-of select="$name" />ImageArray[0].getHeight()</xsl:if>
+                                <xsl:if test="not((animations/directions/sprites/originPoint/x)[1] != 0)" >//</xsl:if>(int) (<xsl:value-of select="animations/directions/sprites/originPoint/x" /> / scale), (int) (<xsl:value-of select="animations/directions/sprites/originPoint/y" /> / scale)
+                                <xsl:if test="not((animations/directions/sprites/originPoint/x)[1] != 0)" ><xsl:value-of select="$name" />ImageArray[0].getWidth(), <xsl:value-of select="$name" />ImageArray[0].getHeight()</xsl:if>
                                 );
 
                                 <xsl:variable name="layerName" ><xsl:value-of select="name" /></xsl:variable>

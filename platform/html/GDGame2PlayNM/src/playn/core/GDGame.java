@@ -6,7 +6,10 @@ import react.Slot;
 import javax.microedition.lcdui.Image;
 import javax.microedition.lcdui.Graphics;
 import org.microemu.device.playn.PlaynCanvasDisplayGraphics;
+import org.allbinary.animation.IndexedAnimation;
+import org.allbinary.animation.image.AllBinaryHTMLImageRotationAnimation;
 import org.allbinary.game.layer.GDCameraProjection;
+import org.allbinary.game.layout.GDUtil;
 import org.allbinary.game.layer.GDRichText;
 import org.allbinary.game.layer.GDWorldImage;
 import org.allbinary.game.layout.GDPointer;
@@ -45,6 +48,7 @@ public class GDGame
     private final int DEVICE_ID = 0;
     private boolean physicalSpaceDown;
     private boolean physicalControlDown;
+    private boolean physicalReturnDown;
     private final boolean[] physicalDigitsDown = new boolean[10];
     private final boolean[] physicalLettersDown = new boolean[26];
     private final BrowserPointer pointer = new BrowserPointer();
@@ -92,6 +96,85 @@ public class GDGame
         GDPointer.install(this.pointer);
         GDRichText.install(new GDPlayNRichText());
         GDCameraProjection.install(new GDCameraProjection() {
+            @Override
+            public void prepareSprite(final IndexedAnimation animation) {
+                if (animation instanceof AllBinaryHTMLImageRotationAnimation) {
+                    // Synchronize AngleInfo with frame zero even for sprites whose
+                    // animation behavior never explicitly sets a rotation frame.
+                    animation.setFrame(0);
+                }
+            }
+
+            private void project(final CoreCanvas canvas, final float scale, final boolean mirrored, final int axis) {
+                final GDUtil util = GDUtil.getInstance();
+                canvas.save();
+                canvas.transform(scale, 0, 0, mirrored ? -scale : scale,
+                        util.SceneWindowWidth() * (1 - scale) / 2,
+                        util.SceneWindowHeight() * (1 - scale) / 2 + axis * scale);
+            }
+
+            @Override
+            public void transform(final Graphics graphics, final double zoom) {
+                if (graphics instanceof PlaynCanvasDisplayGraphics) {
+                    final CoreCanvas canvas = ((PlaynCanvasDisplayGraphics) graphics).getCanvas();
+                    if (zoom == 1.0) {
+                        canvas.restore();
+                    } else {
+                        this.project(canvas, (float) zoom, false, 0);
+                    }
+                }
+            }
+
+            @Override
+            public void reflect(final Graphics graphics, final double zoom, final int y, final int height) {
+                if (graphics instanceof PlaynCanvasDisplayGraphics) {
+                    this.project(((PlaynCanvasDisplayGraphics) graphics).getCanvas(), (float) zoom, true, 2 * y + height);
+                }
+            }
+
+            @Override
+            public int clipViewport(final Graphics graphics, final int x, final int y, final int width, final int height) {
+                if (!(graphics instanceof PlaynCanvasDisplayGraphics)) {
+                    return super.clipViewport(graphics, x, y, width, height);
+                }
+                final CoreCanvas canvas = ((PlaynCanvasDisplayGraphics) graphics).getCanvas();
+                canvas.save();
+                canvas.clipRect(x, y, width, height);
+                return 1;
+            }
+
+            @Override
+            public void restoreViewport(final Graphics graphics, final int saved, final int x, final int y, final int width, final int height) {
+                if (saved == 1 && graphics instanceof PlaynCanvasDisplayGraphics) {
+                    ((PlaynCanvasDisplayGraphics) graphics).getCanvas().restore();
+                } else {
+                    super.restoreViewport(graphics, saved, x, y, width, height);
+                }
+            }
+
+            @Override
+            public boolean viewport(final Graphics graphics, final int x, final int y, final float scaleX, final float scaleY) {
+                if (!(graphics instanceof PlaynCanvasDisplayGraphics)) { return false; }
+                final CoreCanvas canvas = ((PlaynCanvasDisplayGraphics) graphics).getCanvas();
+                canvas.save();
+                canvas.transform(scaleX, 0, 0, scaleY, x, y);
+                return true;
+            }
+
+            @Override
+            public boolean supportsSliderRotation() { return true; }
+
+            @Override
+            public void rotateSlider(final Graphics graphics, final double zoom, final int angle, final int centerX, final int centerY) {
+                if (graphics instanceof PlaynCanvasDisplayGraphics) {
+                    final CoreCanvas canvas = ((PlaynCanvasDisplayGraphics) graphics).getCanvas();
+                    if (zoom == 1.0) { canvas.save(); }
+                    canvas.translate(centerX, centerY);
+                    canvas.rotate((float) Math.toRadians(angle));
+                    canvas.translate(-centerX, -centerY);
+                }
+            }
+
             @Override
             public boolean readFrame(final Graphics graphics, final int[] pixels, final int width, final int height) {
                 if (!(graphics instanceof PlaynCanvasDisplayGraphics)) {
@@ -244,15 +327,33 @@ public class GDGame
         //this.getCurrentDisplayable().keyRepeated(event.keyCode());
     }
 
+    private int formKeyCode(final Key key) {
+        // Form fields need printable key codes before the game's WASD mapping.
+        if (key.ordinal() >= Key.A.ordinal() && key.ordinal() <= Key.Z.ordinal()) {
+            return 'A' + key.ordinal() - Key.A.ordinal();
+        }
+        if (key.ordinal() >= Key.K0.ordinal() && key.ordinal() <= Key.K9.ordinal()) {
+            return '0' + key.ordinal() - Key.K0.ordinal();
+        }
+        if (key == Key.BACKSPACE) { return 8; }
+        if (key == Key.DELETE) { return 127; }
+        if (key == Key.SPACE) { return 32; }
+        return this.playNToAllBinaryKeyInputUtil.PLAYN_KEY_ORDINAL_TO_CANVAS_KEY[key.ordinal()];
+    }
+
     @Override
     public void onKeyDown(final CoreKeyboard.KeyEvent event)
     {
         if (event.key == Key.SPACE && this.physicalSpaceDown) { return; }
         if (event.key == Key.CONTROL && this.physicalControlDown) { return; }
+        if (event.key == Key.ENTER && this.physicalReturnDown) { return; }
         //logUtil.put(CommonLabels.getInstance().START_LABEL + event.key(), this, "onKeyDown");
     
         try {
-            this.rawKeyEventHandler.fireEvent(event.key.ordinal(), this.DEVICE_ID, true);
+            final int formKey = this.formKeyCode(event.key);
+            if (formKey >= 0) {
+                this.rawKeyEventHandler.fireEvent(formKey, this.DEVICE_ID, false);
+            }
         } catch(Exception e) {
             this.logUtil.put(CommonLabels.getInstance().START_LABEL + event.key.ordinal(), this, "onKeyDown", e);
         }
@@ -262,6 +363,10 @@ public class GDGame
         if (letter >= 0 && letter < this.physicalLettersDown.length
                 && (this.physicalLettersDown[letter] || GDGameInputProcessor.enqueueBoundLetter('A' + letter, true))) {
             this.physicalLettersDown[letter] = true;
+            return;
+        }
+        if (key == Key.ENTER && GDGameInputProcessor.enqueueReturn(true)) {
+            this.physicalReturnDown = true;
             return;
         }
         if (key == Key.CONTROL && GDGameInputProcessor.enqueueControl(true)) {
@@ -288,6 +393,11 @@ public class GDGame
     @Override
     public void onKeyUp(final CoreKeyboard.KeyEvent event)
     {
+        if (event.key == Key.ENTER && this.physicalReturnDown) {
+            this.physicalReturnDown = false;
+            GDGameInputProcessor.enqueueReturn(false);
+            return;
+        }
         if (event.key == Key.CONTROL && this.physicalControlDown) {
             this.physicalControlDown = false;
             GDGameInputProcessor.enqueueControl(false);

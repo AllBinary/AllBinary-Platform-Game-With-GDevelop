@@ -51,6 +51,13 @@ public class GDVariableNameUtil {
         return value instanceof Boolean ? ((Boolean) value).booleanValue() : old;
     }
 
+    // The generated setter knows the field's component type even on platforms without reflection.
+    @SuppressWarnings("unchecked")
+    public <T> T arrayValue(final T current, final Object value) {
+        if (value != null && current.getClass() == value.getClass()) { return (T) value; }
+        return current;
+    }
+
     public String convert(final String old, final Object value) {
         return value.toString();
     }

@@ -42,7 +42,7 @@ class GDSceneTerrainData {
     private static double sample(final int x,final int y,final int seed) {
         int bits=x*374761393+y*668265263+seed*982451653;
         bits=(bits^(bits>>>13))*1274126177;
-        return Integer.toUnsignedLong(bits^(bits>>>16))/4294967296.0;
+        return ((bits ^ (bits >>> 16)) & 0xffffffffL) / 4294967296.0;
     }
 
     private static double interpolate(final double start,final double end,final double fraction) {

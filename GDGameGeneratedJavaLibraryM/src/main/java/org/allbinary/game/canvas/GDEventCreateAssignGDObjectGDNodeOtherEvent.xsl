@@ -65,10 +65,6 @@ Created By: Travis Berthelot
 
             </xsl:when>
             
-            <xsl:when test="type = 'BuiltinCommonInstructions::Else'" >
-            //<xsl:value-of select="type" /> NOT_IMPLEMENTED
-            throw new RuntimeException();
-            </xsl:when>
             
             <xsl:when test="type = 'BuiltinCommonInstructions::ForEach'" >
 
@@ -82,7 +78,7 @@ Created By: Travis Berthelot
             this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />] = GD<xsl:value-of select="$layoutIndex" />BuiltIn<xsl:value-of select="$lastDigit2" />GDNodes.getInstance().NODE_<xsl:value-of select="$selectedNodeId" />;
 
             </xsl:when>
-            <xsl:when test="type = 'BuiltinCommonInstructions::Standard' or 
+            <xsl:when test="type = 'BuiltinCommonInstructions::Standard' or type = 'BuiltinCommonInstructions::Else' or
                           type = 'BuiltinCommonInstructions::ForEachChildVariable' or 
                           type = 'BuiltinCommonInstructions::While' or 
                           type = 'BuiltinCommonInstructions::Group' or 
@@ -176,7 +172,7 @@ Created By: Travis Berthelot
             import org.allbinary.game.canvas.node.builtin.GD<xsl:value-of select="$layoutIndex" />BuiltIn<xsl:value-of select="$lastDigit2" />GDNodes;
 
             </xsl:when>
-            <xsl:when test="type = 'BuiltinCommonInstructions::Standard' or 
+            <xsl:when test="type = 'BuiltinCommonInstructions::Standard' or type = 'BuiltinCommonInstructions::Else' or
                           type = 'BuiltinCommonInstructions::ForEachChildVariable' or 
                           type = 'BuiltinCommonInstructions::While' or 
                           type = 'BuiltinCommonInstructions::Group' or 

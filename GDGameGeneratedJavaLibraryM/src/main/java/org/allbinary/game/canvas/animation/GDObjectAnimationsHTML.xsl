@@ -127,7 +127,7 @@ Created By: Travis Berthelot
 
                 <xsl:variable name="hasMoreThanOneImage" ><xsl:for-each select="animations" ><xsl:for-each select="directions/sprites/image" ><xsl:if test="position() != 1" >found</xsl:if></xsl:for-each></xsl:for-each></xsl:variable>
                 <xsl:variable name="hasMoreThanOneImageOrRotationDisabled" ><xsl:if test="contains($hasMoreThanOneImage, 'found')" >found</xsl:if><xsl:if test="/game/properties/custom[name = name and rotation]" >found</xsl:if></xsl:variable>
-                <xsl:variable name="hasOriginPointX" ><xsl:if test="animations/directions/sprites/originPoint/x = 0" >found</xsl:if></xsl:variable>
+                <xsl:variable name="hasOriginPointX" ><xsl:if test="not((animations/directions/sprites/originPoint/x)[1] != 0)" >found</xsl:if></xsl:variable>
                 final AnimationInterfaceFactoryInterface[] <xsl:value-of select="name" />AnimationInterfaceFactoryInterfaceArray = new AnimationInterfaceFactoryInterface[] {
                 <xsl:for-each select="animations" >
                     <xsl:for-each select="directions" >
@@ -202,20 +202,20 @@ Created By: Travis Berthelot
                 
                 final Rectangle <xsl:value-of select="name" />LayerInfo = new Rectangle(
                                 this.pointFactory.createXY(
-                                <xsl:if test="animations/directions/sprites/originPoint/x != 0" >
+                                <xsl:if test="(animations/directions/sprites/originPoint/x)[1] != 0" >
                                 (<xsl:value-of select="round(animations/directions/sprites/originPoint/x)" /> * 36 / 25) - (<xsl:value-of select="round(animations/directions/sprites/originPoint/x)" />),
                                 </xsl:if>
-                                <xsl:if test="animations/directions/sprites/originPoint/x = 0" >
+                                <xsl:if test="not((animations/directions/sprites/originPoint/x)[1] != 0)" >
                                 0, 
                                 </xsl:if>
-                                <xsl:if test="animations/directions/sprites/originPoint/y != 0" >
+                                <xsl:if test="(animations/directions/sprites/originPoint/y)[1] != 0" >
                                 (<xsl:value-of select="round(animations/directions/sprites/originPoint/y)" /> * 36 / 25) - (<xsl:value-of select="round(animations/directions/sprites/originPoint/y)" />)
                                 </xsl:if>
-                                <xsl:if test="animations/directions/sprites/originPoint/y = 0" >
+                                <xsl:if test="not((animations/directions/sprites/originPoint/y)[1] != 0)" >
                                 0
                                 </xsl:if>
                                 ),
-                                <xsl:if test="not(animations/directions/sprites/originPoint) or animations/directions/sprites/originPoint/x = 0" >//</xsl:if>(int) (<xsl:value-of select="round(animations/directions/sprites/originPoint/x)" /> * animationScale), (int) (<xsl:value-of select="round(animations/directions/sprites/originPoint/y)" /> * animationScale)
+                                <xsl:if test="not(animations/directions/sprites/originPoint) or not((animations/directions/sprites/originPoint/x)[1] != 0)" >//</xsl:if>(int) (<xsl:value-of select="round(animations/directions/sprites/originPoint/x)" /> * animationScale), (int) (<xsl:value-of select="round(animations/directions/sprites/originPoint/y)" /> * animationScale)
                                 //old - <xsl:for-each select=".." ><xsl:for-each select="instances" ><xsl:if test="name = $name" ><xsl:if test="height = 0 or width = 0 or not(height) or not(width)" ><xsl:if test="animations/directions/sprites/originPoint/x = 0" ><xsl:value-of select="$name" />ImageArray[0].getWidth(), <xsl:value-of select="$name" />ImageArray[0].getHeight()</xsl:if></xsl:if><xsl:if test="height != 0 and width != 0 and contains($hasOriginPointX, 'found')" ><xsl:value-of select="round(width)" />, <xsl:value-of select="round(height)" /></xsl:if></xsl:if></xsl:for-each></xsl:for-each>
                                 <!--
                                 -->
@@ -261,112 +261,36 @@ Created By: Travis Berthelot
                                 </xsl:variable>
                 this.addRectangle(this.specialAnimationResources.<xsl:value-of select="$nameInUpperCase" />_RECTANGLE_NAME, <xsl:value-of select="name" />LayerInfo);
 
-                <xsl:variable name="animationName1" ><xsl:for-each select="animations" ><xsl:if test="position() = 1" ><xsl:value-of select="$name" /><xsl:value-of select="name" />1</xsl:if></xsl:for-each></xsl:variable>
-                
-                <xsl:for-each select="animations" >
-<!--                 //Animation name = <xsl:value-of select="name" />-->
-<!--                         or contains($name, 'MaskEnemy')-->
-                    <xsl:if test="not(name or contains($name, 'Attack') or contains($name, 'Projectile')) or string-length(name) = 0 or $name = 'Player'" >
-                    //Not (Attack or Projectile) or Name Empty or Player
-                    <xsl:variable name="animationName" ><xsl:value-of select="name" /></xsl:variable>
-                    <xsl:variable name="animationPosition" ><xsl:value-of select="position()" /></xsl:variable>
-                    <xsl:variable name="animationTotal" ><xsl:value-of select="last()" /></xsl:variable>
-
-                    <xsl:variable name="hasCustomCollisionMask" >
-                        <xsl:for-each select="directions" >
-                            <xsl:for-each select="sprites" >                                                        
-                                <xsl:if test="hasCustomCollisionMask = 'true'" >
-                                    <xsl:if test="position() = 1" >found</xsl:if>
-                                </xsl:if>
-                            </xsl:for-each>
-                        </xsl:for-each>
-                    </xsl:variable>
-
-                    <xsl:if test="$animationPosition = 1" >
-                        <xsl:if test="contains($hasMoreThanOneImageOrRotationDisabled, 'found')" >
-                final Rectangle[][] rectangleArrayOfArrays = new Rectangle[<xsl:value-of select="$animationTotal" />][0];
-                        </xsl:if>
-                        <xsl:if test="not(contains($hasMoreThanOneImageOrRotationDisabled, 'found'))" >
-                final Rectangle[][] rectangleArrayOfArrays = new Rectangle[<xsl:value-of select="$animationTotal" />][360];
-                        </xsl:if>
-                    </xsl:if>
-                    
-                    <xsl:if test="position() = 1" >
-
-                    <xsl:for-each select="directions" >
-                        <xsl:for-each select="sprites" >
-                                                        
-                            <xsl:variable name="image" ><xsl:value-of select="image" /></xsl:variable>
-                            <xsl:variable name="position" ><xsl:value-of select="position()" /></xsl:variable>
-                            <xsl:variable name="last" ><xsl:value-of select="last()" /></xsl:variable>
-                            <xsl:if test="hasCustomCollisionMask = 'true'" >
-
-                            <!-- The rotation factory stores one rectangle per frame, as on Android. -->
-                            <xsl:for-each select="customCollisionMask[1]" >
-                //customCollisionMask - <xsl:value-of select="$image" />
-                                    <xsl:if test="$position = 1" >
-                                    <xsl:if test="$name != 'Player'" >
-                                        //non Player
-                                        final float hackScale = this.scale;
-                                    </xsl:if>
-                                    <xsl:if test="$name = 'Player'" >
-                                        //Player
-                                        final float hackScale = 0.125f * scale;
-                                    </xsl:if>
-                final Rectangle <xsl:value-of select="$name" /><xsl:value-of select="$animationName" /><xsl:value-of select="$position" />CollisionMask = new Rectangle(
-                                this.pointFactory.createXY((int) (<xsl:value-of select="array[1]/x" /> * hackScale), (int) (<xsl:value-of select="array[1]/y" /> * hackScale)),
-                                    (int) ((<xsl:value-of select="array[3]/x" /> - <xsl:value-of select="array[1]/x" />) * hackScale), (int) ((<xsl:value-of select="array[4]/y" /> - <xsl:value-of select="array[1]/y" />) * hackScale)
-                                );
-
-//                this.logUtil.putF("Rectangle: " + <xsl:value-of select="$name" /><xsl:value-of select="$animationName" /><xsl:value-of select="$position" />CollisionMask, this, this.commonStrings.PROCESS);
-
-                                    </xsl:if>
-                
-                            </xsl:for-each>
-                            </xsl:if>
-                        </xsl:for-each>
-                    </xsl:for-each>
-
-                    </xsl:if>
-
-                    <xsl:for-each select="directions" >
-                        <xsl:for-each select="sprites" >
-                                                        
-                            <xsl:variable name="image" ><xsl:value-of select="image" /></xsl:variable>
-                            <xsl:variable name="position" ><xsl:value-of select="position()" /></xsl:variable>
-                            <xsl:variable name="last" ><xsl:value-of select="last()" /></xsl:variable>
-                            <xsl:if test="hasCustomCollisionMask = 'true'" >
-                                
-                            <xsl:if test="position() = 1" >
-                                <xsl:if test="contains($hasMoreThanOneImageOrRotationDisabled, 'found')" >
-                rectangleArrayOfArrays[<xsl:value-of select="$animationPosition - 1" />] = new Rectangle[<xsl:value-of select="last()" />];
-                                </xsl:if>
-                            </xsl:if>
-
-                            <xsl:for-each select="customCollisionMask[1]" >
-                                
-                                <xsl:if test="contains($hasMoreThanOneImageOrRotationDisabled, 'found')" >
-                rectangleArrayOfArrays[<xsl:value-of select="$animationPosition - 1" />][<xsl:value-of select="$position - 1" />] = <xsl:value-of select="$animationName1" />CollisionMask;
-                                </xsl:if>
-                                <xsl:if test="not(contains($hasMoreThanOneImageOrRotationDisabled, 'found'))" >
-                for(int index2 = 0; index2 <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> <xsl:value-of select="$animationTotal" />; index2++) {
-                    for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> 360; index++) {
-                        rectangleArrayOfArrays[index2][index] = <xsl:value-of select="$animationName1" />CollisionMask;
-                    }
+                <!-- The first animation need not have a collision mask. Each sprite uses its own polygon bounds. -->
+                <xsl:if test="($name='Player' or not(animations[string-length(name)&gt;0]) and not(contains($name,'Attack') or contains($name,'Projectile'))) and animations/directions/sprites[hasCustomCollisionMask='true']/customCollisionMask/array">
+                final Rectangle[][] rectangleArrayOfArrays = new Rectangle[<xsl:value-of select="count(animations)"/>][];
+                <xsl:for-each select="animations">
+                    <xsl:variable name="row" select="position()-1"/>
+                    <xsl:variable name="rotating" select="not(contains($hasMoreThanOneImageOrRotationDisabled, 'found'))"/>
+                rectangleArrayOfArrays[<xsl:value-of select="$row"/>] = new Rectangle[<xsl:choose><xsl:when test="$rotating">360</xsl:when><xsl:otherwise><xsl:value-of select="count(directions[1]/sprites)"/></xsl:otherwise></xsl:choose>];
+                    <xsl:for-each select="directions[1]/sprites[not($rotating) or position()=1]">
+                        <xsl:variable name="frame" select="position()-1"/>
+                        <xsl:variable name="mask" select="customCollisionMask[1]/array"/>
+                rectangleArrayOfArrays[<xsl:value-of select="$row"/>][<xsl:value-of select="$frame"/>] = <xsl:choose>
+                                <xsl:when test="hasCustomCollisionMask='true' and count($mask)&gt;=3">
+                                    <xsl:variable name="x0"><xsl:for-each select="$mask"><xsl:sort select="x" data-type="number" order="ascending"/><xsl:if test="position()=1"><xsl:value-of select="x"/></xsl:if></xsl:for-each></xsl:variable>
+                                    <xsl:variable name="x1"><xsl:for-each select="$mask"><xsl:sort select="x" data-type="number" order="descending"/><xsl:if test="position()=1"><xsl:value-of select="x"/></xsl:if></xsl:for-each></xsl:variable>
+                                    <xsl:variable name="y0"><xsl:for-each select="$mask"><xsl:sort select="y" data-type="number" order="ascending"/><xsl:if test="position()=1"><xsl:value-of select="y"/></xsl:if></xsl:for-each></xsl:variable>
+                                    <xsl:variable name="y1"><xsl:for-each select="$mask"><xsl:sort select="y" data-type="number" order="descending"/><xsl:if test="position()=1"><xsl:value-of select="y"/></xsl:if></xsl:for-each></xsl:variable>
+                    new Rectangle(this.pointFactory.createXY((int)(<xsl:value-of select="$x0"/> * this.scale), (int)(<xsl:value-of select="$y0"/> * this.scale)),
+                        Math.max(1, (int)(<xsl:value-of select="number($x1)-number($x0)"/> * this.scale)), Math.max(1, (int)(<xsl:value-of select="number($y1)-number($y0)"/> * this.scale)));
+                                </xsl:when>
+                                <xsl:otherwise><xsl:value-of select="$name"/>LayerInfo;</xsl:otherwise>
+                            </xsl:choose>
+                        <xsl:if test="$rotating">
+                for (int rotation = 1; rotation <xsl:text disable-output-escaping="yes">&lt;</xsl:text> 360; rotation++) {
+                    rectangleArrayOfArrays[<xsl:value-of select="$row"/>][rotation] = rectangleArrayOfArrays[<xsl:value-of select="$row"/>][0];
                 }
-                                </xsl:if>
-
-                            </xsl:for-each>
-                            </xsl:if>
-                        </xsl:for-each>
+                        </xsl:if>
                     </xsl:for-each>
-
-                    <xsl:if test="$animationPosition = last() and contains($hasCustomCollisionMask, 'found')" >
-                this.addRectangleArrayOfArrays(this.specialAnimationResources.<xsl:value-of select="$nameInUpperCase" />_ANIMATION_NAME, rectangleArrayOfArrays);
-                    </xsl:if>
-
-                    </xsl:if>
                 </xsl:for-each>
+                this.addRectangleArrayOfArrays(this.specialAnimationResources.<xsl:value-of select="$nameInUpperCase"/>_ANIMATION_NAME, rectangleArrayOfArrays);
+                </xsl:if>
 
                 <xsl:for-each select="animations" >
                     <xsl:if test="string-length(name) > 0" >
@@ -743,7 +667,7 @@ Created By: Travis Berthelot
                 <xsl:variable name="stringValue" select="string" />
             private void add<xsl:value-of select="name" />TextInputObjectAnimations(final ImageCache imageCache) throws Exception {
             
-                final int maxLength = <xsl:if test="content/maxLength" >(<xsl:value-of select="content/maxLength" /> == 0) ? 8 : <xsl:value-of select="content/maxLength" />;</xsl:if><xsl:if test="not(content/maxLength)" >8;</xsl:if>
+                final int maxLength = <xsl:choose><xsl:when test="number(content/maxLength) &gt; 0"><xsl:value-of select="content/maxLength"/></xsl:when><xsl:otherwise>4096</xsl:otherwise></xsl:choose>;
                 final int <xsl:value-of select="name" />TextInputAnimationSize = <xsl:value-of select="content/fontSize" />;
                 //final int <xsl:value-of select="name" />TextInputAnimationSize = <xsl:value-of select="content/fontSize" /> / 2;
 

@@ -9,6 +9,88 @@ import org.allbinary.game.layout.GDObject;
 /** Updates position relative to the layer's current position, including camera scrolling. */
 final class GDPositionTweens {
     private final ArrayList<Transition> active = new ArrayList<>();
+    private final ArrayList<SceneTransition> sceneTransitions = new ArrayList<>();
+
+    private static double eased(final double t, final String easing) {
+        final double progress;
+        if ("swingFrom".equals(easing)) {
+            progress=t*t*(2.70158*t-1.70158);
+        } else if ("swingTo".equals(easing)) {
+            final double u=t-1;
+            progress=u*u*(2.70158*u+1.70158)+1;
+        } else if ("bouncePast".equals(easing)) {
+            final double center=t<1/2.75 ? 0 : t<2/2.75 ? 1.5 : t<2.5/2.75 ? 2.25 : 2.625;
+            final double distance=2.75*t-center;
+            progress=center==0 ? distance*distance
+                    : (center==1.5 ? 1.25 : center==2.25 ? 1.0625 : 1.015625)-distance*distance;
+        } else if ("easeOutQuad".equals(easing)) {
+            progress=t*(2-t);
+        } else if ("easeInOutQuad".equals(easing)) {
+            progress = t < 0.5 ? 2*t*t : 1 - 2*(1-t)*(1-t);
+        } else if ("easeInOutCubic".equals(easing)) {
+            progress = t < 0.5 ? 4*t*t*t : 1-4*(1-t)*(1-t)*(1-t);
+        } else if ("easeInOutSine".equals(easing)) {
+            progress = (1-Math.cos(t*Math.PI))/2;
+        } else if ("easeOutSine".equals(easing)) {
+            progress = Math.sin(t * Math.PI / 2);
+        } else if ("easeOutExpo".equals(easing)) {
+            progress = t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+        } else if ("easeOutCubic".equals(easing)) {
+            final double inverse = 1 - t;
+            progress = 1 - inverse * inverse * inverse;
+        } else if ("easeInCirc".equals(easing)) {
+            progress = 1 - Math.sqrt(Math.max(0,1 - t * t));
+        } else if ("easeInCubic".equals(easing)) {
+            progress = t * t * t;
+        } else {
+            progress = t;
+        }
+        return progress;
+    }
+
+    private static final class SceneTransition {
+        private final GDSceneGlobals scene;
+        private final GDInstructionVariables variables;
+        private final String name;
+        private final String path;
+        private final String easing;
+        private final double initial;
+        private final double target;
+        private final long start;
+        private final long duration;
+
+        SceneTransition(final GDSceneGlobals scene, final GDInstructionVariables variables,
+                final String name, final String path, final double target, final String easing,
+                final long start, final long duration) throws Exception {
+            this.scene = scene;
+            this.variables = variables;
+            this.name = name;
+            this.path = path;
+            this.target = target;
+            this.easing = easing;
+            this.start = start;
+            this.duration = duration;
+            final Object value = variables.get(scene,path);
+            this.initial = value instanceof Number ? ((Number)value).doubleValue() : 0;
+        }
+
+        boolean update(final long now) throws Exception {
+            final double t = this.duration <= 0 ? 1 : Math.min(1, Math.max(0, (now-this.start)/(double)this.duration));
+            final double value = t >= 1 ? this.target : this.initial+(this.target-this.initial)*GDPositionTweens.eased(t,this.easing);
+            this.variables.set(this.scene,this.path,value);
+            return t >= 1;
+        }
+    }
+
+    void startSceneVariable(final GDSceneGlobals scene, final GDInstructionVariables variables,
+            final String name, final String path, final double target, final String easing,
+            final long start, final long duration) throws Exception {
+        for (int index=this.sceneTransitions.size()-1; index>=0; index--) {
+            if (this.sceneTransitions.get(index).name.equals(name)) { this.sceneTransitions.remove(index); }
+        }
+        final SceneTransition transition = new SceneTransition(scene,variables,name,path,target,easing,start,duration);
+        if (!transition.update(start)) { this.sceneTransitions.add(transition); }
+    }
 
     private static class Transition {
         final GDGameLayer layer;
@@ -46,39 +128,14 @@ final class GDPositionTweens {
             this.destroy = destroy;
         }
 
+        double progress(final long now) {
+            return this.duration <= 0 ? 1.0 : Math.max(0, Math.min(1, (now - this.start) / (double)this.duration));
+        }
+
         boolean update(final long now) throws Exception {
             if (this.layer.gdObject != this.owner || this.layer.isDestroyed()) { return true; }
-            final double t = this.duration <= 0 ? 1.0 : Math.max(0, Math.min(1, (now - this.start) / (double)this.duration));
-            final double progress;
-            if ("swingFrom".equals(this.easing)) {
-                progress=t*t*(2.70158*t-1.70158);
-            } else if ("swingTo".equals(this.easing)) {
-                final double u=t-1;
-                progress=u*u*(2.70158*u+1.70158)+1;
-            } else if ("bouncePast".equals(this.easing)) {
-                final double center=t<1/2.75 ? 0 : t<2/2.75 ? 1.5 : t<2.5/2.75 ? 2.25 : 2.625;
-                final double distance=2.75*t-center;
-                progress=center==0 ? distance*distance
-                        : (center==1.5 ? 1.25 : center==2.25 ? 1.0625 : 1.015625)-distance*distance;
-            } else if ("easeOutQuad".equals(this.easing)) {
-                progress=t*(2-t);
-            } else if ("easeInOutQuad".equals(this.easing)) {
-                progress = t < 0.5 ? 2*t*t : 1 - 2*(1-t)*(1-t);
-            } else if ("easeOutSine".equals(this.easing)) {
-                progress = Math.sin(t * Math.PI / 2);
-            } else if ("easeOutExpo".equals(this.easing)) {
-                progress = t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
-            } else if ("easeOutCubic".equals(this.easing)) {
-                final double inverse = 1 - t;
-                progress = 1 - inverse * inverse * inverse;
-            } else if ("easeInCirc".equals(this.easing)) {
-                progress = 1 - Math.sqrt(Math.max(0,1 - t * t));
-            } else if ("easeInCubic".equals(this.easing)) {
-                progress = t * t * t;
-            } else {
-                progress = t;
-            }
-            this.apply(progress);
+            final double t = this.progress(now);
+            this.apply(GDPositionTweens.eased(t,this.easing));
             if (t >= 1 && this.destroy) { this.layer.setDestroyed(true); }
             return t >= 1;
         }
@@ -155,6 +212,7 @@ final class GDPositionTweens {
 
     void clear() {
         this.active.clear();
+        this.sceneTransitions.clear();
         this.completed.clear();
     }
 
@@ -169,6 +227,15 @@ final class GDPositionTweens {
         }
         if (!this.completed.containsKey(transition.layer.gdObject)) { this.completed.put(transition.layer.gdObject,new HashSet<>()); }
         this.completed.get(transition.layer.gdObject).add(transition.name);
+    }
+
+    double progress(final GDGameLayer layer, final String name, final long now) {
+        for (final Transition item : this.active) {
+            if (item.layer == layer && item.owner == layer.gdObject && item.name.equals(name)) {
+                return item.progress(now);
+            }
+        }
+        return this.finished(layer, name) ? 1.0 : 0.0;
     }
 
     boolean playing(final GDGameLayer layer, final String name) {
@@ -240,6 +307,9 @@ final class GDPositionTweens {
     }
 
     void update(final long now) throws Exception {
+        for (int index=this.sceneTransitions.size()-1; index>=0; index--) {
+            if (this.sceneTransitions.get(index).update(now)) { this.sceneTransitions.remove(index); }
+        }
         for (int index = this.active.size() - 1; index >= 0; index--) {
             final Transition transition = this.active.get(index);
             if (transition.update(now)) {

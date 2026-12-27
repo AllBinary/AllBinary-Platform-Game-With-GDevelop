@@ -211,10 +211,14 @@ public final class GDInstructionState {
     }
 
     private boolean inside(final GDGameLayer layer, final GPoint point) {
+        return this.inside(layer, point.getX(), point.getY());
+    }
+
+    private boolean inside(final GDGameLayer layer, final int x, final int y) {
         if (!this.layerVisible(layer.gdObject.gdLayerName)) { return false; }
-        if (layer.hasPathOrigin()) { return layer.pathContains(point.getX(),point.getY()); }
+        if (layer.hasPathOrigin()) { return layer.pathContains(x,y); }
         return RectangleCollisionUtil.getInstance().isInside(layer.getXP(), layer.hitTop(), layer.getX2(), layer.hitBottom(),
-                layer.sliderCoordinate(point.getX(),point.getY(),true),layer.sliderCoordinate(point.getX(),point.getY(),false));
+                layer.sliderCoordinate(x,y,true),layer.sliderCoordinate(x,y,false));
     }
 
     private final WeakHashMap<GDGameLayer, HashSet<String>> disabledBehaviors = new WeakHashMap<>();
@@ -770,6 +774,17 @@ public final class GDInstructionState {
         if (this.pressedPoints.isEmpty()) { layer.scrollView.end(); }
     }
 
+    public boolean pinching() { return this.touchPoints.size() == 2; }
+
+    public double pinchCenter(final boolean horizontal, final String layer) {
+        if (!this.pinching()) { return 0; }
+        double sum = 0;
+        for (final GPoint point : this.touchPoints.values()) {
+            sum += horizontal ? point.getX() : point.getY();
+        }
+        return sum / 2 + (horizontal ? this.cameraLeft(layer) : this.cameraTop(layer));
+    }
+
     public int startedTouches() { return this.touchStarts.size(); }
 
     boolean hasPointer(final int id) { return this.touchPoints.containsKey(id); }
@@ -859,6 +874,7 @@ public final class GDInstructionState {
     double rayDX;
     double rayDY;
     double rayDZ;
+    double intersectionX;
     double intersectionY;
     boolean hasViewRay;
 
@@ -1201,8 +1217,37 @@ public final class GDInstructionState {
         return this.worlds.get(0);
     }
 
-    int pointerX() { return this.touchPoints.isEmpty() ? 0 : this.touchPoints.values().iterator().next().getX(); }
-    int pointerY() { return this.touchPoints.isEmpty() ? 0 : this.touchPoints.values().iterator().next().getY(); }
+    static final int NO_PHYSICS_POINTER = Integer.MIN_VALUE;
+
+    // Invert the zoom around the scene center before undoing the renderer's view offset.
+    // Bodies remain in world space even when the camera follows a different layer.
+    private double physicsCoordinate(final GDGameLayer layer, final GPoint point, final boolean horizontal) {
+        final int pixel = horizontal ? point.getX() : point.getY();
+        final int origin = horizontal ? layer.viewOriginX : layer.viewOriginY;
+        if (layer.viewZoom == 1.0) { return origin + pixel; }
+        final GDUtil util = GDUtil.getInstance();
+        final double center = (horizontal ? util.SceneWindowWidth() : util.SceneWindowHeight()) * 0.5;
+        return origin + center + (pixel - center) / layer.viewZoom;
+    }
+
+    int physicsPress(final GDGameLayer layer) {
+        for (final Integer id : this.touchStarts) {
+            if (!this.touchPoints.containsKey(id)) { continue; }
+            final GPoint start = this.pressedPoints.get(id);
+            final int x = (int)Math.round(this.physicsCoordinate(layer, start, true));
+            final int y = (int)Math.round(this.physicsCoordinate(layer, start, false));
+            if (this.inside(layer, x, y)) { return id; }
+        }
+        return GDInstructionState.NO_PHYSICS_POINTER;
+    }
+
+    boolean physicsHeld(final int id) {
+        return this.touchPoints.containsKey(id);
+    }
+
+    double physicsPointer(final GDGameLayer layer, final int id, final boolean start, final boolean horizontal) {
+        return this.physicsCoordinate(layer, start ? this.pressedPoints.get(id) : this.touchPoints.get(id), horizontal);
+    }
     public boolean pointerReleased(final String button) {
         final int code = "Right".equalsIgnoreCase(button) ? 3 : "Middle".equalsIgnoreCase(button) ? 2 : 1;
         return this.hasTouchEnded() && this.pressedButton == code;
@@ -1677,6 +1722,19 @@ public final class GDInstructionState {
     GDInstanceSelection picks(final int node) {
         if (!this.instancePicks.containsKey(node)) { this.instancePicks.put(node, new GDInstanceSelection()); }
         return this.instancePicks.get(node);
+    }
+
+    public boolean isPicked(final int node, final GDGameLayer layer) {
+        return this.picks(node).includes(layer);
+    }
+
+    public GDGameLayer pickedLayer(final GDSceneGlobals scene, final String name, final int node) throws Exception {
+        final ArrayList<GDGameLayer> candidates = new ArrayList<>();
+        this.variables.collect(scene, name, candidates);
+        for (final GDGameLayer layer : candidates) {
+            if (this.isPicked(node, layer)) { return layer; }
+        }
+        throw new IllegalStateException("No selected instance of " + name);
     }
 
     public void finishFrame() {

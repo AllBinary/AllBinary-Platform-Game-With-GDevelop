@@ -2,7 +2,7 @@ package org.allbinary.game.scene3d;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.concurrent.ThreadLocalRandom;
+import java.util.Random;
 
 /** Motions in the XY, XZ and YZ planes, plus the related platform contacts. */
 final class GDScenePlatformMotion<Piece extends GDSceneBody> {
@@ -92,7 +92,7 @@ final class GDScenePlatformMotion<Piece extends GDSceneBody> {
 
     void cylinder(final String type,final int count,final double x,final double y,
             final double near,final double far,final double low,final double high) {
-        final ThreadLocalRandom random=ThreadLocalRandom.current();
+        final Random random = new Random();
         for (int i=0;i<count;i++) {
             final double angle=2*Math.PI*(i+random.nextDouble())/count;
             final double radius=near+(far-near)*random.nextDouble();

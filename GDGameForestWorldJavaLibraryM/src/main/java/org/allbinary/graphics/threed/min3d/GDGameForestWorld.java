@@ -19,6 +19,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.graphics.color.BasicColor;
+import org.allbinary.graphics.color.BasicColorFactory;
+import org.allbinary.graphics.form.CommandFormColors;
 import org.allbinary.graphics.threed.min3d.renderer.WorldRendererFactory;
 import org.allbinary.graphics.threed.world.Actor;
 import org.allbinary.graphics.threed.world.ActorPart;
@@ -161,6 +164,7 @@ public class GDGameForestWorld extends GDGameWorld
     //From this level on the animals do not get harder, 0 when they never do
     private int hardestLevel;
 
+    private final GDGameOptions gdGameOptions = GDGameOptions.getInstance();
     private GDGameWalkerCounter gdGameWalkerCounter;
     private boolean isLoaded;
     private boolean isPlaced;
@@ -321,6 +325,34 @@ public class GDGameForestWorld extends GDGameWorld
     {
         return false;
     }
+
+    /**
+     * @return true for a scene that can show the options over it
+     */
+    protected boolean hasOptions()
+    {
+        return false;
+    }
+
+    /**
+     * @return one of the values of GDGameOptions
+     */
+    protected int getOptions()
+    {
+        return GDGameOptions.CLOSED;
+    }
+
+    protected void setOptions(final int options)
+    {
+    }
+
+    /**
+     * Percent of the volumes the scene asks for
+     */
+    protected void setVolumes(final int musicShare, final int soundShare)
+    {
+    }
+
     /**
      * Sets what the walker has learned from scene variables
      */
@@ -568,6 +600,21 @@ public class GDGameForestWorld extends GDGameWorld
     }
 
     /**
+     * The colors of the menu during the game, each with its alpha
+     */
+    protected void setMenuColors(final int textColor, final int buttonColor, final int selectedButtonColor)
+    {
+        final BasicColorFactory basicColorFactory = BasicColorFactory.getInstance();
+        CommandFormColors.getInstance().set(this.createColor(basicColorFactory, textColor), this.createColor(basicColorFactory, buttonColor),
+            this.createColor(basicColorFactory, selectedButtonColor));
+    }
+
+    private BasicColor createColor(final BasicColorFactory basicColorFactory, final int color)
+    {
+        return basicColorFactory.createInstanceA(color & 0xFF000000, color & 0xFFFFFF);
+    }
+
+    /**
      * An animal that hunts the walker in the water of the lake, unless it is frozen
      * @param isDryLand true for the oasis and the canyon, false for the forest
      * @param patience seconds that the walker may swim
@@ -787,6 +834,9 @@ public class GDGameForestWorld extends GDGameWorld
     @Override
     public void processTick(final float seconds)
     {
+        if (this.hasOptions()) {
+            this.gdGameOptions.processTick(this, seconds);
+        }
         if (!this.forestWorld.isLoaded()) {
             //The renderer still loads it in steps
             return;
@@ -802,7 +852,7 @@ public class GDGameForestWorld extends GDGameWorld
             this.forestWorldRenderer.setLight(1);
             return;
         }
-        if (this.isPaused() && this.isPlaced) {
+        if ((this.isPaused() || (this.hasOptions() && this.gdGameOptions.isOpen())) && this.isPlaced) {
             this.showAgain();
             this.rest(seconds);
             return;

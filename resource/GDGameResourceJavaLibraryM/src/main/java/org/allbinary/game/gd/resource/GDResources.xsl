@@ -53,17 +53,22 @@ public class GDResources&#13;
 </xsl:text></xsl:template>
 
     <!-- The resources (icons only write the prefix) and the resource array from the generator -->
+    <xsl:template name="resourceField">
+        <xsl:if test="contains('0123456789',substring(@name,1,1))">_</xsl:if>
+        <xsl:value-of select="translate(@name,' -.','___')"/>
+    </xsl:template>
+
     <xsl:template name="resources" >
         <xsl:text>//GD&#10;</xsl:text>
         <xsl:for-each select="/template/resource" >
             <xsl:value-of select="@prefix" />
             <xsl:if test="@icon != 'true'" >
-                <xsl:text>    public final String </xsl:text><xsl:value-of select="@name" /><xsl:text> = "</xsl:text><xsl:value-of select="@value" /><xsl:text>";&#10;</xsl:text>
+                <xsl:text>    public final String </xsl:text><xsl:call-template name="resourceField"/><xsl:text> = "</xsl:text><xsl:value-of select="@value" /><xsl:text>";&#10;</xsl:text>
             </xsl:if>
         </xsl:for-each>
         <xsl:text>&#10;    public final String[] resourceStringArray = {&#10;        this.BLANK,&#10;</xsl:text>
         <xsl:for-each select="/template/arrayResource" >
-            <xsl:text>        </xsl:text><xsl:value-of select="@prefix" /><xsl:text>this.</xsl:text><xsl:value-of select="@name" /><xsl:text>, //</xsl:text><xsl:value-of select="@index" /><xsl:text>&#10;</xsl:text>
+            <xsl:text>        </xsl:text><xsl:value-of select="@prefix" /><xsl:text>this.</xsl:text><xsl:call-template name="resourceField"/><xsl:text>, //</xsl:text><xsl:value-of select="@index" /><xsl:text>&#10;</xsl:text>
         </xsl:for-each>
         <xsl:text>    };&#10;&#10;</xsl:text>
     </xsl:template>

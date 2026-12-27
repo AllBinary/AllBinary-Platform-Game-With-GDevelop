@@ -34,6 +34,8 @@ public class GDNode
     private final BaseGDNodeStats nodeStatsFactory = GDNodeStatsFactory.getInstance();
     
     protected Runnable currentRunnable = NullRunnable.getInstance();
+    // The next Else observes this result before evaluating its own conditions.
+    public boolean matchedForElse;
 
     private final int name;
         

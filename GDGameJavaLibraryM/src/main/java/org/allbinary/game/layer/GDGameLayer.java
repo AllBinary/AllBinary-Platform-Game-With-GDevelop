@@ -170,7 +170,7 @@ public class GDGameLayer
     public void setBarValue(final double value) throws Exception {
         this.barValue = Math.max(0, Math.min(value, this.barMaximum));
         final int frame = (int)Math.round(this.barValue);
-        if (this.gdObject.setAnimation(this.gdObject.getAnimationFromIndex(frame))) {
+        if (this.gdObject.setAnimationByIndex(frame)) {
             this.resetAnimation();
         }
     }
@@ -553,6 +553,10 @@ public class GDGameLayer
         }
 
         this.initIndexedAnimationInterfaceArrayP = animationBehavior.init(this.gdObject, animationInterfaceFactoryInterfaceArray);
+        final GDCameraProjection spriteProjection = GDCameraProjection.getInstance();
+        for (final IndexedAnimation animation : this.initIndexedAnimationInterfaceArrayP) {
+            spriteProjection.prepareSprite(animation);
+        }
         this.setIndexedAnimationInterfaceArray(this.initIndexedAnimationInterfaceArrayP);
         
         //logUtil.putF(new StringMaker().append(this.gdObject.name).append(" s: ").appendint(this.initIndexedAnimationInterfaceArray[0].getSize()).append(" rotationAdjustment: ").appendboolean(rotationAdjustment).toString(), this, commonStrings.CONSTRUCTOR);

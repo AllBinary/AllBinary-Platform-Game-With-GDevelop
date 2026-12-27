@@ -73,7 +73,8 @@ Created By: Travis Berthelot
                     public float <xsl:value-of select="name" /> = <xsl:value-of select="value" /> * GDConfig.getInstance().getScaleHack();
                                 </xsl:if>
                                 <xsl:if test="contains($name, 'speed') and not(contains($name, '_speed'))" >
-                    public int <xsl:value-of select="name" /> = <xsl:value-of select="value" /> * GDConfig.getInstance().getScaleHack();
+                    <xsl:variable name="timeScaled" select="ancestor::layouts[1]//actions[type/value='SetNumberObjectVariable' and parameters[1]=current()/../name and parameters[2]=current()/name and contains(parameters[4],'TimeDelta(')]"/>
+                    public <xsl:choose><xsl:when test="$timeScaled">double</xsl:when><xsl:otherwise>int</xsl:otherwise></xsl:choose><xsl:text> </xsl:text><xsl:value-of select="name" /> = <xsl:value-of select="value" /> * GDConfig.getInstance().getScaleHack();
                                 </xsl:if>
                             </xsl:if>
                             <xsl:if test="not(contains(name, 'Time') or contains(name, 'Delay') or contains(name, 'MAX_VALUE') or contains($name, 'speed') or contains(name, 'score'))" >
@@ -318,7 +319,14 @@ Created By: Travis Berthelot
                 
                 //Generic GDObject
                 public final class <xsl:value-of select="name" /> extends <xsl:call-template name="gdObject" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template> 
-                <xsl:variable name="namedVariables" select="/game/properties/variablesByName = 'true' and variables[type='number' or type='string' or type='boolean']"/>
+                <xsl:variable name="behaviorIds" select="behaviors/*[substring(name(),string-length(name())-1)='Id' and number(.)=number(.)]"/>
+                <!-- GWT cannot discover inherited fields through reflection. Use the same
+                     group leader schema for named lookups as for Java field declarations. -->
+                <xsl:variable name="hasObjectInObjectsGroups" select="../objectsGroups[objects/name=$name][1]"/>
+                <xsl:variable name="baseMember" select="$hasObjectInObjectsGroups/objects[1]/name"/>
+                <xsl:variable name="baseFields" select="../objects[name=$baseMember]/variables | /game/objects[name=$baseMember and not($baseMember=current()/../objects/name)]/variables"/>
+                <xsl:variable name="objectFields" select="$baseFields | variables[not(name=$baseFields/name)]"/>
+                <xsl:variable name="namedVariables" select="/game/properties/variablesByName = 'true' and ($objectFields[type='number' or type='string' or type='boolean' or type='array'] or $behaviorIds)"/>
                 <xsl:variable name="joystick" select="type = 'SpriteMultitouchJoystick::SpriteMultitouchJoystick'"/>
                 <xsl:if test="$joystick or $namedVariables"> implements </xsl:if>
                 <xsl:if test="$joystick">SoftJoystickInterface</xsl:if>
@@ -327,13 +335,41 @@ Created By: Travis Berthelot
                     <xsl:if test="$namedVariables">
                         <!-- Exclude numeric placeholders promoted to arrays by a group push. -->
                         <xsl:variable name="arrayFields">
-                            <xsl:for-each select="variables[type='number']">
+                            <xsl:for-each select="$objectFields[type='number']">
                                 <xsl:variable name="push"><xsl:call-template name="objectNumericPush"/></xsl:variable>
                                 <xsl:if test="$push='true'">,<xsl:value-of select="name"/>,</xsl:if>
                             </xsl:for-each>
                         </xsl:variable>
                         <xsl:call-template name="variablesByName">
+                            <xsl:with-param name="fields" select="$objectFields"/>
                             <xsl:with-param name="excludedFields" select="string($arrayFields)"/>
+                            <xsl:with-param name="implicitGet">
+                                <xsl:for-each select="$behaviorIds">
+                                    if (name.equals("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="concat(../name,'::',name())"/></xsl:call-template>")) { return <xsl:value-of select="number(.)"/>d; }
+                                </xsl:for-each>
+                                <xsl:for-each select="$objectFields[type='array' or contains(string($arrayFields),concat(',',name,','))]">
+                                    if (name.equals("<xsl:value-of select="name"/>")) { return this.<xsl:value-of select="name"/>; }
+                                </xsl:for-each>
+                            </xsl:with-param>
+                            <xsl:with-param name="implicitSet">
+                                <xsl:for-each select="$objectFields[type='array' or contains(string($arrayFields),concat(',',name,','))]">
+                                    <xsl:variable name="push"><xsl:call-template name="objectNumericPush"/></xsl:variable>
+                                    <xsl:variable name="element">
+                                        <xsl:choose>
+                                            <xsl:when test="$push='true'">double</xsl:when>
+                                            <xsl:when test="contains(name,'BoolArray')">boolean</xsl:when>
+                                            <xsl:when test="contains(name,'IntArray')">int</xsl:when>
+                                            <xsl:when test="contains(name,'LongArray')">long</xsl:when>
+                                            <xsl:otherwise>String</xsl:otherwise>
+                                        </xsl:choose>
+                                    </xsl:variable>
+                                    if (name.equals("<xsl:value-of select="name"/>")) {
+                                        if (!(value instanceof <xsl:value-of select="$element"/>[])) { return false; }
+                                        this.<xsl:value-of select="name"/> = (<xsl:value-of select="$element"/>[]) value;
+                                        return true;
+                                    }
+                                </xsl:for-each>
+                            </xsl:with-param>
                         </xsl:call-template>
                     </xsl:if>
 
@@ -344,14 +380,11 @@ Created By: Travis Berthelot
                     private final StringUtil stringUtil = StringUtil.getInstance();
                     private final TsUtil tsUtil = TsUtil.getInstance();
 
-                    <xsl:variable name="hasObjectInObjectsGroups" select="../objectsGroups[objects/name=$name][1]"/>
-
                     <!-- Group classes inherit the first member's fields. Declare additional member-specific fields locally. -->
                     <xsl:if test="$hasObjectInObjectsGroups">
-                        <xsl:variable name="baseMember" select="$hasObjectInObjectsGroups/objects[1]/name"/>
                         <xsl:call-template name="variablesForGDObject">
                             <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
-                            <xsl:with-param name="inherited" select="../objects[name=$baseMember]/variables"/>
+                            <xsl:with-param name="inherited" select="$baseFields"/>
                         </xsl:call-template>
                     </xsl:if>
                     <xsl:if test="not($hasObjectInObjectsGroups)" >
@@ -376,7 +409,7 @@ Created By: Travis Berthelot
                     public final String[] ANIMATION_NAMES = {
                 <xsl:for-each select="animations" >
                     <xsl:variable name="animationName"><xsl:call-template name="javaAnimationConstant"/></xsl:variable>
-                    <!-- Keep one entry per animation. The setter compares the references for index lookup. -->
+                    <!-- Keep one entry per animation even when several names are empty. -->
                     <xsl:if test="string-length($animationName) = 0">new String(),</xsl:if>
                     <xsl:if test="string-length($animationName) > 0" >
                     <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$animationName" />,
@@ -559,9 +592,18 @@ Created By: Travis Berthelot
 
                     @Override
                     </xsl:if>
+                    public boolean setAnimationByIndex(final int index) {
+                        // GWT represents equal strings identically, so unnamed animations need a numeric path.
+                        if (index <xsl:text disable-output-escaping="yes">&lt;</xsl:text> 0 || index <xsl:text disable-output-escaping="yes">&gt;=</xsl:text> this.ANIMATION_NAMES.length) { return false; }
+                        if (this.animation == index) { return this.ANIMATION_NAMES.length == 1; }
+                        this.animation = index;
+                        return true;
+                    }
+
+                    @Override
                     public String getAnimationFromIndex(final int index) {
                         <xsl:variable name="hasAnimationWithName" >
-                            <!-- Unnamed frames have distinct entries too. Numeric animation selection needs their references. -->
+                            <!-- Unnamed frames have distinct entries too. -->
                             <xsl:if test="count(animations) &gt; 1">found</xsl:if>
                             <xsl:for-each select="animations" >
                                 <xsl:if test="string-length(name) > 0" >found</xsl:if>
@@ -605,14 +647,7 @@ Created By: Travis Berthelot
                         for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
                             if(this.ANIMATION_NAMES[index] == animationName) {
                                 //this.logUtil.put(animationName, this, "setAnimation");
-                                if(this.animation != index) {
-                                    this.animation = index;
-                                    return true;
-                                } else if(this.ANIMATION_NAMES.length == 1) {
-                                    return true;
-                                } else {
-                                    return false;
-                                }
+                                return this.setAnimationByIndex(index);
                             }
                         }
                         return false;
@@ -716,6 +751,43 @@ Created By: Travis Berthelot
                     public float DeadZoneRadius() {
                         return this.deadZoneRadius;
                     }
+                    </xsl:if>
+                    <xsl:if test="type='TankConfiguration::CombinedTank'">
+                        <xsl:variable name="parts" select="/game/eventsFunctionsExtensions[name='TankConfiguration']/eventsBasedObjects"/>
+                        <xsl:variable name="body" select="$parts[name='CombinedTank']"/>
+                        <xsl:variable name="turret" select="$parts[name='TankTop']"/>
+                        <xsl:variable name="joint" select="$body/instances[name='TankTop_Combined']"/>
+                        <xsl:variable name="barrel" select="$turret/instances[name='TankCanon']"/>
+                        <xsl:variable name="jointX" select="$joint/x + ($joint/width - ($body/areaMaxX - $body/areaMinX)) div 2"/>
+                        <xsl:variable name="jointY" select="$joint/y + ($joint/height - ($body/areaMaxY - $body/areaMinY)) div 2"/>
+                        <xsl:variable name="scaleX" select="$joint/width div ($turret/areaMaxX - $turret/areaMinX)"/>
+                        <xsl:variable name="scaleY" select="$joint/height div ($turret/areaMaxY - $turret/areaMinY)"/>
+
+                    // Planar projection of the nested turret for the legacy canvas.
+                    private double aimHeading() {
+                        return Math.toRadians(this.Angle() + (<xsl:value-of select="sum(content/TopRotation)"/>));
+                    }
+
+                    public double AimDirectionX() { return Math.cos(this.aimHeading()); }
+                    public double AimDirectionY() { return Math.sin(this.aimHeading()); }
+
+                    private double muzzleCoordinate(final boolean horizontal) {
+                        final double heading = Math.toRadians(this.Angle());
+                        final double elevation = Math.toRadians(<xsl:value-of select="sum(content/CannonAngle)"/>);
+                        final double forward = (<xsl:value-of select="$barrel/x - $turret/areaMaxX div 2"/> + <xsl:value-of select="$barrel/width"/> * Math.cos(elevation)) * <xsl:value-of select="$scaleX"/>;
+                        final double side = <xsl:value-of select="($barrel/y - $turret/areaMaxY div 2) * $scaleY"/>;
+                        final double pivotX = <xsl:value-of select="$jointX"/>;
+                        final double pivotY = <xsl:value-of select="$jointY"/>;
+                        if (horizontal) {
+                            return this.X() + pivotX * Math.cos(heading) - pivotY * Math.sin(heading)
+                                    + forward * this.AimDirectionX() - side * this.AimDirectionY();
+                        }
+                        return this.Y() + pivotX * Math.sin(heading) + pivotY * Math.cos(heading)
+                                + forward * this.AimDirectionY() + side * this.AimDirectionX();
+                    }
+
+                    public double MuzzleX() { return this.muzzleCoordinate(true); }
+                    public double MuzzleY() { return this.muzzleCoordinate(false); }
                     </xsl:if>
                     <xsl:if test="type = 'Scrollbar::Scrollbar'" >
                     private int scrollPositionValue;

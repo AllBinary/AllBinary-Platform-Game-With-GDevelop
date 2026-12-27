@@ -54,8 +54,11 @@ public class GDInitialInstance
         
         this.layer = jsonObject.getString(gdProjectStrings.LAYER);
         
-        this.width = jsonObject.getDouble(gdProjectStrings.WIDTH);
-        this.height = jsonObject.getDouble(gdProjectStrings.HEIGHT);
+        // Instances that inherit their model size can omit both dimensions.
+        this.width = this.personalizedSize || jsonObject.has(gdProjectStrings.WIDTH)
+                ? jsonObject.getDouble(gdProjectStrings.WIDTH) : 0;
+        this.height = this.personalizedSize || jsonObject.has(gdProjectStrings.HEIGHT)
+                ? jsonObject.getDouble(gdProjectStrings.HEIGHT) : 0;
         
         //this.locked = jsonObject.getBoolean(gdProjectStrings.LOCKED);
         

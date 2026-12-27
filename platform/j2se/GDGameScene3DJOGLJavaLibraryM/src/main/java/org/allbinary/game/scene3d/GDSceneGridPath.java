@@ -30,7 +30,10 @@ final class GDSceneGridPath {
             this.priority=cost+estimate;
             this.previous=previous;
         }
-        @Override public int compareTo(final Step step) { return Double.compare(this.priority,step.priority); }
+        @Override public int compareTo(final Step step) {
+            final int order=Double.compare(this.priority,step.priority);
+            return order==0 ? Double.compare(step.cost,this.cost) : order;
+        }
     }
 
     private final ArrayList<? extends GDSceneBody> pieces;
@@ -54,7 +57,6 @@ final class GDSceneGridPath {
     private double maxSlope;
     private double stair;
     private double depth;
-    private final HashMap<Long,Double> floors=new HashMap<>();
 
     void speedLimit(final double value) { this.maxSpeed=Math.max(0,value); }
 
@@ -71,9 +73,12 @@ final class GDSceneGridPath {
         if (!Double.isFinite(z)) { return Double.NaN; }
         for (final GDSceneBody box : this.pieces) {
             if (!box.navSurface || box==this.actor) { continue; }
-            final double heading=Math.toRadians(box.angle);
             final double dx=x-box.centerX();
             final double dy=y-box.centerY();
+            // The sum of the half extents bounds either projected axis at any rotation.
+            final double reach=(Math.abs(box.width)+Math.abs(box.height)+Math.abs(box.depth))/2;
+            if (Math.abs(dx)>reach || Math.abs(dy)>reach) { continue; }
+            final double heading=Math.toRadians(box.angle);
             final double along=dx*Math.cos(heading)+dy*Math.sin(heading);
             if (Math.abs(dy*Math.cos(heading)-dx*Math.sin(heading))>box.height/2) { continue; }
             final double tilt=Math.toRadians(box.rotationY);
@@ -89,20 +94,11 @@ final class GDSceneGridPath {
         return z;
     }
 
-    private double elevation(final int x,final int y) {
-        final long key=GDSceneGridPath.key(x,y);
-        if (!this.floors.containsKey(key)) {
-            this.floors.put(key,this.floor((x+0.5)*this.dx,(y+0.5)*this.dy));
-        }
-        return this.floors.get(key);
-    }
-
     void destination(final double x,final double y,final double z) {
         if (this.followsSurface && !this.hasTerrain.getAsBoolean()) {
             this.indoorRoute(x,y,z);
             return;
         }
-        this.floors.clear();
         if (Math.abs(z-this.floor(x,y))>this.depth) { this.clear(); return; }
         this.destination(x,y);
     }
@@ -278,27 +274,49 @@ final class GDSceneGridPath {
         this.found=false;
         this.speed=0;
     }
-    private static long key(final int x,final int y) { return ((long)x<<32) | (y&0xffffffffL); }
-    private boolean free(final int x,final int y) {
-        if (this.followsSurface && !Double.isFinite(this.elevation(x,y))) { return false; }
-        final double cx=(x+0.5)*this.dx;
-        final double cy=(y+0.5)*this.dy;
-        for (final GDSceneBody wall : this.pieces) {
-            if (wall.barrier && Math.abs(wall.centerX()-cx)<(wall.width+this.dx)/2
-                    && Math.abs(wall.centerY()-cy)<(wall.height+this.dy)/2) { return false; }
-        }
-        return true;
+    private static long key(final int x,final int y) {
+        // Long.hashCode folds both halves. Mix x into the low half to spread nearby cells.
+        return ((long)x<<32) | ((y^(x*73856093))&0xffffffffL);
     }
 
-    private double cost(final int x,final int y) {
+    private static final class Cell {
+        final double elevation;
+        final double weight;
+        double best=Double.POSITIVE_INFINITY;
+
+        Cell(final double elevation, final double weight) {
+            this.elevation=elevation;
+            this.weight=weight;
+        }
+
+        boolean free() { return Double.isFinite(this.elevation) && this.weight>0; }
+    }
+
+    private Cell cell(final HashMap<Long,Cell> cells,final int x,final int y) {
+        final long key=GDSceneGridPath.key(x,y);
+        final Cell known=cells.get(key);
+        if (known!=null) { return known; }
         final double cx=(x+0.5)*this.dx;
         final double cy=(y+0.5)*this.dy;
         double cost=1;
         for (final GDSceneBody area : this.pieces) {
-            if (!area.barrier && area.traversalCost>1 && Math.abs(area.centerX()-cx)<(area.width+this.dx)/2
-                    && Math.abs(area.centerY()-cy)<(area.height+this.dy)/2) { cost=Math.max(cost,area.traversalCost); }
+            if ((area.barrier || area.traversalCost>1) && Math.abs(area.centerX()-cx)<(area.width+this.dx)/2
+                    && Math.abs(area.centerY()-cy)<(area.height+this.dy)/2) {
+                if (area.barrier) { cost=0; break; }
+                cost=Math.max(cost,area.traversalCost);
+            }
         }
-        return cost;
+        final Cell result=new Cell(this.followsSurface ? this.floor(cx,cy) : 0,cost);
+        cells.put(key,result);
+        return result;
+    }
+
+    // Exact cost on the unobstructed grid with minimum traversal weight.
+    private double estimate(final int x, final int y, final double diagonal) {
+        final int horizontal=Math.abs(x);
+        final int vertical=Math.abs(y);
+        final int shared=this.diagonals ? Math.min(horizontal,vertical) : 0;
+        return shared*diagonal+(horizontal-shared)*this.dx+(vertical-shared)*this.dy;
     }
 
     void destination(final double x,final double y) {
@@ -309,15 +327,19 @@ final class GDSceneGridPath {
         final double cy=this.actor.centerY();
         final int gx=(int)Math.floor(x/this.dx);
         final int gy=(int)Math.floor(y/this.dy);
-        if (!this.free(gx,gy)) { return; }
+        // Obstacles can move between requests. Keep all samples local to this search.
+        final HashMap<Long,Cell> cells=new HashMap<>();
+        if (!this.cell(cells,gx,gy).free()) { return; }
         final Step start=new Step((int)Math.floor(cx/this.dx),(int)Math.floor(cy/this.dy),Math.hypot(x-cx,y-cy));
         final PriorityQueue<Step> candidates=new PriorityQueue<>();
-        final HashMap<Long,Double> costs=new HashMap<>();
+        final double diagonal=Math.hypot(this.dx,this.dy);
         candidates.add(start);
-        costs.put(GDSceneGridPath.key(start.x,start.y),0.0);
-        while (!candidates.isEmpty() && costs.size()<65536) {
+        this.cell(cells,start.x,start.y).best=0;
+        int discovered=1;
+        while (!candidates.isEmpty() && discovered<65536) {
             final Step node=candidates.remove();
-            if (node.cost>costs.get(GDSceneGridPath.key(node.x,node.y))) { continue; }
+            final Cell current=this.cell(cells,node.x,node.y);
+            if (node.cost>current.best) { continue; }
             if (node.x==gx && node.y==gy) {
                 if (Math.hypot(cx-x,cy-y)>0.001) { this.route.addFirst(new double[]{x,y}); }
                 for (Step step=node.previous;step!=start;step=step.previous) {
@@ -330,18 +352,21 @@ final class GDSceneGridPath {
             for (int i=-1;i<=1;i++) {
                 for (int j=-1;j<=1;j++) {
                     if (i==0 && j==0) { continue; }
-                    if (i*j!=0 && (!this.diagonals || !this.free(node.x+i,node.y) || !this.free(node.x,node.y+j))) { continue; }
+                    if (i*j!=0 && (!this.diagonals || !this.cell(cells,node.x+i,node.y).free() || !this.cell(cells,node.x,node.y+j).free())) { continue; }
                     final int nx=node.x+i;
                     final int ny=node.y+j;
+                    final Cell next=this.cell(cells,nx,ny);
+                    if (!next.free()) { continue; }
+                    final double distance=i==0 ? this.dy : j==0 ? this.dx : diagonal;
                     if (this.followsSurface) {
-                        final double dz=Math.abs(this.elevation(node.x,node.y)-this.elevation(nx,ny));
-                        if (!Double.isFinite(dz) || dz>Math.max(this.stair,this.maxSlope*Math.hypot(this.dx*i,this.dy*j))) { continue; }
+                        final double dz=Math.abs(current.elevation-next.elevation);
+                        if (!Double.isFinite(dz) || dz>Math.max(this.stair,this.maxSlope*distance)) { continue; }
                     }
-                    final long id=GDSceneGridPath.key(nx,ny);
-                    final double cost=node.cost+this.cost(nx,ny)*Math.hypot(this.dx*i,this.dy*j);
-                    if (cost>=costs.getOrDefault(id,Double.POSITIVE_INFINITY) || !this.free(nx,ny)) { continue; }
-                    costs.put(id,cost);
-                    candidates.add(new Step(nx,ny,cost,Math.hypot(this.dx*(gx-nx),this.dy*(gy-ny)),node));
+                    final double cost=node.cost+next.weight*distance;
+                    if (cost>=next.best) { continue; }
+                    if (next.best==Double.POSITIVE_INFINITY) { discovered++; }
+                    next.best=cost;
+                    candidates.add(new Step(nx,ny,cost,this.estimate(gx-nx,gy-ny,diagonal),node));
                 }
             }
         }

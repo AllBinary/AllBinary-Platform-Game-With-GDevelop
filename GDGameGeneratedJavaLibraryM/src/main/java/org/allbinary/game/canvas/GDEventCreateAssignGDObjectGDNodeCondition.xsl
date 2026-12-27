@@ -116,7 +116,55 @@ Created By: Travis Berthelot
                 //Condition nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="$typeValue" /> parameters=<xsl:value-of select="$parametersAsString" />
 
                 <xsl:choose>
+                <xsl:when test="contains($forExtension,'found') and
+                                ($typeValue='Physics3D::PhysicsCharacter3D::IsJumping' or $typeValue='Scene3D::Base3DBehavior::Z' or $typeValue='ResizableCapability::ResizableBehavior::Width')">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="($typeValue='KeyFromTextPressed' and (/game/variables | ancestor::layouts[1]/variables)[type='structure']/name=substring-before(parameters[2],'.')) or
+                                ($typeValue='BooleanVariable' and /game/variables[type='structure']/name=substring-before(parameters[1],'.'))">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <!-- A group's representative and scene variables are resolved by instruction operands. -->
+                <xsl:when test="($typeValue='PosX' or $typeValue='PosY') and
+                                ancestor::layouts[1]/objectsGroups/name=substring-before(parameters[3],'.')">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="(($typeValue='ObjectVariableChildCount' or $typeValue='BooleanObjectVariable') and
+                                ancestor::layouts[1]/objectsGroups/name=parameters[1] and contains(parameters[2],'.')) or
+                                ($typeValue='StringVariable' and contains(parameters[3],'ObjectVarToJSON(')) or
+                                ($typeValue='TextContainerCapability::TextContainerBehavior::Value' and ancestor::layouts[1]/objectsGroups/name=substring-before(parameters[4],'.') and contains(substring-after(parameters[4],'.'),'.'))">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="$typeValue='BuiltinCommonInstructions::CompareNumbers' and
+                                parameters[normalize-space(substring-before(substring-after(.,'StrLength('),')'))=ancestor::events/variables[type='string']/name]">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
                 <xsl:when test="ancestor::layouts[1]/objects[gdDialog] and (starts-with($typeValue,'SettingsDialog::') or starts-with($typeValue,'PauseMenu::PauseDialog::'))">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="($typeValue='StringVariable' and contains(parameters[1],'].')) or
+                                ($typeValue='NumberObjectVariable' and contains(parameters[4],'::')) or
+                                ($typeValue='NumberObjectVariable' and (ancestor::layouts[1]/variables/name=parameters[4] or /game/variables/name=parameters[4] or ancestor::events/variables/name=parameters[4] or ancestor::events/actions[type/value='SetNumberVariable']/parameters[1]=parameters[4])) or
+                                ($typeValue='BuiltinCommonInstructions::CompareNumbers' and parameters[contains(.,'LastPressedKey(')]) or
+                                ($typeValue='TextContainerCapability::TextContainerBehavior::Value' and starts-with(parameters[4], concat(parameters[1],'.')))">
                     <xsl:call-template name="instructionConditionGDNode">
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                         <xsl:with-param name="forExtension" select="$forExtension"/>
@@ -149,6 +197,13 @@ Created By: Travis Berthelot
                 <xsl:when test="$typeValue='BuiltinCommonInstructions::Not' and count(subInstructions)=2
                     and not(subInstructions/type/inverted='true')
                     and subInstructions[type/value='Visible']/parameters[1]=subInstructions[type/value='IsCursorOnObject']/parameters[1]">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="$typeValue='CollisionNP' and ../../conditions[type/value='AnimatableCapability::AnimatableBehavior::Name' and parameters[1]=current()/parameters[2]]
+                                and ../events/events[type='BuiltinCommonInstructions::ForEach' and object=current()/parameters[2]]">
                     <xsl:call-template name="instructionConditionGDNode">
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                         <xsl:with-param name="forExtension" select="$forExtension"/>
@@ -1040,7 +1095,7 @@ Created By: Travis Berthelot
                     <xsl:when test="$typeValue='BuiltinCommonInstructions::CompareNumbers' and (parameters[contains(.,'TimeFromStart(')] or contains(parameters[1], 'DistanceBetweenPositions(') or contains(parameters[1],'TimerElapsedTime(') or parameters[contains(.,'::')])">
                     <xsl:call-template name="instructionConditionGDNode"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                 </xsl:when>
-                <xsl:when test="$typeValue='BuiltinCommonInstructions::CompareNumbers' and parameters[contains(.,'.DistanceToPosition(')]">
+                <xsl:when test="$typeValue='BuiltinCommonInstructions::CompareNumbers' and parameters[contains(.,'.Distance(') or contains(.,'.DistanceToPosition(') or contains(.,'.GroundZ(') or contains(.,'.Z()')]">
                     <xsl:call-template name="instructionConditionGDNode"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                 </xsl:when>
                 <xsl:when test="$typeValue = 'BuiltinCommonInstructions::CompareNumbers'" >

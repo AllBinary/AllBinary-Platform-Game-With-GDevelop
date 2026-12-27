@@ -25,8 +25,9 @@ Created By: Travis Berthelot
         <xsl:variable name="nodeId" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:variable>
 
                                 <xsl:variable name="paramOne" ><xsl:for-each select="parameters" ><xsl:if test="position() = 1" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
-                                <xsl:variable name="param3" ><xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /><xsl:if test="number(text()) = text()" ></xsl:if></xsl:if></xsl:for-each></xsl:variable>
-                                <xsl:variable name="paramFour" ><xsl:for-each select="parameters" ><xsl:if test="position() = 4" ><xsl:value-of select="text()" /><xsl:if test="number(text()) = text()" >f</xsl:if></xsl:if></xsl:for-each></xsl:variable>
+        <!-- Use the same object and scene variable bindings as creation coordinates. -->
+        <xsl:variable name="param3">(int) (<xsl:for-each select="parameters[3]"><xsl:call-template name="createCoordinate"><xsl:with-param name="expression" select="string(.)"/></xsl:call-template></xsl:for-each>)</xsl:variable>
+        <xsl:variable name="paramFour">(<xsl:for-each select="parameters[4]"><xsl:call-template name="createCoordinate"><xsl:with-param name="expression" select="string(.)"/></xsl:call-template></xsl:for-each>)</xsl:variable>
         
                         <xsl:variable name="hasObject" >
                             <xsl:for-each select="key('objectsByName', $paramOne)" >found</xsl:for-each>

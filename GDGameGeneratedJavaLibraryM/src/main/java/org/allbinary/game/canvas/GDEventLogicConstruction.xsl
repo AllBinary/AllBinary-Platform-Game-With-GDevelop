@@ -987,6 +987,10 @@ Created By: Travis Berthelot
                                 <xsl:with-param name="readOffset" >0</xsl:with-param>
                                 <xsl:with-param name="includeList" ><xsl:value-of select="$includeList" /></xsl:with-param>
                             </xsl:call-template>
+                            <!-- ForEach picked the ordinary slot. A distinct second operand also needs the requested alias. -->
+                            <xsl:if test="$offsetRequestForOtherParam = concat('found', $forEachGDParamOne) and parameters[1] != parameters[2] and not($offset &gt; 0)">
+                                final GDGameLayer <xsl:value-of select="$forEachGDParamOne"/>GDGameLayer<xsl:value-of select="count(//objectsGroups) + count(//objects)"/> = <xsl:value-of select="$forEachGDParamOne"/>GDGameLayer;
+                            </xsl:if>
                             </xsl:if>
 
                         </xsl:when>

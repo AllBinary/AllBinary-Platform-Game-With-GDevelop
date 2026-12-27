@@ -57,6 +57,46 @@
                 <exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion>
             </exclusions>
         </dependency>
+        <dependency>
+            <groupId>org.allbinary.game.strategy.realtime</groupId>
+            <artifactId>AdvancedRTSGameJavaLibrary</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <classifier>sources</classifier>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary.game.strategy.realtime</groupId>
+            <artifactId>AdvancedRTSGameSoundsJavaLibrary</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <classifier>sources</classifier>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary.media.graphics.geography.map</groupId>
+            <artifactId>BasicTopViewGeographicMapJavaLibrary</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <classifier>sources</classifier>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary.media.graphics.geography.pathfinding</groupId>
+            <artifactId>GeographicPathFinderPriorityQueueJavaLibrary</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <classifier>sources</classifier>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
+        </dependency>
         <!-- The page and the game. First: its classes for the browser win over those of the libraries. -->
         <dependency>
             <groupId>org.allbinary.game.gd</groupId>
@@ -90,6 +130,30 @@
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>GameConfigurationFormJavaLibrary</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <classifier>sources</classifier>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- The menu during the game, also before the copy in AllBinaryPlatform2HTMLTemp -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>FormJavaLibrary</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>FormJavaLibrary</artifactId>
             <version>1.0.0-SNAPSHOT</version>
             <classifier>sources</classifier>
             <exclusions>

@@ -218,16 +218,183 @@ public class GDToAllBinaryGenerationTool
         }
     }
 
-    public void process(final JSONObject gameAsConfigurationJSONObject) throws Exception 
+    // Java resource fields are derived from the file basename. Legacy projects can use
+    // aliases such as "Push" for the sound in "assets/Push.wav".
+    private static void resolveResources(final JSONObject game) throws Exception {
+        // The legacy storage identifier has an eight-character limit.
+        final JSONObject properties = game.getJSONObject("properties");
+        final String packageName = properties.optString("packageName");
+        final String shortName = properties.optString("shortName", packageName.substring(packageName.lastIndexOf('.') + 1));
+        if (shortName.isEmpty() || shortName.length() > 8) {
+            properties.put("shortName", Integer.toHexString(packageName.hashCode()));
+        }
+        final HashMap<String, String> images = new HashMap<>();
+        final HashMap<String, String> sounds = new HashMap<>();
+        if (!game.has("resources")) { return; }
+        final JSONArray resources = game.getJSONObject("resources").optJSONArray("resources");
+        if (resources == null) { return; }
+        for (int i = 0; i < resources.length(); i++) {
+            final JSONObject resource = resources.getJSONObject(i);
+            final String file = resource.optString("file").replace('\\', '/');
+            final String base = file.substring(file.lastIndexOf('/') + 1);
+            final String name = resource.optString("name");
+            if (name.isEmpty() || base.isEmpty()) { continue; }
+            if ("image".equals(resource.optString("kind"))) {
+                images.put(name, base.replace(' ', '_').replace('-', '_'));
+            } else if ("audio".equals(resource.optString("kind"))) {
+                sounds.put(name, base);
+            }
+        }
+        GDToAllBinaryGenerationTool.resolveObjects(game, images);
+        for (final String section : new String[]{"layouts", "externalEvents"}) {
+            final JSONArray owners = game.optJSONArray(section);
+            if (owners == null) { continue; }
+            for (int i = 0; i < owners.length(); i++) {
+                final JSONObject owner = owners.getJSONObject(i);
+                GDToAllBinaryGenerationTool.resolveObjects(owner, images);
+                GDToAllBinaryGenerationTool.resolveActions(owner.optJSONArray("events"), sounds);
+            }
+        }
+    }
+
+    private static void resolveObjects(final JSONObject owner, final HashMap<String, String> images) throws Exception {
+        final JSONArray objects = owner.optJSONArray("objects");
+        if (objects == null) { return; }
+        for (int i = 0; i < objects.length(); i++) {
+            final JSONArray animations = objects.getJSONObject(i).optJSONArray("animations");
+            if (animations == null) { continue; }
+            for (int j = 0; j < animations.length(); j++) {
+                final JSONArray directions = animations.getJSONObject(j).optJSONArray("directions");
+                if (directions == null) { continue; }
+                for (int k = 0; k < directions.length(); k++) {
+                    final JSONArray frames = directions.getJSONObject(k).optJSONArray("sprites");
+                    if (frames == null) { continue; }
+                    for (int n = 0; n < frames.length(); n++) {
+                        final JSONObject sprite = frames.getJSONObject(n);
+                        final String image = sprite.optString("image");
+                        if (images.containsKey(image)) { sprite.put("image", images.get(image)); }
+                    }
+                }
+            }
+        }
+    }
+
+    private static void resolveActions(final JSONArray events, final HashMap<String, String> sounds) throws Exception {
+        if (events == null) { return; }
+        for (int i = 0; i < events.length(); i++) {
+            final JSONObject event = events.getJSONObject(i);
+            GDToAllBinaryGenerationTool.resolveActions(event.optJSONArray("events"), sounds);
+            final JSONArray actions = event.optJSONArray("actions");
+            if (actions == null) { continue; }
+            for (int j = 0; j < actions.length(); j++) {
+                final JSONObject action = actions.getJSONObject(j);
+                final JSONArray parameters = action.optJSONArray("parameters");
+                if (parameters == null || parameters.length() < 2) { continue; }
+                final String type = action.getJSONObject("type").optString("value");
+                final String sound = parameters.optString(1);
+                if (sounds.containsKey(sound) && ("PlaySound".equals(type) || "PlaySoundOnChannel".equals(type)
+                        || "PlayMusic".equals(type) || "PlayMusicOnChannel".equals(type))) {
+                    parameters.put(1, sounds.get(sound));
+                }
+                if ("ModVarScene".equals(type) && parameters.length() >= 3) {
+                    final String expression = parameters.optString(2).trim();
+                    if ("CameraCenterX(\"\", )".equals(expression) || "CameraCenterY(\"\", )".equals(expression)) {
+                        parameters.put(2, expression.substring(0, expression.indexOf('(')) + "()");
+                    }
+                }
+            }
+        }
+    }
+
+    // Legacy layer lists, factories and image arrays all index concrete objects in the same order.
+    private static void expandGroup(final JSONArray members, final HashMap<String, JSONArray> groups,
+            final HashSet<String> visited, final HashSet<String> added, final JSONArray result) throws Exception {
+        for (int index = 0; index < members.length(); index++) {
+            final JSONObject member = members.getJSONObject(index);
+            final String name = member.getString("name");
+            if (groups.containsKey(name)) {
+                if (visited.add(name)) {
+                    GDToAllBinaryGenerationTool.expandGroup(groups.get(name), groups, visited, added, result);
+                }
+            } else if (added.add(name)) {
+                result.put(member);
+            }
+        }
+    }
+
+    private static void expandLayoutGroups(final JSONObject project) throws Exception {
+        final JSONArray layouts = project.optJSONArray("layouts");
+        if (layouts == null) { return; }
+        for (int index = 0; index < layouts.length(); index++) {
+            final JSONObject layout = layouts.getJSONObject(index);
+            final JSONArray definitions = layout.optJSONArray("objectsGroups");
+            if (definitions == null) { continue; }
+            final HashMap<String, JSONArray> groups = new HashMap<>();
+            for (int group = 0; group < definitions.length(); group++) {
+                final JSONObject definition = definitions.getJSONObject(group);
+                if (definition.has("objects")) {
+                    groups.put(definition.getString("name"), definition.getJSONArray("objects"));
+                }
+            }
+            // A concrete object with the same name takes precedence over a group.
+            final JSONArray objects = layout.optJSONArray("objects");
+            if (objects != null) {
+                for (int object = 0; object < objects.length(); object++) {
+                    groups.remove(objects.getJSONObject(object).getString("name"));
+                }
+            }
+            for (int group = 0; group < definitions.length(); group++) {
+                final JSONObject definition = definitions.getJSONObject(group);
+                final JSONArray members = definition.optJSONArray("objects");
+                if (members == null) { continue; }
+                for (int member = 0; member < members.length(); member++) {
+                    if (groups.containsKey(members.getJSONObject(member).getString("name"))) {
+                        final JSONArray result = new JSONArray();
+                        GDToAllBinaryGenerationTool.expandGroup(members, groups, new HashSet<>(), new HashSet<>(), result);
+                        definition.put("objects", result);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    // The same extension can be bundled twice by separate imported components.
+    // Keep source order and leave conflicting definitions visible to the compiler.
+    private static void coalesceIdenticalExtensions(final JSONObject project) throws Exception {
+        final String key = "eventsFunctionsExtensions";
+        final JSONArray definitions = project.optJSONArray(key);
+        if (definitions == null || definitions.length() < 2) { return; }
+        final HashMap<String, JSONObject> first = new HashMap<>();
+        final JSONArray unique = new JSONArray();
+        for (int index = 0; index < definitions.length(); index++) {
+            final JSONObject definition = definitions.getJSONObject(index);
+            final String name = definition.optString("name");
+            if (!name.isEmpty() && first.containsKey(name)) {
+                if (first.get(name).toString().equals(definition.toString())) { continue; }
+            } else {
+                first.put(name, definition);
+            }
+            unique.put(definition);
+        }
+        if (unique.length() != definitions.length()) { project.put(key, unique); }
+    }
+
+    public void process(final JSONObject gameAsConfigurationJSONObject) throws Exception
     {
     
         final StringMaker stringMaker = new StringMaker();
         final GDProject gdProject = new GDProject();
+        GDToAllBinaryGenerationTool.coalesceIdenticalExtensions(gameAsConfigurationJSONObject);
         // Disabled branches may contain unfinished expressions. Exclude them before assigning node IDs.
         GDToAllBinaryGenerationTool.filterEventTrees(gameAsConfigurationJSONObject.optJSONArray("layouts"));
         GDToAllBinaryGenerationTool.filterEventTrees(gameAsConfigurationJSONObject.optJSONArray("externalEvents"));
         this.prepareExternalEventSymbols(gameAsConfigurationJSONObject);
+        if (Boolean.getBoolean("gd.web.sceneResources")) {
+            GDToAllBinaryGenerationTool.resolveResources(gameAsConfigurationJSONObject);
+        }
         new GDSliderVariants().prepare(gameAsConfigurationJSONObject);
+        GDToAllBinaryGenerationTool.expandLayoutGroups(gameAsConfigurationJSONObject);
         gdProject.load(gameAsConfigurationJSONObject);
         GDResourceSelection.getInstance().indexFirstFrames(gameAsConfigurationJSONObject);
         this.xmlConversionHack(gameAsConfigurationJSONObject);

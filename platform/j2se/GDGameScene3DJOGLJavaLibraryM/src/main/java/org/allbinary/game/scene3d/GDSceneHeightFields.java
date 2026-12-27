@@ -27,7 +27,7 @@ public final class GDSceneHeightFields {
             this.rows=rows;
             this.color=GDSceneLights.color(color);
             this.physical=physical;
-            this.bandHeight=Math.min(rows-1,65536/columns-1);
+            this.bandHeight=Math.min(rows-1,65535/columns-1);
             this.indices=ByteBuffer.allocateDirect(12*(columns-1)*this.bandHeight).order(ByteOrder.nativeOrder()).asShortBuffer();
             for (int j=0;j<this.bandHeight;j++) {
                 for (int i=0;i<columns-1;i++) {

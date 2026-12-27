@@ -782,10 +782,11 @@
 
     <!-- For platforms without reflection, like a browser -->
     <xsl:template name="variablesByName" >
+                    <xsl:param name="fields" select="variables"/>
                     <xsl:param name="excludedFields" select="''"/>
                     <xsl:param name="implicitGet" select="''"/>
                     <xsl:param name="implicitSet" select="''"/>
-                    <xsl:variable name="scalars" select="variables[(type = 'number' or type = 'string' or type = 'boolean') and not(contains(name, ' ')) and not(contains($excludedFields, concat(',', name, ',')))]"/>
+                    <xsl:variable name="scalars" select="$fields[(type = 'number' or type = 'string' or type = 'boolean') and not(contains(name, ' ')) and not(contains($excludedFields, concat(',', name, ',')))]"/>
                     @Override
                     public Object getVariableByName(final String name) {
                         <!-- Return the original scene or game array so indexed reads use the same values as generated actions. -->
@@ -802,6 +803,13 @@
                     @Override
                     public boolean setVariableByName(final String name, final Object value) {
                         final GDVariableNameUtil gdVariableNameUtil = GDVariableNameUtil.getInstance();
+                        <xsl:for-each select="variables[type='array' and (../self::layouts or ../self::game) and not(contains(name,' ')) and not(contains($excludedFields,concat(',',name,',')))]">
+                        if (name.equals("<xsl:value-of select="name"/>")) {
+                            if (value == null || value.getClass() != this.<xsl:value-of select="name"/>.getClass()) { return false; }
+                            this.<xsl:value-of select="name"/> = gdVariableNameUtil.arrayValue(this.<xsl:value-of select="name"/>, value);
+                            return true;
+                        }
+                        </xsl:for-each>
                         <xsl:for-each select="$scalars">
                         if(name.equals("<xsl:value-of select="name" />")) { this.<xsl:value-of select="name" /> = gdVariableNameUtil.convert(this.<xsl:value-of select="name" />, value); return true; }
                         </xsl:for-each>

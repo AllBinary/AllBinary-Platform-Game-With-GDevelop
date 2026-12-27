@@ -74,7 +74,7 @@ public class GDGlobals {
             final double distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
             final double horizontal = Math.hypot(dx, dz);
             final double pan = horizontal == 0 ? 0 : dx / horizontal;
-            final double level = volume * GDGlobals.this.masterVolume / (100 * Math.max(1, distance));
+            final double level = volume * GDGlobals.this.masterVolume * GDGlobals.this.soundShare / (10000 * Math.max(1, distance));
             final double angle = (pan + 1) * Math.PI / 4;
             this.player.setVolume((int)Math.round(level * Math.cos(angle)), (int)Math.round(level * Math.sin(angle)));
         }
@@ -117,9 +117,33 @@ public class GDGlobals {
 
     public double masterVolume() { return this.masterVolume; }
 
+    //Percent that the player of the game chose for the songs and for everything else
+    private int songShare = 100;
+    private int soundShare = 100;
+    //The volume that the game asked for with each song
+    private final HashMap<PlayerComposite, Integer> songVolumes = new HashMap<>();
+
     public void setPlaybackVolume(final PlayerComposite player, final int requested) {
-        final int level = (int)Math.round(requested * this.masterVolume / 100);
+        final int share = this.songVolumes.containsKey(player) ? this.songShare : this.soundShare;
+        final int level = (int)Math.round(requested * this.masterVolume / 100 * share / 100);
         player.setVolume(level,level);
+    }
+
+    public void setSongVolume(final PlayerComposite player, final int requested) {
+        this.songVolumes.put(player, requested);
+        this.setPlaybackVolume(player, requested);
+    }
+
+    // Some platforms play a song with the volume it was started with.
+    public int songLevel(final int requested) { return requested * this.songShare / 100; }
+
+    public void setVolumeShares(final int songShare, final int soundShare) {
+        if (this.songShare == songShare && this.soundShare == soundShare) { return; }
+        this.songShare = songShare;
+        this.soundShare = soundShare;
+        for (final PlayerComposite player : this.songVolumes.keySet()) { this.setPlaybackVolume(player, this.songVolumes.get(player)); }
+        for (final Channel channel : this.soundChannels.values()) { channel.setVolume(channel.volume); }
+        for (final Channel channel : this.musicChannels.values()) { channel.setVolume(channel.volume); }
     }
 
     public void setMasterVolume(final double value) {
@@ -183,6 +207,7 @@ public class GDGlobals {
         final Player player = sound.getPlayerP();
         this.soundChannels.values().removeIf(channel -> channel.player == player);
         this.musicChannels.values().removeIf(channel -> channel.player == player);
+        this.songVolumes.remove(player);
         player.stop();
         player.deallocate();
         player.close();
@@ -259,6 +284,7 @@ public class GDGlobals {
     }
 
     public void trackMusic(final int index, final PlayerComposite player, final int volume) {
+        this.songVolumes.put(player, volume);
         this.musicChannels.put(index, new Channel(player, volume));
     }
 

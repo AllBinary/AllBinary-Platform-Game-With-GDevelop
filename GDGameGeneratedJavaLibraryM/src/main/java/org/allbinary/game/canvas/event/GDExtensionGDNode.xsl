@@ -156,7 +156,11 @@ Created By: Travis Berthelot
         <xsl:variable name="arrayInstruction" select=".//actions[type/value='CopyVariableToArgument' or type/value='CopyVariableToArgument2' or type/value='SceneVariableRemoveAt' or type/value='GlobalVariablePushString' or type/value='GlobalVariableRemoveAt' or type/value='PushStringToObjectVariable'] or .//conditions[type/value='SceneVariableChildCount']"/>
         <xsl:variable name="argumentBoolean" select=".//conditions[type/value='CompareArgumentAsString'] and not(.//actions[not(type/value='SetObjectVariableAsBoolean')])"/>
         <xsl:variable name="layerArguments" select="parameters[type='layer'] and .//actions[type/value='SetCameraX' or type/value='SetCameraY']"/>
-        <xsl:if test="not(.//actions[type/value='Wait']) and ((count(parameters)=1 and parameters[type='objectList' and supplementaryInformation='TextObject::Text'] and .//actions[type/value='TextObject::String']) or .//conditions[type/value='TiledSpriteObject::Opacity'] or $arrayInstruction or $argumentBoolean or $layerArguments or .//actions/parameters[contains(., 'GetArgumentAsString(')] or ../eventsFunctions[.//events[type='BuiltinCommonInstructions::ForEachChildVariable']] or ../sceneVariables[name='Layers' and type='structure'] or .//conditions[parameters[contains(., 'ArrayTools::this.gdUtil.IndexOf(') or contains(., 'ArrayTools::this.gdUtil.IndexOfStr(')]] or ../sceneVariables[type='structure' and name='Inventories'] or .//actions[type/value = 'SetReturnString'] or ../eventsBasedBehaviors or ../eventsFunctions[.//events[type = 'BuiltinCommonInstructions::ForEach' or type = 'BuiltinCommonInstructions::While']] or ../self::eventsBasedBehaviors or ../self::eventsBasedObjects[eventsFunctions/functionType = 'ActionWithOperator' or eventsFunctions//conditions[contains(type/value,'::SwitchFSM::')]] or
+        <!-- Local numeric variables are expressions in the event frame, not Java parameters. -->
+        <xsl:variable name="propertyComparison" select="../self::eventsBasedObjects/propertyDescriptors and .//conditions[type/value='BuiltinCommonInstructions::CompareNumbers']"/>
+        <xsl:variable name="propertyAssignment" select="../self::eventsBasedObjects/propertyDescriptors/name = .//actions[type/value='SetNumberVariable']/parameters[1]"/>
+        <xsl:variable name="localAssignment" select="$propertyComparison or $propertyAssignment or .//events/variables[type='number' and name=../actions[type/value='SetNumberVariable']/parameters[1]]"/>
+        <xsl:if test="not(.//actions[type/value='Wait']) and ((count(parameters)=1 and parameters[type='objectList' and supplementaryInformation='TextObject::Text'] and .//actions[type/value='TextObject::String']) or .//conditions[type/value='TiledSpriteObject::Opacity'] or $arrayInstruction or $argumentBoolean or $layerArguments or $localAssignment or .//actions/parameters[contains(., 'GetArgumentAsString(')] or ../eventsFunctions[.//events[type='BuiltinCommonInstructions::ForEachChildVariable']] or ../sceneVariables[name='Layers' and type='structure'] or .//conditions[parameters[contains(., 'ArrayTools::this.gdUtil.IndexOf(') or contains(., 'ArrayTools::this.gdUtil.IndexOfStr(')]] or ../sceneVariables[type='structure' and name='Inventories'] or .//actions[type/value = 'SetReturnString'] or ../eventsBasedBehaviors or ../eventsFunctions[.//events[type = 'BuiltinCommonInstructions::ForEach' or type = 'BuiltinCommonInstructions::While']] or ../self::eventsBasedBehaviors or ../self::eventsBasedObjects[eventsFunctions/functionType = 'ActionWithOperator' or eventsFunctions//conditions[contains(type/value,'::SwitchFSM::')]] or
             (.//actions[type/value = 'SetReturnNumber'] and
             not(.//actions[not(type/value = 'SetReturnNumber' or type/value = 'ModVarScene')]) and
             not(.//conditions[not(type/value = 'Width' or type/value = 'Height' or type/value = 'Angle' or type/value = 'VarScene')]) and
@@ -347,11 +351,11 @@ Created By: Travis Berthelot
                             mappedObjectArray[<xsl:value-of select="position()" />] = <xsl:value-of select="$param" />GameLayer;
                             </xsl:when>
                             <xsl:when test="contains($type, 'expression')" >
-                            mappedIntArray[<xsl:value-of select="position()" />] = <xsl:choose>
+                            mappedIntArray[<xsl:value-of select="position()" />] = (int) (<xsl:choose>
                                 <xsl:when test="starts-with($param, 'this.gdUtil.MouseX(') and contains($param, 'GetArgumentAsString(')">GDUtil.getInstance().MouseX()</xsl:when>
                                 <xsl:when test="starts-with($param, 'this.gdUtil.MouseY(') and contains($param, 'GetArgumentAsString(')">GDUtil.getInstance().MouseY()</xsl:when>
                                 <xsl:otherwise><xsl:value-of select="$param"/></xsl:otherwise>
-                            </xsl:choose>;
+                            </xsl:choose>);
                             </xsl:when>
                             <xsl:otherwise>
                             //Otherwise - actions - parameters - //type=<xsl:value-of select="$type" />
@@ -379,11 +383,11 @@ Created By: Travis Berthelot
                             mappedObjectArray[<xsl:value-of select="position()" />] = <xsl:value-of select="$param" />GameLayer;
                             </xsl:when>
                             <xsl:when test="contains($type, 'expression')" >
-                            mappedIntArray[<xsl:value-of select="position()" />] = <xsl:choose>
+                            mappedIntArray[<xsl:value-of select="position()" />] = (int) (<xsl:choose>
                                 <xsl:when test="starts-with($param, 'this.gdUtil.MouseX(') and contains($param, 'GetArgumentAsString(')">GDUtil.getInstance().MouseX()</xsl:when>
                                 <xsl:when test="starts-with($param, 'this.gdUtil.MouseY(') and contains($param, 'GetArgumentAsString(')">GDUtil.getInstance().MouseY()</xsl:when>
                                 <xsl:otherwise><xsl:value-of select="$param"/></xsl:otherwise>
-                            </xsl:choose>;
+                            </xsl:choose>);
                             </xsl:when>
                             <xsl:otherwise>
                             //Otherwise - childevents - parameters - //type=<xsl:value-of select="$type" />

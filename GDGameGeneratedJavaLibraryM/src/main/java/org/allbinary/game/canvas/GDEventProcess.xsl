@@ -35,17 +35,13 @@ Created By: Travis Berthelot
                 //this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process();
             </xsl:when>
 
-            <xsl:when test="type = 'BuiltinCommonInstructions::Else'" >
-            //<xsl:value-of select="type" /> NOT_IMPLEMENTED
-            throw new RuntimeException();
-            </xsl:when>
 
             <xsl:when test="type = 'BuiltinCommonInstructions::While'" >
                 //Event - //BuiltinCommonInstructions::While - call - //eventsProcess
                 this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process();
             </xsl:when>
 
-            <xsl:when test="type = 'BuiltinCommonInstructions::Standard'" >
+            <xsl:when test="type = 'BuiltinCommonInstructions::Standard' or type = 'BuiltinCommonInstructions::Else'" >
                 //Event - //BuiltinCommonInstructions::Standard - call - //eventsProcess
                 this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].process();
             </xsl:when>

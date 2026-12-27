@@ -5,7 +5,7 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import org.allbinary.game.scene3d.GDJoglScene.Button;
+import org.allbinary.game.scene3d.GDSceneEventState.Button;
 import org.allbinary.game.scene3d.GDJoglScene.Piece;
 
 /** Value tweens shared by legacy and current event actions. */

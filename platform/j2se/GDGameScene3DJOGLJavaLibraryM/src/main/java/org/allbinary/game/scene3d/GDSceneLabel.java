@@ -12,19 +12,13 @@ import java.io.ByteArrayInputStream;
 import java.nio.ByteBuffer;
 
 /** A text layer generated from the project's font and text properties. */
-final class GDSceneLabel {
-    final String name;
-    double x;
-    final double y;
+final class GDSceneLabel extends GDSceneDisplayState.Caption {
     private final Font font;
     private final Color tint;
     final BufferedImage bitmap;
-    String text="";
     private GDSceneBitmapFont[] bitmapFonts=new GDSceneBitmapFont[0];
     private int bitmapScale=1;
     private boolean changed;
-    boolean centered;
-    String layer="";
 
     private static Font openFont(final String font, final double size) throws Exception {
         if (!font.isEmpty()) {
@@ -43,10 +37,7 @@ final class GDSceneLabel {
 
     GDSceneLabel(final String name,final double x,final double y,final String font,final double size,final String color,
             final String value,final double width,final boolean centered) throws Exception {
-        this.name=name;
-        this.centered=centered;
-        this.x=x;
-        this.y=y;
+        super(name,x,y,font,size,color,"",width,centered);
         this.font=GDSceneLabel.openFont(font,size);
         final float[] rgb=GDLighting3D.color(color);
         this.tint=new Color(rgb[0],rgb[1],rgb[2]);
@@ -80,7 +71,7 @@ final class GDSceneLabel {
         try { return graphics.getFontMetrics(this.font).stringWidth(value); }
         finally { graphics.dispose(); }
     }
-    void update(final String value) {
+    @Override void update(final String value) {
         if (this.text.equals(value)) { return; }
         this.text=value;
         final Graphics2D graphics=this.bitmap.createGraphics();

@@ -723,7 +723,15 @@ Created By: Travis Berthelot
     <!-- Preserve qualified object expressions while binding standalone scene variables in coordinates. -->
     <xsl:template name="createCoordinate">
         <xsl:param name="expression"/>
+        <xsl:variable name="source" select="substring-before($expression,'.')"/>
+        <xsl:variable name="randomPick" select="ancestor::events/conditions[type/value='PickRandomInstance' and parameters[2]=$source][last()]"/>
         <xsl:choose>
+            <xsl:when test="$randomPick and ($expression=concat($source,'.CenterX()') or $expression=concat($source,'.CenterY()'))">
+                this.globals.instructions.pickedLayer(this.globals,"<xsl:value-of select="$source"/>",<xsl:value-of select="number(substring(generate-id($randomPick),2)-65536)"/>).gdObject.<xsl:value-of select="substring-after($expression,'.')"/>
+            </xsl:when>
+            <xsl:when test="contains($expression,'Raycaster3D::') and contains($expression,'Intersection')">
+                this.globals.instructions.readNumber(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$expression"/></xsl:call-template>")
+            </xsl:when>
             <xsl:when test="contains($expression,'round(') and contains($expression,'/') and not(contains(.,'&quot;'))">
                 this.globals.instructions.readDecimal(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$expression"/></xsl:call-template>")
             </xsl:when>
@@ -755,6 +763,8 @@ Created By: Travis Berthelot
                 <xsl:value-of select="substring-before($token,'.')"/>.Center<xsl:value-of select="substring(substring-after($token,'.Point'),1,1)"/>()<xsl:if test="$pressedSource">)</xsl:if>
             </xsl:when>
             <xsl:when test="ancestor::events/variables[type='number']/name=$token">this.globals.instructions.eventNumber("<xsl:value-of select="$token"/>")</xsl:when>
+            <xsl:when test="starts-with($token,'-') and ancestor::events/variables[type='number']/name=substring($token,2)">-this.globals.instructions.eventNumber("<xsl:value-of select="substring($token,2)"/>")</xsl:when>
+            <xsl:when test="starts-with($token,'-') and ancestor::layouts[1]/variables[type='number']/name=substring($token,2)">-this.globals.<xsl:value-of select="substring($token,2)"/></xsl:when>
             <xsl:when test="contains($token,'].') and ancestor::layouts[1]/variables[type='array']/name=substring-before($token,'[')">this.globals.instructions.structureNumber("<xsl:value-of select="substring-before($token,'[')"/>", "<xsl:value-of select="substring-before(substring-after($token,'['),']')"/>", "<xsl:value-of select="substring-after($token,'].')"/>")</xsl:when>
             <xsl:otherwise><xsl:if test="ancestor::layouts[1]/variables[type='number']/name=$token">this.globals.</xsl:if><xsl:value-of select="$token"/></xsl:otherwise>
         </xsl:choose>

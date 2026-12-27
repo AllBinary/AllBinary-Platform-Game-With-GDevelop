@@ -321,7 +321,7 @@ public final class GDGameThreedHtml implements EntryPoint
                     this.width = nextWidth;
                     this.height = nextHeight;
                     platform.graphics().setSize(nextWidth, nextHeight);
-                    this.setSize(nextWidth, nextHeight);
+                    this.resizeCanvas(nextWidth, nextHeight);
                 }
             }
 

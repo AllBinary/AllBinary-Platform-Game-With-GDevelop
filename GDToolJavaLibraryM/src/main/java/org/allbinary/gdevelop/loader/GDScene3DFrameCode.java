@@ -6,7 +6,7 @@ import org.json.JSONObject;
 
 /** Translate scalar frame expressions to Java while generating the JOGL application. */
 final class GDScene3DFrameCode {
-    private static final String ACTOR_TYPE=Boolean.getBoolean("gd.scene3d.android") ? "GlesActor" : "Piece";
+    private static final String ACTOR_TYPE=Boolean.getBoolean("gd.scene3d.web") ? "Actor" : Boolean.getBoolean("gd.scene3d.android") ? "GlesActor" : "Piece";
     private final String source;
     private int index;
 
@@ -1136,7 +1136,7 @@ final class GDScene3DFrameCode {
                 case "ResizableCapability::ResizableBehavior::SetSize":
                     statement=owner+".resize("+expression(p.getString(2))+","+expression(p.getString(3))+")"; break;
                 case "Tween3D::SetTint":
-                    statement=reference(p.getString(1))+".tint="+(Boolean.getBoolean("gd.scene3d.android") ? "GDGlesScene" : "GDLighting3D")+".color("+expression(p.getString(3))+")"; break;
+                    statement=reference(p.getString(1))+".tint="+(Boolean.getBoolean("gd.scene3d.web") ? "GDWebScene" : Boolean.getBoolean("gd.scene3d.android") ? "GDGlesScene" : "GDLighting3D")+".color("+expression(p.getString(3))+")"; break;
                 case "ScalableCapability::ScalableBehavior::SetValue":
                     if (!"=".equals(p.getString(2))) { throw new IllegalArgumentException(op.toString()); }
                     statement=owner+".scaleTo("+expression(p.getString(3))+",false)"; break;

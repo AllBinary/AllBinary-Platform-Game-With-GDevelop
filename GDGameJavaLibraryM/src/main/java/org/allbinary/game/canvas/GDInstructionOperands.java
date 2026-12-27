@@ -539,6 +539,9 @@ class GDInstructionOperands {
             final int index = (int)this.number(name.substring(bracket + 1, close));
             final String field = name.substring(0, bracket + 1) + index + name.substring(close);
             if (this.state.structureStrings.containsKey(field)) { return this.state.structureStrings.get(field); }
+            final String childPath = this.structurePath(field);
+            final Object childOwner = this.scope(expression);
+            if (this.variables.has(childOwner, childPath)) { return this.variableText(childOwner, childPath); }
         }
         final Object scope = this.scope(expression);
         if (this.variables.has(scope, name)) { return this.variableText(scope, name); }
@@ -666,6 +669,10 @@ class GDInstructionOperands {
                     final int first = GDInstructionOperands.operator(arg.substring(0, last), ",");
                     return Math.max(this.number(arg.substring(first + 1, last)),
                             Math.min(this.number(arg.substring(last + 1)), this.number(arg.substring(0, first))));
+                case "PinchGesture::CurrentCenterX": case "PinchGesture::this.gdUtil.CurrentCenterX":
+                    return this.state.pinchCenter(true, this.text(arg));
+                case "PinchGesture::CurrentCenterY": case "PinchGesture::this.gdUtil.CurrentCenterY":
+                    return this.state.pinchCenter(false, this.text(arg));
                 case "StartedTouchOrMouseCount":
                 case "StartedTouchCount": return this.state.startedTouches();
                 case "StartedTouchOrMouseId":
@@ -759,6 +766,9 @@ class GDInstructionOperands {
                     if ("Y".equals(axis)) { return Math.IEEEremainder(this.state.cameraYaw,360); }
                     throw new UnsupportedOperationException("Camera axis " + axis);
                 case "TimerElapsedTime": return this.state.timerSeconds(this.text(arg));
+                case "Raycaster3D::IntersectionX":
+                case "Raycaster3D::this.gdUtil.IntersectionX": return this.state.intersectionX;
+                case "Raycaster3D::IntersectionY":
                 case "Raycaster3D::this.gdUtil.IntersectionY": return this.state.intersectionY;
                 case "FPS::FPS":
                 case "FPS::PreciseFPS": return this.state.frameRate();
@@ -819,6 +829,15 @@ class GDInstructionOperands {
                             this.collect(name, this.other);
                             if (this.other.isEmpty()) { return 0; }
                             layer = this.sourceLayer(this.other);
+                        }
+                        final int behaviorSeparator = method.indexOf("::");
+                        if (behaviorSeparator > 0 && method.endsWith("Id") && arg.isEmpty()) {
+                            final String behavior = method.substring(0, behaviorSeparator + 2);
+                            final String property = GDInstructionOperands.term(method.substring(behaviorSeparator + 2));
+                            return this.numericVariable(layer.gdObject, behavior + property);
+                        }
+                        if (method.equals("TweenBehavior::Progress") || method.equals("TweenBehavior::this.gdUtil.Progress")) {
+                            return this.state.tweens.progress(layer, this.text(arg), this.state.sceneTime());
                         }
                         if ("StickForce".equals(method) && layer.gdObject instanceof SoftJoystickInterface) {
                             return this.state.joystick(layer, false);

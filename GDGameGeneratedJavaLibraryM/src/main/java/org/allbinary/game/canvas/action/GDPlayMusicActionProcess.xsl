@@ -89,11 +89,12 @@ Created By: Travis Berthelot
                             final PlayerComposite player = this.gameGlobals.prepareAudio(sound);
                             
                             <xsl:call-template name="playbackVolume"><xsl:with-param name="volume" select="$volume"/></xsl:call-template>
+                            this.gameGlobals.setSongVolume(player,leftVolume);
                             
                             //player.start();
                             final ABToGBUtil abToGBUtil = ABToGBUtil.getInstance();
                             final MyCanvas abCanvas = (MyCanvas) abToGBUtil.abCanvas;
-                            abCanvas.nextSong(sound, leftVolume, rightVolume);
+                            abCanvas.nextSong(sound, this.gameGlobals.songLevel(leftVolume), this.gameGlobals.songLevel(rightVolume));
                             </xsl:otherwise>
                             </xsl:choose>
 

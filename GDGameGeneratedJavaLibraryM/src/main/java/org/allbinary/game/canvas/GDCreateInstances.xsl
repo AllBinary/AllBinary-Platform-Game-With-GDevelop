@@ -146,7 +146,10 @@ Created By: Travis Berthelot
                     //Create - Instances - //zOrder - <xsl:value-of select="zOrder" />
                     //layer=<xsl:value-of select="layer" /> (Base Layer is emtpy)
                     <xsl:choose>
-                        <xsl:when test="contains(layer, 'Below') or contains(layer, 'touch') or (string(layer) and ../layers[1]/name=layer and (layer='Background' or ../layers[name='']/preceding-sibling::layers/name=layer))"><xsl:value-of select="zOrder"/></xsl:when>
+                        <xsl:when test="string(layer) and ../layers[1]/name=layer and ../layers[name='']/preceding-sibling::layers/name=layer">
+                            <xsl:call-template name="lowerPlacementDepth"/>
+                        </xsl:when>
+                        <xsl:when test="contains(layer, 'Below') or contains(layer, 'touch') or (layer='Background' and ../layers[1]/name=layer)"><xsl:value-of select="zOrder"/></xsl:when>
                         <xsl:when test="zOrder=0 and layer='' and ../objects[name=current()/name and type='TiledSpriteObject::TiledSprite'] and ../events//actions[type/value='SnapToGrid::SnapObjectToVirtualGrid']">0</xsl:when>
                         <xsl:when test="../objects[name=current()/name and gdChoices] and ../layers[name='']/following-sibling::layers/name=layer"><xsl:value-of select="1000000 + zOrder"/></xsl:when>
                         <xsl:when test="contains(layer, 'Above')"><xsl:value-of select="zOrder + 400"/></xsl:when>
@@ -167,16 +170,31 @@ Created By: Travis Berthelot
                         //<xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDObjectList.add(<xsl:value-of select="name" />);
 
                             <xsl:if test="initialVariables" >
+                            <xsl:variable name="declaredVariables" select="ancestor::layouts[1]/objects[name=$name]/variables/name | /game/objects[name=$name]/variables/name"/>
+                            <xsl:if test="initialVariables[not(name=$declaredVariables)]">
+                            final GDInstructionVariables placementVariables = this.globals.instructions.variables;
+                            </xsl:if>
                             class CreateInstanceGDInitialVariables extends GDInitialVariables {
                                 
                                 @Override
                                 public void reset() {
                             <xsl:for-each select="initialVariables" >//initialVariables - //<xsl:value-of select="type" /> - //<xsl:value-of select="name" /> - //<xsl:value-of select="value" />
                             <xsl:text>&#10;</xsl:text>
+                            <xsl:choose>
+                                <xsl:when test="not(name=$declaredVariables)">
+                                    placementVariables.putDynamic(<xsl:value-of select="$name"/>, "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>", <xsl:choose>
+                                        <xsl:when test="type='number' and number(value)=number(value)"><xsl:value-of select="value"/></xsl:when>
+                                        <xsl:when test="type='boolean'"><xsl:value-of select="value='true' or value='1'"/></xsl:when>
+                                        <xsl:otherwise>"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value, '&#13;&#10;', '  ')"/></xsl:call-template>"</xsl:otherwise>
+                                    </xsl:choose>);
+                                </xsl:when>
+                                <xsl:otherwise>
 <xsl:text>                  </xsl:text><xsl:value-of select="$name" />.<xsl:value-of select="name" /> = <xsl:choose>
                                     <xsl:when test="type = 'string' and (number(value) != value or ancestor::layouts[1]/objects[name=$name]/variables[name=current()/name and type='string' and (number(value)!=number(value) or /game//actions[type/value='SetStringObjectVariable' and parameters[1]=$name and parameters[2]=current()/name])] or /game/objects[name=$name]/variables[name=current()/name and type='string' and (number(value)!=number(value) or /game//actions[type/value='SetStringObjectVariable' and parameters[1]=$name and parameters[2]=current()/name])]) and not(starts-with(value, '&quot;') and substring(value, string-length(value)) = '&quot;')">"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value, '&#13;&#10;', '  ')"/></xsl:call-template>"</xsl:when>
                                     <xsl:otherwise><xsl:value-of select="value"/></xsl:otherwise>
                                 </xsl:choose>;
+                                </xsl:otherwise>
+                            </xsl:choose>
                             <xsl:text>&#10;</xsl:text>
                             </xsl:for-each>
                                 }
@@ -391,6 +409,29 @@ Created By: Travis Berthelot
             <xsl:otherwise>
                 <xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$text"/></xsl:call-template>
             </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+    <!-- Keep the first layer behind the base layer even when logical Z ranges
+         overlap the usual 200-unit gap. Shift all its placements together. -->
+    <xsl:template name="lowerPlacementDepth">
+        <xsl:variable name="lowerLayer" select="layer"/>
+        <xsl:variable name="highest">
+            <xsl:for-each select="../instances[layer=$lowerLayer]/zOrder">
+                <xsl:sort select="." data-type="number" order="descending"/>
+                <xsl:if test="position()=1"><xsl:value-of select="."/></xsl:if>
+            </xsl:for-each>
+        </xsl:variable>
+        <xsl:variable name="lowestBase">
+            <xsl:for-each select="../instances[layer='']/zOrder">
+                <xsl:sort select="." data-type="number"/>
+                <xsl:if test="position()=1"><xsl:value-of select=". + 200"/></xsl:if>
+            </xsl:for-each>
+        </xsl:variable>
+        <xsl:choose>
+            <xsl:when test="number($highest) &gt;= number($lowestBase)">
+                <xsl:value-of select="zOrder - number($highest) + number($lowestBase) - 1"/>
+            </xsl:when>
+            <xsl:otherwise><xsl:value-of select="zOrder"/></xsl:otherwise>
         </xsl:choose>
     </xsl:template>
 </xsl:stylesheet>

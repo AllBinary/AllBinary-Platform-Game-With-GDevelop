@@ -145,6 +145,10 @@ public class GDUtil {
     }
 
     public int CameraBorderLeft() { return this.CameraX("", 0) - this.SceneWindowWidth() / 2; }
+    public int CameraBorderLeft(final String layer, final int camera) { return this.CameraX(layer, camera) - this.SceneWindowWidth() / 2; }
+    public int CameraBorderTop(final String layer, final int camera) { return this.CameraY(layer, camera) - this.SceneWindowHeight() / 2; }
+    public int CameraBorderRight(final String layer, final int camera) { return this.CameraBorderLeft(layer, camera) + this.SceneWindowWidth(); }
+    public int CameraBorderBottom(final String layer, final int camera) { return this.CameraBorderTop(layer, camera) + this.SceneWindowHeight(); }
     public int CameraBorderTop() { return this.CameraY("", 0) - this.SceneWindowHeight() / 2; }
     public int CameraBorderRight() { return this.CameraBorderLeft() + this.SceneWindowWidth(); }
     public int CameraBorderRight(final String layer) {
@@ -355,6 +359,10 @@ public class GDUtil {
 
     public int CameraCenterX() { return this.CameraX("", 0); }
     public int CameraCenterY() { return this.CameraY("", 0); }
+    public int CameraCenterX(final String layer) { return this.CameraX(layer, 0); }
+    public int CameraCenterY(final String layer) { return this.CameraY(layer, 0); }
+    public int CameraCenterX(final String layer, final int camera) { return this.CameraX(layer, camera); }
+    public int CameraCenterY(final String layer, final int camera) { return this.CameraY(layer, camera); }
     public int CameraX() { return this.CameraX("", 0); }
 
     public int CameraX(final String layer, final int camera) {
@@ -448,6 +456,14 @@ public class GDUtil {
 
     public double cos(final double angle) {
         return Math.cos(angle);
+    }
+
+    public double min(final double first, final double second) {
+        return Math.min(first, second);
+    }
+
+    public double max(final double first, final double second) {
+        return Math.max(first, second);
     }
 
     public int min(final int min, final int max) {

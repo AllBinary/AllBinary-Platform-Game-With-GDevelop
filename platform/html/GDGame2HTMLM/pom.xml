@@ -441,12 +441,13 @@
                             <outputDirectory>${outputPath}</outputDirectory>
                             <resources>          
                                 <resource>
+                                    <!-- Preserve Java source bytes, including UTF-8 game literals. -->
                                     <directory>${inputPath}</directory>
-                                    <filtering>true</filtering>
+                                    <filtering>false</filtering>
                                 </resource>
                                 <resource>
                                     <directory>${inputPath2}</directory>
-                                    <filtering>true</filtering>
+                                    <filtering>false</filtering>
                                 </resource>
                             </resources>              
                         </configuration>            

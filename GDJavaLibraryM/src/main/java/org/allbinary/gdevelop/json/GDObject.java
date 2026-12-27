@@ -43,7 +43,8 @@ public class GDObject
             this.tags = StringUtil.getInstance().EMPTY_STRING;
         }
         
-        final JSONArray variableJSONArray = jsonObject.getJSONArray(gdProjectStrings.VARIABLES);
+        final JSONArray variableJSONArray = jsonObject.has(gdProjectStrings.VARIABLES)
+                ? jsonObject.getJSONArray(gdProjectStrings.VARIABLES) : new JSONArray();
         int size = variableJSONArray.length();
         for(int index = 0; index < size; index++) {
             this.variableList.add(new GDVariable(variableJSONArray.getJSONObject(index)));
@@ -57,7 +58,8 @@ public class GDObject
             }
         }
 
-        final JSONArray behaviorsJSONArray = jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS);
+        final JSONArray behaviorsJSONArray = jsonObject.has(gdProjectStrings.BEHAVIORS)
+                ? jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS) : new JSONArray();
         size = behaviorsJSONArray.length();
         for(int index = 0; index < size; index++) {
             this.behaviorContentList.add(new GDBehavior(behaviorsJSONArray.getJSONObject(index)));

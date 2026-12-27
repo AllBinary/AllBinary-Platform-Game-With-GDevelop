@@ -20,6 +20,7 @@ public final class GDBitmapText {
     private int tint;
     private String text = "";
     private boolean recolor = true;
+    private String outlined = "";
 
     private GDBitmapText() {
     }
@@ -70,6 +71,8 @@ public final class GDBitmapText {
 
     /** Restore the authored font color after the device palette converts white glyphs to its background. */
     public void colorGlyphs(final String symbols, final int rgb) {
+        // A white score can sit over transparent artwork on a white scene.
+        this.outlined = (rgb & 0xffffff) == 0xffffff ? symbols : "";
         for (int i=0;i<symbols.length();i++) {
             final int[] glyph=this.glyphs.get((int)symbols.charAt(i));
             if (glyph==null) { continue; }
@@ -103,7 +106,12 @@ public final class GDBitmapText {
                     x = 0;
                     y += this.lineHeight;
                 }
-                if (pass==1) { this.drawGlyph(glyph,x+glyph[4],y+glyph[5]); }
+                if (pass==1) {
+                    if (this.outlined.indexOf(letter) >= 0) {
+                        this.outline(glyph, x + glyph[4], y + glyph[5]);
+                    }
+                    this.drawGlyph(glyph,x+glyph[4],y+glyph[5]);
+                }
                 maxWidth = Math.max(maxWidth,x+glyph[4]+glyph[2]);
                 x += glyph[6];
             }
@@ -126,6 +134,24 @@ public final class GDBitmapText {
                 if (left+x<0) { continue; }
                 final int pixel = this.atlas[(glyph[1]+(int)(y/this.scale))*this.atlasWidth+glyph[0]+(int)(x/this.scale)];
                 if ((pixel>>>24)!=0) { this.mask[(top+y)*this.width+left+x] = pixel; }
+            }
+        }
+    }
+
+    private void outline(final int[] glyph, final int dx, final int dy) {
+        final int left = (int)(dx * this.scale);
+        final int top = (int)(dy * this.scale);
+        for (int y = 0; y < glyph[3] * this.scale; y++) {
+            for (int x = 0; x < glyph[2] * this.scale; x++) {
+                final int pixel = this.atlas[(glyph[1] + (int)(y / this.scale)) * this.atlasWidth
+                        + glyph[0] + (int)(x / this.scale)];
+                if ((pixel >>> 24) < 128) { continue; }
+                for (int row = Math.max(0, top + y - 1); row <= Math.min(this.height - 1, top + y + 1); row++) {
+                    for (int col = Math.max(0, left + x - 1); col <= Math.min(this.width - 1, left + x + 1); col++) {
+                        final int index = row * this.width + col;
+                        if (this.mask[index] == 0) { this.mask[index] = 0xff202020; }
+                    }
+                }
             }
         }
     }

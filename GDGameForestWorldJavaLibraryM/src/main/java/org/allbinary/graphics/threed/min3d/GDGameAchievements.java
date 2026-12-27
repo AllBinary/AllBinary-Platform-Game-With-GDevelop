@@ -21,7 +21,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.microedition.rms.RecordStore;
 
 import org.allbinary.game.canvas.GDVariableNames;
 import org.allbinary.graphics.threed.world.WorldResources;
@@ -44,7 +43,7 @@ public class GDGameAchievements
 
     private static final String COMMENT = "#";
     private static final String STORE = "AchievementsV1";
-    private static final int RECORD = 1;
+
     //The world counts small steps all the time, those can wait
     private static final float SAVE_SECONDS = 4;
     private static final float WORLD_SAVE_SECONDS = 10;
@@ -62,7 +61,7 @@ public class GDGameAchievements
     private int earned;
     //Until the numbers are written, below 0 when there is nothing to write
     private float saveSeconds = -1;
-    private boolean isStored;
+    private final GDGameStore gdGameStore = new GDGameStore(STORE);
 
     private GDGameAchievements()
     {
@@ -84,7 +83,7 @@ public class GDGameAchievements
                 line = reader.readLine();
             }
             reader.close();
-            this.read();
+            this.read(this.gdGameStore.read());
             final int size = this.achievementList.size();
             for (int index = 0; index < size; index++) {
                 //Those of the games before are no news
@@ -194,26 +193,6 @@ public class GDGameAchievements
         return this.earned;
     }
 
-    private void read() throws Exception
-    {
-        final RecordStore recordStore = RecordStore.openRecordStore(STORE, true);
-        this.isStored = true;
-        try {
-            if (recordStore.getNumRecords() > 0) {
-                //Android has only this way to read a record
-                final byte[] byteArray = new byte[Math.max(1, recordStore.getRecordSize(RECORD))];
-                final int length = recordStore.getRecord(RECORD, byteArray, 0);
-                final char[] charArray = new char[length];
-                for (int index = 0; index < length; index++) {
-                    charArray[index] = (char) byteArray[index];
-                }
-                this.read(new String(charArray));
-            }
-        } finally {
-            recordStore.closeRecordStore();
-        }
-    }
-
     private void read(final String text)
     {
         final String[] entryArray = text.split(";");
@@ -222,22 +201,6 @@ public class GDGameAchievements
             if (middle > 0) {
                 this.getCounter(entryArray[index].substring(0, middle)).setValue(Integer.parseInt(entryArray[index].substring(middle + 1)));
             }
-        }
-    }
-
-    /**
-     * The browser can not change a record, and the numbers of records only go up. In a new store it always is the first one
-     */
-    private void deleteStore()
-    {
-        if (!this.isStored) {
-            return;
-        }
-        this.isStored = false;
-        try {
-            RecordStore.deleteRecordStore(STORE);
-        } catch (Exception e) {
-            //The browser has no store before the first record
         }
     }
 
@@ -251,22 +214,6 @@ public class GDGameAchievements
                 stringMaker.append(counter.name).append("=").append(Integer.toString(counter.getValue())).append(";");
             }
         }
-        final String text = stringMaker.toString();
-        final byte[] byteArray = new byte[text.length()];
-        for (int index = 0; index < byteArray.length; index++) {
-            byteArray[index] = (byte) text.charAt(index);
-        }
-        this.deleteStore();
-        try {
-            final RecordStore recordStore = RecordStore.openRecordStore(STORE, true);
-            this.isStored = true;
-            try {
-                recordStore.addRecord(byteArray, 0, byteArray.length);
-            } finally {
-                recordStore.closeRecordStore();
-            }
-        } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.SAVE, e);
-        }
+        this.gdGameStore.write(stringMaker.toString());
     }
 }

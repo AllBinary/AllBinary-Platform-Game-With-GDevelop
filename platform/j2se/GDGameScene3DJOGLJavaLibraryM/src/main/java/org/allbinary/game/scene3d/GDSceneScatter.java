@@ -18,7 +18,7 @@ final class GDSceneScatter {
         this.random^=this.random<<13;
         this.random^=this.random>>>17;
         this.random^=this.random<<5;
-        return Integer.toUnsignedLong(this.random)/4294967296.0;
+        return (this.random & 0xffffffffL) / 4294967296.0;
     }
 
     private static double number(final Values spec,final String name,final double fallback) throws Exception {

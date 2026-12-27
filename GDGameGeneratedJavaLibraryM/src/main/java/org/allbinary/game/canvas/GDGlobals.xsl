@@ -148,8 +148,11 @@ Created By: Travis Berthelot
                 </xsl:choose><xsl:if test="/game/properties/variablesByName = 'true'" > implements GDVariableNames</xsl:if>
                 {
 
-                    public static final int WINDOW_WIDTH = <xsl:choose><xsl:when test="number(/game/properties/windowWidth) &gt; 0"><xsl:value-of select="round(/game/properties/windowWidth)"/></xsl:when><xsl:otherwise>960</xsl:otherwise></xsl:choose>;
-                    public static final int WINDOW_HEIGHT = <xsl:choose><xsl:when test="number(/game/properties/windowHeight) &gt; 0"><xsl:value-of select="round(/game/properties/windowHeight)"/></xsl:when><xsl:otherwise>550</xsl:otherwise></xsl:choose>;
+                    <!-- PlayN creates the canvas before the first scene's resolution event runs. -->
+                    <xsl:variable name="startup" select="/game/layouts[name=/game/firstLayout or (position()=1 and not(/game/layouts/name=/game/firstLayout))][1]"/>
+                    <xsl:variable name="resize" select="($startup/events[type='BuiltinCommonInstructions::Standard' and not(disabled='true') and count(conditions)=1 and conditions[type/value='SceneJustBegins' and not(type/inverted='true')] and actions[type/value='SetWindowSize' and not(disabled='true')]]/actions[type/value='SetGameResolutionSize' and not(disabled='true')])[last()]"/>
+                    public static final int WINDOW_WIDTH = <xsl:call-template name="startupDimension"><xsl:with-param name="expression" select="$resize/parameters[2]"/><xsl:with-param name="original" select="/game/properties/windowWidth"/><xsl:with-param name="fallback" select="960"/></xsl:call-template>;
+                    public static final int WINDOW_HEIGHT = <xsl:call-template name="startupDimension"><xsl:with-param name="expression" select="$resize/parameters[3]"/><xsl:with-param name="original" select="/game/properties/windowHeight"/><xsl:with-param name="fallback" select="550"/></xsl:call-template>;
                     private static final GDGameGlobals instance = new GDGameGlobals();
 <!--                
                     private static GDGameGlobals instance;
@@ -452,6 +455,20 @@ Created By: Travis Berthelot
                     }
 
                 }
+    </xsl:template>
+
+    <xsl:template name="startupDimension">
+        <xsl:param name="expression"/>
+        <xsl:param name="original"/>
+        <xsl:param name="fallback"/>
+        <xsl:variable name="left" select="number(substring-before($expression,'*'))"/>
+        <xsl:variable name="right" select="number(substring-after($expression,'*'))"/>
+        <xsl:choose>
+            <xsl:when test="number($expression) &gt;= 1"><xsl:value-of select="floor($expression)"/></xsl:when>
+            <xsl:when test="$left &gt; 0 and $right &gt; 0 and $left * $right &gt;= 1"><xsl:value-of select="floor($left * $right)"/></xsl:when>
+            <xsl:when test="number($original) &gt; 0"><xsl:value-of select="round($original)"/></xsl:when>
+            <xsl:otherwise><xsl:value-of select="$fallback"/></xsl:otherwise>
+        </xsl:choose>
     </xsl:template>
 
     <xsl:key name="objectsByName" match="objects" use="name" />

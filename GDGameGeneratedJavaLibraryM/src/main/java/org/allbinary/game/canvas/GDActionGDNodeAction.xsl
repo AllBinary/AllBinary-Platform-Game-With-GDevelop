@@ -268,6 +268,13 @@ Created By: Travis Berthelot
             <xsl:for-each select="actions" >
                 <xsl:variable name="nodeIdAsString" >nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> </xsl:variable>
                 <xsl:variable name="typeValue" select="type/value" />
+                <!-- Instruction-based creation already inserts the new instance into the scene.
+                     Only the legacy two-phase factory owns createIndex and needs processEnd. -->
+                <xsl:variable name="instructionCreateByName" select="$typeValue='CreateByName' and
+                    ancestor::layouts[1]/objectsGroups/name=parameters[2] and
+                    (contains(parameters[3],'.Animation::') or contains(parameters[3],'.ObjectName(') or
+                     contains(parameters[3],'].') or ancestor::layouts[1]/objectsGroups/name=substring-before(parameters[3],'.') or
+                     starts-with(parameters[3],concat(parameters[2],'.')))"/>
                 <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
                 <xsl:variable name="parametersAsString" ><xsl:value-of select="translate(translate($parametersAsString0, '&#10;', ''), '\&#34;', '')" /></xsl:variable>
                 <xsl:variable name="thisNodeIndex" select="number(substring(generate-id(), 2) - 65536)" />
@@ -332,11 +339,63 @@ Created By: Travis Berthelot
 
                     <xsl:variable name="groupCreate" select="$typeValue='Create' and ancestor::events[conditions[type/value='MouseButtonPressed'] and conditions[type/value='BuiltinCommonInstructions::Once'] and conditions[type/value='IsCursorOnObject']/parameters[1]=ancestor::layouts[1]/objectsGroups/name] and ancestor::layouts[1]/objects/name=parameters[2]"/>
                     <xsl:choose>
+                    <xsl:when test="($typeValue='SetStringVariable' or $typeValue='SetBooleanVariable') and
+                                    /game/variables[type='structure']/name=substring-before(parameters[1],'.')">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <!-- Group structures and event-local records have no field on the generated scene class. -->
+                    <xsl:when test="($typeValue='SetNumberVariable' or $typeValue='SetStringVariable' or $typeValue='SetBooleanVariable') and
+                                    ancestor::events/variables[type='structure']/name=substring-before(parameters[1],'.')">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue='SetNumberObjectVariable' and ancestor::layouts[1]/objectsGroups/name=parameters[1] and
+                                    (contains(parameters[2],'.') or contains(parameters[2],'['))) or
+                                    ($typeValue='SetStringVariable' and contains(parameters[3],'ObjectVarToJSON(')) or
+                                    ($typeValue='TextContainerCapability::TextContainerBehavior::SetValue' and ancestor::layouts[1]/objectsGroups/name=substring-before(parameters[4],'.') and contains(substring-after(parameters[4],'.'),'.'))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="$typeValue='AnimatableCapability::AnimatableBehavior::SetIndex' and
+                                    ../../conditions[type/value='CollisionNP' and parameters[2]=current()/parameters[1]] and
+                                    ../../../conditions[type/value='AnimatableCapability::AnimatableBehavior::Name' and parameters[1]=current()/parameters[1]] and
+                                    ../events[type='BuiltinCommonInstructions::ForEach' and object=current()/parameters[1]]">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="ancestor::events/conditions[type/value='PickRandomInstance' and parameters[2]=current()/parameters[1]] and
+                                    ($typeValue='Show' or $typeValue='Hide' or $typeValue='ScalableCapability::ScalableBehavior::SetValue' or
+                                     $typeValue='AnimatableCapability::AnimatableBehavior::SetIndex' or $typeValue='AnimatableCapability::AnimatableBehavior::PauseAnimation' or $typeValue='ChangeSprite')">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="$typeValue='LinkedObjects::LinkObjects' and preceding-sibling::actions[type/value='Create' and parameters[2]=current()/parameters[2]] and
+                                    ancestor::events/conditions[type/value='PickRandomInstance' and parameters[2]=current()/parameters[3]]">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <!-- Event-local string operands live in the instruction context, not in Java locals. -->
+                    <xsl:when test="$typeValue='TextContainerCapability::TextContainerBehavior::SetValue' and
+                                    ancestor::events/variables[type='string' and contains(concat(' ',normalize-space(translate(current()/parameters[4],'+(),','    ')),' '),concat(' ',name,' '))]">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="ancestor::layouts[1]/objects[gdDialog] and (starts-with($typeValue,'SettingsDialog::') or starts-with($typeValue,'PauseMenu::PauseDialog::') or parameters[contains(.,'SettingsDialog::')])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
+                    <!-- A literal label reset must use the linked instances selected by the preceding action,
+                         just as an expression-based update does. -->
+                    <xsl:when test="$typeValue='TextContainerCapability::TextContainerBehavior::SetValue' and parameters[3]='=' and
+                                    preceding-sibling::actions[type/value='LinkedObjects::PickObjectsLinkedTo' and parameters[2]=current()/parameters[1]]">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="$typeValue='TextContainerCapability::TextContainerBehavior::SetValue' and contains(parameters[4],'.TweenBehavior::') and contains(parameters[4],'Progress(')">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="($typeValue='SetNumberVariable' or $typeValue='TextContainerCapability::TextContainerBehavior::SetValue') and parameters[contains(.,'[') and contains(.,'::')]">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="(($typeValue='MettreXY' or $typeValue='SetXY') and contains(parameters[3],'.Variable(') and contains(parameters[5],'.Variable(')) or
-                                    $typeValue='Tween::TweenBehavior::AddObjectVariableTween3' or $typeValue='Tween::TweenBehavior::AddObjectOpacityTween3' or $typeValue='Tween::StopTween' or
+                                    (($typeValue='MettreXY' or $typeValue='SetXY') and parameters[contains(.,'Raycaster3D::')]) or
+                                    (($typeValue='SetNumberVariable' or $typeValue='SetStringVariable') and contains(parameters[1],'].')) or
+                                    ($typeValue='SetNumberVariable' and contains(parameters[3],'mod(') and contains(parameters[3],parameters[1]))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="$typeValue='Tween::TweenBehavior::AddObjectVariableTween3' or $typeValue='Tween::TweenBehavior::AddObjectOpacityTween3' or $typeValue='Tween::StopTween' or
                                     ($typeValue='PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetValue' and ancestor::layouts[1]/objects[name=current()/parameters[1] and barMaximum]) or
                                     ($typeValue='SetStringObjectVariable' and contains(parameters[2],'.')) or
                                     ($typeValue='SetNumberVariable' and contains(parameters[1],'[') and contains(parameters[1],'.') and ancestor::layouts[1]/variables[type='structure' and name=substring-before(current()/parameters[1],'[')]) or
@@ -375,7 +434,10 @@ Created By: Travis Berthelot
                                    ($typeValue='TextObject::String' and contains(parameters[3],'Variable('))))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="$typeValue='CreateByName' and contains(parameters[3],'.Animation::') and ancestor::layouts[1]/objectsGroups/name=parameters[2]">
+                    <xsl:when test="$typeValue='ActivateBehavior' and parameters[2]='Physics3D'">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <xsl:when test="$instructionCreateByName">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="($typeValue='SetZOrder' or $typeValue='ScalableCapability::ScalableBehavior::SetValue') and ancestor::layouts/objectsGroups/name=parameters[1]">
@@ -404,8 +466,13 @@ Created By: Travis Berthelot
                     <xsl:when test="ancestor::layouts[1]/objects[gdGrid] and ($typeValue='TileMapTools::SnapOnTile' or $typeValue='TileMapTools::SetTileIdAtObject' or $typeValue='TileMapTools::RemoveTileAtObject' or $typeValue='SetCenter' or $typeValue='SetCenterY')">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
+                    <xsl:when test="(($typeValue='SetNumberVariable' or $typeValue='MettreX' or $typeValue='MettreY') and contains(parameters[3],'PinchGesture::')) or
+                            ($typeValue='SetNumberObjectVariable' and ancestor::events/variables and contains(parameters[4],'RandomWithStep('))">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="($typeValue='SetX' or $typeValue='SetY' or $typeValue='SetXY') and
-                            (parameters[contains(.,'TimeFromStart(')] or contains(parameters[3],'.Variable(') or ancestor::layouts/objects[gdLight]/name=parameters[1])">
+                        (ancestor::events/variables/name=parameters[3] or ancestor::events/variables/name=parameters[5] or
+                         parameters[contains(.,'TimeFromStart(')] or contains(parameters[3],'.Variable(') or ancestor::layouts/objects[gdLight]/name=parameters[1])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="$typeValue='Rotate' and ancestor::layouts[1]/objects[gdLight or behaviors[type='Lighting::LightObstacleBehavior']]/name=parameters[1]">
@@ -414,7 +481,7 @@ Created By: Travis Berthelot
                     <xsl:when test="starts-with($typeValue,'ChatBubble::ChatBubble::DrawChatBubble')">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="$typeValue='ModVarObjet' and parameters[3]='=' and (contains(parameters[4],'RandomFloat(') or contains(parameters[4],'RandomFloatInRange(') or contains(parameters[4],'pow('))">
+                    <xsl:when test="($typeValue='ModVarObjet' or $typeValue='SetNumberObjectVariable') and parameters[3]='=' and (contains(parameters[4],'RandomFloat(') or contains(parameters[4],'RandomFloatInRange(') or contains(parameters[4],'pow('))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="starts-with($typeValue,'LevelSelector::LevelSelector::') or
@@ -561,6 +628,7 @@ Created By: Travis Berthelot
                     <xsl:when test="(($typeValue='SetX' or $typeValue='SetY') and parameters[2]='=' and (contains(parameters[3],'.PointX(') or contains(parameters[3],'.PointY('))) or
                                     ($typeValue='OpacityCapability::OpacityBehavior::SetValue' and ancestor::layouts/objectsGroups/name=parameters[1]) or
                                     ($typeValue='SetXY' and parameters[2]='=' and parameters[4]='=' and parameters[contains(.,'lerp(')]) or
+                                    (($typeValue='SetX' or $typeValue='SetY') and contains(parameters[3],'lerp(')) or
                                     ($typeValue='SetNumberVariable' and contains(parameters[3],'TimerElapsedTime('))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
@@ -821,6 +889,8 @@ Created By: Travis Berthelot
                                 $typeValue = 'CentreCamera' or $typeValue = 'CenterCameraOnObject' or
                                 $typeValue = 'SetCenter' or $typeValue = 'SetCenterX' or $typeValue = 'SetCenterY' or
                                 $typeValue = 'Tween::TweenBehavior::AddObjectOpacityTween2' or
+                                $typeValue = 'Tween::TweenBehavior::AddObjectScaleTween2' or
+                                $typeValue = 'Tween::TweenSceneVariableNumber3' or
                                 $typeValue='Tween::TweenBehavior::AddObjectPositionYTween2' or $typeValue='Tween::TweenBehavior::AddObjectPositionXTween2' or
                                 $typeValue='PlatformBehavior::SimulateUpKey' or $typeValue='PlatformBehavior::SimulateDownKey' or $typeValue='PlatformBehavior::SimulateLadderKey' or
                                 $typeValue = 'Tween::TweenBehavior::AddObjectPositionTween2' or
@@ -981,7 +1051,7 @@ Created By: Travis Berthelot
 
                 </xsl:if>
 
-                <xsl:if test="$typeValue = 'CreateByName'" >
+                <xsl:if test="$typeValue = 'CreateByName' and not($instructionCreateByName)" >
 
                         <xsl:call-template name="createByNameEndActionProcess" >
                             <xsl:with-param name="forExtension" >
@@ -1026,7 +1096,10 @@ Created By: Travis Berthelot
                         <xsl:variable name="childEventWithUsedEvent" ><xsl:for-each select="../events" ><xsl:call-template name="childEventWithUsedEvent" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="motionGestureEvent" >true</xsl:with-param></xsl:call-template></xsl:for-each></xsl:variable>
                         <xsl:variable name="hasSourisSurObjetCondition" ><xsl:for-each select="../conditions" ><xsl:variable name="typeValue" select="type/value" /><xsl:if test="$typeValue = 'SourisSurObjet' or $typeValue = 'IsCursorOnObject'" >found</xsl:if></xsl:for-each></xsl:variable>
 
-                        <xsl:if test="contains($childEventWithUsedEvent, 'found') and contains($hasSourisSurObjetCondition, 'found') and not($typeValue = 'ModVarGlobal' or $typeValue = 'TextObject::String' or $typeValue = 'Delete' or $typeValue = 'SetSceneVariableAsBoolean' or $typeValue = 'ScalableCapability::ScalableBehavior::SetValue' or $typeValue = 'AnimatableCapability::AnimatableBehavior::SetName')" >
+                        <!-- Actions with a motion handler already dispatch themselves. -->
+                        <xsl:if test="contains($childEventWithUsedEvent, 'found') and contains($hasSourisSurObjetCondition, 'found')
+                                and not($typeValue = 'ResetTimer' or $typeValue = 'PlaySound' or $typeValue = 'CameraShake::ShakeCamera')
+                                and not($typeValue = 'ModVarGlobal' or $typeValue = 'TextObject::String' or $typeValue = 'Delete' or $typeValue = 'SetSceneVariableAsBoolean' or $typeValue = 'ScalableCapability::ScalableBehavior::SetValue' or $typeValue = 'AnimatableCapability::AnimatableBehavior::SetName')" >
                         //IsCursorOnObject - motionGestureEvent
                         @Override
                         public boolean processMotion(final MotionGestureEvent motionGestureEvent, final MotionGestureInput lastMotionGestureInput) throws Exception {
@@ -1358,6 +1431,8 @@ Created By: Travis Berthelot
                     final GD<xsl:value-of select="$layoutIndex" />SpecialAnimationExternalLayoutGDNodes gdLayoutGDNodes = GD<xsl:value-of select="$layoutIndex" />SpecialAnimationExternalLayoutGDNodes.getInstance();
                     <xsl:variable name="layoutKey" select="normalize-space(substring-after(parameters[2], '+'))"/>
                     final String LAYOUT = <xsl:choose>
+                        <xsl:when test="ancestor::layouts[1]/variables[name=current()/parameters[2] and type='string']">this.globals.<xsl:value-of select="parameters[2]"/></xsl:when>
+                        <xsl:when test="/game/variables[name=current()/parameters[2] and type='string']">this.gameGlobals.<xsl:value-of select="parameters[2]"/></xsl:when>
                         <xsl:when test="$layoutKey != '' and ancestor::layouts/variables/name = $layoutKey"><xsl:value-of select="substring-before(parameters[2], '+')"/> + this.globals.<xsl:value-of select="$layoutKey"/></xsl:when>
                         <xsl:when test="$layoutKey != '' and /game/variables/name = $layoutKey"><xsl:value-of select="substring-before(parameters[2], '+')"/> + this.gameGlobals.<xsl:value-of select="$layoutKey"/></xsl:when>
                         <xsl:otherwise><xsl:value-of select="parameters[2]"/></xsl:otherwise>

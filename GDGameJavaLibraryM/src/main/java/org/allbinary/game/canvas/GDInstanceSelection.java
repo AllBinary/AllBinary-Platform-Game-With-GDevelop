@@ -18,6 +18,10 @@ final class GDInstanceSelection {
         this.members.put(layer, Boolean.TRUE);
     }
 
+    boolean includes(final GDGameLayer layer) {
+        return Boolean.TRUE.equals(this.members.get(layer));
+    }
+
     void consider(final GDGameLayer layer) {
         if (!this.members.containsKey(layer)) { this.members.put(layer, Boolean.FALSE); }
     }
