@@ -59,12 +59,29 @@ public class GDGameAchievements
     private boolean isLoaded;
     private boolean isChanged;
     private int earned;
+    private GDGameAchievementService gdGameAchievementService = GDGameAchievementService.NULL_OBJECT;
     //Until the numbers are written, below 0 when there is nothing to write
     private float saveSeconds = -1;
     private final GDGameStore gdGameStore = new GDGameStore(STORE);
 
     private GDGameAchievements()
     {
+    }
+
+    /**
+     * For a build with a shop, at its start
+     */
+    public void setService(final GDGameAchievementService gdGameAchievementService)
+    {
+        this.gdGameAchievementService = gdGameAchievementService;
+        if (this.isLoaded) {
+            gdGameAchievementService.open(this);
+        }
+    }
+
+    public GDGameAchievementService getService()
+    {
+        return this.gdGameAchievementService;
     }
 
     public void load(final String file)
@@ -91,9 +108,31 @@ public class GDGameAchievements
                     this.earned++;
                 }
             }
+            this.gdGameAchievementService.open(this);
         } catch (Exception e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.LOAD, e);
         }
+    }
+
+    /**
+     * Takes the numbers of another device where they are higher
+     *
+     * @param text as the service got it in save
+     */
+    public void merge(final String text)
+    {
+        if (!this.readMost(text)) {
+            return;
+        }
+        final int size = this.achievementList.size();
+        for (int index = 0; index < size; index++) {
+            final GDGameAchievement achievement = this.achievementList.get(index);
+            if (achievement.check()) {
+                this.earned++;
+                this.gdGameAchievementService.earn(achievement);
+            }
+        }
+        this.saveSeconds = SAVE_SECONDS;
     }
 
     GDGameCounter getCounter(final String name)
@@ -159,6 +198,7 @@ public class GDGameAchievements
             if (achievement.check()) {
                 this.earned++;
                 this.newsList.add(achievement);
+                this.gdGameAchievementService.earn(achievement);
                 this.change(SAVE_SECONDS);
             }
         }
@@ -173,6 +213,7 @@ public class GDGameAchievements
                 this.save();
             }
         }
+        this.gdGameAchievementService.processTick(seconds);
     }
 
     /**
@@ -204,6 +245,19 @@ public class GDGameAchievements
         }
     }
 
+    private boolean readMost(final String text)
+    {
+        boolean isMore = false;
+        final String[] entryArray = text.split(";");
+        for (int index = 0; index < entryArray.length; index++) {
+            final int middle = entryArray[index].indexOf('=');
+            if (middle > 0 && this.getCounter(entryArray[index].substring(0, middle)).setMost(Integer.parseInt(entryArray[index].substring(middle + 1)))) {
+                isMore = true;
+            }
+        }
+        return isMore;
+    }
+
     private void save()
     {
         final StringMaker stringMaker = new StringMaker();
@@ -214,6 +268,8 @@ public class GDGameAchievements
                 stringMaker.append(counter.name).append("=").append(Integer.toString(counter.getValue())).append(";");
             }
         }
-        this.gdGameStore.write(stringMaker.toString());
+        final String text = stringMaker.toString();
+        this.gdGameStore.write(text);
+        this.gdGameAchievementService.save(text);
     }
 }

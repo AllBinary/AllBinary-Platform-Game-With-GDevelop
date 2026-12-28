@@ -162,11 +162,11 @@ public class GDPrimitiveDrawing extends Animation {
             }
             if (this.circle) {
                 if (this.fill >= 0 && this.opacity == 255) {
-                    graphics.setColor(this.fill);
+                    graphics.setColor(0xff000000 | this.fill);
                     graphics.fillArc(ax-this.size,ay-this.size,2*this.size,2*this.size,0,360);
                 }
                 if (this.outline >= 0) {
-                    graphics.setColor(this.outline);
+                    graphics.setColor(0xff000000 | this.outline);
                     for (int i=0; i<this.thickness; i++) {
                         final int radius = this.size + i;
                         graphics.drawArc(ax-radius,ay-radius,2*radius,2*radius,0,360);
@@ -182,7 +182,7 @@ public class GDPrimitiveDrawing extends Animation {
                 if (index>=0 && index<this.size && this.opacity<255) { continue; }
                 final int color = index<0 || index>=this.size ? this.outline : this.fill;
                 if (color<0) { continue; }
-                graphics.setColor(color);
+                graphics.setColor(0xff000000 | color);
                 final int dx = horizontal ? 0 : first+index;
                 final int dy = horizontal ? first+index : 0;
                 graphics.drawLine(ax+dx,ay+dy,bx+dx,by+dy);

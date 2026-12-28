@@ -1061,7 +1061,9 @@ Created By: Travis Berthelot
                             <xsl:variable name="offset2" ><xsl:if test="contains($offsetRequestForOtherParam, 'found') or $distanceProcessGDParamOne = $distanceProcessGDParamTwo" ><xsl:value-of select="count(//objectsGroups) + count(//objects)" /></xsl:if></xsl:variable>
                             //Distance - //distanceProcessGDParamTwo=<xsl:value-of select="$distanceProcessGDParamTwo" /> <xsl:if test="$offset2 > 0" > offset2=<xsl:value-of select="$offset2" /></xsl:if>
                             <xsl:variable name="distanceProcessGDParamTwo_sep" >//<xsl:value-of select="$distanceProcessGDParamTwo" />,</xsl:variable>
-                            <xsl:if test="not(contains($paramsMappedFromSiblings, $distanceProcessGDParamTwo_sep))" >
+                            <!-- An inverted Distance condition need not pick a second object.
+                                 ActivateBehavior on the first object uses only its own layer. -->
+                            <xsl:if test="not(contains($paramsMappedFromSiblings, $distanceProcessGDParamTwo_sep)) and not(type/value='ActivateBehavior' and parameters[1]=$distanceProcessGDParamOne)" >
                             <xsl:call-template name="declarationOfGDGameLayer" >
                                 <xsl:with-param name="name" >
                                     <xsl:value-of select="$distanceProcessGDParamTwo" />

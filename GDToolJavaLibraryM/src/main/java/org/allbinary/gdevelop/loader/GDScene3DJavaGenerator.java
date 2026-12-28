@@ -1833,6 +1833,15 @@ public final class GDScene3DJavaGenerator {
                 ? "platformx/android/GDGameThreedAndroidApplicationNoLicensingGradle/app/src/scene3d"
                 : "platform/j2se/GDGameScene3DJOGLJavaLibraryM/src/main");
         final JSONObject game=new JSONObject(new String(Files.readAllBytes(source),StandardCharsets.UTF_8));
+        // Standalone scene generation can run without the ordinary GDGenerator pass.
+        if (Files.isRegularFile(Paths.get(paths.ROOT_PATH,"GDGameOptionalLibrariesP","pom.xsl"))
+                || game.getJSONObject("properties").has("gdGameLibraries")) {
+            try {
+                new GDToOptionalLibrariesPomGenerator().process(game);
+            } catch (final Exception error) {
+                throw new IOException("Could not write the selected GDGames libraries",error);
+            }
+        }
         this.extensions=rows(game,"eventsFunctionsExtensions");
         this.globalVariables=rows(game,"variables");
         this.externalLayouts=rows(game,"externalLayouts");

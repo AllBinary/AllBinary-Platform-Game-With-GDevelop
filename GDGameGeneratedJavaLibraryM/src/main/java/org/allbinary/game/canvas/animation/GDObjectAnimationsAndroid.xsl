@@ -276,6 +276,13 @@ Created By: Travis Berthelot
                 this.addRectangle(this.specialAnimationResources.<xsl:value-of select="$nameInUpperCase" />_RECTANGLE_NAME, <xsl:value-of select="name" />LayerInfo);
 
                     <xsl:choose>
+                        <!-- SeparateFromObjects resolves contact against the live instance bounds.
+                             Its collision condition must use the same bounds for unmasked sprites. -->
+                        <xsl:when test="not(animations/directions/sprites[hasCustomCollisionMask='true'])
+                                        and not(contains($name, 'Attack') or contains($name, 'Projectile'))
+                                        and ancestor::layouts[1]//actions[type/value='SeparateFromObjects' and (parameters[1]=$name or parameters[2]=$name)]">
+                this.addRectangleArrayOfArrays(this.specialAnimationResources.<xsl:value-of select="$nameInUpperCase" />_ANIMATION_NAME, new Rectangle[0][0]);
+                        </xsl:when>
                         <xsl:when test="animations/directions/sprites[hasCustomCollisionMask='true' and customCollisionMask/array] and animations/directions/sprites[not(hasCustomCollisionMask='true')] and not(animations/directions[2])">
                             <xsl:call-template name="mixedAnimationMasks">
                                 <xsl:with-param name="name" select="$name"/>

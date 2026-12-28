@@ -29,7 +29,8 @@ import org.jbox2d.dynamics.joints.RevoluteJointDef;
 
 /** One Box2D world per active scene. Only layouts with Physics2 request this class. */
 public final class GDPhysicsWorld {
-    private final World world = new World(new Vec2(0, 9.8f));
+    private final GDPhysicsPool pool = new GDPhysicsPool();
+    private final World world = new World(new Vec2(0, 9.8f),this.pool);
     private final Body fixed = this.world.createBody(new BodyDef());
     private final IdentityHashMap<GDGameLayer, Entry> bodies = new IdentityHashMap<>();
     private final HashMap<Integer, Joint> joints = new HashMap<>();
@@ -589,7 +590,7 @@ public final class GDPhysicsWorld {
                 }
             }
             if (seconds>0) { this.inverseStep=steps/seconds; }
-            this.world.step(seconds/steps,8,4);
+            this.pool.step(this.world,seconds/steps,8,4);
         }
         this.world.clearForces();
         for (final GDGameLayer layer : this.bodies.keySet()) {

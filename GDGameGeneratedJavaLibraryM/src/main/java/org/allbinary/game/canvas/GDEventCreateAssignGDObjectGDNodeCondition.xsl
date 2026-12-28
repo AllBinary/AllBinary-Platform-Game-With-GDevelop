@@ -640,6 +640,7 @@ Created By: Travis Berthelot
                     </xsl:call-template>
                 </xsl:when>
                 <xsl:when test="$typeValue='ButtonStates::ButtonFSM::IsIdle' or $typeValue='ButtonStates::ButtonFSM::IsPressedOutside' or
+                        $typeValue='PanelSpriteButton::PanelSpriteButton::IsActivated' or
                         $typeValue='PanelSpriteButton::PanelSpriteButton::IsIdle' or $typeValue='PanelSpriteButton::PanelSpriteButton::IsHovered'">
                     <xsl:call-template name="instructionConditionGDNode"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                 </xsl:when>

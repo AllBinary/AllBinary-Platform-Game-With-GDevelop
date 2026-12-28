@@ -62,6 +62,14 @@ public final class GDInstruction extends GDInstructionOperands {
     }
 
     private int targetCollision = -1;
+    private double maskAnchorX;
+    private double maskAnchorY;
+
+    public GDInstruction withMaskAnchor(final double x, final double y) {
+        this.maskAnchorX = x;
+        this.maskAnchorY = y;
+        return this;
+    }
     private GDGameLayer[] collisionContext = GDInstruction.NO_PICK;
     private GDGameLayer[] createSource = GDInstruction.NO_PICK;
     private int collisionActionOffset = -1;
@@ -1031,6 +1039,15 @@ public final class GDInstruction extends GDInstructionOperands {
                 if (this.selection.isEmpty() || this.bubble==GDChatBubble.NONE) { return false; }
                 this.bubble.update((int)this.n(2),(int)this.n(3),this.bubbleString(0),this.bubbleString(1));
                 return true;
+            case "SpriteMasking::Mask":
+                final ArrayList<GDGameLayer> masks = new ArrayList<>();
+                this.collect(this.p(2), masks);
+                if (masks.isEmpty()) { return false; }
+                this.collect(this.p(1), this.selection);
+                for (final GDGameLayer masked : this.selection) {
+                    masked.clipToSprite(masks.get(0), this.maskAnchorX, this.maskAnchorY);
+                }
+                return !this.selection.isEmpty();
             case "SpriteMasking::MaskWithShapePainter":
                 final ArrayList<GDGameLayer> painters = new ArrayList<>();
                 this.collect(this.p(2),painters);
@@ -2318,6 +2335,8 @@ public final class GDInstruction extends GDInstructionOperands {
                 || (this.type.startsWith("AbilityBar::AbilityBar::") && !this.type.endsWith("::WasTriggered"))
                 || this.type.equals("ScoreCounter::ScoreCounter::SetScore")
                 || this.type.equals("PanelSpriteButton::PanelSpriteButton::SetLabelText")
+                || this.type.equals("PanelSpriteButton::PanelSpriteButton::SetOpacity")
+                || this.type.equals("PanelSpriteButton::PanelSpriteButton::Activate")
                 || this.type.equals("TopDownMovementBehavior::MaxSpeed") || this.type.equals("TopDownMovementBehavior::Deceleration")
                 || this.type.startsWith("TileMap::Set")
                 || this.type.equals("TopDownMovementBehavior::IgnoreDefaultControls")
@@ -2365,10 +2384,14 @@ public final class GDInstruction extends GDInstructionOperands {
 
     private boolean test(final GDGameLayer layer) throws Exception {
         final GDObject object = layer.gdObject;
+        if ("PanelSpriteButton::PanelSpriteButton::IsActivated".equals(this.type)) {
+            return this.state.enabled(layer,"ButtonFSM");
+        }
         if ((this.type.startsWith("ButtonStates::ButtonFSM::") || this.type.startsWith("PanelSpriteButton::PanelSpriteButton::"))
                 && (this.type.endsWith("::IsIdle") || this.type.endsWith("::IsClicked") || this.type.endsWith("::IsPressed")
                 || this.type.endsWith("::IsPressedOutside") || this.type.endsWith("::IsHovered"))) {
-            return this.state.enabled(layer,this.p(1)) && this.buttonMatches(layer,this.type);
+            final String buttonBehavior = this.type.startsWith("PanelSpriteButton::") ? "ButtonFSM" : this.p(1);
+            return this.state.enabled(layer,buttonBehavior) && this.buttonMatches(layer,this.type);
         }
         if (this.type.equals("ObjectSpawner::ObjectSpawner::ObjectWasJustSpawned")) {
             return this.state.spawner(layer).spawned;
@@ -2948,6 +2971,9 @@ public final class GDInstruction extends GDInstructionOperands {
                     this.state.enableBehavior(layer, this.p(1), enabled);
                 }
                 break;
+            case "PanelSpriteButton::PanelSpriteButton::Activate":
+                this.state.enableBehavior(layer,"ButtonFSM","yes".equals(this.p(1)) || "oui".equals(this.p(1)) || Boolean.parseBoolean(this.p(1)));
+                break;
             case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl":
                 this.state.enableBehavior(layer, "Joystick", "yes".equals(this.p(1)) || Boolean.parseBoolean(this.p(1)));
                 break;
@@ -3479,6 +3505,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 break;
             case "OpacityCapability::OpacityBehavior::SetValue":
             case "TiledSpriteObject::SetOpacity":
+            case "PanelSpriteButton::PanelSpriteButton::SetOpacity":
             case "Opacity":
                 final int operatorIndex = this.type.equals("OpacityCapability::OpacityBehavior::SetValue") ? 2 : 1;
                 final double value = this.n(operatorIndex + 1);

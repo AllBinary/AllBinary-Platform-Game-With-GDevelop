@@ -102,7 +102,8 @@ public class AndroidResources&#13;
     <!-- The resources, sounds and blank resource (when it is not one of the resources) from the generator -->
     <xsl:template name="resources" >
         <xsl:text>//GD&#10;</xsl:text>
-        <xsl:for-each select="/template/resource" >
+        <!-- A picture that more than one object shows is one resource -->
+        <xsl:for-each select="/template/resource[not(@name = preceding-sibling::resource/@name)]" >
             <xsl:value-of select="@prefix" /><xsl:text>    public final int </xsl:text><xsl:value-of select="@name" /><xsl:text> = R.raw.</xsl:text><xsl:value-of select="@name" /><xsl:text>;&#10;</xsl:text>
         </xsl:for-each>
         <xsl:for-each select="/template/sound" >

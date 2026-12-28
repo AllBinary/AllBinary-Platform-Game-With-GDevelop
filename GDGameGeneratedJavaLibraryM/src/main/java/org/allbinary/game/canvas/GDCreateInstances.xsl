@@ -106,7 +106,18 @@ Created By: Travis Berthelot
                             
                         <xsl:variable name="dropTarget" select="../objects[name=$name and type='Sprite' and count(animations/directions/sprites)=1 and name=../events//conditions[type/value='CollisionNP' and ancestor::events/conditions[type/value='DraggableBehavior::Dropped']]/parameters[2]]"/>
                         <xsl:variable name="dropOrigin" select="$dropTarget/animations/directions/sprites/originPoint"/>
+                        <!-- Multi-frame rows paint from the top left. Convert a shared manual
+                             center origin once at placement, before scaling the scene. -->
+                        <xsl:variable name="spriteRows" select="(../objects | /game/objects)[name=$name and type='Sprite'
+                            and animations/directions/sprites[2] and not(animations/directions[2])]/animations/directions/sprites"/>
+                        <xsl:variable name="rowOrigin" select="$spriteRows[1]/originPoint"/>
                         <xsl:choose>
+                            <xsl:when test="$naturalSpriteSize and angle=0 and $rowOrigin[x!=0 or y!=0] and
+                                    not($spriteRows[not(originPoint/x=$rowOrigin/x and originPoint/y=$rowOrigin/y and
+                                         centerPoint/automatic='false' and centerPoint/x=$rowOrigin/x and centerPoint/y=$rowOrigin/y)])">
+                                final double tempX = (<xsl:value-of select="x"/> - <xsl:value-of select="$rowOrigin/x"/>) * baseLayerScale;
+                                final double tempY = (<xsl:value-of select="y"/> - <xsl:value-of select="$rowOrigin/y"/>) * baseLayerScale;
+                            </xsl:when>
                             <xsl:when test="$dropOrigin[x!=0 or y!=0] and customSize='true'">
                                 final double tempX = (<xsl:value-of select="x"/> - <xsl:value-of select="$dropOrigin/x"/> * (double)width / Math.max(1,imageResources.<xsl:value-of select="$name"/>Rectangle.getWidth())) * baseLayerScale;
                                 final double tempY = (<xsl:value-of select="y"/> - <xsl:value-of select="$dropOrigin/y"/> * (double)height / Math.max(1,imageResources.<xsl:value-of select="$name"/>Rectangle.getHeight())) * baseLayerScale;

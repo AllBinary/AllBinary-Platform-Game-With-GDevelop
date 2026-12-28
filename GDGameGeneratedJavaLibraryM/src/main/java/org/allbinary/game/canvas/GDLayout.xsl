@@ -564,7 +564,7 @@ Created By: Travis Berthelot
                     </xsl:if>
                         this.gdNodes.process();
 
-                        this.gdGlobalsSpecialAnimation.process(this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
+                        this.gdGlobalsSpecialAnimation.process(this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta, this.globals.instructions);
 
                     //eventsProcess - START
                     <xsl:call-template name="eventsProcess" >

@@ -196,8 +196,8 @@ class GDInstructionOperands {
             case "Y": return object.Y();
             case "BoundingBoxLeft": return object.X() + object.width * 0.5 - GDInstructionOperands.halfExtent(object, true);
             case "BoundingBoxTop": return object.Y() + object.height * 0.5 - GDInstructionOperands.halfExtent(object, false);
-            case "CenterX": case "BoundingBoxCenterX": return object.X() + object.width * 0.5;
-            case "CenterY": case "BoundingBoxCenterY": return object.Y() + object.height * 0.5;
+            case "CenterX": case "BoundingBoxCenterX": return object.X() + object.width * (0.5-object.maskAnchorX);
+            case "CenterY": case "BoundingBoxCenterY": return object.Y() + object.height * (0.5-object.maskAnchorY);
             case "BoundingBoxRight": return object.X() + object.width * 0.5 + GDInstructionOperands.halfExtent(object, true);
             case "BoundingBoxBottom": return object.Y() + object.height * 0.5 + GDInstructionOperands.halfExtent(object, false);
             case "Animation": return object.animation;

@@ -118,7 +118,7 @@ Created By: Travis Berthelot
                         this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR);
                     }
 
-                    public void process(final long timeDelta) {
+                    public void process(final long timeDelta, final GDInstructionState instructions) {
                         
                         try {
 
@@ -167,6 +167,7 @@ Created By: Travis Berthelot
                            GDGameLayer gameLayer;
                            for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
                                gameLayer = ((GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.get(index));
+                               gameLayer.sceneLayerVisible = instructions.layerVisible(gameLayer.gdObject.gdLayerName);
                                gameLayer.process(timeDelta);
                                gameLayer.animate(timeDelta);
                            }
@@ -176,7 +177,9 @@ Created By: Travis Berthelot
                            //Behavior - non animation
                            size = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.size();
                            for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
-                               ((GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.get(index)).animate(timeDelta);
+                               final GDGameLayer gameLayer = (GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.get(index);
+                               gameLayer.sceneLayerVisible = instructions.layerVisible(gameLayer.gdObject.gdLayerName);
+                               gameLayer.animate(timeDelta);
                            }
                         </xsl:if>
                         }

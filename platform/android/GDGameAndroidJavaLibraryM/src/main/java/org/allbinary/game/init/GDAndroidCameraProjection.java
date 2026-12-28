@@ -27,6 +27,24 @@ public final class GDAndroidCameraProjection extends GDCameraProjection {
     }
 
     private final HashMap<String, GDWorldImage[]> backdrops = new HashMap<>();
+    private int zoomSave;
+
+    @Override
+    public void transform(final Graphics graphics, final double zoom) {
+        if (!(graphics instanceof AndroidDisplayGraphicsBase)) { return; }
+        final Canvas canvas = ((AndroidDisplayGraphicsBase) graphics).getCanvas();
+        if (this.zoomSave > 0) {
+            canvas.restoreToCount(this.zoomSave);
+            this.zoomSave = 0;
+        }
+        if (zoom != 1.0 && zoom > 0) {
+            final GDUtil util = GDUtil.getInstance();
+            this.zoomSave = canvas.save();
+            final float centerX = (canvas.getWidth() - graphics.getClipWidth()) / 2 + util.SceneWindowWidth() * 0.5f;
+            final float centerY = (canvas.getHeight() - graphics.getClipHeight()) / 2 + util.SceneWindowHeight() * 0.5f;
+            canvas.scale((float) zoom, (float) zoom, centerX, centerY);
+        }
+    }
 
     @Override
     public int clipViewport(final Graphics graphics, final int x, final int y, final int width, final int height) {

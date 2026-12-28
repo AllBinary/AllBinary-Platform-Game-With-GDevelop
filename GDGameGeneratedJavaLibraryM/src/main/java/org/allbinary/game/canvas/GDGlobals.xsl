@@ -324,7 +324,20 @@ Created By: Travis Berthelot
                         <xsl:with-param name="layoutName" select="''"/>
                     </xsl:call-template>
                     <xsl:call-template name="variables" />
-                    <xsl:if test="/game/properties/variablesByName = 'true'" ><xsl:call-template name="variablesByName" /></xsl:if>
+                    <xsl:if test="/game/properties/variablesByName = 'true'">
+                        <xsl:call-template name="variablesByName">
+                            <!-- GDInstructionVariables.collect also looks up global layers when
+                                 a scene has no local match. GWT cannot enumerate their fields. -->
+                            <xsl:with-param name="implicitGet">
+                                <xsl:for-each select="objects[string-length(initialVariables/value) = 0]">
+                        if (name.equals("<xsl:value-of select="name"/>GDGameLayerList")) { return this.<xsl:value-of select="name"/>GDGameLayerList; }
+                                </xsl:for-each>
+                                <xsl:for-each select="objectsGroups">
+                        if (name.equals("<xsl:value-of select="name"/>GDGameLayerListOfList")) { return this.<xsl:value-of select="name"/>GDGameLayerListOfList; }
+                                </xsl:for-each>
+                            </xsl:with-param>
+                        </xsl:call-template>
+                    </xsl:if>
                     //variables - END
 
                     <xsl:text>&#10;</xsl:text>

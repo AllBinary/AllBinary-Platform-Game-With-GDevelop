@@ -74,6 +74,8 @@ public class GDObject
     public float initScaleY = 1.0f;
     
     public float customScale = 1.0f;
+    public double maskAnchorX;
+    public double maskAnchorY;
 
     public int animation;
     public float timeScale = 1.0f;
@@ -350,9 +352,9 @@ public class GDObject
         this.boxOriginY = this.height * 0.5 - (x * sine + y * cosine);
     }
 
-    public int CenterX() { return this.centerAtOrigin ? this.X() : this.X() + this.width / 2; }
+    public int CenterX() { return this.centerAtOrigin ? this.X() : this.X() + this.width / 2 - (int)(this.width*this.maskAnchorX); }
 
-    public int CenterY() { return this.centerAtOrigin ? this.Y() : this.Y() + this.height / 2; }
+    public int CenterY() { return this.centerAtOrigin ? this.Y() : this.Y() + this.height / 2 - (int)(this.height*this.maskAnchorY); }
 
     public int X2() {
         return this.xP + this.width;

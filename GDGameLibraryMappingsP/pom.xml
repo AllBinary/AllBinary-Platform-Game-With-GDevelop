@@ -1,0 +1,27 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.game.gd</groupId>
+    <artifactId>GDGameLibraryMappings</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>GDGames library mappings</name>
+
+    <!-- Standalone verification reactor. The game-specific build selects only requested adapters. -->
+    <modules>
+        <module>../../working_thirdparty/physics/jolt-java</module>
+        <module>../../working_thirdparty/physics/recast4j</module>
+        <module>../../working_thirdparty/graphics/spine</module>
+        <module>../GDGameParent</module>
+        <module>../resource/GDGameResourceJavaLibraryM</module>
+        <module>../GDGameJavaLibraryM</module>
+        <module>../platform/j2se/GDGameScene3DJOGLJavaLibraryM</module>
+        <module>../GDGameJoltJavaLibraryM</module>
+        <module>../GDGamePartialFromJoltJavaLibraryM</module>
+        <module>../GDGameJBox2DJavaLibraryM</module>
+        <module>../GDGamePartialFromBox2DJavaLibraryM</module>
+        <module>../GDGameRecast4jJavaLibraryM</module>
+        <module>../GDGamePartialFromRecastJavaLibraryM</module>
+        <module>../GDGameSpineJavaLibraryM</module>
+        <module>../GDGamePartialFromSpineJavaLibraryM</module>
+    </modules>
+</project>

@@ -53,8 +53,14 @@ public class GDOptionalLibrarySelection
 
     //The library for each properties/cameras/world/type
     private final Hashtable<String, GDOptionalLibrary> worldHashtable = new Hashtable<String, GDOptionalLibrary>();
+    private final Hashtable<String, GDOptionalLibrary> adapters = new Hashtable<String, GDOptionalLibrary>();
 
     private GDOptionalLibrarySelection() {
+        for (final String name : new String[]{"Jolt","PartialFromJolt","JBox2D","PartialFromBox2D",
+                "Recast4j","PartialFromRecast","Spine","PartialFromSpine"}) {
+            final String artifact = "GDGame" + name + "JavaLibrary";
+            this.adapters.put(name,new GDOptionalLibrary(this.GROUP_ID,artifact,this.VERSION,artifact+"M"));
+        }
         this.worldHashtable.put("forest", new GDOptionalLibrary(this.GROUP_ID, "GDGameForestWorldJavaLibrary", this.VERSION, "GDGameForestWorldJavaLibraryM"));
     }
 
@@ -65,6 +71,17 @@ public class GDOptionalLibrarySelection
         final BasicArrayList list = new BasicArrayListD();
         final JSONObject propertiesJSONObject = gameAsConfigurationJSONObject.getJSONObject(this.gdProjectStrings.PROPERTIES);
         this.addWorlds(propertiesJSONObject.optJSONArray(this.CAMERAS), list);
+        if (propertiesJSONObject.has("gdGameLibraries")) {
+            final JSONArray requested = propertiesJSONObject.getJSONArray("gdGameLibraries");
+            for (int index = 0; index < requested.length(); index++) {
+                final String name = requested.getString(index);
+                if (!this.adapters.containsKey(name)) {
+                    throw new IllegalArgumentException("Unknown GDGames library " + name);
+                }
+                final GDOptionalLibrary adapter = this.adapters.get(name);
+                if (!list.contains(adapter)) { list.add(adapter); }
+            }
+        }
         if (propertiesJSONObject.optJSONObject(this.FREE_TYPE) != null) {
             list.add(this.FREE_TYPE_LIBRARY);
         }

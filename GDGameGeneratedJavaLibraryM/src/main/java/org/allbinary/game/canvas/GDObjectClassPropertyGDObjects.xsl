@@ -454,7 +454,13 @@ Created By: Travis Berthelot
                         this.boxOriginY = <xsl:value-of select="sum(animations/directions/sprites/originPoint/y)"/>;
                     </xsl:if>
                     <xsl:if test="type='Sprite' and count(animations/directions/sprites)=1">
-                        <xsl:for-each select="animations/directions/sprites[hasCustomCollisionMask='true' and count(customCollisionMask) &gt; 1 and originPoint/x=centerPoint/x and originPoint/y=centerPoint/y]">
+                        <!-- A static platform's transparent sprite margins are not part of its event collision mask.
+                             Keep the physics fixture independent from the source sprite's polygon. -->
+                        <xsl:variable name="staticMask" select="behaviors[type='Physics2::Physics2Behavior' and bodyType='Static']
+                            and not(../instances[name=current()/name and customSize='true'])"/>
+                        <xsl:for-each select="animations/directions/sprites[hasCustomCollisionMask='true' and
+                            ((count(customCollisionMask) &gt; 1 and originPoint/x=centerPoint/x and originPoint/y=centerPoint/y)
+                            or ($staticMask and count(customCollisionMask)=1 and originPoint/x=0 and originPoint/y=0))]">
                             this.centeredParts = new double[][] {
                             <xsl:for-each select="customCollisionMask[count(array) &gt;= 3]">
                                 {<xsl:for-each select="array"><xsl:value-of select="x - ../../originPoint/x"/>,<xsl:value-of select="y - ../../originPoint/y"/>,</xsl:for-each>},

@@ -20,6 +20,7 @@ Created By: Travis Berthelot
     <xsl:template name="onceConditionGDNode" >
         <xsl:param name="forExtension" />
         <xsl:param name="layoutIndex" />
+        <xsl:variable name="pointerOnce" select="not(contains($forExtension,'found')) and ../conditions[type/value='IsCursorOnObject'] and ../conditions[type/value='MouseButtonFromTextPressed' and not(type/inverted='true')]"/>
         
 
         <xsl:variable name="parametersAsString0" ><xsl:for-each select="parameters" ><xsl:value-of select="text()" />,</xsl:for-each></xsl:variable>
@@ -33,6 +34,9 @@ Created By: Travis Berthelot
 
                         //BuiltinCommonInstructions::Once - only
                         private boolean firstTime = true;
+                        <xsl:if test="$pointerOnce">
+                        private long lastMotionPress = -1;
+                        </xsl:if>
                         <xsl:if test="not(contains($forExtension,'found')) and (preceding-sibling::conditions or ../ancestor::events[conditions] or ancestor::externalEvents)">
                         private long previousFrame = -2;
                         </xsl:if>
@@ -43,6 +47,9 @@ Created By: Travis Berthelot
                         @Override
                         public void reset() {
                             this.firstTime = true;
+                            <xsl:if test="$pointerOnce">
+                            this.lastMotionPress = -1;
+                            </xsl:if>
                             super.reset();
                         }
                         
@@ -76,7 +83,18 @@ Created By: Travis Berthelot
                             
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "motion", this, this.commonStrings.PROCESS);
                             
+                            <xsl:choose>
+                            <xsl:when test="$pointerOnce">
+                            // Frame polling skips the mouse guards. It must not consume the gesture.
+                            final long press = GD<xsl:value-of select="$layoutIndex"/>SpecialAnimationGlobals.getInstance().instructions.pressNumber();
+                            if (press == this.lastMotionPress) { return false; }
+                            this.lastMotionPress = press;
+                            return true;
+                            </xsl:when>
+                            <xsl:otherwise>
                             return this.process();
+                            </xsl:otherwise>
+                            </xsl:choose>
                         }
 
                         @Override

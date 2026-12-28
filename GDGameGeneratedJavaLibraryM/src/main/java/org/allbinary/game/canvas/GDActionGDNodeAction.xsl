@@ -268,6 +268,9 @@ Created By: Travis Berthelot
             <xsl:for-each select="actions" >
                 <xsl:variable name="nodeIdAsString" >nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> </xsl:variable>
                 <xsl:variable name="typeValue" select="type/value" />
+                <xsl:variable name="maskFrame" select="ancestor::layouts[1]/objects[$typeValue='SpriteMasking::Mask' and type='Sprite' and name=current()/parameters[3] and
+                    count(animations/directions/sprites)=1 and not(../instances[name=current()/parameters[3] and angle!=0])]/animations/directions/sprites[hasCustomCollisionMask='true' and count(customCollisionMask)=1]"/>
+                <xsl:variable name="maskCorners" select="$maskFrame/customCollisionMask/array"/>
                 <!-- Instruction-based creation already inserts the new instance into the scene.
                      Only the legacy two-phase factory owns createIndex and needs processEnd. -->
                 <xsl:variable name="instructionCreateByName" select="$typeValue='CreateByName' and
@@ -369,12 +372,26 @@ Created By: Travis Berthelot
                                     ancestor::events/conditions[type/value='PickRandomInstance' and parameters[2]=current()/parameters[3]]">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
+                    <!-- Only rectangular, axis-aligned masks can use the shared viewport clip. -->
+                    <xsl:when test="count($maskCorners)=4 and $maskCorners[1]/x=0 and $maskCorners[1]/y=0 and
+                            $maskCorners[2]/x&gt;0 and $maskCorners[2]/y=0 and $maskCorners[3]/x=$maskCorners[2]/x and
+                            $maskCorners[3]/y&gt;0 and $maskCorners[4]/x=0 and $maskCorners[4]/y=$maskCorners[3]/y">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <!-- Event-local string operands live in the instruction context, not in Java locals. -->
                     <xsl:when test="$typeValue='TextContainerCapability::TextContainerBehavior::SetValue' and
                                     ancestor::events/variables[type='string' and contains(concat(' ',normalize-space(translate(current()/parameters[4],'+(),','    ')),' '),concat(' ',name,' '))]">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="ancestor::layouts[1]/objects[gdDialog] and (starts-with($typeValue,'SettingsDialog::') or starts-with($typeValue,'PauseMenu::PauseDialog::') or parameters[contains(.,'SettingsDialog::')])">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
+                    <!-- These conditions select live objects, without filling the legacy removal queue. -->
+                    <xsl:when test="$typeValue='Delete' and
+                            ((../conditions[type/value='PickAllInstances' and parameters[2]=current()/parameters[1]] and
+                              ../conditions[type/value='Visible' and parameters[1]=current()/parameters[1]]) or
+                             (ancestor::events/conditions[type/value='LinkedObjects::PickObjectsLinkedTo' and parameters[2]=current()/parameters[1]] and
+                              ancestor::events[conditions[type/value='MouseButtonFromTextPressed'] and conditions[type/value='Visible'] and conditions[type/value='BuiltinCommonInstructions::Once']]))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <!-- A literal label reset must use the linked instances selected by the preceding action,
@@ -475,7 +492,10 @@ Created By: Travis Berthelot
                          parameters[contains(.,'TimeFromStart(')] or contains(parameters[3],'.Variable(') or ancestor::layouts/objects[gdLight]/name=parameters[1])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="$typeValue='Rotate' and ancestor::layouts[1]/objects[gdLight or behaviors[type='Lighting::LightObstacleBehavior']]/name=parameters[1]">
+                    <xsl:when test="$typeValue='PanelSpriteButton::PanelSpriteButton::SetOpacity' or
+                            $typeValue='PanelSpriteButton::PanelSpriteButton::Activate' or
+                            ($typeValue='ChangeColor' and contains(parameters[2], 'ColorConversion::')) or
+                            ($typeValue='Rotate' and (string-length(parameters[3]) > 0 or ancestor::layouts[1]/objects[gdLight or behaviors[type='Lighting::LightObstacleBehavior']]/name=parameters[1]))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="starts-with($typeValue,'ChatBubble::ChatBubble::DrawChatBubble')">

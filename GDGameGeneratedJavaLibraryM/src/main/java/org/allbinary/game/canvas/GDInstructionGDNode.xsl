@@ -81,6 +81,11 @@
                 private final GDInstruction instruction = new GDInstruction(this.globals, this.gameGlobals,
                     this.gameGlobals.channelSoundArray, <xsl:call-template name="instructionParameters"/>)
                     <xsl:variable name="conditionType" select="type/value"/>
+                    <xsl:if test="$conditionType='SpriteMasking::Mask'">
+                        <xsl:variable name="frame" select="$scopeLayout/objects[name=current()/parameters[3]]/animations/directions/sprites"/>
+                        .withMaskAnchor(<xsl:value-of select="sum($frame/originPoint/x)"/> / (double)<xsl:value-of select="$frame/customCollisionMask/array[2]/x"/>,
+                                <xsl:value-of select="sum($frame/originPoint/y)"/> / (double)<xsl:value-of select="$frame/customCollisionMask/array[3]/y"/>)
+                    </xsl:if>
                 <!-- Retain the live instances selected before contact, even if a child action
                      changes their animation before the nested ForEach runs. -->
                 <xsl:variable name="animationContact" select="../../conditions[type/value='CollisionNP' and parameters[2]=$objectName]"/>
@@ -325,7 +330,9 @@
                                 "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[3]"/></xsl:call-template>", <xsl:value-of select="type/inverted='true'"/>)
                         </xsl:for-each>
                     </xsl:if>
-                    <xsl:if test="self::actions and (type/value='BehaviorRemapper::RemapForPlatformer::SetCustom' or starts-with(type/value,'PlatformBehavior::Simulate') or type/value='FlipX' or type/value='FlippableCapability::FlippableBehavior::FlipX')">
+                    <!-- A successful numeric condition can match just one instance of the tween target. -->
+                    <xsl:if test="self::actions and (type/value='BehaviorRemapper::RemapForPlatformer::SetCustom' or starts-with(type/value,'PlatformBehavior::Simulate') or type/value='FlipX' or type/value='FlippableCapability::FlippableBehavior::FlipX' or
+                                  type/value='Tween::TweenBehavior::AddObjectOpacityTween2' or type/value='Tween::TweenBehavior::AddObjectScaleTween2')">
                         <xsl:for-each select="../conditions[(type/value='NumberObjectVariable' or type/value='VarObjet') and parameters[1]=$objectName]">
                             .withNumberFilter("<xsl:value-of select="parameters[2]"/>", "<xsl:value-of select="parameters[3]" disable-output-escaping="yes"/>",
                                 "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[4]"/></xsl:call-template>", <xsl:value-of select="type/inverted='true'"/>)
@@ -510,6 +517,19 @@
                     </xsl:if>
                     <xsl:if test="type/value='Delete' and not(../conditions) and ../whileConditions[type/value='SceneInstancesCount' and parameters[2]=$objectName and parameters[3]='&gt;' and contains(parameters[4],'.Value()')]">
                         .withNewestInstance()
+                    </xsl:if>
+                    <xsl:if test="../conditions[type/value='PickAllInstances' and parameters[2]=$objectName] and
+                                  ../actions[type/value='Delete' and parameters[1]=$objectName]">
+                        <xsl:choose>
+                            <xsl:when test="self::conditions and type/value='Visible'">
+                                .withInstanceFilters(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,new int[0])
+                            </xsl:when>
+                            <xsl:when test="type/value='Delete'">
+                                <xsl:for-each select="../conditions[type/value='Visible' and parameters[1]=$objectName]">
+                                    .withInstanceFilters(-1,new int[]{<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>})
+                                </xsl:for-each>
+                            </xsl:when>
+                        </xsl:choose>
                     </xsl:if>
                     <!-- Selecting a random instance must retain the preceding visibility test.
                          A Repeat can change visibility on every pass. -->

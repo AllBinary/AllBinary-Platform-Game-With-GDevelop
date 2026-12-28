@@ -205,7 +205,7 @@ Created By: Travis Berthelot
                     <xsl:for-each select="objectsGroups" >
                         <xsl:variable name="name" ><xsl:value-of select="name" /></xsl:variable>
                         <xsl:for-each select="objects" >
-                            this.<xsl:value-of select="$name" />GDGameLayerFactoryList.add(this.<xsl:value-of select="name" />GDGameLayerFactory);
+                            this.<xsl:value-of select="$name" />GDGameLayerFactoryList.add(<xsl:choose><xsl:when test="name = /game/objects/name">GDGlobalsGDResources.getInstance()</xsl:when><xsl:otherwise>this</xsl:otherwise></xsl:choose>.<xsl:value-of select="name" />GDGameLayerFactory);
                         </xsl:for-each>
                     </xsl:for-each>
                     //objectsGroups - END

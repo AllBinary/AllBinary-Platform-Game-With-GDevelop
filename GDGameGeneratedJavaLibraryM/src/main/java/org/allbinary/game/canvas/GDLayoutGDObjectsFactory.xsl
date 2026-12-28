@@ -137,7 +137,7 @@ Created By: Travis Berthelot
                     <xsl:for-each select="objectsGroups" >
                         <xsl:variable name="name" ><xsl:value-of select="name" /></xsl:variable>
                         <xsl:for-each select="objects" >
-                        this.<xsl:value-of select="$name" />GDObjectFactoryList.add(this.<xsl:value-of select="name" />GDObjectFactory);
+                        this.<xsl:value-of select="$name" />GDObjectFactoryList.add(<xsl:choose><xsl:when test="name = /game/objects/name">GDGlobalsGDObjectsFactory.getInstance()</xsl:when><xsl:otherwise>this</xsl:otherwise></xsl:choose>.<xsl:value-of select="name" />GDObjectFactory);
                         </xsl:for-each>
                     </xsl:for-each>
                     //objectsGroups - END
@@ -150,13 +150,13 @@ Created By: Travis Berthelot
                         <xsl:variable name="name" ><xsl:value-of select="name" /></xsl:variable>
                     public int get<xsl:value-of select="name" />Index(final String name) {
                         <xsl:for-each select="objects" >
-                            <xsl:if test="position() != 1" >} else </xsl:if>if(name == this.globals.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_OBJECT_NAME) {
+                            <xsl:if test="position() != 1" >} else </xsl:if>if(name == this.<xsl:choose><xsl:when test="name = /game/objects/name">gameGlobals</xsl:when><xsl:otherwise>globals</xsl:otherwise></xsl:choose>.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_OBJECT_NAME) {
                             return <xsl:value-of select="position() - 1" />;
                         </xsl:for-each>
                         <xsl:if test="objects" >
 <!--
                         } else <xsl:for-each select="objects" >
-                            <xsl:if test="position() != 1" >} else </xsl:if>if(name.equals(this.globals.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_OBJECT_NAME)) {
+                            <xsl:if test="position() != 1" >} else </xsl:if>if(name.equals(this.<xsl:choose><xsl:when test="name = /game/objects/name">gameGlobals</xsl:when><xsl:otherwise>globals</xsl:otherwise></xsl:choose>.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_OBJECT_NAME)) {
                             return <xsl:value-of select="position() - 1" />;
                         </xsl:for-each>
 -->
@@ -168,13 +168,13 @@ Created By: Travis Berthelot
                     
                     public String get<xsl:value-of select="name" />Name(final String name) {
                         <xsl:for-each select="objects" >
-                            <xsl:if test="position() != 1" >} else </xsl:if>if(name == this.globals.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_OBJECT_NAME) {
-                            return this.globals.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_OBJECT_NAME;
+                            <xsl:if test="position() != 1" >} else </xsl:if>if(name == this.<xsl:choose><xsl:when test="name = /game/objects/name">gameGlobals</xsl:when><xsl:otherwise>globals</xsl:otherwise></xsl:choose>.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_OBJECT_NAME) {
+                            return this.<xsl:choose><xsl:when test="name = /game/objects/name">gameGlobals</xsl:when><xsl:otherwise>globals</xsl:otherwise></xsl:choose>.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_OBJECT_NAME;
                         </xsl:for-each>
                         <xsl:if test="objects" >
                         } else <xsl:for-each select="objects" >
-                            <xsl:if test="position() != 1" >} else </xsl:if>if(name.equals(this.globals.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_OBJECT_NAME)) {
-                            return this.globals.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_OBJECT_NAME;
+                            <xsl:if test="position() != 1" >} else </xsl:if>if(name.equals(this.<xsl:choose><xsl:when test="name = /game/objects/name">gameGlobals</xsl:when><xsl:otherwise>globals</xsl:otherwise></xsl:choose>.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_OBJECT_NAME)) {
+                            return this.<xsl:choose><xsl:when test="name = /game/objects/name">gameGlobals</xsl:when><xsl:otherwise>globals</xsl:otherwise></xsl:choose>.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>_OBJECT_NAME;
                         </xsl:for-each>
                         }
                         </xsl:if>

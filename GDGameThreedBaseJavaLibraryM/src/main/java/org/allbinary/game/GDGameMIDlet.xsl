@@ -77,8 +77,12 @@ import org.allbinary.game.score.displayable.HighScoresCanvas;
 import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory;
 import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.graphics.color.BasicColorFactory;
-<xsl:if test="properties/cameras/world/options" >import org.allbinary.graphics.displayable.command.MyCommandsFactory;
-import org.allbinary.graphics.threed.min3d.GDGameOptions;
+<xsl:if test="properties/cameras/world/achievements or properties/cameras/world/options" >import org.allbinary.graphics.displayable.command.MyCommandsFactory;
+</xsl:if>
+<xsl:if test="properties/cameras/world/achievements" >import org.allbinary.graphics.threed.min3d.GDGameAchievementService;
+import org.allbinary.graphics.threed.min3d.GDGameAchievements;
+</xsl:if>
+<xsl:if test="properties/cameras/world/options" >import org.allbinary.graphics.threed.min3d.GDGameOptions;
 </xsl:if>
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.logic.system.security.licensing.ClientInformationFactory;
@@ -328,6 +332,15 @@ public class GDGameMIDlet extends
             //PreLogUtil.put(command.getLabel(), this, "commandAction");
 
             final GDGameCommandFactory gdGameCommandFactory = GDGameCommandFactory.getInstance();
+
+            <xsl:if test="properties/cameras/world/achievements" >
+            final GDGameAchievementService gdGameAchievementService = GDGameAchievements.getInstance().getService();
+            if(command == gdGameAchievementService.getCommand()) {
+                gdGameAchievementService.showPage();
+                super.commandAction(MyCommandsFactory.getInstance().RESUME_COMMAND, displayable2);
+                return;
+            }
+            </xsl:if>
 
             <xsl:if test="properties/cameras/world/options" >
             if(command == GDGameOptions.getInstance().DISPLAY_COMMAND) {

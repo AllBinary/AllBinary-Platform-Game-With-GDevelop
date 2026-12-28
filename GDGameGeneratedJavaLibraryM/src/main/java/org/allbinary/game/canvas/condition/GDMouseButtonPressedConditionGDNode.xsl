@@ -53,7 +53,12 @@ Created By: Travis Berthelot
                         and ../conditions[type/value='Visible' and parameters[1]=$pressObject and not(type/inverted='true')]
                         and ../conditions[type/value='BuiltinCommonInstructions::Once']
                         and ../events//conditions[type/value='LinkedObjects::PickObjectsLinkedTo' and parameters[3]=$pressObject and not(type/inverted='true')]"/>
-                    <xsl:variable name="pressOnce" select="$linkedPress or (not(contains($forExtension,'found')) and count(../conditions)=2 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and not(type/inverted='true'))"/>
+                    <!-- The cursor handler dispatches the enclosing event. The independent
+                         pointer listener must only test the press, never repeat its actions. -->
+                    <xsl:variable name="guardedPress" select="type/value='MouseButtonFromTextPressed' and not(type/inverted='true') and not(contains($forExtension,'found'))
+                        and ancestor::layouts[1]/objects/name=$pressObject and ../conditions[type/value='BuiltinCommonInstructions::Once']
+                        and ../conditions[type/value='SceneVariableAsBoolean' or type/value='BooleanVariable'] and not($linkedPress)"/>
+                    <xsl:variable name="pressOnce" select="$guardedPress or $linkedPress or (not(contains($forExtension,'found')) and count(../conditions)=2 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and not(type/inverted='true'))"/>
                     <xsl:variable name="countGuard" select="count(../conditions)=2 and ../conditions[type/value='NbObjet'] and not(type/inverted='true') and not(contains($forExtension,'found'))"/>
                     <xsl:variable name="held" select="(count(../conditions)=1 or $countGuard) and not(type/inverted='true') and not(contains($forExtension,'found'))"/>
                     <xsl:variable name="groupPress" select="count(../conditions)=3 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and not(../conditions[type/inverted='true']) and ancestor::layouts[1]/objectsGroups/name=$pressObject and ../events"/>
@@ -101,7 +106,7 @@ Created By: Travis Berthelot
                         </xsl:if>
                         
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
-                            <xsl:for-each select="parent::*[not($directPress or $countGuard or $linkedPress)]" >
+                            <xsl:for-each select="parent::*[not($directPress or $countGuard or $linkedPress or $guardedPress)]" >
                                 <xsl:call-template name="actionsProcessing" >
                                     <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                                     <xsl:with-param name="methodCall" >process()</xsl:with-param>
@@ -172,7 +177,7 @@ Created By: Travis Berthelot
                         
                             //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "motion", this, this.commonStrings.PROCESS);
                             
-                            <xsl:for-each select="parent::*[not($directPress or $countGuard or $linkedPress)]" >
+                            <xsl:for-each select="parent::*[not($directPress or $countGuard or $linkedPress or $guardedPress)]" >
                                 <xsl:call-template name="actionsProcessing" >
                                     <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                                     <xsl:with-param name="methodCall" >processMotion(motionGestureEvent, lastMotionGestureInput)</xsl:with-param>

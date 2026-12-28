@@ -115,6 +115,8 @@ import org.allbinary.graphics.paint.NullInitUpdatePaintable;
 import org.allbinary.graphics.paint.Paintable;
 import org.allbinary.graphics.paint.PaintableInterface;
 import org.allbinary.graphics.threed.min3d.AllBinarySceneController;
+<xsl:if test="/game/properties/cameras/world/achievements" >import org.allbinary.graphics.threed.min3d.GDGameAchievements;
+</xsl:if>
 <xsl:if test="/game/properties/cameras/world/options" >import org.allbinary.graphics.threed.min3d.GDGameOptions;
 </xsl:if>
 import org.allbinary.image.ImageCache;
@@ -867,6 +869,11 @@ public class GDGame<xsl:value-of select="$layoutClassName" />Canvas extends Comb
 
         <xsl:if test="/game/properties/cameras[position() = $layoutIndex + 1]/world/options" >
         this.addCommand(GDGameOptions.getInstance().DISPLAY_COMMAND);
+        </xsl:if>
+        <xsl:if test="/game/properties/cameras[position() = $layoutIndex + 1]/world/achievements" >
+        if(GDGameAchievements.getInstance().getService().hasPage()) {
+            this.addCommand(GDGameAchievements.getInstance().getService().getCommand());
+        }
         </xsl:if>
 
         <xsl:for-each select="../layouts" >

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <groupId>org.allbinary.game.gd</groupId>
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>GDGameThreedJ2SEWithSWTJOGLSteamApplication</artifactId>
+    <packaging>jar</packaging>
+    <version>1.0.0-SNAPSHOT</version>
+
+    <name>GDGameThreedJ2SEWithSWTJOGLSteamApplication</name>
+    <url>http://www.allbinary.com/</url>
+
+    <!-- Start of a 3D game with a forest world for Steam. The game itself is GDGameThreedJ2SEWithSWTJOGLFastBuildApplication, which stays the build
+         without Steam. -->
+
+    <dependencies>
+        <dependency>
+            <groupId>org.allbinary.game.zeptoracer</groupId>
+            <artifactId>GDGameThreedJ2SEWithSWTJOGLFastBuildApplication</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.allbinary.game.gd</groupId>
+            <artifactId>GDGameForestWorldJavaLibrary</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+
+        <!-- Not in the dependencies of the game for all of its platforms -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LoggingJ2MEAll</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+
+        <!-- MIT license. Has steam_api64.dll of Valve in it -->
+        <dependency>
+            <groupId>com.code-disaster.steamworks4j</groupId>
+            <artifactId>steamworks4j</artifactId>
+            <version>1.10.0</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

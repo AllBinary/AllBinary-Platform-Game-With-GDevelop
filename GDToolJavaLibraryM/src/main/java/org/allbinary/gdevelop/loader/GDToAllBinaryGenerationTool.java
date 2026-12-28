@@ -380,11 +380,39 @@ public class GDToAllBinaryGenerationTool
         if (unique.length() != definitions.length()) { project.put(key, unique); }
     }
 
+    // Native-only exports can omit an optional extension if nothing outside the
+    // definition references it. Keep the input JSON and normal exports intact.
+    private static void omitUnreferencedDialog(final JSONObject project) throws Exception {
+        final String key = "eventsFunctionsExtensions";
+        final JSONArray definitions = project.getJSONArray(key);
+        final JSONArray retained = new JSONArray();
+        for (int index = 0; index < definitions.length(); index++) {
+            final JSONObject definition = definitions.getJSONObject(index);
+            if (!"LeaderboardDialog".equals(definition.optString("name"))) {
+                retained.put(definition);
+            }
+        }
+        if (retained.length() + 1 != definitions.length()) {
+            throw new IllegalArgumentException("Expected one optional leaderboard dialog");
+        }
+        final JSONObject nativeProject = new JSONObject(project.toString());
+        nativeProject.put(key, retained);
+        final String content = nativeProject.toString();
+        if (content.contains("LeaderboardDialog") || content.contains("PlayerAuthentication::")
+                || content.contains("Leaderboards::")) {
+            throw new IllegalArgumentException("Online feature still referenced in offline export");
+        }
+        project.put(key, retained);
+    }
+
     public void process(final JSONObject gameAsConfigurationJSONObject) throws Exception
     {
     
         final StringMaker stringMaker = new StringMaker();
         final GDProject gdProject = new GDProject();
+        if (Boolean.getBoolean("gd.offline.omitUnreferencedDialog")) {
+            GDToAllBinaryGenerationTool.omitUnreferencedDialog(gameAsConfigurationJSONObject);
+        }
         GDToAllBinaryGenerationTool.coalesceIdenticalExtensions(gameAsConfigurationJSONObject);
         // Disabled branches may contain unfinished expressions. Exclude them before assigning node IDs.
         GDToAllBinaryGenerationTool.filterEventTrees(gameAsConfigurationJSONObject.optJSONArray("layouts"));

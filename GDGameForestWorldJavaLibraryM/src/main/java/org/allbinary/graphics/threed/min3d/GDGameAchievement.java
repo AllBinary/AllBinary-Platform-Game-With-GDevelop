@@ -15,6 +15,8 @@
 */
 package org.allbinary.graphics.threed.min3d;
 
+import org.allbinary.logic.string.StringMaker;
+
 /**
  * A goal: a counter that has to reach an amount
  */
@@ -25,6 +27,8 @@ public class GDGameAchievement
     private static final int ANY = 2;
     private static final String ALL_START = "all:";
     private static final String ANY_START = "any:";
+    private static final String KEY_START = "ACH";
+    private static final String KEY_SEPARATOR = "_";
 
     public final String name;
     public final String text;
@@ -68,6 +72,29 @@ public class GDGameAchievement
             }
         }
         return Math.min(this.amount, value);
+    }
+
+    /**
+     * @return the name for a shop, ACH_ and the words of the name with _ between them
+     */
+    public String getKey()
+    {
+        final StringMaker stringMaker = new StringMaker().append(KEY_START);
+        final String upperName = this.name.toUpperCase();
+        final int size = upperName.length();
+        boolean isWord = false;
+        for (int index = 0; index < size; index++) {
+            final char letter = upperName.charAt(index);
+            final boolean isLetter = (letter >= 'A' && letter <= 'Z') || (letter >= '0' && letter <= '9');
+            if (isLetter) {
+                if (!isWord) {
+                    stringMaker.append(KEY_SEPARATOR);
+                }
+                stringMaker.append(upperName.substring(index, index + 1));
+            }
+            isWord = isLetter;
+        }
+        return stringMaker.toString();
     }
 
     public boolean isEarned()

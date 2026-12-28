@@ -29,14 +29,16 @@ import android.content.pm.ActivityInfo;&#13;
 import android.os.Bundle;&#13;
 import android.util.DisplayMetrics;&#13;
 import org.allbinary.game.GDGameAndroidActivityBase;&#13;
+import org.allbinary.game.canvas.GDGameGlobals;&#13;
 import org.allbinary.graphics.displayable.DisplayInfoSingleton;&#13;
 &#13;
 public class GDGameAndroidActivity extends GDGameAndroidActivityBase {&#13;
     @Override&#13;
     public void onCreate(final Bundle savedState) {&#13;
         final DisplayMetrics metrics = this.getResources().getDisplayMetrics();&#13;
-        final int width = </xsl:text><xsl:value-of select="$windowWidth" /><xsl:text>;&#13;
-        final int height = </xsl:text><xsl:value-of select="$windowHeight" /><xsl:text>;&#13;
+        // Fit the same startup resolution the scene uses for its camera.&#13;
+        final int width = GDGameGlobals.WINDOW_WIDTH;&#13;
+        final int height = GDGameGlobals.WINDOW_HEIGHT;&#13;
         if (width &gt; 0 &amp;&amp; height &gt; 0 &amp;&amp; metrics.widthPixels &gt; 0 &amp;&amp; metrics.heightPixels &gt; 0) {&#13;
             // Android may report the previous activity's orientation until the initial configuration change.
             final int requested = this.getRequestedOrientation();&#13;

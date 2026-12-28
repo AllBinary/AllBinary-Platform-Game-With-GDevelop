@@ -109,6 +109,19 @@ public class GDGameLayer
     // Distinguish a regular sprite from a tile map that has no solid tiles.
     public static final int[] NO_TILE_SURFACES=new int[0];
     public int[] tileSurfaces=GDGameLayer.NO_TILE_SURFACES;
+    private GDGameLayer spriteMask = this;
+    private boolean maskSource;
+    private int assignment;
+    private int maskAssignment;
+
+    public void clipToSprite(final GDGameLayer source, final double anchorX, final double anchorY) {
+        if (source == this) { return; }
+        this.spriteMask = source;
+        this.maskAssignment = source.assignment;
+        source.maskSource = true;
+        source.gdObject.maskAnchorX = anchorX;
+        source.gdObject.maskAnchorY = anchorY;
+    }
 
     public GDBitmapText bitmapText = GDBitmapText.EMPTY;
     public GDRectanglePath rectanglePath=GDRectanglePath.EMPTY;
@@ -599,6 +612,9 @@ public class GDGameLayer
     }
 
     public void setGDObject(final GDObject gdObject) throws Exception {
+        this.assignment++;
+        this.spriteMask = this;
+        this.maskSource = false;
 
         final int size = this.initIndexedAnimationInterfaceArrayP.length;
         for (int index = 0; index < size; index++) {
@@ -1068,6 +1084,32 @@ public class GDGameLayer
     }
 
     void paintView(final Graphics graphics,final int originX,final int originY,final boolean captured) {
+        if (this.maskSource) { return; }
+        final GDGameLayer source = this.spriteMask;
+        if (source == this || !source.maskSource || source.assignment != this.maskAssignment) {
+            this.paintContents(graphics,originX,originY,captured);
+            return;
+        }
+        final GDObject mask = source.gdObject;
+        final int width = Math.round(mask.width*Math.abs(mask.scaleX));
+        final int height = Math.round(mask.height*Math.abs(mask.scaleY));
+        if (width <= 0 || height <= 0) { return; }
+        final int x = source.getXP() - (captured ? originX : source.viewOriginX) - (int)Math.round(width*mask.maskAnchorX);
+        final int y = source.getYP() - (captured ? originY : source.viewOriginY) - (int)Math.round(height*mask.maskAnchorY);
+        final int clipX = graphics.getClipX();
+        final int clipY = graphics.getClipY();
+        final int clipWidth = graphics.getClipWidth();
+        final int clipHeight = graphics.getClipHeight();
+        final GDCameraProjection projection = GDCameraProjection.getInstance();
+        final int saved = projection.clipViewport(graphics,x,y,width,height);
+        try {
+            this.paintContents(graphics,originX,originY,captured);
+        } finally {
+            projection.restoreViewport(graphics,saved,clipX,clipY,clipWidth,clipHeight);
+        }
+    }
+
+    private void paintContents(final Graphics graphics,final int originX,final int originY,final boolean captured) {
         if (!this.sceneLayerVisible) { return; }
         if (this.lightMap != GDLightMap.NONE) { this.lightMap.paint(graphics); return; }
         if (this.chatBubble != GDChatBubble.NONE) { this.chatBubble.paint(graphics,this); return; }
