@@ -10,6 +10,7 @@ import android.opengl.GLSurfaceView;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
+import android.view.ViewConfiguration;
 import android.view.Window;
 import android.view.WindowManager;
 
@@ -88,10 +89,28 @@ public class GDGlesActivity extends Activity implements GLSurfaceView.Renderer {
         this.setRequestedOrientation(renderer.width>renderer.height ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                 : ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
         view.setRenderer(this);
+        final int slop = ViewConfiguration.get(this).getScaledTouchSlop();
         view.setOnTouchListener((surface,event) -> {
             final int masked=event.getActionMasked();
             final boolean secondary=event.isButtonPressed(MotionEvent.BUTTON_SECONDARY);
-            view.queueEvent(() -> this.renderer.rightHeld=secondary);
+            if (masked == MotionEvent.ACTION_DOWN) {
+                this.secondaryButton = secondary;
+                this.downX = event.getX();
+                this.downY = event.getY();
+                this.stationary = event.getToolType(0) == MotionEvent.TOOL_TYPE_FINGER;
+            }
+            if (event.getPointerCount() > 1 || Math.abs(event.getX() - this.downX) > slop
+                    || Math.abs(event.getY() - this.downY) > slop) {
+                this.stationary = false;
+            }
+            final boolean longPress = this.stationary
+                    && event.getEventTime() - event.getDownTime() >= ViewConfiguration.getLongPressTimeout();
+            final boolean button = this.secondaryButton;
+            view.queueEvent(() -> {
+                this.renderer.rightHeld = secondary;
+                this.renderer.secondaryRelease = masked == MotionEvent.ACTION_UP
+                        && (button || (longPress && this.renderer.secondaryTouch));
+            });
             final int action=masked==MotionEvent.ACTION_POINTER_DOWN ? MotionEvent.ACTION_DOWN
                     : masked==MotionEvent.ACTION_POINTER_UP ? MotionEvent.ACTION_UP : masked;
             if (this.renderer.pinchEnabled) {
@@ -120,6 +139,10 @@ public class GDGlesActivity extends Activity implements GLSurfaceView.Renderer {
     }
 
     private GLSurfaceView view;
+    private float downX;
+    private float downY;
+    private boolean stationary;
+    private boolean secondaryButton;
     private GDGlesScene renderer;
 
     @Override

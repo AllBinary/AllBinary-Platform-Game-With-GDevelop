@@ -79,6 +79,7 @@ public class GDObject
 
     public int animation;
     public float timeScale = 1.0f;
+    public float animationMixingDuration;
     
     public float opacity = 255;
     public BasicColor basicColor = BasicColorFactory.getInstance().NULL_COLOR;

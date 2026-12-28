@@ -641,6 +641,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     private final ArrayList<GlesActor> tracking=new ArrayList<>();
     private double focus;
     private double lastReport;
+    private double lastPhysicsReport;
     private final HashMap<String,ArrayList<GlesActor>> sets=new HashMap<>();
 
     void addStick(final String name,final String id,final double x,final double y,final double dead,
@@ -905,6 +906,8 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     String lastPressedKey="";
     float wheel;
     boolean releasedRight;
+    boolean secondaryTouch;
+    boolean secondaryRelease;
     boolean pinchEnabled;
     boolean pinching;
     private float pairX;
@@ -1953,6 +1956,13 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         this.platformMotion.advance(dt*this.clockScale);
         this.ballistics.update(dt*this.clockScale,this.terrainIndices.keySet());
         this.spheres.step(dt*this.clockScale,this.hasProjectileBodies,!this.controllers.isEmpty());
+        if (this.spheres.customSolver) {
+            this.lastPhysicsReport += dt;
+            if (this.lastPhysicsReport >= 2) {
+                this.lastPhysicsReport = 0;
+                Log.d(GDGlesScene.TAG, this.spheres.statistics() + " strikes=" + this.spheres.strikes);
+            }
+        }
         this.bombs.advance(dt*this.clockScale);
         this.forces(dt*this.clockScale);
         this.advanceRoutes(dt*this.clockScale);
@@ -2144,7 +2154,8 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         this.pointerX=x*this.width/this.screenWidth;
         this.pointerY=y*this.height/this.screenHeight;
         if (this.widgets.touch(action,this.pointerX,this.pointerY)) { return; }
-        this.releasedLeft=action==MotionEvent.ACTION_UP;
+        this.releasedRight = action == MotionEvent.ACTION_UP && this.secondaryRelease;
+        this.releasedLeft = action == MotionEvent.ACTION_UP && !this.releasedRight;
         if (this.releasedLeft) {
             for (final GDGlesChoiceDialog dialog:this.dialogs) {
                 if (!this.layerVisible(dialog.layer)) { continue; }
@@ -2164,7 +2175,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         final int before=this.hit;
         this.hit=this.hitButton(x,y);
         this.pressed=action==MotionEvent.ACTION_DOWN || action==MotionEvent.ACTION_MOVE;
-        if (action==MotionEvent.ACTION_UP && this.hit>=0 && before==this.hit && this.selected<0) {
+        if (this.releasedLeft && this.hit>=0 && before==this.hit && this.selected<0) {
             final GlesButton button=this.buttons.get(this.hit);
             if (button.overlay) { this.selection.put(button.name,button); }
             this.clickName=button.name;

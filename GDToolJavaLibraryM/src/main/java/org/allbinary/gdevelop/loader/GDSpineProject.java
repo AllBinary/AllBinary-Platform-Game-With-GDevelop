@@ -115,6 +115,11 @@ final class GDSpineProject {
                     }
                 }
                 final JSONObject data=new JSONObject();
+                final String origin = binding.optString("origin", System.getProperty("gd.spine.origin", "sprite"));
+                if (!"sprite".equals(origin) && !"skeleton".equals(origin)) {
+                    throw new IOException("Unknown Spine origin " + origin);
+                }
+                data.put("skeletonOrigin", "skeleton".equals(origin));
                 data.put("repeat",loops);
                 data.put("key","s"+i+"_"+j);
                 data.put("texture",texture);

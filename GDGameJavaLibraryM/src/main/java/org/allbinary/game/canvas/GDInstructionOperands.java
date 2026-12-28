@@ -202,6 +202,8 @@ class GDInstructionOperands {
             case "BoundingBoxBottom": return object.Y() + object.height * 0.5 + GDInstructionOperands.halfExtent(object, false);
             case "Animation": return object.animation;
             case "AnimationSpeedScale": return object.timeScale;
+            case "SpineObject::Animation":
+            case "SpineObject::SpineObject::Animation": return object.animationMixingDuration;
             case "ZOrder": return object.zOrder - object.placementDepthBase;
             case "Direction": return object.directionOrAngle();
             case "ScaleX": return object.scaleX;

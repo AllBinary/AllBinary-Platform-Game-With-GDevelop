@@ -9,9 +9,16 @@ public final class GDSpineSprite extends GDSkeletalSprite {
         private final String atlas;
         private final String texture;
         private final String[] loops;
+        private final boolean useSkeletonOrigin;
         private Texture[] cached=new Texture[0];
 
         public Factory(final String[] skeleton, final String[] atlas, final String texture, final String[] loops) {
+            this(skeleton, atlas, texture, loops, false);
+        }
+
+        public Factory(final String[] skeleton, final String[] atlas, final String texture, final String[] loops,
+                final boolean useSkeletonOrigin) {
+            this.useSkeletonOrigin = useSkeletonOrigin;
             this.skeleton=Factory.join(skeleton);
             this.atlas=Factory.join(atlas);
             this.texture=texture;
@@ -26,7 +33,7 @@ public final class GDSpineSprite extends GDSkeletalSprite {
 
         @Override public GDSpineSprite create(final int width, final int height) throws Exception {
             if (this.cached.length==0) { this.cached=new Texture[]{new Texture(this.texture)}; }
-            return new GDSpineSprite(GDSpineAnimation.readJson(this.skeleton,this.atlas),this.cached[0],this.loops,width,height);
+            return new GDSpineSprite(GDSpineAnimation.readJson(this.skeleton,this.atlas),this.cached[0],this.loops,width,height,this.useSkeletonOrigin);
         }
     }
 
@@ -40,12 +47,16 @@ public final class GDSpineSprite extends GDSkeletalSprite {
     private long elapsed;
 
     private GDSpineSprite(final GDSpineAnimation animation, final Texture texture, final String[] loops,
-            final int width, final int height) {
+            final int width, final int height, final boolean useSkeletonOrigin) {
         this.animation=animation;
         this.texture=texture;
         this.loops=loops;
         this.rasterizer=new GDSpineRasterizer(width,height,animation.getBoundsX(),animation.getBoundsY(),
                 animation.getBoundsWidth(),animation.getBoundsHeight());
+        if (useSkeletonOrigin) {
+            this.horizontalAnchor = this.rasterizer.horizontalAnchor();
+            this.verticalAnchor = this.rasterizer.verticalAnchor();
+        }
     }
 
     private boolean repeats(final String name) {
@@ -56,6 +67,10 @@ public final class GDSpineSprite extends GDSkeletalSprite {
     }
 
     public GDSpineAnimation getAnimation() { return this.animation; }
+
+    @Override protected void setMixDuration(final float seconds) {
+        this.animation.setDefaultMix(seconds);
+    }
 
     @Override protected int[] advance(final String name, final long millis) {
         if (!this.clip.equals(name)) {

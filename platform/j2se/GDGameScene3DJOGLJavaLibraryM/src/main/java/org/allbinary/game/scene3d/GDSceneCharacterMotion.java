@@ -5,6 +5,10 @@ class GDSceneCharacterMotion<Piece extends GDSceneBody> {
     private final GDSceneEventState<Piece> scene;
     final Piece actor;
     void reset() {
+        this.forwardMax=this.initialForwardMax;
+        this.fallLimit=this.initialFallLimit;
+        this.jumpSpeed=this.initialJumpSpeed;
+        this.permittedJump=false;
         this.forward=0;
         this.sideways=0;
         this.verticalVelocity=0;
@@ -14,14 +18,19 @@ class GDSceneCharacterMotion<Piece extends GDSceneBody> {
         this.actor.rotationY=0;
     }
     private final double gravity;
-    private final double jumpHeight;
+    private final double initialJumpSpeed;
+    double jumpSpeed;
+    private boolean permittedJump;
+    void allowJump() { this.permittedJump=true; }
     private final double sustain;
-    private final double fallLimit;
+    private final double initialFallLimit;
+    double fallLimit;
     private final double step;
     private final double lateralMax;
     private final double lateralAcceleration;
     private final double lateralDeceleration;
-    private final double forwardMax;
+    private final double initialForwardMax;
+    double forwardMax;
     private final double forwardAcceleration;
     private final double forwardDeceleration;
     private final boolean platformer;
@@ -94,14 +103,18 @@ class GDSceneCharacterMotion<Piece extends GDSceneBody> {
         this.actor=actor;
         this.actor.characterBody=true;
         this.gravity=physics[0];
-        this.jumpHeight=physics[1];
         this.sustain=physics[2];
+        final double sustainedDrop=this.gravity*this.sustain;
+        this.initialJumpSpeed=Math.sqrt(sustainedDrop*sustainedDrop+2*this.gravity*physics[1])-sustainedDrop;
+        this.jumpSpeed=this.initialJumpSpeed;
+        this.initialFallLimit=physics[3];
         this.fallLimit=physics[3];
         this.step=physics[4];
         this.lateralMax=physics[5];
         this.lateralAcceleration=physics[6];
         this.lateralDeceleration=physics[7];
-        this.forwardMax=physics[8];
+        this.initialForwardMax=physics[8];
+        this.forwardMax=this.initialForwardMax;
         this.forwardAcceleration=physics[9];
         this.forwardDeceleration=physics[10];
         this.platformer=pointer.length==0;
@@ -179,15 +192,19 @@ class GDSceneCharacterMotion<Piece extends GDSceneBody> {
             if (distance>=radius) { continue; }
             final double surface=box.z+box.depth;
             if (this.verticalVelocity<=0 && previous+(grounded?this.step:0)>=surface-0.001 && body.z<=surface) {
+                if (!body.controllerShape.supports(body, box, surface, false)) { continue; }
                 body.z=surface;
                 this.verticalVelocity=0;
                 this.onFloor=true;
                 this.floorName=box.name;
+                body.characterContact(box);
                 if (this.remember) { this.scene.touch(box); }
                 continue;
             }
             if (previous+body.depth<=box.z && body.z+body.depth>box.z) {
+                if (!body.controllerShape.supports(body, box, box.z, true)) { continue; }
                 body.z=box.z-body.depth;
+                body.characterContact(box);
                 this.verticalVelocity=0;
                 this.remaining=0;
                 continue;
@@ -195,6 +212,7 @@ class GDSceneCharacterMotion<Piece extends GDSceneBody> {
             if (body.z>=surface || body.z+body.depth<=box.z) { continue; }
             // Keep step-up, floor snapping and ceilings in the controller. Filter side contacts by the authored solids.
             if (!body.controllerShape.intersects(body,box,true)) { continue; }
+            body.characterContact(box);
             double pushX;
             double pushY;
             if (distance>1e-7) {
@@ -228,6 +246,7 @@ class GDSceneCharacterMotion<Piece extends GDSceneBody> {
     }
 
     void update(final double seconds) {
+        this.actor.characterContacts.clear();
         if (!this.actor.physicsActive) { this.reset(); return; }
         if (this.platformCamera) {
             if (!this.scene.targeted) { this.scene.targetAngle(this.actor.angle); }
@@ -262,14 +281,14 @@ class GDSceneCharacterMotion<Piece extends GDSceneBody> {
         final double side=manual ? (this.actor.simulated.contains("Right")?1:0)-(this.actor.simulated.contains("Left")?1:0)
                 : (this.actor.keyboardMapped ? (this.scene.key(this.controls[3])?1:0)-(this.scene.key(this.controls[2])?1:0) : 0)
                 +(this.actor.joystickMapped ? this.scene.axis(true) : 0);
-        final boolean jump=manual ? this.actor.simulated.contains("Jump") : (this.actor.keyboardMapped && this.scene.key(this.controls[4]))
-                || (this.actor.joystickMapped && this.scene.jumpingButton());
+        final boolean jump=this.actor.simulated.contains("Jump") || !manual && ((this.actor.keyboardMapped && this.scene.key(this.controls[4]))
+                || (this.actor.joystickMapped && this.scene.jumpingButton()));
         this.actor.simulated.clear();
-        if (jump && !this.held && (this.onFloor || this.groundTime>0 || this.usedJumps<this.extraJumps)) {
+        if (jump && (this.permittedJump || !this.held && (this.onFloor || this.groundTime>0 || this.usedJumps<this.extraJumps))) {
             if (!this.onFloor && this.groundTime<=0) { this.usedJumps++; }
             this.groundTime=0;
-            final double sustainedDrop=this.gravity*this.sustain;
-            this.verticalVelocity=Math.sqrt(sustainedDrop*sustainedDrop+2*this.gravity*this.jumpHeight)-sustainedDrop;
+            this.verticalVelocity=this.jumpSpeed;
+            this.permittedJump=false;
             this.remaining=this.sustain;
             this.onFloor=false;
             this.scene.jumps++;

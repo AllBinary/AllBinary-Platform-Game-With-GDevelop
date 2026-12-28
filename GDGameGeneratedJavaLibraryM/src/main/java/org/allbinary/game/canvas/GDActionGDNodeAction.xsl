@@ -1416,7 +1416,7 @@ Created By: Travis Berthelot
 
                 </xsl:when>
 
-                <xsl:when test="$typeValue = 'ObjectSlicer::SliceObjectIntoPieces'">
+                <xsl:when test="$typeValue = 'ObjectSlicer::SliceObjectIntoPieces' or $typeValue = 'SpineObject::SpineObject::SetAnimation'">
                     <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                 </xsl:when>
                 <xsl:when test="$typeValue = 'SetNumberObjectVariableTxt'" >

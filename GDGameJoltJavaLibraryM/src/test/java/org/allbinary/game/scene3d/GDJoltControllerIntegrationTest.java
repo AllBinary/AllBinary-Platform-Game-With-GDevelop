@@ -25,14 +25,8 @@ public final class GDJoltControllerIntegrationTest {
         final Method motion = GDJoglScene.class.getDeclaredMethod("motion",double.class);
         motion.setAccessible(true);
         final double dt = 1.0 / 60;
-        // Probe the interior of a heightfield cell when an authored spawn lies on a grid line.
-        if (!scene.terrains.isEmpty() || !scene.fields.empty()) {
-            for (final Piece p : scene.pieces) {
-                if (p.characterBody || !p.carControllers.isEmpty()) {
-                    p.x += 0.25;
-                    p.y += 0.25;
-                }
-            }
+        if (Boolean.getBoolean("gd.test.wallSlide")) {
+            this.wallSlide(scene,motion,dt);
         }
         for (int i = 0; i < 90; i++) {
             for (final Piece p : scene.pieces) {
@@ -41,6 +35,56 @@ public final class GDJoltControllerIntegrationTest {
             scene.elapsed += dt;
             motion.invoke(scene,dt);
         }
+        this.probe(scene);
+    }
+
+    private void wallSlide(final GDJoglScene scene, final Method motion, final double dt) throws Exception {
+        final Piece player=scene.first("Player");
+        final Piece wall=scene.first("Wall");
+        final GDSceneCharacter3D<Piece> controller=scene.controller(player);
+        Assert.assertEquals(player.z+200,scene.cameraZ,0.001);
+        player.x+=wall.centerX()-player.centerX();
+        player.y+=wall.centerY()+wall.height/2+player.height/2+2-player.centerY();
+        player.z+=wall.centerZ()-player.centerZ();
+        player.angle=0;
+        motion.invoke(scene,dt);
+        final Field input=GDJoglScene.class.getDeclaredField("keys");
+        input.setAccessible(true);
+        final Object keys=input.get(scene);
+        final Method press=keys.getClass().getMethod("add",Object.class);
+        press.invoke(keys,"LShift");
+        press.invoke(keys,"Space");
+        final double fov=scene.fov;
+        scene.frame(dt);
+        Assert.assertEquals(1,player.variables.get("IsWallSlidingLeft"),0);
+        Assert.assertEquals(1240,controller.forwardMax,0);
+        Assert.assertEquals(200,controller.fallLimit,0);
+        Assert.assertEquals(fov+0.05*(100-fov),scene.fov,0.0001);
+        final double before=player.z;
+        motion.invoke(scene,dt);
+        Assert.assertTrue(player.z>before);
+        keys.getClass().getMethod("clear").invoke(keys);
+        System.out.println("Wall slide ray hits="+scene.rayHits+" speed="+controller.forwardMax+" fall limit="+controller.fallLimit
+                +" wall jump rise="+(player.z-before)+" fov="+scene.fov);
+        final Piece pad=scene.first("JumpPad");
+        player.x+=pad.centerX()-player.centerX();
+        player.y+=pad.centerY()-player.centerY();
+        player.z=pad.z+pad.depth;
+        controller.reset();
+        motion.invoke(scene,dt);
+        Assert.assertTrue(scene.spheres.collision("Player","JumpPad"));
+        scene.frame(dt);
+        Assert.assertEquals(1700,controller.jumpSpeed,0);
+        final double start=player.z;
+        motion.invoke(scene,dt);
+        Assert.assertTrue(player.z>start);
+        System.out.println("JumpPad speed="+controller.jumpSpeed+" rise="+(player.z-start));
+    }
+
+    public void probe(final GDJoglScene scene) throws Exception {
+        final Method motion = GDJoglScene.class.getDeclaredMethod("motion",double.class);
+        motion.setAccessible(true);
+        final double dt = 1.0 / 60;
         for (final Piece actor : scene.pieces) {
             if (!actor.characterBody && actor.carControllers.isEmpty()) { continue; }
             Assert.assertTrue(actor.controllerShape instanceof GDJoltShape);
@@ -62,6 +106,30 @@ public final class GDJoltControllerIntegrationTest {
                 Assert.assertTrue(scene.contacts > contacts);
                 return;
             }
+            if (!actor.carControllers.isEmpty()) {
+                for (final Piece obstacle : scene.pieces) {
+                    if (actor == obstacle || !obstacle.collider || !obstacle.pushable
+                            || !(obstacle.controllerShape instanceof GDJoltShape)
+                            || (actor.layers & obstacle.masks) == 0 || (obstacle.layers & actor.masks) == 0) { continue; }
+                    obstacle.x += actor.centerX() - obstacle.centerX();
+                    obstacle.y += actor.centerY() - obstacle.centerY();
+                    obstacle.z += actor.centerZ() - obstacle.centerZ();
+                    obstacle.vx = 0;
+                    obstacle.vy = 0;
+                    final int queries = shape.controllerQueries;
+                    final int contacts = scene.contacts;
+                    for (int step = 0; step < 6 && scene.contacts == contacts; step++) {
+                        for (final GDSceneCar3D car : actor.carControllers) { car.simulate(true,1); }
+                        motion.invoke(scene,dt);
+                    }
+                    System.out.println("Vehicle " + actor.name + " against " + obstacle.name + " queries="
+                            + shape.controllerQueries + " contacts=" + scene.contacts + " speed=" + Math.hypot(obstacle.vx,obstacle.vy));
+                    Assert.assertTrue(shape.controllerQueries > queries);
+                    Assert.assertTrue(scene.contacts > contacts);
+                    Assert.assertTrue(Math.hypot(obstacle.vx,obstacle.vy) > 0);
+                    return;
+                }
+            }
             if (shape.controllerQueries == 0) {
                 final GDJoltBodies.Terrain terrain = (GDJoltBodies.Terrain) scene.spheres.terrain;
                 boolean grounded = false;
@@ -78,8 +146,7 @@ public final class GDJoltControllerIntegrationTest {
                 Assert.assertTrue("No controller ground contact",grounded);
                 return;
             }
-            System.out.println("Controller " + actor.name + " queries=" + shape.controllerQueries);
-            return;
+            Assert.fail("No eligible contact target for " + actor.name);
         }
         Assert.fail("No active controller in this layout");
     }

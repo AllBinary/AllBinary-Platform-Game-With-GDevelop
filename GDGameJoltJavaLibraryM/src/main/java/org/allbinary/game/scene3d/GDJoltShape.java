@@ -18,9 +18,12 @@ final class GDJoltShape extends GDSceneBody.ControllerShape {
     private final double scale;
     private final boolean character;
     int controllerQueries;
+    int controllerHits;
+    private static final double CONTACT_SLOP_METRES = 0.02;
     private final double width;
     private final double height;
     private final double depth;
+    private final double trunk;
     private final double a;
     private final double b;
     private final double c;
@@ -38,7 +41,12 @@ final class GDJoltShape extends GDSceneBody.ControllerShape {
     final Shape shape;
 
     <Piece extends GDSceneBody> GDJoltShape(final Piece p, final GDSceneSphereMotion<Piece> scene) {
+        this(p, p.meshCollider ? scene.triangles(p) : new ArrayList<>());
+    }
+
+    GDJoltShape(final GDSceneBody p, final ArrayList<double[]> triangles) {
         this.width = p.width;
+        this.trunk = p.trunk;
         this.scale = p.worldScale;
         this.character = p.characterBody;
         this.height = p.height;
@@ -57,7 +65,7 @@ final class GDJoltShape extends GDSceneBody.ControllerShape {
         this.density = p.density;
         this.mass = p.massOverride;
         this.localRotation = this.axialRotation();
-        this.shape = this.mesh ? GDJoltShape.mesh(scene.triangles(p),p.worldScale) : this.convex(p.worldScale);
+        this.shape = this.mesh && this.trunk <= 0 ? GDJoltShape.mesh(triangles,p.worldScale) : this.convex(p.worldScale);
     }
 
     private static MotionType motion(final GDSceneBody p) {
@@ -66,7 +74,7 @@ final class GDJoltShape extends GDSceneBody.ControllerShape {
 
     boolean matches(final GDSceneBody p) {
         return this.motion == GDJoltShape.motion(p) && this.density == p.density && this.mass == p.massOverride
-                && this.width == p.width && this.height == p.height && this.depth == p.depth
+                && this.width == p.width && this.height == p.height && this.depth == p.depth && this.trunk == p.trunk
                 && this.scale == p.worldScale && this.character == p.characterBody
                 && this.sphere == p.sphere && this.capsule == (p.capsule || p.characterBody) && this.mesh == p.meshCollider
                 && this.cylinder == p.cylinder && this.orientation.equals(p.shapeOrientation)
@@ -76,6 +84,22 @@ final class GDJoltShape extends GDSceneBody.ControllerShape {
 
     @Override
     boolean intersects(final GDSceneBody actor, final GDSceneBody obstacle, final boolean approximate) {
+        return this.intersectsAt(actor, obstacle, approximate, actor.centerZ());
+    }
+
+    @Override
+    boolean supports(final GDSceneBody actor, final GDSceneBody obstacle,
+            final double surface, final boolean ceiling) {
+        // Test the swept landing pose rather than the potentially overshot end of the step.
+        // ShapeContact requires positive penetration even when the actor is resting exactly on a face.
+        final double inset = Math.min(Math.min(actor.depth, obstacle.depth) * 0.25,
+                this.scale * GDJoltShape.CONTACT_SLOP_METRES);
+        final double offset = actor.depth * 0.5 - inset;
+        return this.intersectsAt(actor, obstacle, true, surface + (ceiling ? -offset : offset));
+    }
+
+    private boolean intersectsAt(final GDSceneBody actor, final GDSceneBody obstacle,
+            final boolean approximate, final double centerZ) {
         if (!(obstacle.controllerShape instanceof GDJoltShape) || this.scale != obstacle.worldScale) {
             return approximate;
         }
@@ -83,12 +107,16 @@ final class GDJoltShape extends GDSceneBody.ControllerShape {
         final Quat rotation = this.character ? Quat.ofIdentity() : GDJoltShape.rotation(actor);
         final Quat otherRotation = GDJoltShape.rotation(obstacle);
         this.controllerQueries++;
-        return ShapeContact.collide(this.shape, this.position(actor,rotation), rotation.mul(this.localRotation),
+        final FVec3 position = GDJoltShape.point(actor.centerX(), actor.centerY(), centerZ, this.scale)
+                .add(GDJoltShape.offset(actor, rotation));
+        final boolean hit = ShapeContact.collide(this.shape, position, rotation.mul(this.localRotation),
                 other.shape, other.position(obstacle,otherRotation), otherRotation.mul(other.localRotation)).isHit();
+        if (hit) { this.controllerHits++; }
+        return hit;
     }
 
     private Quat axialRotation() {
-        if (this.capsule || this.cylinder) {
+        if (this.trunk <= 0 && (this.capsule || this.cylinder)) {
             if ("X".equals(this.orientation)) { return Quat.sRotation(FVec3.sAxisZ(), (float) (-Math.PI / 2)); }
             if ("Y".equals(this.orientation)) { return Quat.sRotation(FVec3.sAxisX(), (float) (-Math.PI / 2)); }
         }
@@ -101,7 +129,10 @@ final class GDJoltShape extends GDSceneBody.ControllerShape {
 
     private ConvexShape convex(final double scale) {
         final ConvexShape result;
-        if (this.capsule || this.cylinder) {
+        if (this.trunk > 0) {
+            // Procedural foliage uses the stem diameter, not the crown bounds.
+            result = CylinderShape.of((float) (this.depth / (2 * scale)), (float) (this.trunk / (2 * scale)), 0);
+        } else if (this.capsule || this.cylinder) {
             final double width = "X".equals(this.orientation) ? this.depth : this.width;
             final double height = "Y".equals(this.orientation) ? this.depth : this.height;
             final double depth = "X".equals(this.orientation) ? this.width : "Y".equals(this.orientation) ? this.height : this.depth;
@@ -164,7 +195,7 @@ final class GDJoltShape extends GDSceneBody.ControllerShape {
 
     FVec3 position(final GDSceneBody p, final Quat pose) {
         // Mesh vertices already use the GL model origin, not the box center.
-        final double z = this.mesh ? (p.centeredZ ? p.z - p.depth / 2 : p.z) : p.centerZ();
+        final double z = this.mesh && this.trunk <= 0 ? (p.centeredZ ? p.z - p.depth / 2 : p.z) : p.centerZ();
         return GDJoltShape.point(p.centerX(), p.centerY(), z, p.worldScale).add(GDJoltShape.offset(p, pose));
     }
 }

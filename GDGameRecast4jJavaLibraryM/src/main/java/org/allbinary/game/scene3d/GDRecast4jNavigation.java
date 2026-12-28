@@ -26,6 +26,9 @@ public final class GDRecast4jNavigation {
         NoWalkableSurfaceException() { super("No walkable polygons"); }
     }
     private static final int POLYGON_VERTICES = 6;
+    // Grid contours can contain hundreds of stair steps. Keep triangles to avoid
+    // repeatedly scanning every pair of polygons for a merge on the browser thread.
+    private static final int GRID_POLYGON_VERTICES = 3;
     private final NavMeshQuery query;
     private final DefaultQueryFilter filter = new DefaultQueryFilter();
     private final float[] extent;
@@ -73,7 +76,7 @@ public final class GDRecast4jNavigation {
         for (int i = 0; i < indices.length; i++) { indices[i] = triangles.get(i); }
         // Four samples keep a two-voxel passage through a single open tile after ledge filtering.
         return GDRecast4jNavigation.fromTriangles(points, indices, tileSize / 4, tileSize / 16,
-                tileSize, 0, tileSize / 4, 45);
+                tileSize, 0, tileSize / 4, 45, GDRecast4jNavigation.GRID_POLYGON_VERTICES);
     }
 
     private static void corner(final ArrayList<Float> vertices, final int x, final int y, final float size) {
@@ -90,6 +93,13 @@ public final class GDRecast4jNavigation {
                                                      final float cellSize, final float cellHeight,
                                                      final float agentHeight, final float radius,
                                                      final float maxClimb, final float maxSlope) {
+        return GDRecast4jNavigation.fromTriangles(vertices, triangles, cellSize, cellHeight,
+                agentHeight, radius, maxClimb, maxSlope, GDRecast4jNavigation.POLYGON_VERTICES);
+    }
+
+    private static GDRecast4jNavigation fromTriangles(final float[] vertices, final int[] triangles,
+            final float cellSize, final float cellHeight, final float agentHeight, final float radius,
+            final float maxClimb, final float maxSlope, final int polygonVertices) {
         if (vertices.length < 9 || vertices.length % 3 != 0 || triangles.length < 3 || triangles.length % 3 != 0) {
             throw new IllegalArgumentException("Expected indexed triangles");
         }
@@ -117,7 +127,7 @@ public final class GDRecast4jNavigation {
         final boolean planar = min[1] == max[1];
         final RecastConfig config = new RecastConfig(planar ? PartitionType.MONOTONE : PartitionType.WATERSHED,
                 cellSize, cellHeight, maxSlope, true, true, true, agentHeight, radius, maxClimb, 0, 0,
-                cellSize * 12, 0.5f, GDRecast4jNavigation.POLYGON_VERTICES, 6, 1, new AreaModification(1), !planar);
+                cellSize * 12, 0.5f, polygonVertices, 6, 1, new AreaModification(1), !planar);
         final RecastBuilder.RecastBuilderResult built = new RecastBuilder().build(geometry,
                 new RecastBuilderConfig(config, min, max));
         final PolyMesh polygons = built.getMesh();

@@ -84,6 +84,9 @@ if (providers.gradleProperty('gdScene3d').isPresent()) {
     def recast = selected.contains('&lt;artifactId&gt;GDGameRecast4jJavaLibrary&lt;/artifactId&gt;')
     def jolt = selected.contains('&lt;artifactId&gt;GDGameJoltJavaLibrary&lt;/artifactId&gt;')
     android.defaultConfig.minSdkVersion 24
+    if (providers.gradleProperty('gdSceneVerification').isPresent()) {
+        android.defaultConfig.applicationId = 'org.allbinary.gdcheck.threed'
+    }
     android.sourceSets.main {
         manifest.srcFile new File(runtime, 'AndroidManifest.xml')
         java.srcDirs = [new File(runtime, 'java'), 'src/scene3d/java']

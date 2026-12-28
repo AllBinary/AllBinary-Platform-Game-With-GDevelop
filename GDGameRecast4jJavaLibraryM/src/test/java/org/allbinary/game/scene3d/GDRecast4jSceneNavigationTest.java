@@ -67,6 +67,30 @@ public final class GDRecast4jSceneNavigationTest {
     }
 
     @Test
+    public void furnitureCentersProjectToReachableFloorAndTerrainHeightFollowsTheSurface() {
+        final GDRecast4jSceneNavigation solver = GDRecast4jSceneNavigationTest.service();
+        final ArrayList<GDSceneBody> pieces = new ArrayList<>();
+        pieces.add(GDRecast4jSceneNavigationTest.box("Ground", 0, 0, -1, 400, 240, 1, false));
+        pieces.add(GDRecast4jSceneNavigationTest.box("Fridge", 235, 80, 0, 80, 80, 120, true));
+        final GDSceneBody actor = new GDSceneBody("Actor", true, 0);
+        actor.move(50, 120);
+        final GDSceneGridPath path = new GDSceneGridPath(pieces, actor, (x, y) -> 0.25, () -> true, () -> { });
+        path.provider(solver);
+        path.configure(5, 5, 500, 150, 180, true, false);
+        path.surface(45, 5, 30);
+        path.meshSettings(1, 5);
+        path.destination(275, 120, 0);
+        Assert.assertTrue(path.found);
+        for (int i = 0; i < 400 && !path.arrived(); i++) {
+            path.move(1.0 / 60);
+            Assert.assertEquals(0.25, actor.z, 0.001);
+        }
+        Assert.assertTrue(path.arrived());
+        Assert.assertTrue(Math.hypot(actor.x - 275, actor.y - 120) <= 100);
+        Assert.assertFalse(actor.x > 235 && actor.x < 315 && actor.y > 80 && actor.y < 160);
+    }
+
+    @Test
     public void regularGridRequestsDoNotBuildANavMesh() {
         final GDRecast4jSceneNavigation solver = GDRecast4jSceneNavigationTest.service();
         final ArrayList<GDSceneBody> pieces = new ArrayList<>();

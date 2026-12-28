@@ -18,6 +18,8 @@ Include `"Spine"` in the normalized project's `properties.gdGameLibraries` array
 
 Use the project's actual resource names. The sprite renderer supports one texture page per sprite. Match the sprite animation names to the clips in the skeleton.
 
+If the source instance and its tweens still use the skeleton pivot, set `"origin": "skeleton"` inside `gdSpine`, or use `-Dgd.spine.origin=skeleton` with the generator. This fits the original Music Jukebox disk coordinates. The default `sprite` keeps normalized top-left coordinates, as used by Calcopus. Playback applies the GD object speed scale and retains fractional milliseconds across updates.
+
 ## Use the animation API
 
 ```java
@@ -30,9 +32,25 @@ Call `advanceMillis` with elapsed time on each tick. The loader accepts strings 
 
 The single-argument selector loops. The two-argument form accepts a loop flag. A missing name leaves the old pose intact. Selecting the same clip and loop mode preserves playback time. Use `restart()` to replay it explicitly.
 
+## Layer and queue clips
+
+Track zero is the sprite's main animation. Higher track numbers overlay the lower tracks. This example gives a running character a wave on a second track and queues a transition to a resting arm pose.
+
+```java
+animation.setAnimation("run", true);
+animation.setMix("wave", "rest-arm", 0.25f);
+animation.setTrack(1, "wave", false, 0.75f, false);
+animation.addAnimation(1, "rest-arm", true, 0f);
+animation.advanceMillis(16);
+```
+
+The last two `setTrack` arguments are weight from zero to one and an additive bone-motion flag. `addAnimation` accepts a delay in seconds. A zero delay starts the next clip at the previous clip's duration minus its mix time. Use `clearTrack(1)` to reveal the base pose. The main getters refer to track zero. `getTime(index)` and `getAnimationName(index)` inspect other tracks. `isPlaying()` covers all tracks. These are Java playback APIs. The sprite's named animation action still selects track zero.
+
 ## Scope and tests
 
-The reader supports a subset of Spine 4.x JSON, including linked and weighted meshes, deformation, sequences, animated inheritance, draw-order folders, sliders, clipping, inverse kinematics and physics constraints. Path and transform constraints have [limitations](../../working_thirdparty/graphics/spine/JAVA-CORE.md). Binary skeletons, multi-track mixing and event replay across multiple skipped loops remain unsupported.
+The reader supports a subset of Spine 4.x JSON, including linked and weighted meshes, deformation, sequences, animated inheritance, draw-order folders, nested sliders, clipping, inverse kinematics and physics constraints. Skin changes activate the selected bones and constraints. See the [core notes](../../working_thirdparty/graphics/spine/JAVA-CORE.md) for limits on transitions, slider order, paths and transforms. Binary `.skel` exports remain unsupported.
+
+The adapter reports events crossed during playback, including repeated keys at the same time and events from complete loops between ticks. Read the event list before the next update. The first and last partial loops are always included. For long pauses, `wereEventsTruncated()` reports whether complete intermediate loops exceeded a budget of 65,536 event entries. Event audio paths, volume and stereo balance are metadata only. The adapter never opens or plays these files.
 
 Run the module tests with these optional Maven properties to exercise local exports. The tests read the files in place.
 

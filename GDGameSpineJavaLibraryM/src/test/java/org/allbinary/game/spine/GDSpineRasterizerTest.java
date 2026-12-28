@@ -10,6 +10,15 @@ import javax.imageio.ImageIO;
 import junit.framework.TestCase;
 
 public final class GDSpineRasterizerTest extends TestCase {
+    public void testSkeletonOrigin() {
+        final GDSpineRasterizer centred = new GDSpineRasterizer(100, 100, -20, -20, 40, 40);
+        TestCase.assertEquals(0.5f, centred.horizontalAnchor(), 0.0001f);
+        TestCase.assertEquals(0.5f, centred.verticalAnchor(), 0.0001f);
+        final GDSpineRasterizer offset = new GDSpineRasterizer(200, 100, -10, -10, 40, 40);
+        TestCase.assertEquals(0.375f, offset.horizontalAnchor(), 0.0001f);
+        TestCase.assertEquals(0.75f, offset.verticalAnchor(), 0.0001f);
+    }
+
     public void testSharedEdgeAndTextureCoordinates() {
         final GDSpineRasterizer surface=new GDSpineRasterizer(2,2,0,0,2,2);
         final int[] colors={0x80ff0000,0xff00ff00,0xff0000ff,0x80ffffff};

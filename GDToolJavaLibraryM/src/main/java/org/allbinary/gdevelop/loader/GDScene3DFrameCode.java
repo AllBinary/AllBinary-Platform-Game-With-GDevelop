@@ -126,6 +126,7 @@ final class GDScene3DFrameCode {
                 case "CameraCenterX": return argument.isEmpty() || argument.startsWith("\"\"") ? "this.cameraX" : "(this.width/2.0)";
                 case "CameraCenterY": return argument.isEmpty() || argument.startsWith("\"\"") ? "this.cameraY" : "(this.height/2.0)";
                 case "Scene3D::CameraZ": return "this.cameraZ";
+                case "Scene3D::CameraFov": return "this.fov";
                 case "Scene3D::CameraRotationX": return "this.viewPitch()";
                 case "Scene3D::CameraRotationY": return "this.cameraRoll";
                 default: throw new IllegalArgumentException(name);
@@ -346,6 +347,15 @@ final class GDScene3DFrameCode {
         } while (parser.take('+'));
         if (parser.index!=value.length()) { throw new IllegalArgumentException(value); }
         return result.toString();
+    }
+
+    static String numericAssignment(final String target, final JSONArray params, final int index) {
+        final String operator=params.getString(index);
+        switch (operator) {
+            case "=": case "+": case "-": case "*": case "/":
+                return target+("=".equals(operator) ? "=" : operator+"=")+"("+expression(params.getString(index+1))+")";
+            default: throw new IllegalArgumentException("Unsupported numeric assignment "+operator);
+        }
     }
 
     private static String comparison(final String operator) {
@@ -953,6 +963,14 @@ final class GDScene3DFrameCode {
                     final String control=name.substring(name.lastIndexOf("::Simulate")+10,name.length()-3);
                     statement=owner+".simulated.add("+literal(control)+")";
                     break;
+                case "Physics3D::PhysicsCharacter3D::SetForwardSpeedMax":
+                    statement=numericAssignment("this.controller("+owner+").forwardMax",p,2); break;
+                case "Physics3D::PhysicsCharacter3D::FallingSpeedMax":
+                    statement=numericAssignment("this.controller("+owner+").fallLimit",p,2); break;
+                case "Physics3D::PhysicsCharacter3D::SetJumpSpeed":
+                    statement=numericAssignment("this.controller("+owner+").jumpSpeed",p,2); break;
+                case "Physics3D::PhysicsCharacter3D::SetCanJump":
+                    statement="this.controller("+owner+").allowJump()"; break;
                 case "Physics3D::Physics3DBehavior::SetBodyType":
                     if (!"\"Dynamic\"".equals(p.getString(2))) { throw new IllegalArgumentException(op.toString()); }
                     statement=owner+".pushable=true; "+owner+".collider=true"; break;
@@ -1003,6 +1021,8 @@ final class GDScene3DFrameCode {
                 case "CameraShake3D::ShakeCamera":
                     statement="this.shakeAmplitude=1; this.shakeFrequency=60; this.shakeUntil=this.timeFromStart()+"+expression(p.getString(1));
                     break;
+                case "CameraShake3D::StopShaking":
+                    statement="this.shakeUntil=this.timeFromStart()"; break;
                 case "SetCenter":
                     statement="this.setCenter("+literal(p.getString(0))+","+expression(p.getString(2))+","+expression(p.getString(4))+")";
                     break;
@@ -1077,9 +1097,10 @@ final class GDScene3DFrameCode {
                     statement=owner+".angle=(("+expression(p.getString(1))+")%360+360)%360"; break;
                 case "SetCameraCenterX": statement="this.cameraX="+expression(p.getString(2)); break;
                 case "SetCameraCenterY": statement="this.cameraY="+expression(p.getString(2)); break;
-                case "Scene3D::SetCameraZ": statement="this.cameraZ="+expression(p.getString(2)); break;
+                case "Scene3D::SetCameraZ": statement=numericAssignment("this.cameraZ",p,1); break;
+                case "Scene3D::SetCameraFov": statement=numericAssignment("this.fov",p,1); break;
                 case "Scene3D::SetCameraRotationX": statement="this.pitch=Math.toRadians(90-("+expression(p.getString(2))+"))"; break;
-                case "Scene3D::SetCameraRotationY": statement="this.cameraRoll="+expression(p.getString(2)); break;
+                case "Scene3D::SetCameraRotationY": statement=numericAssignment("this.cameraRoll",p,1); break;
                 case "SetCameraAngle": statement="this.yaw=Math.toRadians(("+expression(p.getString(2))+")-90)"; break;
                 case "SetLayerEffectParameter":
                     if (!"\"density\"".equals(p.getString(3))) { throw new IllegalArgumentException(op.toString()); }
@@ -1272,6 +1293,9 @@ final class GDScene3DFrameCode {
                     statement=active.equals(p.getString(0)) ? owner+"."+force
                             : "for (final "+GDScene3DFrameCode.ACTOR_TYPE+" moving : this.matching("+literal(p.getString(0))+")) { moving."+force+"; }";
                     break;
+                case "Scene3D::Base3DBehavior::TurnAroundX":
+                    statement="for (final "+GDScene3DFrameCode.ACTOR_TYPE+" rotating : this.events.selected("+literal(p.getString(0))+")) { rotating.rotationX += ("
+                            +expression(p.getString(2))+") * seconds; }"; break;
                 case "Rotate":
                     statement="for (final "+GDScene3DFrameCode.ACTOR_TYPE+" rotating : this.events.selected("+literal(p.getString(0))+")) { rotating.angle += ("
                             +expression(p.getString(1))+") * seconds; }"; break;

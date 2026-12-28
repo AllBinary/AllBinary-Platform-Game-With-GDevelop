@@ -81,7 +81,7 @@ public final class GDRecast4jSceneNavigation extends GDSceneGridPath.Navigation 
             }
         }
 
-        void box(final GDSceneBody box) {
+        void box(final GDSceneBody box, final double agentHeight) {
             final int base = this.coordinates / 3;
             final double rx = Math.toRadians(box.rotationX);
             final double ry = Math.toRadians(box.rotationY);
@@ -105,6 +105,20 @@ public final class GDRecast4jSceneNavigation extends GDSceneGridPath.Navigation 
                 // Recast rasterizes down-facing triangles as non-walkable solid spans.
                 this.face(base + 4, base + 7, base + 5);
                 this.face(base + 4, base + 6, base + 7);
+                // A tall closed box can leave an isolated floor polygon inside it when its
+                // bottom face coincides with the ground. Block headroom just above the base
+                // so Detour projects furniture targets onto reachable floor outside the box.
+                if (box.depth >= agentHeight && agentHeight > 0) {
+                    final double fraction = 0.5 * agentHeight / box.depth;
+                    for (int corner = 0; corner < 4; corner++) {
+                        final int index = (base + corner) * 3;
+                        this.vertex(this.vertices[index] + fraction * (this.vertices[index + 12] - this.vertices[index]),
+                                this.vertices[index + 1] + fraction * (this.vertices[index + 13] - this.vertices[index + 1]),
+                                this.vertices[index + 2] + fraction * (this.vertices[index + 14] - this.vertices[index + 2]));
+                    }
+                    this.face(base + 8, base + 10, base + 11);
+                    this.face(base + 8, base + 11, base + 9);
+                }
             } else {
                 this.face(base + 4, base + 5, base + 7);
                 this.face(base + 4, base + 7, base + 6);
@@ -121,7 +135,7 @@ public final class GDRecast4jSceneNavigation extends GDSceneGridPath.Navigation 
         geometry.count = 0;
         for (final GDSceneTerrainData terrain : this.terrains) { geometry.terrain(terrain); }
         for (final GDSceneBody body : pieces) {
-            if (body != actor && body.navSurface && body.width > 0 && body.height > 0) { geometry.box(body); }
+            if (body != actor && body.navSurface && body.width > 0 && body.height > 0) { geometry.box(body, height); }
         }
         if (geometry.count == 0) { return new float[0]; }
         final float[] config = {(float) step, (float) cellHeight, (float) height,

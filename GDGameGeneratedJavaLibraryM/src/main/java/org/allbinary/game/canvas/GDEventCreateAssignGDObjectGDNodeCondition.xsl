@@ -410,7 +410,8 @@ Created By: Travis Berthelot
                                 $typeValue = 'SystemInfo::HasTouchScreen' or $typeValue = 'SystemInfo::IsPreview' or
                                 ($typeValue='AbilityBar::AbilityBar::WasTriggered' and ancestor::layouts/objects[abilityAtlas]/name=parameters[1]) or ($typeValue='ScoreCounter::ScoreCounter::Score' and ancestor::layouts/objects[scoreAtlas]/name=parameters[1]) or $typeValue = 'Tween::HasFinished' or $typeValue = 'Tween::IsPlaying' or $typeValue = 'Egal' or
                                 $typeValue = 'ObjectVariableAsBoolean' or $typeValue = 'MouseX' or $typeValue = 'MouseY' or
-                                $typeValue = 'FlippableCapability::FlippableBehavior::FlippedX' or $typeValue = 'AnimatableCapability::AnimatableBehavior::Name' or
+                    $typeValue = 'SpineObject::SpineObject::Animation' or
+                    $typeValue = 'FlippableCapability::FlippableBehavior::FlippedX' or $typeValue = 'AnimatableCapability::AnimatableBehavior::Name' or
                                 $typeValue = 'ButtonStates::ButtonFSM::IsPressed' or $typeValue = 'CollisionPoint' or
                                 $typeValue = 'AnimationName' or starts-with($typeValue,'RectangleMovement::RectangleMovement::Is') or $typeValue='CurvedMovement::SpeedPathMovement::Speed' or $typeValue = 'TextObject::String' or $typeValue = 'CompareTimer' or $typeValue='RepeatEveryXSeconds::Repeat' or
                                 $typeValue = 'TextInput::TextInputObject::Focused' or

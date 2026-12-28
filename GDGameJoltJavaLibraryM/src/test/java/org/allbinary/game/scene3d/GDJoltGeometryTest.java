@@ -30,6 +30,11 @@ public final class GDJoltGeometryTest {
         Assert.assertEquals(57.5,terrain.surface(samples,0,2,0.75,0.75),0.0001);
         Assert.assertEquals(3,terrain.projections);
         Assert.assertEquals(100,terrain.surface(samples,0,2,1,1),0.0001);
+        Assert.assertEquals(0,terrain.surface(samples,0,2,0,0),0.0001);
+        Assert.assertEquals(10,terrain.surface(samples,0,2,1,0),0.0001);
+        Assert.assertEquals(5,terrain.surface(samples,0,2,0.5,0),0.0001);
+        Assert.assertEquals(55,terrain.surface(samples,0,2,1,0.5),0.0001);
+        Assert.assertEquals(8,terrain.projections);
     }
 
     @Test
@@ -63,6 +68,21 @@ public final class GDJoltGeometryTest {
         return p;
     }
 
+    @Test
+    public void controllerChecksFloorAndCeilingAtTheCrossing() {
+        this.motion.characterMotion = true;
+        final Piece player = this.body("Player",25,25,-40,20,20,50);
+        player.characterBody = true;
+        final Piece slab = this.body("Slab",0,0,0,100,100,5);
+        this.tick();
+        Assert.assertTrue(player.controllerShape.supports(player,slab,5,false));
+        Assert.assertTrue(player.controllerShape.supports(player,slab,0,true));
+        Assert.assertEquals(-40,player.z,0);
+        slab.shapeOffsetX = 200;
+        Assert.assertFalse(player.controllerShape.supports(player,slab,5,false));
+        Assert.assertFalse(player.controllerShape.supports(player,slab,0,true));
+    }
+
     private Piece ball(final double x, final double y, final double z) {
         final Piece p = this.body("Ball", x,y,z,10,10,10);
         p.pushable = true;
@@ -70,6 +90,45 @@ public final class GDJoltGeometryTest {
         p.sphere = true;
         this.motion.active = true;
         return p;
+    }
+
+    @Test
+    public void controllerHitsOnlyTheStem() {
+        this.motion.characterMotion = true;
+        final Piece player = this.body("Player", 0, 0, 0, 20, 20, 60);
+        player.characterBody = true;
+        player.centerAtOrigin = true;
+        final Piece tree = this.body("Tree", 24, 0, 0, 100, 100, 120);
+        tree.centerAtOrigin = true;
+        tree.trunk = 10;
+        this.tick();
+        Assert.assertTrue(tree.controllerShape instanceof GDJoltShape);
+        Assert.assertFalse(player.controllerShape.intersects(player,tree,true));
+        tree.trunk = 40;
+        this.tick();
+        Assert.assertTrue(player.controllerShape.intersects(player,tree,false));
+    }
+
+    @Test
+    public void controllerQueriesStaticMeshFaces() {
+        this.motion.characterMotion = true;
+        final Piece surface = this.body("Ramp",0,0,0,100,100,1);
+        surface.centerAtOrigin = true;
+        surface.meshCollider = true;
+        // With the origin at the capsule centre, z=10.5 puts its lower tip 2 pixels through the face.
+        final Piece player = this.body("Player",20,20,10.5,10,10,25);
+        player.characterBody = true;
+        player.centerAtOrigin = true;
+        this.triangles.add(new double[]{0,0,0, 0,100,0, 100,0,0});
+        this.tick();
+        Assert.assertTrue(surface.controllerShape instanceof GDJoltShape);
+        Assert.assertTrue(player.controllerShape.intersects(player,surface,false));
+        player.z = -2;
+        Assert.assertFalse(player.controllerShape.intersects(player,surface,true));
+        player.z = 10.5;
+        player.x = 80;
+        player.y = 80;
+        Assert.assertFalse(player.controllerShape.intersects(player,surface,true));
     }
 
     private void tick() {

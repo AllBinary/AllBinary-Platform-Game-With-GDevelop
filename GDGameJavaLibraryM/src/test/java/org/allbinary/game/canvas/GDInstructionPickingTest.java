@@ -44,6 +44,23 @@ public final class GDInstructionPickingTest extends TestCase {
 
     private int displayedAngle;
 
+    public void testSpineMixingDurationLeavesTheClipAlone() throws Exception {
+        final GDGameLayer selected = this.layer(0);
+        final GDGameLayer other = this.layer(20);
+        final GDGameLayer[] picked = {selected};
+        final String setter = "SpineObject::SpineObject::SetAnimation";
+        final String condition = "SpineObject::SpineObject::Animation";
+        TestCase.assertTrue(this.node(setter,false,"Target","=","0.2").withObjectSlot(0).executePicked(picked));
+        TestCase.assertEquals(0.2f,selected.gdObject.animationMixingDuration,0.00001f);
+        TestCase.assertEquals(0f,other.gdObject.animationMixingDuration,0.00001f);
+        TestCase.assertTrue(this.node(condition,false,"Target",">","0.1").withObjectSlot(0).executePicked(picked));
+        TestCase.assertTrue(this.node(setter,false,"Target","+","0.3").withObjectSlot(0).executePicked(picked));
+        TestCase.assertEquals(0.5f,selected.gdObject.animationMixingDuration,0.00001f);
+        TestCase.assertTrue(this.node(setter,false,"Target","-","1").withObjectSlot(0).executePicked(picked));
+        TestCase.assertEquals(0f,selected.gdObject.animationMixingDuration,0.00001f);
+        TestCase.assertEquals(0,selected.gdObject.animation);
+    }
+
     private GDGameLayer layer(final int x, final IndexedAnimation animation) throws Exception {
         final GDObject object = new GDObject(10, 10, "Target", "Sprite") {
             @Override

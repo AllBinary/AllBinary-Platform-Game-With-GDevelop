@@ -35,6 +35,7 @@ final class GDSceneSphereMotion<Piece extends GDSceneBody> {
 
     /** The shared scene stays usable without a dependency on an optional solver. */
     static class Solver<Actor extends GDSceneBody> {
+        String statistics(final ArrayList<Actor> actors) { return ""; }
         void update(final ArrayList<Actor> actors, final GDSceneSphereMotion<Actor> scene,
                 final double seconds, final boolean projectiles) {
             scene.update(seconds);
@@ -42,6 +43,7 @@ final class GDSceneSphereMotion<Piece extends GDSceneBody> {
     }
 
     boolean customSolver;
+    String statistics() { return this.solver.statistics(this.pieces); }
     void useSolver(final Solver<Piece> solver) {
         this.solver = solver;
         this.customSolver = true;
@@ -68,6 +70,21 @@ final class GDSceneSphereMotion<Piece extends GDSceneBody> {
                 this.selection.put(name,forward?p:q);
                 this.selection.put(other,forward?q:p);
                 return true;
+            }
+        }
+        for (final Piece actor : this.pieces) {
+            if (!actor.characterBody || !actor.physicsActive || actor.characterContacts.isEmpty()) { continue; }
+            final boolean first=actor.matches(name);
+            final boolean second=actor.matches(other);
+            if (!first && !second) { continue; }
+            for (final Piece obstacle : this.pieces) {
+                if (!obstacle.physicsActive || !actor.characterContacts.contains(obstacle)) { continue; }
+                final boolean forward=first && obstacle.matches(other);
+                if (forward || second && obstacle.matches(name)) {
+                    this.selection.put(name,forward ? actor : obstacle);
+                    this.selection.put(other,forward ? obstacle : actor);
+                    return true;
+                }
             }
         }
         return false;

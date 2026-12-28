@@ -2433,6 +2433,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 || this.type.equals("CurvedMovement::SpeedPathMovement::AccelarateAt")
                 || this.type.equals("AddForceVers") || this.type.equals("AddForceTowardObject") || this.type.equals("PutAroundPosition") || this.type.equals("PutAroundObject") || this.type.equals("AddForceAL") || this.type.equals("AddForceXY") || this.type.equals("ChangeScale") || this.type.equals("ChangePlan") || this.type.equals("SetZOrder")
                 || this.type.equals("AnimatableCapability::AnimatableBehavior::SetSpeedScale")
+                || this.type.equals("SpineObject::SpineObject::SetAnimation")
                 || this.type.equals("ChangeAnimationSpeedScale") || this.type.equals("PlatformBehavior::MaxSpeed") || this.type.equals("FlipX")
                 || this.type.equals("AnimatableCapability::AnimatableBehavior::SetName")
                 || this.type.startsWith("Bounce::Bounce::BounceOff")
@@ -2702,6 +2703,8 @@ public final class GDInstruction extends GDInstructionOperands {
                 return this.state.platforms.contains(layer,
                         (int)Math.round(this.n(1) + this.originX * Math.abs(object.scaleX)),
                         (int)Math.round(this.n(2) + this.originY * Math.abs(object.scaleY)));
+            case "SpineObject::SpineObject::Animation":
+                return GDInstructionOperands.compare(object.animationMixingDuration, this.p(1), (float) this.n(2));
             case "AnimatableCapability::AnimatableBehavior::Name":
                 return GDInstructionOperands.compare(object.getAnimationFromIndex(object.animation).compareTo(this.s(3)), this.p(2), 0);
             case "AnimationName": return this.s(1).equals(object.getAnimationFromIndex(object.animation));
@@ -3161,6 +3164,13 @@ public final class GDInstruction extends GDInstructionOperands {
                 break;
             case "PlatformBehavior::MaxSpeed":
                 this.state.platforms.setMaximumSpeed(layer, this.speedValue(this.state.platforms.maximumSpeed(layer), 2));
+                break;
+            case "SpineObject::SpineObject::SetAnimation":
+                // GDevelop's numeric Spine Animation action sets the transition length in seconds.
+                final float duration = (float) this.adjusted(layer.gdObject.animationMixingDuration, 1);
+                if (Float.isFinite(duration)) {
+                    layer.gdObject.animationMixingDuration = Math.max(0f, duration);
+                }
                 break;
             case "ChangeAnimationSpeedScale":
             case "AnimatableCapability::AnimatableBehavior::SetSpeedScale":

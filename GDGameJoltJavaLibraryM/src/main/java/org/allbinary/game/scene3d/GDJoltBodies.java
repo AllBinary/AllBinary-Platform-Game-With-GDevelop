@@ -23,22 +23,28 @@ public final class GDJoltBodies<Piece extends GDSceneBody> extends GDSceneSphere
     /** Project on the live height cell, including newly sculpted terrain and moving procedural tiles. */
     static final class Terrain extends GDSceneBody.ControllerShape {
         private final FVec3 result = FVec3.of();
-        private final float[] patch = new float[4];
-        private HeightFieldShape field = HeightFieldShape.of(this.patch,FVec3.of(),FVec3.of(1),2);
+        private final float[] patch = new float[9];
+        private HeightFieldShape field = HeightFieldShape.of(this.patch,FVec3.of(),FVec3.of(1),3);
         int projections;
 
         @Override
         double surface(final float[] samples, final int at, final int stride, final double x, final double y) {
             // The flipped row order maps GD's top-right to bottom-left diagonal to Jolt's 00 to 11 diagonal.
             if (this.patch[0] != samples[at+stride] || this.patch[1] != samples[at+stride+1]
-                    || this.patch[2] != samples[at] || this.patch[3] != samples[at+1]) {
+                    || this.patch[3] != samples[at] || this.patch[4] != samples[at+1]) {
                 this.patch[0] = samples[at+stride];
                 this.patch[1] = samples[at+stride+1];
-                this.patch[2] = samples[at];
-                this.patch[3] = samples[at+1];
-                this.field = HeightFieldShape.of(this.patch,FVec3.of(),FVec3.of(1),2);
+                this.patch[3] = samples[at];
+                this.patch[4] = samples[at+1];
+                // Repeat the far row and column. Jolt's half-open grid now includes both edges
+                // of the authored cell, including a stationary controller on an exact grid line.
+                this.patch[2] = this.patch[1];
+                this.patch[5] = this.patch[4];
+                this.patch[6] = this.patch[3];
+                this.patch[7] = this.patch[4];
+                this.patch[8] = this.patch[4];
+                this.field = HeightFieldShape.of(this.patch,FVec3.of(),FVec3.of(1),3);
             }
-            // Jolt excludes the far edge. Exact boundaries use the original closed grid interpolation.
             if (!this.field.projectOntoSurface(FVec3.of((float) x,0,(float) (1-y)),this.result)) {
                 return super.surface(samples,at,stride,x,y);
             }
@@ -75,6 +81,22 @@ public final class GDJoltBodies<Piece extends GDSceneBody> extends GDSceneSphere
     private GDJoltPhysics physics=new GDJoltPhysics(1,100);
 
     public int getBodyCount() { return this.entries.size(); }
+
+    /** Cumulative counts on shapes that still belong to this scene. */
+    @Override
+    String statistics(final ArrayList<Piece> actors) {
+        int queries = 0;
+        int hits = 0;
+        for (final Piece actor : actors) {
+            if (actor.controllerShape instanceof GDJoltShape) {
+                final GDJoltShape shape = (GDJoltShape) actor.controllerShape;
+                queries += shape.controllerQueries;
+                hits += shape.controllerHits;
+            }
+        }
+        return "Jolt bodies=" + this.getBodyCount() + " queries=" + queries
+                + " hits=" + hits + " heightSamples=" + this.terrain.projections;
+    }
 
     @Override public ValidateResult onContactValidate(final Body a, final Body b, final ShapeContact hit) {
         final Piece first=this.owners.get(a.getId());
@@ -144,11 +166,20 @@ public final class GDJoltBodies<Piece extends GDSceneBody> extends GDSceneSphere
             spheres.terrain = this.terrain;
             // Controller solvers own acceleration, gravity and terrain. Share only the contact test.
             for (final Piece p : pieces) {
-                if ((!p.characterBody && !p.collider && p.carControllers.isEmpty()) || p.trunk > 0
-                        || p.meshCollider || p.density <= 0 || p.worldScale <= 0 || p.width <= 0 || p.height <= 0 || p.depth <= 0) {
+                if ((!p.characterBody && !p.collider && p.carControllers.isEmpty())
+                        || p.density <= 0 || p.worldScale <= 0 || p.width <= 0 || p.height <= 0 || p.depth <= 0) {
                     p.controllerShape = GDSceneBody.DEFAULT_SHAPE;
                 } else if (!(p.controllerShape instanceof GDJoltShape) || !((GDJoltShape) p.controllerShape).matches(p)) {
-                    p.controllerShape = new GDJoltShape(p,spheres);
+                    if (p.meshCollider && p.trunk <= 0) {
+                        if (!p.model || p.pushable || p.kinematic) {
+                            p.controllerShape = GDSceneBody.DEFAULT_SHAPE;
+                            continue;
+                        }
+                        final ArrayList<double[]> faces = spheres.triangles(p);
+                        p.controllerShape = faces.isEmpty() ? GDSceneBody.DEFAULT_SHAPE : new GDJoltShape(p,faces);
+                    } else {
+                        p.controllerShape = new GDJoltShape(p,spheres);
+                    }
                 }
             }
         }

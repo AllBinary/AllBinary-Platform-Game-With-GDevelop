@@ -1193,7 +1193,8 @@ public class GDGameLayer
                         final int rgb=this.gdObject.basicColor==BasicColorFactory.getInstance().NULL_COLOR
                                 ? 0xffffff : this.gdObject.basicColor.intValue() & 0xffffff;
                         final int opacity=Math.max(0,Math.min(255,(int)this.gdObject.opacity));
-                        this.worldImage[0].draw(graphics,x,y,this.gdObject.Angle(),this.gdObject.width,this.gdObject.height,
+                        this.worldImage[0].draw(graphics,x-this.skeleton.offsetX(this.gdObject.width),
+                                y-this.skeleton.offsetY(this.gdObject.height),this.gdObject.Angle(),this.gdObject.width,this.gdObject.height,
                                 opacity<<24 | rgb);
                     }
                 } else if (this.bitmapText == GDBitmapText.EMPTY) {

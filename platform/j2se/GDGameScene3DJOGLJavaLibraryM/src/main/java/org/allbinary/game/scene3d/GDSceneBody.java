@@ -21,10 +21,21 @@ public class GDSceneBody {
         boolean intersects(final GDSceneBody actor, final GDSceneBody obstacle, final boolean approximate) {
             return approximate;
         }
+
+        boolean supports(final GDSceneBody actor, final GDSceneBody obstacle,
+                final double surface, final boolean ceiling) {
+            // Called only after the controller has established a vertical crossing.
+            return true;
+        }
     }
     static final ControllerShape DEFAULT_SHAPE = new ControllerShape();
     ControllerShape controllerShape = GDSceneBody.DEFAULT_SHAPE;
     boolean characterBody;
+    final ArrayList<GDSceneBody> characterContacts = new ArrayList<>();
+
+    void characterContact(final GDSceneBody other) {
+        if (!this.characterContacts.contains(other)) { this.characterContacts.add(other); }
+    }
     public final ArrayList<GDSceneTurret> turrets=new ArrayList<>();
     final ArrayList<GDSceneCar3D> carControllers=new ArrayList<>();
     public boolean enabled=true;

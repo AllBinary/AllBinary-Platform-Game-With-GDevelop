@@ -23,6 +23,7 @@ public final class SpineExportTest extends TestCase {
         if (!System.getProperty("gd.spine.examples", "").isEmpty()) {
             suite.addTest(new SpineExportTest("testMusicJukebox"));
             suite.addTest(new SpineExportTest("testCalcopus"));
+            suite.addTest(new SpineExportTest("testCalcopusLayers"));
         }
         if (!System.getProperty("gd.spine.upstream", "").isEmpty()) {
             suite.addTest(new SpineExportTest("testSpineboy"));
@@ -146,6 +147,30 @@ public final class SpineExportTest extends TestCase {
         animation.advanceMillis(1500);
         assertFalse(animation.isPlaying());
         SpineExportTest.inspect(animation, "PSX Disk.png");
+    }
+
+    public void testCalcopusLayers() throws Exception {
+        final GDSpineAnimation animation = SpineExportTest.read("calcopus-spine-demo/assets/Octopus");
+        animation.setAnimation("idle");
+        final SpineDrawPart body = SpineExportTest.part(animation, "body");
+        final float[] initial = body.getVertices().clone();
+        animation.setTrack(1, "facepalm1", false, 1f, false);
+        animation.advanceMillis(200);
+        assertEquals("mouth_sad", SpineExportTest.part(animation, "mouth_sad").getName());
+        animation.getState().getData().setDefaultMix(0.25f);
+        for (int i = 0; i < animation.getSkeleton().getData().getAnimations().size(); i++) {
+            final Animation clip = (Animation) animation.getSkeleton().getData().getAnimations().get(i);
+            animation.setTrack(1, clip.getName(), false, 0.75f, false);
+            for (int tick = 0; tick < 16; tick++) {
+                animation.advanceMillis(16);
+                SpineExportTest.inspect(animation, "Octopus.png");
+            }
+            assertEquals("idle", animation.getAnimationName());
+            assertEquals(clip.getName(), animation.getAnimationName(1));
+        }
+        animation.clearTrack(1);
+        assertFalse(Arrays.equals(initial, body.getVertices()));
+        assertTrue(animation.isPlaying());
     }
 
     public void testCalcopus() throws Exception {

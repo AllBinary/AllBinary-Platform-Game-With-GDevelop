@@ -2043,7 +2043,7 @@
                                     <fileset dir="${gd.resources}/res/drawable" />
                                     <fileset dir="${gd.resources}/shaders" />
                                     <fileset dir="${gd.root}/platform/html/GDGameThreedPlayN2M/scene3d/resources/gdscene3d"
-                                             includes="*_dat,*_texture_*.png" erroronmissingdir="false"/>
+                                             includes="*_dat,*_texture_*.png,terrain-*-edits.txt,foliage-*.txt" erroronmissingdir="false"/>
                                 </copy>
                                 <!-- A game can bring its finished forest. Then the page does not need the files that the forest is made of. -->
                                 <copy todir="${res}" failonerror="false">
@@ -2053,7 +2053,7 @@
                                 <condition property="world.excludes" value="${world.unused},oak_*_obj,sapling_*_obj,home_tree_*_obj,nest_obj,fern_obj,grass_obj,sorrel_obj,mushroom_*_obj,forest_layout_txt,ground_height_txt,tree_axis_txt" else="${world.unused}">
                                     <available file="${res}/forest_world_dat" />
                                 </condition>
-                                <fileset id="world.files" dir="${res}" includes="*_dat,*_obj,*_txt,*_glsl,*.jpg,*.png,*.glb" excludes="${world.excludes}" />
+                                <fileset id="world.files" dir="${res}" includes="*_dat,*_obj,*_txt,*_glsl,*.jpg,*.png,*.jpeg,*.fnt,*.glb,terrain-*-edits.txt,foliage-*.txt" excludes="${world.excludes}" />
                                 <pathconvert refid="world.files" property="world.list" pathsep="${line.separator}">
                                     <flattenmapper />
                                 </pathconvert>

@@ -4,27 +4,24 @@ import com.esotericsoftware.spine.Animation;
 import com.esotericsoftware.spine.Skeleton;
 import com.esotericsoftware.spine.Slot;
 import com.esotericsoftware.spine.SpineDrawPart;
-import com.esotericsoftware.spine.SpinePhysicsConstraint;
+import com.esotericsoftware.spine.AnimationState;
+import com.esotericsoftware.spine.AnimationState.TrackEntry;
+import com.esotericsoftware.spine.AnimationStateData;
 import com.esotericsoftware.spine.SpineSkeletonReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import org.allbinary.util.BasicArrayList;
-import org.allbinary.util.BasicArrayListD;
 
-/** Maps one GD named animation to an AllBinary Spine skeleton and its live draw order. */
+/** Uses track zero for the GD sprite and higher tracks for overlays. */
 public final class GDSpineAnimation {
     private final Skeleton skeleton;
+    private final AnimationState state;
     private final ArrayList<SpineDrawPart> draw = new ArrayList<SpineDrawPart>();
-    private final BasicArrayList events = new BasicArrayListD();
-    private Animation animation = new Animation("", new BasicArrayListD(), 0f);
-    private boolean playing;
-    private boolean loop;
-    private float time;
-
     public GDSpineAnimation(final Skeleton skeleton) {
         if (skeleton == null) { throw new IllegalArgumentException("Missing skeleton"); }
         this.skeleton = skeleton;
+        this.state = new AnimationState(new AnimationStateData(skeleton.getData()));
         this.refreshPose();
     }
 
@@ -34,6 +31,14 @@ public final class GDSpineAnimation {
 
     public static GDSpineAnimation readJson(final String json) {
         return GDSpineAnimation.readJson(json, "");
+    }
+
+    public static GDSpineAnimation readBinary(final byte[] skeleton, final String atlas) {
+        return new GDSpineAnimation(SpineSkeletonReader.readBinary(skeleton, atlas));
+    }
+
+    public static GDSpineAnimation readBinary(final InputStream skeleton, final InputStream atlas) throws IOException {
+        return new GDSpineAnimation(SpineSkeletonReader.readBinary(skeleton, atlas));
     }
 
     public static GDSpineAnimation readJson(final InputStream json, final InputStream atlas) throws IOException {
@@ -46,7 +51,10 @@ public final class GDSpineAnimation {
     public float getBoundsY() { return SpineSkeletonReader.boundsY(this.skeleton.getData()); }
     public float getBoundsWidth() { return this.skeleton.getData().getWidth(); }
     public float getBoundsHeight() { return this.skeleton.getData().getHeight(); }
-    public float getDuration() { return this.animation.getDuration(); }
+    public float getDuration() {
+        final TrackEntry base = this.state.getCurrent(0);
+        return base == null ? 0f : base.getEndTime();
+    }
 
     /** Rebuild the draw order after a caller manually changes a bone, slot or skin. */
     public void refreshPose() {
@@ -55,7 +63,7 @@ public final class GDSpineAnimation {
         final BasicArrayList slots = this.skeleton.getDrawOrder();
         for (int i = 0; i < slots.size(); i++) {
             final Slot slot = (Slot) slots.get(i);
-            if (slot.getAttachment() instanceof SpineDrawPart) {
+            if (slot.getBone().isActive() && slot.getAttachment() instanceof SpineDrawPart) {
                 final SpineDrawPart part = (SpineDrawPart) slot.getAttachment();
                 part.pose(this.skeleton, slot);
                 if ((part.getTint() >>> 24) != 0) { this.draw.add(part); }
@@ -64,111 +72,114 @@ public final class GDSpineAnimation {
     }
 
     public Skeleton getSkeleton() { return this.skeleton; }
-    public String getAnimationName() { return this.animation.getName(); }
-    public float getTime() { return this.time; }
-    public boolean isPlaying() { return this.playing; }
-    public boolean isLooping() { return this.loop; }
+    public AnimationState getState() { return this.state; }
+    public String getAnimationName() { return this.getAnimationName(0); }
+    public String getAnimationName(final int track) {
+        final TrackEntry item = this.state.getCurrent(track);
+        return item == null ? "" : item.getAnimation().getName();
+    }
+    public float getTime() { return this.getTime(0); }
+    public float getTime(final int track) {
+        final TrackEntry item = this.state.getCurrent(track);
+        return item == null ? 0f : item.getAnimationTime();
+    }
+    public boolean isPlaying() { return this.state.isPlaying(); }
+    public boolean isLooping() {
+        final TrackEntry item = this.state.getCurrent(0);
+        return item != null && item.getLoop();
+    }
 
-    /** Events from the most recent pose update. The list is reused. */
-    public BasicArrayList getEvents() { return this.events; }
+    /** Events from the most recent pose update in ascending track order. The list is reused. */
+    public BasicArrayList getEvents() { return this.state.getEvents(); }
+    public boolean wereEventsTruncated() { return this.state.wereEventsTruncated(); }
 
     public boolean setSkin(final String name) {
         if (name == null || name.isEmpty() || this.skeleton.getData().findSkin(name) == null) { return false; }
         this.skeleton.setSkin(name);
-        this.skeleton.setSlotsToSetupPose();
-        SpineSkeletonReader.resetAttachments(this.skeleton.getData());
-        this.pose(-1f);
-        this.events.clear();
+        this.pose();
+        this.getEvents().clear();
         return true;
     }
 
-    /** Repeated SetName actions leave the current timeline running. */
-    public boolean setAnimation(final String name) {
-        return this.setAnimation(name, true);
-    }
+    public boolean setAnimation(final String name) { return this.setAnimation(name, true); }
 
     public boolean setAnimation(final String name, final boolean loop) {
+        return this.setAnimation(0, name, loop);
+    }
+
+    public boolean setAnimation(final int track, final String name, final boolean loop) {
+        return this.setTrack(track, name, loop, 1f, false);
+    }
+
+    /** Repeated GD actions preserve playback time. Each track has an independent clock. */
+    public boolean setTrack(final int track, final String name, final boolean loop, final float weight, final boolean additive) {
         if (name == null || name.isEmpty()) { return false; }
+        if (!(weight >= 0f && weight <= 1f)) { throw new IllegalArgumentException("Weight outside 0..1"); }
         final Animation next = this.skeleton.getData().findAnimation(name);
-        if (next == null || (this.animation == next && this.loop == loop)) { return false; }
-        this.animation = next;
-        this.loop = loop;
-        this.restart();
+        if (next == null) { return false; }
+        final TrackEntry current = this.state.getCurrent(track);
+        final TrackEntry entry;
+        if (current != null && current.getAnimation() == next && current.getLoop() == loop) {
+            if (current.getAlpha() == weight && current.isAdditive() == additive) { return false; }
+            entry = current;
+        } else {
+            entry = this.state.setAnimation(track, next, loop);
+            if (track == 0 && entry.getMixDuration() == 0f) { this.skeleton.resetPhysics(); }
+        }
+        entry.setAlpha(weight);
+        entry.setAdditive(additive);
+        this.pose();
         return true;
+    }
+
+    public void setMix(final String from, final String to, final float seconds) {
+        this.state.getData().setMix(from, to, seconds);
+    }
+
+    public void setDefaultMix(final float seconds) {
+        this.state.getData().setDefaultMix(seconds);
+    }
+
+    public TrackEntry addAnimation(final int track, final String name, final boolean loop, final float delay) {
+        final boolean empty = this.state.getCurrent(track) == null;
+        final TrackEntry entry = this.state.addAnimation(track, name, loop, delay);
+        if (empty) { this.pose(); }
+        return entry;
+    }
+
+    public void clearTrack(final int track) {
+        this.state.clearTrack(track);
+        this.pose();
     }
 
     public void restart() {
-        if (this.getAnimationName().isEmpty()) { return; }
-        this.skeleton.setToSetupPose();
+        final TrackEntry old = this.state.getCurrent(0);
+        if (old == null) { return; }
+        final TrackEntry next = this.state.setAnimation(0, old.getAnimation(), old.getLoop(), 0f);
+        next.setAlpha(old.getAlpha());
+        next.setAdditive(old.isAdditive());
+        next.setTimeScale(old.getTimeScale());
         this.skeleton.resetPhysics();
-        SpineSkeletonReader.resetAttachments(this.skeleton.getData());
-        this.time = 0f;
-        this.playing = true;
-        this.pose(-1f);
+        this.pose();
     }
 
-    private void pose(final float previous) {
-        this.events.clear();
-        final boolean sliders = SpineSkeletonReader.hasSliders(this.skeleton.getData());
-        if (sliders) {
-            // A slider mixes into the current frame, never into the previously mixed frame.
-            this.skeleton.setToSetupPose();
-            SpineSkeletonReader.resetAttachments(this.skeleton.getData());
-        }
-        if (sliders) {
-            this.applyFromSetup(previous);
-        } else {
-            this.animation.apply(this.skeleton, previous, this.time, this.loop, this.events);
-        }
+    private void pose() {
+        this.state.apply(this.skeleton);
         this.refreshPose();
     }
 
-    private void applyFromSetup(final float previous) {
-        final BasicArrayList tracks = this.animation.getTimelines();
-        for (int i = 0; i < tracks.size(); i++) {
-            final Animation.Timeline track = (Animation.Timeline) tracks.get(i);
-            final float start = track instanceof Animation.EventTimeline || track instanceof SpinePhysicsConstraint.Track
-                    ? previous : -1f;
-            track.apply(this.skeleton, start, this.time, this.events, 1f);
-        }
-    }
-
-    /** GD tick deltas are milliseconds. The Spine timeline uses seconds. */
-    public void advanceMillis(final long elapsedMillis) {
-        this.update(elapsedMillis / 1000f);
-    }
+    public void advanceMillis(final long elapsedMillis) { this.update(elapsedMillis / 1000f); }
 
     public void update(final float seconds) {
         if (seconds < 0f || Float.isNaN(seconds) || Float.isInfinite(seconds)) {
             throw new IllegalArgumentException("Invalid elapsed seconds");
         }
-        if (!this.playing || seconds == 0f) {
-            this.events.clear();
+        if (!this.isPlaying() || seconds == 0f) {
+            this.state.clearEvents();
             return;
         }
-        final float previous = this.time;
-        final float duration = this.animation.getDuration();
         this.skeleton.update(seconds);
-        this.time += seconds;
-        if (this.loop && duration > 0f && this.time >= duration) {
-            this.time %= duration;
-            this.skeleton.setToSetupPose();
-            SpineSkeletonReader.resetAttachments(this.skeleton.getData());
-            this.events.clear();
-            final BasicArrayList tracks = this.animation.getTimelines();
-            for (int i = 0; i < tracks.size(); i++) {
-                final Animation.Timeline track = (Animation.Timeline) tracks.get(i);
-                if (track instanceof Animation.EventTimeline || track instanceof SpinePhysicsConstraint.Track) {
-                    track.apply(this.skeleton, previous, duration, this.events, 1f);
-                }
-            }
-            this.applyFromSetup(-1f);
-            this.refreshPose();
-            return;
-        } else if (this.time >= duration) {
-            this.time = duration;
-            this.playing = false;
-        }
-        this.pose(previous);
+        this.state.update(seconds);
+        this.pose();
     }
 }

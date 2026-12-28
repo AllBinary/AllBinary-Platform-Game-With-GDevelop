@@ -11,6 +11,16 @@ import java.util.function.DoubleBinaryOperator;
 final class GDSceneGridPath {
     /** Scene-local optional mesh solver. Existing grid callers retain the built-in search. */
     public static class Navigation {
+        private int requests;
+        private int paths;
+        private int moves;
+        private int arrivals;
+
+        final String statistics() {
+            return this.library()+" requests="+this.requests+" paths="+this.paths
+                    +" moves="+this.moves+" arrivals="+this.arrivals;
+        }
+
         public String library() { return "PartialFromRecast"; }
         void terrain(final ArrayList<? extends GDSceneTerrainData> terrains) { }
         float[] findPath(final ArrayList<? extends GDSceneBody> pieces, final GDSceneBody actor,
@@ -125,9 +135,11 @@ final class GDSceneGridPath {
             this.clear();
             this.targetX = x;
             this.targetY = y;
+            this.provider.requests++;
             final float[] points = this.provider.findPath(this.pieces, this.actor, x, y, z,
                     this.dx, this.cellHeight, this.depth, this.radius, this.stair, this.slopeDegrees);
             if (points.length == 0) { return; }
+            this.provider.paths++;
             this.targetX = points[points.length - 3];
             this.targetY = points[points.length - 2];
             for (int i = 3; i < points.length; i += 3) {
@@ -432,8 +444,19 @@ final class GDSceneGridPath {
         final double ratio=distance<1e-6 ? 1 : Math.min(1,this.speed*seconds/distance);
         this.actor.x+=x*ratio;
         this.actor.y+=y*ratio;
+        if (next.length==3 && this.provider!=GDSceneGridPath.GRID && distance*ratio>1e-6) {
+            this.provider.moves++;
+        }
         if (next.length==3) {
             this.actor.z+=(next[2]-this.actor.z)*ratio;
+            // Recast waypoints lie on voxelized faces. Follow the actual terrain between
+            // waypoints without snapping an actor on a bridge down to a lower floor.
+            if (this.provider != GDSceneGridPath.GRID && this.hasTerrain.getAsBoolean()) {
+                final double ground=this.terrain.applyAsDouble(this.actor.centerX(),this.actor.centerY());
+                if (Double.isFinite(ground) && Math.abs(ground-this.actor.z)<=Math.max(this.stair,2*this.cellHeight)) {
+                    this.actor.z=ground;
+                }
+            }
         } else if (this.followsSurface) {
             final double ground=this.floor(this.actor.centerX(),this.actor.centerY());
             if (Double.isFinite(ground)) { this.actor.z=ground; }
@@ -442,6 +465,11 @@ final class GDSceneGridPath {
             final double turn=Math.IEEEremainder(Math.toDegrees(Math.atan2(y,x))-this.actor.angle,360);
             this.actor.angle+=Math.copySign(Math.min(this.angularSpeed*seconds,Math.abs(turn)),turn);
         }
-        if (ratio==1) { this.route.removeFirst(); }
+        if (ratio==1) {
+            this.route.removeFirst();
+            if (next.length==3 && this.provider!=GDSceneGridPath.GRID && this.route.isEmpty()) {
+                this.provider.arrivals++;
+            }
+        }
     }
 }

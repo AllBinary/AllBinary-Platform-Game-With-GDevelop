@@ -34,6 +34,9 @@ public final class GDSpineRasterizer {
     private final float scale;
     private final float originX;
     private final float originY;
+
+    float horizontalAnchor() { return this.originX / this.width; }
+    float verticalAnchor() { return this.originY / this.height; }
     private boolean[] clipMask=new boolean[0];
     private float[] intersections=new float[0];
     private boolean masked;

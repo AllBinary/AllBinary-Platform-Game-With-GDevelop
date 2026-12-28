@@ -7,6 +7,20 @@ import javax.microedition.lcdui.Image;
 public class GDSkeletalSprite {
     public static final GDSkeletalSprite EMPTY=new GDSkeletalSprite();
     private static final HashMap<String,Factory> FACTORIES=new HashMap<>();
+    private double fractionalMillis;
+    protected float horizontalAnchor;
+    protected float verticalAnchor;
+
+    public final int offsetX(final int width) { return Math.round(width * this.horizontalAnchor); }
+    public final int offsetY(final int height) { return Math.round(height * this.verticalAnchor); }
+
+    final long scaledMillis(final long elapsed, final float speed) {
+        if (elapsed <= 0 || speed == 0) { return 0; }
+        final double scaled = this.fractionalMillis + elapsed * Math.abs((double) speed);
+        final long whole = (long) scaled;
+        this.fractionalMillis = scaled - whole;
+        return whole;
+    }
 
     public static class Factory {
         public GDSkeletalSprite create(final int width, final int height) throws Exception {
@@ -42,7 +56,9 @@ public class GDSkeletalSprite {
             layer.skeleton=factory.create(width,height);
         }
         final String clip=layer.gdObject.getAnimationFromIndex(layer.gdObject.animation);
-        final int[] pixels=layer.skeleton.advance(clip,layer.animationPaused ? 0 : millis);
+        layer.skeleton.setMixDuration(layer.gdObject.animationMixingDuration);
+        final int[] pixels=layer.skeleton.advance(clip,layer.animationPaused ? 0
+                : layer.skeleton.scaledMillis(millis, layer.gdObject.timeScale));
         if (pixels.length!=0) {
             if (layer.worldImage.length==0) {
                 final Image first=Image.createRGBImage(pixels,layer.gdObject.width,layer.gdObject.height,true);
@@ -52,5 +68,6 @@ public class GDSkeletalSprite {
         }
     }
 
+    protected void setMixDuration(final float seconds) {}
     protected int[] advance(final String clip, final long millis) throws Exception { return new int[0]; }
 }

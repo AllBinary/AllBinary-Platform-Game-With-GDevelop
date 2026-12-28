@@ -491,7 +491,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
         return this.buttonDown >= 0 && this.buttons.get(this.buttonDown).jumpControl;
     }
     private double restartAt = -1;
-    private int sceneIndex;
+    protected int sceneIndex;
     private boolean pushPending;
     private boolean popPending;
     private final ArrayList<GDWebScene> savedScenes = new ArrayList<>();
@@ -1648,7 +1648,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
             tree.height = scale * renderer.modelSize(tree.asset, 2);
         }
         for (final Actor type : this.templates.values()) {
-            if (type.fit) { renderer.fitModel(type, type.asset); }
+            if (type.model || type.fit) { renderer.fitModel(type, type.asset, type.fit); }
         }
         for (final Marker marker : this.markers.values()) {
             final ImageElement image = renderer.image(marker.frames.get(marker.animation));
@@ -1687,7 +1687,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
             Document.get().getElementById("playn-root").appendChild(this.controls);
         }
         for (final Actor actor : this.pieces) {
-            if (actor.fit) { renderer.fitModel(actor, actor.asset); }
+            if (actor.model || actor.fit) { renderer.fitModel(actor, actor.asset, actor.fit); }
             if (actor.sphere && actor.pushable) {
                 this.spheres.active = true;
                 if (this.spheres.customSolver) { actor.centerAtOrigin = true; }
@@ -1792,6 +1792,30 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
         return true;
     }
 
+    private int diagnosticFrame;
+    private int diagnosticMovementFrames;
+
+    /** The local smoke test requests a compact reading on the page body. No network or external logging. */
+    private void reportJolt() {
+        if (!this.spheres.customSolver || !Document.get().getBody().hasAttribute("data-gd-jolt-check")) { return; }
+        this.diagnosticFrame++;
+        if (this.key("W") || this.key("A") || this.key("S") || this.key("D") || this.key("Up")
+                || this.key("Left") || this.key("Down") || this.key("Right") || this.key("Space")) {
+            this.diagnosticMovementFrames++;
+        }
+        if (this.diagnosticFrame%3 != 1) { return; }
+        String body="";
+        for (final Actor actor : this.pieces) {
+            if (actor.physicsActive && (actor.characterBody || !actor.carControllers.isEmpty())) {
+                body=" actor="+actor.name+" pos="+Math.round(actor.x)+","+Math.round(actor.y)+","+Math.round(actor.z);
+                break;
+            }
+        }
+        Document.get().getBody().setAttribute("data-gd-jolt-reading","frame="+this.diagnosticFrame
+                +" movement="+this.diagnosticMovementFrames+" "+this.spheres.statistics()+body
+                +(this.navigationProvider==GDSceneGridPath.GRID ? "" : " "+this.navigationProvider.statistics()));
+    }
+
     private void render(final Platform platform, final GDWebSceneRenderer renderer) {
         final double now = platform.time();
         final double delta = this.clockScale * Math.max(0, Math.min(0.1, (now - this.previousTime) / 1000));
@@ -1863,6 +1887,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
             }
         }
         this.smoothFollow(delta);
+        this.reportJolt();
         this.firstFrame = false;
         this.deltaX = 0;
         this.deltaY = 0;
