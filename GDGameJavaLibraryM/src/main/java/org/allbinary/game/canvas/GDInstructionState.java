@@ -35,6 +35,7 @@ import org.json.me.JSONTokener;
 
 /** Mutable state shared by the instruction nodes of one scene. */
 public final class GDInstructionState {
+    final GDDialogueTree dialogue = new GDDialogueTree();
     public AllBinaryGameLayerManager layerManager = AllBinaryGameLayerManager.getNullInstance();
     final GDInstructionVariables variables = new GDInstructionVariables();
     final HashMap<String, Double> layerTimeScale = new HashMap<>();

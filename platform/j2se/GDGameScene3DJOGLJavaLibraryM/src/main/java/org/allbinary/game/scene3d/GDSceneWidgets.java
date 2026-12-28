@@ -69,7 +69,7 @@ final class GDSceneWidgets extends GDSceneWidgetState<Piece> {
             void label(final String name,final String value,final double x,final double y) {
                 final GDSceneLabel label=GDSceneWidgets.this.labels.get(name);
                 label.update(value);
-                label.refresh(gl,textures.get(name));
+                GDSceneWidgets.this.desktop.refreshLabel(gl,name,label);
                 GDSceneWidgets.this.desktop.overlay(gl,name,x+label.bitmap.getWidth()/2.0,y+label.bitmap.getHeight()/2.0);
             }
         });

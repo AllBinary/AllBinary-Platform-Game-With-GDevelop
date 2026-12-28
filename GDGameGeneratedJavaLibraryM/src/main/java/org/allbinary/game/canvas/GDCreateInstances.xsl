@@ -236,6 +236,9 @@ Created By: Travis Berthelot
                         <xsl:value-of select="name"/>GDGameLayer.setText("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$initialInput"/></xsl:call-template>");
                         </xsl:if>
                         <xsl:variable name="initialAnimation" select="numberProperties[name='animation']/value"/>
+                        <xsl:if test="(../objects | /game/objects)[name=current()/name and (bbText='true' or type='BBText::BBText') and content/visible='false']">
+                        <xsl:value-of select="name"/>GDGameLayer.setVisible(false);
+                        </xsl:if>
                         <xsl:variable name="sprite" select="ancestor::layouts[1]/objects[name=current()/name and type='Sprite'] | /game/objects[name=current()/name and type='Sprite']"/>
                         <xsl:variable name="centeredText" select="../objects[type='TextObject::Text' and (content/textAlignment='center' or textAlignment='center') and content/verticalTextAlignment='center']"/>
                         <xsl:if test="customSize='true' and width&gt;0 and height&gt;0 and name=$centeredText/name">

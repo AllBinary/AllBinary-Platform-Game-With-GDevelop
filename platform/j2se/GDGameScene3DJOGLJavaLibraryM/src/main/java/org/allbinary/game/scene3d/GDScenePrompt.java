@@ -56,8 +56,8 @@ final class GDScenePrompt extends GDScenePromptState<Piece> {
             this.drawPart(gl,images,3,Math.min(1,this.held/this.duration));
         }
         if (this.anchored && this.pointer) { this.drawPart(gl,images,4,1); }
-        this.shortcut.refresh(gl,textures.get(this.shortcut.name));
-        this.message.refresh(gl,textures.get(this.message.name));
+        this.scene.refreshLabel(gl,this.shortcut.name,this.shortcut);
+        this.scene.refreshLabel(gl,this.message.name,this.message);
         this.scene.overlay(gl,this.shortcut.name,this.box.x+this.parts[1][0]+this.parts[1][2]/2,
                 this.box.y+this.parts[1][1]+this.parts[1][3]/2+this.shortcut.bitmap.getHeight()*0.12);
         final double start=this.parts[5][0];

@@ -974,6 +974,19 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
 
     void setCenter(final String name,final double x,final double y) {
         if (this.emitters.containsKey(name)) { this.emit(name,x,y); return; }
+        if (this.labels.containsKey(name)) {
+            final GDGlesLabel label=this.labels.get(name);
+            label.centered=true;
+            label.x=x;
+            label.y=y-label.size*0.5;
+            return;
+        }
+        for (final GlesButton button:this.buttons) {
+            if (button.name.equals(name)) {
+                button.move(x-button.width*0.5+button.originX,y-button.height*0.5+button.originY);
+                return;
+            }
+        }
         final GlesActor item=this.first(name);
         item.move(item.x+x-item.centerX(),item.y+y-item.centerY());
     }
@@ -1122,9 +1135,15 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     }
 
     void centerLabel(final String name,final double x) {
-        final GDGlesLabel label=this.labels.get(name);
-        label.centered=true;
-        label.x=x;
+        for (final GDGlesLabel label:this.labels.values()) {
+            if (this.belongs(label.name,name)) { label.centered=true; label.x=x; }
+        }
+        for (final GlesButton button:this.buttons) {
+            if (this.belongs(button.name,name)) { button.x=x-button.width*0.5+button.originX; }
+        }
+        for (final GlesActor actor:this.pieces) {
+            if (actor.matches(name) && actor.depth==0) { actor.x=x-actor.width*0.5; }
+        }
     }
 
     void centerOverlay(final String name) {
@@ -1298,6 +1317,10 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     }
 
     double dimension(final String name,final boolean width) {
+        if (this.labels.containsKey(name)) {
+            final GDGlesLabel label=this.labels.get(name);
+            return width ? label.measure() : label.size;
+        }
         final GlesActor item=this.markers.containsKey(name) ? this.marker(name).item() : this.first(name);
         return width ? item.width : item.height;
     }
@@ -1512,7 +1535,8 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
 
     void prepareTemplates(final GL10 gl) throws Exception {
         for (final GlesActor template:this.templates.values()) {
-            this.hasProjectileBodies|=template.bullet;
+            // A placed body can request continuous collision detection without being a shot.
+            this.hasProjectileBodies|=template.bullet && (!this.spheres.customSolver || !this.pieces.contains(template));
             if (!template.eye && !template.asset.isEmpty() && (template.model || !this.meshes.containsKey(template.textureKey))) {
                 this.prepare(gl,template);
             }
@@ -1788,7 +1812,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
 
     void sound(final String name,final double volume,final double rate) {
         if (this.audio.containsKey(name)) {
-            final float gain=(float)Math.max(0,Math.min(1,volume/100));
+            final float gain=(float)this.soundLevel(volume);
             this.sounds.play(this.audio.get(name),gain,gain,1,0,(float)rate);
         }
     }
@@ -1924,6 +1948,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     public void onSurfaceChanged(final GL10 gl,final int width,final int height) {
         this.screenWidth=width;
         this.screenHeight=height;
+        this.adaptViewport(width,height);
         // Preserve the authored horizontal field on narrow portrait devices.
         final double scale=Math.min(1,(double)width*this.height/(height*this.width));
         this.focalLength=height*scale/(2*Math.tan(Math.toRadians(this.fov/2)));

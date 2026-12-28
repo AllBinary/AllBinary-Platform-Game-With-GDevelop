@@ -195,6 +195,11 @@ public class GDGame<xsl:value-of select="$layoutClassName" />Canvas extends Comb
                 new GDGameStaticInitializerFactory(),
            //new BasicBuildGameInitializerFactory(),
            false);
+        <xsl:for-each select="/game/gdLocalDialogue">
+        GDDialogueTree.register("<xsl:value-of select="name"/>", new String[] {
+            <xsl:for-each select="chunks">"<xsl:value-of select="."/>",</xsl:for-each>
+        });
+        </xsl:for-each>
         <xsl:if test="/game/properties/gdGameLibraries='Recast4j' and gdNavigation">
         GDPathMotion.registerNavigation((cells, columns, rows) -<xsl:text disable-output-escaping="yes">&gt;</xsl:text>
             GDRecast4jNavigation.fromGrid(cells, columns, rows, 1f)::findPath);

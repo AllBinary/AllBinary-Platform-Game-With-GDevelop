@@ -26,7 +26,7 @@ final class GDSceneOverlays extends GDSceneEventState.OverlayState {
             if (this.labels.containsKey(item.name)) {
                 final GDSceneLabel label=this.labels.get(item.name);
                 label.update(item.value);
-                label.refresh(gl,textures.get(item.name));
+                scene.refreshLabel(gl,item.name,label);
                 scene.overlay(gl,item.name,item.x+label.bitmap.getWidth()*0.5,item.y+label.bitmap.getHeight()*0.5);
             } else {
                 final Frame frame=this.sprites.get(item.name).get(item.value);

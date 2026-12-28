@@ -128,6 +128,70 @@ public class GDSceneBody {
     double acceleration;
     double deceleration;
     double smooth;
+    boolean smoothEnabled=true;
+    boolean anchorEnabled=true;
+    double linearSpeed;
+    private static final HashMap<String,Double> EMPTY_CLIPS=new HashMap<>();
+    private HashMap<String,Double> clips=GDSceneBody.EMPTY_CLIPS;
+    String clipName="";
+    private double clipStart;
+
+    void clip(final String name, final double duration, final boolean loop) {
+        if (this.clips==GDSceneBody.EMPTY_CLIPS) { this.clips=new HashMap<>(); }
+        this.clips.put(name,loop ? Double.POSITIVE_INFINITY : duration);
+        if (this.clipName.isEmpty()) { this.clipName=name; }
+    }
+
+    void playClip(final String name,final double elapsed) {
+        if (name.equals(this.clipName)) { return; }
+        this.clipName=name;
+        this.clipStart=elapsed;
+    }
+
+    boolean clipEnded(final double elapsed) {
+        return elapsed-this.clipStart>=this.clips.getOrDefault(this.clipName,Double.POSITIVE_INFINITY);
+    }
+    double gridSize;
+    double gridHeight;
+    double gridUp;
+    double gridDown;
+    double gridRotation;
+    private double gridStart;
+    private double gridX;
+    private double gridY;
+    private double gridZ;
+    private double gridTargetX;
+    private double gridTargetY;
+    private boolean gridMoving;
+    private double previousMotion=-1;
+
+    void jumpGrid(final double angle,final double elapsed) {
+        if (this.gridMoving || this.gridSize<=0) { return; }
+        final double direction=Math.round(angle/90)*90;
+        this.gridStart=elapsed;
+        this.gridX=this.x;
+        this.gridY=this.y;
+        this.gridZ=this.z;
+        this.gridTargetX=Math.round(this.x+Math.cos(Math.toRadians(direction))*this.gridSize);
+        this.gridTargetY=Math.round(this.y+Math.sin(Math.toRadians(direction))*this.gridSize);
+        this.gridMoving=true;
+        this.turn(direction,this.gridRotation,elapsed);
+    }
+
+    private void advanceGrid(final double elapsed) {
+        final double passed=Math.max(0,elapsed-this.gridStart);
+        final double duration=this.gridUp+this.gridDown;
+        final double weight=duration<=0 ? 1 : Math.min(1,passed/duration);
+        this.x=this.gridX+(this.gridTargetX-this.gridX)*weight;
+        this.y=this.gridY+(this.gridTargetY-this.gridY)*weight;
+        if (weight>=1) {
+            this.z=this.gridZ;
+            this.gridMoving=false;
+        } else {
+            final double t=passed<this.gridUp ? (this.gridUp-passed)/this.gridUp : (passed-this.gridUp)/this.gridDown;
+            this.z=this.gridZ+this.gridHeight*(1-t*t);
+        }
+    }
     double offsetX;
     double offsetY;
 
@@ -217,6 +281,13 @@ public class GDSceneBody {
     }
 
     void advanceTurn(final double elapsed) {
+        if (this.gridMoving) { this.advanceGrid(elapsed); }
+        if (this.linearSpeed!=0 && this.previousMotion>=0 && elapsed>=this.previousMotion) {
+            final double travel=this.linearSpeed*(elapsed-this.previousMotion);
+            this.x+=Math.cos(Math.toRadians(this.angle))*travel;
+            this.y+=Math.sin(Math.toRadians(this.angle))*travel;
+        }
+        this.previousMotion=elapsed;
         if (this.angleDuration<=0) { return; }
         final double progress=Math.min(1,(elapsed-this.angleStart)/this.angleDuration);
         this.angle=this.angleFrom+(this.angleTo-this.angleFrom)*progress;
@@ -258,6 +329,19 @@ public class GDSceneBody {
     double originY;
     boolean fixedRotation;
     final void copyPhysics(final GDSceneBody source) {
+        this.linearSpeed=source.linearSpeed;
+        this.clips=source.clips;
+        this.clipName=source.clipName;
+        this.smooth=source.smooth;
+        this.followX=source.followX;
+        this.followY=source.followY;
+        this.offsetX=source.offsetX;
+        this.offsetY=source.offsetY;
+        this.gridSize=source.gridSize;
+        this.gridHeight=source.gridHeight;
+        this.gridUp=source.gridUp;
+        this.gridDown=source.gridDown;
+        this.gridRotation=source.gridRotation;
         this.capsule = source.capsule;
         this.cylinder = source.cylinder;
         this.shapeOrientation = source.shapeOrientation;

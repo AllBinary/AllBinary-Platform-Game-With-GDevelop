@@ -85,6 +85,92 @@ public final class GDJoltControllerIntegrationTest {
         final Method motion = GDJoglScene.class.getDeclaredMethod("motion",double.class);
         motion.setAccessible(true);
         final double dt = 1.0 / 60;
+        if (Boolean.getBoolean("gd.test.offlineGame")) {
+            if (scene.count("Puck")>0) {
+                final Piece puck=scene.first("Puck");
+                puck.x=960;
+                puck.y=540;
+                puck.z=0;
+                puck.vx=1350;
+                puck.vy=0;
+                boolean hit=false;
+                for (int step=0; step<36 && !hit; step++) {
+                    motion.invoke(scene,dt);
+                    hit=scene.spheres.collision("Puck","Wall");
+                }
+                System.out.println("Puck side contact="+hit+" x="+puck.x+" outgoing vx="+puck.vx);
+                Assert.assertTrue(hit);
+                Assert.assertTrue(puck.vx<0);
+                scene.selection.clear();
+                scene.cursorX=980;
+                scene.cursorY=870;
+                scene.frame(dt);
+                final Piece mallet=scene.first("MalletPlayer");
+                Assert.assertEquals(980,mallet.x,0.01);
+                Assert.assertEquals(870,mallet.y,0.01);
+                motion.invoke(scene,dt);
+                puck.x=mallet.x;
+                puck.y=mallet.y-140;
+                puck.z=0;
+                puck.vx=0;
+                puck.vy=650;
+                boolean strike=false;
+                for (int step=0;step<18 && !strike;step++) {
+                    motion.invoke(scene,dt);
+                    strike=scene.spheres.collision("Puck","MalletPlayer");
+                }
+                System.out.println("Pointer mallet="+mallet.x+","+mallet.y+" contact="+strike+" return vy="+puck.vy);
+                Assert.assertTrue(strike);
+                Assert.assertTrue(puck.vy<0);
+                return;
+            }
+            final Piece player=scene.first("Player");
+            final Field input=GDJoglScene.class.getDeclaredField("keys");
+            input.setAccessible(true);
+            final Object keys=input.get(scene);
+            final Method press=keys.getClass().getMethod("add",Object.class);
+            final boolean runner=player.characterBody;
+            final double x=player.x;
+            final double y=player.y;
+            press.invoke(keys,runner?"Right":"Up");
+            for (int step=0;step<22;step++) {
+                scene.selection.clear();
+                scene.events.update();
+                scene.frame(dt);
+                motion.invoke(scene,dt);
+            }
+            keys.getClass().getMethod("clear").invoke(keys);
+            System.out.println("Control movement dx="+(player.x-x)+" dy="+(player.y-y));
+            Assert.assertTrue(Math.hypot(player.x-x,player.y-y)>1);
+            if (runner) { Assert.assertTrue(player.y>y+100); }
+            final int coins=scene.count("Coin");
+            final Piece coin=scene.first("Coin");
+            player.x+=coin.centerX()-player.centerX();
+            player.y+=coin.centerY()-player.centerY();
+            player.z+=coin.centerZ()-player.centerZ();
+            scene.selection.clear();
+            scene.events.update();
+            scene.frame(dt);
+            System.out.println("Coin pickup "+coins+" to "+scene.count("Coin"));
+            Assert.assertTrue(scene.count("Coin")<coins);
+            if (runner) {
+                final Piece floor=scene.first("Ground");
+                player.x+=floor.centerX()-player.centerX();
+                player.y+=floor.centerY()-player.centerY();
+                player.z=floor.z+floor.depth;
+                scene.controller(player).reset();
+                motion.invoke(scene,dt);
+                Assert.assertTrue(scene.spheres.collision("Player","Ground"));
+                final double before=player.z;
+                press.invoke(keys,"Space");
+                scene.frame(dt);
+                motion.invoke(scene,dt);
+                keys.getClass().getMethod("clear").invoke(keys);
+                System.out.println("Lane ground contact and jump rise="+(player.z-before));
+                Assert.assertTrue(player.z>before);
+                return;
+            }
+        }
         for (final Piece actor : scene.pieces) {
             if (!actor.characterBody && actor.carControllers.isEmpty()) { continue; }
             Assert.assertTrue(actor.controllerShape instanceof GDJoltShape);

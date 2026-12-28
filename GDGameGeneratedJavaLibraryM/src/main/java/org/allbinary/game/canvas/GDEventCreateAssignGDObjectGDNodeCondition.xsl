@@ -116,6 +116,13 @@ Created By: Travis Berthelot
                 //Condition nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="$typeValue" /> parameters=<xsl:value-of select="$parametersAsString" />
 
                 <xsl:choose>
+                <xsl:when test="starts-with($typeValue, 'DialogueTree::') or
+                        ($typeValue='CollisionNP' and ../actions[type/value='DialogueTree::StartDialogueFromBranch' and contains(parameters[1],concat(current()/parameters[2],'.VariableString('))])">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
                 <xsl:when test="contains($forExtension,'found') and
                                 ($typeValue='Physics3D::PhysicsCharacter3D::IsJumping' or $typeValue='Scene3D::Base3DBehavior::Z' or $typeValue='ResizableCapability::ResizableBehavior::Width')">
                     <xsl:call-template name="instructionConditionGDNode">

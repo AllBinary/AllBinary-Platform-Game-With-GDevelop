@@ -988,6 +988,9 @@ Created By: Travis Berthelot
                                        gameLayer.gdObject.width * 0.5);
                                    </xsl:for-each>
                                    <xsl:for-each select="behaviors[type = 'PlatformBehavior::PlatformerObjectBehavior']">
+                                   <xsl:if test="../animations[1]/directions[1]/sprites[1][hasCustomCollisionMask='true' and originPoint/y &gt; 0 and customCollisionMask/array/y=originPoint/y and not(customCollisionMask/array/y &gt; originPoint/y)]">
+                                   this.globals.instructions.platforms.markFootOrigin(gameLayer);
+                                   </xsl:if>
                                    <xsl:choose>
                                        <xsl:when test="../behaviors[type='BehaviorRemapper::RemapForPlatformer']">
                                    this.globals.instructions.platforms.remappedControls(gameLayer, this.globals.instructions,<xsl:value-of select="not(ignoreDefaultControls='true')"/>);

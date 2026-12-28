@@ -430,6 +430,7 @@ public class GDToAllBinaryGenerationTool
         this.xmlConversionHack(gameAsConfigurationJSONObject);
         if (this.gdPaths.language.isJava()) {
             GDExternalLayoutUsage.prepare(gameAsConfigurationJSONObject);
+            GDDialogueAssets.prepare(gameAsConfigurationJSONObject,Paths.get(this.gdPaths.ROOT_PATH,"Resources","2d","res","raw"));
             GDSpineProject.prepare(gameAsConfigurationJSONObject,Paths.get(this.gdPaths.ROOT_PATH,"Resources","2d","res","raw"));
         }
 

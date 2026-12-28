@@ -5,6 +5,7 @@ class GDSceneCharacterMotion<Piece extends GDSceneBody> {
     private final GDSceneEventState<Piece> scene;
     final Piece actor;
     void reset() {
+        this.laneRemaining=0;
         this.forwardMax=this.initialForwardMax;
         this.fallLimit=this.initialFallLimit;
         this.jumpSpeed=this.initialJumpSpeed;
@@ -96,6 +97,38 @@ class GDSceneCharacterMotion<Piece extends GDSceneBody> {
 
     private boolean onFloor;
     private boolean held;
+    private double laneDepth;
+    private double laneDuration;
+    private double laneRemaining;
+    private int minimumLane;
+    private int maximumLane;
+    private int targetedLane;
+
+    void configureLanes(final double depth, final int minimum, final int maximum, final double duration) {
+        if (!(depth>0) || minimum>maximum || duration<0) { throw new IllegalArgumentException("Invalid lane configuration"); }
+        this.laneDepth=depth;
+        this.laneDuration=duration;
+        this.minimumLane=minimum;
+        this.maximumLane=maximum;
+        this.laneRemaining=0;
+    }
+
+    void moveLane(final int direction) {
+        if (this.laneDepth<=0 || this.laneRemaining>0) { return; }
+        final int lane=(int)Math.floor(this.actor.centerY()/this.laneDepth);
+        final int next=lane+direction;
+        if (next<this.minimumLane || next>this.maximumLane) { return; }
+        this.targetedLane=next;
+        this.laneRemaining=this.laneDuration;
+        if (this.laneDuration==0) { this.actor.y+=(next+0.5)*this.laneDepth-this.actor.centerY(); }
+    }
+
+    void advanceLane(final double seconds) {
+        if (this.laneRemaining<=0 || seconds<=0) { return; }
+        final double distance=(this.targetedLane+0.5)*this.laneDepth-this.actor.centerY();
+        this.actor.y+=distance*Math.min(1,seconds/this.laneRemaining);
+        this.laneRemaining=Math.max(0,this.laneRemaining-seconds);
+    }
 
     GDSceneCharacterMotion(final GDSceneEventState<Piece> scene,final Piece actor,final double[] physics,
             final double[] pointer,final String[] controls) {
@@ -131,6 +164,7 @@ class GDSceneCharacterMotion<Piece extends GDSceneBody> {
     }
 
     private void advance(final double dt,final double forward,final double sideways) {
+        this.advanceLane(dt);
         final double acceleration=forward==0 ? this.forwardDeceleration : this.forwardAcceleration;
         final double sideAcceleration=sideways==0 ? this.lateralDeceleration : this.lateralAcceleration;
         this.forward=approach(this.forward,forward*this.forwardMax,acceleration*dt);

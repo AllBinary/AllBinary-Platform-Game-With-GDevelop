@@ -431,7 +431,7 @@ Created By: Travis Berthelot
                     this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />] = NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
                     </xsl:if>
 
-                    <xsl:if test="contains($press, 'found')" >
+                    <xsl:if test="contains($press, 'found') and not(contains($forExtension, 'found'))" >
                     this.gdNodes.runnableList.add(this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />]);
                     </xsl:if>
 

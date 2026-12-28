@@ -17,6 +17,7 @@ public final class GDPlatformMotion {
         double remainderX;
         double remainderY;
         boolean grounded;
+        boolean footOrigin;
         long graceMillis = -1;
         long remainingMillis;
         boolean initialStep = true;
@@ -132,6 +133,10 @@ public final class GDPlatformMotion {
     }
     boolean falling(final GDGameLayer layer) { return this.body(layer).vy > 0; }
     boolean grounded(final GDGameLayer layer) { return this.body(layer).grounded; }
+
+    public void markFootOrigin(final GDGameLayer layer) {
+        this.body(layer).footOrigin = true;
+    }
     boolean canJump(final GDGameLayer layer) {
         final Body body = this.body(layer);
         return !body.paused && (body.canJump || body.remainingMillis > 0);
@@ -380,8 +385,9 @@ public final class GDPlatformMotion {
                     final int top = (field ? 0 : platform.getYP()) + (whole ? 0 : rectangles[r + 1]);
                     final int bottom = whole ? platform.getY2() : top + rectangles[r + 3];
                     // The floor may be created under the character's feet after startup.
+                    final boolean footAtTop = body.initialStep && body.footOrigin && layer.getYP() == top;
                     final boolean startsOnFloor = (body.initialStep || grid) && !this.body(platform).jumpThrough
-                            && layer.getYP() + height / 2 <= top && layer.getY2() > top;
+                            && (footAtTop || layer.getYP() + height / 2 <= top) && layer.getY2() > top;
                     if (body.vy >= 0 && (layer.getY2() <= top || startsOnFloor) && y + height >= top) {
                         y = top - height;
                         body.grounded = true;

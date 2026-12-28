@@ -115,9 +115,7 @@ final class GDSceneDynamics<Piece extends GDSceneBody> {
             if (!a.matches(name)) { continue; }
             for (final Piece b : this.scene.pieces) {
                 if (!b.matches(other) || a==b) { continue; }
-                final double dx=Math.abs(a.centerX()-b.centerX());
-                final double dy=Math.abs(a.centerY()-b.centerY());
-                if (dx>=(a.width+b.width)/2 || dy>=(a.height+b.height)/2) { continue; }
+                if (!this.scene.overlapPair(a,b)) { continue; }
                 this.select(name,a);
                 this.select(other,b);
                 return true;

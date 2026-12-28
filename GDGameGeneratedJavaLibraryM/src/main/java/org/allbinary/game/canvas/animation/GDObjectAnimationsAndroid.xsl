@@ -137,7 +137,8 @@ Created By: Travis Berthelot
                 }
 
                 <xsl:variable name="hasMoreThanOneImage" ><xsl:for-each select="animations" ><xsl:for-each select="directions/sprites/image" ><xsl:if test="position() != 1" >found</xsl:if></xsl:for-each></xsl:for-each></xsl:variable>
-                <xsl:variable name="hasMoreThanOneImageOrRotationDisabled" ><xsl:if test="contains($hasMoreThanOneImage, 'found')" >found</xsl:if><xsl:if test="/game/properties/custom[name = name and rotation]" >found</xsl:if></xsl:variable>
+                <!-- A statically baked nine-slice has one full-size frame and no rotational atlas. -->
+                <xsl:variable name="hasMoreThanOneImageOrRotationDisabled" ><xsl:if test="(topMargin and bottomMargin and count(animations/directions/sprites)=1 and starts-with(animations/directions/sprites/image,'gdpanel')) or contains($hasMoreThanOneImage, 'found')" >found</xsl:if><xsl:if test="/game/properties/custom[name = name and rotation]" >found</xsl:if></xsl:variable>
                 <!-- The layer has one initial origin even when later animation frames differ. -->
                 <xsl:variable name="initialOrigin" select="(animations/directions/sprites/originPoint)[1]"/>
                 <xsl:variable name="hasOriginPointX" ><xsl:if test="not(number($initialOrigin/x))" >found</xsl:if></xsl:variable>
@@ -156,7 +157,8 @@ Created By: Travis Berthelot
                     <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />],
                     PrimitiveIntUtil.getArrayInstance(),
                     //)
-                    <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getWidth() / <xsl:value-of select="count(directions/sprites)" />, <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getHeight()
+                    <!-- GDObjectResources supplies one blank image for an empty animation. -->
+                    <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getWidth() / <xsl:value-of select="count(directions/sprites) + number(not(directions/sprites))" />, <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getHeight()
                                 <!-- One offset pair per animation. Sprite instances without an explicit
                      size use the same zero offsets as those with a custom size. -->
                     <xsl:choose>

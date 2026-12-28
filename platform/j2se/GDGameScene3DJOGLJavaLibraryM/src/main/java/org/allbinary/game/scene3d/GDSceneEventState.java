@@ -4,9 +4,159 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
 
 /** Native scene state that generated event blocks access on both backends. */
 public class GDSceneEventState<Actor extends GDSceneBody> {
+
+    /** Track the primary pointer from press through release in the selected layer's units. */
+    protected static final class Swipe {
+        private boolean enabled;
+        private boolean tracking;
+        String layer="";
+        private double originX;
+        private double originY;
+        double distanceX;
+        double distanceY;
+        String direction="";
+
+        void enable(final boolean enabled) {
+            this.enabled=enabled;
+            this.tracking=false;
+            this.distanceX=0;
+            this.distanceY=0;
+            this.direction="";
+        }
+
+        void update(final boolean down,final boolean held,final boolean up,final double worldX,final double worldY,
+                final double screenX,final double screenY) {
+            if (!this.enabled) { return; }
+            final double x=this.layer.isEmpty() ? worldX : screenX;
+            final double y=this.layer.isEmpty() ? worldY : screenY;
+            if (down) {
+                this.originX=x;
+                this.originY=y;
+                this.tracking=true;
+            }
+            if (!this.tracking) { return; }
+            if (!held && !up) { this.tracking=false; return; }
+            final double dx=x-this.originX;
+            final double dy=y-this.originY;
+            this.distanceX=Math.abs(dx);
+            this.distanceY=Math.abs(dy);
+            final double angle=Math.toDegrees(Math.atan2(dy,dx));
+            if (dx==0 && dy==0) { this.direction=""; }
+            else if (angle>=-45 && angle<45) { this.direction="Right"; }
+            else if (angle>=45 && angle<135) { this.direction="Down"; }
+            else if (angle>=-135 && angle< -45) { this.direction="Up"; }
+            else { this.direction="Left"; }
+            if (up) { this.tracking=false; }
+        }
+    }
+
+    protected final Swipe swipe=new Swipe();
+    protected double globalVolume=100;
+
+    protected final double soundLevel(final double volume) {
+        return Math.min(100,Math.max(0,volume))*this.globalVolume/10000;
+    }
+
+    /** Primitive GDevelop save values. The project and file lengths separate arbitrary key names. */
+    private String storagePrefix="";
+    private Function<String,String> readStorage=key -> "";
+    private BiConsumer<String,String> writeStorage=(key,value) -> {
+        throw new IllegalStateException("Scene storage is not connected");
+    };
+
+    final void bindStorage(final String project, final Function<String,String> reader, final BiConsumer<String,String> writer) {
+        this.storagePrefix="GDScene3D/"+project.length()+"/"+project+"/";
+        this.readStorage=reader;
+        this.writeStorage=writer;
+    }
+
+    private String storageKey(final String file, final String path) {
+        return this.storagePrefix+file.length()+"/"+file+"/"+path;
+    }
+
+    protected final boolean groupExists(final String file, final String path) {
+        final String record=this.readStorage.apply(this.storageKey(file,path));
+        return record!=null && !record.isEmpty();
+    }
+
+    private void writeValue(final String file, final String path, final String record) {
+        for (int slash=path.indexOf('/');slash>=0;slash=path.indexOf('/',slash+1)) {
+            final String group=path.substring(0,slash);
+            if (!this.groupExists(file,group)) { this.writeStorage.accept(this.storageKey(file,group),"g"); }
+        }
+        this.writeStorage.accept(this.storageKey(file,path),record);
+    }
+
+    protected final void saveNumber(final String file, final String path, final double value) {
+        if (Double.isFinite(value)) { this.writeValue(file,path,"n"+value); }
+    }
+
+    protected final void saveText(final String file, final String path, final String value) {
+        this.writeValue(file,path,"s"+value);
+    }
+
+    protected final void readNumber(final String file, final String path, final String destination) {
+        final String record=this.readStorage.apply(this.storageKey(file,path));
+        if (record!=null && record.startsWith("n")) {
+            try {
+                final double value=Double.parseDouble(record.substring(1));
+                if (Double.isFinite(value)) { this.numbers.put(destination,value); }
+            } catch (final NumberFormatException invalid) {
+                // Preserve the scene default when saved numeric data is malformed.
+            }
+        }
+    }
+
+    protected final void readText(final String file, final String path, final String destination) {
+        final String record=this.readStorage.apply(this.storageKey(file,path));
+        if (record!=null && record.startsWith("s")) { this.strings.put(destination,record.substring(1)); }
+    }
+
+    /** Retain each panel's own variables and label across desktop, mobile and browser input. */
+    static class WidgetBindings<Actor extends GDSceneBody> {
+        private final GDSceneEventState<Actor> owner;
+
+        WidgetBindings(final GDSceneEventState<Actor> owner) {
+            this.owner=owner;
+        }
+
+        final HashSet<String> cursorAreas=new HashSet<>();
+
+        void cursorArea(final String name, final double x, final double y, final double width, final double height,
+                final String layer) {
+            this.owner.overlayProxy(name,x,y,width,height);
+            this.owner.last().layer=layer;
+            this.owner.last().visible=true;
+            this.cursorAreas.add(name);
+        }
+        private final HashMap<Actor,String> panelLabels=new HashMap<>();
+
+        void bindPanel(final Actor panel, final String label) {
+            this.panelLabels.put(panel,label);
+        }
+
+        String panelLabel(final Actor panel) {
+            return this.panelLabels.get(panel);
+        }
+
+        boolean pickPanel(final String name, final double x, final double y) {
+            boolean bound=false;
+            for (final Actor panel : this.owner.pieces) {
+                if (!panel.name.equals(name) || !this.panelLabels.containsKey(panel)) { continue; }
+                bound=true;
+                if (!this.owner.hiddenLayers.contains(panel.layer) && x>=panel.x && x<panel.x+panel.width && y>=panel.y && y<panel.y+panel.height) {
+                    this.owner.selection.put(name,panel);
+                    return true;
+                }
+            }
+            return !bound;
+        }
+    }
 
     static class OverlayState {
         static final class Frame {
@@ -70,6 +220,7 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         final String name;
         final String animation;
         final String image;
+        float opacity=1;
         double x;
         double y;
         boolean outlined;
@@ -209,8 +360,26 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
     protected void add(final Actor actor) { this.pieces.add(actor); }
     protected Actor last() { return this.pieces.get(this.pieces.size()-1); }
     protected boolean overlapPair(final Actor a,final Actor b) {
-        return a!=b && Math.abs(a.centerX()-b.centerX())<(a.width+b.width)/2
-                && Math.abs(a.centerY()-b.centerY())<(a.height+b.height)/2;
+        if (a==b) { return false; }
+        final double x=b.centerX()-a.centerX();
+        final double y=b.centerY()-a.centerY();
+        if (a.angle%180==0 && b.angle%180==0) {
+            return Math.abs(x)<(a.width+b.width)/2 && Math.abs(y)<(a.height+b.height)/2;
+        }
+        // CollisionNP compares the two projected rectangles using both objects' local axes.
+        final double delta=Math.toRadians(b.angle-a.angle);
+        final double c=Math.abs(Math.cos(delta));
+        final double s=Math.abs(Math.sin(delta));
+        return GDSceneEventState.axisOverlap(a,b,x,y,c,s) && GDSceneEventState.axisOverlap(b,a,x,y,c,s);
+    }
+
+    private static boolean axisOverlap(final GDSceneBody a,final GDSceneBody b,final double x,final double y,
+            final double c,final double s) {
+        final double angle=Math.toRadians(a.angle);
+        final double localX=x*Math.cos(angle)+y*Math.sin(angle);
+        final double localY=y*Math.cos(angle)-x*Math.sin(angle);
+        return 2*Math.abs(localX)<a.width+c*b.width+s*b.height-1e-8
+                && 2*Math.abs(localY)<a.height+s*b.width+c*b.height-1e-8;
     }
     protected void removeBody(final Actor actor) { this.pieces.remove(actor); }
     void createObject(final String name,final double x,final double y) {}
@@ -484,6 +653,39 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
 
     protected int width=1280;
     protected int height=720;
+    protected boolean adaptResolution;
+    protected String resizeMode="";
+    private int authoredWidth;
+    private int authoredHeight;
+    protected final ArrayList<Runnable> anchors=new ArrayList<>();
+
+    protected double anchoredY(final double top, final double height, final int mode) {
+        final double delta=this.height-this.authoredHeight;
+        if (mode==2) { return top+delta; }
+        if (mode==3) { return (top+height)*this.height/this.authoredHeight-height; }
+        if (mode==4) { return top+delta/2; }
+        return top;
+    }
+
+    final void adaptViewport(final int width, final int height) {
+        if (!this.adaptResolution || width<=0 || height<=0) { return; }
+        final int previousWidth=this.width;
+        final int previousHeight=this.height;
+        if (this.authoredWidth==0) {
+            this.authoredWidth=this.width;
+            this.authoredHeight=this.height;
+        }
+        if ("adaptWidth".equals(this.resizeMode)) {
+            this.height=this.authoredHeight;
+            this.width=Math.max(1,(int)Math.round((double)this.height*width/height));
+        } else if ("adaptHeight".equals(this.resizeMode)) {
+            this.width=this.authoredWidth;
+            this.height=Math.max(1,(int)Math.round((double)this.width*height/width));
+        }
+        if (this.width!=previousWidth || this.height!=previousHeight) {
+            for (final Runnable anchor:this.anchors) { anchor.run(); }
+        }
+    }
     public int contacts;
     public int restarts;
     public int jumps;
@@ -511,6 +713,31 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
     public double terrainZ(final double x,final double y) { return Double.NEGATIVE_INFINITY; }
 
     protected double timeFromStart() { return this.elapsed; }
+    private final HashMap<String,Double> repeats=new HashMap<>();
+
+    protected boolean repeatEvery(final String key,final double interval) {
+        final double last=this.repeats.getOrDefault(key,0.0);
+        if (this.elapsed<last || this.elapsed-last>=interval) {
+            this.repeats.put(key,this.elapsed);
+            return true;
+        }
+        return false;
+    }
+
+    protected boolean collisionPoint(final String name, final double x, final double y) {
+        for (final Actor piece : this.pieces) {
+            if (!piece.matches(name)) { continue; }
+            final double angle=Math.toRadians(piece.angle);
+            final double dx=x-piece.centerX();
+            final double dy=y-piece.centerY();
+            if (Math.abs(dx*Math.cos(angle)+dy*Math.sin(angle))<=piece.width/2
+                    && Math.abs(dy*Math.cos(angle)-dx*Math.sin(angle))<=piece.height/2) {
+                this.selection.put(name,piece);
+                return true;
+            }
+        }
+        return false;
+    }
     protected double variable(final String name) { return this.numbers.getOrDefault(name,0.0); }
     protected double lerp(final double from,final double to,final double amount) { return from+(to-from)*amount; }
     protected void orbit(final double x,final double y,final double distance,final double rotation,final double elevation) {
@@ -520,6 +747,11 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         this.cameraX=x-range*Math.cos(this.yaw);
         this.cameraY=y-range*Math.sin(this.yaw);
         this.cameraZ=distance*Math.sin(this.pitch);
+    }
+
+    protected void orbit(final double x, final double y, final double z, final double distance, final double rotation, final double elevation) {
+        this.orbit(x,y,distance,rotation,elevation);
+        this.cameraZ+=z;
     }
 
     protected boolean occupied(final String name,final double x,final double y) {

@@ -13,6 +13,9 @@ final class GDScene3DFrameCode {
     private GDScene3DFrameCode(final String expression) { this.source=expression; }
 
     private static String literal(final String value) { return JSONObject.quote(value); }
+    private static String layer(final String value) {
+        return value.trim().isEmpty() ? literal("") : expression(value);
+    }
     private static String key(final String name) {
         final int open=name.indexOf('[');
         if (open<0) { return literal(name); }
@@ -154,11 +157,14 @@ final class GDScene3DFrameCode {
             this.index=end+1;
             return "this.textValue("+literal(argument)+").length()";
         }
-        if (name.equals("SceneInstancesCount")) {
+        if (name.equals("SceneInstancesCount") || name.equals("PickedInstancesCount")) {
             final int end=this.source.indexOf(')',this.index);
             if (end<0) { throw new IllegalArgumentException(this.source); }
             final String group=this.source.substring(this.index,end).trim();
             this.index=end+1;
+            if (name.equals("PickedInstancesCount")) {
+                return "(this.selection.containsKey("+literal(group)+") ? 1 : this.matching("+literal(group)+").size())";
+            }
             return "this.count("+literal(group)+")";
         }
         final ArrayList<String> args=new ArrayList<>();
@@ -188,6 +194,7 @@ final class GDScene3DFrameCode {
             case "AngleBetweenPositions":
                 return "Math.toDegrees(Math.atan2(("+args.get(3)+")-("+args.get(1)+"),("+args.get(2)+")-("+args.get(0)+")))";
             case "ToString": return "this.displayNumber("+args.get(0)+")";
+            case "NewLine": return literal("\n");
             case "ToNumber": return "this.numberValue("+args.get(0)+")";
             case "LastPressedKey": return "this.lastPressedKey";
             case "SubStr": return "this.substring("+String.join(",",args)+")";
@@ -201,6 +208,7 @@ final class GDScene3DFrameCode {
             case "RandomFloat": return "(Math.random()*("+args.get(0)+"))";
             case "RandomFloatInRange": return "this.lerp("+args.get(0)+","+args.get(1)+",Math.random())";
             case "SceneWindowWidth": return "this.width";
+            case "GlobalVolume": return "this.globalVolume";
             case "SceneWindowHeight": return "this.height";
             case "MousePointerLock::MovementX": return "this.deltaX";
             case "MousePointerLock::MovementY": return "this.deltaY";
@@ -214,10 +222,10 @@ final class GDScene3DFrameCode {
             case "Gamepads::StickForceX": case "Gamepads::StickForceY": return "0.0";
             case "ceil": return "Math.ceil("+args.get(0)+")";
             case "floor": return "Math.floor("+args.get(0)+")";
-            case "CursorX": return "this.cursorX";
+            case "CursorX": return args.isEmpty() || "\"\"".equals(args.get(0)) ? "this.cursorX" : "this.pointerOnLayerX()";
             case "CameraBorderRight": return "((double)this.width)";
             case "CameraBorderTop": return "0.0";
-            case "CursorY": return "this.cursorY";
+            case "CursorY": return args.isEmpty() || "\"\"".equals(args.get(0)) ? "this.cursorY" : "this.pointerOnLayerY()";
             case "PinchGesture::CurrentCenterX": return "this.pinchCenter(true)";
             case "PinchGesture::CurrentCenterY": return "this.pinchCenter(false)";
             case "SpriteMultitouchJoystick::StickForceX": case "SpriteMultitouchJoystick::StickForceY":
@@ -319,7 +327,72 @@ final class GDScene3DFrameCode {
         return result;
     }
 
-    private static String textExpression(final String value) {
+    static boolean offlineRequest(final String operation) {
+        return !System.getProperty("gd.offline.unavailableServices","").isEmpty()
+                && (operation.startsWith("Leaderboards::") || operation.startsWith("PlayerAuthentication::"));
+    }
+
+    static String unavailable(final String operation,final JSONArray parameters) {
+        if (!GDScene3DFrameCode.offlineRequest(operation)) { throw new IllegalArgumentException("Unsupported online service "+operation); }
+        switch (operation) {
+            case "Leaderboards::DisplayLeaderboard": return "this.leaderboardUnavailable=true";
+            case "Leaderboards::SaveConnectedPlayerScore": return "this.failedScores.add("+textExpression(parameters.getString(1))+")";
+            case "PlayerAuthentication::DisplayAuthenticationBanner":
+            case "PlayerAuthentication::OpenAuthenticationWindow": return "this.authenticationRequested=true";
+            case "PlayerAuthentication::HideAuthenticationBanner": return "this.authenticationRequested=false";
+            case "PlayerAuthentication::IsPlayerAuthenticated":
+            case "Leaderboards::IsSaving": return "false";
+            case "Leaderboards::IsLeaderboardViewErrored": return "this.leaderboardUnavailable";
+            case "Leaderboards::HasLastSaveErrored": return "this.failedScores.contains("+textExpression(parameters.getString(0))+")";
+            default: throw new IllegalArgumentException("Unsupported offline service "+operation);
+        }
+    }
+
+    static String valueAction(final String operation, final JSONArray parameters) {
+        final boolean volume="SetGlobalVolume".equals(operation);
+        final String current=volume ? "this.globalVolume" : reference(parameters.getString(0))+".variables.get(\"Value\")";
+        final String value=expression(parameters.getString(2));
+        final String operator=parameters.getString(1);
+        final String updated;
+        switch (operator) {
+            case "=": updated=value; break;
+            case "+": case "-": case "*": case "/": updated=current+operator+"("+value+")"; break;
+            default: throw new IllegalArgumentException("Value operation "+parameters);
+        }
+        if (volume) { return "this.globalVolume=Math.max(0,Math.min(100,"+updated+"))"; }
+        return "this.widgets.setSlider("+literal(parameters.getString(0))+","+updated+")";
+    }
+
+    static String storageAction(final String operation, final JSONArray parameters) {
+        final String args=textExpression(parameters.getString(0))+","+textExpression(parameters.getString(1))+",";
+        switch (operation) {
+            case "ReadNumberFromStorage": return "this.readNumber("+args+key(parameters.getString(3))+")";
+            case "ReadStringFromStorage": return "this.readText("+args+key(parameters.getString(3))+")";
+            case "EcrireFichierExp": return "this.saveNumber("+args+expression(parameters.getString(2))+")";
+            case "EcrireFichierTxt": return "this.saveText("+args+textExpression(parameters.getString(2))+")";
+            default: throw new IllegalArgumentException("Unsupported storage operation "+operation);
+        }
+    }
+
+    static String swipeAction(final String operation,final JSONArray parameters) {
+        if ("SwipeGesture::EnableSwipeDetection".equals(operation)) {
+            return "this.swipe.enable("+Boolean.parseBoolean(parameters.getString(1))+")";
+        }
+        if (!"=".equals(parameters.getString(1))) { throw new IllegalArgumentException("Swipe layer operator "+parameters); }
+        return "this.swipe.layer="+textExpression(parameters.getString(2));
+    }
+
+    static String setPanelText(final JSONArray parameters) {
+        if (!"=".equals(parameters.getString(1))) { throw new IllegalArgumentException("Panel label operation "+parameters); }
+        final String name=literal(parameters.getString(0));
+        final String text=textExpression(parameters.getString(2));
+        return "{ final "+GDScene3DFrameCode.ACTOR_TYPE+" previousPanel=this.selection.get("+name+"); "
+                +"for (final "+GDScene3DFrameCode.ACTOR_TYPE+" panel : this.matching("+name+")) { "
+                +"this.selection.put("+name+",panel); this.labels.get(this.widgets.panelLabel(panel)).update("+text+"); } "
+                +"if (previousPanel!=null) { this.selection.put("+name+",previousPanel); } else { this.selection.remove("+name+"); } }";
+    }
+
+    static String textExpression(final String value) {
         final GDScene3DFrameCode parser=new GDScene3DFrameCode(value);
         final StringBuilder result=new StringBuilder();
         do {
@@ -328,7 +401,7 @@ final class GDScene3DFrameCode {
             final String token=parser.parse(1);
             final String raw=value.substring(start,parser.index).trim();
             if (result.length()>0) { result.append("+"); }
-            if (raw.startsWith("\"") || raw.startsWith("ToString(") || raw.startsWith("ObjectVarToJSON(") || raw.endsWith(".ObjectName()")) { result.append(token); }
+            if (raw.startsWith("\"") || raw.startsWith("ToString(") || raw.equals("NewLine()") || raw.startsWith("ObjectVarToJSON(") || raw.endsWith(".ObjectName()")) { result.append(token); }
             else if (raw.contains("[") && raw.indexOf('.')>0 && raw.indexOf('.')<raw.indexOf('[')) {
                 result.append(reference(raw.substring(0,raw.indexOf('.')))).append(".text(").append(memberKey(raw.substring(raw.indexOf('.')+1))).append(")");
             }
@@ -401,6 +474,17 @@ final class GDScene3DFrameCode {
                     break;
                 case "CenterY": test="this.centerY("+literal(p.getString(0))+")"+comparison(p.getString(1))+expression(p.getString(2)); break;
                 case "SceneJustBegins": test="this.firstFrame"; break;
+                case "GroupExists":
+                    test="this.groupExists("+textExpression(p.getString(0))+","+textExpression(p.getString(1))+")"; break;
+                case "Leaderboards::IsSaving": case "Leaderboards::IsLeaderboardViewErrored":
+                case "Leaderboards::HasLastSaveErrored": case "PlayerAuthentication::IsPlayerAuthenticated":
+                    test=GDScene3DFrameCode.unavailable(name,p); break;
+                case "SwipeGesture::DistanceX":
+                    test="this.swipe.distanceX"+comparison(p.getString(1))+expression(p.getString(2)); break;
+                case "SwipeGesture::DistanceY":
+                    test="this.swipe.distanceY"+comparison(p.getString(1))+expression(p.getString(2)); break;
+                case "SwipeGesture::SwipeDirection_4way":
+                    test="this.swipe.direction.equals("+textExpression(p.getString(1))+")"; break;
                 case "DoubleClick::HasSimpleClicked": test="this.releasedLeft"; break;
                 case "RTSUnitSelection::IsSelected":
                 case "RTSUnitSelection::IsPreSelected":
@@ -424,7 +508,7 @@ final class GDScene3DFrameCode {
                             +expression(p.getString(4))+","+expression(p.getString(5))+","+expression(p.getString(6))+","+expression(p.getString(7))+")";
                     break;
                 case "StringObjectVariable":
-                    test=("!=".equals(p.getString(2))?"!":"")+reference(p.getString(0))+".text("+literal(p.getString(1))+").equals("+expression(p.getString(3))+")"; break;
+                    test=("!=".equals(p.getString(2))?"!":"")+reference(p.getString(0))+".text("+literal(p.getString(1))+").equals("+textExpression(p.getString(3))+")"; break;
                 case "Distance3D":
                     test="this.distance3D("+literal(p.getString(0))+","+literal(p.getString(1))+")<="+expression(p.getString(2));
                     break;
@@ -469,6 +553,7 @@ final class GDScene3DFrameCode {
                     test="this.bombs.invincible("+reference(p.getString(0))+")"; break;
                 case "Bomb::BombBehavior::IsReadyToExplode":
                     test="this.bombs.ready("+literal(p.getString(0))+")"; break;
+                case "SystemInfo::IsMobile":
                 case "SystemInfo::HasTouchScreen": test=Boolean.toString(Boolean.getBoolean("gd.scene3d.android")); break;
                 case "Gamepads::C_Button_pressed":
                 case "Gamepads::C_Button_released":
@@ -478,6 +563,8 @@ final class GDScene3DFrameCode {
                 case "InteractPrompt::InteractPrompt::WasTriggered":
                     test="this.prompts.get("+literal(p.getString(0))+").triggered"; break;
                 case "PanelSpriteButton::PanelSpriteButton::IsPressed":
+                    test="(this.heldButton("+literal(p.getString(0))+") && this.widgets.pickPanel("+literal(p.getString(0))
+                            +",this.pointerOnLayerX(),this.pointerOnLayerY()))"; break;
                 case "SpriteMultitouchJoystick::MultitouchButton::IsPressed":
                     test="this.heldButton("+literal(p.getString(0))+")"; break;
                 case "SpriteMultitouchJoystick::HasTouchStartedOnScreenSide":
@@ -497,7 +584,7 @@ final class GDScene3DFrameCode {
                 case "HasTouchEnded": test="(this.releasedLeft && "+expression(p.getString(1))+"==1)"; break;
                 case "BooleanVariable":
                 case "SceneVariableAsBoolean":
-                    test="(this.variable("+literal(p.getString(0))+")!=0)=="+Boolean.parseBoolean(p.getString(1));
+                    test="(this.variable("+memberKey(p.getString(0))+")!=0)=="+Boolean.parseBoolean(p.getString(1));
                     break;
                 case "Tween::SceneTweenIsPlaying": test="this.events.playing("+expression(p.getString(1))+")"; break;
                 case "Tween::SceneTweenHasFinished": test="this.events.finished("+expression(p.getString(1))+")"; break;
@@ -526,7 +613,7 @@ final class GDScene3DFrameCode {
                 case "PinchGesture::IsPinching": test="this.pinching"; break;
                 case "FlippableCapability::FlippableBehavior::FlippedX":
                     test="this.clickName.equals("+literal(p.getString(0))+") && this.clickFlipped"; break;
-                case "LayerVisible": test="this.visibleLayer("+expression(p.getString(1))+")"; break;
+                case "LayerVisible": test="this.visibleLayer("+GDScene3DFrameCode.layer(p.getString(1))+")"; break;
                 case "PanelSpriteButton::PanelSpriteButton::IsClicked":
                 case "ButtonStates::ButtonFSM::IsClicked":
                     test="(this.tweens.click("+literal(p.getString(0))+") || this.belongs(this.clickName,"+literal(p.getString(0))+"))"; break;
@@ -560,8 +647,26 @@ final class GDScene3DFrameCode {
                     test="this.clock("+literal(p.getString(0))+","+expression(p.getString(1))+")"+comparison(p.getString(2))+expression(p.getString(3)); break;
                 case "IsCursorOnObject": test="this.overButton("+literal(p.getString(0))+")"; break;
                 case "CollisionNP": test="this.overlaps("+literal(p.getString(0))+","+literal(p.getString(1))+")"; break;
-                case "Tween::HasFinished": test=reference(p.getString(0))+".finished("+expression(p.getString(2))+")"; break;
+                case "CollisionPoint":
+                    test="this.collisionPoint("+literal(p.getString(0))+","+expression(p.getString(1))+","+expression(p.getString(2))+")"; break;
+                case "RepeatEveryXSeconds::Repeat":
+                    test="this.repeatEvery("+textExpression(p.getString(1))+","+expression(p.getString(2))+")"; break;
+                case "AnimatableCapability::AnimatableBehavior::HasAnimationEnded":
+                    test=reference(p.getString(0))+".clipEnded(this.timeFromStart())"; break;
+                case "AnimatableCapability::AnimatableBehavior::Name":
+                    test=("!=".equals(p.getString(2))?"!":"")+reference(p.getString(0))+".clipName.equals("+textExpression(p.getString(3))+")"; break;
+                case "Tween::HasFinished":
+                    test="("+reference(p.getString(0))+".finished("+expression(p.getString(2))+") || this.tweens.progress("
+                            +reference(p.getString(0))+","+expression(p.getString(2))+")>=1)"; break;
                 case "Tween::Exists": test=reference(p.getString(0))+".hasTween("+expression(p.getString(2))+")"; break;
+                case "Raycaster3D::RaycastFromCameraPoint":
+                    if (!p.getString(2).startsWith("CursorX(") || !p.getString(2).endsWith(")/SceneWindowWidth()")
+                            || !p.getString(3).startsWith("CursorY(") || !p.getString(3).endsWith(")/SceneWindowHeight()")
+                            || !p.getString(2).substring(7,p.getString(2).lastIndexOf(")/")).equals(
+                                    p.getString(3).substring(7,p.getString(3).lastIndexOf(")/")))) {
+                        throw new IllegalArgumentException("Expected normalized cursor coordinates "+p);
+                    }
+                    test="this.cursorRay("+literal(p.getString(1))+","+expression(p.getString(4))+")"; break;
                 case "Raycaster3D::RaycastFromCameraCursor":
                     test="this.cursorRay("+literal(p.getString(1))+","+expression(p.getString(3))+")"; break;
                 case "ObjectVariableChildExists":
@@ -686,8 +791,12 @@ final class GDScene3DFrameCode {
             if ("ButtonStates::ButtonFSM::IsClicked".equals(operation) && generator.tweenLayout) {
                 restorePicks.append("        this.selection.remove("+literal(criterion.getJSONArray("parameters").getString(0))+");\n");
             }
-            if ("Raycaster3D::RaycastFromCameraCursor".equals(operation) || "LinkedObjects::PickObjectsLinkedTo".equals(operation)) {
+            if ("Raycaster3D::RaycastFromCameraCursor".equals(operation) || "Raycaster3D::RaycastFromCameraPoint".equals(operation)
+                    || "LinkedObjects::PickObjectsLinkedTo".equals(operation)) {
                 restorePicks.append("        this.selection.remove("+literal(criterion.getJSONArray("parameters").getString(1))+");\n");
+            }
+            if ("PanelSpriteButton::PanelSpriteButton::IsPressed".equals(operation)) {
+                restorePicks.append("        this.selection.remove("+literal(criterion.getJSONArray("parameters").getString(0))+");\n");
             }
             if (generator.widgetLayout() && "PickAllInstances".equals(operation)) {
                 final String name=literal(criterion.getJSONArray("parameters").getString(1));
@@ -870,14 +979,38 @@ final class GDScene3DFrameCode {
                 case "BuiltinExternalLayouts::CreateObjectsFromExternalLayout":
                     if (generator.preplaced(op)) { continue; }
                     if (generator.dynamicLayouts) {
-                        statement="this.placements.insert("+textExpression(p.getString(1))+","+expression(p.getString(2))+","+expression(p.getString(3))+")";
+                        final String x=p.getString(2);
+                        final String y=p.getString(3);
+                        if (x.endsWith(".X()") && y.equals(x.substring(0,x.length()-4)+".Y()")) {
+                            statement="this.placements.insertAt("+textExpression(p.getString(1))+","+reference(x.substring(0,x.length()-4))+")";
+                        } else {
+                            statement="this.placements.insert("+textExpression(p.getString(1))+","+expression(x)+","+expression(y)+")";
+                        }
                         break;
                     }
                     if (!event.getJSONArray("conditions").toString().contains("SystemInfo::HasTouchScreen")) { throw new IllegalArgumentException(name); }
                     // The SWT renderer has no touchscreen and this branch cannot run.
                     continue;
+                case "SceneBackground":
+                    statement="this.background="+generator.lightingType+".color("+expression(p.getString(1))+")"; break;
+                case "PanelSpriteSlider::PanelSpriteSlider::Activate":
+                    statement="this.widgets.activateSlider("+literal(p.getString(0))+","+"yes".equals(p.optString(1))+")"; break;
+                case "SwipeGesture::SetLayer":
+                case "SwipeGesture::EnableSwipeDetection":
+                    statement=GDScene3DFrameCode.swipeAction(name,p); break;
+                case "ReadNumberFromStorage": case "ReadStringFromStorage":
+                case "EcrireFichierExp": case "EcrireFichierTxt": case "JSONToVariableStructure2":
+                    statement=generator.storageAction(name,p); break;
+                case "SetGlobalVolume": case "PanelSpriteSlider::PanelSpriteSlider::SetValue":
+                    statement=GDScene3DFrameCode.valueAction(name,p); break;
+                case "PlayerAuthentication::DisplayAuthenticationBanner": case "PlayerAuthentication::OpenAuthenticationWindow":
+                case "PlayerAuthentication::HideAuthenticationBanner": case "Leaderboards::DisplayLeaderboard":
+                case "Leaderboards::SaveConnectedPlayerScore":
+                    statement=GDScene3DFrameCode.unavailable(name,p); break;
                 case "PanelSpriteButton::PanelSpriteButton::SetLabelText":
                     statement="this.labels.get("+literal(p.getString(0))+").update("+textExpression(p.getString(1))+")"; break;
+                case "PanelSpriteButton::PanelSpriteButton::SetLabelTextOp":
+                    statement=GDScene3DFrameCode.setPanelText(p); break;
                 case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl":
                     statement="this.stick("+literal(p.getString(0))+").enabled="+("yes".equals(p.getString(1))); break;
                 case "InteractPrompt::WorldAnchor::ClearAnchor":
@@ -908,6 +1041,7 @@ final class GDScene3DFrameCode {
                     final String link="this.widgets.link("+reference(p.getString(1))+","+reference(p.getString(2))+")";
                     statement=generator.dynamicLayouts ? "if (this.count("+literal(p.getString(1))+")>0 && this.count("+literal(p.getString(2))+")>0) { "+link+"; }" : link;
                     break;
+                case "TiledUnitsBar::TiledUnitsBar::SetValue":
                 case "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetValue":
                     statement="this.widgets.set("+owner+","+expression(p.getString(2))+")"; break;
                 case "Tween::TweenBehavior::AddObjectVariableTween3":
@@ -947,7 +1081,7 @@ final class GDScene3DFrameCode {
                 case "FirstPersonCamera::LookFrom3DObjectEyes":
                     statement="this.camera("+reference(p.getString(1))+")"; break;
                 case "SetBooleanVariable":
-                    final String flag=literal(p.getString(0));
+                    final String flag=memberKey(p.getString(0));
                     final String state="Toggle".equals(p.getString(1)) ? "(this.variable("+flag+")==0?1.0:0.0)"
                             : Boolean.parseBoolean(p.getString(1))?"1.0":"0.0";
                     statement="this.numbers.put("+flag+","+state+")";
@@ -971,6 +1105,10 @@ final class GDScene3DFrameCode {
                     statement=numericAssignment("this.controller("+owner+").jumpSpeed",p,2); break;
                 case "Physics3D::PhysicsCharacter3D::SetCanJump":
                     statement="this.controller("+owner+").allowJump()"; break;
+                case "LanePlatformer::LaneCharacter::MoveLeft":
+                case "LanePlatformer::LaneCharacter::MoveRight":
+                    statement="this.controller("+owner+").moveLane("+(name.endsWith("MoveRight") ? 1 : -1)+")";
+                    break;
                 case "Physics3D::Physics3DBehavior::SetBodyType":
                     if (!"\"Dynamic\"".equals(p.getString(2))) { throw new IllegalArgumentException(op.toString()); }
                     statement=owner+".pushable=true; "+owner+".collider=true"; break;
@@ -1055,7 +1193,9 @@ final class GDScene3DFrameCode {
                 case "Tween::TweenBehavior::AddObjectAngleTween2":
                     statement=owner+".turn("+expression(p.getString(3))+","+expression(p.getString(5))+",this.timeFromStart())"; break;
                 case "Tween::AddObjectPositionZTween2":
-                    statement=owner+".tweenZ("+expression(p.getString(3))+","+expression(p.getString(4))+","+expression(p.getString(5))+","+expression(p.getString(6))+")"; break;
+                    statement="for (final "+GDScene3DFrameCode.ACTOR_TYPE+" targetZ : this.matching("+literal(p.getString(0))+")) { "
+                            +"targetZ.tweenZ("+expression(p.getString(3))+","+expression(p.getString(4)).replace(owner+".","targetZ.")+","
+                            +expression(p.getString(5))+","+expression(p.getString(6))+"); }"; break;
                 case "Tween::TweenBehavior::AddObjectOpacityTween2":
                     statement="this.fadeText("+literal(p.getString(0))+","+expression(p.getString(5))+")"; break;
                 case "ShakeObject::ShakeObject_PositionAngle::ShakeObject_PositionAngle":
@@ -1114,7 +1254,7 @@ final class GDScene3DFrameCode {
                     statement="this.events.tween("+expression(p.getString(1))+","+literal(p.getString(2))+","+sceneValue(p.getString(3))+","+expression(p.getString(4))+")"; break;
                 case "Scene":
                     if (p.getString(1).equals("CurrentSceneName()") || p.getString(1).equals(literal(generator.layoutName()))) {
-                        statement="this.restartAfter(0)";
+                        statement=generator.dynamicLayouts ? "this.pendingScene=this.layout" : "this.restartAfter(0)";
                     } else {
                         final String scene=p.getString(1);
                         if (!scene.startsWith("\"") || !scene.endsWith("\"")) { throw new IllegalArgumentException("Dynamic scene "+scene); }
@@ -1131,13 +1271,29 @@ final class GDScene3DFrameCode {
                             +"("+expression(p.getString(2))+")))";
                     break;
                 case "TextContainerCapability::TextContainerBehavior::SetValue":
+                    if ("+".equals(p.getString(2)) && !generator.overlayTemplate(p.getString(0))) {
+                        final String label=literal(p.getString(0));
+                        statement="this.labels.get("+label+").update(this.labelText("+label+")+"+textExpression(p.getString(3))+")";
+                        break;
+                    }
                     if (!"=".equals(p.getString(2))) { throw new IllegalArgumentException(name); }
                     if (generator.overlayTemplate(p.getString(0))) {
                         statement=generator.widgetLayout() ? "this.widgets.text("+owner+","+textExpression(p.getString(3))+")"
                                 : "this.overlays.value("+literal(p.getString(0))+","+textExpression(p.getString(3))+")";
                     } else { statement="this.labels.get("+literal(p.getString(0))+").update("+textExpression(p.getString(3))+")"; }
                     break;
-                case "ThirdPersonCamera::LookFromDistanceAtPosition": statement=orbit(p); break;
+                case "ThirdPersonCamera::LookFromDistanceAtPosition":
+                case "ThirdPersonCamera::LookFromDistanceAtPosition3D": statement=orbit(p); break;
+                case "ZoomCamera":
+                    statement="this.backgroundZoom="+expression(p.getString(1)); break;
+                case "SetGameResolutionResizeMode":
+                    statement="this.resizeMode="+textExpression(p.getString(1)); break;
+                case "SetAdaptGameResolutionAtRuntime":
+                    statement="this.adaptResolution="+"yes".equals(p.optString(1)); break;
+                case "GridJump3D::GridJump3D::JumpAtSnappedAngle":
+                    statement=owner+".jumpGrid("+expression(p.getString(2))+",this.timeFromStart())"; break;
+                case "GridJump3D::GridJump3D::Rotate":
+                    statement=owner+".turn(Math.round(("+expression(p.getString(2))+")/90.0)*90.0,"+owner+".gridRotation,this.timeFromStart())"; break;
                 case "MousePointerLock::RequestPointerLock": statement="this.pointerLocked=true"; break;
                 case "MousePointerLock::ExitPointerLock": statement="this.pointerLocked=false"; break;
                 case "RemoveTimer": statement="this.removeTimer("+expression(p.getString(1))+")"; break;
@@ -1194,9 +1350,19 @@ final class GDScene3DFrameCode {
                 case "SetStringVariable":
                     statement="this.strings.put("+key(p.getString(0))+","+textExpression(p.getString(2))+")"; break;
                 case "AnimatableCapability::AnimatableBehavior::SetName":
-                    if (!generator.overlayTemplate(p.getString(0))) { throw new IllegalArgumentException(name); }
-                    statement="this.overlays.value("+literal(p.getString(0))+","+textExpression(p.getString(3))+")"; break;
+                    if (generator.overlayTemplate(p.getString(0))) {
+                        statement="this.overlays.value("+literal(p.getString(0))+","+textExpression(p.getString(3))+")";
+                    } else {
+                        statement=owner+".playClip("+textExpression(p.getString(3))+",this.timeFromStart())";
+                    }
+                    break;
                 case "ActivateBehavior":
+                    if ("Anchor".equals(p.getString(1))) {
+                        statement=owner+".anchorEnabled="+"yes".equals(p.getString(2)); break;
+                    }
+                    if ("SmoothCamera".equals(p.getString(1))) {
+                        statement=owner+".smoothEnabled="+"yes".equals(p.getString(2)); break;
+                    }
                     if ("ThirdPersonCamera".equals(p.getString(1))) {
                         statement="this.activateCamera("+owner+","+"yes".equals(p.getString(2))+")"; break;
                     }
@@ -1220,14 +1386,25 @@ final class GDScene3DFrameCode {
                     statement=owner+".enabled="+p.getString(2).equals("yes");
                     break;
                 case "ShowLayer": case "HideLayer":
-                    statement="this.openLayer("+expression(p.getString(1))+","+name.equals("ShowLayer")+")";
+                    statement="this.openLayer("+GDScene3DFrameCode.layer(p.getString(1))+","+name.equals("ShowLayer")+")";
                     break;
                 case "Delete":
+                    if (generator.lightSlot(p.getString(0))) {
+                        statement="this.visible("+literal(p.getString(0))+",false)"; break;
+                    }
                     // Expressions later in the same event can still read the deleted instance.
+                    // Release stale anchors at the event boundary, before the next layout insertion.
+                    if (generator.dynamicLayouts) {
+                        restorePicks.append("        this.placements.releaseDeleted(").append(literal(p.getString(0))).append(");\n");
+                    }
                     statement="this.deletePicked("+literal(p.getString(0))+")"
                             +(objectState && filter.equals(p.getString(0)) ? "; this.selection.put("+selected+",actor"+suffix+")" : "");
                     break;
                 case "Create":
+                    if (generator.lightSlot(p.getString(1))) {
+                        statement="this.visible("+literal(p.getString(1))+",true); this.position("+literal(p.getString(1))
+                                +","+expression(p.getString(2))+","+expression(p.getString(3))+")"; break;
+                    }
                     if (generator.bar(p.getString(1)) || (generator.widgetLayout() && generator.overlayTemplate(p.getString(1)))) {
                         statement="this.widgets.create("+literal(p.getString(1))+","+expression(p.getString(2))+","+expression(p.getString(3))+","+expression(p.getString(4))+",0,0)";
                         break;
@@ -1400,6 +1577,10 @@ final class GDScene3DFrameCode {
     }
 
     static String orbit(final JSONArray p) {
+        if (p.length()>=9) {
+            return "this.orbit("+expression(p.getString(1))+","+expression(p.getString(2))+","+expression(p.getString(3))
+                    +","+expression(p.getString(4))+","+expression(p.getString(5))+","+expression(p.getString(6))+")";
+        }
         return "this.orbit("+expression(p.getString(1))+","+expression(p.getString(2))+","+expression(p.getString(3))
                 +","+expression(p.getString(4))+","+expression(p.getString(5))+")";
     }

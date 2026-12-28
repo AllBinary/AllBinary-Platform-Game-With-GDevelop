@@ -57,6 +57,8 @@ public class GDGlesActivity extends Activity implements GLSurfaceView.Renderer {
             old.push=false;
             old.pop=false;
             this.renderer=next;
+            next.globalVolume=old.globalVolume;
+            this.bindStorage(next);
             this.renderer.bottomInset=old.bottomInset;
             this.renderer.assets=this.getAssets();
             this.renderer.onSurfaceCreated(gl,this.config);
@@ -80,6 +82,7 @@ public class GDGlesActivity extends Activity implements GLSurfaceView.Renderer {
         } catch (final Exception failure) {
             throw new IllegalStateException("Scene3D could not start",failure);
         }
+        this.bindStorage(renderer);
         renderer.assets=this.getAssets();
         final GLSurfaceView view=new GLSurfaceView(this);
         view.getHolder().setFormat(PixelFormat.RGBA_8888);
@@ -143,6 +146,12 @@ public class GDGlesActivity extends Activity implements GLSurfaceView.Renderer {
     private float downY;
     private boolean stationary;
     private boolean secondaryButton;
+    private void bindStorage(final GDGlesScene scene) {
+        scene.bindStorage(scene.title,
+                key -> this.getSharedPreferences("scene3d",MODE_PRIVATE).getString(key,""),
+                (key,value) -> this.getSharedPreferences("scene3d",MODE_PRIVATE).edit().putString(key,value).apply());
+    }
+
     private GDGlesScene renderer;
 
     @Override

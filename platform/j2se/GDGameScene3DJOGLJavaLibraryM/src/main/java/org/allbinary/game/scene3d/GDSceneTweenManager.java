@@ -27,6 +27,7 @@ final class GDSceneTweenManager extends GDSceneTweenTracks<Piece> {
     void label(final String name, final double x, final double y, final GDSceneLabel label, final double size) {
         this.scene.overlayProxy(name,x,y,Math.max(1,label.textWidth(label.text)),size);
         final Piece p=this.scene.last();
+        p.visible=true;
         this.texts.put(p,label);
         this.views.put(p,new View(p.width,size));
     }
@@ -41,6 +42,14 @@ final class GDSceneTweenManager extends GDSceneTweenTracks<Piece> {
 
     void collect(final HashSet<String> assets,final HashMap<String,BufferedImage> images) {
         for (final GDSceneLabel text : this.texts.values()) { assets.add(text.name); images.put(text.name,text.bitmap); }
+    }
+
+    void centerText(final String name,final double x) {
+        for (final Piece piece : this.texts.keySet()) {
+            if (!piece.matches(name)) { continue; }
+            final GDSceneLabel label=this.texts.get(piece);
+            piece.x=x-label.textWidth(label.text)*piece.height/(2*this.views.get(piece).height);
+        }
     }
 
     boolean draw(final GL2 gl, final Button button, final BufferedImage image) {
@@ -62,9 +71,9 @@ final class GDSceneTweenManager extends GDSceneTweenTracks<Piece> {
 
     void drawLabels(final GL2 gl, final HashMap<String,Integer> textures) {
         for (final Piece p : this.texts.keySet()) {
-            if (!this.scene.pieces.contains(p)) { continue; }
+            if (!p.visible || !this.scene.visibleLayer(p.layer) || !this.scene.pieces.contains(p)) { continue; }
             final GDSceneLabel text=this.texts.get(p);
-            text.refresh(gl,textures.get(text.name));
+            this.scene.refreshLabel(gl,text.name,text);
             final double scale=p.height/this.views.get(p).height;
             gl.glPushMatrix();
             gl.glTranslated(p.x,p.y,0);

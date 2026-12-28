@@ -15,10 +15,11 @@ import java.nio.ByteBuffer;
 final class GDSceneLabel extends GDSceneDisplayState.Caption {
     private final Font font;
     private final Color tint;
-    final BufferedImage bitmap;
+    BufferedImage bitmap;
     private GDSceneBitmapFont[] bitmapFonts=new GDSceneBitmapFont[0];
     private int bitmapScale=1;
     private boolean changed;
+    private boolean resized;
 
     private static Font openFont(final String font, final double size) throws Exception {
         if (!font.isEmpty()) {
@@ -74,13 +75,20 @@ final class GDSceneLabel extends GDSceneDisplayState.Caption {
     @Override void update(final String value) {
         if (this.text.equals(value)) { return; }
         this.text=value;
+        final String[] lines=value.split("\n",-1);
+        final int lineHeight=this.bitmapFonts.length>0 ? 24*this.bitmapScale : (int)Math.ceil(this.font.getSize2D()*1.1);
+        final int required=(int)Math.ceil(this.font.getSize2D()*1.75)+(lines.length-1)*lineHeight;
+        if (required>this.bitmap.getHeight()) {
+            this.bitmap=new BufferedImage(this.bitmap.getWidth(),required,BufferedImage.TYPE_INT_ARGB);
+            this.resized=true;
+        }
         final Graphics2D graphics=this.bitmap.createGraphics();
         try {
             graphics.setBackground(new Color(0,0,0,0));
             graphics.clearRect(0,0,this.bitmap.getWidth(),this.bitmap.getHeight());
             if (this.bitmapFonts.length>0) {
                 int baseline=0;
-                for (final String line : value.split("\n",-1)) {
+                for (final String line : lines) {
                     final int left=this.centered ? (this.bitmap.getWidth()-this.bitmapFonts[0].measure(line,this.bitmapScale))/2 : 0;
                     this.bitmapFonts[0].text(graphics,line,left,baseline,this.bitmapScale);
                     baseline+=24*this.bitmapScale;
@@ -92,7 +100,7 @@ final class GDSceneLabel extends GDSceneDisplayState.Caption {
             graphics.setColor(this.tint);
             graphics.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
             int y=graphics.getFontMetrics().getAscent();
-            for (final String line : this.text.split("\n",-1)) {
+            for (final String line : lines) {
                 final int left=this.centered?(this.bitmap.getWidth()-graphics.getFontMetrics().stringWidth(line))/2:0;
                 graphics.drawString(line,left,y);
                 y+=Math.min(graphics.getFontMetrics().getHeight(),Math.round(this.font.getSize2D()*1.1f));
@@ -114,7 +122,12 @@ final class GDSceneLabel extends GDSceneDisplayState.Caption {
         }
         bytes.rewind();
         gl.glBindTexture(GL.GL_TEXTURE_2D,texture);
-        gl.glTexSubImage2D(GL.GL_TEXTURE_2D,0,0,0,w,h,GL.GL_RGBA,GL.GL_UNSIGNED_BYTE,bytes);
+        if (this.resized) {
+            gl.glTexImage2D(GL.GL_TEXTURE_2D,0,GL.GL_RGBA,w,h,0,GL.GL_RGBA,GL.GL_UNSIGNED_BYTE,bytes);
+            this.resized=false;
+        } else {
+            gl.glTexSubImage2D(GL.GL_TEXTURE_2D,0,0,0,w,h,GL.GL_RGBA,GL.GL_UNSIGNED_BYTE,bytes);
+        }
         this.changed=false;
     }
 }

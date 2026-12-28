@@ -42,7 +42,8 @@ public final class GDInstruction extends GDInstructionOperands {
             final String type, final boolean inverted, final String[] parameters) {
         super(scene, game);
         this.type = type;
-        if ("KeyFromTextPressed".equals(type) || "KeyFromTextReleased".equals(type)
+        if ("DialogueTree::KeyPressed".equals(type) || "DialogueTree::KeyReleased".equals(type)
+                || "KeyFromTextPressed".equals(type) || "KeyFromTextReleased".equals(type)
                 || "AnyKeyPressed".equals(type) || "AnyKeyReleased".equals(type)) {
             GDGameInputProcessor.registerLetterInput(scene);
         }
@@ -919,6 +920,9 @@ public final class GDInstruction extends GDInstructionOperands {
         this.context = picked;
         this.selection.clear();
         this.selected = 0;
+        if (this.type.startsWith("DialogueTree::")) {
+            return this.inverted != this.state.dialogue.execute(this, this.type.substring("DialogueTree::".length()), this.state.frameIndex());
+        }
         if (this.type.startsWith("BoidsMovement::BoidsMovement::")) {
             final String operation = this.type.substring(this.type.lastIndexOf("::")+2);
             if ("MoveToObject".equals(operation)) {
@@ -3468,7 +3472,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 if ("1".equals(this.p(3))) {
                     this.state.eventForces.setVelocity(layer,forceX,forceY);
                 } else {
-                    this.state.eventForces.impulseXY(layer, forceX, forceY, this.util.globalsGameTickTimeDelayHelper.timeDelta);
+                    this.state.eventForces.impulseXY(layer, forceX, forceY, this.util.globalsGameTickTimeDelayHelper.timeDelta, this.state.frameIndex());
                 }
                 break;
             case "Delete":

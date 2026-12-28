@@ -13,6 +13,9 @@ public final class GDEventForces {
         double xFraction;
         double yFraction;
         double angleFraction;
+        long impulseFrame = -1;
+        double frameX;
+        double frameY;
     }
 
     private final WeakHashMap<GDObject, Motion> motions = new WeakHashMap<>();
@@ -79,8 +82,28 @@ public final class GDEventForces {
         this.advance(layer, motion, Math.cos(Math.toRadians(degrees))*distance, Math.sin(Math.toRadians(degrees))*distance, elapsed);
     }
 
+    double component(final GDGameLayer layer, final boolean horizontal, final long frame) {
+        final Motion motion = this.motions.get(layer.gdObject);
+        if (motion == null) { return 0; }
+        final double base = horizontal ? motion.vx : motion.vy;
+        if (motion.impulseFrame != frame) { return base; }
+        return base + (horizontal ? motion.frameX : motion.frameY);
+    }
+
     void impulseXY(final GDGameLayer layer, final double vx, final double vy, final long elapsed) {
         this.moveBy(layer,vx * elapsed / 1000.0,vy * elapsed / 1000.0,elapsed);
+    }
+
+    void impulseXY(final GDGameLayer layer, final double vx, final double vy, final long elapsed, final long frame) {
+        this.impulseXY(layer, vx, vy, elapsed);
+        final Motion motion = this.motions.get(layer.gdObject);
+        if (motion.impulseFrame != frame) {
+            motion.frameX = 0;
+            motion.frameY = 0;
+            motion.impulseFrame = frame;
+        }
+        motion.frameX += vx;
+        motion.frameY += vy;
     }
 
     void moveBy(final GDGameLayer layer, final double dx, final double dy, final long elapsed) {

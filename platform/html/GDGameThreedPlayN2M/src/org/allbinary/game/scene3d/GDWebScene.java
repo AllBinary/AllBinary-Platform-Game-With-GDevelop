@@ -167,6 +167,8 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
         return Math.round(value * scale) / scale;
     }
     protected String title = "";
+    protected String screenOrientation = "";
+    protected String rotationMessage = "";
     protected float[] background = {0, 0, 0};
     protected double fov = 45;
     protected double near = 1;
@@ -388,6 +390,20 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
 
     protected void setCenter(final String name, final double x, final double y) {
         if (this.emitters.containsKey(name)) { this.emit(name, x, y); return; }
+        if (this.labels.containsKey(name)) {
+            final Caption label=this.labels.get(name);
+            label.x=x;
+            label.centered=true;
+            label.y=y-label.size*0.5;
+            return;
+        }
+        for (final Button button : this.buttons) {
+            if (button.name.equals(name)) {
+                button.x=x-button.width*0.5+button.originX;
+                button.y=y-button.height*0.5+button.originY;
+                return;
+            }
+        }
         final Actor actor = this.first(name);
         actor.move(actor.x + x - actor.centerX(), actor.y + y - actor.centerY());
     }
@@ -437,9 +453,15 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
     }
 
     protected void centerLabel(final String name, final double x) {
-        final Caption label = this.labels.get(name);
-        label.x = x;
-        label.centered = true;
+        for (final Caption label : this.labels.values()) {
+            if (this.belongs(label.name,name)) { label.x=x; label.centered=true; }
+        }
+        for (final Button button : this.buttons) {
+            if (this.belongs(button.name,name)) { button.x=x-button.width*0.5+button.originX; }
+        }
+        for (final Actor actor : this.pieces) {
+            if (actor.matches(name) && actor.depth==0) { actor.x=x-actor.width*0.5; }
+        }
     }
 
     protected void centerOverlay(final String name) {
@@ -926,6 +948,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
             GDWebScene.this.overlayProxy(name, x, y, width, size);
             final Actor actor = GDWebScene.this.last();
             this.captions.put(actor, label);
+            actor.visible=true;
             this.views.put(actor, new View(width, size));
         }
 
@@ -941,7 +964,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
 
         void drawLabels(final Context2d context) {
             for (final Actor actor : this.captions.keySet()) {
-                if (!GDWebScene.this.pieces.contains(actor)) { continue; }
+                if (!actor.visible || !GDWebScene.this.visibleLayer(actor.layer) || !GDWebScene.this.pieces.contains(actor)) { continue; }
                 final View view = this.views.get(actor);
                 context.save();
                 context.translate(actor.x, actor.y);
@@ -1166,6 +1189,13 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
     }
 
     protected double dimension(final String name, final boolean horizontal) {
+        if (this.labels.containsKey(name)) {
+            final Caption label=this.labels.get(name);
+            if (!horizontal) { return label.size; }
+            final Context2d context=this.controls.getContext2d();
+            context.setFont(label.size+"px sans-serif");
+            return context.measureText(label.text).getWidth();
+        }
         if (this.markers.containsKey(name)) {
             final Marker marker = this.marker(name);
             return horizontal ? marker.width : marker.height;
@@ -1379,6 +1409,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
             final double h = button.height > 0 ? button.height : icon.getHeight();
             final double x = button.x - (button.centered ? w * 0.5 : button.originX * w / icon.getWidth());
             final double y = button.y - (button.centered ? h * 0.5 : button.originY * h / icon.getHeight());
+            context.setGlobalAlpha(button.opacity);
             if (!button.checked.isEmpty() && this.tool(button.name).equals(button.animation)) {
                 context.drawImage(this.panelImages.get(button.checked), x, y, w, h);
             } else if (this.panelText.containsKey(button)) {
@@ -1401,6 +1432,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
                 context.setStrokeStyle("#ffb633");
                 context.strokeRect(x, y, w, h);
             }
+            context.setGlobalAlpha(1);
         }
         this.overlays.paint(context);
         this.tweens.drawLabels(context);
@@ -1426,6 +1458,17 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
         }
         for (final WebDialog dialog : this.dialogs) {
             if (this.visibleLayer(dialog.layer)) { context.drawImage(dialog.canvas, dialog.x, dialog.y); }
+        }
+        if ("portrait".equals(this.screenOrientation) && this.screenWidth>this.screenHeight
+                || "landscape".equals(this.screenOrientation) && this.screenWidth<=this.screenHeight) {
+            context.save();
+            context.setFillStyle("rgba(0,0,0,0.8)");
+            context.fillRect(0,0,this.width,this.height);
+            context.setFont("bold 30px sans-serif");
+            context.setFillStyle("#ffffff");
+            context.setTextAlign("center");
+            context.fillText(this.rotationMessage,this.width*0.5,this.height*0.5);
+            context.restore();
         }
     }
 
@@ -1565,7 +1608,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
     protected void sound(final String file, final double volume, final double rate) {
         final int dot = file.lastIndexOf('.');
         final String stem = (dot < 0 ? file : file.substring(0, dot)).toLowerCase().replace(' ', '_');
-        this.pendingSounds.put("wav/" + stem, (float)Math.max(0, Math.min(1, volume / 100)));
+        this.pendingSounds.put("wav/" + stem, (float)this.soundLevel(volume));
     }
 
     protected GDWebScene nextScene(final int index) throws Exception { return this; }
@@ -1639,6 +1682,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
     }
 
     private void initialize(final Platform platform, final GDWebSceneRenderer renderer) {
+        this.bindStorage(this.title,key -> platform.storage().getItem(key),(key,value) -> platform.storage().setItem(key,value));
         if (this.spheres.customSolver) {
             this.spheres.useTriangles(actor -> renderer.collisionTriangles(actor,actor.asset));
         }
@@ -1725,6 +1769,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
             try {
                 final GDWebScene previous = this.current;
                 this.current = previous.nextScene(previous.pendingScene);
+                this.current.globalVolume=previous.globalVolume;
                 this.current.sceneIndex = previous.pendingScene;
                 previous.placements.transfer(this.current);
                 if (previous.pushPending) { this.savedScenes.add(previous); }
@@ -1908,6 +1953,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
         final int h = Math.round(platform.graphics().viewHeight());
         if (w <= 0 || h <= 0) { return; }
         this.screenWidth = w;
+        this.adaptViewport((int)w,(int)h);
         this.screenHeight = h;
         final double focal = GDScenePointer.focalLength(w, h, this.width, this.height, this.fov);
         this.pointer.camera(this.cameraX, this.cameraY, this.cameraZ, this.yaw, this.pitch, w, h, focal);

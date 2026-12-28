@@ -396,6 +396,10 @@ class GDInstructionOperands {
         if (open >= 0 && expression.endsWith(")")) {
             final String function = expression.substring(0, open);
             final String arg = expression.substring(open + 1, expression.length() - 1).trim();
+            if (function.startsWith("DialogueTree::")) {
+                return this.state.dialogue.expression(GDInstructionOperands.term(function.substring("DialogueTree::".length())),
+                        GDInstructionOperands.unquote(arg));
+            }
             if (function.endsWith(".ItemIcon") || function.endsWith(".EquippedItem") || function.endsWith(".FailureReason")) {
                 this.collect(function.substring(0,function.indexOf('.')),this.other);
                 if (this.other.isEmpty()) { return ""; }
@@ -882,6 +886,9 @@ class GDInstructionOperands {
                         }
                         if (method.equals("Charges") || method.equals("this.gdUtil.Charges")) { return layer.abilities.charges(this.text(arg)); }
                         if (method.equals("ForceLength")) { return this.state.eventForces.speed(layer); }
+                        if (method.equals("ForceX") || method.equals("ForceY")) {
+                            return this.state.eventForces.component(layer, method.equals("ForceX"), this.state.frameIndex());
+                        }
                         if (method.equals("ForceAngle")) { return this.state.eventForces.angle(layer); }
                         if (method.equals("ObjectTimerElapsedTime")) {
                             return this.state.readObjectTimer(layer,this.text(arg));

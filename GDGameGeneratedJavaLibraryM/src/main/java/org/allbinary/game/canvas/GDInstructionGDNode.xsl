@@ -81,6 +81,24 @@
                 private final GDInstruction instruction = new GDInstruction(this.globals, this.gameGlobals,
                     this.gameGlobals.channelSoundArray, <xsl:call-template name="instructionParameters"/>)
                     <xsl:variable name="conditionType" select="type/value"/>
+                    <!-- A group can contain many characters. Keep the member whose state and contact matched. -->
+                    <xsl:variable name="dialogueTarget" select="substring-before(../actions[type/value='DialogueTree::StartDialogueFromBranch']/parameters[1],'.VariableString(')"/>
+                    <xsl:if test="string-length($dialogueTarget) &gt; 0">
+                        <xsl:variable name="dialogueContact" select="../conditions[type/value='CollisionNP' and parameters[2]=$dialogueTarget][1]"/>
+                        <xsl:choose>
+                            <xsl:when test="$conditionType='VarObjetTxt' and parameters[1]=$dialogueTarget and $dialogueContact">
+                                .withInstanceFilters(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,new int[0])
+                            </xsl:when>
+                            <xsl:when test="$conditionType='CollisionNP' and parameters[2]=$dialogueTarget">
+                                .withCollisionTargets(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,this.gameGlobals.tempGameLayerArray)
+                                .withCollisionActionContext(this.gameGlobals.tempGameLayerArray,<xsl:value-of select="count(//objectsGroups)+count(//objects)"/>)
+                                .withInstanceFilters(-1,new int[]{<xsl:for-each select="preceding-sibling::conditions[type/value='VarObjetTxt' and parameters[1]=$dialogueTarget]"><xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,</xsl:for-each>})
+                            </xsl:when>
+                            <xsl:when test="$conditionType='DialogueTree::StartDialogueFromBranch' and $dialogueContact">
+                                .withInstanceFilters(-1,new int[]{<xsl:value-of select="number(substring(generate-id($dialogueContact),2)-65536)"/>})
+                            </xsl:when>
+                        </xsl:choose>
+                    </xsl:if>
             <!-- A contact picks both participants, including the specific member of an object group. -->
             <xsl:variable name="contactPicks" select="(preceding-sibling::conditions | ../conditions[current()/self::actions] | ancestor::events[position() &gt; 1]/conditions)[(type/value='Physics2::Collision' or type/value='Physics2::CollisionStarted') and (parameters[1]=$objectName or parameters[3]=$objectName)]"/>
             <xsl:choose>

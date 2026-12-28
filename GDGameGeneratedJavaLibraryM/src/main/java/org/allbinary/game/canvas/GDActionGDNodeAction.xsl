@@ -342,6 +342,9 @@ Created By: Travis Berthelot
 
                     <xsl:variable name="groupCreate" select="$typeValue='Create' and ancestor::events[conditions[type/value='MouseButtonPressed'] and conditions[type/value='BuiltinCommonInstructions::Once'] and conditions[type/value='IsCursorOnObject']/parameters[1]=ancestor::layouts[1]/objectsGroups/name] and ancestor::layouts[1]/objects/name=parameters[2]"/>
                     <xsl:choose>
+                    <xsl:when test="starts-with($typeValue, 'DialogueTree::') or parameters[contains(., 'DialogueTree::')]">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="($typeValue='SetStringVariable' or $typeValue='SetBooleanVariable') and
                                     /game/variables[type='structure']/name=substring-before(parameters[1],'.')">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
@@ -696,7 +699,9 @@ Created By: Travis Berthelot
                     </xsl:when>
                     <xsl:when test="($typeValue = 'AnimatableCapability::AnimatableBehavior::SetName' and parameters[3] = '=' and starts-with(parameters[4], '&quot;') and substring(parameters[4], string-length(parameters[4])) = '&quot;') or
                                 ($typeValue = 'AnimatableCapability::AnimatableBehavior::SetSpeedScale' and parameters[3] = '=' and number(parameters[4]) = number(parameters[4])) or
-                                ($typeValue = 'AddForceXY' and (not(string(parameters[2])) or not(string(parameters[3]))))">
+                            ($typeValue = 'AddForceXY' and (not(string(parameters[2])) or not(string(parameters[3])) or
+                            contains(parameters[2],'.ForceX(') or contains(parameters[2],'.ForceY(') or
+                            contains(parameters[3],'.ForceX(') or contains(parameters[3],'.ForceY(')))">
                         <xsl:call-template name="instructionMethods">
                             <xsl:with-param name="forExtension" select="$forExtension"/>
                         </xsl:call-template>

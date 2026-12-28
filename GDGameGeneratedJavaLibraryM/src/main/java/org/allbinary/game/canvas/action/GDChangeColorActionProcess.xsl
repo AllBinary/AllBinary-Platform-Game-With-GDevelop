@@ -93,13 +93,7 @@ Created By: Travis Berthelot
 <xsl:text>                        </xsl:text><xsl:value-of select="$paramOneNameObjectsGroups" />GDGameLayer<xsl:for-each select="parameters" ><xsl:if test="position() = 1" >.gdObject.basicColor = this.gdUtil.createTint(
                         </xsl:if>
                         <xsl:if test="position() != 1" >basicColorUtil.getARGB(255, 
-                            <xsl:call-template name="string-replace-all" >
-                                <xsl:with-param name="text" >
-                                    <xsl:value-of select="translate(translate(translate(text(), '\&quot;', ''), ';', ','), '+', '')" />
-                                </xsl:with-param>
-                                <xsl:with-param name="find" >ToString(</xsl:with-param>
-                                <xsl:with-param name="replacementText" >ToNotString(</xsl:with-param>
-                            </xsl:call-template>
+                            <xsl:call-template name="gdColorComponents"/>
                         </xsl:if>
                         <xsl:if test="position() = last()" >));</xsl:if></xsl:for-each>
 
@@ -167,13 +161,7 @@ Created By: Travis Berthelot
                         <xsl:if test="position() = 1" >(((GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="text()" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="text()" />GDGameLayerList.get(index))).gdObject.basicColor = this.gdUtil.createTint(
                         </xsl:if>
                         <xsl:if test="position() != 1" >basicColorUtil.getARGB(255, 
-                            <xsl:call-template name="string-replace-all" >
-                                <xsl:with-param name="text" >
-                                    <xsl:value-of select="translate(translate(translate(text(), '\&quot;', ''), ';', ','), '+', '')" />
-                                </xsl:with-param>
-                                <xsl:with-param name="find" >ToString(</xsl:with-param>
-                                <xsl:with-param name="replacementText" >ToNotString(</xsl:with-param>
-                            </xsl:call-template>
+                            <xsl:call-template name="gdColorComponents"/>
                         </xsl:if>
                         <xsl:if test="position() = last()" >));</xsl:if>
                     </xsl:for-each>
@@ -205,13 +193,7 @@ Created By: Travis Berthelot
                         <xsl:value-of select="text()" />GDGameLayer.gdObject.basicColor = this.gdUtil.createTint(
                         </xsl:if>
                         <xsl:if test="position() != 1" >basicColorUtil.getARGB(255, 
-                            <xsl:call-template name="string-replace-all" >
-                                <xsl:with-param name="text" >
-                                    <xsl:value-of select="translate(translate(translate(text(), '\&quot;', ''), ';', ','), '+', '')" />
-                                </xsl:with-param>
-                                <xsl:with-param name="find" >ToString(</xsl:with-param>
-                                <xsl:with-param name="replacementText" >ToNotString(</xsl:with-param>
-                            </xsl:call-template>
+                            <xsl:call-template name="gdColorComponents"/>
                         </xsl:if>
                         <xsl:if test="position() = last()" >));</xsl:if>
                     </xsl:for-each>
@@ -246,6 +228,30 @@ Created By: Travis Berthelot
                             throw new RuntimeException();
                         }
         
+    </xsl:template>
+
+    <!-- Strip only the concatenation operators around channel separators.
+         Arithmetic inside a colour expression must reach Java unchanged. -->
+    <xsl:template name="gdColorComponents">
+        <xsl:variable name="components">
+            <xsl:call-template name="string-replace-all">
+                <xsl:with-param name="text" select="translate(text(), '\&quot; ', '')"/>
+                <xsl:with-param name="find">+;+</xsl:with-param>
+                <xsl:with-param name="replacementText">;</xsl:with-param>
+            </xsl:call-template>
+        </xsl:variable>
+        <xsl:variable name="numeric">
+            <xsl:call-template name="string-replace-all">
+                <xsl:with-param name="text" select="translate($components, ';', ',')"/>
+                <xsl:with-param name="find">this.gdUtil.LargeNumberToString(</xsl:with-param>
+                <xsl:with-param name="replacementText">(int)(</xsl:with-param>
+            </xsl:call-template>
+        </xsl:variable>
+        <xsl:call-template name="string-replace-all">
+            <xsl:with-param name="text" select="$numeric"/>
+            <xsl:with-param name="find">ToString(</xsl:with-param>
+            <xsl:with-param name="replacementText">ToNotString(</xsl:with-param>
+        </xsl:call-template>
     </xsl:template>
 
 </xsl:stylesheet>

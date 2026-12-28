@@ -126,7 +126,8 @@ Created By: Travis Berthelot
                 }    
 
                 <xsl:variable name="hasMoreThanOneImage" ><xsl:for-each select="animations" ><xsl:for-each select="directions/sprites/image" ><xsl:if test="position() != 1" >found</xsl:if></xsl:for-each></xsl:for-each></xsl:variable>
-                <xsl:variable name="hasMoreThanOneImageOrRotationDisabled" ><xsl:if test="contains($hasMoreThanOneImage, 'found')" >found</xsl:if><xsl:if test="/game/properties/custom[name = name and rotation]" >found</xsl:if></xsl:variable>
+                <!-- A statically baked nine-slice has one full-size frame and no rotational atlas. -->
+                <xsl:variable name="hasMoreThanOneImageOrRotationDisabled" ><xsl:if test="(topMargin and bottomMargin and count(animations/directions/sprites)=1 and starts-with(animations/directions/sprites/image,'gdpanel')) or contains($hasMoreThanOneImage, 'found')" >found</xsl:if><xsl:if test="/game/properties/custom[name = name and rotation]" >found</xsl:if></xsl:variable>
                 <xsl:variable name="hasOriginPointX" ><xsl:if test="not((animations/directions/sprites/originPoint/x)[1] != 0)" >found</xsl:if></xsl:variable>
                 final AnimationInterfaceFactoryInterface[] <xsl:value-of select="name" />AnimationInterfaceFactoryInterfaceArray = new AnimationInterfaceFactoryInterface[] {
                 <xsl:for-each select="animations" >
@@ -143,7 +144,8 @@ Created By: Travis Berthelot
                     <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />],
                     PrimitiveIntUtil.getArrayInstance(),
                     //)
-                    <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getWidth() / <xsl:value-of select="count(directions/sprites)" />, <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getHeight()
+                    <!-- GDObjectResources supplies one blank image for an empty animation. -->
+                    <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getWidth() / <xsl:value-of select="count(directions/sprites) + number(not(directions/sprites))" />, <xsl:value-of select="$name" />ImageArray[<xsl:value-of select="position() - 1" />].getHeight()
                                 <!-- One offset pair per animation. Sprite instances without an explicit
                      size use the same zero offsets as those with a custom size. -->
                     <xsl:choose>
@@ -267,7 +269,8 @@ Created By: Travis Berthelot
                 <xsl:for-each select="animations">
                     <xsl:variable name="row" select="position()-1"/>
                     <xsl:variable name="rotating" select="not(contains($hasMoreThanOneImageOrRotationDisabled, 'found'))"/>
-                rectangleArrayOfArrays[<xsl:value-of select="$row"/>] = new Rectangle[<xsl:choose><xsl:when test="$rotating">360</xsl:when><xsl:otherwise><xsl:value-of select="count(directions[1]/sprites)"/></xsl:otherwise></xsl:choose>];
+                    <!-- GDObjectResources supplies one blank image for an empty animation. -->
+                rectangleArrayOfArrays[<xsl:value-of select="$row"/>] = new Rectangle[<xsl:choose><xsl:when test="$rotating">360</xsl:when><xsl:otherwise><xsl:value-of select="count(directions[1]/sprites) + number(not(directions[1]/sprites))"/></xsl:otherwise></xsl:choose>];
                     <xsl:for-each select="directions[1]/sprites[not($rotating) or position()=1]">
                         <xsl:variable name="frame" select="position()-1"/>
                         <xsl:variable name="mask" select="customCollisionMask[1]/array"/>

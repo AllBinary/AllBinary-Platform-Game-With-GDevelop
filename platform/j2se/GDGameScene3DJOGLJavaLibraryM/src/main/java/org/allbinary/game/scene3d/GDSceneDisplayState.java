@@ -71,7 +71,7 @@ public class GDSceneDisplayState<Actor extends GDSceneBody> extends GDSceneEvent
     protected static class Caption {
         final String name;
         double x;
-        final double y;
+        double y;
         final double size;
         final double width;
         final String rgb;
@@ -263,7 +263,7 @@ public class GDSceneDisplayState<Actor extends GDSceneBody> extends GDSceneEvent
 
     protected void smoothFollow(final double seconds) {
         for (final Actor piece : this.pieces) {
-            if (piece.smooth>0) {
+            if (piece.smoothEnabled && piece.smooth>0) {
                 final double weight=1-Math.pow(1-Math.min(1,piece.smooth),seconds);
                 if (piece.followX) { this.cameraX=this.lerp(this.cameraX,piece.x+piece.offsetX,weight); }
                 if (piece.followY) { this.cameraY=this.lerp(this.cameraY,piece.y+piece.offsetY,weight); }
@@ -327,6 +327,12 @@ public class GDSceneDisplayState<Actor extends GDSceneBody> extends GDSceneEvent
                 moving.y+=Math.copySign(overlapY,dy);
                 moving.vy=0;
             }
+        }
+    }
+
+    protected void opacity(final String name,final double value) {
+        for (final Button button : this.buttons) {
+            if (this.belongs(button.name,name)) { button.opacity=(float)Math.max(0,Math.min(1,value/255)); }
         }
     }
 

@@ -43,7 +43,21 @@ final class GDSceneSphereMotion<Piece extends GDSceneBody> {
     }
 
     boolean customSolver;
-    String statistics() { return this.solver.statistics(this.pieces); }
+    String statistics() {
+        final String readings=this.solver.statistics(this.pieces);
+        if (this.characterMotion || readings.isEmpty()) { return readings; }
+        String moving="";
+        String paddle="";
+        for (final Piece body : this.pieces) {
+            if (!body.physicsActive || !body.carControllers.isEmpty()) { continue; }
+            if (body.pushable && moving.isEmpty()) {
+                moving=" dynamic="+body.name+" at="+Math.round(body.x)+","+Math.round(body.y)+","+Math.round(body.z);
+            } else if (body.kinematic && paddle.isEmpty()) {
+                paddle=" kinematic="+body.name+" at="+Math.round(body.x)+","+Math.round(body.y)+","+Math.round(body.z);
+            }
+        }
+        return readings+moving+paddle;
+    }
     void useSolver(final Solver<Piece> solver) {
         this.solver = solver;
         this.customSolver = true;

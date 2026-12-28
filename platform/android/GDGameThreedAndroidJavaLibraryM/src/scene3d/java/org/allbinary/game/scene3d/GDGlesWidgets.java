@@ -12,7 +12,7 @@ import javax.microedition.khronos.opengles.GL10;
 import org.allbinary.game.scene3d.GDGlesScene.GlesActor;
 
 /** Scene-authored overlays, reticles, bars and interactive sliders. */
-final class GDGlesWidgets {
+final class GDGlesWidgets extends GDSceneEventState.WidgetBindings<GlesActor> {
     private final GDGlesScene scene;
     private final ArrayList<Slider> sliders=new ArrayList<>();
     boolean enabled;
@@ -24,6 +24,7 @@ final class GDGlesWidgets {
         final double maximum;
         final double duration;
         final double[] padding;
+        double unitWidth;
 
         Bar(final String name,final String border,final String image,final double width,final double height,
                 final double initial,final double maximum,final double duration,final double[] padding) {
@@ -92,13 +93,19 @@ final class GDGlesWidgets {
         this.bars.put(name,new Bar(name,background,fill,width,height,initial,maximum,duration,padding));
     }
 
+    void define(final String name,final String background,final String fill,final double width,final double height,
+            final double initial,final double maximum,final double duration,final double[] padding,final double unitWidth) {
+        this.define(name,background,fill,width,height,initial,maximum,duration,padding);
+        this.bars.get(name).unitWidth=unitWidth;
+    }
+
     void label(final String name,final String font,final double size,final String color) {
         this.definitions.put(name,new GDGlesLabel(name,0,0,font,size,color,""));
     }
 
     boolean hasBars() { return !this.bars.isEmpty(); }
 
-    boolean hasLabel(final String name) { return this.definitions.containsKey(name); }
+    boolean hasLabel(final String name) { return this.definitions.containsKey(name) || this.cursorAreas.contains(name); }
 
     void create(final String name,final double x,final double y,final String layer,final double width,final double height) {
         final GlesActor actor=new GlesActor(name,"",new String[0],false,false,false,x,y,0,width,height,0,0,0);
@@ -185,7 +192,15 @@ final class GDGlesWidgets {
             final double[] pad=bar.padding;
             bar.background.move(item.x,item.y);
             bar.background.resize(item.width,item.height);
-            this.scene.meshes.get(bar.background.textureKey).draw(gl,bar.background);
+            if (!bar.background.asset.isEmpty()) { this.scene.meshes.get(bar.background.textureKey).draw(gl,bar.background); }
+            if (bar.unitWidth>0) {
+                bar.fill.resize(bar.unitWidth,item.height);
+                for (int unit=0;unit<(int)Math.floor(ratio*bar.maximum);unit++) {
+                    bar.fill.move(item.x+unit*bar.unitWidth,item.y);
+                    this.scene.meshes.get(bar.fill.textureKey).draw(gl,bar.fill);
+                }
+                continue;
+            }
             bar.fill.move(item.x+pad[0],item.y+pad[1]);
             bar.fill.resize((item.width-pad[0]-pad[2])*ratio,item.height-pad[1]-pad[3]);
             this.scene.meshes.get(bar.fill.textureKey).draw(gl,bar.fill);
@@ -223,7 +238,7 @@ final class GDGlesWidgets {
         }
     }
 
-    GDGlesWidgets(final GDGlesScene scene) { this.scene=scene; }
+    GDGlesWidgets(final GDGlesScene scene) { super(scene); this.scene=scene; }
 
     void slider(final String name,final String border,final String fill,final String knob,final double x,final double y,
             final double width,final double height,final double minimum,final double maximum,final double step,final double value) {
@@ -237,7 +252,7 @@ final class GDGlesWidgets {
             for (final GlesActor pose:poses.values()) { this.scene.prepare(gl,pose); }
         }
         for (final Bar bar:this.bars.values()) {
-            this.scene.prepare(gl,bar.background);
+            if (!bar.background.asset.isEmpty()) { this.scene.prepare(gl,bar.background); }
             this.scene.prepare(gl,bar.fill);
         }
         for (final Slider slider:this.sliders) {
@@ -245,6 +260,21 @@ final class GDGlesWidgets {
             this.scene.prepare(gl,slider.fill);
             this.scene.prepare(gl,slider.knob);
             slider.change(slider.border.variables.get("Value"));
+        }
+    }
+
+    void activateSlider(final String name,final boolean enabled) {
+        for (final Slider slider:this.sliders) {
+            if (slider.border.name.equals(name)) {
+                slider.border.variables.put("Disabled",enabled ? 0.0 : 1.0);
+                if (!enabled) { slider.held=false; }
+            }
+        }
+    }
+
+    void setSlider(final String name,final double value) {
+        for (final Slider slider:this.sliders) {
+            if (slider.border.name.equals(name)) { slider.change(value); }
         }
     }
 
@@ -258,6 +288,8 @@ final class GDGlesWidgets {
     boolean touch(final int action,final double x,final double y) {
         for (final Slider slider:this.sliders) {
             final GlesActor bar=slider.border;
+            if (!bar.visible || !this.scene.layerVisible(bar.layer)) { slider.held=false; continue; }
+            if (bar.variables.getOrDefault("Disabled",0.0)!=0) { continue; }
             if (action==MotionEvent.ACTION_DOWN && x>=bar.x && x<=bar.x+bar.width && y>=bar.y && y<=bar.y+bar.height) {
                 slider.held=true;
             }
@@ -307,6 +339,7 @@ final class GDGlesWidgets {
             gl.glPopMatrix();
         }
         for (final Slider slider:this.sliders) {
+            if (!slider.border.visible || !this.scene.layerVisible(slider.border.layer)) { continue; }
             this.scene.meshes.get(slider.border.textureKey).draw(gl,slider.border);
             this.scene.meshes.get(slider.fill.textureKey).draw(gl,slider.fill);
             this.scene.meshes.get(slider.knob.textureKey).draw(gl,slider.knob);
