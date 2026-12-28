@@ -1416,6 +1416,9 @@ Created By: Travis Berthelot
 
                 </xsl:when>
 
+                <xsl:when test="$typeValue = 'ObjectSlicer::SliceObjectIntoPieces'">
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$typeValue = 'SetNumberObjectVariableTxt'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>

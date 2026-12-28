@@ -11,9 +11,13 @@ public final class GDWorldImage {
     private int[] original = new int[0];
     private boolean suppliedFrame;
 
-    public void setFrame(final int[] pixels) {
+    public synchronized void setFrame(final int[] pixels) {
         if (pixels.length!=this.width*this.height) { throw new IllegalArgumentException("Incorrect frame dimensions"); }
-        this.original = pixels;
+        // The producer clears its raster for the next pose while Android may still paint this one.
+        if (this.original.length != pixels.length) {
+            this.original = new int[pixels.length];
+        }
+        System.arraycopy(pixels, 0, this.original, 0, pixels.length);
         this.suppliedFrame = true;
         this.lastAngle = -1;
     }
@@ -213,7 +217,7 @@ public final class GDWorldImage {
         this.draw(graphics,x,y,angle,w,h,0xffffffff);
     }
 
-    public void draw(final Graphics graphics, final int x, final int y, final int angle, final int w, final int h, final int tint) {
+    public synchronized void draw(final Graphics graphics, final int x, final int y, final int angle, final int w, final int h, final int tint) {
         if (w<=0 || h<=0) { return; }
         final int heading = Math.floorMod(angle,360);
         if (this.suppliedFrame && heading==0 && w==this.width && h==this.height && tint==0xffffffff) {

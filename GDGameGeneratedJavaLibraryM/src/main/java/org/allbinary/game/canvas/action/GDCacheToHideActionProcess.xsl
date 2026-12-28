@@ -66,6 +66,11 @@ Created By: Travis Berthelot
                             for(int index2 = 0; index2 <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size2; index2++) {
 <!--                            //if(gdObjectList.size() <xsl:text disable-output-escaping="yes" >&gt;</xsl:text> 0) {-->
                                 gdGameLayer = (GDGameLayer) gdGameLayerList.get(index2);
+                                <xsl:if test="../conditions[type/value='SourisSurObjet' and parameters[1]=$name and not(type/inverted='true')]">
+                                if (!this.globals.instructions.overPointer(gdGameLayer, this.gdUtil.MouseX(), this.gdUtil.MouseY())) {
+                                    continue;
+                                }
+                                </xsl:if>
                                 gdGameLayer.setVisible(false);
 <!--                                //gdObject = (GDObject) gdGameLayer.gdObject;
                                 //result = result <xsl:text disable-output-escaping="yes" >&amp;&amp;</xsl:text> 

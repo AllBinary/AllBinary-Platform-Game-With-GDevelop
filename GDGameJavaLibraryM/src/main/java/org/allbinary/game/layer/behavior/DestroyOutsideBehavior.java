@@ -16,7 +16,7 @@ package org.allbinary.game.layer.behavior;
 import javax.microedition.lcdui.Graphics;
 import org.allbinary.game.layer.GDGameLayer;
 import org.allbinary.game.layout.GDObject;
-import org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton;
+import org.allbinary.game.layout.GDUtil;
 import org.allbinary.util.BasicArrayList;
 
 /**
@@ -25,7 +25,8 @@ import org.allbinary.util.BasicArrayList;
  */
 public class DestroyOutsideBehavior extends GDBehavior {
 
-    private final GameTickDisplayInfoSingleton gameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance();
+    // Object positions are in scene coordinates even when the physical canvas is smaller.
+    private final GDUtil gdUtil = GDUtil.getInstance();
 
     @Override
     public boolean process(final BasicArrayList gameLayerList, final int index, final Graphics graphics) {
@@ -34,6 +35,11 @@ public class DestroyOutsideBehavior extends GDBehavior {
     }
 
     public boolean process(final BasicArrayList gameLayerList, final int index, final Graphics graphics, final double border) {
+        return this.process(gameLayerList, index, graphics, border, this.SceneWindowWidth(), this.SceneWindowHeight());
+    }
+
+    public boolean process(final BasicArrayList gameLayerList, final int index, final Graphics graphics,
+            final double border, final int sceneWidth, final int sceneHeight) {
         final GDGameLayer gameLayer = (GDGameLayer) gameLayerList.get(index);
         final GDObject gdObject = gameLayer.gdObject;
 
@@ -41,11 +47,11 @@ public class DestroyOutsideBehavior extends GDBehavior {
             return false;
         }
 
-        if(gdObject.xP > this.SceneWindowWidth() + gdObject.Width(graphics) + border) {
+        if(gdObject.xP > sceneWidth + gdObject.Width(graphics) + border) {
             return true;
         }
 
-        if(gdObject.yP > this.SceneWindowHeight() + gdObject.Height(graphics) + border) {
+        if(gdObject.yP > sceneHeight + gdObject.Height(graphics) + border) {
             return true;
         }
 
@@ -61,11 +67,11 @@ public class DestroyOutsideBehavior extends GDBehavior {
     }
 
     public int SceneWindowWidth() {
-        return this.gameTickDisplayInfoSingleton.getLastWidth();
+        return this.gdUtil.SceneWindowWidth();
     }
 
     public int SceneWindowHeight() {
-        return this.gameTickDisplayInfoSingleton.getLastHeight();
+        return this.gdUtil.SceneWindowHeight();
     }
 
 }

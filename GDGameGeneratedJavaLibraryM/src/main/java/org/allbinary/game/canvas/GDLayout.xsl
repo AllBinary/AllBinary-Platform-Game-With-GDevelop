@@ -665,7 +665,8 @@ Created By: Travis Berthelot
                                <xsl:if test="type = 'DestroyOutsideBehavior::DestroyOutside'" >
                                //this.logUtil.putF("Behavior objectName=<xsl:value-of select="$objectName" /> name=<xsl:value-of select="name" /> as <xsl:value-of select="type" /> extraBorder=<xsl:value-of select="extraBorder" />: check", this, this.commonStrings.PROCESS);
                                if(this.globals.destroyOutsideBehavior.process(this.globals.<xsl:value-of select="$objectName" />GDGameLayerList, index, this.globals.graphics,
-                                       <xsl:choose><xsl:when test="extraBorder"><xsl:value-of select="extraBorder"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>)) {
+                                       <xsl:choose><xsl:when test="extraBorder"><xsl:value-of select="extraBorder"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
+                                       GDGameGlobals.WINDOW_WIDTH, GDGameGlobals.WINDOW_HEIGHT)) {
                                    //this.logUtil.putF("Behavior objectName=<xsl:value-of select="$objectName" /> name=<xsl:value-of select="name" /> as <xsl:value-of select="type" /> extraBorder=<xsl:value-of select="extraBorder" />: remove", this, this.commonStrings.PROCESS);
                                    removeList.add(this.globals.<xsl:value-of select="$objectName" />GDGameLayerList.get(index));
                                }

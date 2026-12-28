@@ -102,38 +102,9 @@ Created By: Travis Berthelot
                         </xsl:if>
                         
                         <xsl:if test="not(contains($hasObjectVariable, 'found') or contains($hasObjectGroup2, 'found'))" >
-                            
-                        <xsl:variable name="fourthParam" ><xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
-                        //fourthParam=<xsl:value-of select="$fourthParam" />
-                        <xsl:if test="contains($fourthParam, 'Variable')" >
-                        <xsl:for-each select="parameters" >
-                            <xsl:if test="position() = 1" >
-                                //2a
-                                //final GDObject gdObject = gameLayer.gdObject;
-                                gameLayer.getIndexedAnimationInterface().setFrame(gameLayer.<xsl:value-of select="substring-after($fourthParam, '.')" />);
-                            </xsl:if>
-                        </xsl:for-each>
-                        </xsl:if>
-                        <xsl:if test="not(contains($fourthParam, 'Variable'))" >
-                            
-                        <xsl:variable name="fourthParamBeforePeriod" ><xsl:value-of select="substring-before($fourthParam, '.')" /></xsl:variable>
-                        <xsl:if test="string-length($fourthParamBeforePeriod) > 0" >
-                            //fourthParamBeforePeriod=<xsl:value-of select="$fourthParamBeforePeriod" /> - We will get the first and hopefully only GameLayer
-                            <xsl:variable name="gameLayerName" ><xsl:value-of select="$fourthParamBeforePeriod" /></xsl:variable>
-                            <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$gameLayerName" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$gameLayerName" /></xsl:variable>
-                            final GDGameLayer <xsl:value-of select="$gameLayerName" />GDGameLayer = (GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="$gameLayerName" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$gameLayerName" />GDGameLayerList.get(0);
-                            final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$gameLayerName" /> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$gameLayerName" />GDGameLayer.gdObject;
-                        </xsl:if>
-
-                        <xsl:for-each select="parameters" >
-                            <xsl:if test="position() = 1" >
-                                //3a
-                                //final GDObject gdObject = gameLayer.gdObject;
-                                gameLayer.getIndexedAnimationInterface().setFrame(gameLayer.<xsl:value-of select="substring-after($fourthParam, '.')" />);
-                            </xsl:if>
-                        </xsl:for-each>
-                        </xsl:if>
-
+                            <xsl:call-template name="setAnimationFrameExpression">
+                                <xsl:with-param name="layer">gameLayer</xsl:with-param>
+                            </xsl:call-template>
                         </xsl:if>
                         
                         <xsl:if test="contains($hasObjectVariable, 'found')" >
@@ -238,38 +209,9 @@ Created By: Travis Berthelot
                             
                         </xsl:if>
                         <xsl:if test="not(contains($hasObjectVariable, 'found') or contains($hasObjectGroup2, 'found'))" >
-
-                        <xsl:variable name="fourthParam" ><xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
-                        //fourthParam=<xsl:value-of select="$fourthParam" />
-                        <xsl:if test="contains($fourthParam, 'Variable')" >
-                        <xsl:for-each select="parameters" >
-                            <xsl:if test="position() = 1" >
-                                //2b
-                                //final GDObject gdObject = gameLayer.gdObject;
-                                gameLayer.getIndexedAnimationInterface().setFrame(gameLayer.<xsl:value-of select="substring-after($fourthParam, '.')" />);
-                            </xsl:if>
-                        </xsl:for-each>
-                        </xsl:if>
-                        <xsl:if test="not(contains($fourthParam, 'Variable'))" >
-                            
-                        <xsl:variable name="fourthParamBeforePeriod" ><xsl:value-of select="substring-before($fourthParam, '.')" /></xsl:variable>
-                        <xsl:if test="string-length($fourthParamBeforePeriod) > 0" >
-                            //fourthParamBeforePeriod=<xsl:value-of select="$fourthParamBeforePeriod" />
-                            <xsl:variable name="gameLayerName" ><xsl:value-of select="$fourthParamBeforePeriod" /></xsl:variable>
-                            <xsl:variable name="gdObjectFactory" >GD<xsl:call-template name="objectFactory" ><xsl:with-param name="name" ><xsl:value-of select="$gameLayerName" /></xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param></xsl:call-template>GDObjectsFactory.<xsl:value-of select="$gameLayerName" /></xsl:variable>
-                            final GDGameLayer <xsl:value-of select="$gameLayerName" />GDGameLayer = (GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="$gameLayerName" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="$gameLayerName" />GDGameLayerList.get(0);
-                            final <xsl:value-of select="$gdObjectFactory" /><xsl:text> </xsl:text><xsl:value-of select="$gameLayerName" /> = (<xsl:value-of select="$gdObjectFactory" />) <xsl:value-of select="$gameLayerName" />GDGameLayer.gdObject;
-                        </xsl:if>
-                            
-                        <xsl:for-each select="parameters" >
-                            <xsl:if test="position() = 1" >
-                                //3b
-                                //final GDObject gdObject = gameLayer.gdObject;
-                                gameLayer.getIndexedAnimationInterface().setFrame(gameLayer.<xsl:value-of select="substring-after($fourthParam, '.')" />);
-                            </xsl:if>
-                        </xsl:for-each>
-                        </xsl:if>
-
+                            <xsl:call-template name="setAnimationFrameExpression">
+                                <xsl:with-param name="layer">gameLayer</xsl:with-param>
+                            </xsl:call-template>
                         </xsl:if>
                         
                         <xsl:if test="contains($hasObjectVariable, 'found')" >
@@ -309,25 +251,9 @@ Created By: Travis Berthelot
                         </xsl:if>
                         
                         <xsl:if test="not(contains($hasObjectVariable, 'found') or contains($hasObjectGroup2, 'found'))" >
-                        <xsl:variable name="fourthParam" ><xsl:for-each select="parameters" ><xsl:if test="position() = 4" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
-                        //fourthParam=<xsl:value-of select="$fourthParam" />
-                        <xsl:if test="contains($fourthParam, 'Variable') or contains(text(), '.')" >
-                        <xsl:for-each select="parameters" >
-                            <xsl:if test="position() = 1" >
-                                //2
-                                <xsl:value-of select="$name" />GDGameLayer.getIndexedAnimationInterface().setFrame(<xsl:value-of select="$name" />GDGameLayer.<xsl:value-of select="substring-after($fourthParam, '.')" />);
-                            </xsl:if>
-                        </xsl:for-each>
-                        </xsl:if>
-                        <xsl:if test="not(contains($fourthParam, 'Variable'))" >
-                        <xsl:for-each select="parameters" >
-                            <xsl:if test="position() = 1" >
-                                //3
-                                <xsl:value-of select="$name" />GDGameLayer.getIndexedAnimationInterface().setFrame(<xsl:value-of select="$name" />GDGameLayer.<xsl:value-of select="substring-after($fourthParam, '.')" />);
-                            </xsl:if>
-                        </xsl:for-each>
-                        </xsl:if>
-
+                            <xsl:call-template name="setAnimationFrameExpression">
+                                <xsl:with-param name="layer"><xsl:value-of select="$name" />GDGameLayer</xsl:with-param>
+                            </xsl:call-template>
                         </xsl:if>
                         
                         <xsl:if test="contains($hasObjectVariable, 'found')" >
@@ -375,6 +301,19 @@ Created By: Travis Berthelot
                             throw new RuntimeException();
                         }
 
+    </xsl:template>
+
+    <xsl:template name="setAnimationFrameExpression">
+        <xsl:param name="layer"/>
+        <xsl:variable name="frame" select="normalize-space(parameters[last()])"/>
+        <xsl:value-of select="$layer"/>.getIndexedAnimationInterface().setFrame((int) (
+        <xsl:choose>
+            <!-- Only object expressions need a game layer receiver. -->
+            <xsl:when test="starts-with($frame, concat(parameters[1], '.'))">
+                <xsl:value-of select="$layer"/>.<xsl:value-of select="substring-after($frame, '.')"/>
+            </xsl:when>
+            <xsl:otherwise><xsl:value-of select="$frame"/></xsl:otherwise>
+        </xsl:choose>));
     </xsl:template>
 
 </xsl:stylesheet>

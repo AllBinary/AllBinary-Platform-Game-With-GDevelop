@@ -452,7 +452,7 @@ public final class GDInstructionState {
         return false;
     }
 
-    boolean overPointer(final GDGameLayer layer, final int x, final int y) {
+    public boolean overPointer(final GDGameLayer layer, final int x, final int y) {
         for (final GPoint point : this.clickEnds) {
             if (this.inside(layer, point)) { return true; }
         }
@@ -839,13 +839,25 @@ public final class GDInstructionState {
     private int sampledY;
     private int sampledColor;
     private boolean sampled;
+    private boolean displayImageUnavailable;
 
     // The SWT display image is optional. Keep its classes out of the mobile runtime.
     int channel(final String function, final int x, final int y) throws Exception {
+        if (this.displayImageUnavailable) { return 0; }
         if (!this.sampled || this.sampledX != x || this.sampledY != y) {
-            final Object device = Class.forName("org.microemu.device.DeviceFactory").getMethod("getDevice").invoke(null);
-            final Object display = device.getClass().getMethod("getDeviceDisplay").invoke(device);
-            final Object frame = display.getClass().getMethod("getDisplayImage").invoke(display);
+            final Object frame;
+            try {
+                final Object device = Class.forName("org.microemu.device.DeviceFactory").getMethod("getDevice").invoke(null);
+                final Object display = device.getClass().getMethod("getDeviceDisplay").invoke(device);
+                frame = display.getClass().getMethod("getDisplayImage").invoke(display);
+            } catch (final ClassNotFoundException unavailable) {
+                this.displayImageUnavailable = true;
+                return 0;
+            } catch (final NoSuchMethodException unavailable) {
+                // No readable framebuffer on this backend. A missing sample is transparent.
+                this.displayImageUnavailable = true;
+                return 0;
+            }
             final Object image = frame.getClass().getField("image").get(frame);
             final Object data = image.getClass().getMethod("getImageData").invoke(image);
             final Class<?> type = data.getClass();

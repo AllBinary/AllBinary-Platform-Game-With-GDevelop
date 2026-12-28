@@ -216,6 +216,20 @@
                             </xsl:for-each>
                         })
                     </xsl:for-each>
+                    <xsl:if test="$conditionType='ObjectSlicer::SliceObjectIntoPieces'">
+                        <xsl:variable name="originalName" select="parameters[2]"/>
+                        <xsl:variable name="fragmentName" select="parameters[3]"/>
+                        <xsl:for-each select="$scopeLayout/objects[name=$originalName or name=$scopeLayout/objectsGroups[name=$originalName]/objects/name]">
+                            .withSliceSource("<xsl:value-of select="name"/>","<xsl:value-of select="animations[1]/directions[1]/sprites[1]/image"/>")
+                        </xsl:for-each>
+                        <xsl:if test="../conditions[type/value='SourisSurObjet' and parameters[1]=$originalName]">.withPointerSource()</xsl:if>
+                        <xsl:for-each select="$scopeLayout/objects[name=$fragmentName]">
+                            .withNamedObject("<xsl:value-of select="name"/>",new GDExtensionObjectList(<xsl:value-of select="count($scopeLayout/preceding-sibling::layouts)"/>, "<xsl:value-of select="name"/>",
+                                this.gdObjectsFactory.<xsl:value-of select="name"/>GDObjectFactory, this.resources.<xsl:value-of select="name"/>GDGameLayerFactory,
+                                this.globals.<xsl:value-of select="name"/>GDGameLayerList, this.imageResources.<xsl:value-of select="name"/>Width(0),
+                                this.imageResources.<xsl:value-of select="name"/>Height(0), this.scale))
+                        </xsl:for-each>
+                    </xsl:if>
                     <xsl:if test="$conditionType='CreateByName'">
                         <xsl:variable name="memberGroup" select="parameters[2]"/>
                         <xsl:for-each select="$scopeLayout/objects[name=$scopeLayout/objectsGroups[name=$memberGroup]/objects/name]">

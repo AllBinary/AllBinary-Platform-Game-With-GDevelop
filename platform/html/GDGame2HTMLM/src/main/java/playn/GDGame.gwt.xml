@@ -14,6 +14,10 @@
  * limitations under the License.
 -->
 <module rename-to="gd" >
+  <define-configuration-property name="allbinary.test.blockExternalLaunch" is-multi-valued="false"/>
+  <set-configuration-property name="allbinary.test.blockExternalLaunch" value="false"/>
+  <define-configuration-property name="allbinary.test.mute" is-multi-valued="false"/>
+  <set-configuration-property name="allbinary.test.mute" value="false"/>
   
   <inherits name="playn.Core" />
   <inherits name="playn.Scene" />

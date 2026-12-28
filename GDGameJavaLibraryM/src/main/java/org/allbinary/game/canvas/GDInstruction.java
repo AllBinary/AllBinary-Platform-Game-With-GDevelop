@@ -9,6 +9,8 @@ import java.util.Map;
 import java.util.ArrayList;
 import org.allbinary.game.layer.AllBinaryGameLayerManager;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDWorldImage;
+import javax.microedition.lcdui.Image;
 import org.allbinary.game.layer.GDRenderView;
 import org.allbinary.game.layer.GDChatBubble;
 import org.allbinary.game.layer.GDRichText;
@@ -55,6 +57,56 @@ public final class GDInstruction extends GDInstructionOperands {
     private GDInstructionState.Orbit orbitDefaults = GDInstruction.NO_ORBIT;
 
     private final HashMap<String,GDExtensionObjectList> namedObjects = new HashMap<>();
+    private final HashMap<String,String> sliceImages = new HashMap<>();
+
+    public GDInstruction withSliceSource(final String name, final String resource) {
+        this.sliceImages.put(name, resource);
+        return this;
+    }
+
+    private boolean sliceObjects(final GDGameLayer[] picked) throws Exception {
+        final GDExtensionObjectList factory = this.namedObjects.get(this.p(2));
+        if (factory == null) { return false; }
+        this.collect(this.p(1), this.selection);
+        if (this.selection.isEmpty()) { return false; }
+        final GDGameLayer source = this.sourceLayer(this.selection);
+        if (source == null || !source.isVisible()) { return false; }
+        final String path = this.sliceImages.get(source.gdObject.name);
+        if (path == null || path.isEmpty()) { return false; }
+        final Image image = GDWorldImage.load(path);
+        final int width = source.gdObject.width;
+        final int height = source.gdObject.height;
+        final int columns = Math.max(1, (int) this.n(3));
+        final int rows = Math.max(1, (int) this.n(this.p(6).isEmpty() ? 4 : 6));
+        final int dx = Math.max(1, Math.round((float) width / columns));
+        final int dy = Math.max(1, Math.round((float) height / rows));
+        final int[] pixels = new int[image.getWidth() * image.getHeight()];
+        image.getRGB(pixels, 0, image.getWidth(), 0, 0, image.getWidth(), image.getHeight());
+        // Draw the sampled colour at the fragment's physical dimensions, even for a one-pixel template.
+        final GDWorldImage[] surface = {new GDWorldImage(Image.createRGBImage(new int[]{0xffffffff}, 1, 1, true))};
+        boolean created = false;
+        for (int y = 0; y < height; y += dy) {
+            final int h = Math.min(height - y, dy);
+            final int scan = (y + h / 2) * image.getHeight() / height * image.getWidth();
+            for (int x = 0; x < width; x += dx) {
+                final int w = Math.min(width - x, dx);
+                final int pixel = pixels[scan + (x + w / 2) * image.getWidth() / width];
+                if ((pixel >>> 24) == 0) { continue; }
+                final GDGameLayer part = factory.create(this.state, source.gdObject.X() + x,
+                        source.gdObject.Y() + y, source.gdObject.gdLayerName);
+                part.gdObject.updateSize(w, h);
+                part.updateSize();
+                part.worldImage = surface;
+                part.gdObject.basicColor = this.util.createTint(pixel);
+                part.setBasicColor(part.gdObject.basicColor);
+                part.linkedGDGameLayerList.add(source);
+                source.linkedGDGameLayerList.add(part);
+                this.pick(picked, part);
+                created = true;
+            }
+        }
+        return created;
+    }
 
     public GDInstruction withNamedObject(final String name, final GDExtensionObjectList binding) {
         this.namedObjects.put(name,binding);
@@ -945,6 +997,7 @@ public final class GDInstruction extends GDInstructionOperands {
         if (this.sceneConditionArguments >= 0) { return this.evaluateSceneCondition(index,picked); }
         final String name = this.p(0);
         switch (this.type) {
+            case "ObjectSlicer::SliceObjectIntoPieces": return this.sliceObjects(picked);
             case "CreateByName": {
                 final String requested = this.s(2);
                 if (!this.namedObjects.containsKey(requested)) { return false; }
