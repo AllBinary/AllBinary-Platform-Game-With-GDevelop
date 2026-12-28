@@ -21,6 +21,12 @@ The module directory for each name is `GDGame<name>JavaLibraryM`. The Java gener
 
 ## Scene integration
 
+For a single validation build, pass `-Dgd.libraries=Jolt,Recast4j` to GDGenerator. Select `-Dgd.scene3d.java=true` for 3D, with `-Dgd.scene3d.android=true` or `-Dgd.scene3d.web=true` for the corresponding target. Android uses the `gdScene3d` Gradle property. The optional `gdSceneVerification` property selects the isolated test application ID. Leave that property off for distribution.
+
+For Spine, see the [JSON, binary, atlas and origin options](../GDGameSpineJavaLibraryM/README.md). The generator accepts `-Dgd.spine.sprite=<object>` on normalized Sprite projects, and `-Dgd.spine.origin=skeleton` when the source coordinates refer to the skeleton pivot.
+
+The 2D Recast adapter retains triangles on grid maps to keep browser startup responsive. Indexed 3D meshes still support polygons with up to six vertices. A terrain sample, a navigation request, a completed path and a rigid-body collision are distinct observations in the validation reports.
+
 Selecting `Jolt` connects the JOGL scene to the Java rigid-body provider through ServiceLoader. Android and Web use the portable solver directly. The current scope includes sphere, box, capsule, cylinder and mesh contacts. The character and car controllers still handle their own movement, gravity and response. They consult Jolt for obstacle and ground queries.
 
 Build the shared JOGL scene library from the current sources before installing the selected adapters. For separate application builds, run `mvn install` in `GDGameOptionalLibrariesP` after generating each game, including when switching back to a game with no adapters. A single reactor containing the scene library, optional projects and application also works. If assembling a combined JAR, preserve the `META-INF/services/org.allbinary.game.scene3d.GDSceneRigidBodies` entry.

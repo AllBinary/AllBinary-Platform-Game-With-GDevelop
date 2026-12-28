@@ -629,7 +629,13 @@ public final class GDScene3DJavaGenerator {
             final String name=entry.getString("name").replace('\\','/');
             final String file=Paths.get(entry.getString("file")).getFileName().toString();
             final Path directory;
-            if ("model3D".equals(kind)) { directory=Paths.get(paths.THREED_RESOURCES_PATH); }
+            if ("model3D".equals(kind)) {
+                final Path models = Paths.get(paths.THREED_RESOURCES_PATH);
+                final Path shared = Paths.get(paths.TWOD_RESOURCES_PATH);
+                // Older mixed projects package their declared GLBs with the 2D raw assets.
+                directory = !Files.exists(models.resolve(file)) && Files.isRegularFile(shared.resolve(file))
+                        && !Files.isSymbolicLink(shared.resolve(file)) ? shared : models;
+            }
             else if ("audio".equals(kind)) { directory=Paths.get(paths.SOUND_RESOURCES_ROOT_PATH,"sounds","release","wav"); }
             else if ("image".equals(kind) || "bitmapFont".equals(kind) || "font".equals(kind)) { directory=Paths.get(paths.TWOD_RESOURCES_PATH); }
             else { throw new IOException("Unsupported resource kind " + kind); }

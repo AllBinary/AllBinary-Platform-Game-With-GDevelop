@@ -1,7 +1,9 @@
 package org.allbinary.game.spine;
 
+import com.esotericsoftware.spine.Animation;
 import java.awt.image.BufferedImage;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -26,6 +28,43 @@ public final class GDSpineRasterizerTest extends TestCase {
         final int[] result=surface.draw("tex",new float[]{0,2,2,2,2,0,0,0},new float[]{0,0,1,0,1,1,0,1},
                 new int[]{0,1,2,0,3,2},-1,0,"normal",false);
         assertTrue(Arrays.equals(colors,result));
+    }
+
+    public void testAllBinaryByteValuesRoundTrip() {
+        final byte[] source = new byte[256];
+        for (int i = 0; i < source.length; i++) { source[i] = (byte) i; }
+        final String data = new String(source, StandardCharsets.ISO_8859_1);
+        final byte[] decoded = GDSpineSprite.Factory.unpack(new String[]{data.substring(0, 127), data.substring(127)});
+        TestCase.assertTrue(Arrays.equals(source, decoded));
+    }
+
+    public void testBinaryMultiPageRaster() throws Exception {
+        final String root = System.getProperty("gd.spine.upstream", "");
+        if (root.isEmpty()) { return; }
+        final Path folder = Paths.get(root, "dragon");
+        final byte[] data = Files.readAllBytes(folder.resolve("dragon-ess.skel"));
+        final String packed = new String(data, StandardCharsets.ISO_8859_1);
+        final String atlas = new String(Files.readAllBytes(folder.resolve("dragon-pma.atlas")), StandardCharsets.UTF_8);
+        final GDSpineAnimation player = GDSpineAnimation.readBinary(GDSpineSprite.Factory.unpack(new String[]{packed}), atlas);
+        final Animation clip = (Animation) player.getSkeleton().getData().getAnimations().get(0);
+        player.setAnimation(clip.getName(), true);
+        final GDSpineRasterizer surface = new GDSpineRasterizer(256, 256, player.getBoundsX(), player.getBoundsY(),
+                player.getBoundsWidth(), player.getBoundsHeight());
+        for (int i = 1; i <= 6; i++) {
+            final String name = "dragon-pma" + (i == 1 ? "" : "_" + i) + ".png";
+            final BufferedImage image = ImageIO.read(folder.resolve(name).toFile());
+            final int width = image.getWidth();
+            final int height = image.getHeight();
+            surface.page(name, width, height, image.getRGB(0, 0, width, height, new int[width * height], 0, width));
+        }
+        final int[] first = surface.render(player).clone();
+        player.advanceMillis(400);
+        final int[] second = surface.render(player);
+        int changes = 0;
+        for (int i = 0; i < first.length; i++) {
+            if (first[i] != second[i]) { changes++; }
+        }
+        TestCase.assertTrue("Changed pixels " + changes, changes > 100);
     }
 
     public void testTintAndAlpha() {

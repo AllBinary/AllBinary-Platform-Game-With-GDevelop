@@ -10,12 +10,38 @@ import org.json.JSONObject;
 
 /** Binds normalized GD sprite names to the original Spine resources in the resource project. */
 final class GDSpineProject {
-    private static String read(final Path root, final String file) throws IOException {
+    private static byte[] bytes(final Path root, final String file) throws IOException {
         final Path input=root.resolve(file).normalize();
         if (!root.equals(input.getParent()) || !input.toRealPath().equals(input) || !Files.isRegularFile(input)) {
             throw new IOException("Invalid local Spine asset "+file);
         }
-        return new String(Files.readAllBytes(input),StandardCharsets.UTF_8);
+        return Files.readAllBytes(input);
+    }
+
+    private static String read(final Path root, final String file) throws IOException {
+        return new String(GDSpineProject.bytes(root,file),StandardCharsets.UTF_8);
+    }
+
+    private static JSONArray pages(final JSONArray resources, final String atlas, final JSONObject binding) throws IOException {
+        final JSONArray result = new JSONArray();
+        final JSONObject names = binding.optJSONObject("pages");
+        boolean nextPage = true;
+        for (final String raw : atlas.split("\n")) {
+            final String line = raw.trim();
+            if (line.isEmpty()) { nextPage = true; continue; }
+            if (!nextPage) { continue; }
+            nextPage = false;
+            String requested = line.toLowerCase(Locale.ROOT).replace(' ', '_');
+            if (result.length() == 0) { requested = binding.optString("image", requested); }
+            if (names != null) { requested = names.optString(line, requested); }
+            if (line.length() > 1024) { throw new IOException("Invalid Spine page name"); }
+            final JSONObject page = new JSONObject();
+            page.put("name", GDSpineProject.chunks(line).getString(0));
+            page.put("file", GDSpineProject.asset(resources, "image", requested));
+            result.put(page);
+        }
+        if (result.length() == 0) { throw new IOException("Spine atlas has no pages"); }
+        return result;
     }
 
     // A text template is emitted via XSL. Keep individual Java constants within the JVM's UTF size limit.
@@ -99,16 +125,18 @@ final class GDSpineProject {
                 final String file=GDSpineProject.asset(assets,"spine",binding.optString("spine",""));
                 final String atlasName=GDSpineProject.asset(assets,"atlas",binding.optString("atlas",""));
                 final String atlas=GDSpineProject.read(root,atlasName);
-                final String first=atlas.trim().split("\\r?\\n",2)[0].trim().toLowerCase(Locale.ROOT).replace(' ','_');
-                final String texture=GDSpineProject.asset(assets,"image",binding.optString("image",first));
-                final String json=GDSpineProject.read(root,file);
-                final JSONObject clips=new JSONObject(json).getJSONObject("animations");
+                final JSONArray pages = GDSpineProject.pages(assets, atlas, binding);
+                final boolean binary = file.toLowerCase(Locale.ROOT).endsWith(".skel");
+                // One code unit per byte lets the existing Java-literal escaper transport binary data losslessly.
+                final String skeleton = binary ? new String(GDSpineProject.bytes(root,file),StandardCharsets.ISO_8859_1)
+                        : GDSpineProject.read(root,file);
+                final JSONObject clips = binary ? new JSONObject() : new JSONObject(skeleton).getJSONObject("animations");
                 final JSONArray animations=object.getJSONArray("animations");
                 final JSONArray loops=new JSONArray();
                 for (int k=0;k<animations.length();k++) {
                     final JSONObject animation=animations.getJSONObject(k);
                     final String clip=animation.getString("name");
-                    if (!clips.has(clip)) { throw new IOException("Missing "+file+" clip "+clip); }
+                    if (!binary && !clips.has(clip)) { throw new IOException("Missing "+file+" clip "+clip); }
                     if (animation.getJSONArray("directions").getJSONObject(0).optBoolean("looping",false)) {
                         if (clip.isEmpty() || clip.length()>512) { throw new IOException("Invalid Spine clip name"); }
                         loops.put(GDSpineProject.chunks(clip).getString(0));
@@ -122,8 +150,10 @@ final class GDSpineProject {
                 data.put("skeletonOrigin", "skeleton".equals(origin));
                 data.put("repeat",loops);
                 data.put("key","s"+i+"_"+j);
-                data.put("texture",texture);
-                data.put("json",GDSpineProject.chunks(json));
+                data.put("texture",pages.getJSONObject(0).getString("file"));
+                data.put("pages",pages);
+                data.put("binary",binary);
+                data.put("json",GDSpineProject.chunks(skeleton));
                 data.put("atlas",GDSpineProject.chunks(atlas));
                 object.put("gdSkeleton",data);
             }

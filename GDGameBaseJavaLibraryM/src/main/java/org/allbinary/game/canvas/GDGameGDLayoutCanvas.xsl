@@ -203,9 +203,10 @@ public class GDGame<xsl:value-of select="$layoutClassName" />Canvas extends Comb
         GDSkeletalSprite.register("<xsl:value-of select="key"/>",new GDSpineSprite.Factory(
             new String[]{<xsl:for-each select="json">"<xsl:value-of select="."/>",</xsl:for-each>},
             new String[]{<xsl:for-each select="atlas">"<xsl:value-of select="."/>",</xsl:for-each>},
-            "<xsl:value-of select="texture"/>",
+            new String[]{<xsl:for-each select="pages">"<xsl:value-of select="name"/>",</xsl:for-each>},
+            new String[]{<xsl:for-each select="pages">"<xsl:value-of select="file"/>",</xsl:for-each>},
             new String[]{<xsl:for-each select="repeat">"<xsl:value-of select="."/>",</xsl:for-each>},
-            <xsl:value-of select="skeletonOrigin='true'"/>));
+            <xsl:value-of select="skeletonOrigin='true'"/>,<xsl:value-of select="binary='true'"/>));
         </xsl:for-each>
 
         <xsl:if test="number($layoutIndex) = 1" >

@@ -97,6 +97,17 @@
                 <exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion>
             </exclusions>
         </dependency>
+        <!-- The priority queue pathfinder requires one node cost factory in the GWT source path. -->
+        <dependency>
+            <groupId>org.allbinary.media.graphics.geography.pathfinding</groupId>
+            <artifactId>PathFindingNodeCostJavaLibrary</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <classifier>sources</classifier>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
+        </dependency>
         <!-- The page and the game. First: its classes for the browser win over those of the libraries. -->
         <dependency>
             <groupId>org.allbinary.game.gd</groupId>
