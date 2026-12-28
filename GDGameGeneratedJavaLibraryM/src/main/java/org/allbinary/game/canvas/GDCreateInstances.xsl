@@ -382,7 +382,7 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$gameLayer"/>.textStyle().configureOutlined("<xsl:value-of select="$bb/content/textAlignment"/>",
                             <xsl:value-of select="round($bb/characterSize)"/>, <xsl:value-of select="$bb/color/r * 65536 + $bb/color/g * 256 + $bb/color/b"/>,
                             <xsl:choose><xsl:when test="customSize='true' and number(width)&gt;0"><xsl:value-of select="round(width)"/></xsl:when><xsl:otherwise>0</xsl:otherwise></xsl:choose>,
-                            "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$bb/content/outlineColor"/></xsl:call-template>", <xsl:value-of select="round($bb/content/outlineThickness)"/>);
+                            "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate($bb/content/outlineColor, '&quot;', '')"/></xsl:call-template>", <xsl:value-of select="round($bb/content/outlineThickness)"/>);
                         </xsl:if>
                         <xsl:if test="$bb/bbText='true'">
                         <xsl:value-of select="$gameLayer"/>.textStyle().configure("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$bb/content/fontFamily"/></xsl:call-template>", "<xsl:value-of select="$bb/content/align"/>",

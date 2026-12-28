@@ -1881,6 +1881,15 @@ public final class GDScene3DJavaGenerator {
         code.append("        this.width=").append(properties.getInt("windowWidth")).append(";\n");
         code.append("        this.height=").append(properties.getInt("windowHeight")).append(";\n");
         code.append("        this.layout=index;\n");
+        if (!this.android && !this.web) {
+            final JSONArray adapters=rows(properties,"gdGameLibraries");
+            for (int i=0;i<adapters.length();i++) {
+                if ("Jolt".equals(adapters.getString(i))) {
+                    code.append("        this.useJolt();\n");
+                    break;
+                }
+            }
+        }
         final StringBuilder[] blocks={code,this.start,this.click,this.frame,this.drag,this.drop,this.done};
         for (final StringBuilder block : blocks) { block.append("        switch (this.layout) {\n"); }
         for (int ordinal=0;ordinal<scenes.length();ordinal++) {

@@ -853,6 +853,11 @@ class GDInstructionOperands {
                             }
                             if (property.equals("MassCenterX")) { return layer.gdObject.CenterX(); }
                             if (property.equals("MassCenterY")) { return layer.gdObject.CenterY(); }
+                            if (property.equals("LinearVelocityAngle")) {
+                                if (!this.state.physics().ready()) { return 0; }
+                                return Math.toDegrees(Math.atan2(this.state.physics().velocity(layer,false),
+                                        this.state.physics().velocity(layer,true)));
+                            }
                             if (property.equals("LinearVelocity") || property.equals("LinearVelocityLength")) {
                                 if (!this.state.physics().ready()) { return 0; }
                                 return Math.hypot(this.state.physics().velocity(layer,true),this.state.physics().velocity(layer,false));

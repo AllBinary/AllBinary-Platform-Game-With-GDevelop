@@ -16,7 +16,6 @@ import org.jbox2d.dynamics.BodyDef;
 import org.jbox2d.dynamics.BodyType;
 import org.jbox2d.dynamics.FixtureDef;
 import org.jbox2d.dynamics.World;
-import org.jbox2d.dynamics.contacts.ContactEdge;
 import org.jbox2d.dynamics.joints.FrictionJointDef;
 import org.jbox2d.dynamics.joints.GearJointDef;
 import org.jbox2d.dynamics.joints.Joint;
@@ -33,6 +32,7 @@ public final class GDPhysicsWorld {
     private final World world = new World(new Vec2(0, 9.8f),this.pool);
     private final Body fixed = this.world.createBody(new BodyDef());
     private final IdentityHashMap<GDGameLayer, Entry> bodies = new IdentityHashMap<>();
+    private final ArrayList<Entry> contactQueries = new ArrayList<>();
     private final HashMap<Integer, Joint> joints = new HashMap<>();
     private final HashMap<String, GDGameLayer> cameraTargets = new HashMap<>();
 
@@ -57,6 +57,7 @@ public final class GDPhysicsWorld {
     private int frame;
 
     private static final class Config {
+        String activationName="";
         final BodyDef body = new BodyDef();
         final FixtureDef fixture = new FixtureDef();
         final HashMap<String,Vec2> anchors = new HashMap<>();
@@ -82,15 +83,7 @@ public final class GDPhysicsWorld {
         int dragId;
         int dragPointer = GDInstructionState.NO_PHYSICS_POINTER;
         boolean trackingContacts;
-        final IdentityHashMap<Body,Boolean> previousContacts = new IdentityHashMap<>();
-
-        void rememberContacts() {
-            if (!this.trackingContacts) { return; }
-            this.previousContacts.clear();
-            for (ContactEdge edge = this.body.getContactList(); edge != null; edge = edge.next) {
-                if (edge.contact.isTouching()) { this.previousContacts.put(edge.other, Boolean.TRUE); }
-            }
-        }
+        final GDPhysicsContacts contacts = new GDPhysicsContacts();
 
         Entry(final Body body, final Config config, final GDObject object) {
             this.body = body;
@@ -171,6 +164,10 @@ public final class GDPhysicsWorld {
                 entry.body.setAwake(true);
             }
         }
+    }
+
+    public void configureActivation(final String object, final String behavior) {
+        this.templates.get(object).activationName=behavior;
     }
 
     public void anchor(final String object, final String point, final double x, final double y) {
@@ -516,19 +513,24 @@ public final class GDPhysicsWorld {
     }
 
     boolean touching(final GDGameLayer layer, final ArrayList<GDGameLayer> others, final boolean started) {
-        if (!this.bodies.containsKey(layer)) { return false; }
-        final Entry entry = this.bodies.get(layer);
-        if (started) { entry.trackingContacts = true; }
-        for (ContactEdge edge = entry.body.getContactList(); edge != null; edge = edge.next) {
-            if (!edge.contact.isTouching() || (started && entry.previousContacts.containsKey(edge.other))) { continue; }
-            for (final GDGameLayer other : others) {
-                if (this.bodies.containsKey(other) && this.bodies.get(other).body == edge.other) { return true; }
-            }
+        for (final GDGameLayer other : others) {
+            if (this.touching(layer,other,started)) { return true; }
         }
         return false;
     }
 
+    boolean touching(final GDGameLayer layer, final GDGameLayer other, final boolean started) {
+        if (!this.bodies.containsKey(layer)) { return false; }
+        final Entry entry = this.bodies.get(layer);
+        if (!entry.trackingContacts) {
+            entry.trackingContacts=true;
+            entry.contacts.sample(entry.body);
+        }
+        return this.bodies.containsKey(other) && entry.contacts.touching(this.bodies.get(other).body,started);
+    }
+
     public void step(final GDInstructionState state, final long elapsed) throws Exception {
+        this.contactQueries.clear();
         final Iterator<GDGameLayer> it = this.bodies.keySet().iterator();
         while (it.hasNext()) {
             final GDGameLayer layer = it.next();
@@ -558,8 +560,23 @@ public final class GDPhysicsWorld {
                 it.remove();
                 continue;
             }
-            entry.rememberContacts();
             final Config config = entry.config;
+            if (!config.activationName.isEmpty()) {
+                final boolean active=state.enabled(layer,config.activationName);
+                if (entry.body.isActive()!=active) {
+                    if (active) {
+                        entry.body.setTransform(this.center(layer.gdObject),(float)Math.toRadians(layer.gdObject.Angle()));
+                        entry.body.setAwake(true);
+                    }
+                    entry.body.setActive(active);
+                }
+                if (!active) {
+                    if (entry.dragId>0) { this.remove(entry.dragId); entry.dragId=0; }
+                    entry.contacts.begin(entry.body);
+                    continue;
+                }
+            }
+            if (entry.trackingContacts) { this.contactQueries.add(entry); }
             if (!config.draggable) { continue; }
             if (entry.dragId == 0 && state.touchStarted && state.pointerDown(config.button)) {
                 entry.dragPointer = state.physicsPress(layer);
@@ -582,6 +599,7 @@ public final class GDPhysicsWorld {
             return;
         }
         final float seconds = (float)(Math.min(100,elapsed)*this.rate/1000);
+        for (final Entry entry : this.contactQueries) { entry.contacts.begin(entry.body); }
         final int steps = Math.min(60,Math.max(1,(int)Math.ceil(seconds*60)));
         for (int frameIndex=0; frameIndex<steps; frameIndex++) {
             if (!this.drives.isEmpty()) {
@@ -591,11 +609,12 @@ public final class GDPhysicsWorld {
             }
             if (seconds>0) { this.inverseStep=steps/seconds; }
             this.pool.step(this.world,seconds/steps,8,4);
+            for (final Entry entry : this.contactQueries) { entry.contacts.sample(entry.body); }
         }
         this.world.clearForces();
         for (final GDGameLayer layer : this.bodies.keySet()) {
             final Entry entry = this.bodies.get(layer);
-            if (entry.body.getType() == BodyType.STATIC) { continue; }
+            if (!entry.body.isActive() || entry.body.getType() == BodyType.STATIC) { continue; }
             final GDObject object = layer.gdObject;
             final Vec2 position = entry.body.getPosition();
             entry.x = Math.round(position.x*this.scale-object.width*0.5f);

@@ -18,6 +18,7 @@ import org.json.me.JSONArray;
 import org.json.me.JSONObject;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.ServiceLoader;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.locks.LockSupport;
 import javax.imageio.ImageIO;
@@ -789,11 +790,23 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
         this.moveToward(name,this.centerX(targetName),this.centerY(targetName),speed,persistent,selected,seconds);
     }
 
+    private GDSceneRigidBodies rigidBodies=new GDSceneRigidBodies();
+
+    protected final void useJolt() {
+        for (final GDSceneRigidBodies provider : ServiceLoader.load(GDSceneRigidBodies.class)) {
+            if ("Jolt".equals(provider.library())) {
+                this.rigidBodies=provider;
+                return;
+            }
+        }
+        throw new IllegalStateException("Jolt was selected but GDGameJoltJavaLibrary is missing from the JOGL runtime");
+    }
+
     private void motion(final double seconds) {
         this.bombs.advance(seconds);
         this.platformMotion.advance(seconds);
         this.ballistics.update(seconds,this.grounds.keySet());
-        this.spheres.update(seconds);
+        this.rigidBodies.update(this.pieces,this.spheres,seconds,this.hasProjectileBodies);
         this.fired.clear();
         for (int i=this.pieces.size()-1;i>=0;i--) {
             final Piece target=this.pieces.get(i);

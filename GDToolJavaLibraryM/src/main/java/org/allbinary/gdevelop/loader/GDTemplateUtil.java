@@ -108,6 +108,11 @@ public class GDTemplateUtil
         return stringBuilder.toString();
     }
 
+    // Text templates collect SAX character data without an XML serializer.
+    static String xmlText(final String value) {
+        return value.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;");
+    }
+
     private synchronized Templates getTemplates(final String templatePath) throws Exception {
         Templates templates = (Templates) this.templatesHashtable.get(templatePath);
         if (templates == null) {

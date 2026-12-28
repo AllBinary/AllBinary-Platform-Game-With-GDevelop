@@ -27,7 +27,7 @@ public class GDToAndroidResourceStringsXmlGenerator extends GDNameFileGenerator
 
     @Override
     public void process(final GDProject gdProject) {
-        this.name = gdProject.name;
+        this.name = GDTemplateUtil.xmlText(gdProject.name);
     }    
 
     @Override

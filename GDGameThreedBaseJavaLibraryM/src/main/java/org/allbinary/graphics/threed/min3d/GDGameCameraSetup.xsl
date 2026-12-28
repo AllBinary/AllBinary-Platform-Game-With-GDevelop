@@ -286,6 +286,12 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="level" />;
         }
         </xsl:if>
+        <xsl:if test="stored" >
+        @Override
+        protected int getStored() {
+            return GD<GD_CURRENT_INDEX>SpecialAnimationGlobals.getInstanceOrCreate().<xsl:value-of select="stored" />;
+        }
+        </xsl:if>
         <xsl:if test="season" >
         @Override
         protected int getSeason() {
@@ -382,6 +388,7 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             <xsl:if test="moreLevels" >this.setSwimmerMore(new int[] {<xsl:value-of select="moreLevels" />});</xsl:if>
             <xsl:if test="lastChaseSpeed" >this.setSwimmerLast(<xsl:value-of select="lastChaseSpeed" />, <xsl:value-of select="lastPatience" />);</xsl:if>
             <xsl:if test="leapHeight" >this.setSwimmerLeap(<xsl:value-of select="leapHeight" />);</xsl:if>
+            <xsl:if test="streamHomes" >this.setSwimmerStreamHomes();</xsl:if>
             <xsl:if test="landSpeed" >this.setSwimmerLand(<xsl:value-of select="landDistance" />, <xsl:value-of select="landSpeed" />, <xsl:value-of select="lastLandSpeed" />, <xsl:value-of select="landHeight" />);</xsl:if>
         </xsl:for-each>
         <xsl:for-each select="prowlers" >
@@ -390,6 +397,7 @@ public class GD<GD_CURRENT_INDEX>GameCameraSetup extends GDGameCameraSetup
             <xsl:if test="lastChaseSpeed" >this.setProwlerLast(<xsl:value-of select="lastChaseSpeed" />, <xsl:value-of select="lastRest" />);</xsl:if>
             <xsl:if test="land" >this.setProwlerLand(<xsl:value-of select="land" />);</xsl:if>
             <xsl:if test="sight" >this.setProwlerSenses(<xsl:value-of select="sight" />, <xsl:value-of select="near" />, <xsl:value-of select="chaseSeconds" />);</xsl:if>
+            <xsl:if test="earlyLevel" >this.setProwlerEarly(<xsl:value-of select="earlyLevel" />);</xsl:if>
             <xsl:if test="ambush" >this.setProwlerAmbush();</xsl:if>
             <xsl:if test="barking" >this.setProwlerBarks();</xsl:if>
             <xsl:if test="climbHeight" >this.setProwlerClimb(<xsl:value-of select="climbHeight" />, <xsl:value-of select="climbSpeed" />, <xsl:value-of select="crossHeight" />);</xsl:if>

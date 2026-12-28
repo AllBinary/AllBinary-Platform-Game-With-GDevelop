@@ -41,7 +41,7 @@ final class GDSceneSphereMotion<Piece extends GDSceneBody> {
         return false;
     }
 
-    private void resolve(final Piece ball,final Piece obstacle,final double radius) {
+    void resolve(final Piece ball,final Piece obstacle,final double radius) {
         final double dx=ball.x-obstacle.centerX();
         final double dy=ball.y-obstacle.centerY();
         final double dz=ball.centerZ()-obstacle.centerZ();
@@ -75,9 +75,7 @@ final class GDSceneSphereMotion<Piece extends GDSceneBody> {
             final double gapX,final double gapY,final double gapZ) {
         final double distance=Math.sqrt(gapX*gapX+gapY*gapY+gapZ*gapZ);
         if (distance>=radius) { return; }
-        this.contacts.add(ball);
-        this.contacts.add(obstacle);
-        if (obstacle.kinematic) { this.strikes++; }
+        this.recordContact(ball,obstacle);
         if (distance<1e-8) { return; }
         final double nx=(c*gapX-s*gapY)/distance;
         final double ny=(s*gapX+c*gapY)/distance;
@@ -94,8 +92,18 @@ final class GDSceneSphereMotion<Piece extends GDSceneBody> {
         }
     }
 
-    void update(final double seconds) {
+    void recordContact(final Piece ball,final Piece obstacle) {
+        this.contacts.add(ball);
+        this.contacts.add(obstacle);
+        if (obstacle.kinematic) { this.strikes++; }
+    }
+
+    void clearContacts() {
         this.contacts.clear();
+    }
+
+    void update(final double seconds) {
+        this.clearContacts();
         if (!this.active || seconds<=0) { return; }
         for (final Piece ball : this.pieces) {
             ball.rotationX+=ball.spin[0]*seconds;

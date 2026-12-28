@@ -426,6 +426,9 @@ public class GDToAllBinaryGenerationTool
         gdProject.load(gameAsConfigurationJSONObject);
         GDResourceSelection.getInstance().indexFirstFrames(gameAsConfigurationJSONObject);
         this.xmlConversionHack(gameAsConfigurationJSONObject);
+        if (this.gdPaths.language.isJava()) {
+            GDExternalLayoutUsage.prepare(gameAsConfigurationJSONObject);
+        }
 
         stringMaker.delete(0, stringMaker.length());
         final String xml = stringMaker.append("<game>").append(XML.toString(gameAsConfigurationJSONObject)).append("<variables><value>movement_angle</value><value>angle</value></variables></game>\n").toString();

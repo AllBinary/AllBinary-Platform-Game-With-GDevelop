@@ -36,6 +36,9 @@ public class GDGameWorldProwler
     //From the middle of the animal to its mouth
     public final float reach;
     public final int firstLevel;
+    //From this level on it is there after something was brought home, the same as firstLevel when it does not come early
+    public int earlyLevel;
+    public boolean isPresent;
     //1 for the first animal of the settings, 2 for the second. The same for all that are like it
     public final int kind;
     //It gets harder from this level on
@@ -56,6 +59,7 @@ public class GDGameWorldProwler
         this.dryLand = dryLand;
         this.reach = reach;
         this.firstLevel = firstLevel;
+        this.earlyLevel = firstLevel;
         this.kind = kind;
         this.hardFromLevel = hardFromLevel;
     }

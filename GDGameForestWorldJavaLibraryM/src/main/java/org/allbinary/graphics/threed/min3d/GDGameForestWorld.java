@@ -288,6 +288,14 @@ public class GDGameForestWorld extends GDGameWorld
         return 1;
     }
 
+    /**
+     * @return what was brought home in this level, for animals that come after it
+     */
+    protected int getStored()
+    {
+        return 0;
+    }
+
     protected GDGameAchievementScene getAchievementScene()
     {
         return GDGameAchievementScene.NULL_OBJECT;
@@ -530,6 +538,14 @@ public class GDGameForestWorld extends GDGameWorld
     }
 
     /**
+     * The second and the third one of the swimmer that was added last live in the two parts of the stream
+     */
+    protected void setSwimmerStreamHomes()
+    {
+        this.swimmerList.get(this.swimmerList.size() - 1).worldSwimmer.setStreamHomes(true);
+    }
+
+    /**
      * The swimmer that was added last leaps over the water when it bites, but never on the land
      */
     protected void setSwimmerLeap(final float height)
@@ -567,6 +583,21 @@ public class GDGameForestWorld extends GDGameWorld
     protected void setProwlerSenses(final float sight, final float near, final float chaseSeconds)
     {
         this.getLastProwler().worldProwler.setSenses(sight, near, chaseSeconds);
+    }
+
+    /**
+     * The prowler that was added last also comes in the levels from this one on, but there only after something was brought home
+     */
+    protected void setProwlerEarly(final int level)
+    {
+        this.getLastProwler().earlyLevel = level;
+    }
+
+    private boolean isProwlerHere(final GDGameWorldProwler prowler)
+    {
+        final int level = this.getLevel();
+        return (prowler.land == GDGameWorldProwler.ANY_LAND ? this.isLandOf(prowler.dryLand) : prowler.land == this.forestWorld.getLand())
+            && (level >= prowler.firstLevel || level >= prowler.earlyLevel && this.getStored() > 0);
     }
 
     /**
@@ -1113,6 +1144,11 @@ public class GDGameForestWorld extends GDGameWorld
         float z = 0;
         float wave = 0;
         float nearest = Float.MAX_VALUE;
+        //All in the lake come at once, so they are one hunt together. It only counts when one of them came near
+        final boolean wasAfterWalker = this.huntingList.contains(SWIM);
+        boolean isAfterWalker = false;
+        boolean isAnyCaught = false;
+        String animal = null;
         for (int index = 0; index < size; index++) {
             final GDGameWorldSwimmer swimmer = this.swimmerList.get(index);
             final WorldSwimmer worldSwimmer = swimmer.worldSwimmer;
@@ -1130,7 +1166,9 @@ public class GDGameForestWorld extends GDGameWorld
                 if (worldSwimmer.isHunting()) {
                     hunting = swimmer.kind;
                 }
-                this.countHunt(swimmer, swimmer.animal, worldSwimmer.isHunting(), isCaught);
+                animal = swimmer.animal;
+                isAfterWalker |= worldSwimmer.isHunting() && (wasAfterWalker || worldSwimmer.isClose());
+                isAnyCaught |= isCaught;
                 swimmer.actorRig.setClip(worldSwimmer.isNear() ? BITE : worldSwimmer.getMode() == WorldSwimmer.PATROL ? SWIM : CHASE);
                 worldSwimmer.getMatrix(this.matrixArray);
                 swimmer.actorRig.move(seconds, 1, this.matrixArray);
@@ -1153,6 +1191,9 @@ public class GDGameForestWorld extends GDGameWorld
                     break;
                 }
             }
+        }
+        if (animal != null) {
+            this.countHunt(SWIM, animal, isAfterWalker && !isAnyCaught, isAnyCaught);
         }
         this.setSwimmerHunting(hunting);
         this.forestWorldRenderer.setOtherSwimmer(x, z, wave);
@@ -1197,8 +1238,13 @@ public class GDGameForestWorld extends GDGameWorld
         for (int index = 0; index < size; index++) {
             final GDGameWorldProwler prowler = this.prowlerList.get(index);
             final WorldProwler worldProwler = prowler.worldProwler;
-            final boolean isHere = (prowler.land == GDGameWorldProwler.ANY_LAND ? this.isLandOf(prowler.dryLand) : prowler.land == this.forestWorld.getLand()) && this.getLevel() >= prowler.firstLevel;
+            final boolean isHere = this.isProwlerHere(prowler);
             this.setVisible(prowler.actorRig, isHere);
+            if (isHere && !prowler.isPresent) {
+                //It comes from far away, also when it comes later in a level
+                worldProwler.place(this.worldWalker.getX(), this.worldWalker.getZ());
+            }
+            prowler.isPresent = isHere;
             if (isHere) {
                 for (int other = 0; other < index; other++) {
                     if (this.prowlerList.get(other).kind == prowler.kind) {

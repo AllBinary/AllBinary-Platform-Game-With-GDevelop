@@ -1,5 +1,7 @@
 AGENTS.md
 **/META-INF/*
+!/GDGameJoltJavaLibraryM/src/main/resources/META-INF/services/
+!/GDGameJoltJavaLibraryM/src/main/resources/META-INF/services/org.allbinary.game.scene3d.GDSceneRigidBodies
 node_modules
 gwt-tmp-dir
 **/app/release/

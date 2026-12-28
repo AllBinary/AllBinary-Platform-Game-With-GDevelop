@@ -81,6 +81,16 @@
                 private final GDInstruction instruction = new GDInstruction(this.globals, this.gameGlobals,
                     this.gameGlobals.channelSoundArray, <xsl:call-template name="instructionParameters"/>)
                     <xsl:variable name="conditionType" select="type/value"/>
+            <!-- A contact picks both participants, including the specific member of an object group. -->
+            <xsl:variable name="contactPicks" select="(preceding-sibling::conditions | ../conditions[current()/self::actions] | ancestor::events[position() &gt; 1]/conditions)[(type/value='Physics2::Collision' or type/value='Physics2::CollisionStarted') and (parameters[1]=$objectName or parameters[3]=$objectName)]"/>
+            <xsl:choose>
+                <xsl:when test="self::conditions and ($conditionType='Physics2::Collision' or $conditionType='Physics2::CollisionStarted')">
+                    .withInstanceFilters(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,new int[0])
+                </xsl:when>
+                <xsl:when test="$contactPicks">
+                    .withInstanceFilters(-1,new int[]{<xsl:for-each select="$contactPicks"><xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,</xsl:for-each>})
+                </xsl:when>
+            </xsl:choose>
                     <xsl:if test="$conditionType='SpriteMasking::Mask'">
                         <xsl:variable name="frame" select="$scopeLayout/objects[name=current()/parameters[3]]/animations/directions/sprites"/>
                         .withMaskAnchor(<xsl:value-of select="sum($frame/originPoint/x)"/> / (double)<xsl:value-of select="$frame/customCollisionMask/array[2]/x"/>,
@@ -311,7 +321,7 @@
                     <xsl:if test="not(self::actions) and not(starts-with($conditionType,'SpriteMultitouchJoystick::')) and not($conditionType='Checkbox::Checkbox::IsChecked' and ancestor::layouts//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera']) and ancestor::layouts and /game/eventsFunctionsExtensions[name=substring-before($conditionType,'::')]/eventsBasedBehaviors[name=substring-before(substring-after($conditionType,'::'),'::')]/eventsFunctions[name=substring-after(substring-after($conditionType,'::'),'::') and (functionType='Condition' or functionType='ExpressionAndCondition') and not(.//actions[type/value='Wait'])]">
                         .withBehaviorExpression("<xsl:value-of select="type/value"/>", GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type/value, ':', '_')"/>GDNode)
                     </xsl:if>
-                    <xsl:if test="(type/value='PanelSpriteSlider::PanelSpriteSlider::SetValue' or type/value='Rotate' or type/value='SetAngle' or type/value='BuiltinCommonInstructions::CompareNumbers' or type/value='TextObject::String' or type/value='ModVarScene' or type/value='VarScene' or type/value='ModVarObjet') and parameters[contains(., '::')]">
+                    <xsl:if test="(type/value='PanelSpriteSlider::PanelSpriteSlider::SetValue' or type/value='TiledUnitsBar::TiledUnitsBar::SetValue' or type/value='Rotate' or type/value='SetAngle' or type/value='BuiltinCommonInstructions::CompareNumbers' or type/value='TextObject::String' or type/value='ModVarScene' or type/value='VarScene' or type/value='ModVarObjet') and parameters[contains(., '::')]">
                         <xsl:variable name="arguments" select="parameters"/>
                         <xsl:for-each select="$scopeLayout/objects/behaviors">
                             <xsl:variable name="qualified" select="type"/>

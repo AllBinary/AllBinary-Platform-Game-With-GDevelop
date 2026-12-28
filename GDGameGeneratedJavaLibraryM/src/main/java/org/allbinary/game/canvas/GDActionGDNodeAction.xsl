@@ -451,7 +451,8 @@ Created By: Travis Berthelot
                                    ($typeValue='TextObject::String' and contains(parameters[3],'Variable('))))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="$typeValue='ActivateBehavior' and parameters[2]='Physics3D'">
+                    <xsl:when test="$typeValue='ActivateBehavior' and (parameters[2]='Physics3D' or
+                            (ancestor::layouts[1]/objects | /game/objects)[name=current()/parameters[1]]/behaviors[type='Physics2::Physics2Behavior' and name=current()/parameters[2]])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="$instructionCreateByName">
@@ -501,7 +502,9 @@ Created By: Travis Berthelot
                     <xsl:when test="starts-with($typeValue,'ChatBubble::ChatBubble::DrawChatBubble')">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
-                    <xsl:when test="($typeValue='ModVarObjet' or $typeValue='SetNumberObjectVariable') and parameters[3]='=' and (contains(parameters[4],'RandomFloat(') or contains(parameters[4],'RandomFloatInRange(') or contains(parameters[4],'pow('))">
+                    <xsl:when test="($typeValue='SetNumberObjectVariable' and ancestor::events/conditions[(type/value='Physics2::Collision' or type/value='Physics2::CollisionStarted') and (parameters[1]=current()/parameters[1] or parameters[3]=current()/parameters[1])]) or
+                            ($typeValue='SetNumberObjectVariable' and contains(parameters[4],'.Physics2::') and contains(parameters[4],'LinearVelocityAngle(')) or
+                            (($typeValue='ModVarObjet' or $typeValue='SetNumberObjectVariable') and parameters[3]='=' and (contains(parameters[4],'RandomFloat(') or contains(parameters[4],'RandomFloatInRange(') or contains(parameters[4],'pow(')))">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="starts-with($typeValue,'LevelSelector::LevelSelector::') or

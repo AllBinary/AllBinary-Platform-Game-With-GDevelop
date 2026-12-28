@@ -75,6 +75,7 @@ Created By: Travis Berthelot
 
                 import org.allbinary.AndroidUtil;
                 import org.allbinary.game.layout.GDConfig;
+                import org.allbinary.game.layout.GDUtil;
                 import org.allbinary.game.layer.SWTUtil;
                 import org.allbinary.animation.text.CustomTextAnimation;
                 import org.allbinary.game.identification.Group;
@@ -350,6 +351,10 @@ Created By: Travis Berthelot
                         (not(/game/properties/fingerControls) and /game/layouts[.//conditions/type/value='SystemInfo::HasTouchScreen' and
                           .//conditions[type/value='MouseButtonFromTextReleased' and translate(parameters[2],'&quot;','')='Right']])" >
                         GDConfig.getInstance().setFingerControls(true);</xsl:if>
+                        <xsl:if test="/game//actions/type/value='ZoomCamera' and not(string(/game/properties/sizeOnStartupMode)) and /game/properties/windowWidth &gt; 0 and /game/properties/windowHeight &gt; 0">
+                        // Fixed-resolution zoom and pointer projection share the game's logical viewport.
+                        GDUtil.getInstance().setResolution(GDGameGlobals.WINDOW_WIDTH,GDGameGlobals.WINDOW_HEIGHT);
+                        </xsl:if>
                     
                         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
 

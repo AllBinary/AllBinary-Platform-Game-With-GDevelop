@@ -1982,6 +1982,34 @@ public final class GDInstruction extends GDInstructionOperands {
         return this;
     }
 
+    private boolean selectPhysicsPairs() throws Exception {
+        final GDInstanceSelection matches=this.state.picks(this.resultNode);
+        matches.reset();
+        final ArrayList<GDGameLayer> targets=new ArrayList<>();
+        this.collect(this.p(2),targets);
+        final boolean started=this.type.equals("Physics2::CollisionStarted");
+        for (final GDGameLayer layer : this.selection) { matches.consider(layer); }
+        if (!this.inverted) {
+            for (final GDGameLayer target : targets) { matches.consider(target); }
+        }
+        boolean found=false;
+        for (final GDGameLayer layer : this.selection) {
+            if (layer.isDestroyed()) { continue; }
+            boolean hit=false;
+            for (final GDGameLayer target : targets) {
+                if (layer!=target && !target.isDestroyed() && this.state.physics().touching(layer,target,started)) {
+                    hit=true;
+                    if (!this.inverted) { matches.include(target); }
+                }
+            }
+            if (hit!=this.inverted) {
+                matches.include(layer);
+                found=true;
+            }
+        }
+        return found;
+    }
+
     private boolean selectPair() throws Exception {
         final GDInstanceSelection matches = this.state.picks(this.resultNode);
         matches.reset();
@@ -2229,6 +2257,9 @@ public final class GDInstruction extends GDInstructionOperands {
             }
         }
         if (this.pairSelection) { return this.selectPair(); }
+        if (this.resultNode>=0 && (this.type.equals("Physics2::Collision") || this.type.equals("Physics2::CollisionStarted"))) {
+            return this.selectPhysicsPairs();
+        }
         if (this.type.equals("NoneCollide") || this.type.equals("AllCollide")
                 || (this.type.equals("CollisionNP") && this.resultNode>=0)) {
             return this.collisionSelection(picked);
@@ -2606,6 +2637,9 @@ public final class GDInstruction extends GDInstructionOperands {
             case "DraggableBehavior::Dragged": return this.state.dragging(layer,this.p(1));
             case "DraggableBehavior::Dropped": return this.state.dropped(layer);
             case "Physics2::IsStatic": return this.state.physics().stationary(layer);
+            case "Physics2::LinearVelocityLength":
+                return this.matches(Math.hypot(this.state.physics().velocity(layer,true),
+                        this.state.physics().velocity(layer,false)),2);
             case "Physics2::CollisionStarted":
             case "Physics2::Collision":
                 final ArrayList<GDGameLayer> colliders = new ArrayList<>();

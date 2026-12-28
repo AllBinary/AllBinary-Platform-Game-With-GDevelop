@@ -798,7 +798,7 @@ Created By: Travis Berthelot
             
             private void add<xsl:value-of select="name" />TextObjectAnimations(final ImageCache imageCache) throws Exception {
 
-                final int <xsl:value-of select="name" />TextAnimationSize = (<xsl:value-of select="characterSize" />);
+                final int <xsl:value-of select="name" />TextAnimationSize = (<xsl:value-of select="characterSize" /><xsl:for-each select="/game/properties/androidTextPercent" > * <xsl:value-of select="." /> / 100</xsl:for-each>);
 
                 final AnimationInterfaceFactoryInterface[] <xsl:value-of select="name" />AnimationInterfaceFactoryInterfaceArray = new AnimationInterfaceFactoryInterface[] {
                     new CustomTextAnimationFactory(

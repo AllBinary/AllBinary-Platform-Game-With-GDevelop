@@ -161,7 +161,7 @@ Created By: Travis Berthelot
                     </xsl:call-template>
                 </xsl:when>
                 <xsl:when test="($typeValue='StringVariable' and contains(parameters[1],'].')) or
-                                ($typeValue='NumberObjectVariable' and contains(parameters[4],'::')) or
+                                ($typeValue='NumberObjectVariable' and (contains(parameters[4],'::') or ancestor::events/conditions[(type/value='Physics2::Collision' or type/value='Physics2::CollisionStarted') and (parameters[1]=current()/parameters[1] or parameters[3]=current()/parameters[1])])) or
                                 ($typeValue='NumberObjectVariable' and (ancestor::layouts[1]/variables/name=parameters[4] or /game/variables/name=parameters[4] or ancestor::events/variables/name=parameters[4] or ancestor::events/actions[type/value='SetNumberVariable']/parameters[1]=parameters[4])) or
                                 ($typeValue='BuiltinCommonInstructions::CompareNumbers' and parameters[contains(.,'LastPressedKey(')]) or
                                 ($typeValue='TextContainerCapability::TextContainerBehavior::Value' and starts-with(parameters[4], concat(parameters[1],'.')))">
@@ -303,7 +303,7 @@ Created By: Travis Berthelot
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
-                <xsl:when test="contains('|SwipeGesture::IsSwipeInProgress|SwipeGesture::HasSwipeJustEnded|SwipeGesture::SwipeDirection_4way|SwipeGesture::Distance|SwipeGesture::Duration|',concat('|',$typeValue,'|')) or $typeValue='HasAnyTouchOrMouseStarted' or $typeValue='Physics2::IsStatic' or $typeValue='Physics2::JointReactionForce' or
+                <xsl:when test="contains('|SwipeGesture::IsSwipeInProgress|SwipeGesture::HasSwipeJustEnded|SwipeGesture::SwipeDirection_4way|SwipeGesture::Distance|SwipeGesture::Duration|',concat('|',$typeValue,'|')) or $typeValue='HasAnyTouchOrMouseStarted' or $typeValue='Physics2::IsStatic' or $typeValue='Physics2::LinearVelocityLength' or $typeValue='Physics2::JointReactionForce' or
                                 ($typeValue='VarObjet' and ../actions[starts-with(type/value,'Physics2::')] and
                                 (../actions[starts-with(type/value,'Physics2::Add')] or contains(parameters[4],'.Variable(') or ancestor::layouts/objectsGroups/name=parameters[1]))">
                     <xsl:call-template name="instructionConditionGDNode">

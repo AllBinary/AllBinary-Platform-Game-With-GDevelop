@@ -69,6 +69,11 @@ dependencies {&#13;
     //implementation "androidx.core:core:1.17.0"&#13;
 }
 
+// -PgdMinSdk=21 for a game too large for one dex file (more than 65536 fields or methods). Android has read several since 5.0 (21).
+if (providers.gradleProperty('gdMinSdk').isPresent()) {
+    android.defaultConfig.minSdkVersion providers.gradleProperty('gdMinSdk').get().toInteger()
+}
+
 // GDGenerator -Dgd.scene3d.java=true -Dgd.scene3d.android=true
 if (providers.gradleProperty('gdScene3d').isPresent()) {
     def runtime = file('../../../../platform/android/GDGameThreedAndroidJavaLibraryM/src/scene3d')
