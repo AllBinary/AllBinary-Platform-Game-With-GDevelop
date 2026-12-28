@@ -6,6 +6,25 @@ import java.util.HashSet;
 
 /** Shared generated body state for Scene3D renderers and collision resolution. */
 public class GDSceneBody {
+    static class ControllerShape {
+        double surface(final float[] samples, final int at, final int stride, final double x, final double y) {
+            final float right=samples[at+1];
+            final float below=samples[at+stride];
+            if (x+y<=1) {
+                final float origin=samples[at];
+                return origin+x*(right-origin)+y*(below-origin);
+            }
+            final float far=samples[at+stride+1];
+            return far+(1-x)*(below-far)+(1-y)*(right-far);
+        }
+
+        boolean intersects(final GDSceneBody actor, final GDSceneBody obstacle, final boolean approximate) {
+            return approximate;
+        }
+    }
+    static final ControllerShape DEFAULT_SHAPE = new ControllerShape();
+    ControllerShape controllerShape = GDSceneBody.DEFAULT_SHAPE;
+    boolean characterBody;
     public final ArrayList<GDSceneTurret> turrets=new ArrayList<>();
     final ArrayList<GDSceneCar3D> carControllers=new ArrayList<>();
     public boolean enabled=true;
@@ -140,6 +159,15 @@ public class GDSceneBody {
     }
 
     boolean capsule;
+    boolean cylinder;
+    String shapeOrientation = "Z";
+    double shapeDimensionA;
+    double shapeDimensionB;
+    double shapeDimensionC;
+    double shapeOffsetX;
+    double shapeOffsetY;
+    double shapeOffsetZ;
+    double bodyFriction;
     boolean sphere;
     boolean kinematic;
     boolean meshCollider;
@@ -218,6 +246,34 @@ public class GDSceneBody {
     double originX;
     double originY;
     boolean fixedRotation;
+    final void copyPhysics(final GDSceneBody source) {
+        this.capsule = source.capsule;
+        this.cylinder = source.cylinder;
+        this.shapeOrientation = source.shapeOrientation;
+        this.shapeDimensionA = source.shapeDimensionA;
+        this.shapeDimensionB = source.shapeDimensionB;
+        this.shapeDimensionC = source.shapeDimensionC;
+        this.shapeOffsetX = source.shapeOffsetX;
+        this.shapeOffsetY = source.shapeOffsetY;
+        this.shapeOffsetZ = source.shapeOffsetZ;
+        this.bodyFriction = source.bodyFriction;
+        this.meshCollider = source.meshCollider;
+        this.kinematic = source.kinematic;
+        this.restitution = source.restitution;
+        this.sphere = source.sphere;
+        this.pushable = source.pushable;
+        this.collider = source.collider;
+        this.bodyGravity = source.bodyGravity;
+        this.bullet = source.bullet;
+        this.fixedRotation = source.fixedRotation;
+        this.masks = source.masks;
+        this.layers = source.layers;
+        this.worldScale = source.worldScale;
+        this.massOverride = source.massOverride;
+        this.density = source.density;
+        this.drag = source.drag;
+    }
+
     double vx;
     double vy;
 

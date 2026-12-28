@@ -7,8 +7,10 @@ import jolt.physics.PhysicsSystem;
 import jolt.physics.body.BodyCreationSettings;
 import jolt.physics.body.BodyInterface;
 import jolt.physics.body.MotionType;
+import jolt.physics.body.OverrideMassProperties;
 import jolt.physics.collision.shape.BoxShape;
 import jolt.physics.collision.shape.ConvexShape;
+import jolt.physics.collision.shape.Shape;
 import jolt.physics.collision.shape.SphereShape;
 
 /** GD positions are centres in pixels with Z up. Jolt uses metres with Y up. */
@@ -36,9 +38,17 @@ public final class GDJoltPhysics {
         if (!Float.isFinite(density) || density <= 0) { throw new IllegalArgumentException("density"); }
         shape.setDensity(density);
         final Quat rotation = Quat.ofRotation(FVec3.sAxisY(),(float) Math.toRadians(angle));
-        final BodyCreationSettings settings = BodyCreationSettings.of(shape,this.toMetres(x,y,z),rotation,
-                dynamic ? MotionType.DYNAMIC : MotionType.STATIC,(short) (dynamic ? 1 : 0));
-        return this.world.getBodyInterface().createAndAddBody(settings,dynamic ? Activation.ACTIVATE : Activation.DONT_ACTIVATE);
+        return this.addBody(shape,this.toMetres(x,y,z),rotation,dynamic ? MotionType.DYNAMIC : MotionType.STATIC,0);
+    }
+    int addBody(final Shape shape, final FVec3 position, final Quat rotation, final MotionType motion, final float mass) {
+        final BodyCreationSettings settings = BodyCreationSettings.of(shape,position,rotation,motion,
+                (short) (motion == MotionType.STATIC ? 0 : 1));
+        if (motion == MotionType.DYNAMIC && mass > 0) {
+            settings.setOverrideMassProperties(OverrideMassProperties.CALCULATE_INERTIA);
+            settings.getMassPropertiesOverride().setMass(mass);
+        }
+        return this.world.getBodyInterface().createAndAddBody(settings,
+                motion == MotionType.STATIC ? Activation.DONT_ACTIVATE : Activation.ACTIVATE);
     }
     public int addBox(final float x, final float y, final float z, final float width, final float height,
             final float depth, final float angle, final boolean dynamic, final float density) {
@@ -57,6 +67,8 @@ public final class GDJoltPhysics {
         return new float[]{p.getX()*this.scale,-p.getZ()*this.scale,p.getY()*this.scale};
     }
     public float getMass(final int id) {
+        final float inverse = this.world.getBodyInterface().getBody(id).getInverseMass();
+        if (inverse > 0) { return 1 / inverse; }
         return this.world.getBodyInterface().getShape(id).getMass();
     }
     public void remove(final int id) {

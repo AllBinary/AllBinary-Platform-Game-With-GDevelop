@@ -9,15 +9,47 @@ final class GDSceneSphereMotion<Piece extends GDSceneBody> {
     private final ArrayList<Piece> pieces;
     private final HashMap<String,Piece> selection;
     private final Function<Piece,ArrayList<double[]>> meshBounds;
+    private Function<Piece,ArrayList<double[]>> meshTriangles;
+    private Solver<Piece> solver = new Solver<>();
     private final ArrayList<Piece> contacts=new ArrayList<>();
     private final HashMap<Piece,ArrayList<double[]>> faces=new HashMap<>();
     boolean active;
+    boolean characterMotion;
+    GDSceneBody.ControllerShape terrain = GDSceneBody.DEFAULT_SHAPE;
     int strikes;
     GDSceneSphereMotion(final ArrayList<Piece> pieces,final HashMap<String,Piece> selection,
             final Function<Piece,ArrayList<double[]>> meshBounds) {
+        this(pieces,selection,meshBounds,piece -> new ArrayList<>());
+    }
+
+    GDSceneSphereMotion(final ArrayList<Piece> pieces,final HashMap<String,Piece> selection,
+            final Function<Piece,ArrayList<double[]>> meshBounds,
+            final Function<Piece,ArrayList<double[]>> meshTriangles) {
         this.pieces=pieces;
         this.selection=selection;
         this.meshBounds=meshBounds;
+        this.meshTriangles=meshTriangles;
+    }
+
+    ArrayList<double[]> triangles(final Piece piece) { return this.meshTriangles.apply(piece); }
+
+    /** The shared scene stays usable without a dependency on an optional solver. */
+    static class Solver<Actor extends GDSceneBody> {
+        void update(final ArrayList<Actor> actors, final GDSceneSphereMotion<Actor> scene,
+                final double seconds, final boolean projectiles) {
+            scene.update(seconds);
+        }
+    }
+
+    boolean customSolver;
+    void useSolver(final Solver<Piece> solver) {
+        this.solver = solver;
+        this.customSolver = true;
+    }
+    void useTriangles(final Function<Piece,ArrayList<double[]>> triangles) { this.meshTriangles = triangles; }
+    void step(final double seconds, final boolean projectiles, final boolean hasCharacters) {
+        this.characterMotion = hasCharacters;
+        this.solver.update(this.pieces, this, seconds, projectiles);
     }
 
     void velocity(final Piece piece,final boolean angular,final int axis,final double speed) {

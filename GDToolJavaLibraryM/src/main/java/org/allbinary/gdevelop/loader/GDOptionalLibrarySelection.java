@@ -55,6 +55,23 @@ public class GDOptionalLibrarySelection
     private final Hashtable<String, GDOptionalLibrary> worldHashtable = new Hashtable<String, GDOptionalLibrary>();
     private final Hashtable<String, GDOptionalLibrary> adapters = new Hashtable<String, GDOptionalLibrary>();
 
+    /** Add named providers to the in-memory project for a single generator invocation. */
+    public void selectForBuild(final JSONObject project, final String libraries) {
+        if (libraries.trim().isEmpty()) { return; }
+        final JSONObject properties=project.getJSONObject(this.gdProjectStrings.PROPERTIES);
+        if (!properties.has("gdGameLibraries")) { properties.put("gdGameLibraries",new JSONArray()); }
+        final JSONArray requested=properties.getJSONArray("gdGameLibraries");
+        for (final String item : libraries.split(",")) {
+            final String name=item.trim();
+            if (!this.adapters.containsKey(name)) { throw new IllegalArgumentException("Unknown GDGames library "+name); }
+            boolean present=false;
+            for (int i=0;i<requested.length();i++) {
+                if (name.equals(requested.getString(i))) { present=true; break; }
+            }
+            if (!present) { requested.put(name); }
+        }
+    }
+
     private GDOptionalLibrarySelection() {
         for (final String name : new String[]{"Jolt","PartialFromJolt","JBox2D","PartialFromBox2D",
                 "Recast4j","PartialFromRecast","Spine","PartialFromSpine"}) {

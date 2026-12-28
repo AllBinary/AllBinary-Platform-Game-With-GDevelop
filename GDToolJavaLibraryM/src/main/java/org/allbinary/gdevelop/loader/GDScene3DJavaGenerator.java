@@ -1572,6 +1572,10 @@ public final class GDScene3DJavaGenerator {
                             .append("        this.navigator(this.last()).surface(").append(decimal(mesh,"slopeMaxAngle",40)).append(",")
                             .append(decimal(mesh,"stairHeightMax",20)).append(",").append(decimal(mesh,"walkableDepth",150)).append(");\n")
                             .append("        this.last().collider=true;\n");
+                    final double radius = decimal(mesh, "walkableRadius", -1);
+                    code.append("        this.navigator(this.last()).meshSettings(")
+                            .append(decimal(mesh,"cellDepth",step / 2)).append(",")
+                            .append(radius < 0 ? decimal(spec,"radius",0) : radius).append(");\n");
                 }
                 if ("PathfindingBehavior::PathfindingObstacleBehavior".equals(spec.getString("type"))) {
                     code.append("        this.last().barrier=").append(spec.optBoolean("impassable",true)).append(";\n")
@@ -1599,6 +1603,15 @@ public final class GDScene3DJavaGenerator {
                             .append("        this.last().bullet=").append(spec.optBoolean("bullet",false)).append(";\n")
                             .append("        this.last().bodyGravity=").append(gravity*scale*decimal(spec,"gravityScale",1)).append(";\n")
                             .append("        this.last().capsule=").append("Capsule".equals(spec.optString("shape"))).append(";\n")
+                            .append("        this.last().cylinder=").append("Cylinder".equals(spec.optString("shape"))).append(";\n")
+                            .append("        this.last().shapeOrientation=").append(literal(spec.optString("shapeOrientation","Z"))).append(";\n")
+                            .append("        this.last().shapeDimensionA=").append(decimal(spec,"shapeDimensionA",0)).append(";\n")
+                            .append("        this.last().shapeDimensionB=").append(decimal(spec,"shapeDimensionB",0)).append(";\n")
+                            .append("        this.last().shapeDimensionC=").append(decimal(spec,"shapeDimensionC",0)).append(";\n")
+                            .append("        this.last().shapeOffsetX=").append(decimal(spec,"shapeOffsetX",0)).append(";\n")
+                            .append("        this.last().shapeOffsetY=").append(decimal(spec,"shapeOffsetY",0)).append(";\n")
+                            .append("        this.last().shapeOffsetZ=").append(decimal(spec,"shapeOffsetZ",0)).append(";\n")
+                            .append("        this.last().bodyFriction=").append(decimal(spec,"friction",0.2)).append(";\n")
                             .append("        this.last().sphere=").append("Sphere".equals(spec.optString("shape"))).append(";\n")
                             .append("        this.last().meshCollider=").append("Mesh".equals(spec.optString("shape"))).append(";\n")
                             .append("        this.last().kinematic=").append("Kinematic".equals(spec.optString("bodyType"))).append(";\n")
@@ -1833,6 +1846,7 @@ public final class GDScene3DJavaGenerator {
                 ? "platformx/android/GDGameThreedAndroidApplicationNoLicensingGradle/app/src/scene3d"
                 : "platform/j2se/GDGameScene3DJOGLJavaLibraryM/src/main");
         final JSONObject game=new JSONObject(new String(Files.readAllBytes(source),StandardCharsets.UTF_8));
+        GDOptionalLibrarySelection.getInstance().selectForBuild(game,System.getProperty("gd.libraries",""));
         // Standalone scene generation can run without the ordinary GDGenerator pass.
         if (Files.isRegularFile(Paths.get(paths.ROOT_PATH,"GDGameOptionalLibrariesP","pom.xsl"))
                 || game.getJSONObject("properties").has("gdGameLibraries")) {
@@ -1881,13 +1895,19 @@ public final class GDScene3DJavaGenerator {
         code.append("        this.width=").append(properties.getInt("windowWidth")).append(";\n");
         code.append("        this.height=").append(properties.getInt("windowHeight")).append(";\n");
         code.append("        this.layout=index;\n");
-        if (!this.android && !this.web) {
-            final JSONArray adapters=rows(properties,"gdGameLibraries");
-            for (int i=0;i<adapters.length();i++) {
-                if ("Jolt".equals(adapters.getString(i))) {
-                    code.append("        this.useJolt();\n");
-                    break;
-                }
+        final JSONArray adapters=rows(properties,"gdGameLibraries");
+        for (int i=0;i<adapters.length();i++) {
+            if ("Recast4j".equals(adapters.getString(i))) {
+                code.append(this.web || this.android ? "        this.useNavigation(new GDRecast4jSceneNavigation());\n"
+                        : "        this.useRecast4j();\n");
+                break;
+            }
+        }
+        for (int i=0;i<adapters.length();i++) {
+            if ("Jolt".equals(adapters.getString(i))) {
+                code.append(this.android || this.web ? "        this.spheres.useSolver(new GDJoltBodies<"+this.actorType+">());\n"
+                        : "        this.useJolt();\n");
+                break;
             }
         }
         final StringBuilder[] blocks={code,this.start,this.click,this.frame,this.drag,this.drop,this.done};

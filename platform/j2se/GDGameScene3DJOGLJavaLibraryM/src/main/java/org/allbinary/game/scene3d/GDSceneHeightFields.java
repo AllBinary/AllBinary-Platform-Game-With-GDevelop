@@ -62,7 +62,7 @@ public final class GDSceneHeightFields {
             this.colors=ByteBuffer.allocateDirect(16*this.z.length).order(ByteOrder.nativeOrder()).asFloatBuffer();
         }
 
-        double ground(final double x,final double y) {
+        double ground(final double x,final double y,final GDSceneBody.ControllerShape projection) {
             if (x<this.x || y<this.y || x>this.x+this.width || y>this.y+this.height) { return Double.NEGATIVE_INFINITY; }
             final int stride=this.grid.columns;
             final double u=(x-this.x)*(stride-1)/this.width;
@@ -70,11 +70,7 @@ public final class GDSceneHeightFields {
             final int i=Math.min((int)u,stride-2);
             final int j=Math.min((int)v,this.grid.rows-2);
             final int k=j*stride+i;
-            if (u-i+v-j<=1) {
-                return this.z[k]+(u-i)*(this.z[k+1]-this.z[k])+(v-j)*(this.z[k+stride]-this.z[k]);
-            }
-            final double far=this.z[k+stride+1];
-            return far+(i+1-u)*(this.z[k+stride]-far)+(j+1-v)*(this.z[k+1]-far);
+            return projection.surface(this.z,k,stride,u-i,v-j);
         }
 
         void refresh() {
@@ -228,16 +224,22 @@ public final class GDSceneHeightFields {
         for (final Tile tile : this.grids.get(name).targets()) { tile.refresh(); }
     }
     double height(final String name,final double x,final double y) {
+        return this.height(name,x,y,GDSceneBody.DEFAULT_SHAPE);
+    }
+    private double height(final String name,final double x,final double y,final GDSceneBody.ControllerShape projection) {
         for (final Tile tile : this.grids.get(name).tiles) {
-            final double z=tile.ground(x,y);
+            final double z=tile.ground(x,y,projection);
             if (Double.isFinite(z)) { return z; }
         }
         return Double.NEGATIVE_INFINITY;
     }
     double ground(final double x,final double y) {
+        return this.ground(x,y,GDSceneBody.DEFAULT_SHAPE);
+    }
+    double ground(final double x,final double y,final GDSceneBody.ControllerShape projection) {
         double z=Double.NEGATIVE_INFINITY;
         for (final String name : this.grids.keySet()) {
-            if (this.grids.get(name).physical) { z=Math.max(z,this.height(name,x,y)); }
+            if (this.grids.get(name).physical) { z=Math.max(z,this.height(name,x,y,projection)); }
         }
         return z;
     }

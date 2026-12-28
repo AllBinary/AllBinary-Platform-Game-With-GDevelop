@@ -36,8 +36,8 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
 
     @Override public ArrayList<GlesActor> bodies() { return this.pieces; }
     @Override public double terrainZ(final double x,final double y) {
-        double height=this.fields.ground(x,y);
-        for (final GDGlesTerrain surface:this.surfaces) { height=Math.max(height,surface.ground(x,y)); }
+        double height=this.fields.ground(x,y,this.spheres.terrain);
+        for (final GDGlesTerrain surface:this.surfaces) { height=Math.max(height,surface.ground(x,y,this.spheres.terrain)); }
         return height;
     }
 
@@ -337,7 +337,8 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     private int screenWidth;
     private int screenHeight;
     final GDSceneSphereMotion<GlesActor> spheres=new GDSceneSphereMotion<>(this.pieces,this.selection,
-            actor -> this.meshes.get(actor.textureKey).collisionFaces(actor));
+            actor -> this.meshes.get(actor.textureKey).collisionFaces(actor),
+            actor -> this.meshes.get(actor.textureKey).collisionTriangles(actor));
     final GDGlesTweens tweens=new GDGlesTweens(this);
     final GDGlesWidgets widgets=new GDGlesWidgets(this);
     final GDGlesWidgets overlays=this.widgets;
@@ -1092,11 +1093,22 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         }
     }
 
+    private GDSceneGridPath.Navigation navigationProvider = GDSceneGridPath.GRID;
+
+    final void useNavigation(final GDSceneGridPath.Navigation provider) {
+        provider.terrain(this.surfaces);
+        this.navigationProvider = provider;
+    }
+
     GDSceneGridPath navigator(final String name) { return this.navigator(this.first(name)); }
     GDSceneGridPath navigator(final GlesActor actor) {
-        return this.navigation.computeIfAbsent(actor,item -> new GDSceneGridPath(this.pieces,item,
-                this::terrainZ,() -> !this.surfaces.isEmpty(),
-                () -> Log.i(GDGlesScene.TAG,"Path "+item.name+" from "+item.x+","+item.y+" at pointer "+this.cursorX+","+this.cursorY)));
+        return this.navigation.computeIfAbsent(actor, item -> {
+            final GDSceneGridPath path = new GDSceneGridPath(this.pieces, item,
+                    this::terrainZ, () -> !this.surfaces.isEmpty(),
+                    () -> Log.i(GDGlesScene.TAG,"Path "+item.name+" from "+item.x+","+item.y+" at pointer "+this.cursorX+","+this.cursorY));
+            path.provider(this.navigationProvider);
+            return path;
+        });
     }
 
     void fadeText(final String name,final double duration) {
@@ -1403,18 +1415,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         actor.centerAtOrigin=template.centerAtOrigin;
         actor.centeredZ=template.centeredZ;
         actor.initialStrings.putAll(template.initialStrings);
-        actor.pushable=template.pushable;
-        actor.bodyGravity=template.bodyGravity;
-        actor.collider=template.collider;
-        actor.fixedRotation=template.fixedRotation;
-        actor.capsule=template.capsule;
-        actor.bullet=template.bullet;
-        actor.layers=template.layers;
-        actor.masks=template.masks;
-        actor.worldScale=template.worldScale;
-        actor.density=template.density;
-        actor.massOverride=template.massOverride;
-        actor.drag=template.drag;
+        actor.copyPhysics(template);
         for (final GDSceneCar3D control:template.carControllers) { actor.carControllers.add(control.copyFor(actor)); }
         actor.cameraConfig=template.cameraConfig;
         if (actor.cameraConfig.length>0) { this.activateCamera(actor,true); }
@@ -1951,7 +1952,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
         this.advanceParticles(dt*this.clockScale);
         this.platformMotion.advance(dt*this.clockScale);
         this.ballistics.update(dt*this.clockScale,this.terrainIndices.keySet());
-        this.spheres.update(dt*this.clockScale);
+        this.spheres.step(dt*this.clockScale,this.hasProjectileBodies,!this.controllers.isEmpty());
         this.bombs.advance(dt*this.clockScale);
         this.forces(dt*this.clockScale);
         this.advanceRoutes(dt*this.clockScale);

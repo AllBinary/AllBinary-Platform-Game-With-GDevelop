@@ -92,6 +92,7 @@ class GDSceneCharacterMotion<Piece extends GDSceneBody> {
             final double[] pointer,final String[] controls) {
         this.scene=scene;
         this.actor=actor;
+        this.actor.characterBody=true;
         this.gravity=physics[0];
         this.jumpHeight=physics[1];
         this.sustain=physics[2];
@@ -192,6 +193,8 @@ class GDSceneCharacterMotion<Piece extends GDSceneBody> {
                 continue;
             }
             if (body.z>=surface || body.z+body.depth<=box.z) { continue; }
+            // Keep step-up, floor snapping and ceilings in the controller. Filter side contacts by the authored solids.
+            if (!body.controllerShape.intersects(body,box,true)) { continue; }
             double pushX;
             double pushY;
             if (distance>1e-7) {

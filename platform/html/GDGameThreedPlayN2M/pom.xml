@@ -62,11 +62,40 @@
                                              includes="**/GDSceneBody.java,**/GDSceneGlyphs.java,**/GDSceneCharacterMotion.java,**/GDSceneCharacter3D.java,**/GDSceneWaveSurface.java,**/GDSceneScatter.java,**/GDSceneGridPath.java,**/GDSceneSelection.java,**/GDSceneDisplayState.java,**/GDSceneSphereMotion.java,**/GDSceneTerrainData.java,**/GDSceneTerrainBrush.java,**/GDSceneLights.java,**/GDSceneEventState.java,**/GDScenePromptState.java,**/GDScenePlatformMotion.java,**/GDScenePlacements.java,**/GDSceneHeightFields.java,**/GDSceneRecords.java,**/GDSceneWidgetState.java,**/GDScenePointer.java,**/GDSceneTweenTracks.java,**/GDSceneTurret.java,**/GDSceneCar3D.java,**/GDSceneDynamics.java,**/GDSceneBombs.java,**/GDSceneBallistics.java"/>
                                 </copy>
                                 <delete dir="${overlay}" />
+                                <!-- Optional portable providers use the same generated selection as desktop. -->
+                                <property name="gd.selection" location="${gd.root}/GDGameOptionalLibrariesJavaLibraryM/pom.xml"/>
+                                <condition property="gd.thirdparty" value="${gd.root}/working_thirdparty" else="${gd.root}/../working_thirdparty">
+                                    <available file="${gd.root}/working_thirdparty" type="dir"/>
+                                </condition>
+                                <condition property="gd.recast.sources" value="**/*.java" else="__none__">
+                                    <and>
+                                        <available file="${gd.selection}"/>
+                                        <resourcecontains resource="${gd.selection}" substring="&lt;artifactId&gt;GDGameRecast4jJavaLibrary&lt;/artifactId&gt;"/>
+                                    </and>
+                                </condition>
+                                <condition property="gd.jolt.sources" value="**/*.java" else="__none__">
+                                    <and>
+                                        <available file="${gd.selection}"/>
+                                        <resourcecontains resource="${gd.selection}" substring="&lt;artifactId&gt;GDGameJoltJavaLibrary&lt;/artifactId&gt;"/>
+                                    </and>
+                                </condition>
+                                <copy todir="${overlay}">
+                                    <fileset dir="${gd.thirdparty}/physics/recast4j/recast/src/main/java"
+                                             includes="${gd.recast.sources}" erroronmissingdir="false"/>
+                                    <fileset dir="${gd.thirdparty}/physics/recast4j/detour/src/main/java"
+                                             includes="${gd.recast.sources}" excludes="**/io/**" erroronmissingdir="false"/>
+                                    <fileset dir="${gd.thirdparty}/physics/jolt-java/src/main/java"
+                                             includes="${gd.jolt.sources}" erroronmissingdir="false"/>
+                                </copy>
                                 <!-- The modules of the game as they are, not in the overlay: a WebGL binding with the same name wins.
                                      No JOGL classes or native libraries are linked into the War. -->
                                 <copy todir="${project.build.outputDirectory}" preservelastmodified="true">
                                     <fileset dir="${gd.root}/platform/html/GDGameHTMLPlaynJavaLibraryM/src/main/java" includes="**/*.java" />
                                     <fileset dir="${gd.root}/GDGameJavaLibraryM/src/main/java" includes="**/*.java" />
+                                    <fileset dir="${gd.root}/GDGameRecast4jJavaLibraryM/src/main/java"
+                                             includes="${gd.recast.sources}" erroronmissingdir="false"/>
+                                    <fileset dir="${gd.root}/GDGameJoltJavaLibraryM/src/main/java"
+                                             includes="${gd.jolt.sources}" excludes="**/GDJoltSceneBodies.java" erroronmissingdir="false"/>
                                     <fileset dir="${gd.root}/GDGameGeneratedJavaLibraryM/src/main/java" includes="**/*.java" />
                                     <fileset dir="${gd.root}/GDGameNoTouchJavaLibraryM/src/main/java" includes="**/*.java" />
                                     <fileset dir="${gd.root}/GDGameWavSoundsJavaLibraryM/src/main/java" includes="**/*.java" />

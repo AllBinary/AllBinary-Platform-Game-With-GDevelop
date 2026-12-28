@@ -500,6 +500,14 @@ final class GDGlesMesh {
     }
 
     ArrayList<double[]> collisionFaces(final GlesActor actor) {
+        return this.collisionGeometry(actor,false);
+    }
+
+    ArrayList<double[]> collisionTriangles(final GlesActor actor) {
+        return this.collisionGeometry(actor,true);
+    }
+
+    private ArrayList<double[]> collisionGeometry(final GlesActor actor,final boolean triangles) {
         final ArrayList<double[]> result=new ArrayList<>();
         this.size(actor);
         final float[] transform=new float[16];
@@ -510,11 +518,16 @@ final class GDGlesMesh {
         final float[] point=new float[4];
         for (final Batch batch:this.batches) {
             for (int i=0;i+8<batch.vertices.capacity();i+=9) {
-                final double[] box={Double.MAX_VALUE,Double.MAX_VALUE,Double.MAX_VALUE,-Double.MAX_VALUE,-Double.MAX_VALUE,-Double.MAX_VALUE};
+                final double[] box=triangles ? new double[9] : new double[]{
+                    Double.MAX_VALUE,Double.MAX_VALUE,Double.MAX_VALUE,-Double.MAX_VALUE,-Double.MAX_VALUE,-Double.MAX_VALUE};
                 for (int j=i;j<i+9;j+=3) {
                     for (int axis=0;axis<3;axis++) { vertex[axis]=batch.vertices.get(j+axis); }
                     Matrix.multiplyMV(point,0,transform,0,vertex,0);
                     point[1]=-point[1];
+                    if (triangles) {
+                        for (int axis=0;axis<3;axis++) { box[j-i+axis]=point[axis]; }
+                        continue;
+                    }
                     for (int axis=0;axis<3;axis++) {
                         box[axis]=Math.min(box[axis],point[axis]);
                         box[axis+3]=Math.max(box[axis+3],point[axis]);

@@ -656,6 +656,14 @@ public final class GDWebSceneRenderer {
     }
 
     ArrayList<double[]> collisionFaces(final GDSceneBody actor, final String asset) {
+        return this.collisionGeometry(actor, asset, false);
+    }
+
+    ArrayList<double[]> collisionTriangles(final GDSceneBody actor, final String asset) {
+        return this.collisionGeometry(actor, asset, true);
+    }
+
+    private ArrayList<double[]> collisionGeometry(final GDSceneBody actor, final String asset, final boolean triangles) {
         final Model model = this.model(asset);
         final boolean tilt = GDWebSceneRenderer.quarterTurn(actor.modelRotationX);
         final boolean turn = GDWebSceneRenderer.quarterTurn(actor.modelRotationZ);
@@ -673,7 +681,7 @@ public final class GDWebSceneRenderer {
             final int[] indices = model.indices[part];
             final float[] vertices = model.vertices[part];
             for (int i = 0; i < indices.length; i += 3) {
-                final double[] box = {Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE,
+                final double[] box = triangles ? new double[9] : new double[]{Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE,
                         -Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
                 for (int j = 0; j < 3; j++) {
                     final int k = indices[i+j] * 8;
@@ -683,6 +691,10 @@ public final class GDWebSceneRenderer {
                     point[0] = c*u - s*(a*v - b*w);
                     point[1] = -s*u - c*(a*v - b*w);
                     point[2] = b*v + a*w;
+                    if (triangles) {
+                        System.arraycopy(point,0,box,j*3,3);
+                        continue;
+                    }
                     for (int n = 0; n < 3; n++) {
                         box[n] = Math.min(box[n], point[n]);
                         box[n+3] = Math.max(box[n+3], point[n]);

@@ -247,8 +247,8 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
         return (horizontal ? this.first(name).x : this.first(name).y)==coordinate;
     }
     public double terrainZ(final double x,final double y) {
-        double z=this.fields.ground(x,y);
-        for (final GDSceneTerrain terrain : this.terrains) { z=Math.max(z,terrain.ground(x,y)); }
+        double z=this.fields.ground(x,y,this.spheres.terrain);
+        for (final GDSceneTerrain terrain : this.terrains) { z=Math.max(z,terrain.ground(x,y,this.spheres.terrain)); }
         return z;
     }
     protected boolean stickStarted(final String name,final String side) {
@@ -321,6 +321,21 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
         }
     }
     private final HashMap<Piece,GDSceneGridPath> navigation=new HashMap<>();
+    private GDSceneGridPath.Navigation navigationProvider = GDSceneGridPath.GRID;
+
+    public final String navigationLibrary() { return this.navigationProvider.library(); }
+
+    protected final void useRecast4j() {
+        for (final GDSceneGridPath.Navigation provider : ServiceLoader.load(GDSceneGridPath.Navigation.class)) {
+            if ("Recast4j".equals(provider.library())) {
+                provider.terrain(this.terrains);
+                this.navigationProvider = provider;
+                for (final GDSceneGridPath existing : this.navigation.values()) { existing.provider(provider); }
+                return;
+            }
+        }
+        throw new IllegalStateException("Recast4j was selected but GDGameRecast4jJavaLibrary is missing from the JOGL runtime");
+    }
     private final HashSet<Piece> lastContacts=new HashSet<>();
     private final HashSet<Piece> newContacts=new HashSet<>();
 
@@ -345,7 +360,11 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
     }
     protected GDSceneGridPath navigator(final String name) { return this.navigator(this.first(name)); }
     protected GDSceneGridPath navigator(final Piece actor) {
-        return this.navigation.computeIfAbsent(actor,key -> new GDSceneGridPath(this.pieces,key,this::terrainZ,() -> !this.terrains.isEmpty(),() -> this.paths++));
+        return this.navigation.computeIfAbsent(actor, key -> {
+            final GDSceneGridPath path = new GDSceneGridPath(this.pieces,key,this::terrainZ,() -> !this.terrains.isEmpty(),() -> this.paths++);
+            path.provider(this.navigationProvider);
+            return path;
+        });
     }
     protected boolean inRange(final String name,final String other,final double radius,final boolean beforeNearest) {
         if (this.count(other)==0) { return false; }
@@ -704,7 +723,8 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
 
     protected final ArrayList<GDChoiceDialog> dialogs=new ArrayList<>();
     final GDSceneSphereMotion<Piece> spheres=new GDSceneSphereMotion<>(this.pieces,this.selection,
-            piece -> this.meshes.get(piece.asset).collisionFaces(piece.width,piece.height,piece.depth,piece.modelRotationZ,piece.modelRotationX));
+            piece -> this.meshes.get(piece.asset).collisionFaces(piece.width,piece.height,piece.depth,piece.modelRotationZ,piece.modelRotationX),
+            piece -> this.meshes.get(piece.asset).collisionTriangles(piece.width,piece.height,piece.depth,piece.modelRotationZ,piece.modelRotationX));
 
 
     public boolean visibleLayer(final String name) { return !this.hiddenLayers.contains(name); }
@@ -806,6 +826,7 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
         this.bombs.advance(seconds);
         this.platformMotion.advance(seconds);
         this.ballistics.update(seconds,this.grounds.keySet());
+        this.spheres.characterMotion=!this.controllers.isEmpty();
         this.rigidBodies.update(this.pieces,this.spheres,seconds,this.hasProjectileBodies);
         this.fired.clear();
         for (int i=this.pieces.size()-1;i>=0;i--) {
@@ -895,18 +916,7 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
         this.last().shotCooldown=type.shotCooldown;
         this.last().rotateShot=type.rotateShot;
         this.last().shotLayer=type.shotLayer;
-        this.last().pushable=type.pushable;
-        this.last().bodyGravity=type.bodyGravity;
-        this.last().capsule=type.capsule;
-        this.last().bullet=type.bullet;
-        this.last().collider=type.collider;
-        this.last().fixedRotation=type.fixedRotation;
-        this.last().layers=type.layers;
-        this.last().masks=type.masks;
-        this.last().worldScale=type.worldScale;
-        this.last().density=type.density;
-        this.last().massOverride=type.massOverride;
-        this.last().drag=type.drag;
+        this.last().copyPhysics(type);
         this.last().variables.putAll(this.templateDefaults.getOrDefault(type,type.variables));
         this.last().initialStrings.putAll(type.initialStrings);
         for (final GDSceneCar3D control : type.carControllers) {

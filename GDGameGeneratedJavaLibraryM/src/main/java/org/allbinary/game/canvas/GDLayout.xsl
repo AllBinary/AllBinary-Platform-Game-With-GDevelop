@@ -94,6 +94,7 @@ Created By: Travis Berthelot
                 import org.allbinary.game.input.event.RawKeyEventHandler;
                 import org.allbinary.game.layer.AllBinaryGameLayerManager;
                 import org.allbinary.game.layer.GDGameLayer;
+                <xsl:if test="objects/gdSkeleton">import org.allbinary.game.layer.GDSkeletalSprite;</xsl:if>
                 import org.allbinary.game.layer.GDCameraProjection;
                 import org.allbinary.game.layer.GDParticleEmitter;
                 import org.allbinary.game.layer.form.GDFormInputProcessor;
@@ -717,6 +718,9 @@ Created By: Travis Berthelot
                                </xsl:if>
                                final long layerDelta = this.globals.instructions.layerDelta(gameLayer.gdObject.gdLayerName,
                                        this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
+                               <xsl:if test="gdSkeleton">
+                               GDSkeletalSprite.update(gameLayer,"<xsl:value-of select="gdSkeleton/key"/>",layerDelta);
+                               </xsl:if>
                                <xsl:if test="type='ParticleSystem::ParticleEmitter'">
                                if (gameLayer.emitters.length == 0) {
                                    gameLayer.emitters = new GDParticleEmitter[]{new GDParticleEmitter(

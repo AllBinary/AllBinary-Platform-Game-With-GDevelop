@@ -109,9 +109,9 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
     }
 
     @Override public double terrainZ(final double x, final double y) {
-        double ground = this.fields.empty() ? Double.NEGATIVE_INFINITY : this.fields.ground(x, y);
+        double ground = this.fields.empty() ? Double.NEGATIVE_INFINITY : this.fields.ground(x, y, this.spheres.terrain);
         for (final GDSceneTerrainData terrain : this.terrains) {
-            ground = Math.max(ground, terrain.ground(x, y));
+            ground = Math.max(ground, terrain.ground(x, y, this.spheres.terrain));
         }
         return ground;
     }
@@ -886,12 +886,21 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
                 this.key(addKey), this.key(subtractKey));
     }
 
+    private GDSceneGridPath.Navigation navigationProvider = GDSceneGridPath.GRID;
+
+    protected final void useNavigation(final GDSceneGridPath.Navigation provider) {
+        provider.terrain(this.terrains);
+        this.navigationProvider = provider;
+    }
+
     protected GDSceneGridPath navigator(final String name) { return this.navigator(this.first(name)); }
 
     protected GDSceneGridPath navigator(final Actor actor) {
         if (!this.navigation.containsKey(actor)) {
-            this.navigation.put(actor, new GDSceneGridPath(this.pieces, actor, this::terrainZ,
-                    () -> !this.terrains.isEmpty(), () -> this.paths++));
+            final GDSceneGridPath path = new GDSceneGridPath(this.pieces, actor, this::terrainZ,
+                    () -> !this.terrains.isEmpty(), () -> this.paths++);
+            path.provider(this.navigationProvider);
+            this.navigation.put(actor, path);
         }
         return this.navigation.get(actor);
     }
@@ -1236,18 +1245,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
         actor.shotCooldown = type.shotCooldown;
         actor.shotLayer = type.shotLayer;
         actor.rotateShot = type.rotateShot;
-        actor.pushable = type.pushable;
-        actor.bodyGravity = type.bodyGravity;
-        actor.capsule = type.capsule;
-        actor.bullet = type.bullet;
-        actor.collider = type.collider;
-        actor.fixedRotation = type.fixedRotation;
-        actor.layers = type.layers;
-        actor.masks = type.masks;
-        actor.worldScale = type.worldScale;
-        actor.density = type.density;
-        actor.massOverride = type.massOverride;
-        actor.drag = type.drag;
+        actor.copyPhysics(type);
         for (final GDSceneCar3D control : type.carControllers) {
             actor.carControllers.add(control.copyFor(actor));
         }
@@ -1641,6 +1639,9 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
     }
 
     private void initialize(final Platform platform, final GDWebSceneRenderer renderer) {
+        if (this.spheres.customSolver) {
+            this.spheres.useTriangles(actor -> renderer.collisionTriangles(actor,actor.asset));
+        }
         for (final Actor tree : this.vegetation) {
             final double scale = tree.depth / Math.max(0.000001, renderer.modelSize(tree.asset, 1));
             tree.width = scale * renderer.modelSize(tree.asset, 0);
@@ -1687,7 +1688,10 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
         }
         for (final Actor actor : this.pieces) {
             if (actor.fit) { renderer.fitModel(actor, actor.asset); }
-            if (actor.sphere && actor.pushable) { this.spheres.active = true; }
+            if (actor.sphere && actor.pushable) {
+                this.spheres.active = true;
+                if (this.spheres.customSolver) { actor.centerAtOrigin = true; }
+            }
             if (actor.meshCollider && actor.model) {
                 this.meshContacts.put(actor, renderer.collisionFaces(actor, actor.asset));
             }
@@ -1814,7 +1818,9 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
                 this.expired++;
             }
         }
-        if (this.spheres.active && delta > 0) { this.spheres.update(delta); }
+        if ((this.spheres.active || this.spheres.customSolver) && delta > 0) {
+            this.spheres.step(delta, this.hasProjectileBodies, !this.controllers.isEmpty());
+        }
         this.tweens.advance(delta);
         this.widgets.update(delta);
         if (this.overlays.enabled || this.widgets.enabled()) {

@@ -194,12 +194,22 @@ final class GDGlbMesh {
 
     // Axis-aligned bounds per triangle keep the open areas in mesh goals and similar frames.
     ArrayList<double[]> collisionFaces(final double width,final double height,final double depth,final double angle,final double tilt) {
+        return this.collisionGeometry(width,height,depth,angle,tilt,false);
+    }
+
+    /** Three consecutive XYZ triples per indexed face, in the local GD coordinate system. */
+    ArrayList<double[]> collisionTriangles(final double width,final double height,final double depth,final double angle,final double tilt) {
+        return this.collisionGeometry(width,height,depth,angle,tilt,true);
+    }
+
+    private ArrayList<double[]> collisionGeometry(final double width,final double height,final double depth,
+            final double angle,final double tilt,final boolean triangles) {
         final ArrayList<double[]> result=new ArrayList<>();
         final boolean side=Math.abs(Math.IEEEremainder(tilt,180))==90;
         final boolean turn=Math.abs(Math.IEEEremainder(angle,180))==90;
-        final double sx=(turn?height:width)/this.width;
-        final double sy=(side?depth:turn?width:height)/this.height;
-        final double sz=(side?turn?width:height:depth)/this.depth;
+        final double sx=this.width>0?(turn?height:width)/this.width:1;
+        final double sy=this.height>0?(side?depth:turn?width:height)/this.height:1;
+        final double sz=this.depth>0?(side?turn?width:height:depth)/this.depth:1;
         final double c=Math.cos(Math.toRadians(angle));
         final double s=Math.sin(Math.toRadians(angle));
         final double a=Math.cos(Math.toRadians(tilt));
@@ -207,7 +217,8 @@ final class GDGlbMesh {
         for (final Part part : this.parts) {
             final double[] m=part.transform;
             for (int i=0;i<part.indices.capacity();i+=3) {
-                final double[] bounds={Double.MAX_VALUE,Double.MAX_VALUE,Double.MAX_VALUE,-Double.MAX_VALUE,-Double.MAX_VALUE,-Double.MAX_VALUE};
+                final double[] bounds=triangles ? new double[9] : new double[]{
+                    Double.MAX_VALUE,Double.MAX_VALUE,Double.MAX_VALUE,-Double.MAX_VALUE,-Double.MAX_VALUE,-Double.MAX_VALUE};
                 for (int j=0;j<3;j++) {
                     final int k=part.indices.get(i+j)*3;
                     final double x=part.vertices.get(k);
@@ -217,6 +228,10 @@ final class GDGlbMesh {
                     final double v=sy*(x*m[1]+y*m[5]+z*m[9]+m[13]);
                     final double w=sz*(x*m[2]+y*m[6]+z*m[10]+m[14]);
                     final double[] point={c*u-s*(a*v-b*w),-s*u-c*(a*v-b*w),b*v+a*w};
+                    if (triangles) {
+                        System.arraycopy(point,0,bounds,j*3,3);
+                        continue;
+                    }
                     for (int n=0;n<3;n++) {
                         bounds[n]=Math.min(bounds[n],point[n]);
                         bounds[n+3]=Math.max(bounds[n+3],point[n]);

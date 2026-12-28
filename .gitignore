@@ -9,6 +9,8 @@ gd_xsl.7z
 .github/*.md
 .claude
 *.xml
+!/platform/html/GDGame2HTMLM/src/main/java/com/esotericsoftware/Spine.gwt.xml
+!/platform/html/GDGame2HTMLM/src/main/java/org/RecastNavigation.gwt.xml
 !pom.xml
 !context.xml
 *.txt
@@ -331,3 +333,5 @@ non_gwt_javascript.js
 !/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesClojure.xsl
 !/GDGameBaseJavaLibraryClojureM/src/main/java/org/allbinary/game/GDGameMIDlet.clj
 !/platform/native/GDGameNativeSWTApplicationClojureM/desktop-sources.txt
+!/GDGameRecast4jJavaLibraryM/src/main/resources/META-INF/services/
+!/GDGameRecast4jJavaLibraryM/src/main/resources/META-INF/services/org.allbinary.game.scene3d.GDSceneGridPath$Navigation

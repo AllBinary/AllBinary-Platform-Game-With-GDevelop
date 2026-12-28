@@ -77,10 +77,26 @@ if (providers.gradleProperty('gdMinSdk').isPresent()) {
 // GDGenerator -Dgd.scene3d.java=true -Dgd.scene3d.android=true
 if (providers.gradleProperty('gdScene3d').isPresent()) {
     def runtime = file('../../../../platform/android/GDGameThreedAndroidJavaLibraryM/src/scene3d')
+    def gameRoot = file('../../../..')
+    def thirdParty = file(providers.gradleProperty('gdThirdParty').getOrElse('../../../../../working_thirdparty'))
+    def selection = new File(gameRoot, 'GDGameOptionalLibrariesJavaLibraryM/pom.xml')
+    def selected = selection.isFile() ? selection.getText('UTF-8') : ''
+    def recast = selected.contains('&lt;artifactId&gt;GDGameRecast4jJavaLibrary&lt;/artifactId&gt;')
+    def jolt = selected.contains('&lt;artifactId&gt;GDGameJoltJavaLibrary&lt;/artifactId&gt;')
     android.defaultConfig.minSdkVersion 24
     android.sourceSets.main {
         manifest.srcFile new File(runtime, 'AndroidManifest.xml')
         java.srcDirs = [new File(runtime, 'java'), 'src/scene3d/java']
+        if (recast) {
+            java.srcDir new File(gameRoot, 'GDGameRecast4jJavaLibraryM/src/main/java')
+            java.srcDir new File(thirdParty, 'physics/recast4j/recast/src/main/java')
+            java.srcDir new File(thirdParty, 'physics/recast4j/detour/src/main/java')
+        }
+        if (jolt) {
+            java.srcDir new File(gameRoot, 'GDGameJoltJavaLibraryM/src/main/java')
+            java.srcDir new File(thirdParty, 'physics/jolt-java/src/main/java')
+            java.exclude '**/GDJoltSceneBodies.java'
+        }
         assets.srcDirs = ['src/scene3d/assets']
         res.srcDirs = []
         resources.srcDirs = []

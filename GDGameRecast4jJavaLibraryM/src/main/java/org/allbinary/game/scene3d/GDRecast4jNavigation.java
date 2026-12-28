@@ -22,6 +22,9 @@ import org.recast4j.recast.geom.SimpleInputGeomProvider;
 
 /** A single Recast mesh queried by Detour in GDevelop coordinates. Use one instance per scene thread. */
 public final class GDRecast4jNavigation {
+    static final class NoWalkableSurfaceException extends IllegalArgumentException {
+        NoWalkableSurfaceException() { super("No walkable polygons"); }
+    }
     private static final int POLYGON_VERTICES = 6;
     private final NavMeshQuery query;
     private final DefaultQueryFilter filter = new DefaultQueryFilter();
@@ -68,7 +71,8 @@ public final class GDRecast4jNavigation {
         final int[] indices = new int[triangles.size()];
         for (int i = 0; i < points.length; i++) { points[i] = vertices.get(i); }
         for (int i = 0; i < indices.length; i++) { indices[i] = triangles.get(i); }
-        return GDRecast4jNavigation.fromTriangles(points, indices, tileSize / 8, tileSize / 16,
+        // Four samples keep a two-voxel passage through a single open tile after ledge filtering.
+        return GDRecast4jNavigation.fromTriangles(points, indices, tileSize / 4, tileSize / 16,
                 tileSize, 0, tileSize / 4, 45);
     }
 
@@ -109,14 +113,15 @@ public final class GDRecast4jNavigation {
         final SimpleInputGeomProvider geometry = new SimpleInputGeomProvider(recast, triangles);
         final float[] min = geometry.getMeshBoundsMin();
         final float[] max = geometry.getMeshBoundsMax();
-        final RecastConfig config = new RecastConfig(PartitionType.WATERSHED, cellSize, cellHeight, agentHeight,
-                radius, maxClimb, maxSlope, 0, 0, cellSize * 12, 0.5f, GDRecast4jNavigation.POLYGON_VERTICES,
-                6, 1, new AreaModification(1));
+        // Flat masks need no height samples. Detour triangulates the polygon surface directly.
+        final boolean planar = min[1] == max[1];
+        final RecastConfig config = new RecastConfig(planar ? PartitionType.MONOTONE : PartitionType.WATERSHED,
+                cellSize, cellHeight, maxSlope, true, true, true, agentHeight, radius, maxClimb, 0, 0,
+                cellSize * 12, 0.5f, GDRecast4jNavigation.POLYGON_VERTICES, 6, 1, new AreaModification(1), !planar);
         final RecastBuilder.RecastBuilderResult built = new RecastBuilder().build(geometry,
                 new RecastBuilderConfig(config, min, max));
         final PolyMesh polygons = built.getMesh();
-        if (polygons.npolys == 0) { throw new IllegalArgumentException("No walkable polygons"); }
-        final PolyMeshDetail detail = built.getMeshDetail();
+        if (polygons.npolys == 0) { throw new NoWalkableSurfaceException(); }
         final NavMeshDataCreateParams data = new NavMeshDataCreateParams();
         data.verts = polygons.verts;
         data.vertCount = polygons.nverts;
@@ -126,11 +131,14 @@ public final class GDRecast4jNavigation {
         data.polyAreas = polygons.areas;
         data.polyFlags = new int[polygons.npolys];
         for (int i = 0; i < data.polyCount; i++) { data.polyFlags[i] = 1; }
-        data.detailMeshes = detail.meshes;
-        data.detailVerts = detail.verts;
-        data.detailVertsCount = detail.nverts;
-        data.detailTris = detail.tris;
-        data.detailTriCount = detail.ntris;
+        if (!planar) {
+            final PolyMeshDetail detail = built.getMeshDetail();
+            data.detailMeshes = detail.meshes;
+            data.detailVerts = detail.verts;
+            data.detailVertsCount = detail.nverts;
+            data.detailTris = detail.tris;
+            data.detailTriCount = detail.ntris;
+        }
         data.walkableHeight = agentHeight;
         data.walkableRadius = radius;
         data.walkableClimb = maxClimb;
@@ -142,7 +150,7 @@ public final class GDRecast4jNavigation {
         final MeshData mesh = NavMeshBuilder.createNavMeshData(data);
         if (mesh == null) { throw new IllegalArgumentException("Unable to build Detour mesh"); }
         final float[] extent = {cellSize, maxClimb + cellHeight * 2, cellSize};
-        return new GDRecast4jNavigation(new NavMesh(mesh, data.nvp, 0), extent, min[1] == max[1], min[1]);
+        return new GDRecast4jNavigation(new NavMesh(mesh, data.nvp, 0), extent, planar, min[1]);
     }
 
     public float[] findPath(final float startX, final float startY, final float goalX, final float goalY) {
@@ -152,17 +160,25 @@ public final class GDRecast4jNavigation {
     /** Return packed XYZ waypoints including the endpoints. Never send an actor along a partial route. */
     public float[] findPath(final float startX, final float startY, final float startZ,
                             final float goalX, final float goalY, final float goalZ) {
+        return this.findPath(startX, startY, startZ, goalX, goalY, goalZ, 0);
+    }
+
+    float[] findPath(final float startX, final float startY, final float startZ,
+                     final float goalX, final float goalY, final float goalZ, final float snap) {
+        final float[] search = snap > 0 ? new float[]{snap, snap, snap} : this.extent;
         final Result<FindNearestPolyResult> start = this.query.findNearestPoly(
-                new float[]{startX, startZ, -startY}, this.extent, this.filter);
+                new float[]{startX, startZ, -startY}, search, this.filter);
         final Result<FindNearestPolyResult> goal = this.query.findNearestPoly(
-                new float[]{goalX, goalZ, -goalY}, this.extent, this.filter);
+                new float[]{goalX, goalZ, -goalY}, search, this.filter);
         if (start.failed() || goal.failed() || start.result.getNearestRef() == 0 || goal.result.getNearestRef() == 0
-                || !start.result.isOverPoly() || !goal.result.isOverPoly()) { return new float[0]; }
+                || (snap == 0 && (!start.result.isOverPoly() || !goal.result.isOverPoly()))) { return new float[0]; }
         final float[] a = start.result.getNearestPos();
         final float[] b = goal.result.getNearestPos();
         // A single-tile Detour BV query can clamp its search box at the tile boundary.
         // Reject a distant floor even if the horizontal projection lies inside it.
-        if (Math.abs(a[1] - startZ) > this.extent[1] || Math.abs(b[1] - goalZ) > this.extent[1]) {
+        if (Math.abs(a[1] - startZ) > search[1] || Math.abs(b[1] - goalZ) > search[1]
+                || Math.abs(a[0] - startX) > search[0] || Math.abs(b[0] - goalX) > search[0]
+                || Math.abs(a[2] + startY) > search[2] || Math.abs(b[2] + goalY) > search[2]) {
             return new float[0];
         }
         final long end = goal.result.getNearestRef();

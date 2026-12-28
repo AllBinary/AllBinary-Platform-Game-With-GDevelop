@@ -281,6 +281,7 @@ public class GDGameLayer
     public double textureOffsetX;
     public double textureOffsetY;
     public GDWorldImage[] worldImage = GDGameLayer.NO_WORLD_IMAGE;
+    public GDSkeletalSprite skeleton = GDSkeletalSprite.EMPTY;
     public GDTiledScene tiledScene = GDTiledScene.EMPTY;
     public GDMutableGrid grid = GDMutableGrid.EMPTY;
 
@@ -613,6 +614,10 @@ public class GDGameLayer
 
     public void setGDObject(final GDObject gdObject) throws Exception {
         this.assignment++;
+        if (this.skeleton!=GDSkeletalSprite.EMPTY) {
+            this.skeleton=GDSkeletalSprite.EMPTY;
+            this.worldImage=GDGameLayer.NO_WORLD_IMAGE;
+        }
         this.spriteMask = this;
         this.maskSource = false;
 

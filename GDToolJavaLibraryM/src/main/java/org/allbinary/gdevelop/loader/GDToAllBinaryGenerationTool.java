@@ -12,6 +12,7 @@ import org.allbinary.gdevelop.json.GDLayout;
 import org.allbinary.gdevelop.json.GDProject;
 import org.allbinary.gdevelop.json.GDProjectStrings;
 import org.allbinary.gdevelop.json.GDResourcesManager;
+import java.nio.file.Paths;
 import org.allbinary.gdevelop.json.event.GDEvent;
 import org.allbinary.gdevelop.json.event.GDExpression;
 import org.allbinary.gdevelop.json.event.GDInstruction;
@@ -410,6 +411,7 @@ public class GDToAllBinaryGenerationTool
     
         final StringMaker stringMaker = new StringMaker();
         final GDProject gdProject = new GDProject();
+        GDOptionalLibrarySelection.getInstance().selectForBuild(gameAsConfigurationJSONObject,System.getProperty("gd.libraries",""));
         if (Boolean.getBoolean("gd.offline.omitUnreferencedDialog")) {
             GDToAllBinaryGenerationTool.omitUnreferencedDialog(gameAsConfigurationJSONObject);
         }
@@ -428,6 +430,7 @@ public class GDToAllBinaryGenerationTool
         this.xmlConversionHack(gameAsConfigurationJSONObject);
         if (this.gdPaths.language.isJava()) {
             GDExternalLayoutUsage.prepare(gameAsConfigurationJSONObject);
+            GDSpineProject.prepare(gameAsConfigurationJSONObject,Paths.get(this.gdPaths.ROOT_PATH,"Resources","2d","res","raw"));
         }
 
         stringMaker.delete(0, stringMaker.length());

@@ -121,7 +121,7 @@ Created By: Travis Berthelot
                         </xsl:with-param>
                     </xsl:call-template>
 
-                    <xsl:for-each select="/game/objects[type='Sprite' and not(contains(name,'btn_')) and name=/game/layouts/objectsGroups/objects/name]">
+                    <xsl:for-each select="/game/objects[type!='TextObject::Text' and not(contains(name,'btn_')) and name=/game/layouts/objectsGroups/objects/name]">
                     public Image[] get<xsl:value-of select="name"/>GroupImages() {
                         return this.<xsl:value-of select="name"/>ImageArray;
                     }
@@ -169,7 +169,7 @@ Created By: Travis Berthelot
                             <xsl:value-of select="name" />
                         </xsl:variable>
                         <xsl:for-each select="objects" >
-                            <xsl:if test="not(contains(name, 'btn_'))" >
+                            <xsl:if test="not(contains(name, 'btn_')) and /game/objects[name=current()/name and type!='TextObject::Text']" >
                                 this.<xsl:value-of select="$objectGroupName" />ImageArrayList.add(<xsl:value-of select="name" />ImageArray);
                             </xsl:if>
                         </xsl:for-each>

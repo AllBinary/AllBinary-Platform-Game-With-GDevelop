@@ -25,6 +25,8 @@
   <inherits name="org.microemu.Microemu" />
   <inherits name="org.json.JSON" />
   <inherits name="org.jbox2d.JBox2D" />
+  <inherits name="com.esotericsoftware.Spine" />
+  <inherits name="org.RecastNavigation" />
   <inherits name="webgl.allbinary.JavaRuntime" />
   <define-configuration-property name="user.home" is-multi-valued="false"/>
   <set-configuration-property name="user.home" value=""/>

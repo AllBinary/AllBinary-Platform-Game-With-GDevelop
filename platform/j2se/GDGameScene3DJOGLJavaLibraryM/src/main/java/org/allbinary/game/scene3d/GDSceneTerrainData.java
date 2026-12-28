@@ -285,6 +285,9 @@ class GDSceneTerrainData {
     }
 
     double ground(final double x,final double y) {
+        return this.ground(x,y,GDSceneBody.DEFAULT_SHAPE);
+    }
+    double ground(final double x,final double y,final GDSceneBody.ControllerShape projection) {
         final double u=(x-this.left)*this.resolution/this.width;
         final double v=(y-this.top)*this.resolution/this.height;
         if (u<0 || v<0 || u>this.resolution || v>this.resolution) { return Double.NEGATIVE_INFINITY; }
@@ -294,14 +297,7 @@ class GDSceneTerrainData {
         final double dx=u-i;
         final double dy=v-j;
         final int at=i+j*this.stride;
-        final float right=this.heights[at+1];
-        final float below=this.heights[at+this.stride];
-        if (dx+dy<=1) {
-            final float origin=this.heights[at];
-            return origin+dx*(right-origin)+dy*(below-origin);
-        }
-        final float far=this.heights[at+this.stride+1];
-        return far+(1-dx)*(below-far)+(1-dy)*(right-far);
+        return projection.surface(this.heights,at,this.stride,dx,dy);
     }
 
 }

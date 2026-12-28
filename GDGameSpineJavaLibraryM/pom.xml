@@ -18,13 +18,14 @@
     </properties>
     <dependencies>
         <dependency>
-            <groupId>org.allbinary</groupId>
-            <artifactId>SpineBaseAllBinaryJavaLibrary</artifactId>
+            <groupId>org.allbinary.game.gd</groupId>
+            <artifactId>GDGameJavaLibrary</artifactId>
             <version>1.0.0-SNAPSHOT</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.allbinary</groupId>
-            <artifactId>libGDXBaseForSpineJavaLibrary</artifactId>
+            <artifactId>SpineBaseAllBinaryJavaLibrary</artifactId>
             <version>1.0.0-SNAPSHOT</version>
         </dependency>
         <dependency>

@@ -1,0 +1,3 @@
+<module>
+    <source path="recast4j" excludes="detour/io/**"/>
+</module>

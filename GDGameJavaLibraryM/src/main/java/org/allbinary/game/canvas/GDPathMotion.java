@@ -11,6 +11,23 @@ import org.allbinary.util.BasicArrayList;
 
 /** Cell paths with rectangular obstacle costs, in layer coordinates. */
 public final class GDPathMotion {
+    /** Optional mesh providers work in grid units and return XYZ triples with both endpoints. */
+    public interface Navigation {
+        float[] findPath(final float startX, final float startY, final float endX, final float endY);
+    }
+
+    public interface NavigationFactory {
+        Navigation bake(final String cells, final int columns, final int rows);
+    }
+
+    private static final Navigation GRID = (x, y, tx, ty) -> new float[0];
+    private static NavigationFactory factory = (cells, columns, rows) -> GDPathMotion.GRID;
+    private Navigation provider = GDPathMotion.GRID;
+
+    public static void registerNavigation(final NavigationFactory factory) {
+        GDPathMotion.factory = factory;
+    }
+
     private static final class Obstacle {
         final BasicArrayList objects;
         final double cost;
@@ -115,10 +132,13 @@ public final class GDPathMotion {
 
     public void setNavigation(final String cells, final int x, final int y, final int width, final int height,
             final int cellWidth, final int cellHeight, final String obstacles) {
-        if (this.navigationCells.equals(cells)) { return; }
+        if (this.columns == width && this.rows == height && this.originX == x && this.originY == y
+                && this.cellWidth == cellWidth && this.cellHeight == cellHeight
+                && this.navigationCells.equals(cells) && this.navigationObstacles.equals(obstacles)) { return; }
         if (cells.length() != width * height || cellWidth<1 || cellHeight<1) {
             throw new IllegalArgumentException("Invalid scene navigation dimensions");
         }
+        this.provider = GDPathMotion.factory.bake(cells, width, height);
         this.navigationCells = cells;
         this.navigationObstacles = obstacles;
         this.originX = x;
@@ -164,6 +184,7 @@ public final class GDPathMotion {
     }
 
     public void clear() {
+        this.provider = GDPathMotion.GRID;
         this.navigationCells = "";
         this.obstacles.clear();
         this.speedLimits.clear();
@@ -240,6 +261,10 @@ public final class GDPathMotion {
             final int border, final int offsetX, final int offsetY) throws Exception {
         route.pending = false;
         final GDObject obj = layer.gdObject;
+        if (this.provider != GDPathMotion.GRID) {
+            this.findRoute(obj.X(), obj.Y(), route.targetX, route.targetY, route.points);
+            return;
+        }
         // A sprite anchored at its feet follows the path at its origin.
         final int halfWidth = layer.hasPathOrigin() || !this.navigationCells.isEmpty() ? 0 : obj.width/2;
         final int halfHeight = layer.hasPathOrigin() || !this.navigationCells.isEmpty() ? 0 : obj.height/2;
@@ -299,6 +324,22 @@ public final class GDPathMotion {
             }
         }
         Collections.reverse(route.points);
+    }
+
+    // Isometric maps have rectangular cells. Keep the authored origin and exact click position.
+    void findRoute(final int x, final int y, final int tx, final int ty, final ArrayList<int[]> points) throws Exception {
+        if (!this.traversable(x, y) || !this.traversable(tx, ty)) { return; }
+        final float[] path = this.provider.findPath(
+                Math.floorDiv(x - this.originX, this.cellWidth) + 0.5f,
+                Math.floorDiv(y - this.originY, this.cellHeight) + 0.5f,
+                Math.floorDiv(tx - this.originX, this.cellWidth) + 0.5f,
+                Math.floorDiv(ty - this.originY, this.cellHeight) + 0.5f);
+        if (path.length == 0) { return; }
+        for (int i = 3; i < path.length - 3; i += 3) {
+            points.add(new int[]{this.originX + Math.round(path[i] * this.cellWidth),
+                    this.originY + Math.round(path[i + 1] * this.cellHeight)});
+        }
+        points.add(new int[]{tx, ty});
     }
 
     public void step(final GDGameLayer layer, final long milliseconds, final int cellWidth, final int cellHeight, final boolean diagonal,

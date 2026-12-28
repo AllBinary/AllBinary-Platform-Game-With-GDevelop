@@ -80,6 +80,13 @@ import org.allbinary.game.input.event.DownKeyEventHandler;
 import org.allbinary.game.input.event.UpKeyEventHandler;
 import org.allbinary.game.input.OptimizedGameInputLayerProcessorForCollidableLayer;
 import org.allbinary.game.layer.AllBinaryGameLayerManager;
+<xsl:if test="/game/properties/gdGameLibraries='Recast4j' and /game/layouts/gdNavigation">
+import org.allbinary.game.scene3d.GDRecast4jNavigation;
+</xsl:if>
+<xsl:if test="/game/layouts/objects/gdSkeleton">
+import org.allbinary.game.layer.GDSkeletalSprite;
+import org.allbinary.game.spine.GDSpineSprite;
+</xsl:if>
 import org.allbinary.game.layer.PaintableLayerComposite;
 import org.allbinary.game.layer.PlayerGameInputGameLayer;
 import org.allbinary.game.layer.identification.GroupLayerManagerListener;
@@ -188,6 +195,17 @@ public class GDGame<xsl:value-of select="$layoutClassName" />Canvas extends Comb
                 new GDGameStaticInitializerFactory(),
            //new BasicBuildGameInitializerFactory(),
            false);
+        <xsl:if test="/game/properties/gdGameLibraries='Recast4j' and gdNavigation">
+        GDPathMotion.registerNavigation((cells, columns, rows) -<xsl:text disable-output-escaping="yes">&gt;</xsl:text>
+            GDRecast4jNavigation.fromGrid(cells, columns, rows, 1f)::findPath);
+        </xsl:if>
+        <xsl:for-each select="objects/gdSkeleton">
+        GDSkeletalSprite.register("<xsl:value-of select="key"/>",new GDSpineSprite.Factory(
+            new String[]{<xsl:for-each select="json">"<xsl:value-of select="."/>",</xsl:for-each>},
+            new String[]{<xsl:for-each select="atlas">"<xsl:value-of select="."/>",</xsl:for-each>},
+            "<xsl:value-of select="texture"/>",
+            new String[]{<xsl:for-each select="repeat">"<xsl:value-of select="."/>",</xsl:for-each>}));
+        </xsl:for-each>
 
         <xsl:if test="number($layoutIndex) = 1" >
         this.imageCache.initProgress();

@@ -9,6 +9,30 @@ import java.util.function.DoubleBinaryOperator;
 
 /** Grid navigation for PathfindingBehavior using the scene's explicitly marked barriers. */
 final class GDSceneGridPath {
+    /** Scene-local optional mesh solver. Existing grid callers retain the built-in search. */
+    public static class Navigation {
+        public String library() { return "PartialFromRecast"; }
+        void terrain(final ArrayList<? extends GDSceneTerrainData> terrains) { }
+        float[] findPath(final ArrayList<? extends GDSceneBody> pieces, final GDSceneBody actor,
+                final double x, final double y, final double z, final double step, final double cellHeight,
+                final double height, final double radius, final double climb, final double slope) {
+            return new float[0];
+        }
+    }
+
+    static final Navigation GRID = new Navigation();
+    private Navigation provider = GDSceneGridPath.GRID;
+    private double cellHeight = 1;
+    private double radius;
+    private double slopeDegrees;
+
+    void provider(final Navigation provider) { this.provider = provider; }
+
+    void meshSettings(final double cellHeight, final double radius) {
+        this.cellHeight = cellHeight;
+        this.radius = radius;
+    }
+
     private static final class Step implements Comparable<Step> {
         final int x;
         final int y;
@@ -62,6 +86,7 @@ final class GDSceneGridPath {
 
     void surface(final double slope,final double stair,final double depth) {
         this.followsSurface=true;
+        this.slopeDegrees=slope;
         this.maxSlope=Math.tan(Math.toRadians(slope));
         this.stair=stair;
         this.depth=depth;
@@ -95,6 +120,24 @@ final class GDSceneGridPath {
     }
 
     void destination(final double x,final double y,final double z) {
+        if (this.followsSurface && this.provider != GDSceneGridPath.GRID) {
+            final double previousSpeed = this.speed;
+            this.clear();
+            this.targetX = x;
+            this.targetY = y;
+            final float[] points = this.provider.findPath(this.pieces, this.actor, x, y, z,
+                    this.dx, this.cellHeight, this.depth, this.radius, this.stair, this.slopeDegrees);
+            if (points.length == 0) { return; }
+            this.targetX = points[points.length - 3];
+            this.targetY = points[points.length - 2];
+            for (int i = 3; i < points.length; i += 3) {
+                this.route.addLast(new double[]{points[i], points[i + 1], points[i + 2]});
+            }
+            this.speed = previousSpeed;
+            this.found = true;
+            this.foundPath.run();
+            return;
+        }
         if (this.followsSurface && !this.hasTerrain.getAsBoolean()) {
             this.indoorRoute(x,y,z);
             return;
@@ -244,7 +287,10 @@ final class GDSceneGridPath {
         if (!enabled) { this.clear(); }
     }
     void copySettings(final GDSceneGridPath original) {
-        if (original.followsSurface) { this.surface(Math.toDegrees(Math.atan(original.maxSlope)),original.stair,original.depth); }
+        if (original.followsSurface) {
+            this.surface(original.slopeDegrees,original.stair,original.depth);
+            this.meshSettings(original.cellHeight,original.radius);
+        }
         this.configure(original.dx,original.dy,original.acceleration,original.maxSpeed,original.angularSpeed,original.diagonals,original.rotate);
     }
 

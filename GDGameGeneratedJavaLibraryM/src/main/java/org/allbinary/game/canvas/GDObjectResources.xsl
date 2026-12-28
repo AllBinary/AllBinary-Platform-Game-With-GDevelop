@@ -43,11 +43,13 @@ Created By: Travis Berthelot
             <!-- Groups are not allowed in exclusion list currently -->
             <xsl:if test="$useExclusionList != 'true'" >
             public int get<xsl:value-of select="name" />Width(final int createIndex) {
-                return (int) (((Image[]) this.<xsl:value-of select="name" />ImageArrayList.get(createIndex))[0].getWidth());
+                final Image[] images = (Image[]) this.<xsl:value-of select="name" />ImageArrayList.get(createIndex);
+                return images == null || images.length == 0 || images[0] == null ? 0 : images[0].getWidth();
             }
                         
             public int get<xsl:value-of select="name" />Height(final int createIndex) {
-                return (int) (((Image[]) this.<xsl:value-of select="name" />ImageArrayList.get(createIndex))[0].getHeight());
+                final Image[] images = (Image[]) this.<xsl:value-of select="name" />ImageArrayList.get(createIndex);
+                return images == null || images.length == 0 || images[0] == null ? 0 : images[0].getHeight();
             }
             </xsl:if>
             

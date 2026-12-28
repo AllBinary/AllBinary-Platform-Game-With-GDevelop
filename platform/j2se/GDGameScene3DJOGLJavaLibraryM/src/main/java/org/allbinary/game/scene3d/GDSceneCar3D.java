@@ -210,8 +210,9 @@ final class GDSceneCar3D {
                 this.displace(obstacle,dt,c,s);
             } else if (obstacle.rotationY==0 && obstacle.z+obstacle.depth>this.body.z+this.radius
                     && obstacle.z<this.body.z+this.body.depth
-                    && Math.abs(this.body.x-obstacle.centerX())<((obstacle.trunk>0?obstacle.trunk:obstacle.width)+Math.abs(c)*this.body.width+Math.abs(s)*this.body.height)/2
-                    && Math.abs(this.body.y-obstacle.centerY())<((obstacle.trunk>0?obstacle.trunk:obstacle.height)+Math.abs(s)*this.body.width+Math.abs(c)*this.body.height)/2) {
+                    && this.body.controllerShape.intersects(this.body,obstacle,
+                    Math.abs(this.body.x-obstacle.centerX())<((obstacle.trunk>0?obstacle.trunk:obstacle.width)+Math.abs(c)*this.body.width+Math.abs(s)*this.body.height)/2
+                    && Math.abs(this.body.y-obstacle.centerY())<((obstacle.trunk>0?obstacle.trunk:obstacle.height)+Math.abs(s)*this.body.width+Math.abs(c)*this.body.height)/2)) {
                 this.body.move(oldX,oldY);
                 this.speed=0;
                 this.scene.contact();
@@ -264,8 +265,9 @@ final class GDSceneCar3D {
         final double front=c*dx+s*dy;
         final double side=c*dy-s*dx;
         final double radius=Math.min(other.height,other.width)/2;
-        if (Math.abs(front)<this.body.width/2+radius && Math.abs(side)<this.body.height/2+radius
-                && this.body.z<other.z+other.depth && this.body.z+this.body.depth>other.z) {
+        if (this.body.z<other.z+other.depth && this.body.z+this.body.depth>other.z
+                && this.body.controllerShape.intersects(this.body,other,
+                Math.abs(front)<this.body.width/2+radius && Math.abs(side)<this.body.height/2+radius)) {
             final double impulse=0.8*Math.abs(this.speed);
             if (Math.hypot(other.vx,other.vy)<impulse) {
                 other.vx=c*this.speed*0.85-s*Math.copySign(impulse/2,side);
