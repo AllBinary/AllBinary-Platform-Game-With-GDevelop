@@ -44,6 +44,9 @@
             <xsl:choose>
                 <xsl:when test="../type/value='SetStringVariable' and contains($argument,'CurrentSceneName()')">\&quot;<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="ancestor::layouts[1]/name"/></xsl:call-template>\&quot;</xsl:when>
                 <xsl:when test="../type/value='CollisionNP' and position()=5 and not(string(.)) and ../../conditions[type/value='Opacity'] and ../../actions[type/value='SetAnimationName'] and not(ancestor::layouts[1]/objects[name=current()/../parameters and animations/directions/sprites/hasCustomCollisionMask='true'])">yes</xsl:when>
+                <xsl:when test="../type/value='TextObject::String' and (contains(.,'MousePointerLock::') or ../../conditions[starts-with(type/value,'MousePointerLock::')])">
+                    <xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="."/></xsl:call-template>
+                </xsl:when>
                 <xsl:when test="$wrapper">
                     <xsl:variable name="call" select="concat($wrapper/../name, '::', substring-before(substring-after($argument, concat($wrapper/../name, '::')), '('), '(')"/>
                     <xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="concat(substring-before($argument, $call), 'SceneInstancesCount(', substring-after($argument, $call))"/></xsl:call-template>
@@ -106,6 +109,14 @@
                 private final GDInstruction instruction = new GDInstruction(this.globals, this.gameGlobals,
                     this.gameGlobals.channelSoundArray, <xsl:call-template name="instructionParameters"/>)
                     <xsl:variable name="conditionType" select="type/value"/>
+                    <xsl:if test="self::conditions and $conditionType='Sticker::IsStuck' and ../actions[type/value='Sticker::Sticker::Unstick']">
+                        .withInstanceFilters(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,new int[0])
+                    </xsl:if>
+                    <xsl:if test="self::actions and ($conditionType='Sticker::Sticker::Unstick' or $conditionType='ActivateBehavior') and ../actions[type/value='Sticker::Sticker::Unstick']">
+                        <xsl:for-each select="../conditions[type/value='Sticker::IsStuck' and parameters[2]=$objectName]">
+                            .withInstanceFilters(-1,new int[]{<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>})
+                        </xsl:for-each>
+                    </xsl:if>
                     <xsl:if test="$scopeLayout/objects/behaviors/type='LinkTools::LinkPathFinding'">
                         <xsl:if test="$conditionType='CollisionPoint'">
                             .withInstanceFilters(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,new int[0])
@@ -441,6 +452,20 @@
                         </xsl:if>
                     </xsl:if>
                     <xsl:if test="$conditionType='CenterCameraOnObject' and ancestor::layouts//actions[type/value='RoomBasedCameraMovement::MoveCameraToActiveRoom']">.withRoomView()</xsl:if>
+                    <xsl:if test="($conditionType='SetCameraCenterX' or $conditionType='SetCameraCenterY') and ancestor::externalEvents//actions/parameters[contains(.,'FindCenterOfObjects::')]">.withRoomView()</xsl:if>
+                    <xsl:if test="$conditionType='DungeonGenerator::GenerateDungeonRooms' or $conditionType='DungeonGenerator::GenerateDungeonCave'">
+                        <xsl:variable name="dungeonObjects" select="parameters[position()=5 or position()=6 or (position()=7 and $conditionType='DungeonGenerator::GenerateDungeonRooms') or (position()=13 and $conditionType='DungeonGenerator::GenerateDungeonCave') or position()=21]"/>
+                        <xsl:for-each select="/game/objects[name=$dungeonObjects and type='Sprite']">
+                            .withDungeonObject("<xsl:value-of select="name"/>", "<xsl:value-of select="animations[1]/directions[1]/sprites[1]/image"/>",new GDExtensionObjectList(<xsl:value-of select="count($scopeLayout/preceding-sibling::layouts)"/>, "<xsl:value-of select="name"/>",
+                                this.gdGlobalsObjectsFactory.<xsl:value-of select="name"/>GDObjectFactory, this.globalResources.<xsl:value-of select="name"/>GDGameLayerFactory,
+                                this.gameGlobals.<xsl:value-of select="name"/>GDGameLayerList, 1, 1, this.scale))
+                        </xsl:for-each>
+                        <xsl:for-each select="$scopeLayout/objects[name=$dungeonObjects and type='Sprite']">
+                            .withDungeonObject("<xsl:value-of select="name"/>", "<xsl:value-of select="animations[1]/directions[1]/sprites[1]/image"/>",new GDExtensionObjectList(<xsl:value-of select="count($scopeLayout/preceding-sibling::layouts)"/>, "<xsl:value-of select="name"/>",
+                                this.gdObjectsFactory.<xsl:value-of select="name"/>GDObjectFactory, this.resources.<xsl:value-of select="name"/>GDGameLayerFactory,
+                                this.globals.<xsl:value-of select="name"/>GDGameLayerList, 1, 1, this.scale))
+                        </xsl:for-each>
+                    </xsl:if>
                     <xsl:if test="$conditionType='Player::PlayerBehavior::Id' and ../actions[type/value='Delete' and parameters[1]=current()/parameters[1]]">
                         .withInstanceFilters(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>, new int[0])
                     </xsl:if>
@@ -505,7 +530,10 @@
                             .withBubbleColor("<xsl:value-of select="fillColor/r"/>;<xsl:value-of select="fillColor/g"/>;<xsl:value-of select="fillColor/b"/>","<xsl:value-of select="behaviors[type='ChatBubble::ChatBubble']/NameTagBackgroundColor"/>")
                         </xsl:for-each>
                     </xsl:if>
-                    <xsl:if test="self::conditions and ancestor::layouts and not(starts-with($conditionType,'RoomBasedCameraMovement::')) and $conditionType!='SwipeGesture::IsSwipeInProgress' and $conditionType!='SwipeGesture::HasSwipeJustEnded'">
+                    <!-- Pointer movement and lock status share the same per-scene Java input state. -->
+                    <xsl:if test="self::conditions and ancestor::layouts and not(starts-with($conditionType,'RoomBasedCameraMovement::'))
+                            and not(starts-with($conditionType,'MousePointerLock::'))
+                            and $conditionType!='SwipeGesture::IsSwipeInProgress' and $conditionType!='SwipeGesture::HasSwipeJustEnded'">
                         <xsl:for-each select="/game/eventsFunctionsExtensions[name=substring-before($conditionType,'::')]/eventsFunctions[name=substring-after($conditionType,'::') and functionType='Condition' and count(parameters)&lt;=1 and not(parameters[type!='objectList']) and .//actions[type/value='SetReturnBoolean'] and not(.//events[type='BuiltinCommonInstructions::JsCode'])]">
                             .withSceneCondition(GDExtensionGDNodes.getInstance().<xsl:value-of select="translate($conditionType,':','_')"/>GDNode, <xsl:value-of select="count(parameters)"/>)
                         </xsl:for-each>
@@ -850,7 +878,12 @@
                 <xsl:if test="type/value='CreateByName'">
                 @Override
                 public boolean processCreate() throws Exception {
-                    return this.instruction.executePicked(this.gameGlobals.tempGameLayerArray);
+                    return this.processCreateGD(this.gameGlobals.tempGameLayerArray);
+                }
+
+                @Override
+                public boolean processCreateGD(final GDGameLayer[] layers) throws Exception {
+                    return this.instruction.executePicked(layers);
                 }
                 </xsl:if>
                 @Override

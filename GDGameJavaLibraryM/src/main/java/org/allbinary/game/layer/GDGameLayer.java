@@ -20,6 +20,8 @@ import org.allbinary.game.canvas.GDPathMotion;
 import org.allbinary.game.canvas.GDTitleMenu;
 import org.allbinary.game.canvas.GDUpgradePicker;
 import org.allbinary.game.canvas.GDWeaponHud;
+import org.allbinary.game.canvas.GDCharacterSelector;
+import org.allbinary.game.canvas.GDQuestUI;
 import org.allbinary.game.canvas.GDGameOverDialog;
 import org.allbinary.game.canvas.GDDialogueBox;
 import org.allbinary.game.canvas.GDFlashTransition;
@@ -34,6 +36,7 @@ import org.allbinary.animation.BasicAnimationInterfaceFactoryInterface;
 import org.allbinary.animation.IndexedAnimation;
 import org.allbinary.animation.IndexedAnimationBehavior;
 import org.allbinary.animation.NullIndexedAnimationFactory;
+import org.allbinary.animation.NullRotationAnimationFactory;
 import org.allbinary.animation.RotationAnimation;
 import org.allbinary.animation.text.TextChangeListener;
 import org.allbinary.canvas.Processor;
@@ -247,6 +250,9 @@ public class GDGameLayer
 
     public GDPathMotion pathOverlay = GDPathMotion.EMPTY;
     private static final GDWorldImage[] NO_WORLD_IMAGE = new GDWorldImage[0];
+    private static final AnimationInterfaceFactoryInterface[] SHARED_FRAME_FACTORY = {
+        NullRotationAnimationFactory.getFactoryInstance()
+    };
     private static final GDParticleEmitter[] NO_EMITTERS = new GDParticleEmitter[0];
     public GDParticleEmitter[] emitters = GDGameLayer.NO_EMITTERS;
     public boolean tiledImage;
@@ -402,11 +408,23 @@ public class GDGameLayer
     }
     public int viewOriginY;
     public double viewZoom = 1.0;
+    // One ARGB animation frame must fit within 16 MiB even for huge off-screen walls.
+    private static final int MAX_ANDROID_SPRITE_EDGE = 2048;
+    private final int spriteRasterWidth;
+    private final int spriteRasterHeight;
     private boolean projectWidth;
     // Keep the layer flag separate from visibility set by individual Hide / Show events.
     public GDTitleMenu titleMenu = GDTitleMenu.EMPTY;
     public GDUpgradePicker upgradePicker = GDUpgradePicker.EMPTY;
     public GDWeaponHud weaponHud = GDWeaponHud.EMPTY;
+    public GDCharacterSelector characterSelector = GDCharacterSelector.EMPTY;
+    public GDQuestUI.Panel questPanel = GDQuestUI.Panel.EMPTY;
+
+    public void configureCharacterSelector(final String[] labels, final int[] bounds, final String[][] animations) {
+        this.gdObject.updateSize(bounds[0], bounds[1]);
+        this.updateSize();
+        this.characterSelector = new GDCharacterSelector(labels, bounds, animations);
+    }
 
     public void configureWeaponHud(final int width, final int height, final boolean hotkeys) {
         this.gdObject.width = width;
@@ -582,23 +600,41 @@ public class GDGameLayer
         this.initPosition();
 
         //logUtil.put(this.gdObject.toShortString(), this, commonStrings.CONSTRUCTOR);
-        final int size = animationInterfaceFactoryInterfaceArray.length;
+        // Static world frames are painted directly. Building the regular sprite here
+        // would allocate a second image (and a native SWT handle) for each tile.
+        this.worldImage = gdObject.sharedFrame;
+        final AnimationInterfaceFactoryInterface[] factories = this.worldImage.length == 0
+                ? animationInterfaceFactoryInterfaceArray : GDGameLayer.SHARED_FRAME_FACTORY;
+        final int size = factories.length;
+        final GDCameraProjection spriteProjection = GDCameraProjection.getInstance();
+        final int rasterLimit = AndroidUtil.isAndroid() ? GDGameLayer.MAX_ANDROID_SPRITE_EDGE : Integer.MAX_VALUE;
+        final int targetWidth = this.gdObject.Width(NullGraphics.NULL_GRAPHICS);
+        final int targetHeight = this.gdObject.Height(NullGraphics.NULL_GRAPHICS);
+        final int longestSide = Math.max(targetWidth, targetHeight);
+        // Keep collision geometry and camera coordinates at the requested size. Only
+        // the bitmap passed to the animation factory uses a smaller backing raster.
+        if (longestSide > rasterLimit && targetWidth > 0 && targetHeight > 0) {
+            this.spriteRasterWidth = Math.max(1, (int) ((long) targetWidth * rasterLimit / longestSide));
+            this.spriteRasterHeight = Math.max(1, (int) ((long) targetHeight * rasterLimit / longestSide));
+        } else {
+            this.spriteRasterWidth = 0;
+            this.spriteRasterHeight = 0;
+        }
         for(int index = 0; index < size; index++) {
             final String animationName = this.gdObject.getAnimationFromIndex(index);
             final ScaleProperties scaleProperties = new ScaleProperties();
             scaleProperties.scaleX = this.gdObject.initScaleX * this.gdObject.customScale;
             scaleProperties.scaleY = this.gdObject.initScaleY * this.gdObject.customScale;
-            scaleProperties.scaleWidth = this.gdObject.Width(NullGraphics.NULL_GRAPHICS);
-            scaleProperties.scaleHeight = this.gdObject.Height(NullGraphics.NULL_GRAPHICS);
-            if(animationName != StringUtil.getInstance().EMPTY_STRING && animationName.indexOf(GDGameLayer.HACK_ANIMATION_NAME) >= 0) {
+            scaleProperties.scaleWidth = this.spriteRasterWidth > 0 ? this.spriteRasterWidth : targetWidth;
+            scaleProperties.scaleHeight = this.spriteRasterHeight > 0 ? this.spriteRasterHeight : targetHeight;
+            if(this.spriteRasterWidth == 0 && animationName != StringUtil.getInstance().EMPTY_STRING && animationName.indexOf(GDGameLayer.HACK_ANIMATION_NAME) >= 0) {
                 scaleProperties.shouldScale = true;
                 //logUtil.put(new StringMaker().append(this.gdObject.toShortString()).append(scaleProperties.toString()).toString(), this, commonStrings.CONSTRUCTOR);
             }
-            animationInterfaceFactoryInterfaceArray[index].setInitialScale(scaleProperties);
+            factories[index].setInitialScale(scaleProperties);
         }
 
-        this.initIndexedAnimationInterfaceArrayP = animationBehavior.init(this.gdObject, animationInterfaceFactoryInterfaceArray);
-        final GDCameraProjection spriteProjection = GDCameraProjection.getInstance();
+        this.initIndexedAnimationInterfaceArrayP = animationBehavior.init(this.gdObject, factories);
         for (final IndexedAnimation animation : this.initIndexedAnimationInterfaceArrayP) {
             spriteProjection.prepareSprite(animation);
         }
@@ -944,6 +980,7 @@ public class GDGameLayer
     public void restorePlacement() {
         if (this.titleMenu!=GDTitleMenu.EMPTY) { this.titleMenu.reset(this); }
         if (this.upgradePicker != GDUpgradePicker.EMPTY) { this.upgradePicker.reset(); }
+        if (this.characterSelector != GDCharacterSelector.EMPTY) { this.characterSelector.reset(); }
         if (this.gameOverDialog != GDGameOverDialog.EMPTY) { this.gameOverDialog.reset(); }
         if (this.dialogueBox != GDDialogueBox.EMPTY) { this.dialogueBox.reset(); }
         this.transition = GDFlashTransition.NONE;
@@ -1227,6 +1264,14 @@ public class GDGameLayer
                     this.gameOverDialog.paint(graphics, x, y, this.gdObject.width, this.gdObject.height);
                     return;
                 }
+                if (this.questPanel != GDQuestUI.Panel.EMPTY) {
+                    this.questPanel.paint(graphics, x, y);
+                    return;
+                }
+                if (this.characterSelector != GDCharacterSelector.EMPTY) {
+                    this.characterSelector.paint(graphics, x, y);
+                    return;
+                }
                 if (this.weaponHud != GDWeaponHud.EMPTY) {
                     this.weaponHud.paint(graphics, x, y, System.currentTimeMillis());
                     return;
@@ -1270,6 +1315,22 @@ public class GDGameLayer
                         final int textX = x + (this.gdObject.width - text.getWidth()) / 2;
                         final int textY = y - text.getFontHeight() / 2;
                         this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintXY(spriteGraphics, textX, textY);
+                    } else if (this.spriteRasterWidth > 0) {
+                        final int width = this.gdObject.width;
+                        final int height = this.gdObject.height;
+                        final int left = spriteGraphics.getClipX();
+                        final int top = spriteGraphics.getClipY();
+                        final int clipWidth = spriteGraphics.getClipWidth();
+                        final int clipHeight = spriteGraphics.getClipHeight();
+                        final int saved = projection.clipViewport(spriteGraphics, x, y, width, height);
+                        try {
+                            final boolean transformed = projection.viewport(spriteGraphics, x, y,
+                                    (float)width / this.spriteRasterWidth, (float)height / this.spriteRasterHeight);
+                            this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintXY(spriteGraphics,
+                                    transformed ? 0 : x, transformed ? 0 : y);
+                        } finally {
+                            projection.restoreViewport(spriteGraphics, saved, left, top, clipWidth, clipHeight);
+                        }
                     } else {
                         this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintXY(spriteGraphics, x, y);
                     }
@@ -1520,7 +1581,13 @@ public class GDGameLayer
         throw new RuntimeException();
     }
 
+    public boolean textEntryActive;
+    public String textEntryValue = "";
+
     public String Text() {
+        if (this.textEntryActive) {
+            return this.textEntryValue;
+        }
         final TextInterface textInterface = ((TextInterface) this.initIndexedAnimationInterfaceArrayP[0]);
         return textInterface.getText();
     }

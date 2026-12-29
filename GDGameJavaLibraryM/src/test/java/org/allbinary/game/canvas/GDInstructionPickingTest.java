@@ -936,6 +936,83 @@ public final class GDInstructionPickingTest extends TestCase {
         assertEquals(11.0,((double[])values.get(second.gdObject,"Route"))[0],0.0);
     }
 
+    public void testCancelledDragReturnsOnceAndReleasesLinkedCards() throws Exception {
+        final GDGameLayer glue = this.layer(0);
+        this.scene.TargetGDGameLayerList.clear();
+        this.scene.LabelGDGameLayerList.add(glue);
+        final GDGameLayer moved = this.layer(32);
+        final GDGameLayer follower = this.layer(140);
+        final GDGameLayer unrelated = this.layer(160);
+        final GDInstructionState state = this.scene.instructions;
+        state.stick(follower, glue);
+        state.stick(unrelated, moved);
+        final GDInstruction cancel = this.node("CancellableDraggable::CancellableDraggable::CancelLastDragging", false,
+                "Target", "CancellableDragable", "200", "\"linear\"");
+        final GDInstruction cancelled = this.node("CancellableDraggable::CancellableDraggable::DraggingIsCancelled",
+                false, "Target", "CancellableDragable", "");
+        final PointFactory points = PointFactory.getInstance();
+        state.startTouch(7, points.createXY(36, 4));
+        state.beginDrag(7, this.scene.TargetGDGameLayerList, "Draggable", 0, 0);
+        state.moveTouch(7, points.createXY(96, 44), false);
+        TestCase.assertFalse(cancelled.execute());
+        state.moveTouch(7, points.createXY(96, 44), true);
+        cancel.execute();
+        TestCase.assertFalse(state.enabled(moved, "Draggable"));
+        state.finishFrame();
+        state.beginFrame(100, 0);
+        state.update(this.scene);
+        TestCase.assertEquals(62, moved.getXP());
+        TestCase.assertFalse(cancelled.execute());
+        state.finishFrame();
+        state.beginFrame(100, 0);
+        state.update(this.scene);
+        TestCase.assertEquals(32, moved.getXP());
+        TestCase.assertEquals(0, moved.getYP());
+        TestCase.assertTrue(state.enabled(moved, "Draggable"));
+        TestCase.assertTrue(cancelled.execute());
+        TestCase.assertFalse(cancelled.executeIndex(1));
+        TestCase.assertTrue(this.node("Sticker::IsStuck", false, "", "Target", "Sticker", "Label", "")
+                .withInstanceFilters(13157, new int[0]).execute());
+        this.node("Sticker::Sticker::Unstick", false, "Target", "Sticker", "yes")
+                .withInstanceFilters(-1, new int[]{13157}).execute();
+        TestCase.assertFalse(state.attached(follower, glue));
+        TestCase.assertTrue(state.attached(unrelated, moved));
+        state.finishFrame();
+        state.beginFrame(20, 0);
+        state.update(this.scene);
+        TestCase.assertFalse(cancelled.execute());
+    }
+
+    public void testSharedCardTimerDuringStartup() throws Exception {
+        final GDInstructionState state = this.scene.instructions;
+        final GDInstruction draw = this.node("Timer", false, "", "0.1", "\"NextCard\"");
+        final GDInstruction next = this.node("Timer", false, "", "0.25", "\"NextCard\"");
+        final GDInstruction end = this.node("Timer", false, "", "1.9", "\"NextCard\"");
+        state.beginFrame(0, 20);
+        state.resetTimer("NextCard");
+        TestCase.assertFalse(draw.execute());
+        TestCase.assertFalse(end.execute());
+        int transferred = 1;
+        int stack = 0;
+        int remaining = 12;
+        for (int frame = 0; frame < 500; frame++) {
+            state.beginFrame(20, 20);
+            if (draw.execute() && stack < 4 && remaining > 0) {
+                state.resetTimer("NextCard");
+                remaining--;
+                transferred++;
+            }
+            if (next.execute() && remaining == 0) {
+                stack++;
+                remaining = 13;
+            }
+            if (end.execute()) { break; }
+        }
+        TestCase.assertTrue(end.execute());
+        TestCase.assertEquals(4, stack);
+        TestCase.assertEquals(52, transferred);
+    }
+
     public void testStackDealAcrossIndexedDestinations() throws Exception {
         final GDGameLayer stock = this.layer(0);
         this.scene.StockGDGameLayerList.add(stock);

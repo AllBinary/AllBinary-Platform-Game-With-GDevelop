@@ -412,6 +412,12 @@ Created By: Travis Berthelot
                             </xsl:for-each>
                         }
                         </xsl:if>
+                        <xsl:for-each select="objects[type='SpriteMultitouchJoystick::SpriteMultitouchJoystick']">
+                            this.globals.instructions.registerTouchStick(
+                                <xsl:choose><xsl:when test="string-length(content/ControllerIdentifier)"><xsl:value-of select="content/ControllerIdentifier"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>,
+                                "<xsl:choose><xsl:when test="string-length(content/JoystickIdentifier)"><xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="content/JoystickIdentifier"/></xsl:call-template></xsl:when><xsl:otherwise>Primary</xsl:otherwise></xsl:choose>",
+                                this.globals.<xsl:value-of select="name"/>GDGameLayerList);
+                        </xsl:for-each>
                         <xsl:if test="objects/animations/directions/sprites/points or /game/objects/animations/directions/sprites/points">
                         if (this.globals.instructions.needsSpritePoints()) {
                             <xsl:for-each select="/game/objects/animations/directions[1]/sprites[1]/points[x and y] | objects/animations/directions[1]/sprites[1]/points[x and y]">
@@ -446,6 +452,9 @@ Created By: Travis Berthelot
                     //PrimitiveDrawing::Drawer - clearBetweenFrames - END
 
                         this.globals.activate();
+                        <xsl:for-each select="objects[type='TextEntryObject::TextEntry']">
+                        this.globals.instructions.updateTextEntries(this.globals.<xsl:value-of select="name"/>GDGameLayerList);
+                        </xsl:for-each>
                         <xsl:for-each select="objects/behaviors[type='LinkTools::LinkPathFinding']">
                         this.globals.instructions.stepLinkedPaths(this.globals.<xsl:value-of select="../name"/>GDGameLayerList,
                             "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>",
@@ -822,7 +831,7 @@ Created By: Travis Berthelot
                                    gameLayer.rectanglePath.step(gameLayer,layerDelta);
                                </xsl:if>
                                if (layerDelta != 0 || (this.globals.instructions.timeScale == 1 <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> this.globals.instructions.layerTimeScale.isEmpty())) {
-                                   <xsl:if test="/game//actions/type/value='ZoomCamera' or /game//actions/type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera' or /game//actions/type/value='RoomBasedCameraMovement::MoveCameraToActiveRoom'">
+                                   <xsl:if test="/game//actions/type/value='ZoomCamera' or /game//actions/type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera' or /game//actions/type/value='FollowObjectsWithCamera::FollowObjectsWithCamera' or /game//actions/type/value='RoomBasedCameraMovement::MoveCameraToActiveRoom'">
                                    gameLayer.viewZoom = this.globals.instructions.cameraZoom(gameLayer.gdObject.gdLayerName);
                                    </xsl:if>
                                    <xsl:variable name="tintTargets" select="../events//actions[type/value='ChangeColor']/parameters[1] | /game/externalEvents[associatedLayout=current()/../name]//actions[type/value='ChangeColor']/parameters[1]"/>
@@ -861,6 +870,7 @@ Created By: Travis Berthelot
                                        </xsl:if>
                                    </xsl:if>
                                    <xsl:if test="type='Sprite' and animations and not(animations[count(directions/sprites)!=1]) and ((../gdNavigation and count(animations)>1) or ../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera'] or
+                                           (behaviors[type='Physics2::Physics2Behavior'] and ../events//actions[type/value='FollowObjectsWithCamera::FollowObjectsWithCamera']) or
                                            name=../events//actions[type/value='RoomBasedCameraMovement::MoveCameraToActiveRoom']/parameters[3] or
                                            gdDialog or
                                            (barMaximum and name=../events//actions[type/value='PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetValue']/parameters[1]) or

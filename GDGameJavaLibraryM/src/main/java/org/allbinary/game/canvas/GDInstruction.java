@@ -62,6 +62,12 @@ public final class GDInstruction extends GDInstructionOperands {
     private GDInstructionState.Orbit orbitDefaults = GDInstruction.NO_ORBIT;
 
     private final HashMap<String,GDExtensionObjectList> namedObjects = new HashMap<>();
+    private final HashMap<String,String> dungeonImages = new HashMap<>();
+
+    public GDInstruction withDungeonObject(final String name, final String image, final GDExtensionObjectList binding) {
+        this.dungeonImages.put(name, image);
+        return this.withNamedObject(name, binding);
+    }
     private final HashMap<String,String> sliceImages = new HashMap<>();
     private static final GDWorldImage[][] NO_RECOLOR_IMAGES = new GDWorldImage[0][0];
     private static final String[][] NO_RECOLOR_NAMES = new String[0][0];
@@ -1102,6 +1108,17 @@ public final class GDInstruction extends GDInstructionOperands {
                 || this.type.equals("Absorbus::Absorb") || this.type.equals("Absorbus::AreGoingNearer")) {
             return this.inverted != GDAbsorbus.execute(this, this.type, picked, this.absorptionSource, this.absorptionTarget);
         }
+        if (this.type.startsWith("JointConnector::")) {
+            return GDJointConnector.execute(this, this.type, picked, index);
+        }
+        if (this.type.equals("DungeonGenerator::GenerateDungeonRooms") || this.type.equals("DungeonGenerator::GenerateDungeonCave")) {
+            return GDDungeonGenerator.generate(this, this.type.endsWith("Cave"), this.namedObjects, this.dungeonImages);
+        }
+        if (this.type.equals("DungeonGenerator::IsRoomEntrance")) {
+            this.collect(this.p(1), this.selection);
+            return this.inverted != (!this.selection.isEmpty() && this.numericVariable(
+                    this.sourceLayer(this.selection).gdObject, "__DungeonGenerator.IsRoomEntrance") != 0);
+        }
         if (this.type.startsWith("DialogueTree::")) {
             return this.inverted != this.state.dialogue.execute(this, this.type.substring("DialogueTree::".length()), this.state.frameIndex());
         }
@@ -1156,6 +1173,23 @@ public final class GDInstruction extends GDInstructionOperands {
                 }
             }
             return this.inverted != accepted;
+        }
+        if (this.state.quests.enabled && (this.type.startsWith("InventoryUI::") || this.type.startsWith("Objectives::")
+                || this.type.startsWith("ObjectiveMarker::") || this.type.startsWith("PauseMenu::PauseDialog::")
+                || this.type.equals("Inventories::SetItemCount") || this.type.equals("Inventories::SetIsItemEquipped")
+                || this.type.equals("Inventories::RemoveItem"))) {
+            return this.inverted != this.state.quests.process(this, this.type);
+        }
+        if (this.type.startsWith("CharacterSelector::CharacterSelector::")) {
+            this.collect(this.p(0), this.selection);
+            final String operation = this.type.substring(this.type.lastIndexOf("::") + 2);
+            boolean matched = false;
+            for (final GDGameLayer layer : this.selection) {
+                if (layer.characterSelector != GDCharacterSelector.EMPTY) {
+                    matched |= layer.characterSelector.process(this, layer, operation);
+                }
+            }
+            return this.inverted != matched;
         }
         if (this.type.startsWith("WeaponHUD::WeaponHUD::")) { return this.weaponHud(); }
         if (this.type.startsWith("UpgradePicker::UpgradePicker::")) { return this.upgradePicker(); }
@@ -1695,6 +1729,25 @@ public final class GDInstruction extends GDInstructionOperands {
                         || touchScreenFactory.getTouchScreenType() != TouchScreenTypesFactory.getInstance().NOTOUCH));
             case "SystemInfo::IsPreview": return this.inverted;
             case "AnyKeyReleased": return this.inverted != this.state.anyKeyReleased();
+            case "VoiceRecognition::StartListening":
+                this.state.voiceRecognition.listen(this.s(1));
+                return true;
+            case "VoiceRecognition::OnSuccess":
+                return this.inverted != this.state.voiceRecognition.success();
+            case "VoiceRecognition::OnError":
+                return this.inverted != this.state.voiceRecognition.failed();
+            case "Gamepads::C_Any_Button_pressed":
+                return this.inverted != this.state.buttonHeld((int)this.n(1), "");
+            case "Gamepads::C_Button_released":
+                return this.inverted != this.state.buttonReleased((int)this.n(1), this.s(2));
+            case "SpriteMultitouchJoystick::StickForce":
+            case "SpriteMultitouchJoystick::StickAngle":
+                return this.inverted != GDInstructionOperands.compare(
+                        this.state.touchStick((int) this.n(3), this.s(4), this.type.endsWith("StickAngle")), this.p(1), this.n(2));
+            case "Gamepads::StickForce":
+                return this.inverted != GDInstructionOperands.compare(this.state.stick((int)this.n(3), this.s(4), false), this.p(1), this.n(2));
+            case "Gamepads::IsButtonJustPressed":
+                return this.inverted != this.state.gamepadJustPressed((int)this.n(1), this.s(2));
             case "Gamepads::C_any_button_released":
                 return this.inverted != this.state.anyGamepadButtonReleased((int)this.n(1));
             case "SpriteMultitouchJoystick::HasTouchStartedOnScreenSide":
@@ -1713,6 +1766,34 @@ public final class GDInstruction extends GDInstructionOperands {
                 }
                 return this.inverted;
             }
+            case "MousePointerLock::RequestPointerLock":
+                this.state.relativePointer.request(this.util.MouseX(), this.util.MouseY());
+                return true;
+            case "MousePointerLock::ExitPointerLock":
+                this.state.relativePointer.exit();
+                return true;
+            case "MousePointerLock::isPointerActuallyLocked": return this.inverted;
+            case "MousePointerLock::isPointerLockUnavailable": return !this.inverted;
+            case "MousePointerLock::isPointerLocked":
+            case "MousePointerLock::isEmulatingPointerLock": return this.inverted != this.state.relativePointer.active();
+            case "MousePointerLock::IsMoving":
+                this.state.relativePointer.hover(this.util.MouseX(), this.util.MouseY());
+                return this.inverted != (this.state.relativePointer.dx != 0 || this.state.relativePointer.dy != 0);
+            case "MousePointerLock::MovementX":
+            case "MousePointerLock::MovementY":
+                this.state.relativePointer.hover(this.util.MouseX(), this.util.MouseY());
+                return this.inverted != this.matches(this.type.endsWith("MovementX") ? this.state.relativePointer.dx : this.state.relativePointer.dy, 1);
+            case "MousePointerLock::TouchSpeedFactor":
+                return this.inverted != this.matches(this.state.relativePointer.touchSpeed, 1);
+            case "MousePointerLock::SetMovementX":
+                this.state.relativePointer.dx = this.adjusted(this.state.relativePointer.dx, 1);
+                return true;
+            case "MousePointerLock::SetMovementY":
+                this.state.relativePointer.dy = this.adjusted(this.state.relativePointer.dy, 1);
+                return true;
+            case "MousePointerLock::SetTouchSpeedFactor":
+                this.state.relativePointer.touchSpeed = this.adjusted(this.state.relativePointer.touchSpeed, 1);
+                return true;
             case "CursorMovement::CursorIsMoving":
                 return this.inverted != this.state.cursorMoving(this.util.MouseX(), this.util.MouseY());
             case "CursorMovement::CursorStayStill":
@@ -1737,7 +1818,10 @@ public final class GDInstruction extends GDInstructionOperands {
             }
             case "Gamepads::C_Axis_pushed": case "SpriteMultitouchJoystick::IsDirectionPushed4Way":
                 return this.inverted != this.state.held(this.s(3));
-            case "Gamepads::C_Button_pressed": case "SpriteMultitouchJoystick::IsButtonPressed":
+            case "Gamepads::C_Button_pressed":
+                if (this.state.gamepadCount() > 0) { return this.inverted != this.state.buttonHeld((int)this.n(1), this.s(2)); }
+                return this.inverted != this.state.held(this.s(2));
+            case "SpriteMultitouchJoystick::IsButtonPressed":
                 return this.inverted != this.state.held(this.s(2));
             case "BackButton::onBackButtonPressed": return this.inverted != this.state.justPressed("Escape");
             case "KeyFromTextPressed":
@@ -1914,6 +1998,7 @@ public final class GDInstruction extends GDInstructionOperands {
                     return this.inverted;
                 }
                 return this.inverted != GDInstructionOperands.compare(this.s(0).compareTo(this.s(2)), this.p(1), 0);
+            case "TimerPaused": return this.inverted != this.state.timerPaused(this.s(1));
             case "PauseTimer": this.state.pauseTimer(this.s(1), true); return true;
             case "UnPauseTimer": this.state.pauseTimer(this.s(1), false); return true;
             case "RepeatEveryXSeconds::Repeat":
@@ -1935,6 +2020,23 @@ public final class GDInstruction extends GDInstructionOperands {
                 this.collect(this.p(first),this.selection);
                 final ArrayList<GDGameLayer> parents = new ArrayList<>();
                 this.collect(this.p(first+2),parents);
+                if (this.resultNode >= 0) {
+                    final GDInstanceSelection matches = this.state.picks(this.resultNode);
+                    matches.reset();
+                    boolean found = false;
+                    for (final GDGameLayer child : this.selection) {
+                        matches.consider(child);
+                        boolean attached = false;
+                        for (final GDGameLayer parent : parents) {
+                            if (this.state.attached(child, parent)) { attached = true; break; }
+                        }
+                        if (attached != this.inverted) {
+                            matches.include(child);
+                            found = true;
+                        }
+                    }
+                    return found;
+                }
                 for (final GDGameLayer child : this.selection) {
                     for (final GDGameLayer parent : parents) {
                         if (this.state.attached(child,parent)) { return !this.inverted; }
@@ -3095,6 +3197,10 @@ public final class GDInstruction extends GDInstructionOperands {
         final boolean action = (this.type.startsWith("LevelSelector::LevelSelector::") && !this.type.endsWith("::IsAnyLevelChosen")) || this.orbitDefaults!=GDInstruction.NO_ORBIT || this.type.equals("ObjectStack::ObjectStack::AddOnTop") || this.type.equals("ObjectStack::ObjectStack::Remove") || this.type.equals("ObjectStack::ObjectStack::Clear")
                 || this.type.startsWith("Recolorizer::")
                 || this.type.equals("PlayingCard::PlayingCard::SetCardId")
+                || this.type.equals("CancellableDraggable::CancellableDraggable::CancelLastDragging")
+                || this.type.equals("CancellableDraggable::CancellableDraggable::CancelLastDraggingS")
+                || this.type.equals("Sticker::Sticker::Unstick")
+                || this.type.equals("ObjectStack::ObjectStack::MoveInto")
                 || this.type.equals("ObjectStack::ObjectStack::Shuffle") || this.type.equals("ThreeDFlip::ThreeDFlip::Flip")
                 || this.type.equals("Territory::Territory::Initialize")
                 || this.type.equals("PathPainter::PathPainter::Abort") || this.type.equals("PathPainter::PathPainter::Reset")
@@ -3510,6 +3616,7 @@ public final class GDInstruction extends GDInstructionOperands {
             case "HasNoForces":
                 return this.state.eventForces.speed(layer)==0 && layer.isMovingX()==0 && layer.isMovingY()==0;
             case "DraggableBehavior::Dragged": return this.state.dragging(layer,this.p(1));
+            case "CancellableDraggable::CancellableDraggable::DraggingIsCancelled": return this.state.dragCancelled(layer);
             case "DraggableBehavior::Dropped": return this.state.dropped(layer);
             case "Physics2::IsStatic": return this.state.physics().stationary(layer);
             case "Physics2::LinearVelocityLength":
@@ -3667,6 +3774,17 @@ public final class GDInstruction extends GDInstructionOperands {
         return this.execute(index,picked);
     }
 
+    static void moveStackRange(final ArrayList<GDGameLayer> destination, final int height,
+            final ArrayList<GDGameLayer> source, final int lower, final int upper) {
+        final int first = Math.max(0, lower);
+        final int last = Math.min(upper, source.size() - 1);
+        if (first > last) { return; }
+        final int position = height < 0 ? Math.max(0, destination.size() + height) : Math.min(height, destination.size());
+        final ArrayList<GDGameLayer> moved = new ArrayList<>(source.subList(first, last + 1));
+        source.subList(first, last + 1).clear();
+        destination.addAll(Math.min(position, destination.size()), moved);
+    }
+
     private void change(final GDGameLayer layer) throws Exception {
         if (layer.strokeSurface != GDStrokeSurface.EMPTY && this.type.startsWith("PrimitiveDrawing::")) {
             final GDStrokeSurface surface = layer.strokeSurface;
@@ -3723,6 +3841,17 @@ public final class GDInstruction extends GDInstructionOperands {
             case "Player::PlayerBehavior::PutBomb": this.putBomb(layer); break;
             case "Player::PlayerBehavior::AllowToWalkOnBomb": this.bombContact(layer, true); break;
             case "Player::PlayerBehavior::SeparateFromBomb": this.bombContact(layer, false); break;
+            case "ObjectStack::ObjectStack::MoveInto": {
+                final ArrayList<GDGameLayer> sources = new ArrayList<>();
+                this.collect(this.p(3), sources);
+                final int height = (int) this.n(2);
+                final int lower = (int) this.n(5);
+                final int upper = (int) this.n(6);
+                for (final GDGameLayer source : sources) {
+                    GDInstruction.moveStackRange(this.state.stack(layer), height, this.state.stack(source), lower, upper);
+                }
+                break;
+            }
             case "ObjectStack::ObjectStack::AddOnTop":
                 final ArrayList<GDGameLayer> additions = new ArrayList<>();
                 this.collect(this.p(2), additions);
@@ -4713,6 +4842,16 @@ public final class GDInstruction extends GDInstructionOperands {
                 final String prefix = "+".equals(this.p(2)) && this.variables.has(layer.gdObject,this.p(1))
                         ? this.variables.get(layer.gdObject,this.p(1)).toString() : "";
                 this.variables.set(layer.gdObject, this.p(1), prefix + this.s(3));
+                break;
+            case "CancellableDraggable::CancellableDraggable::CancelLastDragging":
+            case "CancellableDraggable::CancellableDraggable::CancelLastDraggingS":
+                if (this.selection.size() == 1 || this.state.dropped(layer)) {
+                    final double milliseconds = this.n(2) * (this.type.endsWith("DraggingS") ? 1000 : 1);
+                    this.state.cancelDrag(layer, Math.round(milliseconds), this.s(3));
+                }
+                break;
+            case "Sticker::Sticker::Unstick":
+                this.state.unstick(layer);
                 break;
             case "Sticker::Sticker::Stick":
                 final ArrayList<GDGameLayer> bases = new ArrayList<>();

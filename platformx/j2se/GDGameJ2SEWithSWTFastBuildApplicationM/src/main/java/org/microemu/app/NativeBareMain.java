@@ -13,6 +13,7 @@
  */
 package org.microemu.app;
 
+import org.allbinary.game.canvas.GDNativeDirectories;
 import org.allbinary.game.init.GDSwtPointer;
 import org.allbinary.game.init.GDSwtScreenshot;
 import org.allbinary.game.init.GDSwtRichText;
@@ -30,6 +31,7 @@ public class NativeBareMain {
 
     public static void main(final String args[]) {
         //BareMain.main2(args, "GDGameMIDlet", "/gd_icon.ico", 1366, 768, false, false);
+        GDNativeDirectories.installConfigured();
         GDPointer.install(new GDSwtPointer());
         GDScreenshot.install(new GDSwtScreenshot());
         GDRichText.install(new GDSwtRichText());

@@ -61,7 +61,8 @@ Created By: Travis Berthelot
             </xsl:when>
 -->
 
-            <xsl:when test="$typeValue='WeaponHUD::WeaponHUD' or $typeValue='UpgradePicker::UpgradePicker' or $typeValue='DialogueBox::DialogueBox' or $typeValue='GameOverDialog::GameOverDialog'">
+            <xsl:when test="$typeValue='WeaponHUD::WeaponHUD' or $typeValue='UpgradePicker::UpgradePicker' or $typeValue='DialogueBox::DialogueBox' or $typeValue='GameOverDialog::GameOverDialog' or $typeValue='CharacterSelector::CharacterSelector'
+                    or (/game/layouts/objects/type='CharacterSelector::CharacterSelector' and contains('|Objectives::ObjectiveTracker|Objectives::MissionBanner|Objectives::MissionsDialog|InventoryUI::InventoryBar|InventoryUI::InventoryDialog|PauseMenu::PauseDialog|ObjectiveMarker::ObjectiveMarker|FloatingText::FloatingText|',concat('|',$typeValue,'|')))">
                 <!-- GDObjectAssign supplies these dialogs' factories. GDGameLayer paints them directly. -->
             </xsl:when>
             <xsl:when test="$typeValue = 'ScreenOrientationChecker::ScreenOrientationChecker'">
@@ -242,7 +243,8 @@ Created By: Travis Berthelot
                                     <xsl:variable name="hasInstance" ><xsl:for-each select="instances" ><xsl:if test="name = $name" >found</xsl:if></xsl:for-each></xsl:variable>
                                     <xsl:if test="not(contains($hasInstance, 'found'))" >
                                         //No instance available - probably should not set instance values here anyways.
-                                        <xsl:if test="contains($hasOriginPointX, 'found')" >
+                                        <xsl:if test="contains($hasOriginPointX, 'found') and objects[name=$name and not(animations)]">0, 0</xsl:if>
+                                        <xsl:if test="contains($hasOriginPointX, 'found') and not(objects[name=$name and not(animations)])">
                                         <xsl:value-of select="$name" />ImageArray[0].<xsl:choose><xsl:when test="objects[name=$name and animations and not(animations[count(directions/sprites)!=1])]">getWidth</xsl:when><xsl:otherwise>getHeight</xsl:otherwise></xsl:choose>(), <xsl:value-of select="$name" />ImageArray[0].getHeight()
                                         </xsl:if>
                                     </xsl:if>

@@ -61,7 +61,9 @@ Created By: Travis Berthelot
                     <xsl:variable name="pressOnce" select="$guardedPress or $linkedPress or (not(contains($forExtension,'found')) and count(../conditions)=2 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and not(type/inverted='true'))"/>
                     <xsl:variable name="countGuard" select="count(../conditions)=2 and ../conditions[type/value='NbObjet'] and not(type/inverted='true') and not(contains($forExtension,'found'))"/>
                     <xsl:variable name="held" select="(count(../conditions)=1 or $countGuard) and not(type/inverted='true') and not(contains($forExtension,'found'))"/>
-                    <xsl:variable name="groupPress" select="count(../conditions)=3 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and not(../conditions[type/inverted='true']) and ancestor::layouts[1]/objectsGroups/name=$pressObject and ../events"/>
+                    <xsl:variable name="groupPress" select="not(../conditions[type/inverted='true']) and
+                        ((count(../conditions)=3 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and ancestor::layouts[1]/objectsGroups/name=$pressObject and ../events)
+                        or (count(../conditions)=2 and ancestor::externalEvents and /game/objects/name=$pressObject and ../events/conditions[type/value='CollisionNP' and parameters[1]=$pressObject]))"/>
                     <xsl:variable name="releasedOnce" select="type/inverted='true' and count(../conditions)=2 and ../conditions[type/value='BuiltinCommonInstructions::Once'] and not(contains($forExtension,'found'))"/>
                     <xsl:variable name="toggleTarget" select="ancestor::layouts[1]/objects[name=$pressObject][1]"/>
                     <xsl:variable name="togglePress" select="not(contains($forExtension,'found')) and $toggleTarget and count(../conditions)=4

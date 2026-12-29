@@ -18,6 +18,7 @@ import javax.microedition.lcdui.Graphics;
 import org.allbinary.AndroidUtil;
 import org.allbinary.game.configuration.feature.Features;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDWorldImage;
 import org.allbinary.game.layer.behavior.GDBehavior;
 import org.allbinary.game.layer.behavior.GDBehaviorUtil;
 import org.allbinary.graphics.GPoint;
@@ -61,6 +62,8 @@ public class GDObject
     public int zOrder;
     public int placementDepthBase;
     public String gdLayerName = "";
+    public static final GDWorldImage[] NO_SHARED_FRAME = new GDWorldImage[0];
+    public GDWorldImage[] sharedFrame = GDObject.NO_SHARED_FRAME;
     
     public float rotationP;
     public float rotationZP;

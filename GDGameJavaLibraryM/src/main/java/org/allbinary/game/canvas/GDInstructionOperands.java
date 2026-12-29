@@ -517,10 +517,16 @@ class GDInstructionOperands {
                     }
                 }
             }
-            if (function.endsWith(".SelectedItem")) {
+            if (function.endsWith(".SelectedItem") || function.endsWith(".LockedItemChoice") || function.endsWith(".FocusedItem")) {
                 this.collect(function.substring(0,function.indexOf('.')),this.other);
                 if (this.other.isEmpty()) { return ""; }
-                return this.variableText(this.sourceLayer(this.other).gdObject,"SelectedItemId");
+                final GDGameLayer owner = this.sourceLayer(this.other);
+                if (owner.characterSelector != GDCharacterSelector.EMPTY) {
+                    if (function.endsWith(".LockedItemChoice")) { return owner.characterSelector.lockedChoice(); }
+                    if (function.endsWith(".FocusedItem")) { return owner.characterSelector.focused(); }
+                    return owner.characterSelector.selected();
+                }
+                return this.variableText(owner.gdObject,"SelectedItemId");
             }
             if (function.endsWith(".ItemIcon") || function.endsWith(".EquippedItem") || function.endsWith(".FailureReason")) {
                 this.collect(function.substring(0,function.indexOf('.')),this.other);
@@ -568,6 +574,12 @@ class GDInstructionOperands {
                     final int begin = Math.min(original.length(), Math.max(0,(int)this.number(arg.substring(split + 1, end))));
                     final int length = Math.max(0,(int)this.number(arg.substring(end + 1)));
                     return original.substring(begin, begin + Math.min(length, original.length() - begin));
+                case "VoiceRecognition::RetrieveStatus": case "VoiceRecognition::this.gdUtil.RetrieveStatus":
+                    return this.state.voiceRecognition.status();
+                case "VoiceRecognition::RetrieveError": case "VoiceRecognition::this.gdUtil.RetrieveError":
+                    return this.state.voiceRecognition.error();
+                case "VoiceRecognition::RetrievetResultText": case "VoiceRecognition::this.gdUtil.RetrievetResultText":
+                    return this.state.voiceRecognition.result();
                 case "Gamepads::this.gdUtil.GamepadType":
                     return this.state.gamepadType((int)this.number(arg));
                 case "Gamepads::this.gdUtil.LastButtonString":
@@ -781,6 +793,21 @@ class GDInstructionOperands {
             if (function.contains(".Swipe::")) { return this.state.objectSwipe.measure(function); }
             if (function.startsWith("SwipeGesture::")) { return this.state.swipe.value(function,this.state.sceneTime()); }
             switch (function) {
+                case "Gamepads::GamepadCount": case "Gamepads::this.gdUtil.GamepadCount":
+                    return this.state.gamepadCount();
+                case "SpriteMultitouchJoystick::StickAngle": case "SpriteMultitouchJoystick::this.gdUtil.StickAngle":
+                case "SpriteMultitouchJoystick::StickForce": case "SpriteMultitouchJoystick::this.gdUtil.StickForce": {
+                    final int separator = GDInstructionOperands.operator(arg, ",");
+                    if (separator < 0) { return 0; }
+                    return this.state.touchStick((int) this.number(arg.substring(0, separator)),
+                            this.text(arg.substring(separator + 1)), function.endsWith("StickAngle"));
+                }
+                case "Gamepads::StickAngle": case "Gamepads::this.gdUtil.StickAngle":
+                case "Gamepads::StickForce": case "Gamepads::this.gdUtil.StickForce": {
+                    final int stickComma = GDInstructionOperands.operator(arg, ",");
+                    return this.state.stick((int)this.number(arg.substring(0,stickComma)),
+                            this.text(arg.substring(stickComma+1)), function.endsWith("StickAngle"));
+                }
                 case "Gamepads::LastButtonID": case "Gamepads::this.gdUtil.LastButtonID":
                     return this.state.lastButtonId((int)this.number(arg));
                 case "Gamepads::AxisValue": case "Gamepads::this.gdUtil.AxisValue": {
@@ -815,6 +842,29 @@ class GDInstructionOperands {
                     final int axes = GDInstructionOperands.operator(arg,",");
                     return Math.atan2(this.number(arg.substring(0,axes)),this.number(arg.substring(axes+1)));
                 case "AngleBetweenPositions": return this.betweenPositions(arg, false);
+                case "FindCenterOfObjects::CenterOfObjectsX": case "FindCenterOfObjects::this.gdUtil.CenterOfObjectsX":
+                case "FindCenterOfObjects::CenterOfObjectsY": case "FindCenterOfObjects::this.gdUtil.CenterOfObjectsY": {
+                    this.collect(GDInstructionOperands.path(arg), this.other);
+                    final boolean horizontal = function.endsWith("X");
+                    int min = Integer.MAX_VALUE;
+                    int max = Integer.MIN_VALUE;
+                    for (final GDGameLayer item : this.other) {
+                        if (!item.isDestroyed()) {
+                            min = Math.min(min, horizontal ? item.getXP() : item.getYP());
+                            max = Math.max(max, horizontal ? item.getX2() : item.getY2());
+                        }
+                    }
+                    if (max < min) {
+                        return (horizontal ? this.state.cameraLeft("") + this.util.SceneWindowWidth() / 2
+                                : this.state.cameraTop("") + this.util.SceneWindowHeight() / 2);
+                    }
+                    return (max + (double) min) / 2;
+                }
+                case "DungeonGenerator::RoomID": case "DungeonGenerator::this.gdUtil.RoomID":
+                case "DungeonGenerator::NeighborCount": case "DungeonGenerator::this.gdUtil.NeighborCount":
+                    this.collect(GDInstructionOperands.path(arg), this.other);
+                    return this.other.isEmpty() ? 0 : this.numericVariable(this.sourceLayer(this.other).gdObject,
+                            function.endsWith("RoomID") ? "__DungeonGenerator.RoomID" : "__DungeonGenerator.Neighbors");
                 case "MinesweeperFunctions::NeighborCount":
                 case "MinesweeperFunctions::this.gdUtil.NeighborCount":
                     this.collect(GDInstructionOperands.path(arg), this.other);
@@ -988,8 +1038,15 @@ class GDInstructionOperands {
                     return Math.IEEEremainder(this.number(arg.substring(0, angleSeparator)) - this.number(arg.substring(angleSeparator + 1)), 360.0);
                 case "exp": return Math.exp(this.number(arg));
                 case "abs": return Math.abs(this.number(arg));
-                case "MousePointerLock::this.gdUtil.MovementX": return this.state.pointerDeltaX;
-                case "MousePointerLock::this.gdUtil.MovementY": return this.state.pointerDeltaY;
+                case "MousePointerLock::MovementX": case "MousePointerLock::this.gdUtil.MovementX":
+                case "MousePointerLock::MovementY": case "MousePointerLock::this.gdUtil.MovementY":
+                    this.state.relativePointer.hover(this.util.MouseX(), this.util.MouseY());
+                    return function.endsWith("MovementX") ? this.state.relativePointer.dx : this.state.relativePointer.dy;
+                case "MousePointerLock::TouchSpeedFactor": case "MousePointerLock::this.gdUtil.TouchSpeedFactor":
+                    return this.state.relativePointer.touchSpeed;
+                case "MousePointerLock::TouchX": case "MousePointerLock::this.gdUtil.TouchX":
+                case "MousePointerLock::TouchY": case "MousePointerLock::this.gdUtil.TouchY":
+                    return this.state.touchCoordinate((int) this.number(arg), function.endsWith("TouchX"));
                 case "WithThreeJS::this.gdUtil.CameraAngle":
                     final String axis = this.text(arg);
                     if ("X".equals(axis)) { return -Math.IEEEremainder(this.state.cameraPitch,360); }

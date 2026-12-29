@@ -109,6 +109,14 @@ Created By: Travis Berthelot
 
                     <xsl:variable name="deleteName" select="actions[1][type/value='Delete' or type/value='MettreX' or type/value='MettreY']/parameters[1]"/>
                     <xsl:variable name="opacityName" select="conditions[type/value='Opacity']/parameters[1]"/>
+                    <!-- The physics release event is polled once per tick. Its text menu children
+                         must use the saved release point, even after the finger has lifted. -->
+                    <xsl:variable name="releasedTextScene" select="count(conditions)=1 and not(events)
+                        and conditions[type/value='IsCursorOnObject' and not(type/inverted='true')]
+                        and /game/objects[type='TextObject::Text']/name=conditions/parameters[1]
+                        and count(actions)=1 and actions[type/value='Scene']
+                        and count(../conditions)=1 and ../conditions[type/value='MouseButtonReleased' and not(type/inverted='true')]
+                        and ancestor::layouts/objects/behaviors/type='Physics2::Physics2Behavior'"/>
                     <xsl:variable name="opacitySelection" select="count(conditions)=1 and not(events) and not(ancestor::events) and ancestor::externalEvents and /game/layouts[name=current()/ancestor::externalEvents/associatedLayout]/objects[name=$opacityName] and not(actions[parameters[1]!=$opacityName])"/>
                     <xsl:variable name="positionUpdate" select="count(actions)=1 and not(events) and actions[type/value='MettreX' or type/value='MettreY'] and count(conditions)=1 and conditions[parameters[1]=$deleteName and (type/value='BoundingBoxRight' or type/value='BoundingBoxBottom' or type/value='CenterX' or type/value='CenterY')]"/>
                     <xsl:variable name="deleteObject" select="(ancestor::layouts[1]/objects[name=$deleteName] | /game/objects[name=$deleteName])[1]"/>
@@ -214,6 +222,17 @@ Created By: Travis Berthelot
                         </xsl:for-each>
                     }
                         </xsl:when>
+                        <xsl:when test="$releasedTextScene"><xsl:text disable-output-escaping="yes">
+                        final BasicArrayList labels = this.gameGlobals.</xsl:text><xsl:value-of select="conditions/parameters[1]"/><xsl:text disable-output-escaping="yes">GDGameLayerList;
+                        for (int index = 0; index &lt; labels.size(); index++) {
+                            final GDGameLayer label = (GDGameLayer) labels.get(index);
+                            if (!label.isDestroyed() &amp;&amp; label.sceneLayerVisible &amp;&amp;
+                                    this.globals.instructions.overPointer(label, this.gdUtil.MouseX(), this.gdUtil.MouseY())) {
+                                </xsl:text><xsl:call-template name="actionsProcessing"><xsl:with-param name="layoutIndex" select="$layoutIndex"/><xsl:with-param name="methodCall">process()</xsl:with-param></xsl:call-template><xsl:text disable-output-escaping="yes">
+                                break;
+                            }
+                        }
+                        </xsl:text></xsl:when>
                         <xsl:when test="$heldPlatformButton"><xsl:text disable-output-escaping="yes">
                         // Platform controls are consumed once per tick, including while a finger is stationary.
                         final BasicArrayList buttons = this.globals.</xsl:text><xsl:value-of select="conditions/parameters[1]"/><xsl:text disable-output-escaping="yes">GDGameLayerList;
@@ -535,7 +554,7 @@ Created By: Travis Berthelot
                     //this.logUtil.putF(EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + "motion", this, this.commonStrings.PROCESS);
 
                     <xsl:choose>
-                        <xsl:when test="$heldPlatformButton">return false;</xsl:when>
+                        <xsl:when test="$heldPlatformButton or $releasedTextScene">return false;</xsl:when>
                         <xsl:when test="conditions[type/value='KeyPressed'] and conditions[type/value='BuiltinCommonInstructions::Once'] and not(conditions[not(type/value='KeyPressed' or type/value='MouseButtonPressed' or type/value='BuiltinCommonInstructions::Once')]) and not(events) and actions and not(actions[not(type/value='Hide' or type/value='Show' or starts-with(type/value,'BBText::'))])">return false;</xsl:when>
                         <xsl:when test="count(conditions)=4 and conditions[type/value='MouseButtonPressed'] and conditions[type/value='IsCursorOnObject'] and conditions[type/value='VarObjetTxt' and parameters[1]=../conditions[type/value='IsCursorOnObject']/parameters[1]] and conditions[type/value='BuiltinCommonInstructions::Once'] and not(events)">return false;</xsl:when>
                         <xsl:when test="count(conditions)=1 and conditions[type/value='KeyFromTextPressed' and (contains(parameters[2],'VariableString(') or ../actions[type/value='Physics2::ApplyPolarForce' or type/value='Physics2::ApplyTorque'])]">

@@ -42,15 +42,22 @@ public final class GDInstructionState {
     final GDDialogueTree dialogue = new GDDialogueTree();
     public AllBinaryGameLayerManager layerManager = AllBinaryGameLayerManager.getNullInstance();
     final GDInstructionVariables variables = new GDInstructionVariables();
+    public final GDQuestUI quests = new GDQuestUI();
     final HashMap<String, Double> layerTimeScale = new HashMap<>();
     private final HashMap<String, Double> cameraZooms = new HashMap<>();
+    final HashSet<String> dungeonLayers = new HashSet<>();
 
     public double cameraZoom(final String layer) {
         return this.cameraZooms.getOrDefault(layer,1.0);
     }
 
     public void setCameraZoom(final String layer, final double zoom) {
-        if (zoom > 0 && Double.isFinite(zoom)) { this.cameraZooms.put(layer,zoom); }
+        if (zoom > 0 && Double.isFinite(zoom)) {
+            this.cameraZooms.put(layer,zoom);
+            if (this.dungeonLayers.contains(layer)) {
+                this.projectView(layer, this.cameraLeft(layer), this.cameraTop(layer));
+            }
+        }
     }
 
     final HashMap<String, Double> cameraAngles = new HashMap<>();
@@ -76,6 +83,14 @@ public final class GDInstructionState {
     private final HashSet<Integer> pressed = new HashSet<>();
     private final HashSet<Integer> released = new HashSet<>();
     private final HashSet<Integer> releasedControllers = new HashSet<>();
+    GDVoiceRecognition voiceRecognition = new GDVoiceRecognition();
+
+    public void installVoiceRecognition(final GDVoiceRecognition service) {
+        this.voiceRecognition = service;
+    }
+    private final HashMap<Integer,HashSet<String>> controllerPresses = new HashMap<>();
+    private final HashMap<Integer,HashSet<String>> controllerReleases = new HashMap<>();
+    private final HashMap<Integer,HashSet<String>> heldButtons = new HashMap<>();
     private final HashMap<Integer,HashSet<Integer>> controllerDown = new HashMap<>();
     boolean sceneStarted;
     private final ArrayList<Fade> fades = new ArrayList<>();
@@ -424,6 +439,25 @@ public final class GDInstructionState {
     public final GDEventForces eventForces = new GDEventForces();
     private final HashMap<GDGameLayer,GDGameLayer> joystickPads = new HashMap<>();
     private final HashMap<GDGameLayer,Double> stickAngles = new HashMap<>();
+    private final HashMap<String, BasicArrayList> touchSticks = new HashMap<>();
+
+    public void registerTouchStick(final int player, final String identifier, final BasicArrayList layers) {
+        this.touchSticks.put(player + ":" + identifier, layers);
+    }
+
+    double touchStick(final int player, final String identifier, final boolean angle) {
+        final BasicArrayList layers = this.touchSticks.get(player + ":" + identifier);
+        if (layers == null || layers.size() == 0) {
+            return 0;
+        }
+        for (int index = 0; index < layers.size(); index++) {
+            final GDGameLayer layer = (GDGameLayer) layers.get(index);
+            if (this.stickPosition(layer) != this.idlePoint) {
+                return this.joystick(layer, angle);
+            }
+        }
+        return angle ? this.joystick((GDGameLayer) layers.get(0), true) : 0;
+    }
 
     private GPoint stickPosition(final GDGameLayer layer) {
         for (final Integer id : this.pressedPoints.keySet()) {
@@ -681,6 +715,54 @@ public final class GDInstructionState {
 
     private final HashMap<Integer,Drag> drags = new HashMap<>();
     private final HashSet<GDGameLayer> dropped = new HashSet<>();
+    private static final String RETURN_TWEEN = "__CancellableDraggable";
+    private static final class DragOrigin {
+        final GDObject object;
+        final String behavior;
+        final int x;
+        final int y;
+
+        DragOrigin(final GDGameLayer layer, final String behavior) {
+            this.object = layer.gdObject;
+            this.behavior = behavior;
+            this.x = layer.getXP();
+            this.y = layer.getYP();
+        }
+    }
+    private final WeakHashMap<GDGameLayer,DragOrigin> dragOrigins = new WeakHashMap<>();
+    private final HashMap<GDGameLayer,DragOrigin> dragReturns = new HashMap<>();
+    private final HashSet<GDGameLayer> cancelledDrags = new HashSet<>();
+
+    boolean dragCancelled(final GDGameLayer layer) {
+        return this.cancelledDrags.contains(layer);
+    }
+
+    void cancelDrag(final GDGameLayer layer, final long duration, final String easing) throws Exception {
+        final DragOrigin origin = this.dragOrigins.get(layer);
+        if (origin == null || origin.object != layer.gdObject || layer.isDestroyed()
+                || this.dragging(layer, origin.behavior) || this.dragReturns.containsKey(layer)) { return; }
+        this.tweens.startPosition(layer, GDInstructionState.RETURN_TWEEN, origin.x, origin.y, easing,
+                this.sceneTime(), Math.max(0, duration), false);
+        this.enableBehavior(layer, origin.behavior, false);
+        this.dragReturns.put(layer, origin);
+        this.dragOrigins.remove(layer);
+    }
+
+    private void finishDragReturns() throws Exception {
+        if (this.dragReturns.isEmpty()) { return; }
+        final Iterator<GDGameLayer> layers = this.dragReturns.keySet().iterator();
+        while (layers.hasNext()) {
+            final GDGameLayer layer = layers.next();
+            final DragOrigin origin = this.dragReturns.get(layer);
+            if (layer.isDestroyed() || layer.gdObject != origin.object) {
+                layers.remove();
+            } else if (this.tweens.finished(layer, GDInstructionState.RETURN_TWEEN)) {
+                this.enableBehavior(layer, origin.behavior, true);
+                this.cancelledDrags.add(layer);
+                layers.remove();
+            }
+        }
+    }
 
     boolean dragging(final GDGameLayer layer, final String behavior) {
         for (final Drag drag : this.drags.values()) {
@@ -703,10 +785,12 @@ public final class GDInstructionState {
         for (final Drag active : this.drags.values()) {
             if (active.layer == layer) { return; }
         }
+        this.dragOrigins.put(layer, new DragOrigin(layer, behavior));
         this.drags.put(id,new Drag(layer,behavior,this.groupCoordinate(layer,point.getX(),true),this.groupCoordinate(layer,point.getY(),false)));
     }
 
     public void startTouch(final int id, final GPoint point) throws Exception {
+        this.relativePointer.pressed(id, point);
         this.drags.remove(id);
         this.pressedButton = GDPointer.getInstance().latestButton();
         if (this.pressedButton==1) { this.controlInput(id,point,true,false); }
@@ -741,11 +825,7 @@ public final class GDInstructionState {
             }
             if (ended) { this.drags.remove(id); }
         }
-        if (this.touchPoints.containsKey(id)) {
-            final GPoint previous = this.touchPoints.get(id);
-            this.pointerDeltaX += point.getX() - previous.getX();
-            this.pointerDeltaY += point.getY() - previous.getY();
-        }
+        this.relativePointer.moved(id, point, ended);
         if (ended) {
             this.touchEnds.add(id);
             if (this.pressedPoints.containsKey(id)) {
@@ -1059,8 +1139,7 @@ public final class GDInstructionState {
 
     double cameraPitch;
     double cameraYaw;
-    int pointerDeltaX;
-    int pointerDeltaY;
+    final GDRelativePointer relativePointer = new GDRelativePointer();
     public double timeScale = 1;
     double dialogueDelta;
     public static class OrientationSource {
@@ -1260,6 +1339,10 @@ public final class GDInstructionState {
         this.pausedTimers.remove(timer);
     }
 
+    boolean timerPaused(final String timer) {
+        return this.pausedTimers.containsKey(timer);
+    }
+
     void pauseTimer(final String timer, final boolean paused) {
         if (paused) {
             this.pausedTimers.putIfAbsent(timer, this.sceneMillis);
@@ -1424,6 +1507,34 @@ public final class GDInstructionState {
 
     boolean hasPhysics() { return !this.worlds.isEmpty(); }
 
+    private final WeakHashMap<GDGameLayer, GDJointConnector> jointConnectors = new WeakHashMap<>();
+    private int externalX;
+    private int externalY;
+
+    public GDJointConnector jointConnector(final GDGameLayer marker) {
+        if (!this.jointConnectors.containsKey(marker)) { this.jointConnectors.put(marker, new GDJointConnector()); }
+        return this.jointConnectors.get(marker);
+    }
+
+    public void placeExternalLayout(final GDSceneGlobals scene, final GDGlobals game, final GDNode layout,
+            final String x, final String y) throws Exception {
+        final int priorX = this.externalX;
+        final int priorY = this.externalY;
+        try {
+            this.externalX = (int) Math.round(this.readDecimal(scene, game, x));
+            this.externalY = (int) Math.round(this.readDecimal(scene, game, y));
+            layout.process();
+        } finally {
+            this.externalX = priorX;
+            this.externalY = priorY;
+        }
+    }
+
+    public void offsetExternalObject(final GDObject object) {
+        object.setX(object.X() + this.externalX);
+        object.setY(object.Y() + this.externalY);
+    }
+
     public GDPhysicsWorld physics() {
         if (this.worlds.isEmpty()) { this.worlds.add(new GDPhysicsWorld()); }
         return this.worlds.get(0);
@@ -1567,6 +1678,7 @@ public final class GDInstructionState {
                 if (name.equals(item.gdObject.gdLayerName)) {
                     item.viewOriginX = originX;
                     item.viewOriginY = originY;
+                    if (this.dungeonLayers.contains(name)) { item.viewZoom = this.cameraZoom(name); }
                 }
             }
         }
@@ -1576,6 +1688,7 @@ public final class GDInstructionState {
         this.initialDepthChecked=false;
         this.initialDepthPending=false;
         this.selectorStart = -1;
+        this.quests.reset();
         this.orbits.clear();
         this.sceneFractions.clear();
         this.attachments.clear();
@@ -1651,12 +1764,19 @@ public final class GDInstructionState {
         this.clickedObject = "";
         this.timeScale = 1;
         this.drags.clear();
+        this.dragOrigins.clear();
+        this.dragReturns.clear();
+        this.cancelledDrags.clear();
         this.touchPoints.clear();
+        this.relativePointer.reset();
         this.down.clear();
         this.heldEvents.clear();
         this.pressed.clear();
         this.released.clear();
         this.releasedControllers.clear();
+        this.controllerPresses.clear();
+        this.controllerReleases.clear();
+        this.heldButtons.clear();
         this.controllerDown.clear();
         this.sceneStarted = false;
         for (final GDGameLayer layer : this.originalColors.keySet()) {
@@ -1666,6 +1786,7 @@ public final class GDInstructionState {
         this.originalColors.clear();
         this.effects.clear();
         this.cameraZooms.clear();
+        this.dungeonLayers.clear();
         this.layersVisible.clear();
         this.spawners.clear();
         this.linkMotion.clear();
@@ -1683,6 +1804,7 @@ public final class GDInstructionState {
         this.titleClicks.clear();
         this.vibration.stop();
         this.sceneMillis = 0;
+        this.jointConnectors.clear();
         this.cursorSampleFrame = -1;
         this.lastCursorMotion = 0;
         this.cursorX = 0;
@@ -1739,11 +1861,35 @@ public final class GDInstructionState {
             this.gamepadButton(player, controller, layout, button, id);
         } else if (this.controllerDown.containsKey(player) && this.controllerDown.get(player).remove(id)) {
             this.releasedControllers.add(player);
+            this.heldButtons.get(player).remove(button);
+            if (!this.controllerReleases.containsKey(player)) { this.controllerReleases.put(player, new HashSet<>()); }
+            this.controllerReleases.get(player).add(button);
         }
+    }
+
+    int gamepadCount() { return this.controllerNames.size(); }
+
+    boolean buttonHeld(final int player, final String button) {
+        return this.heldButtons.containsKey(player) && (button.isEmpty() ? !this.heldButtons.get(player).isEmpty()
+                : this.heldButtons.get(player).contains(button));
+    }
+
+    boolean buttonReleased(final int player, final String button) {
+        return this.controllerReleases.containsKey(player) && this.controllerReleases.get(player).contains(button);
+    }
+
+    double stick(final int player, final String name, final boolean angle) {
+        final double x = this.axisValue(player, name, "Horizontal");
+        final double y = this.axisValue(player, name, "Vertical");
+        return angle ? Math.toDegrees(Math.atan2(y, x)) : Math.min(1, Math.sqrt(x*x + y*y));
     }
 
     boolean anyGamepadButtonReleased(final int player) {
         return this.releasedControllers.contains(player);
+    }
+
+    boolean gamepadJustPressed(final int player, final String button) {
+        return this.controllerPresses.containsKey(player) && this.controllerPresses.get(player).contains(button);
     }
     private final HashMap<Integer,float[]> stickPositions = new HashMap<>();
 
@@ -1751,7 +1897,12 @@ public final class GDInstructionState {
         this.gamepadButton(player, controller, layout, button);
         this.lastButtonIds.put(player, id);
         if (!this.controllerDown.containsKey(player)) { this.controllerDown.put(player, new HashSet<>()); }
-        this.controllerDown.get(player).add(id);
+        if (this.controllerDown.get(player).add(id)) {
+            if (!this.heldButtons.containsKey(player)) { this.heldButtons.put(player, new HashSet<>()); }
+            this.heldButtons.get(player).add(button);
+            if (!this.controllerPresses.containsKey(player)) { this.controllerPresses.put(player, new HashSet<>()); }
+            this.controllerPresses.get(player).add(button);
+        }
     }
 
     int lastButtonId(final int player) {
@@ -1789,6 +1940,9 @@ public final class GDInstructionState {
     public void disconnectGamepad(final int player) {
         this.lastButtonIds.remove(player);
         this.controllerDown.remove(player);
+        this.controllerPresses.remove(player);
+        this.controllerReleases.remove(player);
+        this.heldButtons.remove(player);
         this.releasedControllers.remove(player);
         this.stickPositions.remove(player);
         this.controllerNames.remove(player);
@@ -1800,6 +1954,25 @@ public final class GDInstructionState {
     String lastGamepadButton(final int player, final String layout) {
         if (!this.controllerButtons.containsKey(player)) { return ""; }
         return this.controllerButtons.get(player).getOrDefault(layout,"");
+    }
+
+    // Legacy TextEntry is invisible. A separate text object reads its String() expression.
+    public void updateTextEntries(final BasicArrayList entries) {
+        for (int index = 0; index < entries.size(); index++) {
+            final GDGameLayer entry = (GDGameLayer) entries.get(index);
+            if (!entry.textEntryActive) {
+                entry.textEntryActive = true;
+                entry.textEntryValue = "";
+                continue;
+            }
+            for (final int code : this.pressed) {
+                if (code == 8 && !entry.textEntryValue.isEmpty()) {
+                    entry.textEntryValue = entry.textEntryValue.substring(0, entry.textEntryValue.length() - 1);
+                } else if (code >= 32 && code <= 126) {
+                    entry.textEntryValue += (char) code;
+                }
+            }
+        }
     }
 
     public void key(final int code, final boolean held) {
@@ -1869,11 +2042,16 @@ public final class GDInstructionState {
         if ("Down".equalsIgnoreCase(name)) { return keys.contains(Canvas.DOWN); }
         if ("Left".equalsIgnoreCase(name)) { return keys.contains(Canvas.LEFT); }
         if ("Right".equalsIgnoreCase(name)) { return keys.contains(Canvas.RIGHT); }
-        if ("Return".equalsIgnoreCase(name) || "Fire".equalsIgnoreCase(name)) { return keys.contains(Canvas.KEY_NUM0); }
+        if ("Return".equalsIgnoreCase(name) || "NumpadReturn".equalsIgnoreCase(name) || "Fire".equalsIgnoreCase(name)) {
+            return keys.contains(Canvas.KEY_NUM0);
+        }
         for (final Integer code : keys) {
             if (name.length() == 1 && Character.toLowerCase((char) code.intValue()) == Character.toLowerCase(name.charAt(0))) {
                 return true;
             }
+            // A printable keyboard event already identifies its character. Looking up a
+            // different letter through the canvas can initialize a device before one exists.
+            if (name.length() == 1 && code >= 32 && code <= 126) { continue; }
             try {
                 if (ABToGBUtil.getInstance().abCanvas != null && name.equalsIgnoreCase(ABToGBUtil.getInstance().abCanvas.getKeyName(code))) { return true; }
             } catch (final Exception unmapped) {
@@ -2025,8 +2203,8 @@ public final class GDInstructionState {
     }
 
     public void finishFrame() {
-        this.pointerDeltaX = 0;
-        this.pointerDeltaY = 0;
+        this.cancelledDrags.clear();
+        this.relativePointer.finishFrame();
         this.nearestByNode.clear();
         for (final GDInstanceSelection selection : this.instancePicks.values()) { selection.reset(); }
         this.touchStarted = false;
@@ -2041,6 +2219,8 @@ public final class GDInstructionState {
         this.pressed.clear();
         this.released.clear();
         this.releasedControllers.clear();
+        this.controllerPresses.clear();
+        this.controllerReleases.clear();
         this.sceneStarted = false;
     }
 
@@ -2159,6 +2339,8 @@ public final class GDInstructionState {
         if (child!=base) { this.attachments.put(child,new Attachment(child,base)); }
     }
 
+    void unstick(final GDGameLayer child) { this.attachments.remove(child); }
+
     public void updateAttachments() throws Exception {
         if (!this.attachments.isEmpty()) {
             for (final GDGameLayer child : this.attachments.keySet()) {
@@ -2236,6 +2418,7 @@ public final class GDInstructionState {
         if (this.initialDepthPending) { this.initializeDepthOrder(); }
         this.resumeDueCalls();
         this.tweens.update(this.sceneMillis);
+        this.finishDragReturns();
         final long now = System.currentTimeMillis();
         for (int i = this.fades.size() - 1; i >= 0; i--) {
             if (this.fades.get(i).step(now)) { this.fades.remove(i); }

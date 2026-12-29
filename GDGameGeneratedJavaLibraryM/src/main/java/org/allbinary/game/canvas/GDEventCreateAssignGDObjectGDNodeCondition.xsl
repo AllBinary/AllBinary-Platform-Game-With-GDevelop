@@ -176,7 +176,10 @@ Created By: Travis Berthelot
                 </xsl:when>
                 <!-- Inlined external actions can refer to a group from the sheet's
                      associated layout. Resolve against the caller's actual lists. -->
-                <xsl:when test="starts-with($typeValue,'PlayingCard::PlayingCard::Check') or $typeValue='ObjectStack::ObjectStack::CheckHeight'
+                <xsl:when test="$typeValue='CancellableDraggable::CancellableDraggable::DraggingIsCancelled' or
+                        starts-with($typeValue,'PlayingCard::PlayingCard::Check') or $typeValue='ObjectStack::ObjectStack::CheckHeight'
+                        or $typeValue='DungeonGenerator::IsRoomEntrance'
+                        or ($typeValue='CollisionNP' and ancestor::externalEvents and /game/objects/name=parameters[1] and ../../conditions[type/value='IsCursorOnObject' and parameters[1]=current()/parameters[1]])
                         or ($typeValue='NumberObjectVariable' and contains(parameters[4],'PlayingCard::'))
                         or ($typeValue='CollisionNP' and ancestor::events[type='BuiltinCommonInstructions::Group']/name=/game/externalEvents/name and /game/layouts/objectsGroups/name=parameters[position() &lt; 3])
                         or ($typeValue='KeyFromTextPressed' and /game/variables[type='string']/name=parameters[2])
@@ -206,6 +209,15 @@ Created By: Travis Berthelot
                 </xsl:when>
                 <xsl:when test="starts-with($typeValue, 'DialogueTree::') or
                         ($typeValue='CollisionNP' and ../actions[type/value='DialogueTree::StartDialogueFromBranch' and contains(parameters[1],concat(current()/parameters[2],'.VariableString('))])">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <!-- Compare shared delays with the scene clock that ResetTimer resets.
+                     The wall clock advances even before the first playable frame. -->
+                <xsl:when test="$typeValue='Timer' and ancestor::externalEvents[1]//actions[type/value='ResetTimer' and parameters[2]=current()/parameters[3]]
+                        and ancestor::externalEvents[1]//*[type/value='Timer' and parameters[3]=current()/parameters[3] and parameters[2]!=current()/parameters[2]]">
                     <xsl:call-template name="instructionConditionGDNode">
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                         <xsl:with-param name="forExtension" select="$forExtension"/>
@@ -256,7 +268,10 @@ Created By: Travis Berthelot
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
-                    <xsl:when test="$typeValue='WeaponHUD::WeaponHUD::WasWeaponChanged' or
+                <xsl:when test="starts-with($typeValue,'MousePointerLock::') or starts-with($typeValue,'CharacterSelector::CharacterSelector::')
+                        or (ancestor::layouts[1]/objects[type='Objectives::ObjectiveTracker'] and
+                            (starts-with($typeValue,'InventoryUI::') or starts-with($typeValue,'Objectives::') or starts-with($typeValue,'PauseMenu::PauseDialog::')))
+                        or $typeValue='WeaponHUD::WeaponHUD::WasWeaponChanged' or
                             $typeValue='FlashTransitionPainter::FlashTransitionPainter::PaintEffectIsEnd' or
                             starts-with($typeValue,'UpgradePicker::UpgradePicker::') or $typeValue='GameOverDialog::GameOverDialog::IsRetryClicked' or
                         (starts-with($typeValue,'DialogueBox::DialogueBox::') and not(contains($forExtension,'found')))">
@@ -352,6 +367,10 @@ Created By: Travis Berthelot
                 </xsl:when>
                 <xsl:when test="($typeValue='KeyFromTextPressed' and (self::subInstructions or contains(parameters[2],'VariableString(') or ../actions[type/value='Physics2::ApplyPolarForce' or type/value='Physics2::ApplyTorque'])) or
                          $typeValue='Gamepads::C_Controller_X_is_connected' or $typeValue='Gamepads::C_Controller_type' or
+                         $typeValue='VoiceRecognition::OnError' or $typeValue='VoiceRecognition::OnSuccess' or
+                         $typeValue='Gamepads::C_Any_Button_pressed' or $typeValue='Gamepads::C_Button_released' or $typeValue='Gamepads::StickForce' or
+                         $typeValue='SpriteMultitouchJoystick::StickForce' or $typeValue='SpriteMultitouchJoystick::StickAngle' or
+                         $typeValue='Gamepads::IsButtonJustPressed' or
                          $typeValue='Gamepads::C_any_button_released' or
                          $typeValue='CursorMovement::CursorStayStill' or $typeValue='CursorMovement::CursorIsMoving' or
                          $typeValue='Player::IsSteppingOnFloor' or
@@ -1762,7 +1781,9 @@ Created By: Travis Berthelot
                 
 
                 <xsl:when test="$typeValue = 'TimerPaused'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDC
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                    </xsl:call-template>
                 </xsl:when>
 
                 <xsl:when test="$typeValue='VarScene' and parameters[contains(.,'::') or contains(.,'[') or contains(.,'.Count(')]">

@@ -56,6 +56,11 @@ Created By: Travis Berthelot
                         <xsl:variable name="nodeIdAsString" >nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> </xsl:variable>
                         <xsl:variable name="name" select="name" />
                         <xsl:variable name="gameOver" select="/game/eventsFunctionsExtensions[name='GameOverDialog']/eventsBasedObjects[name='GameOverDialog' and current()/name=current()/../objects[type='GameOverDialog::GameOverDialog']/name]"/>
+                        <xsl:variable name="hudVariant" select="../objects[name=$name and type='WeaponHUD::WeaponHUD']/variant"/>
+                        <xsl:variable name="orientationBounds" select="/game/eventsFunctionsExtensions[name='ScreenOrientationChecker']/eventsBasedObjects[name='ScreenOrientationChecker' and current()/name=current()/../objects[type='ScreenOrientationChecker::ScreenOrientationChecker']/name]"/>
+                        <xsl:variable name="widget" select="../objects[name=$name and string-length(variant) &gt; 0 and contains(type,'::')]"/>
+                        <xsl:variable name="widgetBounds" select="/game/eventsFunctionsExtensions[name=substring-before($widget/type,'::')]/eventsBasedObjects[name=substring-after($widget/type,'::')]/variants[name=$widget/variant and areaMaxX &gt; areaMinX and areaMaxY &gt; areaMinY]"/>
+                        <xsl:variable name="nativeBounds" select="$gameOver | $orientationBounds | $widgetBounds | /game/eventsFunctionsExtensions[name='WeaponHUD']/eventsBasedObjects[name='WeaponHUD']/variants[name=$hudVariant]"/>
                         <xsl:variable name="colonName" >:<xsl:value-of select="name" /></xsl:variable>
 
                         //name=<xsl:value-of select="name" /> layer=<xsl:value-of select="layer" />
@@ -89,11 +94,11 @@ Created By: Travis Berthelot
                             </xsl:if>                            
                             <xsl:if test="not(contains(name, 'btn_'))" >
                         //btn_ - not
-                                <xsl:if test="$gameOver and (height = 0 or width = 0 or not(height) or not(width))">
-                        final int width = <xsl:value-of select="round($gameOver/areaMaxX - $gameOver/areaMinX)"/>;
-                        final int height = <xsl:value-of select="round($gameOver/areaMaxY - $gameOver/areaMinY)"/>;
+                                <xsl:if test="$nativeBounds and (height = 0 or width = 0 or not(height) or not(width))">
+                        final int width = <xsl:value-of select="round($nativeBounds/areaMaxX - sum($nativeBounds/areaMinX))"/>;
+                        final int height = <xsl:value-of select="round($nativeBounds/areaMaxY - sum($nativeBounds/areaMinY))"/>;
                                 </xsl:if>
-                                <xsl:if test="not($gameOver) and ($naturalSpriteSize or height = 0 or width = 0 or not(height) or not(width))" >
+                                <xsl:if test="not($nativeBounds) and ($naturalSpriteSize or height = 0 or width = 0 or not(height) or not(width))" >
                         //final int width = (int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />Rectangle.getWidth() / 1.44f);
                         //final int height = (int) (<xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />Rectangle.getHeight() / 1.44f);
                         final int width = (int) <xsl:call-template name="globalImageResource" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />Rectangle.getWidth();
@@ -174,6 +179,9 @@ Created By: Travis Berthelot
                         <xsl:otherwise><xsl:value-of select="zOrder + 200"/></xsl:otherwise>
                     </xsl:choose>);
                     <xsl:value-of select="name"/>.gdLayerName = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(layer, '&#13;&#10;', '  ')"/></xsl:call-template>";
+                    <xsl:if test="ancestor::externalLayouts">
+                    this.globals.instructions.offsetExternalObject(<xsl:value-of select="name"/>);
+                    </xsl:if>
                     this.globals.instructions.registerPlacementDepth(<xsl:value-of select="name"/>, <xsl:value-of select="sum(zOrder)"/>, <xsl:value-of select="/game/properties/useDeprecatedZeroAsDefaultZOrder='true'"/>);
                                                 
                         <xsl:value-of select="name" />.customScale = customScale;
@@ -272,6 +280,18 @@ Created By: Travis Berthelot
                         <xsl:value-of select="name" />GDGameLayer.updateGDObject(this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
                         
                         <xsl:variable name="gameLayer" ><xsl:value-of select="name" />GDGameLayer</xsl:variable>
+                        <xsl:variable name="jointObject" select="(../objects | /game/layouts[name=current()/../associatedLayout]/objects | /game/objects)[name=$name]"/>
+                        <xsl:if test="number(angle)=number(angle) and angle!=0 and /game/eventsFunctionsExtensions[name='JointConnector']
+                                and $jointObject/behaviors[type='Physics2::Physics2Behavior' or starts-with(type,'JointConnector::')]">
+                            <xsl:value-of select="$gameLayer"/>.gdObject.setAngle((short)<xsl:value-of select="round(angle)"/>, <xsl:value-of select="$gameLayer"/>);
+                        </xsl:if>
+                        <xsl:for-each select="$jointObject/behaviors[starts-with(type,'JointConnector::')]">
+                            this.globals.instructions.jointConnector(<xsl:value-of select="$gameLayer"/>).configure(
+                                <xsl:value-of select="sum(Distance | MaxDistance)"/>, <xsl:value-of select="sum(Frequency)"/>, <xsl:value-of select="sum(DampingRatio)"/>,
+                                <xsl:value-of select="sum(BreakingForce)"/>, <xsl:value-of select="MotorEnabled='true'"/>, <xsl:value-of select="sum(MotorSpeed)"/>,
+                                <xsl:value-of select="sum(MotorTorque)"/>, <xsl:value-of select="AngleLimitsEnabled='true'"/>,
+                                <xsl:value-of select="sum(CounterClockwiseAngleLimit)"/>, <xsl:value-of select="sum(ClockwiseAngleLimit)"/>);
+                        </xsl:for-each>
                         <xsl:for-each select="(../objects | /game/layouts[name=current()/../associatedLayout]/objects | /game/objects)[name=$name]/behaviors[type='Player::PlayerBehavior' and Id and InitialBombCapacity and InitialBombRange]">
                             this.globals.instructions.initializeBombPlayer(<xsl:value-of select="$gameLayer"/>,
                                 "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>",
@@ -421,6 +441,42 @@ Created By: Travis Berthelot
                                     <xsl:value-of select="round(sum($dialogueStyle/areaMaxX) - sum($choiceButton/x) - sum($choiceButton/width))"/>,
                                     <xsl:value-of select="round(sum($definition/propertyDescriptors[name='ChoiceWidth']/value))"/>,
                                     <xsl:value-of select="round(sum($definition/propertyDescriptors[name='ChoiceBoxSpacing']/value))"/>});
+                        </xsl:for-each>
+                        <xsl:for-each select="../objects[name=$name and /game/layouts/objects/type='CharacterSelector::CharacterSelector' and
+                                contains('|Objectives::ObjectiveTracker|Objectives::MissionBanner|Objectives::MissionsDialog|InventoryUI::InventoryBar|InventoryUI::InventoryDialog|PauseMenu::PauseDialog|ObjectiveMarker::ObjectiveMarker|',concat('|',type,'|'))]">
+                            <xsl:variable name="panelType" select="substring-after(type,'::')"/>
+                            <xsl:variable name="panelStyle" select="/game/eventsFunctionsExtensions[name=substring-before(current()/type,'::')]/eventsBasedObjects[name=$panelType]/variants[name=current()/variant]"/>
+                            <xsl:variable name="panelWidth" select="round(sum($panelStyle/areaMaxX)-sum($panelStyle/areaMinX))"/>
+                            <xsl:variable name="panelHeight" select="round(sum($panelStyle/areaMaxY)-sum($panelStyle/areaMinY))"/>
+                            <xsl:value-of select="$gameLayer"/>.gdObject.updateSize(<xsl:value-of select="$panelWidth"/>,<xsl:value-of select="$panelHeight"/>);
+                            <xsl:value-of select="$gameLayer"/>.updateSize();
+                            <xsl:value-of select="$gameLayer"/>.questPanel = this.globals.instructions.quests.panel("<xsl:value-of select="$panelType"/>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="content/TitleText"/></xsl:call-template>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="content/InventoryName"/></xsl:call-template>",
+                                <xsl:value-of select="$panelWidth"/>,<xsl:value-of select="$panelHeight"/>);
+                        </xsl:for-each>
+                        <xsl:for-each select="../objects[name=$name and type='CharacterSelector::CharacterSelector']">
+                            <xsl:variable name="definitions" select="/game/eventsFunctionsExtensions[name='CharacterSelector']/eventsBasedObjects"/>
+                            <xsl:variable name="carousel" select="$definitions[name='CharacterSelector']/variants[name=current()/variant]"/>
+                            <xsl:variable name="card" select="$definitions[name='SelectorCard']/variants[name=$carousel/objects[name='Item']/variant]"/>
+                            <xsl:value-of select="$gameLayer"/>.configureCharacterSelector(new String[]{
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="content/TitleText"/></xsl:call-template>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="content/Stat1Name"/></xsl:call-template>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="content/Stat2Name"/></xsl:call-template>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="content/Stat3Name"/></xsl:call-template>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="content/ConfirmText"/></xsl:call-template>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="content/SelectedText"/></xsl:call-template>",
+                                "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="content/UnlockText"/></xsl:call-template>"},
+                                new int[]{<xsl:choose><xsl:when test="$carousel/areaMaxX &gt; 0 and $carousel/areaMaxY &gt; 0 and count($carousel/instances[name='PreviousButton' or name='NextButton' or name='ConfirmButton'])=3">
+                                    <xsl:value-of select="round($carousel/areaMaxX)"/>,<xsl:value-of select="round($carousel/areaMaxY)"/>,
+                                    <xsl:for-each select="$carousel/instances[name='PreviousButton']"><xsl:value-of select="round(x)"/>,<xsl:value-of select="round(y)"/>,<xsl:value-of select="round(width)"/>,<xsl:value-of select="round(height)"/>,</xsl:for-each>
+                                    <xsl:for-each select="$carousel/instances[name='NextButton']"><xsl:value-of select="round(x)"/>,<xsl:value-of select="round(y)"/>,<xsl:value-of select="round(width)"/>,<xsl:value-of select="round(height)"/>,</xsl:for-each>
+                                    <xsl:for-each select="$carousel/instances[name='ConfirmButton']"><xsl:value-of select="round(x)"/>,<xsl:value-of select="round(y)"/>,<xsl:value-of select="round(width)"/>,<xsl:value-of select="round(height)"/></xsl:for-each>
+                                </xsl:when><xsl:otherwise>900,640,88,277,64,64,748,277,64,64,340,508,220,66</xsl:otherwise></xsl:choose>},
+                                new String[][]{<xsl:for-each select="$card/objects[name='Preview']/animations">
+                                    {"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>",
+                                    <xsl:for-each select="directions[1]/sprites/image">"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="."/></xsl:call-template>",</xsl:for-each>},
+                                </xsl:for-each>});
                         </xsl:for-each>
                         <xsl:for-each select="../objects[name=$name and type='WeaponHUD::WeaponHUD']">
                             <xsl:variable name="hudStyle" select="/game/eventsFunctionsExtensions[name='WeaponHUD']/eventsBasedObjects[name='WeaponHUD']/variants[name=current()/variant]"/>

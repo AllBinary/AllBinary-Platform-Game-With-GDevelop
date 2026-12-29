@@ -25,7 +25,7 @@ package org.allbinary.logic.system;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 
-import org.allbinary.gwt.TextResource;
+import com.google.gwt.resources.client.TextResource;
 
 import org.allbinary.data.resource.ResourceUtil;
 import org.allbinary.logic.StdUtil;
@@ -71,69 +71,17 @@ public class PlatformAssetManager {
     };
     
     public TextResource getTextResource(final String resource) {
-        <xsl:for-each select="layouts" >
-            <xsl:variable name="index" select="position() - 1" />
-
-        <xsl:for-each select="objects" >
-            <xsl:variable name="typeValue" select="type" />
-        <xsl:if test="$typeValue = 'TileMap::TileMap'" >
-            <xsl:variable name="id" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:variable>
-            <xsl:variable name="previousCount" ><xsl:value-of select="count(../objects[type = 'TileMap::TileMap' and number(substring(generate-id(), 2) - 65536) &lt; $id])" /></xsl:variable>
-            //previousCount=<xsl:value-of select="$previousCount" />
-            <xsl:if test="content" >
-                <xsl:variable name="lastPosition" ><xsl:value-of select="position()" /></xsl:variable>
-                <xsl:variable name="jsonWithExtension" select="content/tilemapJsonFile" />
-                <xsl:variable name="json" select="substring-before($jsonWithExtension, '.')" />
-        if (GD<xsl:value-of select="$index" />GamePlaynResources.INSTANCE.NAMES[<xsl:value-of select="$previousCount * 2" />].compareTo(resource) == 0) {
-        return GD<xsl:value-of select="$index" />GamePlaynResources.INSTANCE.
-        <xsl:call-template name="upper-case" >
-            <xsl:with-param name="text" >
-                <xsl:value-of select="$json" />();</xsl:with-param>
-        </xsl:call-template>
-
-        <xsl:variable name="tilesetJsonFileWithExtension" select="content/tilesetJsonFile" />
-        } else if (GD<xsl:value-of select="$index" />GamePlaynResources.INSTANCE.NAMES[<xsl:value-of select="($previousCount * 2) + 1" />].compareTo(resource) == 0) {
-        return GD<xsl:value-of select="$index" />GamePlaynResources.INSTANCE.<xsl:variable name="tilesetJsonFileN" select="substring-before($tilesetJsonFileWithExtension, '.')" />
-        <xsl:call-template name="upper-case" >
-            <xsl:with-param name="text" >
-                <xsl:value-of select="$tilesetJsonFileN" />();</xsl:with-param>
-        </xsl:call-template>
-
-        <xsl:if test="not(content/tilesetJsonFiles)" >
-                } else //else1
-        </xsl:if>
-
-        <xsl:for-each select="content/tilesetJsonFiles" >
-        <xsl:variable name="json" select="substring-before(text(), '.')" />
-        } else if (GD<xsl:value-of select="$index" />GamePlaynResources.INSTANCE.NAMES[<xsl:value-of select="($previousCount * 2) + 2" />].compareTo(resource) == 0) {
-        return GD<xsl:value-of select="$index" />GamePlaynResources.INSTANCE.<xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="$json" />();</xsl:with-param></xsl:call-template>
-        
-    <xsl:for-each select="../../../objects" >
-        <xsl:if test="$lastPosition" >
-        <xsl:variable name="typeValue" select="type" />
-        <xsl:if test="$typeValue = 'TileMap::TileMap'" >
-            <xsl:if test="content" >
-                <xsl:if test="position() != 1" >
-        } else //else2
-        <xsl:text>&#10;</xsl:text>
-                </xsl:if>
-            </xsl:if>
-        </xsl:if>
-        </xsl:if>
-    </xsl:for-each>
-        
-        </xsl:for-each>
-        
-            </xsl:if>
-        </xsl:if>
-        </xsl:for-each>
-            
-        </xsl:for-each>
-        {
-            throw new RuntimeException(resource);
+        <xsl:for-each select="layouts">
+            <xsl:variable name="layout" select="position() - 1"/>
+            <xsl:for-each select="objects[type='TileMap::TileMap']/content/*[(self::tilemapJsonFile or self::tilesetJsonFile or self::tilesetJsonFiles) and string-length(normalize-space(.)) &gt; 0]">
+        if ("<xsl:value-of select="."/>".equals(resource)) {
+            return GD<xsl:value-of select="$layout"/>GamePlaynResources.INSTANCE.mapResource<xsl:value-of select="position()"/>();
         }
+            </xsl:for-each>
+        </xsl:for-each>
+        throw new RuntimeException(resource);
     }
-    
+
     public InputStream getText(final String resource, final InputStream inputStream) {
         
         final RequestedText requestedText2 = (RequestedText) this.textToResource.get(resource);

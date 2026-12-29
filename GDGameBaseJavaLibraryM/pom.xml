@@ -228,6 +228,13 @@
             <!-- AllBinary Platform Version End -->
         </dependency>
 
+        <!-- GDGameLevelBuilder.xsl selects this factory for platformer tile maps. -->
+        <dependency>
+            <groupId>org.allbinary.media.graphics.geography.map</groupId>
+            <artifactId>BasicPlatformGeographicMapJavaLibrary</artifactId>
+            <version>${allbinary.platform.version}</version>
+        </dependency>
+
         <dependency>
             <groupId>org.mapeditor</groupId>
             <artifactId>TiledJSONJavaLibrary</artifactId>

@@ -486,6 +486,10 @@ Created By: Travis Berthelot
                             (ancestor::layouts[1]/objects | /game/objects)[name=current()/parameters[1]]/behaviors[type='Physics2::Physics2Behavior' and name=current()/parameters[2]])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
+                    <xsl:when test="($typeValue='Show' or $typeValue='Hide') and
+                                    (ancestor::layouts[1]/objectsGroups/name=parameters[1] or /game/objectsGroups/name=parameters[1])">
+                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+                    </xsl:when>
                     <xsl:when test="$instructionCreateByName">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
@@ -1610,6 +1614,16 @@ Created By: Travis Berthelot
 
                 <xsl:when test="$typeValue = 'BuiltinExternalLayouts::CreateObjectsFromExternalLayout'" >
                 //BuiltinExternalLayouts::CreateObjectsFromExternalLayout
+                <xsl:if test="../conditions[type/value='MouseButtonReleased']">
+                private long placementPress = -1;
+                @Override
+                public boolean processMotion(final MotionGestureEvent event, final MotionGestureInput previous) throws Exception {
+                    if (!this.globals.instructions.pointerReleased("<xsl:value-of select="translate(../conditions[type/value='MouseButtonReleased']/parameters[2],'&quot;','')"/>")
+                            || this.placementPress == this.globals.instructions.pressNumber()) { return false; }
+                    this.placementPress = this.globals.instructions.pressNumber();
+                    return this.process();
+                }
+                </xsl:if>
                 @Override
                 public boolean process() throws Exception {
                     super.processStats();
@@ -1639,7 +1653,16 @@ Created By: Travis Berthelot
                     //logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + LAYOUT, this, commonStrings.PROCESS);
                     final GDNode layoutGDNode = (GDNode) gdLayoutGDNodes.layoutGDNodeList.get(index);
                     //externalLinkLayoutGDNode - process
+                    <xsl:choose>
+                    <xsl:when test="parameters[3] and parameters[4] and (parameters[3]!='0' or parameters[4]!='0')">
+                    this.globals.instructions.placeExternalLayout(this.globals, this.gameGlobals, layoutGDNode,
+                        "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[3]"/></xsl:call-template>",
+                        "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[4]"/></xsl:call-template>");
+                    </xsl:when>
+                    <xsl:otherwise>
                     layoutGDNode.process();
+                    </xsl:otherwise>
+                    </xsl:choose>
                     
                     return true;
                 }
@@ -3879,6 +3902,23 @@ Created By: Travis Berthelot
         <xsl:param name="typeValue"/>
         <xsl:param name="forExtension"/>
         <xsl:choose>
+                    <xsl:when test="not(ancestor::eventsFunctionsExtensions) and
+                            (starts-with($typeValue,'CancellableDraggable::CancellableDraggable::CancelLastDragging') or
+                            $typeValue='Sticker::Sticker::Unstick' or
+                            ($typeValue='ActivateBehavior' and ../conditions[type/value='Sticker::IsStuck']) or
+                            (contains('|PickAllInstances|ChangeLayer|',concat('|',$typeValue,'|')) and
+                             /game/layouts/objects/behaviors/type='CancellableDraggable::CancellableDraggable'))">found</xsl:when>
+                    <xsl:when test="not(contains($forExtension,'found')) and (starts-with($typeValue,'MousePointerLock::')
+                            or (($typeValue='TextObject::String' or $typeValue='Rotate') and
+                                (parameters[contains(.,'MousePointerLock::')] or ../conditions[starts-with(type/value,'MousePointerLock::')])))">found</xsl:when>
+                    <xsl:when test="starts-with($typeValue,'JointConnector::') and not(contains($forExtension,'found'))">found</xsl:when>
+                    <xsl:when test="not(contains($forExtension,'found')) and ($typeValue='DungeonGenerator::GenerateDungeonRooms' or $typeValue='DungeonGenerator::GenerateDungeonCave' or parameters[contains(.,'DungeonGenerator::') or contains(.,'FindCenterOfObjects::')])">found</xsl:when>
+                    <xsl:when test="not(contains($forExtension,'found')) and (starts-with($typeValue,'CharacterSelector::CharacterSelector::')
+                            or (ancestor::layouts[1]/objects[type='Objectives::ObjectiveTracker'] and
+                            (starts-with($typeValue,'InventoryUI::') or starts-with($typeValue,'Objectives::') or starts-with($typeValue,'ObjectiveMarker::')
+                             or starts-with($typeValue,'PauseMenu::PauseDialog::') or starts-with($typeValue,'FloatingText::')
+                             or $typeValue='Inventories::SetItemCount' or $typeValue='Inventories::SetIsItemEquipped'
+                             or $typeValue='TopDownMovementBehavior::IgnoreDefaultControls' or $typeValue='AnimatableCapability::AnimatableBehavior::SetName')))">found</xsl:when>
                     <xsl:when test="$typeValue='FlashTransitionPainter::FlashTransitionPainter::PaintEffect'">found</xsl:when>
                     <xsl:when test="$typeValue='LinkTools::LinkPathFinding::MoveTo' or $typeValue='LinkTools::LinkPathFinding::ForgetPath'
                             or ($typeValue='LinkedObjects::LinkObjects' and ancestor::layouts[1]/objects/behaviors/type='LinkTools::LinkPathFinding')">found</xsl:when>
@@ -3964,6 +4004,7 @@ Created By: Travis Berthelot
                             and /game/layouts/objects/behaviors[type='PlatformerTrajectory::PlatformerEvaluator'])">
                         found
                     </xsl:when>
+                    <xsl:when test="$typeValue='VoiceRecognition::StartListening' or ($typeValue='TextObject::String' and contains(parameters[3],'VoiceRecognition::'))">found</xsl:when>
                     <xsl:when test="(starts-with($typeValue,'WeaponHUD::WeaponHUD::') and not(contains($forExtension,'found'))) or
                               starts-with($typeValue,'UpgradePicker::UpgradePicker::') or $typeValue='GameOverDialog::GameOverDialog::SetScore' or
                             (starts-with($typeValue,'DialogueBox::DialogueBox::') and not(contains($forExtension,'found')))">

@@ -230,7 +230,8 @@ Created By: Travis Berthelot
                                     <xsl:variable name="hasInstance" ><xsl:for-each select="instances" ><xsl:if test="name = $name" >found</xsl:if></xsl:for-each></xsl:variable>
                                     <xsl:if test="not(contains($hasInstance, 'found'))" >
                                         //No instance available - probably should not set instance values here anyways.
-                                        <xsl:if test="contains($hasOriginPointX, 'found')" >
+                                        <xsl:if test="contains($hasOriginPointX, 'found') and objects[name=$name and not(animations)]">0, 0</xsl:if>
+                                        <xsl:if test="contains($hasOriginPointX, 'found') and not(objects[name=$name and not(animations)])">
                                         <xsl:value-of select="$name" />ImageArray[0].getHeight(), <xsl:value-of select="$name" />ImageArray[0].getHeight()
                                         </xsl:if>
                                     </xsl:if>

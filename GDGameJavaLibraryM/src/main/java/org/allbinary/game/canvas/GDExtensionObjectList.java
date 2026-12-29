@@ -2,6 +2,7 @@ package org.allbinary.game.canvas;
 
 import org.allbinary.game.layer.GDGameLayer;
 import org.allbinary.game.layer.GDGameLayerFactory;
+import org.allbinary.game.layer.GDWorldImage;
 import org.allbinary.game.layer.special.GDConditionWithGroupActions;
 import org.allbinary.game.layout.GDObject;
 import org.allbinary.game.layout.GDObjectFactory;
@@ -74,7 +75,13 @@ public final class GDExtensionObjectList {
     }
 
     public GDGameLayer create(final GDInstructionState state, final int x, final int y, final String layer) throws Exception {
-        final GDObject object = this.objects.get(this.width, this.height, this.name);
+        return this.createSized(state,x,y,layer,this.width,this.height,GDObject.NO_SHARED_FRAME);
+    }
+
+    GDGameLayer createSized(final GDInstructionState state, final int x, final int y, final String layer,
+            final int width, final int height, final GDWorldImage[] frame) throws Exception {
+        final GDObject object = this.objects.get(width, height, this.name);
+        object.sharedFrame = frame;
         object.set("", x, y, state.creationDepth(layer));
         object.gdLayerName = layer;
         object.placementDepthBase = state.layerDepthOffset(layer);

@@ -497,8 +497,8 @@ Created By: Travis Berthelot
                 </xsl:for-each>
                 </xsl:if>
 
-                <!-- A line or point emitter has no sprite to cache or measure. -->
-                <xsl:variable name="texturelessEmitter" select="type = 'ParticleSystem::ParticleEmitter' and not(animations/directions/sprites/image) and not(texture[string-length(.) &gt; 0])"/>
+                <!-- Empty sprite placeholders and untextured emitters have no frame to measure. -->
+                <xsl:variable name="texturelessEmitter" select="(type = 'Sprite' and not(animations)) or (type = 'ParticleSystem::ParticleEmitter' and not(animations/directions/sprites/image) and not(texture[string-length(.) &gt; 0]))"/>
                 <xsl:if test="$texturelessEmitter">
                 this.<xsl:value-of select="$name"/>ImageArray = new Image[0];
                 </xsl:if>

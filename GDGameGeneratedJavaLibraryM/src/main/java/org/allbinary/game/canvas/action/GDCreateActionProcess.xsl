@@ -90,7 +90,18 @@ Created By: Travis Berthelot
                         //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
 
                         final GDGameLayer[] gameLayerArray = this.gameGlobals.tempGameLayerArray;
+                        <xsl:variable name="sourceName" select="substring-before(parameters[3],'.X()')"/>
+                        <xsl:variable name="pickedGroup" select="/game/layouts[position()=number($layoutIndex)+1]/objectsGroups[name=$sourceName and starts-with(current()/parameters[4],concat($sourceName,'.Y()')) and current()/ancestor::externalEvents]"/>
+                        <xsl:choose>
+                        <xsl:when test="$pickedGroup">
+                        final GDGameLayer sourceLayer = gameLayerArray[<xsl:value-of select="count($pickedGroup/preceding::objects) + count($pickedGroup/preceding::objectsGroups)"/>];
+                        if (sourceLayer == null) { return false; }
+                        final GDObject <xsl:value-of select="$sourceName"/> = sourceLayer.gdObject;
+                        </xsl:when>
+                        <xsl:otherwise>
                         <xsl:value-of select="$siblingOrParentOrListOnlyListForTheMainParam" />
+                        </xsl:otherwise>
+                        </xsl:choose>
 
                         //createGDObject - process - START
                     <xsl:call-template name="createGDObject" >
@@ -113,7 +124,9 @@ Created By: Travis Berthelot
                         //createGDObject - //Create
                         this.processCreateWithGDObject(<xsl:value-of select="$name" />);
 
+                        <xsl:if test="not($pickedGroup)">
                         <xsl:call-template name="listEndings" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param></xsl:call-template>
+                        </xsl:if>
                         
                         return true;
                         

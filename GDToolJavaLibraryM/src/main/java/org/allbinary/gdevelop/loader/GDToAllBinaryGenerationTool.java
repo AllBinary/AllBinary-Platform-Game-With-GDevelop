@@ -548,6 +548,9 @@ public class GDToAllBinaryGenerationTool
         if (Boolean.getBoolean("gd.web.sceneResources")) {
             GDToAllBinaryGenerationTool.resolveResources(gameAsConfigurationJSONObject);
         }
+        if (this.gdPaths.language.isJava()) {
+            new GDBitmapTextImporter().prepare(gameAsConfigurationJSONObject, this.gdPaths.TWOD_RESOURCES_PATH);
+        }
         new GDSliderVariants().prepare(gameAsConfigurationJSONObject);
         if (this.gdPaths.language.isJava()) { GDToAllBinaryGenerationTool.placeSceneGroups(gameAsConfigurationJSONObject); }
         GDToAllBinaryGenerationTool.expandLayoutGroups(gameAsConfigurationJSONObject);
