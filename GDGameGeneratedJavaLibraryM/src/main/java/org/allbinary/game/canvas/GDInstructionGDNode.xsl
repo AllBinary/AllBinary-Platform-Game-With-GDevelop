@@ -15,6 +15,7 @@
             <xsl:when test="type/value='TextObject::String' and not(self::actions)">CompareObjectText</xsl:when>
             <xsl:when test="type/value = 'VarObjetTxt'">StringObjectVariable</xsl:when>
             <xsl:when test="type/value = 'ModVarObjet' and parameters[3]='='">SetNumberObjectVariable</xsl:when>
+            <xsl:when test="self::actions and starts-with(type/value,'Video::')">VideoAction::<xsl:value-of select="substring-after(type/value,'Video::')"/></xsl:when>
             <xsl:when test="type/value='VarSceneTxt'">StringVariable</xsl:when>
             <xsl:when test="type/value = 'TextEntryObject::String'">TextObject::String</xsl:when>
             <xsl:when test="type/value = 'ModVarObjetTxt'">SetStringObjectVariable</xsl:when>

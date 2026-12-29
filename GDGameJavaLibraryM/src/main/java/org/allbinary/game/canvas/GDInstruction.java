@@ -1377,7 +1377,9 @@ public final class GDInstruction extends GDInstructionOperands {
             case "ModVarGlobalTxt":
                 final String globalTextPath=this.structurePath(name);
                 final int fieldDot=globalTextPath.indexOf('.');
-                if (fieldDot>0 && !this.variables.has(this.game,globalTextPath.substring(0,fieldDot))) {
+                // Dynamic variables in the scene resolver are lost on a scene change.
+                final String rootField = fieldDot > 0 ? globalTextPath.substring(0,fieldDot) : globalTextPath;
+                if (this.game.implicitStructureStrings.containsKey(globalTextPath) || !this.variables.has(this.game,rootField)) {
                     this.game.implicitStructureStrings.put(globalTextPath,this.s(2));
                     return true;
                 }
@@ -2483,6 +2485,7 @@ public final class GDInstruction extends GDInstructionOperands {
         }
         final boolean action = (this.type.startsWith("LevelSelector::LevelSelector::") && !this.type.endsWith("::IsAnyLevelChosen")) || this.orbitDefaults!=GDInstruction.NO_ORBIT || this.type.equals("ObjectStack::ObjectStack::AddOnTop") || this.type.equals("ObjectStack::ObjectStack::Remove") || this.type.equals("ObjectStack::ObjectStack::Clear")
                 || this.type.equals("ThreeDFlip::ThreeDFlip::FlipToSecond") || (this.type.startsWith("Flash::Flash") && !this.type.endsWith("::IsFlashing")) || this.type.equals("ObjectSpawner::ObjectSpawner::SetSpawnerCapacity")
+                || this.type.startsWith("VideoAction::")
                 || this.type.equals("ObjectSpawner::ObjectSpawner::SetSpawnPeriod")
                 || this.type.equals("ObjectSpawner::ObjectSpawner::SpawnObject")
                 || this.type.startsWith("MarchingSquares::MarchingSquaresBehavior::") || this.type.startsWith("PrimitiveDrawing::") || (this.type.startsWith("Physics2::Add") && this.type.contains("Joint"))
@@ -2747,6 +2750,23 @@ public final class GDInstruction extends GDInstructionOperands {
             case "ScalableCapability::ScalableBehavior::Y": return this.matches(object.scaleY,2);
             case "ScaleWidth": return this.matches(object.scaleX,1);
             case "BBText::IsWrappingWidth": return this.matches(layer.textStyle().wrap,1);
+            case "Video::ToggleRequested": {
+                if (!this.state.overPointer(layer, this.util.MouseX(), this.util.MouseY())) { return object.video.toggleRequested(false); }
+                if (this.state.held("Space")) { return object.video.toggleRequested(true); }
+                if (!this.state.pointerReleased("Left")) { return object.video.toggleRequested(false); }
+                final ArrayList<GDGameLayer> videoControls = new ArrayList<>();
+                this.collect(this.p(1),videoControls);
+                for (final GDGameLayer button : videoControls) {
+                    if (this.state.clicked(button)) { return object.video.toggleRequested(true); }
+                }
+                this.collect(this.p(2),videoControls);
+                for (final GDGameLayer control : videoControls) {
+                    if (this.state.clicked(control)) { return object.video.toggleRequested(false); }
+                }
+                return object.video.toggleRequested(this.state.clicked(layer));
+            }
+            case "Video::WasPlaying": return object.video.wasPlaying();
+            case "Video::WasPaused": return !object.video.wasPlaying();
             case "Video::Play": return object.video.playing();
             case "Video::Pause": return !object.video.playing();
             case "Video::Mute": return object.video.muted();
@@ -2799,6 +2819,7 @@ public final class GDInstruction extends GDInstructionOperands {
             case "PlatformBehavior::CanJump": return this.state.platforms.canJump(layer);
             case "PlatformBehavior::IsJumping": return this.state.platforms.jumping(layer);
             case "PlatformBehavior::IsMoving": return this.state.platforms.moving(layer);
+            case "PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle": return this.state.platforms.movingEvenALittle(layer);
             case "PlatformBehavior::IsFalling": return this.state.platforms.falling(layer);
             case "PlatformBehavior::IsOnLadder": return this.state.platforms.onLadder(layer);
             case "PlatformBehavior::IsOnFloor": return this.state.platforms.grounded(layer);
@@ -3384,18 +3405,18 @@ public final class GDInstruction extends GDInstructionOperands {
                 if (horizontal) { layer.gdObject.setX(result); } else { layer.gdObject.setY(result); }
                 layer.updatePosition();
                 break;
-            case "Video::Play": layer.gdObject.video.play(); break;
-            case "Video::Pause": layer.gdObject.video.pause(); break;
-            case "Video::Mute":
+            case "VideoAction::Play": layer.gdObject.video.play(); break;
+            case "VideoAction::Pause": layer.gdObject.video.pause(); break;
+            case "VideoAction::Mute":
                 layer.gdObject.video.mute("yes".equalsIgnoreCase(this.p(1)) || "true".equalsIgnoreCase(this.p(1)));
                 break;
-            case "Video::Loop":
+            case "VideoAction::Loop":
                 layer.gdObject.video.loop("yes".equalsIgnoreCase(this.p(1)) || "true".equalsIgnoreCase(this.p(1)));
                 break;
-            case "Video::SetVolume":
+            case "VideoAction::SetVolume":
                 layer.gdObject.video.volume(this.adjusted(layer.gdObject.video.volume(),1));
                 break;
-            case "Video::SetTime":
+            case "VideoAction::SetTime":
                 layer.gdObject.video.seek(this.adjusted(layer.gdObject.video.time(),1));
                 break;
             case "ModVarObjet":

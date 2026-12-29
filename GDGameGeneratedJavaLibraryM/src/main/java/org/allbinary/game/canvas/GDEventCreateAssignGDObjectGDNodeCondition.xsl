@@ -486,6 +486,7 @@ Created By: Travis Berthelot
                 <xsl:when test="(($typeValue = 'PosX' or $typeValue = 'PosY') and (contains(parameters[3], '.Width(') or contains(parameters[3], '.Height(') or contains(parameters[3], '.PointX(') or contains(parameters[3], '.PointY(') or contains(parameters[3], '.Y()') or contains(parameters[3], '.X()') or ../conditions[type/value='PickedInstancesCount'] or ../actions/parameters[contains(., 'PickedInstancesCount(')])) or
                                 $typeValue = 'PlatformBehavior::CanJump' or $typeValue = 'PlatformBehavior::IsFalling' or $typeValue = 'PlatformBehavior::IsOnLadder' or $typeValue = 'PlatformBehavior::IsOnFloor' or $typeValue = 'AdvancedJump::AdvancedJump::CanCoyoteJump' or
                                 $typeValue = 'PlatformBehavior::IsJumping' or $typeValue = 'PlatformBehavior::IsMoving' or
+                                $typeValue = 'PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle' or
                                 $typeValue = 'Animation' or
                                 $typeValue = 'ScalableCapability::ScalableBehavior::X' or $typeValue = 'ScalableCapability::ScalableBehavior::Y' or
                                 $typeValue = 'TitleMenu::TitleMenu::WasAnyButtonClicked' or $typeValue = 'DeviceSensors::OrientationSensorActive' or $typeValue = 'BackButton::onBackButtonPressed' or

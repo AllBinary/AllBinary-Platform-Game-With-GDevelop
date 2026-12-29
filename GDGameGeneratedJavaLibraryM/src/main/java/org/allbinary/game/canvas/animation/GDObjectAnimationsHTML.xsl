@@ -137,7 +137,7 @@ Created By: Travis Berthelot
                     
                     //<xsl:value-of select="$name" />AnimationInterfaceFactoryInterfaceArray[<xsl:value-of select="position() - 1" />] = ;
                     <xsl:choose>
-                    <xsl:when test="not(directions/sprites) and contains($hasMoreThanOneImageOrRotationDisabled, 'found')">NullIndexedAnimationFactory.getFactoryInstance()</xsl:when>
+                    <xsl:when test="not(directions/sprites) and contains($hasMoreThanOneImageOrRotationDisabled, 'found')">NullRotationAnimationFactory.getFactoryInstance()</xsl:when>
                     <xsl:otherwise>
                     <xsl:if test="contains($hasMoreThanOneImageOrRotationDisabled, 'found')" >
                         <xsl:if test="contains($lazy, 'true')" >

@@ -175,6 +175,10 @@ public final class GDPlatformMotion {
         final Body body = this.body(layer);
         return body.vx != 0 || body.vy != 0 || body.move != 0;
     }
+    boolean movingEvenALittle(final GDGameLayer layer) {
+        final Body body = this.body(layer);
+        return body.vx != 0 || body.vy != 0;
+    }
     void setMaximumSpeed(final GDGameLayer layer, final double value) {
         this.body(layer).speedLimit = Math.max(0, value);
     }

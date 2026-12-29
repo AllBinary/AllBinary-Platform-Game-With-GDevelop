@@ -345,6 +345,8 @@ Created By: Travis Berthelot
                     <xsl:variable name="groupCreate" select="$typeValue='Create' and ancestor::events[conditions[type/value='MouseButtonPressed'] and conditions[type/value='BuiltinCommonInstructions::Once'] and conditions[type/value='IsCursorOnObject']/parameters[1]=ancestor::layouts[1]/objectsGroups/name] and ancestor::layouts[1]/objects/name=parameters[2]"/>
                     <xsl:choose>
                     <xsl:when test="starts-with($typeValue,'Video::') or
+                            ($typeValue='TextObject::String' and contains(parameters[3],'TimeFormatter::')) or
+                            ($typeValue='SetXY' and parameters[2]='=' and parameters[4]='=' and ancestor::layouts[1]/objects/gdVideoFrames and contains(parameters[3],'/100')) or
                             (($typeValue='ModVarScene' or $typeValue='ModVarObjet') and
                             (parameters[contains(.,'.Duration()') or contains(.,'.CurrentTime()') or contains(.,'.Volume()') or contains(.,'.PlaybackSpeed()') or contains(.,'.Opacity()')]
                             or parameters[contains(.,'MouseX(') and contains(.,'.X()')]))">
@@ -374,6 +376,7 @@ Created By: Travis Berthelot
                     <!-- Group structures and event-local records have no field on the generated scene class. -->
                     <xsl:when test="(($typeValue='SetNumberObjectVariable' or $typeValue='ModVarObjet') and
                                     (contains(parameters[4],'.Variable(') or contains(parameters[4],'clamp(') or contains(parameters[4],'AngleBetweenPositions('))) or
+                            ($typeValue='ModVarGlobal' and contains(parameters[3],'.Value()') and ancestor::layouts[1]/objects[type='PanelSpriteSlider::PanelSpriteSlider']/name=substring-before(current()/parameters[3],'.Value()')) or
                                     ($typeValue='ModVarGlobal' and contains(parameters[3],'.Variable(')) or
                                     ($typeValue='ChangeColor' and /game/layouts/objectsGroups/name=parameters[1]) or
                                     ($typeValue='TextContainerCapability::TextContainerBehavior::SetValue' and
@@ -1294,7 +1297,8 @@ Created By: Travis Berthelot
                         or ($typeValue='SetNumberObjectVariable' and (contains(parameters[4],'.StickAngle()') or contains(parameters[4],'RandomInRange(')))">
                     <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                 </xsl:when>
-                <xsl:when test="(($typeValue='ChangeColor' or $typeValue='TextObject::ChangeColor') and contains(parameters[2],'.Color'))
+                <xsl:when test="($typeValue='ChangeColor' and contains(parameters[2],';') and not(contains(parameters[2],'+')))
+                        or (($typeValue='ChangeColor' or $typeValue='TextObject::ChangeColor') and contains(parameters[2],'.Color'))
                         or ($typeValue='ModVarObjet' and contains(parameters[4],'.Variable('))">
                     <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                 </xsl:when>

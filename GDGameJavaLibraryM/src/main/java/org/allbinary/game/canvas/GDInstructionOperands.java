@@ -463,6 +463,11 @@ class GDInstructionOperands {
                             this.text(arg.substring(layoutComma+1)));
                 case "CommonUtils::this.gdUtil.ToLocaleString":
                     return NumberFormat.getNumberInstance().format(this.number(arg));
+                case "TimeFormatter::ClipTime": case "TimeFormatter::this.gdUtil.ClipTime": {
+                    final long seconds = Math.max(0L, Math.round(this.number(arg)));
+                    final String partial = this.digits(seconds/60%60,2)+":"+this.digits(seconds%60,2);
+                    return seconds<3600 ? partial : this.digits(seconds/3600,2)+":"+partial;
+                }
                 case "TimeFormatter::this.gdUtil.SecondsToHHMMSS000":
                     final long millis = Math.floorMod((long)(this.number(arg) * 1000),86400000L);
                     final String clock = this.digits(millis / 3600000,2) + ":" + this.digits(millis / 60000 % 60,2) + ":"

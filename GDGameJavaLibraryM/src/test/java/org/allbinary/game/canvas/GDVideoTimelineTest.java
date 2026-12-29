@@ -6,6 +6,10 @@ import org.allbinary.game.layout.GDVideoTimeline;
 public final class GDVideoTimelineTest extends TestCase {
     public void testFrameAndSeek() {
         final GDVideoTimeline clip = new GDVideoTimeline(263,16,24,false,100);
+        TestCase.assertTrue(clip.toggleRequested(true));
+        TestCase.assertFalse(clip.toggleRequested(true));
+        TestCase.assertFalse(clip.toggleRequested(false));
+        TestCase.assertTrue(clip.toggleRequested(true));
         clip.advance(750);
         TestCase.assertEquals(0,clip.offset());
         clip.play();

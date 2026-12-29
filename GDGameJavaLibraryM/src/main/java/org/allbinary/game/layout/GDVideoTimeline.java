@@ -10,6 +10,8 @@ public final class GDVideoTimeline {
     private boolean playing;
     private boolean loop;
     private boolean muted;
+    private boolean toggleHeld;
+    private boolean playingAtToggle;
     private double volume;
 
     public GDVideoTimeline(final int frames, final int stripSize, final double rate, final boolean loop, final double volume) {
@@ -21,6 +23,13 @@ public final class GDVideoTimeline {
         this.volume = Math.max(0, Math.min(100, volume));
     }
 
+    public boolean toggleRequested(final boolean down) {
+        final boolean edge = down && !this.toggleHeld && this.frames > 0;
+        if (edge) { this.playingAtToggle = this.playing; }
+        this.toggleHeld = down && this.frames > 0;
+        return edge;
+    }
+
     public void play() {
         if (this.frames == 0) { return; }
         if (this.time >= this.duration()) { this.time = 0; }
@@ -29,6 +38,7 @@ public final class GDVideoTimeline {
 
     public void pause() { this.playing = false; }
     public boolean playing() { return this.playing; }
+    public boolean wasPlaying() { return this.playingAtToggle; }
     public boolean looping() { return this.loop; }
     public boolean muted() { return this.muted; }
     public void loop(final boolean enabled) { if (this.frames > 0) { this.loop = enabled; } }
