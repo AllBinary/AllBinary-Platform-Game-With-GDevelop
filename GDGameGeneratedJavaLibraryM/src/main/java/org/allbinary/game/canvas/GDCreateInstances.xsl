@@ -291,16 +291,26 @@ Created By: Travis Berthelot
                         <xsl:value-of select="$gameLayer"/>.initField(this.gdUtil.SceneWindowWidth(), this.gdUtil.SceneWindowHeight(), <xsl:value-of select="CellWidth"/>, <xsl:value-of select="CellHeight"/>);
                         <xsl:value-of select="$gameLayer"/>.field.setFill(<xsl:value-of select="../fillColor/r"/>,<xsl:value-of select="../fillColor/g"/>,<xsl:value-of select="../fillColor/b"/>,<xsl:value-of select="../fillOpacity"/>);
                         </xsl:for-each>
-                        <xsl:if test="../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera' or type/value='RoomBasedCameraMovement::MoveCameraToActiveRoom'] or ../objects/behaviors[type='RectangleMovement::RectangleMovement']">
+                        <xsl:if test="../events//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera' or type/value='RoomBasedCameraMovement::MoveCameraToActiveRoom'] or ../objects/behaviors[type='RectangleMovement::RectangleMovement' or type='Health::Health']">
                         <xsl:for-each select="../objects[name=$name]/behaviors[type='DraggableSliderControl::DraggableSliderControl']">
                         <xsl:value-of select="$gameLayer"/>.control().slider(<xsl:value-of select="(TrackWidth | TrackLength)[1]"/>,<xsl:value-of select="(TrackHeight | TrackThickness)[1]"/>,<xsl:value-of select="ThumbWidth"/>,<xsl:choose><xsl:when test="contains(ThumbColor,';')"><xsl:value-of select="$gameLayer"/>.control().parseColor("<xsl:value-of select="normalize-space(ThumbColor)"/>")</xsl:when><xsl:otherwise>0x1877d3</xsl:otherwise></xsl:choose>,
                                 <xsl:value-of select="sum(ValueMin)"/>,<xsl:choose><xsl:when test="ValueMax"><xsl:value-of select="ValueMax"/></xsl:when><xsl:otherwise>1</xsl:otherwise></xsl:choose>,<xsl:value-of select="sum(TickSpacing)"/>,<xsl:value-of select="sum(Value)"/>);
+                        <xsl:if test="Enabled='false'">
+                        <xsl:value-of select="$gameLayer"/>.control().setReadOnly(true);
+                        </xsl:if>
                         this.globals.instructions.addViewControl(<xsl:value-of select="$gameLayer"/>);
                         </xsl:for-each>
                         <xsl:for-each select="../objects[name=$name]/behaviors[type='Checkbox::Checkbox']">
                         <xsl:value-of select="$gameLayer"/>.control().checkbox(<xsl:value-of select="SideLength"/>,<xsl:choose><xsl:when test="contains(PrimaryColor,';')"><xsl:value-of select="$gameLayer"/>.control().parseColor("<xsl:value-of select="normalize-space(PrimaryColor)"/>")</xsl:when><xsl:otherwise>0x1877d3</xsl:otherwise></xsl:choose>,<xsl:value-of select="Checked='true'"/>);
                         this.globals.instructions.addViewControl(<xsl:value-of select="$gameLayer"/>);
                         </xsl:for-each>
+                        </xsl:if>
+                        <xsl:variable name="bar" select="(../objects | /game/objects)[name=$name and gdContinuousBar='true'][1]"/>
+                        <xsl:if test="$bar">
+                        <xsl:value-of select="$gameLayer"/>.control().meter(
+                            <xsl:choose><xsl:when test="customSize='true' and width &gt; 0"><xsl:value-of select="round(width)"/></xsl:when><xsl:otherwise><xsl:value-of select="$bar/gdBarWidth"/></xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="customSize='true' and height &gt; 0"><xsl:value-of select="round(height)"/></xsl:when><xsl:otherwise><xsl:value-of select="$bar/gdBarHeight"/></xsl:otherwise></xsl:choose>,
+                            <xsl:value-of select="$bar/gdBarMaximum"/>, <xsl:value-of select="$bar/gdBarInitial"/>);
                         </xsl:if>
                         <xsl:for-each select="../objects[name=$name and barMaximum]">
                         <xsl:value-of select="$gameLayer"/>.initResourceBar(<xsl:value-of select="barMaximum"/>, <xsl:value-of select="barInitial"/>);

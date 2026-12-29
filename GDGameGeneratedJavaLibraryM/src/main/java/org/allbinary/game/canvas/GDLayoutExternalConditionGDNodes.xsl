@@ -79,6 +79,8 @@ Created By: Travis Berthelot
                 import org.allbinary.animation.special.SpecialAnimation;
                 import org.allbinary.canvas.GameGlobalsFactory;
                 import org.allbinary.game.canvas.GDExtensionGDNodes;
+                import org.allbinary.game.score.HighScore;
+                import org.allbinary.game.score.HighScores;
                 import org.allbinary.game.configuration.feature.Features;
                 import org.allbinary.game.configuration.persistance.JSONPersistance;
                 import org.allbinary.game.input.GDRGameInputProcessor;
@@ -105,6 +107,7 @@ Created By: Travis Berthelot
                 import org.allbinary.input.motion.button.TouchScreenFactory;
                 import org.allbinary.input.motion.gesture.TouchMotionGestureFactory;
                 import org.allbinary.input.motion.gesture.observer.MotionGestureEvent;
+                import org.allbinary.math.LayerDistanceUtil;
                 import org.allbinary.math.RectangleCollisionUtil;
                 import org.allbinary.string.CommonStrings;
                 import org.allbinary.string.CommonSeps;
@@ -141,6 +144,7 @@ Created By: Travis Berthelot
                         }
 
                         private final StringUtil stringUtil = StringUtil.getInstance();
+                        private final String EMPTY_STRING = this.stringUtil.EMPTY_STRING;
                         private final NullUtil nullUtil = NullUtil.getInstance();
                         private final ArrayUtil arrayUtil = ArrayUtil.getInstance();
                         private final RectangleCollisionUtil rectangleCollisionUtil = RectangleCollisionUtil.getInstance();

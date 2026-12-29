@@ -13,6 +13,7 @@
  */
 package org.allbinary.game.layout;
 
+import java.util.Date;
 import org.allbinary.game.canvas.GDSceneGlobals;
 import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.graphics.color.BasicColorFactory;
@@ -145,6 +146,12 @@ public class GDUtil {
     }
 
     public int CameraBorderLeft() { return this.CameraX("", 0) - this.SceneWindowWidth() / 2; }
+    public int CameraBorderLeft(final String layer) { return this.CameraBorderLeft(layer,0); }
+    public int CameraBorderTop(final String layer) { return this.CameraBorderTop(layer,0); }
+    public int CameraBorderBottom(final String layer) { return this.CameraBorderBottom(layer,0); }
+    public double CameraZoom(final String layer, final int camera) {
+        return GDSceneGlobals.hasCurrent() ? GDSceneGlobals.current().instructions.cameraZoom(layer) : 1.0;
+    }
     public int CameraBorderLeft(final String layer, final int camera) { return this.CameraX(layer, camera) - this.SceneWindowWidth() / 2; }
     public int CameraBorderTop(final String layer, final int camera) { return this.CameraY(layer, camera) - this.SceneWindowHeight() / 2; }
     public int CameraBorderRight(final String layer, final int camera) { return this.CameraBorderLeft(layer, camera) + this.SceneWindowWidth(); }
@@ -158,9 +165,17 @@ public class GDUtil {
     public int CameraBorderBottom() { return this.CameraBorderTop() + this.SceneWindowHeight(); }
     public int CursorX() { return this.MouseX() + this.CameraBorderLeft(); }
     public int CursorY() { return this.MouseY() + this.CameraBorderTop(); }
+    public int CursorX(final String layer, final int camera) { return this.MouseX() + this.CameraBorderLeft(layer,camera); }
+    public int CursorY(final String layer, final int camera) { return this.MouseY() + this.CameraBorderTop(layer,camera); }
 
     public int Random(final int range) {
         return this.randomFactory.getAbsoluteNextInt(range + 1);
+    }
+
+    public double DistanceBetweenPositions(final double x, final double y, final double otherX, final double otherY) {
+        final double dx = otherX - x;
+        final double dy = otherY - y;
+        return Math.sqrt(dx * dx + dy * dy);
     }
 
     public int lerp(final int start, final int end, final double fraction) {
@@ -373,6 +388,14 @@ public class GDUtil {
         return (GDSceneGlobals.hasCurrent() ? GDSceneGlobals.current().instructions.cameraTop(layer) : 0) + this.SceneWindowHeight() / 2;
     }
 
+    public int CameraWidth() {
+        return this.CameraWidth("", 0);
+    }
+
+    public int CameraHeight() {
+        return this.CameraHeight("", 0);
+    }
+
     public int CameraWidth(final String layer, final int camera) {
         return this.SceneWindowWidth();
     }
@@ -402,12 +425,29 @@ public class GDUtil {
         return (float) Math.floor((double) value);
     }
 
+    public int floor(final double value) {
+        return (int)Math.floor(value);
+    }
+
     public float mod(final double value, final double mod) {
         return (float)(value % mod);
     }
 
     public int mod(final int value, final int mod) {
         return value % mod;
+    }
+
+    // The global expressions return offsets. GDObject adds its center for object expressions.
+    public double XFromAngleAndDistance(final double degrees, final double distance) {
+        return distance * Math.cos(Math.toRadians(degrees));
+    }
+
+    public double YFromAngleAndDistance(final double degrees, final double distance) {
+        return distance * Math.sin(Math.toRadians(degrees));
+    }
+
+    public double AngleDifference(final double first, final double second) {
+        return Math.IEEEremainder(first - second, 360.0);
     }
 
     public double AngleBetweenPositions(final double x1, final double y1, final double x2, final double y2) {
@@ -435,6 +475,10 @@ public class GDUtil {
     }
 
     public int abs(final int value) {
+        return Math.abs(value);
+    }
+
+    public double abs(final double value) {
         return Math.abs(value);
     }
 
@@ -481,6 +525,24 @@ public class GDUtil {
     public double ToRad(final double angdeg) {
         //return Math.toRadians(angdeg);
         return angdeg;
+    }
+
+    // Date's local-time accessors match GDevelop's JS Date fields and work in GWT.
+    @SuppressWarnings("deprecation")
+    public long Time(final String field) {
+        final Date now = new Date();
+        switch (field) {
+            case "timestamp": return now.getTime();
+            case "hour": return now.getHours();
+            case "min": return now.getMinutes();
+            case "sec": return now.getSeconds();
+            case "mday": return now.getDate();
+            case "mon": return now.getMonth();
+            case "year": return now.getYear();
+            case "wday": return now.getDay();
+            case "yday": return (now.getTime() - new Date(now.getYear(), 0, 0).getTime()) / 86400000L;
+            default: return 0;
+        }
     }
 
     public long TimeFromStart() {

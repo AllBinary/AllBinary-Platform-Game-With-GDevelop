@@ -97,6 +97,9 @@ Created By: Travis Berthelot
                             this.previousPress = this.globals.instructions.pressNumber();
                         </xsl:if>
                         <xsl:if test="$heldObject">
+                            <xsl:if test="../actions[starts-with(type/value,'FireBullet::FireBullet::Fire')] and (parameters[2]='Left' or parameters[2]='Middle' or parameters[2]='Right')">
+                                if (!this.globals.instructions.pointerDown("<xsl:value-of select="parameters[2]"/>")) { return false; }
+                            </xsl:if>
                             if (!this.globals.instructions.pressingAny(this.globals.<xsl:value-of select="$pressObject"/>GDGameLayerList)) { return false; }
                         </xsl:if>
                         <xsl:if test="$directPress">
@@ -165,6 +168,9 @@ Created By: Travis Berthelot
                             this.previousPress = this.globals.instructions.pressNumber();
                         </xsl:if>
                         <xsl:if test="$heldObject">
+                            <xsl:if test="../actions[starts-with(type/value,'FireBullet::FireBullet::Fire')] and (parameters[2]='Left' or parameters[2]='Middle' or parameters[2]='Right')">
+                                if (!this.globals.instructions.pointerDown("<xsl:value-of select="parameters[2]"/>")) { return false; }
+                            </xsl:if>
                             if (!this.globals.instructions.pressingAny(this.globals.<xsl:value-of select="$pressObject"/>GDGameLayerList)) { return false; }
                         </xsl:if>
                         <xsl:if test="$directPress">

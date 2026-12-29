@@ -190,6 +190,10 @@ class GDInstructionOperands {
     static double property(final GDObject object, final String name) {
         switch (name) {
             case "Opacity": return object.opacity;
+            case "CurrentTime": return object.video.time();
+            case "Duration": return object.video.duration();
+            case "Volume": return object.video.volume();
+            case "PlaybackSpeed": return 1;
             case "Width": return object.width;
             case "Height": return object.height;
             case "X": return object.X();
@@ -397,8 +401,15 @@ class GDInstructionOperands {
             final String function = expression.substring(0, open);
             final String arg = expression.substring(open + 1, expression.length() - 1).trim();
             if (function.startsWith("DialogueTree::")) {
-                return this.state.dialogue.expression(GDInstructionOperands.term(function.substring("DialogueTree::".length())),
-                        GDInstructionOperands.unquote(arg));
+                final String operation=GDInstructionOperands.term(function.substring("DialogueTree::".length()));
+                if ("Option".equals(operation)) { return this.state.dialogue.option((int)this.number(arg)); }
+                if ("OptionsCount".equals(operation)) { return Integer.toString(this.state.dialogue.optionCount()); }
+                return this.state.dialogue.expression(operation,GDInstructionOperands.unquote(arg));
+            }
+            if (function.endsWith(".SelectedItem")) {
+                this.collect(function.substring(0,function.indexOf('.')),this.other);
+                if (this.other.isEmpty()) { return ""; }
+                return this.variableText(this.sourceLayer(this.other).gdObject,"SelectedItemId");
             }
             if (function.endsWith(".ItemIcon") || function.endsWith(".EquippedItem") || function.endsWith(".FailureReason")) {
                 this.collect(function.substring(0,function.indexOf('.')),this.other);
@@ -419,6 +430,8 @@ class GDInstructionOperands {
                 case "FileSystem.PathDelimiter": case "FileSystem::PathDelimiter": case "FileSystem::this.gdUtil.PathDelimiter":
                     return String.valueOf(FileSystem.PathDelimiter());
                 case "LastPressedKey": return this.state.lastPressedKey();
+                case "Toolbar::SelectedTool":
+                case "Toolbar::this.gdUtil.SelectedTool": return this.state.selectedTool;
                 case "NewLine": return "\n";
                 case "GetArgumentAsString": return GDInstructionOperands.stringValue(this.arguments.getOrDefault(GDInstructionOperands.unquote(arg), ""));
                 case "VariableString": return this.variableText(this.scope(arg), arg.contains("[") ? this.structurePath(arg) : GDInstructionOperands.path(arg));
@@ -484,7 +497,7 @@ class GDInstructionOperands {
                     }
                     if (function.endsWith("GDGameLayer.Text")) {
                         this.collect(function.substring(0, function.length() - "GDGameLayer.Text".length()), this.other);
-                        return this.other.isEmpty() ? "" : this.other.get(0).Text();
+                        return this.other.isEmpty() ? "" : this.sourceLayer(this.other).Text();
                     }
                     if (function.endsWith(".VariableString")) {
                         return this.objectText(function.substring(0, function.indexOf('.')), arg);
@@ -570,7 +583,27 @@ class GDInstructionOperands {
     }
 
     double behaviorValue(final GDGameLayer layer, final String function, final String argument) throws Exception {
+        final String method = function.replace("::this.gdUtil.", "::");
+        if (method.endsWith(".PathPainter::IntersectionX") || method.endsWith(".PathPainter::IntersectionY")) {
+            final String field = "__behavior.PathPainter.MarchingSquare" + method.substring(method.indexOf("::") + 2);
+            if (this.variables.has(layer.gdObject,field)) {
+                return this.numericVariable(layer.gdObject,field);
+            }
+        }
         throw new IllegalArgumentException("Unknown behavior expression " + function);
+    }
+
+    private double groupCenter(final String group, final boolean horizontal) throws Exception {
+        final ArrayList<GDGameLayer> layers = new ArrayList<>();
+        this.collect(group.trim(),layers);
+        double min = Double.POSITIVE_INFINITY;
+        double max = Double.NEGATIVE_INFINITY;
+        for (final GDGameLayer layer : layers) {
+            if (layer.isDestroyed()) { continue; }
+            min = Math.min(min, GDInstructionOperands.property(layer.gdObject,horizontal ? "BoundingBoxLeft" : "BoundingBoxTop"));
+            max = Math.max(max, GDInstructionOperands.property(layer.gdObject,horizontal ? "BoundingBoxRight" : "BoundingBoxBottom"));
+        }
+        return min <= max ? (min + max) * 0.5 : 0;
     }
 
     private double betweenPositions(final String coordinates, final boolean distance) throws Exception {
@@ -644,12 +677,15 @@ class GDInstructionOperands {
                 case "AngleBetweenPositions": return this.betweenPositions(arg, false);
                 case "Count": return this.countInstances(GDInstructionOperands.path(arg),true);
                 case "": case "Variable": case "VariableNumber":
-                    if (arg.contains("][") || arg.contains(".VariableString(") || arg.contains("[\"")) {
+                    if (arg.contains("][") || arg.contains("].") || arg.contains(".VariableString(") || arg.contains("[\"")) {
                         return this.numericVariable(this.scope(arg),this.structurePath(arg));
                     }
                     return this.number(arg);
                 case "GlobalVariable": return this.numericVariable(this.game, GDInstructionOperands.path(arg));
-                case "GetArgumentAsNumber": return Double.parseDouble(this.arguments.getOrDefault(GDInstructionOperands.unquote(arg), 0).toString());
+                case "GetArgumentAsNumber": {
+                    final String argument = this.arguments.getOrDefault(GDInstructionOperands.unquote(arg), 0).toString().trim();
+                    return argument.isEmpty() ? 0.0 : Double.parseDouble(argument);
+                }
                 case "SceneWindowWidth": case "CameraWidth": return this.util.SceneWindowWidth();
                 case "ScreenHeight": case "SceneWindowHeight": case "CameraHeight": return this.util.SceneWindowHeight();
                 case "MouseX": case "CursorX":
@@ -722,6 +758,24 @@ class GDInstructionOperands {
                     final double precision = Math.pow(10,this.number(arg.substring(roundSeparator+1)));
                     return Math.floor(this.number(arg.substring(0,roundSeparator))*precision+0.5)/precision;
                 case "round": return Math.floor(this.number(arg) + 0.5);
+                case "ceil": return Math.ceil(this.number(arg));
+                case "ValuesOfMultipleObjects::AbsoluteCenterOfObjectsX":
+                case "ValuesOfMultipleObjects::AbsoluteCenterOfObjectsY":
+                case "ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsX":
+                case "ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsY":
+                    return this.groupCenter(arg,function.endsWith("X"));
+                case "PlayingCard::Value": case "PlayingCard::this.gdUtil.Value":
+                    return this.number(arg) % 13;
+                case "CurvedMovement::PathEndX": case "CurvedMovement::PathEndY":
+                case "CurvedMovement::this.gdUtil.PathEndX": case "CurvedMovement::this.gdUtil.PathEndY":
+                    return this.state.curves.endpoint(this.text(arg),function.endsWith("X"));
+                case "XFromAngleAndDistance": case "YFromAngleAndDistance": {
+                    final int splitAt = GDInstructionOperands.operator(arg, ",");
+                    if (splitAt < 0) { throw new IllegalArgumentException("Expected angle and distance"); }
+                    final double radians = Math.toRadians(this.number(arg.substring(0, splitAt)));
+                    final double distance = this.number(arg.substring(splitAt + 1));
+                    return distance * (function.startsWith("X") ? Math.cos(radians) : Math.sin(radians));
+                }
                 case "Choose::RandomNumber": case "Choose::this.gdUtil.RandomNumber":
                     return GDInstructionOperands.parseChoice(this.choose(arg));
                 case "RandomWithStep":
@@ -759,6 +813,8 @@ class GDInstructionOperands {
                     final int comma = GDInstructionOperands.operator(arg, ",");
                     return this.util.RandomInRange((int)this.number(arg.substring(0, comma)), (int)this.number(arg.substring(comma + 1)));
                 case "Random": return this.util.Random((int)this.number(arg));
+                case "DialogueTree::OptionsCount":
+                case "DialogueTree::this.gdUtil.OptionsCount": return this.state.dialogue.optionCount();
                 case "AngleDifference":
                     final int angleSeparator = GDInstructionOperands.operator(arg, ",");
                     return Math.IEEEremainder(this.number(arg.substring(0, angleSeparator)) - this.number(arg.substring(angleSeparator + 1)), 360.0);
@@ -785,7 +841,7 @@ class GDInstructionOperands {
                 case "TimeFromStart": return this.state.sceneTime() * 0.001;
                 case "TimeScale": return this.state.timeScale;
                 case "LayerTimeScale": return this.state.layerTimeScale.getOrDefault(this.text(arg), 1.0);
-                case "Time": if (arg.equals("\"timestamp\"")) { return System.currentTimeMillis(); } break;
+                case "Time": return this.util.Time(this.text(arg));
                 case "CameraZoom": return this.state.cameraZoom(this.cameraLayer(arg));
                 case "CameraX": case "CameraCenterX": return this.state.cameraLeft(this.cameraLayer(arg)) + this.util.SceneWindowWidth() / 2.0;
                 case "CameraY": case "CameraCenterY": return this.state.cameraTop(this.cameraLayer(arg)) + this.util.SceneWindowHeight() / 2.0;
@@ -845,6 +901,9 @@ class GDInstructionOperands {
                         if (method.equals("TweenBehavior::Progress") || method.equals("TweenBehavior::this.gdUtil.Progress")) {
                             return this.state.tweens.progress(layer, this.text(arg), this.state.sceneTime());
                         }
+                        if ("JoystickAngle".equals(method) || "JoystickForce".equals(method) || "StickAngle".equals(method)) {
+                            return this.state.joystick(layer,!"JoystickForce".equals(method));
+                        }
                         if ("StickForce".equals(method) && layer.gdObject instanceof SoftJoystickInterface) {
                             return this.state.joystick(layer, false);
                         }
@@ -880,6 +939,9 @@ class GDInstructionOperands {
                         }
                         if (method.startsWith("SpeedPathMovement::") && method.endsWith("MovementAngle")) { return this.state.curves.angle(layer); }
                         if (method.startsWith("SpeedPathMovement::") && method.endsWith("Speed")) { return this.state.curves.speed(layer); }
+                        if ("TopDownMovement::Angle".equals(method) || "TopDownMovement::this.gdUtil.Angle".equals(method)) {
+                            return this.state.topDown.angle(layer);
+                        }
                         if (method.contains("::") && !method.startsWith("DraggableSliderControl::")
                                 && !method.startsWith("Physics2::this.gdUtil.LinearVelocity")) {
                             return this.behaviorValue(layer, function, arg);
@@ -908,6 +970,14 @@ class GDInstructionOperands {
                             return this.variables.count(layer.gdObject, GDInstructionOperands.path(arg));
                         }
                         if (method.equals("Sprite")) { return layer.getIndexedAnimationInterface().getFrame(); }
+                        if (method.equals("XOffset")) { return layer.textureOffsetX; }
+                        if (method.equals("YOffset")) { return layer.textureOffsetY; }
+                        if (method.equals("ClaimedReward")) {
+                            return this.numericVariable(layer.gdObject, "ClaimedAmount");
+                        }
+                        if (method.equals("ActiveSlot")) {
+                            return this.numericVariable(layer.gdObject, "ActiveSlotNum");
+                        }
                         if (method.equals("Variable")) {
                             return this.numericVariable(layer.gdObject, arg);
                         }
@@ -929,7 +999,7 @@ class GDInstructionOperands {
                         if ("Money".equals(method)) { return layer.shop.money(this.text(arg)); }
                         if ("Scale::Value".equals(method) || "Scale::this.gdUtil.Value".equals(method)) { return layer.gdObject.scaleX; }
                         if ("Value".equals(method) || "this.gdUtil.Value".equals(method)) { return this.state.panelControls.get(layer); }
-                        if ("DraggableSliderControl::this.gdUtil.Value".equals(method)) {
+                        if ("DraggableSliderControl::this.gdUtil.Value".equals(method) || "DraggableSliderControl::Value".equals(method)) {
                             return this.state.sliderValues.getOrDefault(layer,0.0);
                         }
                         if (("PointX".equals(method) || "PointY".equals(method)) && this.state.hasPhysics()

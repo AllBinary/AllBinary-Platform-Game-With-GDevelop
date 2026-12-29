@@ -28,7 +28,7 @@ Created By: Travis Berthelot
         
         <xsl:variable name="name">
             <xsl:choose>
-                <xsl:when test="ancestor::layouts/objectsGroups/name = parameters[1]"><xsl:value-of select="parameters[1]"/></xsl:when>
+                <xsl:when test="ancestor::layouts/objectsGroups/name = parameters[1] or /game/layouts[position() = number($layoutIndex) + 1]/objectsGroups/name = parameters[1]"><xsl:value-of select="parameters[1]"/></xsl:when>
             <xsl:when test="starts-with($extensionNameAndExtensionFunction, 'ShakeObject::') and string-length(parameters[1]) &gt; 0"><xsl:value-of select="parameters[1]"/></xsl:when>
                 <xsl:otherwise><xsl:value-of select="parameters[2]"/></xsl:otherwise>
             </xsl:choose>
@@ -272,6 +272,12 @@ Created By: Travis Berthelot
                             //extensionMapping - <xsl:value-of select="$extensionNameAndExtensionFunction" />
                             <xsl:variable name="callee" select="/game/eventsFunctionsExtensions[name=substring-before($extensionNameAndExtensionFunction,'::')]/eventsFunctions[name=substring-after($extensionNameAndExtensionFunction,'::')]"/>
         <xsl:choose>
+                            <xsl:when test="ancestor::layouts and $extensionNameAndExtensionFunction='HexagonalGrid::SnapObjectToPointyToppedHexagonalGrid'">
+                            objectArray[1] = <xsl:choose><xsl:when test="string-length($objectOverride) &gt; 0"><xsl:value-of select="$objectOverride"/></xsl:when><xsl:otherwise>gameLayer</xsl:otherwise></xsl:choose>;
+                            <xsl:for-each select="parameters[position() &gt;= 3 and position() &lt;= 6]">
+                            objectArray[<xsl:value-of select="position()+1"/>] = this.globals.instructions.readDecimal(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="."/></xsl:call-template>");
+                            </xsl:for-each>
+                            </xsl:when>
                             <xsl:when test="ancestor::layouts and count($callee/parameters)=3 and $callee/parameters[1]/type='objectList' and $callee/parameters[2]/type='behavior' and $callee/parameters[3]/type='objectList' and string-length(parameters[1])=0 and ancestor::layouts[1]/objects/name=parameters[4]">
                             objectArray[1] = <xsl:choose><xsl:when test="string-length($objectOverride) &gt; 0"><xsl:value-of select="$objectOverride"/></xsl:when><xsl:otherwise>gameLayer</xsl:otherwise></xsl:choose>;
                             objectArray[2] = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[3]"/></xsl:call-template>";

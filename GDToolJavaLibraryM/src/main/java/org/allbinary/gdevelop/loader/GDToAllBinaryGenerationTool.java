@@ -32,8 +32,10 @@ import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Locale;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.XML;
@@ -190,6 +192,65 @@ public class GDToAllBinaryGenerationTool
         }
     }
 
+    // The editor association is only the default owner. A full link in another layout
+    // needs its own event tree so object references resolve against the caller's lists.
+    static void prepareExternalEventUsage(final JSONObject project) {
+        final JSONArray external=project.optJSONArray("externalEvents");
+        final JSONArray layouts=project.optJSONArray("layouts");
+        if (layouts==null) { return; }
+        final HashMap<String,JSONObject> sheets=new HashMap<>();
+        // LinkEvent resolves an external sheet before a layout with the same name.
+        for (int i=0;i<layouts.length();i++) {
+            final JSONObject layout=layouts.getJSONObject(i);
+            if (layout.has("events")) { sheets.put(layout.getString("name"),layout); }
+        }
+        final int sheetCount=external==null ? 0 : external.length();
+        for (int i=0;i<sheetCount;i++) {
+            final JSONObject sheet=external.getJSONObject(i);
+            if (sheet.has("events")) { sheets.put(sheet.getString("name"),sheet); }
+        }
+        for (int i=0;i<layouts.length();i++) {
+            final JSONObject layout=layouts.getJSONObject(i);
+            GDToAllBinaryGenerationTool.bindEventLinks(layout.optJSONArray("events"),layout.getString("name"),sheets,new HashSet<>());
+        }
+        for (int i=0;i<sheetCount;i++) {
+            final JSONObject sheet=external.getJSONObject(i);
+            final HashSet<String> active=new HashSet<>();
+            active.add(sheet.getString("name"));
+            GDToAllBinaryGenerationTool.bindEventLinks(sheet.optJSONArray("events"),sheet.optString("associatedLayout"),sheets,active);
+        }
+    }
+
+    private static void bindEventLinks(final JSONArray events, final String layout,
+            final HashMap<String,JSONObject> sheets, final HashSet<String> active) {
+        if (events==null) { return; }
+        for (int i=0;i<events.length();i++) {
+            final JSONObject event=events.getJSONObject(i);
+            final String target=event.optString("target");
+            if ("BuiltinCommonInstructions::Link".equals(event.optString("type")) && sheets.containsKey(target)
+                    && event.has("include") && "0".equals(event.getJSONObject("include").optString("includeConfig"))
+                    && !layout.equals(sheets.get(target).optString("associatedLayout"))) {
+                if (!active.add(target)) { throw new IllegalArgumentException("Circular external event link "+target); }
+                final JSONArray content=new JSONArray(sheets.get(target).getJSONArray("events").toString());
+                GDToAllBinaryGenerationTool.bindEventLinks(content,layout,sheets,active);
+                active.remove(target);
+                event.put("type","BuiltinCommonInstructions::Group");
+                event.put("name",target);
+                event.put("source","");
+                event.put("creationTime",0);
+                event.put("colorR",0);
+                event.put("colorG",0);
+                event.put("colorB",0);
+                event.put("parameters",new JSONArray());
+                event.put("events",content);
+                event.remove("include");
+                event.remove("target");
+            } else {
+                GDToAllBinaryGenerationTool.bindEventLinks(event.optJSONArray("events"),layout,sheets,active);
+            }
+        }
+    }
+
     private void prepareExternalEventSymbols(final JSONObject project) throws Exception {
         final JSONArray sheets = project.optJSONArray("externalEvents");
         if (sheets == null || sheets.length() == 0) { return; }
@@ -323,6 +384,50 @@ public class GDToAllBinaryGenerationTool
         }
     }
 
+    private static HashSet<String> collectObjectNames(final JSONArray objects) {
+        final HashSet<String> names = new HashSet<>();
+        if (objects != null) {
+            for (int index = 0; index < objects.length(); index++) {
+                names.add(objects.getJSONObject(index).getString("name"));
+            }
+        }
+        return names;
+    }
+
+    // A global group containing only objects from one layout must use that layout's layer lists.
+    static void placeSceneGroups(final JSONObject project) {
+        final JSONArray layouts = project.optJSONArray("layouts");
+        final JSONArray groups = project.optJSONArray("objectsGroups");
+        if (layouts == null || groups == null || groups.length() == 0) { return; }
+        final HashSet<String> globals = GDToAllBinaryGenerationTool.collectObjectNames(project.optJSONArray("objects"));
+        final JSONArray retained = new JSONArray();
+        for (int index = 0; index < groups.length(); index++) {
+            final JSONObject group = groups.getJSONObject(index);
+            final HashSet<String> members = GDToAllBinaryGenerationTool.collectObjectNames(group.optJSONArray("objects"));
+            int match = -1;
+            if (!members.isEmpty() && Collections.disjoint(globals, members)) {
+                for (int scene = 0; scene < layouts.length(); scene++) {
+                    final JSONObject layout = layouts.getJSONObject(scene);
+                    if (GDToAllBinaryGenerationTool.collectObjectNames(layout.optJSONArray("objects")).containsAll(members)) {
+                        if (match >= 0) { match = -1; break; }
+                        match = scene;
+                    }
+                }
+            }
+            if (match >= 0) {
+                final JSONObject owner = layouts.getJSONObject(match);
+                if (!owner.has("objectsGroups")) { owner.put("objectsGroups", new JSONArray()); }
+                final JSONArray local = owner.getJSONArray("objectsGroups");
+                if (!GDToAllBinaryGenerationTool.collectObjectNames(local).contains(group.getString("name"))) {
+                    local.put(group);
+                    continue;
+                }
+            }
+            retained.put(group);
+        }
+        project.put("objectsGroups", retained);
+    }
+
     private static void expandLayoutGroups(final JSONObject project) throws Exception {
         final JSONArray layouts = project.optJSONArray("layouts");
         if (layouts == null) { return; }
@@ -406,6 +511,25 @@ public class GDToAllBinaryGenerationTool
         project.put(key, retained);
     }
 
+    // Case-sensitive names stay intact. Only colliding generated Java constants need a suffix.
+    private static void markCaseCollisions(final JSONObject project) throws Exception {
+        final JSONArray layouts = project.getJSONArray("layouts");
+        for (int i = 0; i < layouts.length(); i++) {
+            final JSONObject layout = layouts.getJSONObject(i);
+            final JSONArray objects = layout.optJSONArray("objects");
+            if (objects == null) { continue; }
+            final HashSet<String> symbols = new HashSet<>();
+            final JSONArray collisions = new JSONArray();
+            for (int j = 0; j < objects.length(); j++) {
+                final String name = objects.getJSONObject(j).getString("name");
+                if (!symbols.add(name.toUpperCase(Locale.ROOT))) {
+                    collisions.put(name);
+                }
+            }
+            if (collisions.length() > 0) { layout.put("gdCaseObject",collisions); }
+        }
+    }
+
     public void process(final JSONObject gameAsConfigurationJSONObject) throws Exception
     {
     
@@ -419,17 +543,20 @@ public class GDToAllBinaryGenerationTool
         // Disabled branches may contain unfinished expressions. Exclude them before assigning node IDs.
         GDToAllBinaryGenerationTool.filterEventTrees(gameAsConfigurationJSONObject.optJSONArray("layouts"));
         GDToAllBinaryGenerationTool.filterEventTrees(gameAsConfigurationJSONObject.optJSONArray("externalEvents"));
+        if (this.gdPaths.language.isJava()) { GDToAllBinaryGenerationTool.prepareExternalEventUsage(gameAsConfigurationJSONObject); }
         this.prepareExternalEventSymbols(gameAsConfigurationJSONObject);
         if (Boolean.getBoolean("gd.web.sceneResources")) {
             GDToAllBinaryGenerationTool.resolveResources(gameAsConfigurationJSONObject);
         }
         new GDSliderVariants().prepare(gameAsConfigurationJSONObject);
+        if (this.gdPaths.language.isJava()) { GDToAllBinaryGenerationTool.placeSceneGroups(gameAsConfigurationJSONObject); }
         GDToAllBinaryGenerationTool.expandLayoutGroups(gameAsConfigurationJSONObject);
         gdProject.load(gameAsConfigurationJSONObject);
         GDResourceSelection.getInstance().indexFirstFrames(gameAsConfigurationJSONObject);
         this.xmlConversionHack(gameAsConfigurationJSONObject);
         if (this.gdPaths.language.isJava()) {
             GDExternalLayoutUsage.prepare(gameAsConfigurationJSONObject);
+            GDToAllBinaryGenerationTool.markCaseCollisions(gameAsConfigurationJSONObject);
             GDDialogueAssets.prepare(gameAsConfigurationJSONObject,Paths.get(this.gdPaths.ROOT_PATH,"Resources","2d","res","raw"));
             GDSpineProject.prepare(gameAsConfigurationJSONObject,Paths.get(this.gdPaths.ROOT_PATH,"Resources","2d","res","raw"));
         }

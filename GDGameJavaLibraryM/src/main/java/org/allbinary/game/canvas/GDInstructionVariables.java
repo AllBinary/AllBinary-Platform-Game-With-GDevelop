@@ -54,6 +54,15 @@ final class GDInstructionVariables {
             final int index = Integer.parseInt(path);
             if (index >= 0 && index < Array.getLength(owner)) { return Array.get(owner,index); }
         }
+        if ((owner instanceof ArrayList || owner instanceof BasicArrayList) && !path.isEmpty() && Character.isDigit(path.charAt(0))) {
+            final int index = Integer.parseInt(path);
+            if (owner instanceof ArrayList) {
+                final ArrayList<?> list = (ArrayList<?>) owner;
+                return index < list.size() ? list.get(index) : this.removed;
+            }
+            final BasicArrayList list = (BasicArrayList) owner;
+            return index < list.size() ? list.get(index) : this.removed;
+        }
         if (owner instanceof Map) {
             return ((Map<?, ?>) owner).get(path);
         }
@@ -202,6 +211,27 @@ final class GDInstructionVariables {
 
     void removeChild(final Object owner, final String path, final String child) throws Exception {
         if (this.has(owner, path)) { this.set(this.get(owner, path), child, this.removed); }
+    }
+
+    String[] childKeys(final Object owner, final String path) throws Exception {
+        if (!this.has(owner,path)) { return new String[0]; }
+        final Object value = this.get(owner,path);
+        if (value instanceof Map) {
+            final ArrayList<String> names = new ArrayList<>();
+            for (final Object key : ((Map<?,?>)value).keySet()) { names.add(String.valueOf(key)); }
+            return names.toArray(new String[0]);
+        }
+        if (value.getClass().isArray() || value instanceof ArrayList || value instanceof BasicArrayList) {
+            final String[] indices = new String[this.count(owner,path)];
+            for (int index = 0; index < indices.length; index++) { indices[index] = Integer.toString(index); }
+            return indices;
+        }
+        if (value instanceof String || value instanceof Boolean || value instanceof Number) { return new String[0]; }
+        final ArrayList<String> names = new ArrayList<>();
+        for (final Field field : value.getClass().getFields()) {
+            if (!Modifier.isStatic(field.getModifiers())) { names.add(field.getName()); }
+        }
+        return this.structureKeys(value,names.toArray(new String[0]));
     }
 
     String[] structureKeys(final Object structure, final String[] declared) throws Exception {

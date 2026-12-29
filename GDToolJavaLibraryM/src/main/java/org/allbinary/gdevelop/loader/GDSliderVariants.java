@@ -63,7 +63,74 @@ final class GDSliderVariants {
         }
     }
 
+    /** A continuous bar has no indexed sprite. Use the native read-only meter for unbaked variants. */
+    private void resolveBars(final JSONObject scope, final JSONObject definition) throws Exception {
+        final JSONArray objects = scope.optJSONArray("objects");
+        if (objects == null) { return; }
+        for (int i = 0; i < objects.length(); i++) {
+            final JSONObject bar = objects.getJSONObject(i);
+            if (!"PanelSpriteContinuousBar::PanelSpriteContinuousBar".equals(bar.optString("type"))
+                    || bar.has("barMaximum") || bar.has("animations")) { continue; }
+            final JSONObject settings = bar.optJSONObject("content");
+            if (settings == null || !settings.has("MaxValue")) { continue; }
+            final JSONObject variant = GDSliderVariants.named(definition.optJSONArray("variants"), bar.optString("variant"));
+            final double maximum = settings.getDouble("MaxValue");
+            final double initial = settings.optDouble("InitialValue",0);
+            if (!Double.isFinite(maximum) || !Double.isFinite(initial)) { throw new IllegalArgumentException("Invalid continuous bar range"); }
+            bar.put("type","PrimitiveDrawing::Drawer");
+            bar.put("gdContinuousBar",true);
+            bar.put("gdBarWidth",Math.max(1,variant.optInt("areaMaxX",256) - variant.optInt("areaMinX",0)));
+            bar.put("gdBarHeight",Math.max(1,variant.optInt("areaMaxY",24) - variant.optInt("areaMinY",0)));
+            bar.put("gdBarMaximum",Math.max(0,maximum));
+            bar.put("gdBarInitial",initial);
+            bar.put("fillColor",new JSONObject().put("r",24).put("g",119).put("b",211));
+            bar.put("outlineColor",new JSONObject().put("r",0).put("g",0).put("b",0));
+            bar.put("outlineSize",0);
+            bar.put("outlineOpacity",0);
+            bar.put("fillOpacity",255);
+            bar.put("absoluteCoordinates",false);
+            bar.put("clearBetweenFrames",true);
+            bar.put("antialiasing","none");
+        }
+    }
+
+    private void resolveSwitches(final JSONObject scope, final JSONObject definition) throws Exception {
+        final JSONArray objects = scope.optJSONArray("objects");
+        if (objects == null) { return; }
+        for (int i = 0; i < objects.length(); i++) {
+            final JSONObject button = objects.getJSONObject(i);
+            if (!"SpriteToggleSwitch::SpriteToggleSwitch".equals(button.optString("type"))) { continue; }
+            final JSONObject variant = GDSliderVariants.named(definition.optJSONArray("variants"),button.optString("variant"));
+            final JSONObject state = GDSliderVariants.named(variant.has("objects") ?
+                    variant.getJSONArray("objects") : definition.optJSONArray("objects"),"State");
+            final JSONArray images = state.optJSONArray("animations");
+            final JSONObject off = GDSliderVariants.named(images,"Unchecked");
+            final JSONObject on = GDSliderVariants.named(images,"Checked");
+            if (!off.has("directions") || !on.has("directions")) { continue; }
+            final JSONObject content = button.optJSONObject("content");
+            button.put("type","Sprite");
+            button.put("gdToggle",content != null && content.optBoolean("IsChecked",false));
+            // Sprite resource loaders must use the animation list, not the old one-image content path.
+            button.remove("content");
+            button.put("animations",new JSONArray().put(off).put(on));
+        }
+    }
+
     void prepare(final JSONObject game) throws Exception {
+        final JSONObject switches = GDSliderVariants.named(game.optJSONArray("eventsFunctionsExtensions"),"SpriteToggleSwitch");
+        if (switches.has("eventsBasedObjects")) {
+            final JSONObject definition = GDSliderVariants.named(switches.getJSONArray("eventsBasedObjects"),"SpriteToggleSwitch");
+            this.resolveSwitches(game,definition);
+            final JSONArray scenes = game.getJSONArray("layouts");
+            for (int i = 0; i < scenes.length(); i++) { this.resolveSwitches(scenes.getJSONObject(i),definition); }
+        }
+        final JSONObject bars = GDSliderVariants.named(game.optJSONArray("eventsFunctionsExtensions"), "PanelSpriteContinuousBar");
+        if (bars.has("eventsBasedObjects")) {
+            final JSONObject definition = GDSliderVariants.named(bars.getJSONArray("eventsBasedObjects"),"PanelSpriteContinuousBar");
+            this.resolveBars(game,definition);
+            final JSONArray scenes = game.getJSONArray("layouts");
+            for (int i = 0; i < scenes.length(); i++) { this.resolveBars(scenes.getJSONObject(i),definition); }
+        }
         final JSONObject units = GDSliderVariants.named(game.optJSONArray("eventsFunctionsExtensions"),"TiledUnitsBar");
         if (units.has("eventsBasedObjects")) {
             final JSONObject definition = GDSliderVariants.named(units.getJSONArray("eventsBasedObjects"),"TiledUnitsBar");

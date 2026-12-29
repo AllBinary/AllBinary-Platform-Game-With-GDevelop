@@ -72,9 +72,11 @@ public class GDSceneDisplayState<Actor extends GDSceneBody> extends GDSceneEvent
         final String name;
         double x;
         double y;
-        final double size;
+        double size;
         final double width;
-        final String rgb;
+        String rgb;
+        void setColor(final String color) { this.rgb=color; }
+        void setFontSize(final double size) { this.size=size; }
         String text;
         boolean centered;
         String layer = "";
@@ -338,7 +340,35 @@ public class GDSceneDisplayState<Actor extends GDSceneBody> extends GDSceneEvent
 
     protected void activatePanel(final String name,final boolean active) {
         for (final Button button : this.buttons) {
-            if (button.name.equals(name)) { button.interactive=active; }
+            if (this.belongs(button.name,name)) { button.interactive=active; }
+        }
+    }
+
+    protected boolean activePanel(final String name) {
+        for (final Button button : this.buttons) {
+            if (button.interactive && this.belongs(button.name,name)) { return true; }
+        }
+        return false;
+    }
+
+    protected void controlFrame(final String name,final String animation) {
+        this.strings.put("$frame."+name,animation);
+        for (final Button button : this.buttons) {
+            if (button.name.equals(name)) { button.visible=button.animation.equals(animation) && this.variable("$hidden."+name)==0; }
+        }
+    }
+
+    protected void moveControl(final String prefix,final Iterable<? extends Caption> labels,final String key,
+            final double coordinate,final boolean horizontal) {
+        final double delta=coordinate-this.variable(key);
+        this.numbers.put(key,coordinate);
+        for (final Button element : this.buttons) {
+            if (!element.name.startsWith(prefix)) { continue; }
+            if (horizontal) { element.x+=delta; } else { element.y+=delta; }
+        }
+        for (final Caption element : labels) {
+            if (!element.name.startsWith(prefix)) { continue; }
+            if (horizontal) { element.x+=delta; } else { element.y+=delta; }
         }
     }
 

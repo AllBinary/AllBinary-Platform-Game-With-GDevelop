@@ -471,6 +471,11 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
         this.tweens.centerText(name,x);
     }
     protected void centerOverlay(final String name) {
+        if (this.count(name)>0) {
+            this.cameraX=this.first(name).centerX();
+            this.cameraY=this.first(name).centerY();
+            return;
+        }
         for (final Button button : this.buttons) {
             if (button.name.equals(name)) {
                 button.centered=true;
@@ -628,6 +633,17 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
         this.buttons.add(button);
     }
     private final HashMap<Button,Piece> slotBindings=new HashMap<>();
+
+    protected void addFrame(final String name,final String image,final double x,final double y,final double width,final double height,
+            final String layer,final int order,final int[] margins) throws Exception {
+        final String resource=name+"/panel";
+        this.images.put(resource,GDScenePanel.render(image,(int)width,(int)height,margins,"",1,"0;0;0",0));
+        final Button frame=new Button(name,"",resource,x,y,width,height,0,0);
+        frame.layer=layer;
+        frame.order=order;
+        frame.interactive=false;
+        this.buttons.add(frame);
+    }
     private int clickedSlot=-1;
     protected final HashSet<String> floatingLabels=new HashSet<>();
     protected final ArrayList<double[]> floats=new ArrayList<>();
@@ -743,7 +759,8 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
             }
             final GDSceneLabel label=this.labels.get(this.floatNames.get(i));
             gl.glColor4f(1,1,1,(float)(1-age));
-            this.overlay(gl,label.name,values[0]+label.bitmap.getWidth()/2.0+this.shakeOffset(label.name,1),values[1]-age*50+label.bitmap.getHeight()/2.0+this.shakeOffset(label.name,2));
+            final double offset=this.floatingOffset(label.name,this.elapsed-values[2]);
+            this.overlay(gl,label.name,values[0]+label.bitmap.getWidth()/2.0+this.shakeOffset(label.name,1),values[1]+offset+label.bitmap.getHeight()/2.0+this.shakeOffset(label.name,2));
         }
         gl.glColor4f(1,1,1,1);
     }
@@ -868,6 +885,7 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
         this.platformMotion.advance(seconds);
         this.ballistics.update(seconds,this.grounds.keySet());
         this.spheres.characterMotion=!this.controllers.isEmpty();
+        this.spheres.advanceKinematic(seconds);
         this.rigidBodies.update(this.pieces,this.spheres,seconds,this.hasProjectileBodies);
         this.fired.clear();
         for (int i=this.pieces.size()-1;i>=0;i--) {
@@ -1114,7 +1132,7 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
         final double d=repeatSide?z/(p.tileScale*side.getHeight()):1;
         final double across=repeatSide?w/(p.tileScale*side.getWidth()):1;
         final double along=repeatSide?h/(p.tileScale*side.getWidth()):1;
-        gl.glBindTexture(GL.GL_TEXTURE_2D,this.textures.get(p.asset));
+        gl.glBindTexture(GL.GL_TEXTURE_2D,this.textures.get(p.frontTexture.isEmpty()?p.asset:p.frontTexture));
         gl.glColor3fv(p.tint,0);
         gl.glPushMatrix();
         gl.glTranslated(p.x+w/2,-p.y-h/2,p.z+z/2);
@@ -1127,6 +1145,7 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
             gl.glNormal3d(0,0,1);
             this.vertex(gl,0,0,0,0,z); this.vertex(gl,u,0,w,0,z); this.vertex(gl,u,v,w,-h,z); this.vertex(gl,0,v,0,-h,z);
         }
+        if (!p.frontTexture.isEmpty()) { this.faceTexture(gl,p.asset); }
         gl.glNormal3d(0,0,-1);
         this.vertex(gl,0,0,0,0,0); this.vertex(gl,u,0,w,0,0); this.vertex(gl,u,v,w,-h,0); this.vertex(gl,0,v,0,-h,0);
         if (!p.topTexture.isEmpty()) {
@@ -1426,6 +1445,7 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
         if (!this.meshes.containsKey(piece.asset)) { this.meshes.put(piece.asset,new GDGlbMesh(piece.asset)); }
         final GDGlbMesh mesh=this.meshes.get(piece.asset);
         piece.fitUpright(mesh.left,mesh.front,mesh.low,mesh.width,mesh.height,mesh.depth);
+        if (piece.alignTop) { return; }
         final boolean side=Math.abs(Math.IEEEremainder(piece.modelRotationX,180))==90;
         final boolean swap=Math.abs(Math.IEEEremainder(piece.modelRotationZ,180))==90;
         final double height=side ? mesh.depth : mesh.height;
@@ -1771,6 +1791,7 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
                 }
             }
             final HashSet<String> assets=new HashSet<>(this.sky);
+            assets.addAll(this.faceAssets);
             this.overlays.collect(assets,this.images);
             this.widgets.collect(assets,this.images);
             this.tweens.collect(assets,this.images);

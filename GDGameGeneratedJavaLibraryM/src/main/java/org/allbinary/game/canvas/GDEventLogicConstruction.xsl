@@ -597,6 +597,7 @@ Created By: Travis Berthelot
     </xsl:template>
 
     <xsl:template name="declarationOfGDGameLayerSiblings" >
+        <xsl:param name="operands" select="''"/>
         <xsl:param name="layoutIndex" />
         <xsl:param name="params" />
         <xsl:param name="offset" />
@@ -611,7 +612,8 @@ Created By: Travis Berthelot
                                 <xsl:variable name="name_layer_dot" ><xsl:value-of select="name" />GDGameLayer.</xsl:variable>
                                 <xsl:variable name="name_sep" >//<xsl:value-of select="name" />,</xsl:variable>
 
-                                <xsl:if test="contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep)" >
+                                <!-- Only read a previously created object if the current instruction uses it. -->
+                                <xsl:if test="(not(string-length($operands)) or contains($operands,$name_sep) or contains($operands,$name_dot) or contains($operands,$name_layer_dot)) and (contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_dot)) or contains(translate(concat(' ', $params), '+-*/=,()!&lt;&gt;:;[]{}%&amp;|', '                    '), concat(' ', $name_layer_dot)) or contains($params, $name_sep))" >
                                     <xsl:variable name="name" select="name" />
                                     <xsl:variable name="id" ><xsl:for-each select="../objects" ><xsl:if test="name = $name" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:if></xsl:for-each></xsl:variable>
 <!--
@@ -948,6 +950,7 @@ Created By: Travis Berthelot
 
                             //Sibling
                             <xsl:call-template name="declarationOfGDGameLayerSiblings" >
+                                <xsl:with-param name="operands" select="$params"/>
                                 <xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param>
                                 <xsl:with-param name="params" ><xsl:value-of select="$siblingCreateOrCreateByNameObjectOrObjectGroup" /></xsl:with-param>
                                 <xsl:with-param name="offset" ><xsl:if test="$offset > 0" ><xsl:value-of select="$offset" /></xsl:if><xsl:if test="string-length($offset) = 0" >0</xsl:if></xsl:with-param>
@@ -999,7 +1002,11 @@ Created By: Travis Berthelot
                             
                             //Collision - //collisionProcessGDParamOne=<xsl:value-of select="$collisionProcessGDParamOne" />
                             <xsl:variable name="collisionProcessGDParamOne_sep" >//<xsl:value-of select="$collisionProcessGDParamOne" />,</xsl:variable>
-                            <xsl:if test="not(contains($paramsMappedFromSiblings, $collisionProcessGDParamOne_sep))" >
+                            <!-- A variable check can run before the sibling collision selects either layer. -->
+                            <xsl:if test="not(contains($paramsMappedFromSiblings, $collisionProcessGDParamOne_sep))
+                                and (not(type/value = 'VarObjet' or type/value = 'NumberObjectVariable')
+                                    or contains($params, $collisionProcessGDParamOne_sep)
+                                    or contains($params, concat($collisionProcessGDParamOne, '.')))" >
                             <xsl:call-template name="declarationOfGDGameLayer" >
                                 <xsl:with-param name="name" >
                                     <xsl:value-of select="$collisionProcessGDParamOne" />
@@ -1019,7 +1026,11 @@ Created By: Travis Berthelot
                             <xsl:variable name="offset2" ><xsl:if test="contains($offsetRequestForOtherParam, 'found') or $collisionProcessGDParamOne = $collisionProcessGDParamTwo" ><xsl:value-of select="count(//objectsGroups) + count(//objects)" /></xsl:if></xsl:variable>
                             //Collision - //collisionProcessGDParamTwo=<xsl:value-of select="$collisionProcessGDParamTwo" /> <xsl:if test="$offset2 > 0" > offset2=<xsl:value-of select="$offset2" /></xsl:if>
                             <xsl:variable name="collisionProcessGDParamTwo_sep" >//<xsl:value-of select="$collisionProcessGDParamTwo" />,</xsl:variable>
-                            <xsl:if test="not(contains($paramsMappedFromSiblings, $collisionProcessGDParamTwo_sep))" >
+                            <!-- A variable check can run before the sibling collision selects either layer. -->
+                            <xsl:if test="not(contains($paramsMappedFromSiblings, $collisionProcessGDParamTwo_sep))
+                                and (not(type/value = 'VarObjet' or type/value = 'NumberObjectVariable')
+                                    or contains($params, $collisionProcessGDParamTwo_sep)
+                                    or contains($params, concat($collisionProcessGDParamTwo, '.')))" >
                             <xsl:call-template name="declarationOfGDGameLayer" >
                                 <xsl:with-param name="name" >
                                     <xsl:value-of select="$collisionProcessGDParamTwo" />

@@ -13,6 +13,7 @@ public final class GDTopDownMotion {
         double remainderX;
         double remainderY;
         double remainderAngle;
+        double movementAngle;
         double speedSetting = -1;
         double decelerationSetting = -1;
         int defaultControls = -1;
@@ -53,6 +54,8 @@ public final class GDTopDownMotion {
         final Motion motion = this.motion(layer);
         return horizontal ? motion.vx : motion.vy;
     }
+
+    double angle(final GDGameLayer layer) { return this.motion(layer).movementAngle; }
 
     private static int stoppingCell(final int position, final double speed, final double deceleration,
             final int cellSize, final int offset) {
@@ -273,6 +276,7 @@ public final class GDTopDownMotion {
             if (!diagonals) { body.vx = 0; }
         }
         if (!this.moving(layer)) { body.barriers.clear(); return; }
+        body.movementAngle = Math.toDegrees(Math.atan2(body.vy, body.vx));
         if (body.pixelIsometric) {
             final double projected = Math.sqrt(0.5)*dt;
             body.remainderX += (body.vx-body.vy)*projected;

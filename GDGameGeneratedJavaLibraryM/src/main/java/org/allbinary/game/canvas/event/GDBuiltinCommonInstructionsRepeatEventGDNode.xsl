@@ -518,9 +518,9 @@ Created By: Travis Berthelot
 
     <xsl:template name="repeatCount">
         <xsl:variable name="expression" select="normalize-space(repeatExpression)"/>
-        <xsl:if test="starts-with($expression, 'StartedTouchCount(') or starts-with($expression, 'GlobalVariable(')">this.gdUtil.</xsl:if>
         <xsl:choose>
             <xsl:when test="$expression='StartedTouchOrMouseCount()'">this.globals.instructions.startedTouches()</xsl:when>
+            <xsl:when test="starts-with($expression, 'StartedTouchCount(') or starts-with($expression, 'GlobalVariable(')">this.gdUtil.<xsl:value-of select="$expression"/></xsl:when>
             <xsl:when test="starts-with($expression, 'VariableChildCount(')">
                 this.globals.instructions.repeatCount(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$expression"/></xsl:call-template>")
             </xsl:when>
@@ -531,6 +531,11 @@ Created By: Travis Berthelot
             </xsl:when>
             <xsl:when test="contains($expression,'Random(') or contains($expression,'.Variable(') or starts-with($expression, 'Variable(') or starts-with($expression, 'SceneWindowWidth(') or starts-with($expression, 'SceneWindowHeight(') or starts-with($expression, 'CameraWidth(') or starts-with($expression, 'CameraHeight(') or starts-with($expression, 'Inventory::Count(') or starts-with($expression, 'SceneInstancesCount(') or ancestor::layouts/objectsGroups/name=substring-before($expression,'.')">
                 this.globals.instructions.repeatCount(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$expression"/></xsl:call-template>")
+            </xsl:when>
+            <xsl:when test="contains($expression,'::') or starts-with($expression,'Count(')
+                    or (ancestor::events/variables | ancestor::layouts[1]/variables | /game/variables | /game/layouts[name=current()/ancestor::externalEvents[1]/associatedLayout]/variables)
+                        [contains(concat(' ',normalize-space(translate($expression,'()+-*/,','       ')),' '),concat(' ',name,' '))]">
+                this.globals.instructions.repeatCount(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$expression"/></xsl:call-template>")
             </xsl:when>
             <xsl:otherwise><xsl:value-of select="repeatExpression"/></xsl:otherwise>
         </xsl:choose>

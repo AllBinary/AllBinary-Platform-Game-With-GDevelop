@@ -1260,7 +1260,34 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
 
     void activatePanel(final String name,final boolean active) {
         for (final GlesButton button:this.buttons) {
-            if (button.matches(name)) { button.interactive=active; }
+            if (button.matches(name) || this.belongs(button.name,name)) { button.interactive=active; }
+        }
+    }
+
+    boolean activePanel(final String name) {
+        for (final GlesButton button : this.buttons) {
+            if (button.interactive && this.belongs(button.name,name)) { return true; }
+        }
+        return false;
+    }
+
+    void controlFrame(final String name,final String animation) {
+        this.strings.put("$frame."+name,animation);
+        for (final GlesButton button : this.buttons) {
+            if (button.name.equals(name)) { button.visible=button.animation.equals(animation) && this.variable("$hidden."+name)==0; }
+        }
+    }
+
+    void moveControl(final String prefix,final Iterable<GDGlesLabel> captions,final String key,final double coordinate,final boolean horizontal) {
+        final double delta=coordinate-this.variable(key);
+        this.numbers.put(key,coordinate);
+        for (final GlesButton item : this.buttons) {
+            if (!item.name.startsWith(prefix)) { continue; }
+            if (horizontal) { item.x+=delta; } else { item.y+=delta; }
+        }
+        for (final GDGlesLabel item : captions) {
+            if (!item.name.startsWith(prefix)) { continue; }
+            if (horizontal) { item.x+=delta; } else { item.y+=delta; }
         }
     }
 
@@ -1534,6 +1561,9 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     }
 
     void prepareTemplates(final GL10 gl) throws Exception {
+        for (final String image : this.faceAssets) {
+            this.prepare(gl,new GlesActor("",image,new String[0],false,false,false,0,0,0,1,1,1,0,0));
+        }
         for (final GlesActor template:this.templates.values()) {
             // A placed body can request continuous collision detection without being a shot.
             this.hasProjectileBodies|=template.bullet && (!this.spheres.customSolver || !this.pieces.contains(template));
@@ -1641,7 +1671,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
             if (age>=caption.duration) { this.captions.remove(i); continue; }
             final GDGlesLabel label=this.labels.get(caption.name);
             label.x=caption.x+this.shakeOffset(label.name,1);
-            label.y=caption.y-age*50+this.shakeOffset(label.name,2);
+            label.y=caption.y+this.floatingOffset(label.name,age)+this.shakeOffset(label.name,2);
             label.opacity=(float)(1-age/caption.duration);
             label.draw(gl,this);
         }
@@ -2107,7 +2137,7 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
                 if (!actor.eye && actor.hasFace && actor.visible && !actor.asset.isEmpty()) {
                     final double base=actor.angle;
                     if (actor.shakeUntil>this.elapsed) { actor.angle+=4*Math.sin(380*this.elapsed); }
-                    final GDGlesMesh mesh=this.meshes.get(actor.textureKey);
+                    final GDGlesMesh mesh=this.meshes.get(actor.frontTexture.isEmpty()?actor.textureKey:actor.frontTexture);
                     if (actor.turrets.isEmpty()) { mesh.draw(gl,actor); }
                     else {
                         final GDSceneTurret joint=actor.turrets.get(0);

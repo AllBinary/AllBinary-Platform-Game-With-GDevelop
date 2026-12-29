@@ -21,6 +21,17 @@ import org.allbinary.game.input.InputFactory;
  * @author User
  */
 public class GDSceneGlobals {
+    /** Public field names match the named children in a GDevelop coordinate array. */
+    public static final class VariablePoint {
+        public double X;
+        public double Y;
+
+        public VariablePoint(final double x, final double y) {
+            this.X = x;
+            this.Y = y;
+        }
+    }
+
     private static final ThreadLocal<GDSceneGlobals> ACTIVE = new ThreadLocal<>();
 
     public static boolean hasCurrent() {

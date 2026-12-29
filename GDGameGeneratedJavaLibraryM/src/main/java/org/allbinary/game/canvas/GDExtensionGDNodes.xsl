@@ -60,6 +60,8 @@ Created By: Travis Berthelot
         
                 import org.allbinary.AndroidUtil;
                 import org.allbinary.J2MEUtil;
+                import org.allbinary.math.LayerDistanceUtil;
+                import org.allbinary.math.RectangleCollisionUtil;
                 import org.allbinary.game.layout.GDConfig;
                 import org.allbinary.game.layout.GDUtil;
                 import org.allbinary.animation.AnimationBehavior;

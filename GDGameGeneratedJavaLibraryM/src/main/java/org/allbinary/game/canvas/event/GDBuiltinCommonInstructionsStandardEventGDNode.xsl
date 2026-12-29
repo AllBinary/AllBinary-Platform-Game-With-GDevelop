@@ -122,6 +122,18 @@ Created By: Travis Berthelot
                             or type/value='PlatformBehavior::SimulateJumpKey' or type/value='PlatformBehavior::SimulateUpKey'
                             or type/value='PlatformBehavior::SimulateDownKey')])"/>
                     <xsl:choose>
+                        <!-- A stop action guarded by several negated controls must only run when all are up. -->
+                        <xsl:when test="actions[type/value='ClearForces'] and not(events)
+                                and conditions[type/value='KeyPressed'] and conditions[type/value='MouseButtonPressed']
+                                and not(conditions[not(type/inverted='true') or (type/value!='KeyPressed' and type/value!='MouseButtonPressed')])">
+                            if (<xsl:for-each select="conditions">
+                                <xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>
+                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()</xsl:for-each>) {
+                                <xsl:for-each select="actions">
+                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process();
+                                </xsl:for-each>
+                            }
+                        </xsl:when>
                         <xsl:when test="conditions[type/value='SourisBouton' or type/value='MouseButtonPressed' or type/value='SourisSurObjet' or type/value='IsCursorOnObject' or type/value='MouseButtonReleased'] and (.//actions[starts-with(type/value,'Physics2::')] or (ancestor::layouts/objects/behaviors/type='Physics2::Physics2Behavior' and conditions[type/value='MouseButtonReleased'])) and not(conditions[type/value='BuiltinCommonInstructions::Once'])">
                     if (<xsl:for-each select="conditions">
                         <xsl:if test="position() &gt; 1"><xsl:text disable-output-escaping="yes"> &amp;&amp; </xsl:text></xsl:if>

@@ -65,10 +65,23 @@ final class GDSceneSphereMotion<Piece extends GDSceneBody> {
     void useTriangles(final Function<Piece,ArrayList<double[]>> triangles) { this.meshTriangles = triangles; }
     void step(final double seconds, final boolean projectiles, final boolean hasCharacters) {
         this.characterMotion = hasCharacters;
+        this.advanceKinematic(seconds);
         this.solver.update(this.pieces, this, seconds, projectiles);
     }
 
+    // A kinematic body can be positioned directly or driven by a velocity action.
+    // Advance only the latter before the solver calculates contact velocities.
+    void advanceKinematic(final double seconds) {
+        for (final Piece piece : this.pieces) {
+            if (!piece.velocityDriven || !piece.kinematic || !piece.physicsActive) { continue; }
+            piece.x+=piece.vx*seconds;
+            piece.y+=piece.vy*seconds;
+            piece.z-=piece.falling*seconds;
+        }
+    }
+
     void velocity(final Piece piece,final boolean angular,final int axis,final double speed) {
+        if (!angular && piece.kinematic) { piece.velocityDriven=true; }
         if (angular) { piece.spin[axis]=speed; }
         else if (axis==0) { piece.vx=speed; }
         else if (axis==1) { piece.vy=speed; }

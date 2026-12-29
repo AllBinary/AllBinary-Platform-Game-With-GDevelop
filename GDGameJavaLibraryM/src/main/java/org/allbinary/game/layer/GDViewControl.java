@@ -16,6 +16,20 @@ public final class GDViewControl {
     private double value;
     private boolean checkbox;
     private boolean checked;
+    private boolean readOnly;
+    private boolean topAligned;
+
+    public void meter(final int width, final int height, final double maximum, final double value) {
+        if (width < 1 || height < 1 || width > 4096 || height > 4096 || width * height > 4194304) {
+            throw new IllegalArgumentException("Invalid continuous bar dimensions");
+        }
+        this.slider(width,height,1,0x1877d3,0,maximum,0,value);
+        this.readOnly = true;
+        this.topAligned = true;
+    }
+
+    public double maximum() { return this.high; }
+    public boolean isMeter() { return this.topAligned; }
     private boolean border;
     private int left;
     private int top;
@@ -49,16 +63,24 @@ public final class GDViewControl {
     }
 
     public void setChecked(final boolean value) { this.checked = value; }
+    public void setReadOnly(final boolean readOnly) { this.readOnly = readOnly; }
     public boolean checked() { return this.checked; }
     public void setValue(final double next) { this.value = Math.min(this.high,Math.max(this.low,next)); }
+
+    public void setMaximum(final double maximum) {
+        this.high = Math.max(this.low, maximum);
+        this.setValue(this.value);
+    }
     public double value() { return this.value; }
 
     public boolean contains(final int x, final int y) {
+        if (this.readOnly) { return false; }
         if (this.checkbox) { return x>=0 && y>=0 && x<this.size && y<this.size; }
         return !this.border && x>=-this.size/2 && x<=this.width+this.size/2 && Math.abs(y)<=this.size;
     }
 
     public void input(final int x, final boolean press) {
+        if (this.readOnly) { return; }
         if (this.checkbox) {
             if (press) { this.checked = !this.checked; }
             return;
@@ -89,6 +111,26 @@ public final class GDViewControl {
     private int[] pixels = new int[0];
 
     private int lineColor;
+    private int filledWidth = -1;
+
+    private void paintMeter(final Graphics graphics, final int x, final int y) {
+        final int filled = this.high > this.low
+                ? (int) Math.round(this.width * (this.value - this.low) / (this.high - this.low)) : 0;
+        final int length = this.width * this.trackHeight;
+        if (length != this.pixels.length || filled != this.filledWidth || this.lineColor != this.color) {
+            if (this.pixels.length != length) { this.pixels = new int[length]; }
+            this.lineColor = this.color;
+            this.filledWidth = filled;
+            final int paint = 0xff000000 | this.color;
+            for (int column = 0; column < this.width; column++) {
+                this.pixels[column] = column < filled ? paint : 0x609ba9b8;
+            }
+            for (int offset = this.width; offset < length; offset += this.width) {
+                System.arraycopy(this.pixels,0,this.pixels,offset,this.width);
+            }
+        }
+        graphics.drawRGB(this.pixels,0,this.width,x,this.topAligned ? y : y-this.trackHeight/2,this.width,this.trackHeight,true);
+    }
 
     private void edge(final Graphics graphics, final int x, final int y, final int width, final int height) {
         final int left = Math.max(x,graphics.getClipX());
@@ -115,6 +157,10 @@ public final class GDViewControl {
                 this.edge(graphics,x+this.left,y+this.top,this.thickness,height);
                 this.edge(graphics,x+this.right-this.thickness,y+this.top,this.thickness,height);
             }
+            return;
+        }
+        if (this.readOnly && !this.checkbox && (this.topAligned || this.trackHeight >= this.size)) {
+            this.paintMeter(graphics,x,y);
             return;
         }
         final int radius = this.size/2;

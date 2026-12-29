@@ -171,7 +171,7 @@ Created By: Travis Berthelot
         <xsl:param name="extensionName"/>
         <xsl:variable name="numeric"><xsl:call-template name="extensionUsesNumericBody"/></xsl:variable>
         <xsl:choose>
-            <xsl:when test="$numeric = 'yes' or ($extensionName='Checkpoints' and name='CheckpointExist') or ($extensionName='ExtendedMath' and (name='IsEven' or name='IsOdd'))">
+            <xsl:when test="$numeric = 'yes' or ($extensionName='HexagonalGrid' and name='SnapObjectToPointyToppedHexagonalGrid') or ($extensionName='Checkpoints' and name='CheckpointExist') or ($extensionName='ExtendedMath' and (name='IsEven' or name='IsOdd'))">
                 <xsl:text>&#10;</xsl:text><xsl:value-of select="$extensionName"/>__<xsl:value-of select="name"/>GDNode =
                     new GDExtensionExpression(-<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>, this.gameGlobals, this, new String[] {""<xsl:for-each select="parameters">, "<xsl:value-of select="name"/>"</xsl:for-each><xsl:if test="functionType = 'ActionWithOperator'">, "Value"</xsl:if>}) {
                         <xsl:if test="functionType='ActionWithOperator' and string-length(getterName)>0 and parent::eventsFunctionsExtensions">
@@ -189,6 +189,9 @@ Created By: Travis Berthelot
                             <xsl:if test="parent::eventsFunctionsExtensions">
                                 frame.extension = "<xsl:value-of select="$extensionName"/>";
                             </xsl:if>
+                            <xsl:if test="$extensionName='HexagonalGrid' and name='SnapObjectToPointyToppedHexagonalGrid' and events[type='BuiltinCommonInstructions::JsCode']">
+                                frame.snapPointyGrid();
+                            </xsl:if>
                             <xsl:if test="events/inlineCode[contains(.,'noiseManager.getGenerator(name).frequency = eventsFunctionContext.getArgument')]">
                                 frame.setNoiseFrequency();
                             </xsl:if>
@@ -202,7 +205,12 @@ Created By: Travis Berthelot
                             frame.defaultValue("<xsl:value-of select="name"/>", "<xsl:value-of select="type"/>", "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value, '&#13;&#10;', '  ')"/></xsl:call-template>");
                             </xsl:for-each>
                             </xsl:if>
-                            <xsl:call-template name="extensionNumericBody"/>
+                            <xsl:choose>
+                                <xsl:when test="../../name='ShadowClones' and ../name='ShadowCloneEmitter' and name='AnimateClones'">
+                                    frame.animateClones();
+                                </xsl:when>
+                                <xsl:otherwise><xsl:call-template name="extensionNumericBody"/></xsl:otherwise>
+                            </xsl:choose>
                         }
                     };
             </xsl:when>
@@ -279,7 +287,11 @@ Created By: Travis Berthelot
                     <xsl:for-each select="conditions" >
                         
                         <xsl:choose>
-                    <xsl:when test="type/value = 'CompareArgumentAsNumber'">
+                    <!-- An instruction condition resolves namespaced operands by the caller's
+                         named slots. Repacking its expression into an integer loses that binding. -->
+                    <xsl:when test="type/value = 'CompareArgumentAsNumber' or parameters[contains(.,'::this.gdUtil.')] or
+                            type/value='GlobalVolume' or type/value='SpriteToggleSwitch::SpriteToggleSwitch::HasJustBeenChecked' or
+                            type/value='SpriteToggleSwitch::SpriteToggleSwitch::HasJustBeenUnchecked' or type/value='SpriteToggleSwitch::SpriteToggleSwitch::IsHovered'">
                         if (NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />.processExtensionParams(objectArray, intArray, longArray, floatArray)) {
                     </xsl:when>
                     <xsl:otherwise>
@@ -294,6 +306,9 @@ Created By: Travis Berthelot
                         <xsl:choose>
                             <xsl:when test="../type/value='BuiltinCommonInstructions::CompareNumbers' and contains($param,'.SqDistanceToPosition(') and contains($param,'::this.gdUtil.DestinationX()') and contains($param,'::this.gdUtil.DestinationY()') and ancestor::eventsFunctions[1]/parameters[name=substring-before($param,'.SqDistanceToPosition(') and type='objectList']">
                         mappedIntArray[<xsl:value-of select="position()"/>] = GDSceneGlobals.current().instructions.navigation.distanceSquared(<xsl:value-of select="substring-before($param,'.SqDistanceToPosition(')"/>GameLayer);
+                            </xsl:when>
+                            <xsl:when test="starts-with($param,'this.gdUtil.GetArgumentAsNumber(&quot;') and ancestor::eventsFunctions[1]/parameters[type='expression']/name=substring-before(substring-after($param,'&quot;'),'&quot;') and substring-after(substring-after($param,'&quot;'),'&quot;')=')'">
+                                mappedIntArray[<xsl:value-of select="position()"/>] = <xsl:value-of select="substring-before(substring-after($param,'&quot;'),'&quot;')"/>;
                             </xsl:when>
                             <xsl:when test="../type/value = 'BuiltinCommonInstructions::CompareNumbers'" >
                         mappedIntArray[<xsl:value-of select="position()" />] = <xsl:if test="position() = 2" ><xsl:if test="$param = '&lt;='" >-3</xsl:if><xsl:if test="$param = '&gt;='" >3</xsl:if><xsl:if test="$param = '!='" >-2</xsl:if><xsl:if test="$param = '&lt;'" >-1</xsl:if><xsl:if test="$param = '='" >0</xsl:if><xsl:if test="$param = '&gt;'" >1</xsl:if></xsl:if><xsl:if test="position() != 2" ><xsl:value-of select="$param" /></xsl:if>;
@@ -339,7 +354,9 @@ Created By: Travis Berthelot
                     <xsl:when test="type/value='SetCameraAngle' and parameters[2]='=' and parameters[3]='this.gdUtil.CameraAngle(SourceLayer,SourceCamera)' and parameters[4]='DestinationLayer' and ancestor::eventsFunctions[1]/parameters[name='SourceLayer' and type='layer'] and ancestor::eventsFunctions[1]/parameters[name='DestinationLayer' and type='layer']">
                         GDSceneGlobals.current().instructions.copyCameraAngle(SourceLayer,DestinationLayer);
                     </xsl:when>
-                    <xsl:when test="type/value = 'CopyArgumentToVariable2' or type/value = 'BuiltinAsync::ResolveAsyncEventsFunction'">
+                    <xsl:when test="type/value = 'CopyArgumentToVariable2' or type/value = 'BuiltinAsync::ResolveAsyncEventsFunction'
+                            or type/value='PanelSpriteSlider::PanelSpriteSlider::Activate'
+                            or (type/value='TextContainerCapability::TextContainerBehavior::SetValue' and contains(parameters[4],'&quot;'))">
                         NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />.processExtensionParams(objectArray, intArray, longArray, floatArray);
                     </xsl:when>
                     <xsl:otherwise>

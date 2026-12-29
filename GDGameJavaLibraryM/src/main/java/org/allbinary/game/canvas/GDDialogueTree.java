@@ -190,6 +190,12 @@ public final class GDDialogueTree {
         }
     }
 
+    int optionCount() { return this.choices.size(); }
+
+    String option(final int index) {
+        return index>=0 && index<this.choices.size() ? this.choices.get(index) : "";
+    }
+
     String expression(final String function, final String argument) {
         switch (function) {
             case "LineText": return this.line;

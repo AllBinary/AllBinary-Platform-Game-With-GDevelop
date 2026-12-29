@@ -41,6 +41,10 @@ public final class GDPanelControls {
                 range.assign(slider, this.pending.containsKey(slider) ? this.pending.remove(slider) : initial);
             }
             final Range range = this.values.get(slider);
+            if (!state.enabled(slider,"PanelSpriteSlider")) {
+                if (slider.Value()!=range.percent) { slider.setValue(range.percent); }
+                continue;
+            }
             if (state.pressing(slider)) {
                 final int x = state.pressingX(slider);
                 final int width = Math.max(1,slider.getX2()-slider.getXP());

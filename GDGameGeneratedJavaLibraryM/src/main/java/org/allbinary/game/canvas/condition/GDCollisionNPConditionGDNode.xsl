@@ -320,9 +320,7 @@ Created By: Travis Berthelot
                         <!-- Only the first two CollisionNP arguments select objects. -->
                         <xsl:variable name="params" ><xsl:for-each select="parameters[position() &lt;= 2]" >//<xsl:value-of select="translate(translate(text(), '&#10;', ''), '\&#34;', '')" />,</xsl:for-each></xsl:variable>
                         <xsl:call-template name="siblingOrParentOrList" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param><xsl:with-param name="offsetRequestForOtherParam" >found<xsl:value-of select="$name" /></xsl:with-param></xsl:call-template>
-                        <xsl:variable name="count" ><xsl:call-template name="count-string" ><xsl:with-param name="text" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="substring" ><xsl:value-of select="$name2" /></xsl:with-param></xsl:call-template></xsl:variable>
-
-                        <xsl:if test="$count = 2" >
+                        <xsl:if test="$name = $name2" >
                         //params are the same
                         <xsl:call-template name="siblingOrParentOrList" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param></xsl:call-template>
                         </xsl:if>

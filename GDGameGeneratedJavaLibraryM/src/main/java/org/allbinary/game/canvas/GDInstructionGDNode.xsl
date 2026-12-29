@@ -7,11 +7,15 @@
         "<xsl:choose>
             <xsl:when test="self::actions and (type/value = 'TextObject::Opacity' or type/value = 'BBText::SetOpacity')">Opacity</xsl:when>
             <xsl:when test="self::actions and type/value='BBText::SetBBText'">TextObject::String</xsl:when>
+            <xsl:when test="self::actions and type/value='TextObject::ChangeColor'">ChangeColor</xsl:when>
+            <xsl:when test="ancestor::externalEvents and not(ancestor::events/variables/name=parameters[1]) and not(/game/variables/name=parameters[1]) and type/value='SetBooleanVariable'">SetSceneVariableAsBoolean</xsl:when>
+            <xsl:when test="ancestor::externalEvents and not(ancestor::events/variables/name=parameters[1]) and not(/game/variables/name=parameters[1]) and type/value='BooleanVariable'">SceneVariableAsBoolean</xsl:when>
+            <xsl:when test="type/value='SetNumberVariable' and not(ancestor::events/variables/name=parameters[1]) and not(/game/variables/name=parameters[1]) and not(contains(parameters[1],'.')) and (ancestor::externalEvents or /game/layouts/variables/name=parameters[1])">ModVarScene</xsl:when>
             <xsl:when test="type/value = 'Opacity' and not(self::actions)">CompareOpacity</xsl:when>
             <xsl:when test="type/value='TextObject::String' and not(self::actions)">CompareObjectText</xsl:when>
-            <xsl:when test="type/value='TextObject::ChangeColor' and (ancestor::layouts/objectsGroups/name=parameters[1] or contains(parameters[2],'RandomColor::'))">ChangeColor</xsl:when>
             <xsl:when test="type/value = 'VarObjetTxt'">StringObjectVariable</xsl:when>
             <xsl:when test="type/value = 'ModVarObjet' and parameters[3]='='">SetNumberObjectVariable</xsl:when>
+            <xsl:when test="type/value='VarSceneTxt'">StringVariable</xsl:when>
             <xsl:when test="type/value = 'TextEntryObject::String'">TextObject::String</xsl:when>
             <xsl:when test="type/value = 'ModVarObjetTxt'">SetStringObjectVariable</xsl:when>
             <xsl:when test="type/value='SetNumberVariable' and parameters[2]!='=' and ancestor::layouts[1]/variables/name=parameters[1] and not(ancestor::events/variables/name=parameters[1])">ModVarScene</xsl:when>
@@ -22,11 +26,14 @@
                 and not(subInstructions/type/inverted='true')
                 and subInstructions[type/value='Visible']/parameters[1]=subInstructions[type/value='IsCursorOnObject']/parameters[1]">NoCursorOnVisibleObject</xsl:when>
             <xsl:when test="type/value='BuiltinCommonInstructions::Not' and subInstructions/type/value='IsCursorOnObject'"><xsl:choose><xsl:when test="subInstructions/type/inverted='true'">CursorOnAny</xsl:when><xsl:otherwise>NoCursorOnObject</xsl:otherwise></xsl:choose></xsl:when>
+            <xsl:when test="type/value='BuiltinCommonInstructions::Not' and count(subInstructions)=1 and subInstructions/type/value='CollisionPoint'">
+                <xsl:choose><xsl:when test="subInstructions/type/inverted='true'">AnyCollisionPoint</xsl:when><xsl:otherwise>NoCollisionPoint</xsl:otherwise></xsl:choose>
+            </xsl:when>
             <xsl:when test="type/value='EffectCapability::EffectBehavior::IsEffectEnabled'">IsEffectEnabled</xsl:when>
             <xsl:when test="$capabilityEffect">EnableEffect</xsl:when>
             <xsl:otherwise><xsl:value-of select="type/value"/></xsl:otherwise>
         </xsl:choose>", <xsl:value-of select="type/inverted = 'true'"/>, new String[] {
-        <xsl:for-each select="parameters[not($capabilityEffect and position() = 2)] | subInstructions[(type/value='IsCursorOnObject' or type/value='CollisionNP' or type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed') and ../type/value='BuiltinCommonInstructions::Not']/parameters">
+        <xsl:for-each select="parameters[not($capabilityEffect and position() = 2)] | subInstructions[(type/value='IsCursorOnObject' or type/value='CollisionNP' or type/value='CollisionPoint' or type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed') and ../type/value='BuiltinCommonInstructions::Not']/parameters">
             <xsl:if test="position() != 1">, </xsl:if>
             <xsl:text>"</xsl:text>
             <xsl:variable name="argument" select="translate(., '&#13;&#10;', '  ')"/>
@@ -81,6 +88,9 @@
                 private final GDInstruction instruction = new GDInstruction(this.globals, this.gameGlobals,
                     this.gameGlobals.channelSoundArray, <xsl:call-template name="instructionParameters"/>)
                     <xsl:variable name="conditionType" select="type/value"/>
+                    <xsl:if test="$conditionType='AddForceAL' and parameters[4]='1' and ../actions[type/value='PickAllInstances']/parameters[2]=parameters[1]">
+                        .withAccumulatedForce()
+                    </xsl:if>
                     <!-- A group can contain many characters. Keep the member whose state and contact matched. -->
                     <xsl:variable name="dialogueTarget" select="substring-before(../actions[type/value='DialogueTree::StartDialogueFromBranch']/parameters[1],'.VariableString(')"/>
                     <xsl:if test="string-length($dialogueTarget) &gt; 0">
@@ -250,6 +260,12 @@
                     </xsl:if>
                     <xsl:if test="$conditionType='CreateByName'">
                         <xsl:variable name="memberGroup" select="parameters[2]"/>
+                        <xsl:for-each select="/game/objects[name=/game/objectsGroups[name=$memberGroup]/objects/name]">
+                            .withNamedObject("<xsl:value-of select="name"/>",new GDExtensionObjectList(<xsl:value-of select="count($scopeLayout/preceding-sibling::layouts)"/>, "<xsl:value-of select="name"/>",
+                                this.gdGlobalsObjectsFactory.<xsl:value-of select="name"/>GDObjectFactory, this.globalResources.<xsl:value-of select="name"/>GDGameLayerFactory,
+                                this.gameGlobals.<xsl:value-of select="name"/>GDGameLayerList, this.globalImageResources.<xsl:value-of select="name"/>Width(0),
+                                this.globalImageResources.<xsl:value-of select="name"/>Height(0), this.scale))
+                        </xsl:for-each>
                         <xsl:for-each select="$scopeLayout/objects[name=$scopeLayout/objectsGroups[name=$memberGroup]/objects/name]">
                             .withNamedObject("<xsl:value-of select="name"/>",new GDExtensionObjectList(<xsl:value-of select="count($scopeLayout/preceding-sibling::layouts)"/>, "<xsl:value-of select="name"/>",
                                 this.gdObjectsFactory.<xsl:value-of select="name"/>GDObjectFactory, this.resources.<xsl:value-of select="name"/>GDGameLayerFactory,
@@ -337,7 +353,27 @@
                             this.globals.<xsl:value-of select="$pad"/>GDGameLayerList, this.imageResources.<xsl:value-of select="$pad"/>Width(0),
                             this.imageResources.<xsl:value-of select="$pad"/>Height(0), this.scale))
                     </xsl:if>
-                    <xsl:if test="self::actions and $conditionType='Health::Health::Hit'">
+                    <xsl:if test="self::actions and starts-with($conditionType,'FireBullet::FireBullet::')">
+                        <xsl:for-each select="/game/eventsFunctionsExtensions[name='FireBullet']/eventsBasedBehaviors[name='FireBullet']/eventsFunctions[
+                                name=substring-after($conditionType,'FireBullet::FireBullet::') and functionType='Action' and
+                                not(parameters[type='objectList' or type='objectListOrEmptyIfJustDeclared']) and not(.//events[type='BuiltinCommonInstructions::JsCode'])]">
+                            .withBehaviorAction(GDExtensionGDNodes.getInstance().<xsl:value-of select="translate($conditionType, ':', '_')"/>GDNode,
+                                new String[]{<xsl:for-each select="parameters">
+                                    "<xsl:if test="optional='true'"><xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="defaultValue"/></xsl:call-template></xsl:if>",
+                                </xsl:for-each>})
+                        </xsl:for-each>
+                    </xsl:if>
+                    <xsl:if test="self::actions and starts-with($conditionType, 'Health::Health::') and
+                            /game/eventsFunctionsExtensions[name='Health']/eventsBasedBehaviors[name='Health' and propertyDescriptors[name='CurrentHealth']]/eventsFunctions[name=substring-after($conditionType,'Health::Health::') and functionType='Action' and not(.//events[type='BuiltinCommonInstructions::JsCode'])]">
+                        .withBehaviorAction(GDExtensionGDNodes.getInstance().<xsl:value-of select="translate($conditionType, ':', '_')"/>GDNode,
+                            new String[]{<xsl:for-each select="/game/eventsFunctionsExtensions[name='Health']/eventsBasedBehaviors[name='Health']/eventsFunctions[name=substring-after($conditionType,'Health::Health::')]/parameters">
+                                "<xsl:if test="optional='true'"><xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="defaultValue"/></xsl:call-template></xsl:if>",
+                            </xsl:for-each>})
+                        <xsl:for-each select="$scopeLayout/objects[name=current()/parameters[1]]/behaviors[name=current()/parameters[2] and Health and MaxHealth]">
+                        .withHealthDefaults("<xsl:value-of select="number(Health)"/>","<xsl:value-of select="number(MaxHealth)"/>")
+                        </xsl:for-each>
+                    </xsl:if>
+                    <xsl:if test="self::actions and $conditionType='Health::Health::Hit' and not(/game/eventsFunctionsExtensions[name='Health']/eventsBasedBehaviors[name='Health']/propertyDescriptors[name='CurrentHealth'])">
                         .withBehaviorExpression("Health::Health::Hit", GDExtensionGDNodes.getInstance().Health__Health__HitGDNode)
                         <xsl:for-each select="ancestor::layouts[1]/objects[name=current()/parameters[1]]/behaviors[name=current()/parameters[2] and Health and MaxHealth]">
                         .withHealthDefaults("<xsl:value-of select="Health"/>","<xsl:value-of select="MaxHealth"/>")
@@ -350,10 +386,10 @@
                     <xsl:if test="type/value='Inventories::AddItem' or type/value='Inventories::RemoveItem'">
                         .withBehaviorExpression("<xsl:value-of select="type/value"/>", GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type/value,':','_')"/>GDNode)
                     </xsl:if>
-                    <xsl:if test="not(self::actions) and not(starts-with($conditionType,'SpriteMultitouchJoystick::')) and not($conditionType='Checkbox::Checkbox::IsChecked' and ancestor::layouts//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera']) and ancestor::layouts and /game/eventsFunctionsExtensions[name=substring-before($conditionType,'::')]/eventsBasedBehaviors[name=substring-before(substring-after($conditionType,'::'),'::')]/eventsFunctions[name=substring-after(substring-after($conditionType,'::'),'::') and (functionType='Condition' or functionType='ExpressionAndCondition') and not(.//actions[type/value='Wait'])]">
+                    <xsl:if test="not(self::actions) and not(starts-with($conditionType,'SpriteMultitouchJoystick::')) and not($conditionType='Checkbox::Checkbox::IsChecked' and (ancestor::layouts//actions[type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera'] or $scopeLayout/objects/behaviors/type='Health::Health')) and ancestor::layouts and /game/eventsFunctionsExtensions[name=substring-before($conditionType,'::')]/eventsBasedBehaviors[name=substring-before(substring-after($conditionType,'::'),'::')]/eventsFunctions[name=substring-after(substring-after($conditionType,'::'),'::') and (functionType='Condition' or functionType='ExpressionAndCondition') and not(.//actions[type/value='Wait'])]">
                         .withBehaviorExpression("<xsl:value-of select="type/value"/>", GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type/value, ':', '_')"/>GDNode)
                     </xsl:if>
-                    <xsl:if test="(type/value='PanelSpriteSlider::PanelSpriteSlider::SetValue' or type/value='TiledUnitsBar::TiledUnitsBar::SetValue' or type/value='Rotate' or type/value='SetAngle' or type/value='BuiltinCommonInstructions::CompareNumbers' or type/value='TextObject::String' or type/value='ModVarScene' or type/value='VarScene' or type/value='ModVarObjet') and parameters[contains(., '::')]">
+                    <xsl:if test="(starts-with($conditionType, 'Health::Health::') or starts-with($conditionType,'DraggableSliderControl::') or starts-with($conditionType,'PanelSpriteContinuousBar::') or type/value='PanelSpriteSlider::PanelSpriteSlider::SetValue' or type/value='TiledUnitsBar::TiledUnitsBar::SetValue' or type/value='Rotate' or type/value='SetAngle' or type/value='BuiltinCommonInstructions::CompareNumbers' or type/value='TextObject::String' or type/value='ModVarScene' or type/value='VarScene' or type/value='ModVarObjet') and parameters[contains(., '::')]">
                         <xsl:variable name="arguments" select="parameters"/>
                         <xsl:for-each select="$scopeLayout/objects/behaviors">
                             <xsl:variable name="qualified" select="type"/>

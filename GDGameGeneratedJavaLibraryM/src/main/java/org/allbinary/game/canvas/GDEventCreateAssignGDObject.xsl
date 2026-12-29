@@ -184,7 +184,7 @@ Created By: Travis Berthelot
                                 <xsl:if test="not(contains($param, 'SceneInstancesCount('))" >
                                     <xsl:choose>
                                         <xsl:when test="position()=1 and ../type/value='Create'">this.stringUtil.EMPTY_STRING</xsl:when>
-                                        <xsl:when test="(position()=3 or position()=4) and (not(contains(., '&quot;')) or contains(., '.PointX(') or contains(., '.PointY('))">
+                                        <xsl:when test="(position()=3 or position()=4) and (not(contains(., '&quot;')) or contains(., '.PointX(') or contains(., '.PointY(') or contains(.,'::this.gdUtil.'))">
                                             <xsl:call-template name="createCoordinate"><xsl:with-param name="expression" select="string($param)"/></xsl:call-template>
                                         </xsl:when>
                                         <xsl:otherwise><xsl:value-of select="$param"/></xsl:otherwise>
@@ -723,11 +723,20 @@ Created By: Travis Berthelot
     <!-- Preserve qualified object expressions while binding standalone scene variables in coordinates. -->
     <xsl:template name="createCoordinate">
         <xsl:param name="expression"/>
+        <xsl:variable name="words" select="concat(' ',normalize-space(translate($expression,'()+-*/,','       ')),' ')"/>
         <xsl:variable name="source" select="substring-before($expression,'.')"/>
         <xsl:variable name="randomPick" select="ancestor::events/conditions[type/value='PickRandomInstance' and parameters[2]=$source][last()]"/>
         <xsl:choose>
             <xsl:when test="$randomPick and ($expression=concat($source,'.CenterX()') or $expression=concat($source,'.CenterY()'))">
                 this.globals.instructions.pickedLayer(this.globals,"<xsl:value-of select="$source"/>",<xsl:value-of select="number(substring(generate-id($randomPick),2)-65536)"/>).gdObject.<xsl:value-of select="substring-after($expression,'.')"/>
+            </xsl:when>
+            <!-- Use the original operand, including any quoted arguments, when the input
+                 contains a GDevelop receiver or an event variable nested in arithmetic. -->
+            <xsl:when test="(../following-sibling::actions[type/value='Create']/parameters[2] = substring-before(.,'.') and (contains(.,'.X()') or contains(.,'.Y()'))) or contains(.,'::this.gdUtil.') or ancestor::events/variables[type='number' and contains($words,concat(' ',name,' '))]">
+                this.globals.instructions.readDecimal(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="."/></xsl:call-template>")
+            </xsl:when>
+            <xsl:when test="(contains($expression,'.PointX(') or contains($expression,'.PointY(')) and contains($expression,'Random(')">
+                this.globals.instructions.readDecimal(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="."/></xsl:call-template>")
             </xsl:when>
             <xsl:when test="contains($expression,'Raycaster3D::') and contains($expression,'Intersection')">
                 this.globals.instructions.readNumber(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="$expression"/></xsl:call-template>")

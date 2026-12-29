@@ -686,6 +686,70 @@ public final class GDInstructionPickingTest extends TestCase {
         assertEquals(3,continuous.size());
     }
 
+    public void testSwitchEdgesAndVolumeComparisons() throws Exception {
+        final GDGameLayer actor = this.layer(0);
+        this.scene.instructions.updateSwitch(actor,false);
+        final String prefix = "SpriteToggleSwitch::SpriteToggleSwitch::";
+        final GDInstruction checked = this.node(prefix + "HasJustBeenChecked",false,"Target","");
+        final GDInstruction unchecked = this.node(prefix + "HasJustBeenUnchecked",false,"Target","");
+        assertFalse(checked.execute());
+        assertFalse(unchecked.execute());
+        this.node(prefix + "SetChecked",false,"Target","Switch","True").execute();
+        assertTrue(checked.execute());
+        assertFalse(unchecked.execute());
+        this.scene.instructions.updateSwitch(actor,false);
+        assertFalse(checked.execute());
+        this.node(prefix + "SetChecked",false,"Target","Switch","False").execute();
+        assertTrue(unchecked.execute());
+        actor.setVisible(false);
+        assertTrue(this.node(prefix + "IsHovered",true,"Target","").execute());
+        this.game.setMasterVolume(35);
+        assertTrue(this.node("GlobalVolume",false,"",">","0").execute());
+        assertFalse(this.node("GlobalVolume",false,"","!=","35").execute());
+    }
+
+    public void testPermanentPolarForcesAndReset() throws Exception {
+        final GDGameLayer actor = this.layer(0);
+        final GDInstruction force = this.node("AddForceAL",false,"Target","180","30","1").withAccumulatedForce();
+        force.execute();
+        force.execute();
+        this.scene.instructions.eventForces.step(this.scene.TargetGDGameLayerList,500);
+        assertEquals(-30,actor.gdObject.X());
+        assertTrue(this.node("AngleOfDisplacement",false,"Target","180","45").execute());
+        this.node("ClearForces",false,"Target").execute();
+        this.scene.instructions.eventForces.step(this.scene.TargetGDGameLayerList,500);
+        assertEquals(-30,actor.gdObject.X());
+    }
+
+    public void testBehaviorActionBindsSelectedLayerAndDefaults() throws Exception {
+        final GDGameLayer first = this.layer(0);
+        final GDGameLayer second = this.layer(40);
+        this.scene.activate();
+        try {
+            final GDExtensionExpression action = new GDExtensionExpression(-1,this.game,this,
+                    new String[]{"", "Object", "Behavior", "Amount", "Enabled"}) {
+                @Override
+                protected boolean numericParameter(final int position) { return position == 3; }
+
+                @Override
+                protected void evaluate(final Frame frame) throws Exception {
+                    frame.defaultValue("Counter","Number","0");
+                    if (frame.condition("GetArgumentAsBoolean",false,new String[]{"\"Enabled\""})) {
+                        frame.action("Example::Counter::SetPropertyCounter",false,
+                                new String[]{"Object", "Behavior", "+", "GetArgumentAsNumber(\"Amount\")"});
+                    }
+                }
+            };
+            this.node("Example::Counter::Add",false,"Target","Counter","ceil(2.4)","")
+                    .withBehaviorAction(action,"","","","yes").withObjectSlot(0)
+                    .executePicked(new GDGameLayer[]{second});
+            assertFalse(this.scene.instructions.variables.has(first.gdObject,"__behavior.Counter.Counter"));
+            assertEquals(3.0, ((Number) this.scene.instructions.variables.get(second.gdObject,"__behavior.Counter.Counter")).doubleValue(), 0.0);
+        } finally {
+            this.scene.deactivate();
+        }
+    }
+
     public void testRenamedBehaviorPropertyUpdates() throws Exception {
         final GDGameLayer actor = this.layer(0);
         this.scene.activate();

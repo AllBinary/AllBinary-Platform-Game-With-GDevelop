@@ -251,8 +251,10 @@ Created By: Travis Berthelot
 
                         <xsl:for-each select="animations" >
                             <xsl:variable name="animationName"><xsl:call-template name="javaAnimationConstant"/></xsl:variable>
-                            <!-- The layout already exposes an identical constant for an object type such as Sprite. -->
+                            <!-- The layout may already expose this identifier through a string array or object type. -->
+                            <xsl:variable name="arrayEntries" select="ancestor::layouts[1]/variables[type='array' and not(contains(name,'Size2') or contains(name,'Size3') or contains(name,'IntArray') or contains(name,'LongArray') or contains(name,'BoolArray') or contains(name,'highScoresNameArray'))]/children[type='string']"/>
                             <xsl:if test="string-length($animationName) and not(ancestor::layouts[1]/objects/type = name)
+                                          and not($arrayEntries[not(translate(value,'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_','')) and translate(value,'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ') = $animationName])
                                           and not(/game//children/name = current()/name and translate(name,'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ') = $animationName)" >
                                 <xsl:variable name="nodeId" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:variable>
                                 <xsl:variable name="name" ><xsl:value-of select="name" /></xsl:variable>
@@ -264,7 +266,7 @@ Created By: Travis Berthelot
                                             <xsl:if test="number($layoutIndex) = <GD_CURRENT_INDEX>" >
                                                 <xsl:for-each select="objects" >
                                                     <xsl:for-each select="animations" >
-                                                        <xsl:if test="name = $name and not($nodeId >= number(substring(generate-id(), 2) - 65536))" >found</xsl:if>
+                                                        <xsl:if test="translate(name,'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ') = translate($name,'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ') and not($nodeId >= number(substring(generate-id(), 2) - 65536))" >found</xsl:if>
                                                     </xsl:for-each>
                                                 </xsl:for-each>
                                             </xsl:if>

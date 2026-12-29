@@ -13,8 +13,8 @@ import java.nio.ByteBuffer;
 
 /** A text layer generated from the project's font and text properties. */
 final class GDSceneLabel extends GDSceneDisplayState.Caption {
-    private final Font font;
-    private final Color tint;
+    private Font font;
+    private Color tint;
     BufferedImage bitmap;
     private GDSceneBitmapFont[] bitmapFonts=new GDSceneBitmapFont[0];
     private int bitmapScale=1;
@@ -65,6 +65,27 @@ final class GDSceneLabel extends GDSceneDisplayState.Caption {
             this.text="";
             this.update(value);
         }
+    }
+
+    @Override void setFontSize(final double size) {
+        if (!(size>0) || this.size==size) { return; }
+        super.setFontSize(size);
+        this.font=this.font.deriveFont((float)size);
+        this.redraw();
+    }
+
+    @Override void setColor(final String color) {
+        if (this.rgb.equals(color)) { return; }
+        super.setColor(color);
+        final float[] values=GDLighting3D.color(color);
+        this.tint=new Color(values[0],values[1],values[2]);
+        this.redraw();
+    }
+
+    private void redraw() {
+        final String original=this.text;
+        this.text="";
+        this.update(original);
     }
 
     double textWidth(final String value) {

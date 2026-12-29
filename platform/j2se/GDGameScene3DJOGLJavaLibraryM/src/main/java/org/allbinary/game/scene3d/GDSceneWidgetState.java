@@ -135,7 +135,10 @@ class GDSceneWidgetState<Actor extends GDSceneBody> extends GDSceneEventState.Wi
         this.scene.selection.put(name,this.links.get(actor));
         return true;
     }
-    void set(final Actor widget,final double value) { widget.variables.put("Value",value); }
+    void set(final Actor widget,final double value) {
+        final double limit=widget.variables.getOrDefault("Maximum",this.bars.get(widget.name).maximum);
+        widget.variables.put("Value",Math.max(0,Math.min(limit,value)));
+    }
     void text(final Actor widget, final String value) {
         this.text(widget, value, widget.width, widget.height);
     }
@@ -194,7 +197,8 @@ class GDSceneWidgetState<Actor extends GDSceneBody> extends GDSceneEventState.Wi
                 painter.label(p.name,p.text("Text"),p.x,p.y);
             } else if (this.bars.containsKey(p.name)) {
                 final Bar bar=this.bars.get(p.name);
-                final double ratio=bar.maximum>0 ? Math.max(0,Math.min(1,p.variables.get("Displayed")/bar.maximum)) : 0;
+                final double maximum=p.variables.getOrDefault("Maximum",bar.maximum);
+                final double ratio=maximum>0 ? Math.max(0,Math.min(1,p.variables.get("Displayed")/maximum)) : 0;
                 final double[] pad=bar.padding;
                 if (!bar.background.isEmpty()) { GDSceneWidgetState.image(painter,bar.background,p.x,p.y,p.width,p.height); }
                 if (bar.unitWidth>0) {

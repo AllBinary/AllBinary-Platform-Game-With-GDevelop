@@ -38,8 +38,15 @@ Created By: Travis Berthelot
                             this.logUtil.putF(this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
 
                             final BasicColor backgroundBasicColor = this.smallBasicColorCacheFactory.getAndOrCreate(
+                                <xsl:choose>
+                                <xsl:when test="contains(parameters[2],'(') or contains(parameters[2],'+') or not(contains(parameters[2],';'))">
+                                    this.globals.instructions.readColor(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[2]"/></xsl:call-template>")
+                                </xsl:when>
+                                <xsl:otherwise>
                                 basicColorUtil.getARGB(255,
-                                    <xsl:value-of select="$rgbParam" />));
+                                    <xsl:value-of select="$rgbParam" />)
+                                </xsl:otherwise>
+                                </xsl:choose>);
                                     //ACTION_AS_STRING_GD_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />
                             final BasicColor foregroundBasicColor = this.smallBasicColorCacheFactory.getAndOrCreate(
                                 basicColorUtil.getARGB(255, 

@@ -59,7 +59,14 @@ Created By: Travis Berthelot
                                 //stringBuilder.delete(0, stringBuilder.length());
                                 //this.logUtil.put(stringBuilder.append(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />).append(commonSeps.SPACE).append(<xsl:for-each select="parameters" ><xsl:if test="position() = 1" >(((GDGameLayer) this.globals.<xsl:value-of select="text()" disable-output-escaping="yes" />GDGameLayerList.get(index))).Height()</xsl:if><xsl:if test="position() != 1" ><xsl:text> </xsl:text><xsl:value-of select="text()" disable-output-escaping="yes" /></xsl:if></xsl:for-each>).toString(), this, this.commonStrings.PROCESS);
                                 <xsl:for-each select="parameters" ><xsl:if test="position() = 1" >final GDGameLayer gdGameLayer = (((GDGameLayer) this.globals.<xsl:value-of select="text()" disable-output-escaping="yes" />GDGameLayerList.get(index)));</xsl:if></xsl:for-each>
-                                if(<xsl:for-each select="parameters" ><xsl:if test="position() = 1" >gdGameLayer.Height()</xsl:if><xsl:if test="position() != 1" ><xsl:text> </xsl:text><xsl:value-of select="text()" disable-output-escaping="yes" /></xsl:if></xsl:for-each>) {
+                                <xsl:variable name="comparison" select="parameters[last()-1]"/>
+                                if(<xsl:if test="type/inverted='true'">!</xsl:if>(gdGameLayer.gdObject.Height(null)
+                                    <xsl:choose>
+                                        <xsl:when test="$comparison='='">==</xsl:when>
+                                        <xsl:when test="$comparison='&lt;&gt;'">!=</xsl:when>
+                                        <xsl:otherwise><xsl:value-of select="$comparison" disable-output-escaping="yes"/></xsl:otherwise>
+                                    </xsl:choose>
+                                    <xsl:value-of select="parameters[last()]" disable-output-escaping="yes"/>)) {
                                     <xsl:for-each select=".." >
                                         <xsl:call-template name="actionIdsGDObject" >
                                             <xsl:with-param name="totalRecursions" >0</xsl:with-param>

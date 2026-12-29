@@ -25,7 +25,12 @@ Created By: Travis Berthelot
         <xsl:variable name="nodeId" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:variable>
 
                                 <xsl:variable name="paramOne" ><xsl:for-each select="parameters" ><xsl:if test="position() = 1" ><xsl:value-of select="text()" /></xsl:if></xsl:for-each></xsl:variable>
-                                <xsl:variable name="paramThree0" ><xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="text()" /><xsl:if test="number(text()) = text()" >f</xsl:if></xsl:if></xsl:for-each></xsl:variable>
+                                <xsl:variable name="paramThree0">
+                                    <xsl:choose>
+                                        <xsl:when test="number(parameters[3])=number(parameters[3])"><xsl:value-of select="normalize-space(parameters[3])"/>f</xsl:when>
+                                        <xsl:otherwise><xsl:value-of select="parameters[3]"/></xsl:otherwise>
+                                    </xsl:choose>
+                                </xsl:variable>
                                 <xsl:variable name="paramThree1" ><xsl:call-template name="string-replace-all" ><xsl:with-param name="text" ><xsl:value-of select="$paramThree0" /></xsl:with-param><xsl:with-param name="find" ><xsl:value-of select="$paramOne" />.</xsl:with-param><xsl:with-param name="replacementText" >this.globals.</xsl:with-param></xsl:call-template></xsl:variable>
                                 <xsl:variable name="paramThree" ><xsl:call-template name="string-replace-all" ><xsl:with-param name="text" ><xsl:value-of select="$paramThree1" /></xsl:with-param><xsl:with-param name="find" >ObjectTimerElapsedTime(</xsl:with-param><xsl:with-param name="replacementText" >ObjectTimerElapsedTime(index, </xsl:with-param></xsl:call-template></xsl:variable>
         

@@ -136,6 +136,9 @@ Created By: Travis Berthelot
                     </xsl:for-each>
                     
                     //<xsl:value-of select="$name" />AnimationInterfaceFactoryInterfaceArray[<xsl:value-of select="position() - 1" />] = ;
+                    <xsl:choose>
+                    <xsl:when test="not(directions/sprites) and contains($hasMoreThanOneImageOrRotationDisabled, 'found')">NullIndexedAnimationFactory.getFactoryInstance()</xsl:when>
+                    <xsl:otherwise>
                     <xsl:if test="contains($hasMoreThanOneImageOrRotationDisabled, 'found')" >
                         <xsl:if test="contains($lazy, 'true')" >
                     new LazyImageRotationAnimationFactory(<xsl:value-of select="$layoutIndex + 1" />, <xsl:value-of select="$objectIndex" />,
@@ -193,6 +196,8 @@ Created By: Travis Berthelot
                         }
                     }    
                         </xsl:if>
+                    </xsl:otherwise>
+                    </xsl:choose>
                     <xsl:if test="position() != last()" >,</xsl:if>
                 </xsl:for-each>
                 };

@@ -59,6 +59,11 @@ public class GDSceneBody {
 
     void advanceTopDown(double x,double y,final double seconds) {
         if (!this.enabled) { this.vx=0; this.vy=0; return; }
+        if (this.ignoreControls) { x=0; y=0; }
+        x+=this.stickX;
+        y+=this.stickY;
+        this.stickX=0;
+        this.stickY=0;
         if (!this.diagonals && x!=0 && y!=0) {
             if (Math.abs(x)>=Math.abs(y)) { y=0; } else { x=0; }
         }
@@ -74,6 +79,11 @@ public class GDSceneBody {
         }
         this.x+=this.vx*seconds;
         this.y+=this.vy*seconds;
+        if (this.rotateMovement && Math.hypot(this.vx,this.vy)>1e-6) {
+            final double heading=Math.toDegrees(Math.atan2(this.vy,this.vx))+this.movementOffset;
+            final double differenceAngle=Math.IEEEremainder(heading-this.angle,360);
+            this.angle+=Math.copySign(Math.min(Math.abs(differenceAngle),this.angularMaximum*seconds),differenceAngle);
+        }
     }
 
     boolean outside(final double x,final double y,final int width,final int height) {
@@ -125,6 +135,67 @@ public class GDSceneBody {
     double fallLimit;
     double shakeUntil;
     double maximum;
+    boolean rotateMovement;
+    boolean ignoreControls;
+    double angularMaximum;
+    double movementOffset;
+    private double stickX;
+    private double stickY;
+    double health;
+    double maxHealth;
+    double damageCooldown;
+    boolean boidEnabled;
+    boolean boidRotates;
+    double flockSpeed;
+    double flockAcceleration;
+    double separation;
+    double alignment;
+    double cohesion;
+    double separationWeight;
+    double alignmentWeight;
+    double cohesionWeight;
+    double steeringX;
+    double steeringY;
+
+    void steer(final GDSceneBody target,final double weight,final double avoid) {
+        final double x=target.centerX()-this.centerX();
+        final double y=target.centerY()-this.centerY();
+        final double distance=Math.hypot(x,y);
+        if (distance<=1e-8) { return; }
+        final double force=(avoid>0 ? -weight*Math.min(1,avoid/distance) : weight)/distance;
+        this.steeringX+=x*force;
+        this.steeringY+=y*force;
+    }
+    private double vulnerableAt;
+    boolean overheal;
+    public double healthValue() { return this.health; }
+    double velocityLength() {
+        return this.carControllers.isEmpty() ? Math.hypot(Math.hypot(this.vx,this.vy),this.falling)
+                : this.carControllers.get(0).velocityLength();
+    }
+    void hit(final double damage, final double elapsed, final boolean force) {
+        if (!force && elapsed<this.vulnerableAt) { return; }
+        this.health=Math.max(0,this.health-Math.max(0,damage));
+        this.vulnerableAt=elapsed+this.damageCooldown;
+    }
+    void heal(final double amount) {
+        this.health+=Math.max(0,amount);
+        if (!this.overheal) { this.health=Math.min(this.health,this.maxHealth); }
+    }
+    void stickInput(final double degrees,final double strength) {
+        this.stickX=Math.cos(Math.toRadians(degrees))*strength;
+        this.stickY=Math.sin(Math.toRadians(degrees))*strength;
+    }
+    boolean repeatAfter(final String clock,final double period,final double now) {
+        if (!this.clocks.containsKey(clock)) { this.clocks.put(clock,now); }
+        if (now-this.clocks.get(clock)<period) { return false; }
+        this.clocks.put(clock,now);
+        return true;
+    }
+    boolean facing(final GDSceneBody other,final double cone) {
+        final double target=Math.toDegrees(Math.atan2(other.centerY()-this.centerY(),other.centerX()-this.centerX()));
+        return Math.abs(Math.IEEEremainder(target-this.angle,360))<=cone*0.5;
+    }
     double acceleration;
     double deceleration;
     double smooth;
@@ -135,6 +206,13 @@ public class GDSceneBody {
     private HashMap<String,Double> clips=GDSceneBody.EMPTY_CLIPS;
     String clipName="";
     private double clipStart;
+    private double clipRate=1;
+    private double clipProgress;
+    void clipSpeed(final double rate,final double elapsed) {
+        this.clipProgress+=(elapsed-this.clipStart)*this.clipRate;
+        this.clipStart=elapsed;
+        this.clipRate=rate;
+    }
 
     void clip(final String name, final double duration, final boolean loop) {
         if (this.clips==GDSceneBody.EMPTY_CLIPS) { this.clips=new HashMap<>(); }
@@ -146,10 +224,11 @@ public class GDSceneBody {
         if (name.equals(this.clipName)) { return; }
         this.clipName=name;
         this.clipStart=elapsed;
+        this.clipProgress=0;
     }
 
     boolean clipEnded(final double elapsed) {
-        return elapsed-this.clipStart>=this.clips.getOrDefault(this.clipName,Double.POSITIVE_INFINITY);
+        return this.clipProgress+(elapsed-this.clipStart)*this.clipRate>=this.clips.getOrDefault(this.clipName,Double.POSITIVE_INFINITY);
     }
     double gridSize;
     double gridHeight;
@@ -245,6 +324,8 @@ public class GDSceneBody {
     double bodyFriction;
     boolean sphere;
     boolean kinematic;
+    boolean velocityDriven;
+    String frontTexture="";
     boolean meshCollider;
     double restitution;
     final double[] spin=new double[3];
@@ -279,6 +360,10 @@ public class GDSceneBody {
         this.angleDuration=duration;
         if (duration<=0) { this.angle=target; }
     }
+    void turnToward(final double target,final double speed,final double seconds) {
+        final double delta=Math.IEEEremainder(target-this.angle,360);
+        this.angle+=speed<=0 ? delta : Math.copySign(Math.min(Math.abs(delta),speed*seconds),delta);
+    }
 
     void advanceTurn(final double elapsed) {
         if (this.gridMoving) { this.advanceGrid(elapsed); }
@@ -297,12 +382,18 @@ public class GDSceneBody {
     boolean centerAtOrigin;
     double meshShiftY;
     double meshShiftZ;
+    boolean alignTop;
 
     // Some Y-up models with a bottom or model origin sit entirely above
     // the local XY plane. A cube-sized box has no preferred vertical axis,
     // so use mesh proportions when the authored box is at least as tall as wide.
     void fitUpright(final double left,final double front,final double low,
             final double width,final double height,final double depth) {
+        if (this.alignTop) {
+            this.meshShiftY=-(front+height);
+            this.meshShiftZ=-(low+depth/2);
+            return;
+        }
         if (!this.model || this.centeredZ || this.meshCollider || this.modelRotationX!=0 || this.modelRotationZ!=0
                 || this.depth<Math.max(this.width,this.height) || this.width<=0 || this.height<=0
                 || height<=Math.max(width,depth) || low<depth/2 || depth<=0
@@ -329,6 +420,28 @@ public class GDSceneBody {
     double originY;
     boolean fixedRotation;
     final void copyPhysics(final GDSceneBody source) {
+        this.boidEnabled=source.boidEnabled;
+        this.boidRotates=source.boidRotates;
+        this.flockSpeed=source.flockSpeed;
+        this.flockAcceleration=source.flockAcceleration;
+        this.separation=source.separation;
+        this.alignment=source.alignment;
+        this.cohesion=source.cohesion;
+        this.separationWeight=source.separationWeight;
+        this.alignmentWeight=source.alignmentWeight;
+        this.cohesionWeight=source.cohesionWeight;
+        this.maximum=source.maximum;
+        this.acceleration=source.acceleration;
+        this.deceleration=source.deceleration;
+        this.diagonals=source.diagonals;
+        this.rotateMovement=source.rotateMovement;
+        this.angularMaximum=source.angularMaximum;
+        this.movementOffset=source.movementOffset;
+        this.ignoreControls=source.ignoreControls;
+        this.health=source.health;
+        this.maxHealth=source.maxHealth;
+        this.damageCooldown=source.damageCooldown;
+        this.overheal=source.overheal;
         this.linearSpeed=source.linearSpeed;
         this.clips=source.clips;
         this.clipName=source.clipName;

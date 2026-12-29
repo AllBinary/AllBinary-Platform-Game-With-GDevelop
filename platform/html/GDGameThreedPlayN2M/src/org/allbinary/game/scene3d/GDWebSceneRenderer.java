@@ -598,6 +598,7 @@ public final class GDWebSceneRenderer {
         final double[] size = geometry.size;
         // Custom dimensions still need the same local-axis correction as the desktop and Android renderers.
         actor.fitUpright(geometry.minimum[0], geometry.minimum[1], geometry.minimum[2], size[0], size[1], size[2]);
+        if (actor.alignTop) { return; }
         if (!resize || size[0] <= 0 || size[1] <= 0 || size[2] <= 0) { return; }
         final boolean tilt = GDWebSceneRenderer.quarterTurn(actor.modelRotationX);
         final boolean turn = GDWebSceneRenderer.quarterTurn(actor.modelRotationZ);

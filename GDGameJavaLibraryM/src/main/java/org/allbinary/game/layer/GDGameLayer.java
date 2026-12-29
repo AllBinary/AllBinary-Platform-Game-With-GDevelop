@@ -35,6 +35,7 @@ import org.allbinary.game.combat.CombatBaseBehavior;
 import org.allbinary.game.combat.damage.DamageableBaseBehavior;
 import org.allbinary.game.combat.destroy.GDDestroyableSimpleBehavior;
 import org.allbinary.game.layout.GDObject;
+import org.allbinary.game.layout.GDVideoTimeline;
 import org.allbinary.game.identification.Group;
 import org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer;
 import org.allbinary.game.multiplayer.layer.RemoteInfo;
@@ -1024,7 +1025,12 @@ public class GDGameLayer
         
         this.velocityBehavior.reduce(this.velocityInterface, 30, 100);
 
-        if (this.animationPaused) {
+        if (this.gdObject.video != GDVideoTimeline.EMPTY) {
+            final GDVideoTimeline clip = this.gdObject.video;
+            clip.advance(timeDelta);
+            this.gdObject.animation = clip.strip();
+            this.changeFrame(clip.offset());
+        } else if (this.animationPaused) {
             // Lazy image loading can replace an animation after its frame was selected.
             final IndexedAnimation current = this.getIndexedAnimationInterface();
             if (current.getFrame() != this.pausedFrame && this.pausedFrame >= 0 && this.pausedFrame < current.getSize()) {

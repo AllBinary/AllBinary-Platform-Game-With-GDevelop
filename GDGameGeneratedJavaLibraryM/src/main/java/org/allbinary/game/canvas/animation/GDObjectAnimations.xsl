@@ -346,7 +346,9 @@ Created By: Travis Berthelot
                 <xsl:for-each select="animations" >
 <!--                 //Animation name = <xsl:value-of select="name" />-->
 <!--                         or contains($name, 'MaskEnemy')-->
-                    <xsl:if test="not(name or contains($name, 'Attack') or contains($name, 'Projectile')) or string-length(name) = 0" >
+                    <!-- Include the first animation when a sprite mixes named and unnamed
+                         frames so the shared collision array exists for every index. -->
+                    <xsl:if test="(../animations[not(string-length(name))] and not(contains($name, 'Attack') or contains($name, 'Projectile'))) or string-length(name) = 0" >
 <!--                 //Not Attack or Projectile-->
                     <xsl:variable name="animationName" ><xsl:value-of select="name" /></xsl:variable>
                     <xsl:variable name="animationPosition" ><xsl:value-of select="position()" /></xsl:variable>

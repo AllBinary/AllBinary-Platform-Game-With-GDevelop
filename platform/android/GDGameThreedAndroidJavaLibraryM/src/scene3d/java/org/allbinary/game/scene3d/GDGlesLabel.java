@@ -67,6 +67,12 @@ final class GDGlesLabel {
         this.fontScale=scale;
     }
 
+    void setFontSize(final double size) {
+        if (size>0 && this.size!=size) { this.size=size; this.dirty=true; }
+    }
+    void setColor(final String color) {
+        if (!this.color.equals(color)) { this.color=color; this.dirty=true; }
+    }
     void update(final String value) {
         if (!value.equals(this.value)) {
             this.value=value;

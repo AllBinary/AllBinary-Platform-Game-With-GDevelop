@@ -159,7 +159,7 @@ Created By: Travis Berthelot
 
                             };
                             this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />] = NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
-                            <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:call-template name="externalLayoutNodeField"/> = NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
+                            this.globals.<xsl:call-template name="externalLayoutNodeField"/> = NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
     </xsl:template>
 
     <xsl:template name="externalLinkLayoutGDNodeCall" >
@@ -167,7 +167,7 @@ Created By: Travis Berthelot
 
                             GD<xsl:value-of select="$layoutIndex" />Game<xsl:value-of select="position() - 1" />ExternalLinkLayoutGDNode.getInstance().init(imageResources, resources);
                             this.layoutNameList.add("<xsl:value-of select="name" />");
-                            this.layoutGDNodeList.add(<xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:call-template name="externalLayoutNodeField"/>);
+                            this.layoutGDNodeList.add(this.globals.<xsl:call-template name="externalLayoutNodeField"/>);
     </xsl:template>
 
     <xsl:template name="externalLinkLayoutGDNode" >
@@ -225,7 +225,7 @@ Created By: Travis Berthelot
                                     </xsl:choose>
                             };
                             this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />] = NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
-                            <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:call-template name="externalLayoutNodeField"/> = NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
+                            this.globals.<xsl:call-template name="externalLayoutNodeField"/> = NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
 
     </xsl:template>
 

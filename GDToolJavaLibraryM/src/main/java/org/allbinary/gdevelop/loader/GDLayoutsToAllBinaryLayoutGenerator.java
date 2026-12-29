@@ -1196,9 +1196,21 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
         }
     }
 
+    // Both the omitted camera index and a blank second argument refer to camera zero.
+    private int defaultMouseCameraEnd(final String text, final int start, final int limit) {
+        if (!text.startsWith("MouseX(",start) && !text.startsWith("MouseY(",start)) { return -1; }
+        final int close=text.indexOf(')',start);
+        if (close<0 || close>=limit) { return -1; }
+        final String args=text.substring(start+7,close).trim();
+        final int comma=args.indexOf(',');
+        if (comma>=0 && !args.substring(comma+1).trim().isEmpty()) { return -1; }
+        final String layer=comma<0 ? args : args.substring(0,comma).trim();
+        return ("EMPTY_STRING".equals(layer) || "&quot;&quot;".equals(layer)) ? close : -1;
+    }
+
     //TypeScript and JavaScript require this. before local method calls.
     //Calls already qualified with globals., gameGlobals., this., GDGameLayer., Ship., etc are skipped as are calls inside quoted strings.
-    private String addThisToGDUtilLocalCalls(final String xmlAsString, final StringMaker stringMaker) {
+    String addThisToGDUtilLocalCalls(final String xmlAsString, final StringMaker stringMaker) {
         stringMaker.delete(0, stringMaker.length());
         final int size = xmlAsString.length();
         int lastIndex = 0;
@@ -1231,6 +1243,13 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                         }
                         if (identifierEndIndex < endIndex && xmlAsString.charAt(identifierEndIndex) == '(') {
                             stringMaker.append(THIS_GDUTIL);
+                            final int closing=this.defaultMouseCameraEnd(xmlAsString,index,endIndex);
+                            if (closing>=0) {
+                                stringMaker.append(xmlAsString.substring(index,identifierEndIndex));
+                                stringMaker.append("(&quot;&quot;,0)");
+                                index=closing+1;
+                                continue;
+                            }
                         }
                         stringMaker.append(xmlAsString.substring(index, identifierEndIndex));
                         index = identifierEndIndex;

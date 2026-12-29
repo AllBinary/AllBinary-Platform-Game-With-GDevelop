@@ -51,6 +51,15 @@ final class GDSceneCar3D {
     private double vertical;
     private double speed;
     private boolean grounded;
+    boolean keyboardEnabled=true;
+    boolean gamepadEnabled=true;
+    boolean touchEnabled=true;
+    boolean airControl;
+    boolean onFloor() { return this.grounded; }
+    double velocityLength() { return Math.hypot(this.speed,this.vertical); }
+    void tilt(final double value) {
+        if (!this.grounded && this.airControl) { this.body.rotationY+=value; }
+    }
 
     GDSceneCar3D(final World scene,final GDSceneBody body,final String[] controls,final double[] settings,final double[] gears) {
         this.scene=scene;
@@ -152,13 +161,14 @@ final class GDSceneCar3D {
     }
 
     void update(final double seconds) {
-        final double steer=Math.max(-1,Math.min(1,(this.scene.key(this.controls[3])?1:0)
-                -(this.scene.key(this.controls[2])?1:0)+(this.steeringSet ? this.steeringInput : this.scene.axis(true,this.steeringAxis,this.inputController))));
-        final int drive=(int)Math.signum((this.scene.key(this.controls[0])?1:0)-(this.scene.key(this.controls[1])?1:0)
-                +(this.driveSet ? this.driveInput : -this.scene.axis(false,this.driveAxis,this.inputController)));
+        final boolean axes=this.touchEnabled || this.gamepadEnabled;
+        final double steer=Math.max(-1,Math.min(1,(this.keyboardEnabled && this.scene.key(this.controls[3])?1:0)
+                -(this.keyboardEnabled && this.scene.key(this.controls[2])?1:0)+(this.steeringSet ? this.steeringInput : axes ? this.scene.axis(true,this.steeringAxis,this.inputController) : 0)));
+        final int drive=(int)Math.signum((this.keyboardEnabled && this.scene.key(this.controls[0])?1:0)-(this.keyboardEnabled && this.scene.key(this.controls[1])?1:0)
+                +(this.driveSet ? this.driveInput : axes ? -this.scene.axis(false,this.driveAxis,this.inputController) : 0));
         this.steeringSet=false;
         this.driveSet=false;
-        final boolean hand=this.scene.key(this.controls[4]);
+        final boolean hand=this.keyboardEnabled && this.scene.key(this.controls[4]);
         final int steps=Math.max(1,(int)Math.ceil(seconds*120));
         for (int i=0;i<steps;i++) { this.move(seconds/steps,drive,steer,hand); }
         this.scene.vehicleMotion(this.speed,this.steering);

@@ -19,7 +19,11 @@ Created By: Travis Berthelot
     <xsl:template name="javascriptCodeEventGDNode" >
         <xsl:param name="totalRecursions" />
         <xsl:param name="layoutIndex" />
+        <xsl:param name="inNodeClass" select="false()"/>
 
+        <!-- The built-in dispatcher already emitted a named node class. Standalone event
+             registration needs the anonymous wrapper, but both use the same Java methods. -->
+        <xsl:if test="not($inNodeClass)">
                             //BuiltinCommonInstructions::JsCode
                             if(this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />] != null) {
                                 throw new RuntimeException("<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />");
@@ -28,6 +32,7 @@ Created By: Travis Berthelot
                                 <xsl:if test="string(number($layoutIndex)) != 'NaN'" >
                                 private final GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals globals = GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals.getInstance();
                                 </xsl:if>
+        </xsl:if>
 
                             
                                 private final String EVENT_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> = "Event - nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> position=<xsl:value-of select="position()" /> totalRecursions=<xsl:value-of select="$totalRecursions" /> type=<xsl:value-of select="type" /> disable=<xsl:value-of select="disabled" />";
@@ -95,7 +100,7 @@ Created By: Travis Berthelot
                                     return true;
                                 }
 
-                            };
+        <xsl:if test="not($inNodeClass)">};</xsl:if>
     </xsl:template>
 
 </xsl:stylesheet>

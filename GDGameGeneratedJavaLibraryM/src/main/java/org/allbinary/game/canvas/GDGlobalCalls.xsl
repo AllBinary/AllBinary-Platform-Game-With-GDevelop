@@ -433,10 +433,10 @@
         <!-- A layout object and a game variable can legally have the same name.
              Object layer lists still belong to the scene. -->
         <xsl:param name="variableLookup" select="false()"/>
-        <xsl:variable name="sceneObject" select="ancestor-or-self::layouts/objects[name = $name]"/>
+        <xsl:variable name="sceneObject" select="ancestor-or-self::layouts/objects[name = $name] | ancestor-or-self::layouts/objectsGroups[name = $name]"/>
         <xsl:variable name="isGlobal" >
         <xsl:for-each select="/game" >
-            <xsl:for-each select="objects" >
+            <xsl:for-each select="objects[not($sceneObject)] | objectsGroups[not($sceneObject)]" >
                 <xsl:if test="name = $name" >found</xsl:if>
             </xsl:for-each>
             <xsl:for-each select="variables[$variableLookup or not($sceneObject)]" >
@@ -532,9 +532,10 @@
     <xsl:template name="objectFactory" >
         <xsl:param name="name" />
         <xsl:param name="layoutIndex" />
+        <xsl:variable name="sceneObject" select="ancestor-or-self::layouts/objects[name = $name] | ancestor-or-self::layouts/objectsGroups[name = $name]"/>
         <xsl:variable name="isGlobal" >
         <xsl:for-each select="/game" >
-            <xsl:for-each select="objects" >
+            <xsl:for-each select="objects[not($sceneObject)] | objectsGroups[not($sceneObject)]" >
                 <xsl:if test="name = $name" >found</xsl:if>
             </xsl:for-each>
         </xsl:for-each>
@@ -653,14 +654,29 @@
                         public int <xsl:value-of select="name"/>Index = 0;
                         public String[][] <xsl:value-of select="name"/> = {<xsl:for-each select="children">{<xsl:for-each select="children">"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="translate(value,'&#10;&#13;','  ')"/></xsl:call-template>",</xsl:for-each>},<xsl:text>&#10;</xsl:text></xsl:for-each>};
                             </xsl:if>
-                            <xsl:if test="not($matrix) and not($numericChildren) and not(contains(name, 'IntArray') or contains(name, 'LongArray') or contains(name, 'BoolArray') or contains(name, 'highScoresNameArray'))" >
+                            <xsl:variable name="coordinateArray" select="children and not(children[type!='structure' or count(children)!=2 or not(children[name='X' and number(value)=number(value)]) or not(children[name='Y' and number(value)=number(value)])])"/>
+                            <xsl:if test="$coordinateArray and not(contains(name,'IntArray') or contains(name,'LongArray') or contains(name,'BoolArray') or contains(name,'highScoresNameArray'))">
+                        public int <xsl:value-of select="name"/>Index = 0;
+                        public GDSceneGlobals.VariablePoint[] <xsl:value-of select="name"/> = {
+                                <xsl:for-each select="children">
+                            new GDSceneGlobals.VariablePoint(<xsl:value-of select="number(children[name='X']/value)"/>, <xsl:value-of select="number(children[name='Y']/value)"/>),
+                                </xsl:for-each>
+                        };
+                            </xsl:if>
+                            <xsl:if test="not($matrix) and not($numericChildren) and not($coordinateArray) and not(contains(name, 'IntArray') or contains(name, 'LongArray') or contains(name, 'BoolArray') or contains(name, 'highScoresNameArray'))" >
                                 
                                 <xsl:if test="contains(name, 'Size2') or contains(name, 'Size3')" >
                                     //TWB - Hack skipping strings that should be defined already.
                                 </xsl:if>
                                 <xsl:if test="not(contains(name, 'Size2') or contains(name, 'Size3'))" >
                                 <xsl:for-each select="children" >
-                                    <xsl:if test="not(preceding::variables/children/value = value) and not(translate(value,'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_','')) and not(contains('0123456789',substring(value,1,1)))" >
+                                    <!-- The arrays share constant fields within the generated globals class.
+                                         Keep every array entry, including repeated values. -->
+                                    <xsl:variable name="constantName" select="translate(value,'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ')"/>
+                                    <xsl:variable name="earlierEntries" select="preceding-sibling::children | ../preceding-sibling::variables[type='array' and not(contains(name,'Size2') or contains(name,'Size3') or contains(name,'IntArray') or contains(name,'LongArray') or contains(name,'BoolArray') or contains(name,'highScoresNameArray'))]/children"/>
+                                    <!-- The scene's structure key constants are declared before these array entries. -->
+                                    <xsl:variable name="structureKey" select="ancestor::layouts and /game//children/name=current()/value and not(/game/layouts/variables/name=$constantName or /game/variables/name=$constantName)"/>
+                                    <xsl:if test="not($structureKey) and not($earlierEntries[translate(value,'abcdefghijklmnopqrstuvwxyz','ABCDEFGHIJKLMNOPQRSTUVWXYZ') = $constantName]) and not(translate(value,'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_','')) and not(contains('0123456789',substring(value,1,1)))" >
                                         <xsl:if test="string-length(value) > 0" >
                         public final String <xsl:call-template name="upper-case" ><xsl:with-param name="text" ><xsl:value-of select="translate(translate(translate(value, '.', '_'), ':', '_'), '\', '_')" /></xsl:with-param></xsl:call-template> = "<xsl:value-of select="value" />";
                                         </xsl:if>

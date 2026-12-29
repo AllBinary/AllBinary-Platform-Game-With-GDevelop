@@ -8,6 +8,10 @@
     <xsl:template name="upper-case">
         <xsl:param name="text"/>
         <xsl:value-of select="translate($text, $lowercase, $uppercase)"/>
+        <!-- Same-scene objects may use distinct case. Keep the original runtime names. -->
+        <xsl:if test="ancestor-or-self::layouts[1]/gdCaseObject = $text">
+            <xsl:text>_gdCase_</xsl:text><xsl:value-of select="$text"/>
+        </xsl:if>
     </xsl:template>
 
     <xsl:template name="lower-case">

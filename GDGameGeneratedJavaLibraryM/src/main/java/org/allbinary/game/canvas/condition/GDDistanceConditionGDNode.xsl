@@ -201,9 +201,8 @@ Created By: Travis Berthelot
                         <xsl:variable name="params" ><xsl:for-each select="parameters" >//<xsl:value-of select="translate(translate(text(), '&#10;', ''), '\&#34;', '')" />,</xsl:for-each></xsl:variable>
                         <xsl:call-template name="siblingOrParentOrList" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param><xsl:with-param name="offsetRequestForOtherParam" >found<xsl:value-of select="$param2" /></xsl:with-param></xsl:call-template>
 
-                        <xsl:variable name="count" ><xsl:call-template name="count-string" ><xsl:with-param name="text" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="substring" ><xsl:value-of select="$param2" /></xsl:with-param></xsl:call-template></xsl:variable>
-
-                        <xsl:if test="$count = 2" >
+                            <!-- The distance expression may also mention the second object, e.g. Enemies.Width(). -->
+                            <xsl:if test="$param1 = $param2">
                         //params are the same
                         <xsl:call-template name="siblingOrParentOrList" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param></xsl:call-template>
                         </xsl:if>

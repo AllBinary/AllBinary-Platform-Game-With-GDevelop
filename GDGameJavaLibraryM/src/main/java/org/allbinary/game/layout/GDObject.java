@@ -78,6 +78,11 @@ public class GDObject
     public double maskAnchorY;
 
     public int animation;
+    public GDVideoTimeline video = GDVideoTimeline.EMPTY;
+
+    public void configureClip(final int frames, final int strip, final double rate, final boolean loop, final double volume) {
+        this.video = new GDVideoTimeline(frames,strip,rate,loop,volume);
+    }
     public float timeScale = 1.0f;
     public float animationMixingDuration;
     

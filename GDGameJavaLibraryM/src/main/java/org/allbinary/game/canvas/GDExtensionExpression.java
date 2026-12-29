@@ -56,6 +56,23 @@ public class GDExtensionExpression extends GDNode {
         }
     }
 
+    /** Bind one selected instance, keeping the original scene expression context. */
+    void applyTo(final GDInstruction caller, final GDGameLayer layer, final String[][] defaults) throws Exception {
+        final Object[] args = new Object[this.names.length];
+        args[0] = defaults;
+        args[1] = layer;
+        args[2] = caller.p(1);
+        for (int i = 3; i < args.length; i++) {
+            final String argument = caller.p(i - 1);
+            if (this.numericParameter(i)) {
+                args[i] = Double.valueOf(caller.n(i - 1));
+            } else {
+                args[i] = argument;
+            }
+        }
+        this.processExtensionParams(args, new int[args.length], new long[args.length], new float[args.length]);
+    }
+
     /** Dispatch scene action parameters to all selected instances of a behavior. */
     public boolean processBehavior(final GDSceneGlobals scene, final String[] params,
             final String[] types, final int index, final GDGameLayer[] picks, final GDExtensionObjectList... factories) throws Exception {
@@ -257,6 +274,51 @@ public class GDExtensionExpression extends GDNode {
             if (!valueName.isEmpty()) { this.arguments.put(valueName,child); }
         }
 
+        public void animateClones() throws Exception {
+            final GDGameLayer source = this.target("Object");
+            if (source.isDestroyed()) { return; }
+            GDShadowClones shadows = this.state.shadows.get(source);
+            if (shadows == null) {
+                shadows = new GDShadowClones(source);
+                this.state.shadows.put(source,shadows);
+            }
+            shadows.animate(this.state,this.factories.get("Clone"),(int) this.number("ClonesCount"),
+                    (int) this.number("FramesGap"),this.number("OpacityStart"),this.number("OpacityEnd"),this.number("ScaleEnd"),
+                    Boolean.TRUE.equals(this.behaviorField("MatchScaleX")),Boolean.TRUE.equals(this.behaviorField("MatchScaleY")),
+                    Boolean.TRUE.equals(this.behaviorField("MatchAngle")),Boolean.TRUE.equals(this.behaviorField("MatchAnimation")),
+                    Boolean.TRUE.equals(this.behaviorField("MatchAnimationFrame")),Boolean.TRUE.equals(this.behaviorField("MatchHorizontalFlip")),
+                    Boolean.TRUE.equals(this.behaviorField("MatchVerticalFlip")));
+        }
+
+        public void snapPointyGrid() throws Exception {
+            final double width = this.number("CellWidth");
+            final double height = this.number("CellHeight");
+            if (width <= 0 || height <= 0) { return; }
+            final double offsetX = this.number("OffsetX");
+            final double offsetY = this.number("OffsetY");
+            for (final GDGameLayer layer : this.layers("Object")) {
+                // Round in cube coordinates and correct the largest error to retain x + y + z = 0.
+                final double z = (layer.gdObject.Y() - offsetY) * 4 / (3 * height);
+                final double x = (layer.gdObject.X() - offsetX) / width - 0.5 * z;
+                final double y = -x - z;
+                double column = Math.floor(x + 0.5);
+                double row = Math.floor(z + 0.5);
+                final double diagonal = Math.floor(y + 0.5);
+                final double dx = Math.abs(column - x);
+                final double dy = Math.abs(diagonal - y);
+                final double dz = Math.abs(row - z);
+                if (dx > dy && dx > dz) {
+                    column = -diagonal - row;
+                } else if (dy <= dz) {
+                    row = -column - diagonal;
+                }
+                final int px = (int) Math.round((column + row * 0.5) * width + offsetX);
+                final int py = (int) Math.round(row * 0.75 * height + offsetY);
+                layer.setPosition(px, py, layer.getZP());
+                layer.updateGDObject(0);
+            }
+        }
+
         public void setNoiseFrequency() {
             final String name = this.extension + "/" + this.arguments.get("Name");
             this.state.noiseFrequencies.put(name, Double.parseDouble(String.valueOf(this.arguments.get("Frequency"))));
@@ -355,6 +417,17 @@ public class GDExtensionExpression extends GDNode {
 
         public boolean condition(final String type, final boolean inverted, final String[] parameters) throws Exception {
             if (this.receiverDeleted) { return false; }
+            if ("GlobalVolume".equals(type)) {
+                return inverted != GDInstructionOperands.compare(this.game.masterVolume(),parameters[1],this.number(parameters[2]));
+            }
+            if ("SpriteToggleSwitch::SpriteToggleSwitch::HasJustBeenChecked".equals(type)
+                    || "SpriteToggleSwitch::SpriteToggleSwitch::HasJustBeenUnchecked".equals(type)) {
+                return inverted != this.state.justSwitched(this.target(parameters[0]),type.endsWith("BeenChecked"));
+            }
+            if ("SpriteToggleSwitch::SpriteToggleSwitch::IsHovered".equals(type)) {
+                final GDGameLayer button = this.target(parameters[0]);
+                return inverted != (button.isVisible() && this.state.hovered(button,this.util.MouseX(),this.util.MouseY()));
+            }
             if ("ObjectTimer".equals(type)) {
                 return inverted != (this.timerSeconds(parameters) > this.number(parameters[2]));
             }
@@ -363,6 +436,9 @@ public class GDExtensionExpression extends GDNode {
                         parameters[2], this.number(parameters[3]));
             }
             switch (type) {
+                case "VarGlobal":
+                    return inverted != GDInstructionOperands.compare(this.numericVariable(this.game, this.indexedPath(parameters[0])),
+                            parameters[1],this.number(parameters[2]));
                 case "NumberVariable": case "BuiltinCommonInstructions::CompareNumbers":
                     return inverted != GDInstructionOperands.compare(this.number(parameters[0]), parameters[1], this.number(parameters[2]));
                 case "BehaviorActivated":
@@ -808,7 +884,21 @@ public class GDExtensionExpression extends GDNode {
                     instruction.arguments.putAll(this.arguments);
                     instruction.execute();
                     return;
+                case "ResetTimer": this.state.resetTimer(this.text(parameters[1])); return;
                 case "RemoveTimer": this.state.removeTimer(this.text(parameters[1])); return;
+                case "ModVarGlobal":
+                    this.assign(this.game, this.indexedPath(parameters[0]), parameters[1], parameters[2]);
+                    return;
+                case "ModVarGlobalTxt": {
+                    final String path = this.indexedPath(parameters[0]);
+                    final String before = "+".equals(parameters[1]) && this.variables.has(this.game,path)
+                            ? this.variables.get(this.game,path).toString() : "";
+                    this.variables.set(this.game,path,before + this.text(parameters[2]));
+                    return;
+                }
+                case "SetGlobalVariableAsBoolean":
+                    this.variables.set(this.game, this.indexedPath(parameters[0]), this.truth(parameters[1]));
+                    return;
                 case "ResetObjectTimer": this.state.resetObjectTimer(this.target(parameters[0]),this.text(parameters[1])); return;
                 case "RemoveObjectTimer": this.state.removeObjectTimer(this.target(parameters[0]),this.text(parameters[1])); return;
                 case "SetReturnBoolean":

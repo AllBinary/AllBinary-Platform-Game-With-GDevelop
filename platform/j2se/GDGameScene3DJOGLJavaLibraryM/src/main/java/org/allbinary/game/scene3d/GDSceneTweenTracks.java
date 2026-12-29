@@ -31,10 +31,14 @@ class GDSceneTweenTracks<Piece extends GDSceneBody> {
         final double width;
         final double height;
         double opacity=255;
-        final float[] color={1,1,1};
+        final float[] color;
         View(final double width, final double height) {
+            this(width,height,new float[]{1,1,1});
+        }
+        View(final double width, final double height,final float[] color) {
             this.width=width;
             this.height=height;
+            this.color=color;
         }
     }
 
@@ -135,6 +139,11 @@ class GDSceneTweenTracks<Piece extends GDSceneBody> {
     void start(final Piece p, final String key, final String field, final double to, final String easing, final double seconds) {
         this.active.removeIf(c -> c.piece==p && c.key.equals(key) && c.field.equals(field));
         this.active.add(new Channel(p,key,field,this.value(p,field),to,easing,seconds));
+    }
+
+    void modelTint(final Piece p,final float[] color,final String key,final String rgb,final String easing,final double seconds) {
+        if (!this.views.containsKey(p)) { this.views.put(p,new View(p.width,p.height,color)); }
+        this.tint(p,key,rgb,easing,seconds);
     }
 
     void tint(final Piece p,final String key,final String rgb,final String easing,final double seconds) {

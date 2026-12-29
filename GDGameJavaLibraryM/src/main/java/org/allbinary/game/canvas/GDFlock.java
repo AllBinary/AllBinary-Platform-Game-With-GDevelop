@@ -30,6 +30,8 @@ public final class GDFlock {
         double separationRadius=32;
         double alignmentRadius=48;
         boolean rotate=true;
+        boolean configured;
+        int changed;
 
         void point(final double dx, final double dy, final double weight) {
             final double length=Math.hypot(dx,dy);
@@ -124,6 +126,32 @@ public final class GDFlock {
 
     void set(final GDGameLayer layer, final String key, final double value) {
         final Bird bird=this.bird(layer);
+        bird.changed|=GDFlock.settingMask(key);
+        GDFlock.apply(bird,key,value);
+    }
+
+    private static int settingMask(final String key) {
+        switch (key) {
+            case "MaxSpeed": return 1;
+            case "MaxAcceleration": return 2;
+            case "AlignmentWeight": return 4;
+            case "SeparationWeight": return 8;
+            case "CohesionWeight": return 16;
+            case "AlignmentRadius": return 32;
+            case "SeparationRadius": return 64;
+            case "CohesionRadius": return 128;
+            default: return 0;
+        }
+    }
+
+    public boolean needsConfiguration(final GDGameLayer layer) { return !this.bird(layer).configured; }
+
+    public void initial(final GDGameLayer layer,final String key,final double value) {
+        final Bird bird=this.bird(layer);
+        if ((bird.changed & GDFlock.settingMask(key))==0) { GDFlock.apply(bird,key,value); }
+    }
+
+    private static void apply(final Bird bird,final String key,final double value) {
         switch (key) {
             case "MaxSpeed": bird.speed=Math.max(0,value); break;
             case "MaxAcceleration": bird.acceleration=Math.max(0,value); break;
@@ -137,8 +165,22 @@ public final class GDFlock {
     }
 
     void seek(final GDGameLayer layer, final GDGameLayer target, final double weight) {
-        this.bird(layer).point(target.gdObject.CenterX()-layer.gdObject.CenterX(),
-                target.gdObject.CenterY()-layer.gdObject.CenterY(),weight);
+        this.seek(layer,target.gdObject.CenterX(),target.gdObject.CenterY(),weight);
+    }
+
+    void seek(final GDGameLayer layer,final double x,final double y,final double weight) {
+        this.bird(layer).point(x-layer.gdObject.CenterX(),y-layer.gdObject.CenterY(),weight);
+    }
+
+    void avoid(final GDGameLayer layer,final double x,final double y,final double radius,final double weight) {
+        final Bird bird=this.bird(layer);
+        final double speed=Math.hypot(bird.vx,bird.vy);
+        if (speed==0 || radius<=0) { return; }
+        final double dx=x-layer.gdObject.CenterX();
+        final double dy=y-layer.gdObject.CenterY();
+        final double distance=(bird.vy*dx-bird.vx*dy)/speed;
+        if (distance>0 && distance<radius) { bird.point(-dy,dx,weight); }
+        else if (distance<0 && distance>-radius) { bird.point(dy,-dx,weight); }
     }
 
     public void step(final BasicArrayList layers, final long frame, final long elapsed, final boolean rotate) throws Exception {
@@ -152,6 +194,7 @@ public final class GDFlock {
             if (layer.getXP()!=Math.round(bird.x)) { bird.x=layer.getXP(); }
             if (layer.getYP()!=Math.round(bird.y)) { bird.y=layer.getYP(); }
             bird.rotate=rotate;
+            bird.configured=true;
             this.birds[i]=bird;
         }
         for (int i=0; i<size; i++) { this.birds[i].steer(this.birds,size); }

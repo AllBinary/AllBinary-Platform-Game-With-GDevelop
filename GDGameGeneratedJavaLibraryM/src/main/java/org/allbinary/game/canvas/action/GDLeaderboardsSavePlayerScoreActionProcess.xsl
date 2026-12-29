@@ -54,6 +54,11 @@ Created By: Travis Berthelot
 
                                 //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
                                                       
+                                <xsl:choose>
+                                <xsl:when test="contains($siblingOrParentOrList,'gameLayerArray[')">
+                                final String name = this.globals.instructions.readText(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[4]"/></xsl:call-template>");
+                                </xsl:when>
+                                <xsl:otherwise>
                                 <xsl:value-of select="$siblingOrParentOrList" />
 
                                 <xsl:if test="$beforeFourthParam != ''" >
@@ -62,6 +67,8 @@ Created By: Travis Berthelot
                                 <xsl:if test="$beforeFourthParam = ''" >
                                 final String name = "";
                                 </xsl:if>
+                                </xsl:otherwise>
+                                </xsl:choose>
                                 
                                 final ABToGBUtil abToGBUtil = ABToGBUtil.getInstance();
                                 final AllBinaryGameCanvas abCanvas = (AllBinaryGameCanvas) abToGBUtil.abCanvas;
@@ -72,7 +79,9 @@ Created By: Travis Berthelot
                                     <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                                 </xsl:call-template>
 
+                                <xsl:if test="not(contains($siblingOrParentOrList,'gameLayerArray['))">
                                 <xsl:call-template name="listEndings" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param></xsl:call-template>
+                                </xsl:if>
 
                             } catch(Exception e) {
                                 this.logUtil.put(this.commonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS, e);
@@ -179,7 +188,7 @@ Created By: Travis Berthelot
             this.logUtil.putF("Blocked leaderboard access", this, this.commonStrings.PROCESS);
             return true;
         }
-        final long score = (long) (<xsl:choose><xsl:when test="ancestor::layouts[1]/variables/name=parameters[3]">this.globals.</xsl:when><xsl:when test="/game/variables/name=parameters[3]">this.gameGlobals.</xsl:when></xsl:choose><xsl:value-of select="parameters[3]" />);
+        final long score = (long) this.globals.instructions.readDecimal(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[3]"/></xsl:call-template>");
         final AbeClientInformationInterface client = this.abeClientInformation;
         final String actionLabel = this.ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />;
         class SaveHighScoreRunnable implements Runnable {

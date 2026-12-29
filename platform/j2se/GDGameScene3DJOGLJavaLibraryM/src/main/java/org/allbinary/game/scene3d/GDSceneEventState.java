@@ -9,6 +9,14 @@ import java.util.function.Function;
 
 /** Native scene state that generated event blocks access on both backends. */
 public class GDSceneEventState<Actor extends GDSceneBody> {
+    protected String timerText(final double seconds) {
+        final long ms=Math.max(0,Math.round(seconds*1000));
+        final long h=ms/3600000;
+        final long m=ms/60000%60;
+        final long s=ms/1000%60;
+        final long rest=ms%1000;
+        return (h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s+"."+(rest<10?"00":rest<100?"0":"")+rest;
+    }
 
     /** Track the primary pointer from press through release in the selected layer's units. */
     protected static final class Swipe {
@@ -19,11 +27,13 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         private double originY;
         double distanceX;
         double distanceY;
+        boolean ended;
         String direction="";
 
         void enable(final boolean enabled) {
             this.enabled=enabled;
             this.tracking=false;
+            this.ended=false;
             this.distanceX=0;
             this.distanceY=0;
             this.direction="";
@@ -32,6 +42,7 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         void update(final boolean down,final boolean held,final boolean up,final double worldX,final double worldY,
                 final double screenX,final double screenY) {
             if (!this.enabled) { return; }
+            this.ended=false;
             final double x=this.layer.isEmpty() ? worldX : screenX;
             final double y=this.layer.isEmpty() ? worldY : screenY;
             if (down) {
@@ -51,11 +62,76 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
             else if (angle>=45 && angle<135) { this.direction="Down"; }
             else if (angle>=-135 && angle< -45) { this.direction="Up"; }
             else { this.direction="Left"; }
-            if (up) { this.tracking=false; }
+            if (up) { this.tracking=false; this.ended=true; }
         }
     }
 
     protected final Swipe swipe=new Swipe();
+    private final HashMap<String,Double> floatingRates=new HashMap<>();
+    protected void floatBy(final String name,final double distance,final double seconds) {
+        if (seconds>0) { this.floatingRates.put(name,distance/seconds); }
+    }
+    protected double floatingOffset(final String name,final double age) {
+        return this.floatingRates.getOrDefault(name,-50.0)*age;
+    }
+    private final ArrayList<Actor> flock=new ArrayList<>();
+
+    protected boolean inView(final Actor actor,final double margin) {
+        return Math.abs(actor.centerX()-this.cameraX)<=(this.width+actor.width)/2+margin
+                && Math.abs(actor.centerY()-this.cameraY)<=(this.height+actor.height)/2+margin;
+    }
+
+    protected void advanceFlock(final double seconds) {
+        this.flock.clear();
+        for (final Actor body:this.pieces) {
+            if (body.boidEnabled && body.flockSpeed>0) { this.flock.add(body); }
+            else { body.steeringX=0; body.steeringY=0; }
+        }
+        // Accumulate the neighbor forces before changing any velocity or position.
+        for (final Actor body:this.flock) {
+            for (final Actor other:this.flock) {
+                if (body==other) { continue; }
+                final double x=other.x-body.x;
+                final double y=other.y-body.y;
+                final double d=Math.hypot(x,y);
+                if (d<1e-8) { continue; }
+                if (d<body.separation) {
+                    body.steeringX-=x*body.separationWeight/d;
+                    body.steeringY-=y*body.separationWeight/d;
+                }
+                if (d<body.alignment) {
+                    body.steeringX+=other.vx*body.alignmentWeight/other.flockSpeed;
+                    body.steeringY+=other.vy*body.alignmentWeight/other.flockSpeed;
+                }
+                if (d<body.cohesion) {
+                    body.steeringX+=x*body.cohesionWeight/d;
+                    body.steeringY+=y*body.cohesionWeight/d;
+                }
+            }
+        }
+        for (final Actor body:this.flock) {
+            final double distance=Math.hypot(body.steeringX,body.steeringY);
+            if (distance>1e-8) {
+                final double dx=body.steeringX*body.flockSpeed/distance-body.vx;
+                final double dy=body.steeringY*body.flockSpeed/distance-body.vy;
+                final double ratio=Math.min(1,body.flockAcceleration*seconds/Math.max(1e-8,Math.hypot(dx,dy)));
+                body.vx+=dx*ratio;
+                body.vy+=dy*ratio;
+            }
+            body.x+=body.vx*seconds;
+            body.y+=body.vy*seconds;
+            if (body.boidRotates && Math.hypot(body.vx,body.vy)>1e-8) { body.angle=Math.toDegrees(Math.atan2(body.vy,body.vx)); }
+            body.steeringX=0;
+            body.steeringY=0;
+        }
+    }
+
+    protected void clampCamera(final double left,final double top,final double right,final double bottom) {
+        final double halfW=Math.min((right-left)/2,this.width/2.0);
+        final double halfH=Math.min((bottom-top)/2,this.height/2.0);
+        this.cameraX=Math.max(left+halfW,Math.min(right-halfW,this.cameraX));
+        this.cameraY=Math.max(top+halfH,Math.min(bottom-halfH,this.cameraY));
+    }
     protected double globalVolume=100;
 
     protected final double soundLevel(final double volume) {
@@ -304,6 +380,22 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         return values[axis]*Math.sin((axis==1 ? 110 : 130)*this.elapsed);
     }
     protected final HashMap<String,String> strings=new HashMap<>();
+    protected final HashSet<String> faceAssets=new HashSet<>();
+
+    protected boolean pickedControl(final String name,final String clicked) {
+        for (final Actor piece : this.pieces) {
+            if (name.equals(piece.name) && (piece.text("$prefix")+"Button").equals(clicked)) {
+                this.selection.put(name,piece);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    protected String indexedKey(final String prefix,final String index,final double value) {
+        if (this.strings.containsKey(index)) { return prefix+"."+this.strings.get(index); }
+        return prefix+"["+(int)value+"]";
+    }
 
     protected double numberValue(final String text) {
         try { return Double.parseDouble(text); } catch (final NumberFormatException invalid) { return 0; }
@@ -497,8 +589,12 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         final String image;
         final double lifeMin;
         final double lifeMax;
-        final double speedMin;
-        final double speedMax;
+        double speedMin;
+        double speedMax;
+        double flow;
+        double angle;
+        double rotationX;
+        double rotationY;
         final double gravity;
         final double size;
         final int count;
@@ -546,6 +642,17 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
             this.vx=Math.cos(angle)*Math.cos(elevation)*speed;
             this.vy=Math.sin(angle)*Math.cos(elevation)*speed;
             this.vz=Math.sin(elevation)*speed;
+            this.rotate(true,emitter.rotationX);
+            this.rotate(false,emitter.rotationY);
+        }
+        void rotate(final boolean aroundX,final double degrees) {
+            if (degrees==0) { return; }
+            final double angle=Math.toRadians(degrees);
+            final double a=aroundX ? this.vy : this.vx;
+            final double b=this.vz;
+            final double horizontal=a*Math.cos(angle)-b*Math.sin(angle);
+            this.vz=a*Math.sin(angle)+b*Math.cos(angle);
+            if (aroundX) { this.vy=horizontal; } else { this.vx=horizontal; }
         }
     }
 
@@ -562,6 +669,15 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         this.bursts++;
     }
 
+    protected void orientEmitter(final String name, final boolean aroundX, final double degrees) {
+        final Emitter emitter=this.emitters.get(name);
+        final double old=aroundX ? emitter.rotationX : emitter.rotationY;
+        if (aroundX) { emitter.rotationX=degrees; } else { emitter.rotationY=degrees; }
+        for (final Particle particle:this.particles) {
+            if (particle.age==0 && particle.emitter==emitter) { particle.rotate(aroundX,degrees-old); }
+        }
+    }
+
     protected void emitterHeight(final String name,final double z) {
         this.emitters.get(name).centerZ=z;
         for (final Particle particle : this.particles) {
@@ -572,9 +688,9 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
     protected void advanceParticles(final double seconds) {
         for (final String name : this.emitters.keySet()) {
             final Emitter emitter=this.emitters.get(name);
-            if (emitter.stream<=0 || emitter.duration<=1) { continue; }
-            emitter.stream-=seconds;
-            emitter.emitted+=seconds*emitter.count;
+            if (emitter.flow<=0 && (emitter.stream<=0 || emitter.duration<=1)) { continue; }
+            emitter.stream=Math.max(0,emitter.stream-seconds);
+            emitter.emitted+=seconds*(emitter.flow>0 ? emitter.flow : emitter.count);
             while (emitter.emitted>=1) {
                 final Particle particle=new Particle(emitter,name,emitter.centerX,emitter.centerY);
                 particle.z=emitter.centerZ;
@@ -713,6 +829,21 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
     public double terrainZ(final double x,final double y) { return Double.NEGATIVE_INFINITY; }
 
     protected double timeFromStart() { return this.elapsed; }
+    protected void around(final String name,final Actor target,final double distance,final double degrees) {
+        final double angle=Math.toRadians(degrees);
+        final double x=target.centerX()+distance*Math.cos(angle);
+        final double y=target.centerY()+distance*Math.sin(angle);
+        if (this.emitters.containsKey(name)) {
+            this.emitters.get(name).centerX=x;
+            this.emitters.get(name).centerY=y;
+            return;
+        }
+        for (final Actor actor : this.matching(name)) {
+            if (this.selection.containsKey(name) && this.selection.get(name)!=actor) { continue; }
+            actor.x+=x-actor.centerX();
+            actor.y+=y-actor.centerY();
+        }
+    }
     private final HashMap<String,Double> repeats=new HashMap<>();
 
     protected boolean repeatEvery(final String key,final double interval) {

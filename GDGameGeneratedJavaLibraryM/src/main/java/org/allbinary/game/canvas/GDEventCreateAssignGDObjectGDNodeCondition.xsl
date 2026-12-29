@@ -116,6 +116,84 @@ Created By: Travis Berthelot
                 //Condition nodeId=<xsl:value-of select="generate-id()" /> - <xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> type=<xsl:value-of select="$typeValue" /> parameters=<xsl:value-of select="$parametersAsString" />
 
                 <xsl:choose>
+                <xsl:when test="self::conditions and ../actions[type/value='ClearForces'] and not(../events)
+                        and ../conditions[type/value='KeyPressed'] and ../conditions[type/value='MouseButtonPressed']
+                        and not(../conditions[not(type/inverted='true') or (type/value!='KeyPressed' and type/value!='MouseButtonPressed')])">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <!-- Keep namespaced operands inside the instruction evaluator. -->
+                <xsl:when test="starts-with($typeValue,'Video::') or $typeValue='GlobalVariableAsBoolean'
+                        or ($typeValue='BuiltinCommonInstructions::CompareNumbers' and parameters[contains(.,'.String()')])
+                        or ($typeValue='VarScene' and contains(parameters[3],'.String()'))
+                        or ($typeValue='VarSceneTxt' and contains(parameters[1],'.') and (parameters[2]='=' or parameters[2]='!='))
+                        or ($typeValue='BuiltinCommonInstructions::CompareNumbers' and parameters[contains(.,'.ItemLevel(') or contains(.,'.Money(')])
+                        or ($typeValue='PosY' and contains(parameters[3],'.BoundingBoxBottom()'))
+                        or ($typeValue='BuiltinCommonInstructions::CompareStrings' and parameters[contains(.,'.FailureReason()') or contains(.,'.SelectedItem()')])
+                        or ($typeValue='VarScene' and contains(parameters[3],'Variable('))
+                        or ($typeValue='BuiltinCommonInstructions::CompareNumbers' and parameters[contains(.,'.JoystickAngle()')])">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="($typeValue='NbObjet' and ancestor::layouts[1]/variables/name=parameters[3])
+                        or ($typeValue='BuiltinCommonInstructions::CompareNumbers' and ancestor::events/variables/name=parameters[3])
+                        or ($typeValue='VarObjet' and ancestor::layouts[1]/objects[name=current()/parameters[1]]/variables[name=current()/parameters[2] and type='string'])">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="(($typeValue='PosX' or $typeValue='PosY') and contains(parameters[3],'.Variable('))
+                        or ($typeValue='SceneVariableAsBoolean' and ancestor::layouts[1]/variables[type='number']/name=parameters[1])
+                        or ($typeValue='BuiltinCommonInstructions::CompareNumbers' and parameters[contains(.,'CameraZoom(')])
+                        or ($typeValue='VarObjet' and ancestor::events/variables[contains(concat(' ',normalize-space(translate(current()/parameters[4],'()+-*/,','       ')),' '),concat(' ',name,' '))])">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="(($typeValue='VarSceneTxt' or $typeValue='VarScene') and (not(ancestor::layouts[1]/variables/name=parameters[1]) or contains(parameters[3],'VariableChildCount(')))
+                        or ($typeValue='VarObjet' and /game/objects/name=parameters[1] and not(/game/objects[name=current()/parameters[1]]/variables/name=parameters[2]))
+                        or ($typeValue='BooleanObjectVariable' and (/game/objectsGroups/name=parameters[1] or not(ancestor::layouts[1]/objects[name=current()/parameters[1]]/variables/name=parameters[2])))
+                        or (($typeValue='StringVariable' or $typeValue='BooleanVariable') and ancestor::externalEvents)
+                        or ($typeValue='NbObjet' and contains(parameters[3],'Count('))">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <!-- Inlined external actions can refer to a group from the sheet's
+                     associated layout. Resolve against the caller's actual lists. -->
+                <xsl:when test="($typeValue='CollisionNP' and ancestor::events[type='BuiltinCommonInstructions::Group']/name=/game/externalEvents/name and /game/layouts/objectsGroups/name=parameters[position() &lt; 3])
+                        or ($typeValue='KeyFromTextPressed' and /game/variables[type='string']/name=parameters[2])
+                        or ($typeValue='BuiltinCommonInstructions::CompareNumbers' and parameters[contains(.,'mod(') and contains(.,'.Variable(')])">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="ancestor::externalEvents and
+                        (($typeValue='CollisionNP' and /game/layouts[name=current()/ancestor::externalEvents[1]/associatedLayout]/objectsGroups/name=current()/parameters[position() &lt; 3])
+                        or ($typeValue='NumberObjectVariable' and /game/layouts[name=current()/ancestor::externalEvents[1]/associatedLayout]/variables[contains(concat(' ',normalize-space(translate(current()/parameters[4],'()+-*/,','       ')),' '),concat(' ',name,' '))]))">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="parameters[contains(.,'::this.gdUtil.')] or
+                        (($typeValue='PosX' or $typeValue='PosY') and /game/objectsGroups/name=parameters[1]) or
+                        ($typeValue='CollisionNP' and (/game/objectsGroups/name=parameters[1] or /game/objectsGroups/name=parameters[2])) or
+                        $typeValue='GlobalVolume' or $typeValue='Toolbar::SelectedTool' or $typeValue='SpriteToggleSwitch::SpriteToggleSwitch::HasJustBeenChecked' or
+                        $typeValue='SpriteToggleSwitch::SpriteToggleSwitch::HasJustBeenUnchecked' or $typeValue='SpriteToggleSwitch::SpriteToggleSwitch::IsHovered'">
+                    <xsl:call-template name="instructionConditionGDNode">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
+                        <xsl:with-param name="forExtension" select="$forExtension"/>
+                    </xsl:call-template>
+                </xsl:when>
                 <xsl:when test="starts-with($typeValue, 'DialogueTree::') or
                         ($typeValue='CollisionNP' and ../actions[type/value='DialogueTree::StartDialogueFromBranch' and contains(parameters[1],concat(current()/parameters[2],'.VariableString('))])">
                     <xsl:call-template name="instructionConditionGDNode">
@@ -195,7 +273,7 @@ Created By: Travis Berthelot
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template>
                 </xsl:when>
-                <xsl:when test="($typeValue='BuiltinCommonInstructions::Not' and count(subInstructions)=1 and (subInstructions/type/value='IsCursorOnObject' or subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed')) or ($typeValue='MouseButtonFromTextPressed' and (parent::conditions[type/value='BuiltinCommonInstructions::Or'] or ../conditions/subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed')) or $typeValue='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed'">
+                <xsl:when test="($typeValue='BuiltinCommonInstructions::Not' and count(subInstructions)=1 and (subInstructions/type/value='IsCursorOnObject' or subInstructions/type/value='CollisionPoint' or subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed')) or ($typeValue='MouseButtonFromTextPressed' and (parent::conditions[type/value='BuiltinCommonInstructions::Or'] or ../conditions/subInstructions/type/value='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed')) or $typeValue='SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed'">
                     <xsl:call-template name="instructionConditionGDNode">
                         <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                         <xsl:with-param name="forExtension" select="$forExtension"/>
@@ -482,7 +560,8 @@ Created By: Travis Berthelot
                 
                 <xsl:when test="contains('|Physics2::IsSleeping|Physics2::JointFirstObject|Physics2::PrismaticJointLimitsEnabled|Physics2::PrismaticJointMotorEnabled|Physics2::RevoluteJointLimitsEnabled|Physics2::RevoluteJointMotorEnabled|Physics2::WheelJointMotorEnabled|',concat('|',$typeValue,'|')) or $typeValue = 'PickNearest' or $typeValue = 'CompareObjectTimer' or $typeValue = 'TopDownMovementBehavior::IsMoving' or
                                 $typeValue='NavMeshPathfinding::DestinationReached' or $typeValue='NavMeshPathfinding::PathFound' or $typeValue='CharacterMovement::IsMoving' or
-                                ($typeValue='BehaviorActivated' and ancestor::layouts[1]/objects[name=current()/parameters[1]]/behaviors[name=current()/parameters[2] and type='NavMeshPathfinding::NavMeshCharacterBehavior']) or
+                                ($typeValue='BehaviorActivated' and ancestor::layouts[1]/objects[name=current()/parameters[1]]/behaviors[name=current()/parameters[2]
+                                    and (type='NavMeshPathfinding::NavMeshCharacterBehavior' or type='SmoothCamera::SmoothCamera' or type='SineMovement::SineMovement')]) or
                         $typeValue = 'OpacityCapability::OpacityBehavior::Value' or $typeValue = 'AnimatableCapability::AnimatableBehavior::Index' or
                         $typeValue = 'Tween::Exists' or ($typeValue = 'SceneVariableAsBoolean' and contains(parameters[1],'.')) or $typeValue = 'NumberVariable' or ($typeValue = 'TextContainerCapability::TextContainerBehavior::Value' and starts-with(parameters[4], '&quot;'))">
                     <xsl:call-template name="instructionConditionGDNode">

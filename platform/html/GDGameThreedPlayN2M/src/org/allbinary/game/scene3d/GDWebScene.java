@@ -224,6 +224,10 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
     }
 
     protected void setZ(final String name, final double z) {
+        if (this.selection.containsKey(name)) {
+            this.selection.get(name).z = z;
+            return;
+        }
         for (final Actor lamp : this.lamps) {
             if (lamp.matches(name)) { lamp.z = z; }
         }
@@ -1172,7 +1176,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
     }
 
     protected void position(final String name, final double x, final double y) {
-        if (this.widgets.enabled() && this.selection.containsKey(name)) {
+        if (this.selection.containsKey(name)) {
             this.selection.get(name).move(x, y);
             return;
         }
@@ -1451,7 +1455,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
             } else {
                 context.save();
                 context.setGlobalAlpha(1 - age / duration);
-                context.translate(0, -age * 50);
+                context.translate(0, this.floatingOffset(this.popups.get(index).name,age));
                 this.paintCaption(context, this.popups.get(index));
                 context.restore();
             }
@@ -1490,7 +1494,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
         String[] textures() {
             if (this.depth <= 0 || this.model || !this.solid && this.topTexture.isEmpty()) { return GDWebScene.NO_FACES; }
             final String side = this.topTexture.isEmpty() ? this.asset : this.topTexture;
-            this.faces[0] = this.front ? this.asset : "";
+            this.faces[0] = this.front ? (this.frontTexture.isEmpty() ? this.asset : this.frontTexture) : "";
             this.faces[1] = this.asset;
             this.faces[2] = side;
             this.faces[3] = side;
@@ -1970,7 +1974,7 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
             if (actor.visible && actor.hasFace && !actor.eye && !this.hiddenLayers.contains(actor.layer)) {
                 if (actor.model && !this.tracked.isEmpty() && this.occluded(actor)) { continue; }
                 renderer.tint(actor.tint);
-                renderer.draw(actor, actor.asset, actor.textures(), actor.model, actor.repeat, actor.tileScale);
+                renderer.draw(actor, actor.frontTexture.isEmpty() ? actor.asset : actor.frontTexture, actor.textures(), actor.model, actor.repeat, actor.tileScale);
             }
         }
         renderer.tint(this.previewTint);

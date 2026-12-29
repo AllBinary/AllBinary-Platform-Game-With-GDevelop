@@ -8,6 +8,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.ArrayDeque;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.HashSet;
 import java.util.Random;
 import java.util.WeakHashMap;
@@ -16,6 +17,7 @@ import javax.microedition.lcdui.Canvas;
 import org.allbinary.game.configuration.persistance.JSONPersistance;
 import org.allbinary.game.layer.GDGameLayer;
 import org.allbinary.game.layer.GDLightMap;
+import org.allbinary.game.layer.GDRichText;
 import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.game.layer.GDViewControl;
 import org.allbinary.game.layout.GDUtil;
@@ -375,9 +377,14 @@ public final class GDInstructionState {
     }
 
     private final WeakHashMap<GDGameLayer,Boolean> switches = new WeakHashMap<>();
+    private final WeakHashMap<GDGameLayer,Boolean> previousSwitches = new WeakHashMap<>();
+    String selectedTool = "None";
+    final HashMap<GDGameLayer,GDShadowClones> shadows = new HashMap<>();
 
     public void updateSwitch(final GDGameLayer layer, final boolean initial) throws Exception {
         final boolean value = this.switches.getOrDefault(layer,initial);
+        // The layout calls this after its event sheet. Preserve the edge until the next sheet runs.
+        this.previousSwitches.put(layer,value);
         if (!this.switches.containsKey(layer)) { this.setSwitch(layer,value); }
         if (this.clicked(layer)) { this.setSwitch(layer,!value); }
     }
@@ -388,6 +395,10 @@ public final class GDInstructionState {
     }
 
     boolean checked(final GDGameLayer layer) { return this.switches.getOrDefault(layer,false); }
+
+    boolean justSwitched(final GDGameLayer layer, final boolean value) {
+        return this.checked(layer) == value && this.previousSwitches.getOrDefault(layer,false) != value;
+    }
 
     public final GDPanelControls panelControls = new GDPanelControls();
     public final GDEventForces eventForces = new GDEventForces();
@@ -805,6 +816,7 @@ public final class GDInstructionState {
         return horizontal ? point.getX() : point.getY();
     }
     final WeakHashMap<GDGameLayer,Double> sliderValues = new WeakHashMap<>();
+    final WeakHashMap<GDGameLayer,Double> sliderMaximum = new WeakHashMap<>();
     private final ArrayList<GDGameLayer> viewControls = new ArrayList<>();
     private final HashMap<Integer,GDGameLayer> controlPointers = new HashMap<>();
 
@@ -1207,8 +1219,31 @@ public final class GDInstructionState {
         this.flash(layer, behavior, kind, period).step(layer, this, delta);
     }
 
+    public String[] childKeys(final GDSceneGlobals scene, final String path) throws Exception {
+        return this.variables.childKeys(scene,path);
+    }
+
+    public boolean bindNestedChild(final GDSceneGlobals scene, final String path, final String key,
+            final String keyVariable, final String valueVariable) throws Exception {
+        return this.bindChild(scene,this.variables.get(scene,path),key,keyVariable,valueVariable);
+    }
+
     public String[] structureKeys(final Object structure, final String[] declared) throws Exception {
         return this.variables.structureKeys(structure, declared);
+    }
+
+    public int childCount(final GDSceneGlobals scene,final String name) throws Exception {
+        return this.variables.count(scene,name);
+    }
+
+    public boolean bindArrayChild(final GDSceneGlobals scene,final String name,final int index,
+            final String keyVariable,final String valueVariable) throws Exception {
+        final Object children=this.variables.get(scene,name);
+        final String key=Integer.toString(index);
+        if (!this.variables.has(children,key)) { return false; }
+        if (!keyVariable.isEmpty()) { this.variables.set(scene,keyVariable,index); }
+        if (!valueVariable.isEmpty()) { this.variables.set(scene,valueVariable,this.variables.get(children,key)); }
+        return true;
     }
 
     public boolean bindChild(final GDSceneGlobals scene, final Object structure, final String key,
@@ -1403,11 +1438,15 @@ public final class GDInstructionState {
         this.cameraYaw = 0;
         this.hasViewRay = false;
         this.switches.clear();
+        this.previousSwitches.clear();
+        this.selectedTool = "None";
+        this.shadows.clear();
         this.panelControls.reset();
         this.joystickPads.clear();
         this.stickAngles.clear();
         this.eventForces.reset();
         this.sliderValues.clear();
+        this.sliderMaximum.clear();
         this.controlPointers.clear();
         this.viewControls.clear();
         this.sampled = false;
@@ -1781,6 +1820,10 @@ public final class GDInstructionState {
         return new GDInstructionOperands(scene,game).text(expression);
     }
 
+    public int readColor(final GDSceneGlobals scene, final GDGlobals game, final String expression) throws Exception {
+        return 0xff000000 | GDRichText.rgb(this.readText(scene,game,expression));
+    }
+
     public int readNumber(final GDSceneGlobals scene, final GDGlobals game, final String expression) throws Exception {
         return (int)this.readDecimal(scene, game, expression);
     }
@@ -1948,6 +1991,12 @@ public final class GDInstructionState {
     }
 
     public void update(final GDSceneGlobals scene) throws Exception {
+        if (!this.shadows.isEmpty()) {
+            final Iterator<GDShadowClones> trails = this.shadows.values().iterator();
+            while (trails.hasNext()) {
+                if (trails.next().expired()) { trails.remove(); }
+            }
+        }
         if (this.initialDepthPending) { this.initializeDepthOrder(); }
         this.resumeDueCalls();
         this.tweens.update(this.sceneMillis);

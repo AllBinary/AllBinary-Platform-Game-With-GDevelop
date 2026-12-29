@@ -103,6 +103,12 @@ public final class GDCurvePath {
         this.paths.put(name,track);
     }
 
+    double endpoint(final String name, final boolean horizontal) {
+        if (!this.paths.containsKey(name)) { return 0; }
+        final Track track = this.paths.get(name);
+        return horizontal ? track.x : track.y;
+    }
+
     void scale(final String name, final double x, final double y) {
         final Track result=new Track();
         for (final double[] point : this.paths.get(name).points) { result.add(x*point[0],y*point[1]); }

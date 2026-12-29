@@ -136,7 +136,10 @@ final class GDGlesWidgets extends GDSceneEventState.WidgetBindings<GlesActor> {
         return true;
     }
 
-    void set(final GlesActor widget,final double value) { widget.variables.put("Value",value); }
+    void set(final GlesActor widget,final double value) {
+        final double limit=widget.variables.getOrDefault("Maximum",this.bars.get(widget.name).maximum);
+        widget.variables.put("Value",Math.max(0,Math.min(limit,value)));
+    }
     void text(final GlesActor widget,final String value) {
         final GDGlesLabel label=this.labels.get(widget);
         label.update(value);
@@ -188,7 +191,8 @@ final class GDGlesWidgets extends GDSceneEventState.WidgetBindings<GlesActor> {
             }
             if (!this.bars.containsKey(item.name)) { continue; }
             final Bar bar=this.bars.get(item.name);
-            final double ratio=Math.max(0,Math.min(1,item.variables.get("Displayed")/bar.maximum));
+            final double maximum=item.variables.getOrDefault("Maximum",bar.maximum);
+            final double ratio=maximum>0 ? Math.max(0,Math.min(1,item.variables.get("Displayed")/maximum)) : 0;
             final double[] pad=bar.padding;
             bar.background.move(item.x,item.y);
             bar.background.resize(item.width,item.height);

@@ -15,6 +15,7 @@ Created By: Travis Berthelot
 
 <xsl:stylesheet version="1.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
+    <xsl:import href="../GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDInstructionLiteral.xsl" />
 
     <xsl:template name="variablesStructuresChildren" >
         <xsl:param name="totalRecursions" />
@@ -40,7 +41,9 @@ Created By: Travis Berthelot
             public JSONObject <xsl:if test="number(name) = name">n</xsl:if><xsl:value-of select="name" />JSONObject = JSONObject.NULL_OBJECT;
             public JSONArray <xsl:if test="number(name) = name">n</xsl:if><xsl:value-of select="name" />JSONArray = JSONArray.NULL_ARRAY;
             
-            <xsl:if test="number(name) = name" >
+            <!-- A typed Size accessor only identifies a unique structure for a single numeric child.
+                 Multiple children retain their individual accessors and named lookup. -->
+            <xsl:if test="number(name) = name and count(../children[type='structure' and number(name)=name])=1" >
             public GDStructure<xsl:value-of select="name" /> get<xsl:value-of select="$parentName" />Size() {
                 return this.get<xsl:value-of select="name" />();
             }
@@ -70,7 +73,7 @@ Created By: Travis Berthelot
             public int <xsl:value-of select="name"/> = 0;
             </xsl:if>
             <xsl:if test="not(number(value) = value) and not($swipeCoordinate)" >
-            public String <xsl:if test="string-length(name) and contains('0123456789',substring(name,1,1))">_</xsl:if><xsl:value-of select="name" /> = <xsl:if test="string-length(value) = 0" >stringUtil.EMPTY_STRING</xsl:if><xsl:if test="string-length(value) > 0" >"<xsl:value-of select="value" />"</xsl:if>;
+            public String <xsl:if test="string-length(name) and contains('0123456789',substring(name,1,1))">_</xsl:if><xsl:value-of select="name" /> = <xsl:if test="string-length(value) = 0" >stringUtil.EMPTY_STRING</xsl:if><xsl:if test="string-length(value) > 0" >"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="value"/></xsl:call-template>"</xsl:if>;
             </xsl:if>
             <xsl:if test="number(value) = value" >
             public <xsl:choose><xsl:when test="number(value) != floor(number(value))">double</xsl:when><xsl:otherwise>int</xsl:otherwise></xsl:choose><xsl:text> </xsl:text><xsl:if test="string-length(name) and contains('0123456789',substring(name,1,1))">_</xsl:if><xsl:value-of select="name" /> = <xsl:value-of select="value" />;

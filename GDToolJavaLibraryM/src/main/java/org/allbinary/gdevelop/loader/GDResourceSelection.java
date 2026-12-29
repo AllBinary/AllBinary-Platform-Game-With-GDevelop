@@ -63,6 +63,15 @@ public class GDResourceSelection {
         return this.firstFrames.contains(name.toUpperCase(Locale.ROOT));
     }
 
+    private void indexImage(final String resource) {
+        final String image = resource.replace('\\', '/');
+        final int start = image.lastIndexOf('/') + 1;
+        final int end = image.lastIndexOf('.');
+        if (end > start) {
+            this.firstFrames.add(image.substring(start, end).toUpperCase(Locale.ROOT));
+        }
+    }
+
     private void collectFrames(final JSONObject parent, final String key) {
         final JSONArray items = parent.optJSONArray(key);
         if (items == null) { return; }
@@ -72,16 +81,13 @@ public class GDResourceSelection {
             if ("directions".equals(key)) {
                 final JSONArray frames = item.optJSONArray("sprites");
                 if (frames != null && frames.length() > 0 && frames.get(0) instanceof JSONObject) {
-                    final String image = frames.getJSONObject(0).optString("image").replace('\\', '/');
-                    final int start = image.lastIndexOf('/') + 1;
-                    final int end = image.lastIndexOf('.');
-                    if (end > start) {
-                        this.firstFrames.add(image.substring(start, end).toUpperCase(Locale.ROOT));
-                    }
+                    this.indexImage(frames.getJSONObject(0).optString("image"));
                 }
             } else if ("animations".equals(key)) {
                 this.collectFrames(item, "directions");
             } else if ("objects".equals(key)) {
+                // A panel texture such as hud_32.png is an independent image, even with a numeric suffix.
+                if (item.has("texture")) { this.indexImage(item.optString("texture")); }
                 this.collectFrames(item, "animations");
             } else if ("eventsFunctionsExtensions".equals(key)) {
                 this.collectFrames(item, "eventsBasedObjects");

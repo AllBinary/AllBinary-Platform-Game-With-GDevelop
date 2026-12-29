@@ -31,9 +31,9 @@ public class GDEventFactory
         final GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
         final GDEventTypeFactory eventTypeFactory = GDEventTypeFactory.getInstance();
         String type = jsonObject.getString(gdProjectStrings.TYPE);
-        // Scene3D parses literal camera setup separately. Keep the event type here
-        // without evaluating the inline code or treating it as a standard event.
-        if (Boolean.getBoolean("gd.web.sceneResources") && "BuiltinCommonInstructions::JsCode".equals(type)) {
+        // Keep only event metadata. Platform templates report unsupported script
+        // events separately and Scene3D reads its literal camera settings.
+        if ("BuiltinCommonInstructions::JsCode".equals(type)) {
             return new GDEvent(type, jsonObject);
         }
         type = eventTypeFactory.get(type);

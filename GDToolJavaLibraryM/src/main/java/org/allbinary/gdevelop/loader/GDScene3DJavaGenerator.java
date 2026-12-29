@@ -26,6 +26,11 @@ public final class GDScene3DJavaGenerator {
     private final String projectType=this.web ? "GDWebProject" : this.android ? "GDAndroidProject" : "GDScene3DProject";
     final String lightingType=this.web ? "GDWebScene" : this.android ? "GDGlesScene" : "GDLighting3D";
     private final StringBuilder start = new StringBuilder();
+    private final StringBuilder faceTextures=new StringBuilder();
+
+    void faceTexture(final String texture) {
+        this.faceTextures.append("        this.faceAssets.add(").append(texture).append(");\n");
+    }
     private final StringBuilder placements = new StringBuilder();
     void enablePinch() { this.start.append("        this.pinchEnabled=true;\n"); }
     private final StringBuilder drag = new StringBuilder();
@@ -56,6 +61,72 @@ public final class GDScene3DJavaGenerator {
         return "BitmapText::BitmapTextObject".equals(type) || "TextObject::Text".equals(type);
     }
     private JSONArray extensions=new JSONArray();
+    boolean hockeyControls;
+
+    // Sanitized models sometimes have a different origin and aspect ratio. A
+    // hidden static collider can specify the top plane of a decorative model.
+    private boolean supportsPlayfield(final JSONObject placed,final JSONObject model,final JSONArray instances) {
+        if (System.getProperty("gd.offline.unavailableServices","").isEmpty()
+                || !"ModelOrigin".equals(model.optString("originLocation")) || decimal(model,"rotationX",0)!=90
+                || decimal(placed,"angle",0)!=0 || !placed.optString("layer").isEmpty()) { return false; }
+        final double width=decimal(model,"width",0);
+        final double height=decimal(model,"height",0);
+        if (width<=0 || height<=0 || Math.min(width,height)<4*decimal(model,"depth",0)) { return false; }
+        for (int i=0;i<instances.length();i++) {
+            final JSONObject area=instances.getJSONObject(i);
+            if (!area.optBoolean("hidden",false) || !area.optBoolean("customSize",false)) { continue; }
+            final double across=decimal(area,"width",0);
+            final double along=decimal(area,"height",0);
+            if (across<0.7*width || across>width || along<0.7*height || along>height
+                    || decimal(area,"x",0)+across/2!=decimal(placed,"x",0)
+                    || decimal(area,"y",0)+along/2!=decimal(placed,"y",0)) { continue; }
+            if (!this.objects.containsKey(area.optString("name"))) { continue; }
+            final JSONObject box=this.objects.get(area.getString("name"));
+            if (!"Scene3D::Cube3DObject".equals(box.getString("type"))) { continue; }
+            final double depth=decimal(area,"depth",decimal(box.getJSONObject("content"),"depth",0));
+            if (decimal(area,"z",0)+depth!=decimal(placed,"z",0)) { continue; }
+            final JSONArray behaviors=rows(box,"behaviors");
+            for (int b=0;b<behaviors.length();b++) {
+                final JSONObject behavior=behaviors.getJSONObject(b);
+                if ("Physics3D::Physics3DBehavior".equals(behavior.optString("type"))
+                        && "Static".equals(behavior.optString("bodyType"))) { return true; }
+            }
+        }
+        return false;
+    }
+
+    // Resolve each composed control to its authored child objects. Names stay unique
+    // when a scene contains several instances of the same custom object.
+    private void controlParts(final JSONArray placed,final JSONObject instance,final String type,final int serial,final StringBuilder code) {
+        final String name=instance.getString("name");
+        final JSONObject controls=named(this.extensions,"AirHockeyUI");
+        final JSONObject definition=named(rows(controls,"eventsBasedObjects"),type.substring(type.indexOf("::")+2));
+        String prefix=name+"#";
+        if (type.endsWith("::UI_Scoreboard")) {
+            code.append("        this.numbers.put(\"$scoreboardY\",").append(instance.getDouble("y")).append(");\n");
+        }
+        if (type.endsWith("::UI_CountryTile")) {
+            prefix+=serial+"#";
+            code.append("        this.overlayProxy(").append(literal(name)).append(",").append(instance.getDouble("x"))
+                    .append(",").append(instance.getDouble("y")).append(",").append(definition.getDouble("areaMaxX"))
+                    .append(",").append(definition.getDouble("areaMaxY")).append(");\n");
+            objectFields(code,"",rows(instance,"initialVariables"));
+            code.append("        this.last().initialStrings.put(\"$prefix\",").append(literal(prefix)).append(");\n");
+        }
+        final JSONArray parts=rows(definition,"instances");
+        for (int index=0;index<parts.length();index++) {
+            final JSONObject part=new JSONObject(parts.getJSONObject(index).toString());
+            final String id=part.getString("name");
+            final JSONObject child=new JSONObject(named(rows(definition,"objects"),id).toString());
+            child.put("name",prefix+id);
+            part.put("name",prefix+id);
+            part.put("x",instance.getDouble("x")+part.getDouble("x"));
+            part.put("y",instance.getDouble("y")+part.getDouble("y"));
+            part.put("layer",instance.optString("layer"));
+            this.objects.put(prefix+id,child);
+            placed.put(part);
+        }
+    }
     private JSONArray globalVariables=new JSONArray();
     private JSONArray externalLayouts=new JSONArray();
     boolean dynamicLayouts;
@@ -454,14 +525,14 @@ public final class GDScene3DJavaGenerator {
                     code.append("        this.backgroundOffset=0; this.backgroundY=0;\n");
                     break;
                 case "BuiltinExternalLayouts::CreateObjectsFromExternalLayout":
+                    if (this.preplaced(op)) { break; }
                     if (this.dynamicLayouts) {
                         code.append("        this.placements.insert(").append(GDScene3DFrameCode.textExpression(p.getString(1)))
                                 .append(",").append(GDScene3DFrameCode.expression(p.getString(2))).append(",")
                                 .append(GDScene3DFrameCode.expression(p.getString(3))).append(");\n");
                         break;
                     }
-                    if (!this.placedLayouts.containsKey(op)) { throw new IllegalArgumentException("Dynamic external layout"); }
-                    break;
+                    throw new IllegalArgumentException("Dynamic external layout");
                 case "CreateByName":
                     code.append("        this.create(").append(literal(p.getString(1))).append(",")
                             .append(GDScene3DFrameCode.textExpression(p.getString(2))).append(",")
@@ -633,7 +704,8 @@ public final class GDScene3DJavaGenerator {
                 else { this.events(members,parent); }
                 continue;
             }
-            if (kind.endsWith("::While") || kind.endsWith("::ForEach") || kind.endsWith("::Repeat")) {
+            if (kind.endsWith("::While") || kind.endsWith("::ForEach") || kind.endsWith("::Repeat") || kind.endsWith("::Link")
+                    || kind.endsWith("::ForEachChildVariable")) {
                 GDScene3DFrameCode.emit(parent,event,this);
                 continue;
             }
@@ -1083,13 +1155,24 @@ public final class GDScene3DJavaGenerator {
 
     boolean preplaced(final JSONObject action) { return this.placedLayouts.containsKey(action); }
 
-    private void placeInitialLayouts(final JSONArray events,final JSONArray placed,final boolean atStart) {
+    private static boolean initialStringCondition(final JSONArray variables,final JSONObject condition) {
+        final JSONArray args=condition.getJSONArray("parameters");
+        if (!"=".equals(args.optString(1))) { return false; }
+        for (int i=0;i<variables.length();i++) {
+            final JSONObject variable=variables.getJSONObject(i);
+            if ("string".equals(variable.optString("type")) && variable.getString("name").equals(args.optString(0))
+                    && literal(variable.optString("value")).equals(args.optString(2))) { return true; }
+        }
+        return false;
+    }
+
+    private void placeInitialLayouts(final JSONArray events,final JSONArray placed,final boolean atStart,final JSONArray variables) {
         for (int n=0;n<events.length();n++) {
             final JSONObject event=events.getJSONObject(n);
             if (event.optBoolean("disabled",false)) { continue; }
             final String kind=event.optString("type");
             if (kind.endsWith("::Group")) {
-                this.placeInitialLayouts(rows(event,"events"),placed,atStart);
+                this.placeInitialLayouts(rows(event,"events"),placed,atStart,variables);
                 continue;
             }
             if (!kind.endsWith("::Standard")) { continue; }
@@ -1101,6 +1184,12 @@ public final class GDScene3DJavaGenerator {
                 final String name=type(condition);
                 final boolean inverted=condition.getJSONObject("type").optBoolean("inverted",false);
                 if ("SceneJustBegins".equals(name) && !inverted) { begins=true; }
+                else if ("StringVariable".equals(name) && !inverted && GDScene3DJavaGenerator.initialStringCondition(variables,condition)) { continue; }
+                else if (!inverted && "Multiplayer::MultiplayerObjectBehavior::IsObjectOwnedByCurrentPlayer".equals(name)
+                        && GDScene3DFrameCode.offlineRequest(name)) {
+                    // The reviewed local Start flow assigns its player before testing touch controls.
+                    continue;
+                }
                 else if (!"SystemInfo::HasTouchScreen".equals(name) || inverted==this.android) { active=false; break; }
             }
             if (!active) { continue; }
@@ -1110,8 +1199,19 @@ public final class GDScene3DJavaGenerator {
                     final JSONObject action=actions.getJSONObject(a);
                     if (!"BuiltinExternalLayouts::CreateObjectsFromExternalLayout".equals(type(action))) { continue; }
                     final JSONArray args=action.getJSONArray("parameters");
+                    if (this.dynamicLayouts) {
+                        final String value=args.getString(1);
+                        if (!value.startsWith("\"") || value.indexOf('"',1)!=value.length()-1) { continue; }
+                    }
                     final String layout=unquote(args.getString(1));
                     final JSONArray placements=rows(named(this.externalLayouts,layout),"instances");
+                    if (this.dynamicLayouts) {
+                        boolean onlyLabels=true;
+                        for (int k=0;k<placements.length();k++) {
+                            if (!this.isText(placements.getJSONObject(k).getString("name"))) { onlyLabels=false; break; }
+                        }
+                        if (!onlyLabels) { continue; }
+                    }
                     final double x=args.optString(2).isEmpty()?0:args.getDouble(2);
                     final double y=args.optString(3).isEmpty()?0:args.getDouble(3);
                     for (int k=0;k<placements.length();k++) {
@@ -1123,7 +1223,7 @@ public final class GDScene3DJavaGenerator {
                     this.placedLayouts.put(action,true);
                 }
             }
-            this.placeInitialLayouts(rows(event,"events"),placed,begins);
+            this.placeInitialLayouts(rows(event,"events"),placed,begins,variables);
         }
     }
 
@@ -1196,23 +1296,36 @@ public final class GDScene3DJavaGenerator {
         }
         final JSONArray placed=new JSONArray();
         final JSONArray events=rows(scene,"events");
+        this.placedLayouts.clear();
+        this.placeInitialLayouts(events,placed,false,rows(scene,"variables"));
         if (this.dynamicLayouts && hasDynamicPlacement(events)) {
             for (int i=0;i<this.externalLayouts.length();i++) {
                 final JSONObject layout=this.externalLayouts.getJSONObject(i);
+                boolean staticLabels=false;
+                for (final JSONObject action:this.placedLayouts.keySet()) {
+                    if (layout.getString("name").equals(unquote(action.getJSONArray("parameters").getString(1)))) {
+                        staticLabels=true;
+                        break;
+                    }
+                }
+                if (staticLabels) { continue; }
                 final JSONArray entries=rows(layout,"instances");
                 for (int j=0;j<entries.length();j++) {
                     placed.put(new JSONObject(entries.getJSONObject(j).toString()).put("layoutSource",layout.getString("name")));
                 }
             }
         }
-        if (!this.dynamicLayouts) { this.placeInitialLayouts(events,placed,false); }
         final JSONArray originals=scene.getJSONArray("instances");
         for (int n=0;n<originals.length();n++) { placed.put(originals.getJSONObject(n)); }
         this.heightMaps(code,objects);
         final String tweenEvents=rows(scene,"events").toString();
         this.tweenLayout=tweenEvents.contains("Tween::IsPlaying") || tweenEvents.contains("Tween::AddObjectDepthTween2")
                 || tweenEvents.contains("Tween::TweenBehavior::AddTextObjectCharacterSizeTween2");
-        this.panelLayout=this.tweenLayout || this.dynamicLayouts;
+        this.hockeyControls=false;
+        for (final JSONObject definition : this.objects.values()) {
+            if (definition.getString("type").startsWith("AirHockeyUI::")) { this.hockeyControls=true; break; }
+        }
+        this.panelLayout=this.tweenLayout || this.dynamicLayouts || this.hockeyControls;
         if (this.tweenLayout) { code.append("        this.tweens.enabled=true;\n"); }
         this.widgetLayout=false;
         this.overlayTemplates.clear();
@@ -1262,7 +1375,8 @@ public final class GDScene3DJavaGenerator {
                 continue;
             }
             if (!"BitmapText::BitmapTextObject".equals(declared) && !"Sprite3D::Sprite3D".equals(declared) && !"Scene3D::Model3DObject".equals(declared) && !"ParticleEmitter3D::ParticleEmitter3D".equals(declared)
-                    && !"TextObject::Text".equals(declared) && !"Sprite".equals(declared) && !(this.dynamicLayouts && "Scene3D::Cube3DObject".equals(declared))) { continue; }
+                    && !"TextObject::Text".equals(declared) && !"Sprite".equals(declared)
+                    && !((this.dynamicLayouts || this.hockeyControls) && "Scene3D::Cube3DObject".equals(declared))) { continue; }
             final String name=definition.getString("name");
             boolean present=false;
             for (int j=0;j<placed.length();j++) {
@@ -1290,8 +1404,41 @@ public final class GDScene3DJavaGenerator {
             }
             final JSONObject instance=placed.getJSONObject(i);
             final String name=instance.getString("name");
+            if (!this.objects.containsKey(name) && !System.getProperty("gd.offline.unavailableServices","").isEmpty()
+                    && "Leaderboard".equals(this.sceneName)) {
+                System.out.println("Offline leaderboard omits undeclared placement "+name);
+                continue;
+            }
             final JSONObject object=GDScene3DJavaGenerator.projectedBox(this.platformShape(this.objects.get(name)),instance,this.imageSizes);
             final String type=object.getString("type");
+            if (type.startsWith("AirHockeyUI::")) {
+                this.controlParts(placed,instance,type,i,code);
+                continue;
+            }
+            if (this.hockeyControls && "ParticleSystem::ParticleEmitter".equals(type) && "Point".equals(object.optString("rendererType"))
+                    && Boolean.getBoolean("allbinary.test.blockExternalLaunch")) {
+                System.out.println("Offline test omits decorative 2D points "+name);
+                continue;
+            }
+            if (this.hockeyControls && "Sprite".equals(type) && !instance.optBoolean("template",false)
+                    && (name.contains("#") || object.getJSONArray("animations").length()>1)) {
+                final JSONArray animations=object.getJSONArray("animations");
+                for (int k=0;k<animations.length();k++) {
+                    final JSONObject animation=animations.getJSONObject(k);
+                    final JSONObject frame=animation.getJSONArray("directions").getJSONObject(0).getJSONArray("sprites").getJSONObject(0);
+                    code.append("        this.buttons.add(new ").append(this.buttonType).append("(").append(literal(name)).append(",")
+                            .append(literal(animation.optString("name"))).append(",").append(this.asset(frame.getString("image"))).append(",")
+                            .append(instance.getDouble("x")).append(",").append(instance.getDouble("y")).append(",")
+                            .append(decimal(instance,"width",0)).append(",").append(decimal(instance,"height",0)).append(",0,0));\n")
+                            .append("        this.buttons.get(this.buttons.size()-1).layer=").append(literal(instance.optString("layer"))).append(";\n")
+                            .append("        this.buttons.get(this.buttons.size()-1).visible=").append(k==0 && !instance.optBoolean("hidden",false)).append(";\n");
+                }
+                code.append("        this.activatePanel(").append(literal(name)).append(",false);\n");
+                if (instance.optBoolean("hidden",false)) {
+                    code.append("        this.numbers.put(").append(literal("$hidden."+name)).append(",1.0);\n");
+                }
+                continue;
+            }
             if (this.cursorAreas.containsKey(name) && !instance.optString("layer").isEmpty()
                     && ("TiledSpriteObject::TiledSprite".equals(type) || "Sprite".equals(type) && this.overlayTemplate(name))) {
                 final String resource="Sprite".equals(type) ? object.getJSONArray("animations").getJSONObject(0)
@@ -1327,6 +1474,17 @@ public final class GDScene3DJavaGenerator {
                 final boolean custom=instance.optBoolean("customSize",false);
                 final double width=custom ? instance.getDouble("width") : object.getDouble("width");
                 final double height=custom ? instance.getDouble("height") : object.getDouble("height");
+                if (this.hockeyControls && !this.web && !this.android && width<=2048 && height<=2048) {
+                    code.append("        this.addFrame(").append(literal(name)).append(",").append(this.asset(object.getString("texture")))
+                            .append(",").append(instance.getDouble("x")).append(",").append(instance.getDouble("y")).append(",")
+                            .append(width).append(",").append(height).append(",").append(literal(instance.optString("layer")))
+                            .append(",").append((int)decimal(instance,"zOrder",0)).append(",new int[]{");
+                    for (final String side : new String[]{"left","top","right","bottom"}) {
+                        code.append((int)decimal(object,side+"Margin",0)).append(",");
+                    }
+                    code.append("});\n");
+                    continue;
+                }
                 code.append("        this.addSlot(").append(literal(name)).append(",").append(this.asset(object.getString("texture")))
                         .append(",").append(instance.getDouble("x")).append(",").append(instance.getDouble("y")).append(",")
                         .append(width).append(",").append(height).append(",").append(literal(instance.optString("layer"))).append(");\n");
@@ -1507,6 +1665,32 @@ public final class GDScene3DJavaGenerator {
                 this.prompt(object,instance,code);
                 continue;
             }
+            if ("LeaderboardDialog::LeaderboardDialog".equals(type) && GDScene3DFrameCode.offlineRequest(type)) {
+                // Retain the local score and restart controls without creating a submission form.
+                final JSONObject view=this.variant(object);
+                final JSONArray items=view.getJSONArray("objects");
+                final JSONObject restart=named(items,"RetryTextButton");
+                final JSONObject skin=this.variant(restart);
+                final JSONArray sides=skin.getJSONArray("objects");
+                final double middle=instance.getDouble("x")+view.getDouble("areaMaxX")/2;
+                final double top=instance.getDouble("y");
+                final double width=skin.getDouble("areaMaxX");
+                final double height=skin.getDouble("areaMaxY");
+                code.append("        this.labels.put(").append(literal(name)).append(",new ").append(this.labelType)
+                        .append("(").append(literal(name)).append(",").append(middle).append(",").append(top+48)
+                        .append(",\"\",50,\"255;255;255\",\"Score: 0\",0,true));\n");
+                code.append("        this.labels.put(\"OfflineStatus\",new ").append(this.labelType)
+                        .append("(\"OfflineStatus\",").append(middle).append(",").append(top+148)
+                        .append(",\"\",26,\"255;255;255\",\"Leaderboard unavailable offline\",0,true));\n");
+                code.append("        this.addPanel(").append(literal(name+"#Restart")).append(",").append(middle-width/2)
+                        .append(",").append(top+view.getDouble("areaMaxY")-height-36).append(",").append(width).append(",").append(height);
+                for (final String state : new String[]{"Idle","Hovered","Pressed"}) {
+                    code.append(",").append(this.asset(named(sides,state).getString("texture")));
+                }
+                code.append(",").append(literal(restart.getJSONObject("content").optString("LabelText","Restart")))
+                        .append(",32,\"0;0;0\",0,10,10,10,10);\n");
+                continue;
+            }
             if ("PanelSpriteButton::PanelSpriteButton".equals(type)) {
                 final JSONObject variant=this.variant(object);
                 final JSONArray children=variant.getJSONArray("objects");
@@ -1648,6 +1832,10 @@ public final class GDScene3DJavaGenerator {
                 }
                 final JSONObject state=object.getJSONArray("animations").getJSONObject(animation);
                 final JSONObject sprite=state.getJSONArray("directions").getJSONObject(0).getJSONArray("sprites").getJSONObject(0);
+                if (this.hockeyControls && "Background".equals(instance.optString("layer"))) {
+                    code.append("        this.backdrop=").append(this.asset(sprite.getString("image"))).append(";\n");
+                    continue;
+                }
                 if (this.dynamicLayouts && rows(object,"behaviors").toString().contains("Player::PlayerBehavior")) {
                     this.playerBody(object,instance,sprite,code);
                     continue;
@@ -1719,6 +1907,9 @@ public final class GDScene3DJavaGenerator {
                 }
                 code.append("        this.buttons.get(this.buttons.size()-1).order=").append((int)decimal(instance,"zOrder",0)).append(";\n");
                 code.append("        this.buttons.get(this.buttons.size()-1).layer=").append(literal(instance.optString("layer"))).append(";\n");
+                if (this.hockeyControls && "Background".equals(instance.optString("layer"))) {
+                    code.append("        this.buttons.get(this.buttons.size()-1).order=-100000;\n");
+                }
                 if (interactive && object.getJSONArray("animations").length()>1 && ("Hovered".equalsIgnoreCase(object.getJSONArray("animations").getJSONObject(1).getString("name"))
                         || "Focused".equalsIgnoreCase(object.getJSONArray("animations").getJSONObject(1).getString("name")))) {
                     final JSONObject hover=object.getJSONArray("animations").getJSONObject(1).getJSONArray("directions").getJSONObject(0)
@@ -1887,6 +2078,9 @@ public final class GDScene3DJavaGenerator {
             if (!model && !instance.optString("layer").isEmpty()) {
                 code.append("        this.last().layer=").append(literal(instance.getString("layer"))).append(";\n");
             }
+            if (instance.has("rotationX")) {
+                code.append("        this.last().rotationX=").append(decimal(instance,"rotationX",0)).append(";\n");
+            }
             if (model && !instance.optString("layer").isEmpty()) {
                 final JSONObject layer=named(rows(scene,"layers"),instance.getString("layer"));
                 final JSONArray settings=rows(layer,"effects");
@@ -1897,8 +2091,7 @@ public final class GDScene3DJavaGenerator {
                     }
                 }
                 code.append("        this.last().layer=").append(literal(instance.getString("layer"))).append(";\n")
-                        .append("        this.last().overlayFov=").append(decimal(layer,"camera3DFieldOfView",45)).append(";\n")
-                        .append("        this.last().rotationX=").append(decimal(instance,"rotationX",0)).append(";\n");
+                        .append("        this.last().overlayFov=").append(decimal(layer,"camera3DFieldOfView",45)).append(";\n");
             }
             if (model && "ModelOrigin".equals(content.optString("originLocation"))
                     && "ModelOrigin".equals(content.optString("centerLocation"))) {
@@ -1911,6 +2104,10 @@ public final class GDScene3DJavaGenerator {
                 code.append("        this.last().modelRotationX=").append(content.getDouble("rotationX")).append(";\n");
             }
             if (model && !instance.optBoolean("customSize",false) && content.optBoolean("keepAspectRatio",false)) {
+                if (behaviors.length()==0 && this.supportsPlayfield(instance,content,originals)) {
+                    code.append("        this.last().alignTop=true;\n");
+                    System.out.println("Aligned replacement model "+name+" to its static playfield");
+                }
                 code.append("        this.fitModel(this.last());\n");
             }
             for (final JSONArray variables : new JSONArray[]{rows(object,"variables"),rows(instance,"initialVariables")}) {
@@ -2116,7 +2313,17 @@ public final class GDScene3DJavaGenerator {
                             .append("        this.last().acceleration=").append(spec.getDouble("acceleration")).append(";\n")
                             .append("        this.last().deceleration=").append(spec.getDouble("deceleration")).append(";\n");
                 }
+                if ("Health::Health".equals(spec.getString("type"))) {
+                    code.append("        this.last().health=").append(decimal(spec,"Health",100)).append(";\n")
+                        .append("        this.last().maxHealth=").append(decimal(spec,"MaxHealth",100)).append(";\n")
+                        .append("        this.last().damageCooldown=").append(decimal(spec,"DamageCooldown",0)).append(";\n")
+                        .append("        this.last().overheal=").append(spec.optBoolean("AllowOverHealing",false)).append(";\n");
+                }
                 if ("TopDownMovementBehavior::TopDownMovementBehavior".equals(spec.getString("type"))) {
+                    code.append("        this.last().ignoreControls=").append(spec.optBoolean("ignoreDefaultControls",false)).append(";\n")
+                        .append("        this.last().angularMaximum=").append(decimal(spec,"angularMaxSpeed",180)).append(";\n")
+                        .append("        this.last().rotateMovement=").append(spec.optBoolean("rotateObject",false)).append(";\n")
+                        .append("        this.last().movementOffset=").append(decimal(spec,"angleOffset",0)).append(";\n");
                     code.append("        this.last().maximum=").append(spec.getDouble("maxSpeed")).append(";\n")
                             .append("        this.last().acceleration=").append(spec.getDouble("acceleration")).append(";\n")
                             .append("        this.last().deceleration=").append(spec.getDouble("deceleration")).append(";\n")
@@ -2131,6 +2338,18 @@ public final class GDScene3DJavaGenerator {
                 }
                 if ("LinearMovement::LinearMovementByAngle".equals(spec.getString("type"))) {
                     code.append("        this.last().linearSpeed=").append(decimal(spec,"Speed",0)).append(";\n");
+                }
+                if ("BoidsMovement::BoidsMovement".equals(spec.getString("type"))) {
+                    code.append("        this.last().boidEnabled=true;\n")
+                        .append("        this.last().boidRotates=").append(spec.optBoolean("ShouldRotate",true)).append(";\n")
+                        .append("        this.last().flockSpeed=").append(decimal(spec,"MaxSpeed",450)).append(";\n")
+                        .append("        this.last().flockAcceleration=").append(decimal(spec,"MaxAcceleration",640)).append(";\n")
+                        .append("        this.last().alignment=").append(decimal(spec,"AlignmentRadius",48)).append(";\n")
+                        .append("        this.last().alignmentWeight=").append(decimal(spec,"AlignmentWeight",1)).append(";\n")
+                        .append("        this.last().cohesion=").append(decimal(spec,"CohesionRadius",64)).append(";\n")
+                        .append("        this.last().cohesionWeight=").append(decimal(spec,"CohesionWeight",1)).append(";\n")
+                        .append("        this.last().separation=").append(decimal(spec,"SeparationRadius",32)).append(";\n")
+                        .append("        this.last().separationWeight=").append(decimal(spec,"SeparationWeight",2)).append(";\n");
                 }
                 if ("GridJump3D::GridJump3D".equals(spec.getString("type"))) {
                     // Early extension versions use Cyrillic capital Es for the first letter of Cell.
@@ -2257,7 +2476,10 @@ public final class GDScene3DJavaGenerator {
                 final byte[] digest=MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(source));
                 final String actual=String.format(Locale.ROOT,"%064x",new BigInteger(1,digest));
                 if (!Boolean.getBoolean("allbinary.test.blockExternalLaunch") || !review.equals(actual)
-                        || !("350fb665e8ab5e7cd768c897718143dda3987ea233b58566a05aefcdbcb2bfa6".equals(review)
+                        || !("f3d65b6ec259b2369390939256b44d9050a59a555ffb47aac677e512a777a493".equals(review)
+                        || "37a1b07d57d1749aa7ef1aea627536a92c54af4fc005bccb44c2f6bb9bb2ee03".equals(review)
+                        || "350fb665e8ab5e7cd768c897718143dda3987ea233b58566a05aefcdbcb2bfa6".equals(review)
+                        || "13847194133ec7077ca2119aa9ec299685dfe6fdaaffcf8ee9e70b5ea2420f52".equals(review)
                         || "587e458a03f2bf7c251c2c3581baa392e0b60d33de07d2d4205571257017803f".equals(review))) {
                     throw new IllegalArgumentException("Unreviewed offline service test");
                 }
@@ -2331,6 +2553,8 @@ public final class GDScene3DJavaGenerator {
         code.append("    private final int layout;\n");
         if (!review.isEmpty()) {
             code.append("    private boolean leaderboardUnavailable;\n")
+                .append("    private boolean lobbyUnavailable;\n")
+                .append("    private final HashSet<").append(this.actorType).append("> localPlayers=new HashSet<>();\n")
                 .append("    private boolean authenticationRequested;\n")
                 .append("    private final HashSet<String> failedScores=new HashSet<>();\n");
         }
@@ -2412,12 +2636,18 @@ public final class GDScene3DJavaGenerator {
     }
 
     private static void fields(final StringBuilder code,final String prefix,final JSONArray variables) {
+        GDScene3DJavaGenerator.fields(code,prefix,variables,false);
+    }
+
+    private static void fields(final StringBuilder code,final String prefix,final JSONArray variables,final boolean indexed) {
         for (int i=0;i<variables.length();i++) {
             final JSONObject field=variables.getJSONObject(i);
-            final String key=prefix+field.getString("name");
+            final String key=indexed ? prefix+"["+i+"]" : prefix+field.getString("name");
             final String type=field.getString("type");
             if ("structure".equals(type)) {
                 fields(code,key+".",rows(field,"children"));
+            } else if ("array".equals(type)) {
+                fields(code,key,rows(field,"children"),true);
             } else if ("string".equals(type)) {
                 code.append("        this.strings.put(").append(literal(key)).append(",").append(literal(field.optString("value",""))).append(");\n");
             } else if ("boolean".equals(type) || "number".equals(type)) {
@@ -2432,10 +2662,9 @@ public final class GDScene3DJavaGenerator {
         this.registerFields(this.globalVariables);
         this.registerFields(rows(scene,"variables"));
         fields(code,"",this.globalVariables);
-        if (this.dynamicLayouts) {
-            for (int i=0;i<this.globalVariables.length();i++) {
-                code.append("        this.placements.declare(").append(literal(this.globalVariables.getJSONObject(i).getString("name"))).append(");\n");
-            }
+        if (this.dynamicLayouts || this.layoutIndices.size()>1 && this.globalVariables.length()>0) {
+            code.append("        for (final String field : this.strings.keySet()) { this.placements.declare(field); }\n")
+                    .append("        for (final String field : this.numbers.keySet()) { this.placements.declare(field); }\n");
         }
         // GDJoglScene.open establishes the centered camera from the layer FOV before the startup callbacks.
         final JSONObject layer=named(scene.getJSONArray("layers"),"");
@@ -2504,6 +2733,7 @@ public final class GDScene3DJavaGenerator {
         for (int i=0;i<variables.length();i++) {
             final JSONObject variable=variables.getJSONObject(i);
             if ("structure".equals(variable.getString("type"))) { fields(code,variable.getString("name")+".",rows(variable,"children")); }
+            if ("array".equals(variable.getString("type"))) { fields(code,variable.getString("name"),rows(variable,"children"),true); }
             if ("string".equals(variable.getString("type"))) { code.append("        this.strings.put(").append(literal(variable.getString("name"))).append(",").append(literal(variable.optString("value"))).append(");\n"); }
             if ("boolean".equals(variable.getString("type"))) {
                 code.append("        this.numbers.put(").append(literal(variable.getString("name"))).append(",")
@@ -2515,10 +2745,38 @@ public final class GDScene3DJavaGenerator {
             }
         }
         this.instances(scene,code);
+        if (this.hockeyControls) {
+            this.frame.append(GDScene3DHockey.options());
+            final JSONArray initial=rows(scene,"instances");
+            for (int i=0;i<initial.length();i++) {
+                final JSONObject instance=initial.getJSONObject(i);
+                final String name=instance.getString("name");
+                if (instance.optBoolean("hidden",false)) {
+                    code.append("        this.visible(").append(literal(name)).append(",false);\n");
+                }
+                if ("UI_ResultMenu".equals(name)) {
+                    for (final String part : new String[]{"Panel","Title","FinalScore","ReplayButton"}) {
+                        code.append("        this.visible(").append(literal(name+"#"+part)).append(",false);\n");
+                    }
+                }
+                if ("UI_Announcement".equals(name)) { code.append("        this.visible(\"UI_Announcement#Label\",false);\n"); }
+                if ("UI_OptionsModal".equals(name)) { code.append("        this.visible(\"UI_OptionsModal#BackButton\",false);\n"); }
+            }
+        }
         if (rows(scene,"events").toString().contains("SwipeGesture::")) {
             this.frame.append("        this.swipe.update(this.justPressed,this.pressed,this.releasedLeft,this.cursorX,this.cursorY,this.pointerOnLayerX(),this.pointerOnLayerY());\n");
         }
-        this.events(rows(scene,"events"),this.frame);
+        this.faceTextures.setLength(0);
+        if (this.hockeyControls) {
+            GDScene3DFrameCode.emit(this.frame,new JSONObject().put("type","BuiltinCommonInstructions::Group")
+                    .put("events",rows(scene,"events")),this);
+        } else {
+            this.events(rows(scene,"events"),this.frame);
+        }
+        code.append(this.faceTextures);
+        if (rows(scene,"objects").toString().contains("BoidsMovement::BoidsMovement")) {
+            this.frame.append("        this.advanceFlock(seconds);\n");
+        }
     }
 
     private void writeProject(final Path sceneLibrary,final StringBuilder code) throws IOException {

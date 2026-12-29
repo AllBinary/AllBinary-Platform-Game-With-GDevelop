@@ -470,7 +470,7 @@ Created By: Travis Berthelot
                         </xsl:for-each>
                     </xsl:if>
                     // Publish motion to the event sheet before post-event cleanup.
-                    <xsl:for-each select="objects[behaviors/type='AdvancedProjectile::AdvancedProjectile' or name=../events//actions[type/value='FireBullet::FireBullet::FireTowardPosition' or type/value='FireBullet::FireBullet::Fire']/parameters[5] or name=../events//actions[type/value='AddForceTowardObject' and parameters[4]='1']/parameters[1] or name=../events//actions[type/value='AddForceTowardPosition']/parameters[1] or name=../events//actions[type/value='AddForceAL' and parameters[4]='1' and (contains(parameters[3],'.Value(') or ancestor::events[conditions/type/value='RepeatEveryXSeconds::Repeat']/actions[type/value='Create']/parameters[2]=parameters[1])]/parameters[1] or name=../events//actions[type/value='AddForceXY' and parameters[4]='1']/parameters[1]]">
+                    <xsl:for-each select="objects[behaviors/type='AdvancedProjectile::AdvancedProjectile' or name=../events//actions[type/value='FireBullet::FireBullet::FireTowardPosition' or type/value='FireBullet::FireBullet::Fire']/parameters[5] or name=../events//actions[type/value='AddForceTowardObject' and parameters[4]='1']/parameters[1] or name=../events//actions[type/value='AddForceTowardPosition']/parameters[1] or name=../events//actions[type/value='AddForceAL' and parameters[4]='1' and (contains(parameters[3],'.Value(') or ../actions[type/value='PickAllInstances']/parameters[2]=parameters[1] or ancestor::events[conditions/type/value='RepeatEveryXSeconds::Repeat']/actions[type/value='Create']/parameters[2]=parameters[1])]/parameters[1] or name=../events//actions[type/value='AddForceXY' and parameters[4]='1']/parameters[1]]">
                         this.globals.instructions.eventForces.step(this.globals.<xsl:value-of select="name"/>GDGameLayerList, this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
                     </xsl:for-each>
                         <xsl:for-each select="objects/behaviors">
@@ -490,7 +490,7 @@ Created By: Travis Berthelot
                                 </xsl:for-each>
                                 });
                             </xsl:if>
-                            <xsl:if test="($definition/eventsFunctions/parameters/type = 'objectEffectName' or type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement') and $definition/eventsFunctions/name='doStepPreEvents'">
+                            <xsl:if test="($definition/eventsFunctions/parameters/type = 'objectEffectName' or type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement' or (type='Health::Health' and $definition/propertyDescriptors[name='CurrentHealth'])) and $definition/eventsFunctions/name='doStepPreEvents'">
                         ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__doStepPreEventsGDNode)
                                 .stepBehavior(this.globals.<xsl:value-of select="../name"/>GDGameLayerList, "<xsl:value-of select="name"/>", new String[][] {
                                 <xsl:for-each select="$definition/propertyDescriptors">
@@ -754,8 +754,16 @@ Created By: Travis Berthelot
                                    "<xsl:choose><xsl:when test="stringParameters/color"><xsl:value-of select="stringParameters/color"/></xsl:when><xsl:otherwise>255;255;255</xsl:otherwise></xsl:choose>");
                                </xsl:for-each>
                                </xsl:if>
-                               <xsl:if test="behaviors[type='BoidsMovement::BoidsMovement'] and ../events//actions[type/value='BoidsMovement::BoidsMovement::MoveToObject']">
+                               <xsl:if test="behaviors[type='BoidsMovement::BoidsMovement'] and ../events//actions[starts-with(type/value,'BoidsMovement::BoidsMovement::')]">
                                    if (index==0) {
+                                       for (int member=0;member&lt;this.globals.<xsl:value-of select="name"/>GDGameLayerList.size();member++) {
+                                           final GDGameLayer bird=(GDGameLayer)this.globals.<xsl:value-of select="name"/>GDGameLayerList.get(member);
+                                           if (this.globals.instructions.flock.needsConfiguration(bird)) {
+                                               <xsl:for-each select="behaviors[type='BoidsMovement::BoidsMovement']/*[self::MaxSpeed or self::MaxAcceleration or self::SeparationRadius or self::AlignmentRadius or self::CohesionRadius or self::SeparationWeight or self::AlignmentWeight or self::CohesionWeight]">
+                                               this.globals.instructions.flock.initial(bird,"<xsl:value-of select="name()"/>",<xsl:value-of select="number(.)"/>);
+                                               </xsl:for-each>
+                                           }
+                                       }
                                        this.globals.instructions.flock.step(this.globals.<xsl:value-of select="name"/>GDGameLayerList,
                                            this.globals.instructions.frameIndex(),layerDelta,<xsl:value-of select="not(behaviors[type='BoidsMovement::BoidsMovement']/ShouldRotate='false')"/>);
                                    }

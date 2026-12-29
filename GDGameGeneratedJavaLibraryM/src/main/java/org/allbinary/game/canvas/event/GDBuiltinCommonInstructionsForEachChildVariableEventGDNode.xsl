@@ -198,6 +198,12 @@ Created By: Travis Berthelot
                     <xsl:if test="not(contains($hasJsonObjects, 'found'))" >
                     <xsl:variable name="structure" select="ancestor::layouts[1]/variables[name=current()/iterableVariableName and type='structure']"/>
                     <xsl:choose>
+                    <xsl:when test="contains(iterableVariableName,'.') and not(contains(iterableVariableName,'['))">
+                    final String childPath = "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="iterableVariableName"/></xsl:call-template>";
+                    for (final String childKey : this.globals.instructions.childKeys(this.globals, childPath)) {
+                        if (!this.globals.instructions.bindNestedChild(this.globals, childPath, childKey,
+                                "<xsl:value-of select="keyIteratorVariableName"/>", "<xsl:value-of select="valueIteratorVariableName"/>")) { continue; }
+                    </xsl:when>
                     <xsl:when test="$structure">
                     final String[] childKeys = this.globals.instructions.structureKeys(
                         this.globals.<xsl:value-of select="iterableVariableName"/>, new String[]{
@@ -206,6 +212,15 @@ Created By: Travis Berthelot
                     for (final String childKey : childKeys) {
                         if (!this.globals.instructions.bindChild(this.globals, this.globals.<xsl:value-of select="iterableVariableName"/>,
                                 childKey, "<xsl:value-of select="keyIteratorVariableName"/>", "<xsl:value-of select="valueIteratorVariableName"/>")) { continue; }
+                    </xsl:when>
+                    <xsl:when test="not(/game/variables/name=iterableVariableName) and
+                                    not(/game/layouts[name=$layoutName]/variables/name=iterableVariableName) and
+                                    not(contains(iterableVariableName,'.')) and not(contains(iterableVariableName,'['))">
+                    // Legacy sheets can iterate a dynamically created scene array.
+                    final int size=this.globals.instructions.childCount(this.globals,"<xsl:value-of select="iterableVariableName"/>");
+                    for (int index=0;index&lt;size;index++) {
+                        if (!this.globals.instructions.bindArrayChild(this.globals,"<xsl:value-of select="iterableVariableName"/>",index,
+                                "<xsl:value-of select="keyIteratorVariableName"/>","<xsl:value-of select="valueIteratorVariableName"/>")) { continue; }
                     </xsl:when>
                     <xsl:otherwise>
                     //Array

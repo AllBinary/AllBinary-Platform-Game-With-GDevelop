@@ -475,6 +475,7 @@ final class GDGlesMesh {
 
     void fit(final GlesActor actor) {
         actor.fitUpright(this.minimum[0],this.minimum[1],this.minimum[2],this.extent[0],this.extent[1],this.extent[2]);
+        if (actor.alignTop) { actor.fit=false; return; }
         if (!actor.fit || this.extent[0]<=0 || this.extent[1]<=0 || this.extent[2]<=0) { return; }
         final boolean tilt=GDGlesMesh.side(actor.modelRotationX);
         final boolean turn=GDGlesMesh.side(actor.modelRotationZ);

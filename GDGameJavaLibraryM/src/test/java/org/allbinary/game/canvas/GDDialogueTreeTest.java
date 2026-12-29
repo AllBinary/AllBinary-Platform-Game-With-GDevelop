@@ -37,6 +37,11 @@ public final class GDDialogueTreeTest extends TestCase {
         assertTrue(this.run("CompareDialogueStateBooleanVariable","\"seen\"","True"));
         this.run("GoToNextLine");
         assertTrue(this.run("IsDialogueLineType","\"options\""));
+        TestCase.assertEquals(2,this.scene.instructions.repeatCount(this.scene,this.game,"DialogueTree::OptionsCount()"));
+        this.scene.instructions.setLoopIndex("OptionIndex",1);
+        TestCase.assertEquals("No",this.scene.instructions.readText(this.scene,this.game,
+                "DialogueTree::this.gdUtil.Option(OptionIndex)"));
+        TestCase.assertEquals("",this.scene.instructions.readText(this.scene,this.game,"DialogueTree::Option(2)"));
         this.run("SelectPreviousOption");
         assertEquals(" Yes\n>No",this.tree.expression("VerticalOptionsList",">"));
         this.run("ConfirmSelectOption");

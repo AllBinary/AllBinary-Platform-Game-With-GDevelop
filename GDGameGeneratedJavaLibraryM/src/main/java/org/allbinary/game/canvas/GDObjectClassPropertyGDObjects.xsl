@@ -74,7 +74,7 @@ Created By: Travis Berthelot
                                 </xsl:if>
                                 <xsl:if test="contains($name, 'speed') and not(contains($name, '_speed'))" >
                     <xsl:variable name="timeScaled" select="ancestor::layouts[1]//actions[type/value='SetNumberObjectVariable' and parameters[1]=current()/../name and parameters[2]=current()/name and contains(parameters[4],'TimeDelta(')]"/>
-                    public <xsl:choose><xsl:when test="$timeScaled">double</xsl:when><xsl:otherwise>int</xsl:otherwise></xsl:choose><xsl:text> </xsl:text><xsl:value-of select="name" /> = <xsl:value-of select="value" /> * GDConfig.getInstance().getScaleHack();
+                    public <xsl:choose><xsl:when test="$timeScaled or number(value)!=floor(number(value)) or ancestor::layouts[1]/instances[name=current()/../name]/initialVariables[name=current()/name and type='number' and number(value)!=floor(number(value))]">double</xsl:when><xsl:otherwise>int</xsl:otherwise></xsl:choose><xsl:text> </xsl:text><xsl:value-of select="name" /> = <xsl:value-of select="value" /> * GDConfig.getInstance().getScaleHack();
                                 </xsl:if>
                             </xsl:if>
                             <xsl:if test="not(contains(name, 'Time') or contains(name, 'Delay') or contains(name, 'MAX_VALUE') or contains($name, 'speed') or contains(name, 'score'))" >
@@ -434,6 +434,9 @@ Created By: Travis Berthelot
                         </xsl:call-template>
                     </xsl:if>
                     );
+                    <xsl:if test="gdVideoFrames &gt; 0 and gdVideoStrip &gt; 0 and gdVideoRate &gt; 0">
+                        this.configureClip(<xsl:value-of select="number(gdVideoFrames)"/>, <xsl:value-of select="number(gdVideoStrip)"/>, <xsl:value-of select="number(gdVideoRate)"/>, <xsl:value-of select="gdVideoLoop='true'"/>, <xsl:choose><xsl:when test="number(gdVideoVolume)=number(gdVideoVolume)"><xsl:value-of select="number(gdVideoVolume)"/></xsl:when><xsl:otherwise>100</xsl:otherwise></xsl:choose>);
+                    </xsl:if>
                     <xsl:if test="type='Sprite' and count(animations/directions/sprites)=count(animations) and animations/directions/sprites[points and hasCustomCollisionMask='true' and (originPoint/x!=0 or originPoint/y!=0)] and ancestor::layouts[1]//actions[type/value='Create' and contains(parameters[3],concat(current()/name,'.PointX('))]">
                         this.animationParts = new double[][][] {
                             <xsl:for-each select="animations">

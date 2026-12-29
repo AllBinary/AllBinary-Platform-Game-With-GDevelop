@@ -69,7 +69,10 @@ Created By: Travis Berthelot
                                             this.logUtil.putF("Unresolved scene " + <xsl:value-of select="parameters[2]"/>, this, this.commonStrings.PROCESS);
                                         </xsl:when>
                                         <xsl:when test="starts-with(parameters[2], 'this.gdUtil.GlobalVariableString(') or /game/variables[type='string']/name=parameters[2]">
-                                            final String targetLayout = <xsl:if test="/game/variables[type='string']/name=parameters[2]">GDGameGlobals.getInstance().</xsl:if><xsl:value-of select="parameters[2]"/>;
+                                            final String targetLayout = <xsl:choose>
+                                                <xsl:when test="starts-with(parameters[2], 'this.gdUtil.GlobalVariableString(')">this.globals.instructions.readText(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[2]"/></xsl:call-template>")</xsl:when>
+                                                <xsl:otherwise>GDGameGlobals.getInstance().<xsl:value-of select="parameters[2]"/></xsl:otherwise>
+                                            </xsl:choose>;
                                             <xsl:for-each select="/game/layouts">
                                             if ("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>".equals(targetLayout)) {
                                                 abCanvas.getCustomCommandListener().commandAction(GDGameCommandFactory.getInstance().<xsl:call-template name="upper-case"><xsl:with-param name="text" select="translate(name, ' ', '_')"/></xsl:call-template>_GD_LAYOUT, ProgressCanvasFactory.getInstance());
