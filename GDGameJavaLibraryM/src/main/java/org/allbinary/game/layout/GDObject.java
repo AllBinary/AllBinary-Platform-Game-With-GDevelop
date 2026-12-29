@@ -79,6 +79,23 @@ public class GDObject
 
     public int animation;
     public GDVideoTimeline video = GDVideoTimeline.EMPTY;
+    private static final GDTurret[] NO_TURRETS = new GDTurret[0];
+    private GDTurret[] turrets = GDObject.NO_TURRETS;
+
+    public void configureTurret(final String name, final double minimum, final double maximum,
+            final double speedMax, final double acceleration, final double deceleration, final boolean rotate) {
+        final GDTurret[] configured = new GDTurret[this.turrets.length + 1];
+        System.arraycopy(this.turrets, 0, configured, 0, this.turrets.length);
+        configured[this.turrets.length] = new GDTurret(name, minimum, maximum, speedMax, acceleration, deceleration, rotate);
+        this.turrets = configured;
+    }
+
+    public GDTurret turret(final String name) {
+        for (final GDTurret turret : this.turrets) {
+            if (turret.name.equals(name)) { return turret; }
+        }
+        throw new IllegalArgumentException("Unknown turret " + name);
+    }
 
     public void configureClip(final int frames, final int strip, final double rate, final boolean loop, final double volume) {
         this.video = new GDVideoTimeline(frames,strip,rate,loop,volume);

@@ -83,7 +83,7 @@ public class XmlUnicodeReplacer {
         
     }
 
-    /** Preserve quoted text, but leave resource identifiers and Java symbols on the normal sanitation path. */
+    /** Preserve displayed text, but leave resource identifiers and Java symbols on the normal sanitation path. */
     public static String preserveTextLiterals(final String xml) {
         final StringBuilder result=new StringBuilder();
         int previous=0;
@@ -122,7 +122,42 @@ public class XmlUnicodeReplacer {
                 escaped=code=='\\' && !escaped;
             }
         }
-        return previous==0 ? xml : result.append(xml,previous,xml.length()).toString();
+        return XmlUnicodeReplacer.preserveInitialLabels(previous==0 ? xml : result.append(xml,previous,xml.length()).toString());
+    }
+
+    // GDevelop writes the same initial label in string and content/text, outside event parameters.
+    private static String preserveInitialLabels(final String xml) {
+        final StringBuilder result = new StringBuilder();
+        int previous = 0;
+        int cursor = 0;
+        while (cursor < xml.length()) {
+            final int type = xml.indexOf("<type>TextObject::Text</type>", cursor);
+            if (type < 0) { break; }
+            cursor = type + 1;
+            final int start = xml.lastIndexOf("<objects>", type);
+            final int end = xml.indexOf("</objects>", type);
+            if (start < previous || end < 0 || xml.lastIndexOf("</objects>", type) > start) { continue; }
+            cursor = end;
+            int tag = start;
+            while (tag < end) {
+                final int value = xml.indexOf('>', tag) + 1;
+                if (value == 0 || value >= end) { break; }
+                final int next = xml.indexOf('<', value);
+                if (next < 0) { break; }
+                if (xml.startsWith("<string>", tag) || xml.startsWith("<text>", tag)) {
+                    for (int index = value; index < next; index++) {
+                        final int code = xml.codePointAt(index);
+                        if (code >= 128 && (code < 0xd800 || code >= 0xe000 && code <= 0xfffd || code >= 0x10000)) {
+                            result.append(xml, previous, index).append("&#").append(code).append(';');
+                            index += Character.charCount(code) - 1;
+                            previous = index + 1;
+                        }
+                    }
+                }
+                tag = next;
+            }
+        }
+        return previous == 0 ? xml : result.append(xml, previous, xml.length()).toString();
     }
 
     public static String sanitize(final String content) {

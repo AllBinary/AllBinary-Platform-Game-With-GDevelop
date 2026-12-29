@@ -120,7 +120,7 @@ Created By: Travis Berthelot
 
                         @Override
                         public void processSub() throws Exception {
-                            <xsl:for-each select="../conditions[type/value='LinkedObjects::PickObjectsLinkedTo']">
+                            <xsl:for-each select="../conditions[type/value='LinkedObjects::PickObjectsLinkedTo' or type/value='MarchingSquares::MarchingSquaresBehavior::ContainsPoint']">
                             if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()) { return; }
                             </xsl:for-each>
                             <xsl:for-each select=".." >

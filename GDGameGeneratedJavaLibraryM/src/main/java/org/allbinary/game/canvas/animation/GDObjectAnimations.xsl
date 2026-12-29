@@ -175,7 +175,8 @@ Created By: Travis Berthelot
                 <DeadZoneRadius>0.3</DeadZoneRadius>
             </content>
 -->
-            <xsl:if test="$typeValue='ScreenOrientationChecker::ScreenOrientationChecker'">
+            <!-- Android registers the container in the main image factory. -->
+            <xsl:if test="$platform!='Android' and $typeValue='ScreenOrientationChecker::ScreenOrientationChecker'">
                 <!-- The parent is an event-only container. Its child objects own the visuals. -->
                 <xsl:variable name="instance" select="(../instances[name=$name] | /game/externalLayouts/instances[name=$name])[1]"/>
                 this.add(this.specialAnimationResources.<xsl:value-of select="$nameInUpperCase"/>_ANIMATION_NAME,

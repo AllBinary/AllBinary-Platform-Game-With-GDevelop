@@ -6,12 +6,42 @@ import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDRichText;
 import org.allbinary.game.layer.SoftJoystickInterface;
 import org.allbinary.game.layout.GDObject;
 import org.allbinary.game.layout.GDUtil;
 
 /** Resolve operands against the selected instance and the generated scene and game globals. */
 class GDInstructionOperands {
+    private static final int RANKS_PER_SUIT = 13;
+    private static final int SUITS = 4;
+
+    static String cardColor(final double id) {
+        return id <= 2 * GDInstructionOperands.RANKS_PER_SUIT - 1 ? "Red" : "Black";
+    }
+
+    double cardId(final GDGameLayer layer, final String behavior) throws Exception {
+        final String path = "__behavior." + behavior + ".CardId";
+        if (!this.variables.has(layer.gdObject, path)) { return 0; }
+        return this.numericVariable(layer.gdObject, path);
+    }
+
+    void setCardId(final GDGameLayer layer, final String behavior, final double id) throws Exception {
+        this.variables.set(layer.gdObject, "__behavior." + behavior + ".CardId", id);
+    }
+
+    static double cardNumber(final double id, final String member) {
+        if ("Value".equals(member)) { return id % GDInstructionOperands.RANKS_PER_SUIT; }
+        if ("SuiteId".equals(member)) { return Math.floor(id / GDInstructionOperands.RANKS_PER_SUIT); }
+        if ("Id".equals(member)) { return id; }
+        throw new IllegalArgumentException("Unknown card property " + member);
+    }
+
+    boolean checkCard(final GDGameLayer layer, final String type, final String behavior, final String expression) throws Exception {
+        final double id = this.cardId(layer, behavior);
+        if (type.endsWith("::CheckColor")) { return GDInstructionOperands.cardColor(id).equals(this.text(expression)); }
+        return GDInstructionOperands.cardNumber(id, type.substring(type.lastIndexOf("::Check") + 7)) == this.number(expression);
+    }
     final GDSceneGlobals scene;
     final GDGlobals game;
     final GDInstructionState state;
@@ -22,6 +52,7 @@ class GDInstructionOperands {
     private final ArrayList<GDGameLayer> other = new ArrayList<>();
     GDGameLayer[] context = new GDGameLayer[0];
     int selected;
+    static final String GRID_NEIGHBORS = "__Minesweeper.Neighbors";
 
     int nearestNode = -1;
     private static final int[] NO_FILTERS = new int[0];
@@ -116,6 +147,20 @@ class GDInstructionOperands {
         for (final int node : this.instanceFilters) { this.state.picks(node).restrict(list); }
     }
 
+    /** Copy declared terrain scalars into the new tile, including the nested movement costs.
+     * The declaration values also cover fields unavailable to reflection in GWT. */
+    public boolean copyGridFields(final GDGameLayer source, final GDGameLayer target, final String[][] fields) throws Exception {
+        if (source == null || target == null || source.isDestroyed() || target.isDestroyed()) { return false; }
+        for (final String[] field : fields) {
+            if (!source.gdObject.name.equals(field[0])) { continue; }
+            final String path = field[1];
+            final Object value = this.variables.has(source.gdObject, path)
+                    ? this.variables.get(source.gdObject, path) : field[2];
+            this.variables.set(target.gdObject, path, value);
+        }
+        return true;
+    }
+
     void collectScene(final String name, final ArrayList<GDGameLayer> list) throws Exception {
         list.clear();
         if (this.state.releasedGroups.containsKey(name)) {
@@ -185,6 +230,43 @@ class GDInstructionOperands {
         if (Math.abs(angle) == 90) { return height * 0.5; }
         final double radians = Math.toRadians(angle);
         return (Math.abs(Math.cos(radians)) * width + Math.abs(Math.sin(radians)) * height) * 0.5;
+    }
+
+    static double edgeCoordinate(final GDGameLayer layer, final String side) {
+        final boolean horizontal = "BoundingBoxLeft".equals(side) || "BoundingBoxRight".equals(side);
+        return GDInstructionOperands.property(layer.gdObject, side)
+                - (horizontal ? layer.spriteOriginX() : layer.spriteOriginY());
+    }
+
+    static double movingCenter(final GDGameLayer layer, final boolean horizontal) {
+        final int origin = horizontal ? layer.spriteOriginX() : layer.spriteOriginY();
+        if (origin == 0) {
+            return GDInstructionOperands.property(layer.gdObject, horizontal ? "BoundingBoxCenterX" : "BoundingBoxCenterY");
+        }
+        return (horizontal ? layer.gdObject.X() + layer.gdObject.width * 0.5
+                : layer.gdObject.Y() + layer.gdObject.height * 0.5) - origin;
+    }
+
+    static double distanceToClosestEdge(final GDGameLayer center, final GDGameLayer moving) {
+        final double x = GDInstructionOperands.movingCenter(moving, true);
+        final double y = GDInstructionOperands.movingCenter(moving, false);
+        final double left = GDInstructionOperands.edgeCoordinate(center, "BoundingBoxLeft");
+        final double right = GDInstructionOperands.edgeCoordinate(center, "BoundingBoxRight");
+        final double top = GDInstructionOperands.edgeCoordinate(center, "BoundingBoxTop");
+        final double bottom = GDInstructionOperands.edgeCoordinate(center, "BoundingBoxBottom");
+        if (x >= left && x <= right && y >= top && y <= bottom) {
+            return Math.min(Math.min(x - left, right - x), Math.min(y - top, bottom - y));
+        }
+        return Math.hypot(x - Math.max(left, Math.min(right, x)), y - Math.max(top, Math.min(bottom, y)));
+    }
+
+    private void rectangleObjects(final String name) throws Exception {
+        if (this.arguments.get(name) instanceof GDGameLayer) {
+            this.other.clear();
+            this.other.add((GDGameLayer)this.arguments.get(name));
+        } else {
+            this.collect(name, this.other);
+        }
     }
 
     static double property(final GDObject object, final String name) {
@@ -292,11 +374,27 @@ class GDInstructionOperands {
         return GDInstructionOperands.stringValue(this.variables.get(owner, path));
     }
 
-    private static int channel(final double hue, final double saturation, final double lightness, final int offset) {
+    static int channel(final double hue, final double saturation, final double lightness, final int offset) {
         final double k = (offset + hue / 30) % 12;
         final double amplitude = saturation * Math.min(lightness, 1 - lightness);
         final double factor = Math.max(-1, Math.min(1, Math.min(k - 3, 9 - k)));
         return (int) Math.round(255 * (lightness - amplitude * factor));
+    }
+
+    private String rgbMean(final String arguments) throws Exception {
+        final int last = GDInstructionOperands.operator(arguments, ",");
+        final int first = GDInstructionOperands.operator(arguments.substring(0, last), ",");
+        final int low = GDRichText.rgb(this.text(arguments.substring(0, first)));
+        final int high = GDRichText.rgb(this.text(arguments.substring(first + 1, last)));
+        final double ratio = this.number(arguments.substring(last + 1));
+        final StringBuilder color = new StringBuilder();
+        for (int shift = 16; shift >= 0; shift -= 8) {
+            if (shift < 16) { color.append(';'); }
+            final int a = (low >>> shift) & 255;
+            final int b = (high >>> shift) & 255;
+            color.append(Math.max(0, Math.min(255, (int)Math.round(a + ratio * (b - a)))));
+        }
+        return color.toString();
     }
 
     private String hslToRgb(final String arguments) throws Exception {
@@ -406,6 +504,19 @@ class GDInstructionOperands {
                 if ("OptionsCount".equals(operation)) { return Integer.toString(this.state.dialogue.optionCount()); }
                 return this.state.dialogue.expression(operation,GDInstructionOperands.unquote(arg));
             }
+            if (function.endsWith(".PickedChoice") || function.endsWith(".FocusedChoice")
+                    || function.endsWith(".Speaker") || function.endsWith(".Portrait")) {
+                this.collect(function.substring(0, function.indexOf('.')), this.other);
+                if (!this.other.isEmpty()) {
+                    final GDDialogueBox box = this.sourceLayer(this.other).dialogueBox;
+                    if (box != GDDialogueBox.EMPTY) {
+                        if (function.endsWith(".PickedChoice")) { return box.picked(this.state.frameIndex()); }
+                        if (function.endsWith(".FocusedChoice")) { return box.focusedChoice(); }
+                        if (function.endsWith(".Speaker")) { return box.speaker(); }
+                        return box.portrait();
+                    }
+                }
+            }
             if (function.endsWith(".SelectedItem")) {
                 this.collect(function.substring(0,function.indexOf('.')),this.other);
                 if (this.other.isEmpty()) { return ""; }
@@ -426,7 +537,9 @@ class GDInstructionOperands {
             switch (function) {
                 case "": return this.text(arg);
                 case "FileSystem.DesktopPath": case "FileSystem::DesktopPath": case "FileSystem::this.gdUtil.DesktopPath":
-                    return FileSystem.DesktopPath();
+                    return GDDirectories.getInstance().desktopPath();
+                case "FileSystem.DocumentsPath": case "FileSystem::DocumentsPath": case "FileSystem::this.gdUtil.DocumentsPath":
+                    return GDDirectories.getInstance().documentsPath();
                 case "FileSystem.PathDelimiter": case "FileSystem::PathDelimiter": case "FileSystem::this.gdUtil.PathDelimiter":
                     return String.valueOf(FileSystem.PathDelimiter());
                 case "LastPressedKey": return this.state.lastPressedKey();
@@ -477,8 +590,12 @@ class GDInstructionOperands {
                     // The offline desktop session has no authenticated GDevelop player.
                     return "";
                 case "SwipeGesture::Layer": case "SwipeGesture::this.gdUtil.Layer": return this.state.swipe.layer;
+                case "LargeNumberToString":
                 case "ToString": return GDInstructionOperands.stringValue(this.number(arg));
+                case "PlayingCard::Color": case "PlayingCard::this.gdUtil.Color":
+                    return GDInstructionOperands.cardColor(this.number(arg));
                 case "ColorConversion::HslToRgb": case "ColorConversion::this.gdUtil.HslToRgb": return this.hslToRgb(arg);
+                case "ColorConversion::RgbMean": case "ColorConversion::this.gdUtil.RgbMean": return this.rgbMean(arg);
                 default:
                     if (function.endsWith(".VariableString") && this.selected < this.selection.size()) {
                         final GDObject object = this.selection.get(this.selected).gdObject;
@@ -589,7 +706,17 @@ class GDInstructionOperands {
 
     double behaviorValue(final GDGameLayer layer, final String function, final String argument) throws Exception {
         final String method = function.replace("::this.gdUtil.", "::");
+        if (method.contains(".PlayingCard::")) {
+            return GDInstructionOperands.cardNumber(this.cardId(layer, "PlayingCard"), method.substring(method.lastIndexOf("::") + 2));
+        }
+        if (method.endsWith("::AimingAngle")) {
+            return layer.gdObject.turret(method.substring(method.indexOf('.') + 1, method.indexOf("::"))).angle();
+        }
         if (method.endsWith(".PathPainter::IntersectionX") || method.endsWith(".PathPainter::IntersectionY")) {
+            if (this.state.fieldPaths.containsKey(layer)) {
+                final GDFieldPath path = this.state.fieldPaths.get(layer);
+                return method.endsWith("IntersectionX") ? path.hitX : path.hitY;
+            }
             final String field = "__behavior.PathPainter.MarchingSquare" + method.substring(method.indexOf("::") + 2);
             if (this.variables.has(layer.gdObject,field)) {
                 return this.numericVariable(layer.gdObject,field);
@@ -654,6 +781,14 @@ class GDInstructionOperands {
             if (function.contains(".Swipe::")) { return this.state.objectSwipe.measure(function); }
             if (function.startsWith("SwipeGesture::")) { return this.state.swipe.value(function,this.state.sceneTime()); }
             switch (function) {
+                case "Gamepads::LastButtonID": case "Gamepads::this.gdUtil.LastButtonID":
+                    return this.state.lastButtonId((int)this.number(arg));
+                case "Gamepads::AxisValue": case "Gamepads::this.gdUtil.AxisValue": {
+                    final int lastComma = GDInstructionOperands.operator(arg, ",");
+                    final int firstComma = GDInstructionOperands.operator(arg.substring(0, lastComma), ",");
+                    return this.state.axisValue((int)this.number(arg.substring(0, firstComma)),
+                            this.text(arg.substring(firstComma + 1, lastComma)), this.text(arg.substring(lastComma + 1)));
+                }
                 case "SettingsDialog::NumberValue": case "SettingsDialog::this.gdUtil.NumberValue":
                     return this.state.dialogs.number(this.text(arg));
                 case "StrFind": {
@@ -680,6 +815,11 @@ class GDInstructionOperands {
                     final int axes = GDInstructionOperands.operator(arg,",");
                     return Math.atan2(this.number(arg.substring(0,axes)),this.number(arg.substring(axes+1)));
                 case "AngleBetweenPositions": return this.betweenPositions(arg, false);
+                case "MinesweeperFunctions::NeighborCount":
+                case "MinesweeperFunctions::this.gdUtil.NeighborCount":
+                    this.collect(GDInstructionOperands.path(arg), this.other);
+                    return this.other.isEmpty() ? 0 :
+                            this.numericVariable(this.sourceLayer(this.other).gdObject, GDInstructionOperands.GRID_NEIGHBORS);
                 case "Count": return this.countInstances(GDInstructionOperands.path(arg),true);
                 case "": case "Variable": case "VariableNumber":
                     if (arg.contains("][") || arg.contains("].") || arg.contains(".VariableString(") || arg.contains("[\"")) {
@@ -754,6 +894,10 @@ class GDInstructionOperands {
                 case "ReadPixels::this.gdUtil.ReadPixelGreen":
                 case "ReadPixels::this.gdUtil.ReadPixelBlue":
                 case "ReadPixels::this.gdUtil.ReadPixelAlpha":
+                case "ReadPixels::ReadPixelRed":
+                case "ReadPixels::ReadPixelGreen":
+                case "ReadPixels::ReadPixelBlue":
+                case "ReadPixels::ReadPixelAlpha":
                     final int pixelComma = GDInstructionOperands.operator(arg,",");
                     final int px = (int)this.number(arg.substring(0,pixelComma));
                     final int py = (int)this.number(arg.substring(pixelComma + 1));
@@ -770,7 +914,23 @@ class GDInstructionOperands {
                 case "ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsY":
                     return this.groupCenter(arg,function.endsWith("X"));
                 case "PlayingCard::Value": case "PlayingCard::this.gdUtil.Value":
-                    return this.number(arg) % 13;
+                case "PlayingCard::SuiteId": case "PlayingCard::this.gdUtil.SuiteId":
+                    return GDInstructionOperands.cardNumber(this.number(arg), function.substring(function.lastIndexOf("::") + 2).replace("this.gdUtil.", ""));
+                case "PlayingCard::Count": case "PlayingCard::this.gdUtil.Count":
+                    return GDInstructionOperands.RANKS_PER_SUIT * GDInstructionOperands.SUITS;
+                case "RectangleMovement::DistanceToClosestEdge":
+                case "RectangleMovement::this.gdUtil.DistanceToClosestEdge": {
+                    final int edgeSeparator = GDInstructionOperands.operator(arg, ",");
+                    if (edgeSeparator < 0) { return 0; }
+                    this.rectangleObjects(arg.substring(0, edgeSeparator).trim());
+                    if (this.other.isEmpty()) { return 0; }
+                    final GDGameLayer center = this.sourceLayer(this.other);
+                    this.rectangleObjects(arg.substring(edgeSeparator + 1).trim());
+                    if (this.other.isEmpty()) { return 0; }
+                    return GDInstructionOperands.distanceToClosestEdge(center, this.sourceLayer(this.other));
+                }
+                case "PlayingCard::MaxValue": case "PlayingCard::this.gdUtil.MaxValue":
+                    return GDInstructionOperands.RANKS_PER_SUIT - 1;
                 case "CurvedMovement::PathEndX": case "CurvedMovement::PathEndY":
                 case "CurvedMovement::this.gdUtil.PathEndX": case "CurvedMovement::this.gdUtil.PathEndY":
                     return this.state.curves.endpoint(this.text(arg),function.endsWith("X"));
@@ -791,13 +951,16 @@ class GDInstructionOperands {
                             (int)this.number(arg.substring(stepSeparator + 1)));
                 case "Noise::Seed": case "Noise::this.gdUtil.Seed":
                     return this.state.noise.seed();
+                case "Noise::Simplex2": case "Noise::this.gdUtil.Simplex2": {
+                    final int noiseSeparator = GDInstructionOperands.operator(arg, ",");
+                    return this.state.noise2d("", this.number(arg.substring(0, noiseSeparator)), this.number(arg.substring(noiseSeparator + 1)));
+                }
                 case "Noise::Noise2d": case "Noise::this.gdUtil.Noise2d": {
                     final int noiseSecondComma = GDInstructionOperands.operator(arg,",");
                     final int noiseFirstComma = GDInstructionOperands.operator(arg.substring(0,noiseSecondComma),",");
                     final String generator = this.text(arg.substring(0,noiseFirstComma));
-                    final double frequency = this.state.noiseFrequencies.getOrDefault(generator,1.0);
-                    return this.state.noise.value(this.number(arg.substring(noiseFirstComma+1,noiseSecondComma))*frequency,
-                            this.number(arg.substring(noiseSecondComma+1))*frequency);
+                    return this.state.noise2d(generator, this.number(arg.substring(noiseFirstComma+1,noiseSecondComma)),
+                            this.number(arg.substring(noiseSecondComma+1)));
                 }
                 case "ExtendedMath::Map": case "ExtendedMath::this.gdUtil.Map": {
                     final double[] numbers = new double[5];
@@ -837,6 +1000,16 @@ class GDInstructionOperands {
                 case "Raycaster3D::this.gdUtil.IntersectionX": return this.state.intersectionX;
                 case "Raycaster3D::IntersectionY":
                 case "Raycaster3D::this.gdUtil.IntersectionY": return this.state.intersectionY;
+                case "ColorConversion::Hue": case "ColorConversion::this.gdUtil.Hue":
+                    return new GDRecolorizer.Hsl(GDInstruction.tintColor(this.text(arg))).hue * 360;
+                case "ColorConversion::Saturation": case "ColorConversion::this.gdUtil.Saturation":
+                    return new GDRecolorizer.Hsl(GDInstruction.tintColor(this.text(arg))).saturation * 100;
+                case "ColorConversion::Lightness": case "ColorConversion::this.gdUtil.Lightness":
+                    return new GDRecolorizer.Hsl(GDInstruction.tintColor(this.text(arg))).lightness * 100;
+                case "LinkTools::CostSum": case "LinkTools::this.gdUtil.CostSum":
+                    this.collect(arg.trim(), this.other);
+                    if (this.other.isEmpty()) { return 0; }
+                    return this.numericVariable(this.sourceLayer(this.other).gdObject, GDLinkedGrid.DISTANCE);
                 case "FPS::FPS":
                 case "FPS::PreciseFPS": return this.state.frameRate();
                 case "TimeDelta": return this.util.TimeDelta();
@@ -898,6 +1071,32 @@ class GDInstructionOperands {
                             layer = this.sourceLayer(this.other);
                         }
                         final int behaviorSeparator = method.indexOf("::");
+                        if (layer.dialogueBox != GDDialogueBox.EMPTY) {
+                            if (method.equals("LineCount")) { return layer.dialogueBox.lineCount(); }
+                            if (method.equals("CurrentLineIndex")) { return layer.dialogueBox.lineIndex(); }
+                        }
+                        if (layer.weaponHud != GDWeaponHud.EMPTY && method.equals("ActiveSlot")) {
+                            return layer.weaponHud.selected();
+                        }
+                        if (method.startsWith("FireBullet::")) {
+                            final String stat = GDInstructionOperands.term(method.substring("FireBullet::".length()));
+                            if (stat.equals("ReloadTimeLeft")) {
+                                return Math.max(0, this.numericVariable(layer.gdObject, "__behavior.FireBullet.ReloadDuration")
+                                        - this.state.readObjectTimer(layer,"__FireBullet.ReloadingTimer"));
+                            }
+                            if (stat.equals("ShotsPerReload") || stat.equals("ShotsBeforeNextReload")
+                                    || stat.equals("AmmoQuantity") || stat.equals("ReloadDuration")) {
+                                return this.numericVariable(layer.gdObject, "__behavior.FireBullet." + stat);
+                            }
+                        }
+                        if (layer.upgradePicker != GDUpgradePicker.EMPTY) {
+                            if (method.equals("RerollCount") || method.equals("this.gdUtil.RerollCount")) {
+                                return layer.upgradePicker.rerolls;
+                            }
+                            if (method.equals("CardCount") || method.equals("this.gdUtil.CardCount")) {
+                                return layer.upgradePicker.count();
+                            }
+                        }
                         if (behaviorSeparator > 0 && method.endsWith("Id") && arg.isEmpty()) {
                             final String behavior = method.substring(0, behaviorSeparator + 2);
                             final String property = GDInstructionOperands.term(method.substring(behaviorSeparator + 2));
@@ -912,6 +1111,30 @@ class GDInstructionOperands {
                         if ("StickForce".equals(method) && layer.gdObject instanceof SoftJoystickInterface) {
                             return this.state.joystick(layer, false);
                         }
+                        if (method.equals("PlatformerObject::MaxSpeed") || method.equals("PlatformerObject::this.gdUtil.MaxSpeed")) {
+                            return this.state.platforms.maximumSpeed(layer);
+                        }
+                        if (method.startsWith("PlatformerObject::")) {
+                            final String setting = method.substring(behaviorSeparator + 2).replace("this.gdUtil.","");
+                            switch (setting) {
+                                case "Gravity": return this.state.platforms.gravity(layer);
+                                case "MaxFallingSpeed": return this.state.platforms.maxFall(layer);
+                                case "JumpSustainTime": return this.state.platforms.sustain(layer);
+                                case "JumpSpeed": return this.state.platforms.jumpSpeed(layer);
+                            }
+                        }
+                        if (method.startsWith("PlatformerEvaluator::")) {
+                            final String measurement = method.substring(behaviorSeparator + 2).replace("this.gdUtil.","");
+                            final int jumpSeparator = GDInstructionOperands.operator(arg, ",");
+                            if (measurement.equals("JumpPeakY") || measurement.equals("JumpPeakTime")) {
+                                return this.state.platforms.evaluateJump(layer, measurement, 0, this.number(arg));
+                            }
+                            if (jumpSeparator >= 0 && (measurement.equals("JumpY") || measurement.equals("JumpUpTime")
+                                    || measurement.equals("JumpDownTime"))) {
+                                return this.state.platforms.evaluateJump(layer, measurement,
+                                        this.number(arg.substring(0, jumpSeparator)), this.number(arg.substring(jumpSeparator + 1)));
+                            }
+                        }
                         if (method.endsWith("::CurrentSpeed") || method.endsWith("::this.gdUtil.CurrentSpeed")) {
                             return this.state.platforms.horizontalSpeed(layer);
                         }
@@ -921,8 +1144,9 @@ class GDInstructionOperands {
                             if (property.contains("Joint") && !property.equals("JointReactionForce")) {
                                 return this.state.physics().jointValue(property,(int)this.number(arg));
                             }
-                            if (property.equals("MassCenterX")) { return layer.gdObject.CenterX(); }
-                            if (property.equals("MassCenterY")) { return layer.gdObject.CenterY(); }
+                            if (property.equals("Mass")) { return this.state.physics().mass(layer); }
+                            if (property.equals("MassCenterX")) { return this.state.physics().massCenter(layer, true); }
+                            if (property.equals("MassCenterY")) { return this.state.physics().massCenter(layer, false); }
                             if (property.equals("LinearVelocityAngle")) {
                                 if (!this.state.physics().ready()) { return 0; }
                                 return Math.toDegrees(Math.atan2(this.state.physics().velocity(layer,false),
@@ -946,6 +1170,29 @@ class GDInstructionOperands {
                         if (method.startsWith("SpeedPathMovement::") && method.endsWith("Speed")) { return this.state.curves.speed(layer); }
                         if ("TopDownMovement::Angle".equals(method) || "TopDownMovement::this.gdUtil.Angle".equals(method)) {
                             return this.state.topDown.angle(layer);
+                        }
+                        if (method.equals("Territory::Completion") || method.equals("Territory::this.gdUtil.Completion")) {
+                            return layer.field.completion();
+                        }
+                        if (method.startsWith("MarchingSquaresBehavior::")) {
+                            final String fieldMethod = GDInstructionOperands.term(method.substring(method.indexOf("::") + 2));
+                            if ("CellWidth".equals(fieldMethod)) { return layer.field.cellWidth(); }
+                            if ("CellHeight".equals(fieldMethod)) { return layer.field.cellHeight(); }
+                            if ("ContourThreshold".equals(fieldMethod)) { return layer.field.threshold(); }
+                            if ("DimensionX".equals(fieldMethod)) { return layer.field.columns(); }
+                            if ("DimensionY".equals(fieldMethod)) { return layer.field.rows(); }
+                            if ("AreaLeft".equals(fieldMethod) || "AreaTop".equals(fieldMethod)) { return 0; }
+                            if ("AreaRight".equals(fieldMethod)) { return layer.field.width(); }
+                            if ("AreaBottom".equals(fieldMethod)) { return layer.field.height(); }
+                            if ("NormalX".equals(fieldMethod) || "NormalY".equals(fieldMethod) || "NormalZ".equals(fieldMethod)) {
+                                final int normalSeparator = GDInstructionOperands.operator(arg, ",");
+                                return layer.field.normal(this.number(arg.substring(0, normalSeparator)), this.number(arg.substring(normalSeparator + 1)),
+                                        fieldMethod.charAt(6) - 'X');
+                            }
+                            if ("FieldValue".equals(fieldMethod)) {
+                                final int pointComma = GDInstructionOperands.operator(arg, ",");
+                                return layer.field.valueAt(this.number(arg.substring(0, pointComma)), this.number(arg.substring(pointComma + 1)));
+                            }
                         }
                         if (method.contains("::") && !method.startsWith("DraggableSliderControl::")
                                 && !method.startsWith("Physics2::this.gdUtil.LinearVelocity")) {
@@ -1031,6 +1278,17 @@ class GDInstructionOperands {
         }
         if (this.arguments.containsKey(expression)) { return Double.parseDouble(this.arguments.get(expression).toString()); }
         if (this.state.eventNumbers.containsKey(expression)) { return this.state.eventNumbers.get(expression); }
+        final int arrayStart = expression.indexOf('[');
+        final int arrayEnd = expression.indexOf("].", arrayStart + 1);
+        if (arrayStart > 0 && arrayEnd > arrayStart && !this.state.structureStrings.isEmpty()) {
+            final String arrayName = GDInstructionOperands.path(expression.substring(0, arrayStart));
+            final int item = (int)this.number(expression.substring(arrayStart + 1, arrayEnd));
+            final String key = arrayName + '[' + item + expression.substring(arrayEnd);
+            if (this.state.structureStrings.containsKey(key)) {
+                final String valueText = this.state.structureStrings.get(key);
+                return valueText.isEmpty() ? 0 : Double.parseDouble(valueText);
+            }
+        }
         final int dot = expression.indexOf('.');
         if (dot > 0 && !expression.startsWith("this.")) {
             this.collect(expression.substring(0, dot), this.other);

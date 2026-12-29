@@ -81,7 +81,8 @@ Created By: Travis Berthelot
         <xsl:for-each select="objects" >
             //Object name = <xsl:value-of select="name" /> as <xsl:value-of select="type" /> - //With tags <xsl:for-each select="tags" >?</xsl:for-each> - //With variables <xsl:for-each select="variables" >?</xsl:for-each> - //With effects <xsl:for-each select="effects" >?</xsl:for-each>
 
-            <xsl:if test="type != 'PrimitiveDrawing::Drawer'" >
+            <xsl:variable name="nativeDialog" select="type='WeaponHUD::WeaponHUD' or type='UpgradePicker::UpgradePicker' or type='GameOverDialog::GameOverDialog' or type='DialogueBox::DialogueBox'"/>
+            <xsl:if test="type != 'PrimitiveDrawing::Drawer' and not($nativeDialog)" >
                 <xsl:variable name="stringValue" select="string" />
                 <xsl:variable name="name" select="name" />
                 //Animation Total: <xsl:value-of select="count(animations)" />
@@ -220,7 +221,8 @@ Created By: Travis Berthelot
 
             </xsl:if>
 
-            <xsl:if test="type = 'PrimitiveDrawing::Drawer'" >
+            <!-- Native dialogs have no sprite image or procedural image composite. -->
+            <xsl:if test="type = 'PrimitiveDrawing::Drawer' or $nativeDialog" >
                 <xsl:variable name="stringValue" select="string" />
 
                 this.<xsl:value-of select="name" />AnimationInterfaceFactoryInterfaceArray = new AnimationInterfaceFactoryInterface[] {
@@ -274,6 +276,9 @@ Created By: Travis Berthelot
                 //primitiveDrawingEventsUsedByObject=<xsl:value-of select="$primitiveDrawingEventsUsedByObject" />
                 <xsl:text>&#10;</xsl:text>
                 <xsl:choose>
+                <xsl:when test="$nativeDialog">
+                    NullAnimationFactory.getFactoryInstance(),
+                </xsl:when>
                 <xsl:when test="ancestor::layouts[1]//actions[type/value='SwipeGesture::DrawSwipe' and parameters[2]=$name]">
                     new GDPrimitiveDrawingAnimationFactory(true,false,1,0xffffff,0),
                 </xsl:when>

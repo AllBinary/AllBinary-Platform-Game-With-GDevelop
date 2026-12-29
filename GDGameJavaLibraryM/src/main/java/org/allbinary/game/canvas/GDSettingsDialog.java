@@ -331,8 +331,20 @@ public final class GDSettingsDialog {
     }
 
     static void box(final Graphics g, final int left, final int top, final int w, final int h, final int color) {
+        if (w <= 0 || h <= 0) { return; }
         g.setColor(0xff000000 | color);
-        g.fillRoundRect(left,top,w,h,12,12);
+        // SWT fills rounded rectangles with the device background. These opaque strips use the selected color.
+        if (w < 12 || h < 12) {
+            g.fillRect(left, top, w, h);
+            return;
+        }
+        g.fillRect(left, top + 4, w, h - 8);
+        g.fillRect(left + 1, top + 2, w - 2, 2);
+        g.fillRect(left + 1, top + h - 4, w - 2, 2);
+        g.fillRect(left + 2, top + 1, w - 4, 1);
+        g.fillRect(left + 2, top + h - 2, w - 4, 1);
+        g.fillRect(left + 4, top, w - 8, 1);
+        g.fillRect(left + 4, top + h - 1, w - 8, 1);
     }
 
     static void text(final Graphics g, final String label, final int left, final int middle, final int color) {

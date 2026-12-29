@@ -18,6 +18,12 @@ import javax.microedition.lcdui.Graphics;
 import org.allbinary.AndroidUtil;
 import org.allbinary.game.canvas.GDPathMotion;
 import org.allbinary.game.canvas.GDTitleMenu;
+import org.allbinary.game.canvas.GDUpgradePicker;
+import org.allbinary.game.canvas.GDWeaponHud;
+import org.allbinary.game.canvas.GDGameOverDialog;
+import org.allbinary.game.canvas.GDDialogueBox;
+import org.allbinary.game.canvas.GDFlashTransition;
+import org.allbinary.game.canvas.GDRecolorizer;
 import org.allbinary.game.canvas.GDSettingsDialog;
 import org.allbinary.game.canvas.GDShopDialog;
 import javax.microedition.lcdui.NullGraphics;
@@ -126,9 +132,16 @@ public class GDGameLayer
 
     public GDBitmapText bitmapText = GDBitmapText.EMPTY;
     public GDRectanglePath rectanglePath=GDRectanglePath.EMPTY;
+    public GDStrokeSurface strokeSurface = GDStrokeSurface.EMPTY;
 
     public void initPathDrawing(final boolean absolute, final int fill, final int outline, final int thickness) {
+        this.initPathDrawing(absolute, fill, outline, thickness, true);
+    }
+
+    public void initPathDrawing(final boolean absolute, final int fill, final int outline, final int thickness,
+            final boolean clearBetweenFrames) {
         final GDPrimitiveDrawing drawing=new GDPrimitiveDrawing();
+        drawing.clearBetweenFrames = clearBetweenFrames;
         drawing.absolute=absolute;
         drawing.color(true,fill);
         drawing.color(false,outline);
@@ -282,6 +295,7 @@ public class GDGameLayer
     public double textureOffsetX;
     public double textureOffsetY;
     public GDWorldImage[] worldImage = GDGameLayer.NO_WORLD_IMAGE;
+    public volatile GDRecolorizer recolorizer = GDRecolorizer.EMPTY;
     public GDSkeletalSprite skeleton = GDSkeletalSprite.EMPTY;
     public GDTiledScene tiledScene = GDTiledScene.EMPTY;
     public GDMutableGrid grid = GDMutableGrid.EMPTY;
@@ -391,6 +405,22 @@ public class GDGameLayer
     private boolean projectWidth;
     // Keep the layer flag separate from visibility set by individual Hide / Show events.
     public GDTitleMenu titleMenu = GDTitleMenu.EMPTY;
+    public GDUpgradePicker upgradePicker = GDUpgradePicker.EMPTY;
+    public GDWeaponHud weaponHud = GDWeaponHud.EMPTY;
+
+    public void configureWeaponHud(final int width, final int height, final boolean hotkeys) {
+        this.gdObject.width = width;
+        this.gdObject.height = height;
+        this.weaponHud = new GDWeaponHud(width, height, hotkeys);
+    }
+    public GDGameOverDialog gameOverDialog = GDGameOverDialog.EMPTY;
+    public GDDialogueBox dialogueBox = GDDialogueBox.EMPTY;
+    public GDFlashTransition[] transition = GDFlashTransition.NONE;
+
+    public void configureUpgradePicker(final String title, final String subtitle, final String rerollText,
+            final int rerolls, final int spacing, final boolean pause, final boolean darken, final boolean escape) {
+        this.upgradePicker = new GDUpgradePicker(title, subtitle, rerollText, rerolls, spacing, pause, darken, escape);
+    }
     public GDSettingsDialog dialog = GDSettingsDialog.EMPTY;
     public GDShopDialog shop = GDShopDialog.EMPTY;
     public String floatingLabel = "";
@@ -615,6 +645,7 @@ public class GDGameLayer
 
     public void setGDObject(final GDObject gdObject) throws Exception {
         this.assignment++;
+        this.strokeSurface = GDStrokeSurface.EMPTY;
         if (this.skeleton!=GDSkeletalSprite.EMPTY) {
             this.skeleton=GDSkeletalSprite.EMPTY;
             this.worldImage=GDGameLayer.NO_WORLD_IMAGE;
@@ -642,6 +673,7 @@ public class GDGameLayer
         this.gdObject = gdObject;
         this.animationPaused = false;
         this.projectWidth = false;
+        this.recolorizer = GDRecolorizer.EMPTY;
         this.mirrored = false;
         this.emitters = GDGameLayer.NO_EMITTERS;
         this.initPositionXYZ(this.gdObject.xP, this.gdObject.yP, this.gdObject.zOrder);
@@ -911,6 +943,10 @@ public class GDGameLayer
 
     public void restorePlacement() {
         if (this.titleMenu!=GDTitleMenu.EMPTY) { this.titleMenu.reset(this); }
+        if (this.upgradePicker != GDUpgradePicker.EMPTY) { this.upgradePicker.reset(); }
+        if (this.gameOverDialog != GDGameOverDialog.EMPTY) { this.gameOverDialog.reset(); }
+        if (this.dialogueBox != GDDialogueBox.EMPTY) { this.dialogueBox.reset(); }
+        this.transition = GDFlashTransition.NONE;
         if (this.dialog!=GDSettingsDialog.EMPTY) { this.dialog.reset(this); }
         if (this.shop!=GDShopDialog.EMPTY) { this.shop.reset(this); }
         this.floatingLabel = "";
@@ -1122,6 +1158,7 @@ public class GDGameLayer
 
     private void paintContents(final Graphics graphics,final int originX,final int originY,final boolean captured) {
         if (!this.sceneLayerVisible) { return; }
+        if (this.transition.length != 0) { this.transition[0].paint(graphics); return; }
         if (this.lightMap != GDLightMap.NONE) { this.lightMap.paint(graphics); return; }
         if (this.chatBubble != GDChatBubble.NONE) { this.chatBubble.paint(graphics,this); return; }
         try
@@ -1133,6 +1170,10 @@ public class GDGameLayer
             final ViewPositionBase viewPosition = this.getViewPosition();
             final int x = viewPosition.getX()-originX;
             final int y = viewPosition.getY()-originY;
+            if (this.strokeSurface != GDStrokeSurface.EMPTY) {
+                this.strokeSurface.paint(graphics, x, y);
+                return;
+            }
             if (!captured && this.renderView!=GDRenderView.EMPTY
                     && this.renderView.paint(graphics,x,y,this.gdObject.width,this.gdObject.height)) { return; }
 
@@ -1162,7 +1203,9 @@ public class GDGameLayer
                 projection.rotateSlider(graphics,zoom,this.sliderAngle,x+(this.getX2()-this.getXP())/2,y+(this.getY2()-this.getYP())/2);
             }
             // World images already include the opacity in their pixel data.
-            final boolean fade = this.worldImage.length == 0 && this.gdObject.opacity < 255;
+            final GDRecolorizer palette = this.recolorizer;
+            final boolean fade = this.gdObject.opacity < 255 && (palette == GDRecolorizer.EMPTY
+                    ? this.worldImage.length == 0 : this.tiledImage || this.panelMargins.length > 0);
             final float previousAlpha = fade ? projection.beginOpacity(graphics, Math.max(0f, this.gdObject.opacity / 255f)) : 1f;
             try {
                 if (this.field != GDMarchingField.EMPTY) { this.field.paintFill(graphics); }
@@ -1176,6 +1219,22 @@ public class GDGameLayer
                 }
                 if (this.pathOverlay != GDPathMotion.EMPTY) { this.pathOverlay.paint(this,graphics,x,y); }
                 if (this.viewControl != GDViewControl.EMPTY) { this.viewControl.paint(graphics,x,y); return; }
+                if (this.dialogueBox != GDDialogueBox.EMPTY) {
+                    this.dialogueBox.paint(graphics, x, y, this.gdObject.width, this.gdObject.height);
+                    return;
+                }
+                if (this.gameOverDialog != GDGameOverDialog.EMPTY) {
+                    this.gameOverDialog.paint(graphics, x, y, this.gdObject.width, this.gdObject.height);
+                    return;
+                }
+                if (this.weaponHud != GDWeaponHud.EMPTY) {
+                    this.weaponHud.paint(graphics, x, y, System.currentTimeMillis());
+                    return;
+                }
+                if (this.upgradePicker != GDUpgradePicker.EMPTY) {
+                    this.upgradePicker.paint(graphics, x, y, this.gdObject.width, this.gdObject.height);
+                    return;
+                }
                 if (this.abilities!=GDAbilityBar.EMPTY) { this.abilities.paint(graphics,x,y); return; }
                 if (this.buttonEffect!=GDButtonEffect.EMPTY && this.buttonEffect.paint(graphics,x,y)) { return; }
                 if (this.scrollView != GDScrollView.EMPTY) {
@@ -1184,22 +1243,24 @@ public class GDGameLayer
                 }
                 if (this.styledText != GDRichText.NONE && this.styledText.paint(graphics,this,x,y)) {
                     this.primitiveDrawing.paintXY(graphics,x,y);
-                } else if (this.worldImage.length>0) {
+                } else if (this.worldImage.length>0 || palette != GDRecolorizer.EMPTY) {
+                    final GDWorldImage image = palette == GDRecolorizer.EMPTY ? this.worldImage[0]
+                            : palette.frame(this.gdObject.animation, this.getIndexedAnimationInterface().getFrame());
                     if (this.pathFrame) {
                         final float sx=Math.abs(this.gdObject.scaleX);
                         final float sy=Math.abs(this.gdObject.scaleY);
-                        this.worldImage[0].draw(graphics,x-(int)Math.round(this.pathOriginX*sx),y-(int)Math.round(this.pathOriginY*sy),
+                        image.draw(graphics,x-(int)Math.round(this.pathOriginX*sx),y-(int)Math.round(this.pathOriginY*sy),
                                 this.gdObject.Angle(),Math.round(this.gdObject.width*sx),Math.round(this.gdObject.height*sy));
                     } else if (this.panelMargins.length > 0) {
-                        this.worldImage[0].panel(graphics, x, y, this.gdObject.width, this.gdObject.height, this.panelMargins, this.panelTiled);
+                        image.panel(graphics, x, y, this.gdObject.width, this.gdObject.height, this.panelMargins, this.panelTiled);
                     } else if (this.tiledImage) {
-                        this.worldImage[0].tile(graphics,x,y,this.gdObject.width,this.gdObject.height,
+                        image.tile(graphics,x,y,this.gdObject.width,this.gdObject.height,
                                 (int)Math.floor(this.textureOffsetX),(int)Math.floor(this.textureOffsetY),(int)this.gdObject.opacity);
                     } else {
                         final int rgb=this.gdObject.basicColor==BasicColorFactory.getInstance().NULL_COLOR
                                 ? 0xffffff : this.gdObject.basicColor.intValue() & 0xffffff;
                         final int opacity=Math.max(0,Math.min(255,(int)this.gdObject.opacity));
-                        this.worldImage[0].draw(graphics,x-this.skeleton.offsetX(this.gdObject.width),
+                        image.draw(graphics,x-this.skeleton.offsetX(this.gdObject.width),
                                 y-this.skeleton.offsetY(this.gdObject.height),this.gdObject.Angle(),this.gdObject.width,this.gdObject.height,
                                 opacity<<24 | rgb);
                     }

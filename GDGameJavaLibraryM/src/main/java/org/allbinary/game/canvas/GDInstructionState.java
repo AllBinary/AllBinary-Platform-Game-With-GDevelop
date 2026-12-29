@@ -16,6 +16,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import javax.microedition.lcdui.Canvas;
 import org.allbinary.game.configuration.persistance.JSONPersistance;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDStrokeSurface;
 import org.allbinary.game.layer.GDLightMap;
 import org.allbinary.game.layer.GDRichText;
 import org.allbinary.layer.AllBinaryLayer;
@@ -24,6 +25,7 @@ import org.allbinary.game.layout.GDUtil;
 import org.allbinary.game.layout.GDObject;
 import org.allbinary.game.layer.GDWorldImage;
 import org.allbinary.game.layer.GDButtonEffect;
+import org.allbinary.game.layer.GDBitmapText;
 import org.allbinary.game.layout.GDNode;
 import org.allbinary.game.layout.GDPointer;
 import org.allbinary.graphics.GPoint;
@@ -73,6 +75,8 @@ public final class GDInstructionState {
     private final HashSet<Integer> down = new HashSet<>();
     private final HashSet<Integer> pressed = new HashSet<>();
     private final HashSet<Integer> released = new HashSet<>();
+    private final HashSet<Integer> releasedControllers = new HashSet<>();
+    private final HashMap<Integer,HashSet<Integer>> controllerDown = new HashMap<>();
     boolean sceneStarted;
     private final ArrayList<Fade> fades = new ArrayList<>();
     private final ConcurrentLinkedQueue<Response> responses = new ConcurrentLinkedQueue<>();
@@ -214,7 +218,8 @@ public final class GDInstructionState {
     }
 
     private boolean inside(final GDGameLayer layer, final GPoint point) {
-        return this.inside(layer, point.getX(), point.getY());
+        return this.inside(layer, this.groupCoordinate(layer, point.getX(), true),
+                this.groupCoordinate(layer, point.getY(), false));
     }
 
     private boolean inside(final GDGameLayer layer, final int x, final int y) {
@@ -233,6 +238,21 @@ public final class GDInstructionState {
             if (!this.disabledBehaviors.containsKey(layer)) { this.disabledBehaviors.put(layer, new HashSet<String>()); }
             this.disabledBehaviors.get(layer).add(behavior);
         }
+    }
+
+    final ArrayList<GDGameLayer> bombCandidates = new ArrayList<>();
+
+    /** Bind the instance settings before the scene's player count and bomb-setting events. */
+    public void initializeBombPlayer(final GDGameLayer layer, final String behavior, final double id,
+            final double capacity, final double range, final String bombKey) throws Exception {
+        final String prefix = "__behavior." + behavior + ".";
+        this.variables.set(layer.gdObject, prefix + "Id", id);
+        this.variables.set(layer.gdObject, prefix + "InitialBombCapacity", capacity);
+        this.variables.set(layer.gdObject, prefix + "InitialBombRange", range);
+        this.variables.set(layer.gdObject, prefix + "BombCapacity", capacity);
+        this.variables.set(layer.gdObject, prefix + "BombRange", range);
+        this.variables.set(layer.gdObject, prefix + "IsDead", false);
+        if (!bombKey.isEmpty()) { this.variables.set(layer.gdObject, "Keys.Bomb", bombKey); }
     }
 
     boolean enabled(final GDGameLayer layer, final String behavior) {
@@ -544,6 +564,8 @@ public final class GDInstructionState {
         return false;
     }
 
+    boolean hasDialogueClick() { return !this.clickEnds.isEmpty(); }
+
     boolean clicked(final GDGameLayer layer) {
         for (int i = 0; i < this.clickEnds.size(); i++) {
             if (this.inside(layer, this.clickStarts.get(i)) && this.inside(layer, this.clickEnds.get(i))) {
@@ -639,6 +661,10 @@ public final class GDInstructionState {
     }
 
     private boolean groupCamera;
+
+    boolean usesGroupCamera(final String layer) {
+        return this.groupCamera && this.followedViews.containsKey(layer);
+    }
     private static final class Drag {
         final GDGameLayer layer;
         final String behavior;
@@ -736,12 +762,27 @@ public final class GDInstructionState {
             final String idle, final String focused, final String pressed, final String easeIn, final String easeOut,
             final long fadeIn, final long fadeOut, final int thickness, final String outline, final int x, final int y) throws Exception {
         if (!layer.sceneLayerVisible || layer.isDestroyed()) { return; }
-        if (layer.buttonEffect==GDButtonEffect.EMPTY) {
-            layer.buttonEffect=new GDButtonEffect(type,asset,thickness,outline);
+        // Bitmap labels share one font sheet. Centering and hit tests must use the laid-out glyphs.
+        if (layer.bitmapText != GDBitmapText.EMPTY && layer.bitmapText.width() > 0 && layer.bitmapText.height() > 0 &&
+                (layer.gdObject.width != layer.bitmapText.width() || layer.gdObject.height != layer.bitmapText.height()
+                || layer.getWidth() != layer.bitmapText.width() || layer.getHeight() != layer.bitmapText.height())) {
+            layer.setTextGeometry(layer.bitmapText.width(), layer.bitmapText.height());
         }
         final boolean down=this.pressing(layer);
         final boolean over=!this.pressedOutside(layer) && this.hovered(layer,x,y);
         final boolean active=down || over;
+        if (layer.bitmapText != GDBitmapText.EMPTY) {
+            final String effect = down ? pressed : over ? focused : idle;
+            if (type.endsWith("ButtonObjectEffects")) {
+                layer.bitmapText.buttonOutline(effect.isEmpty() ? 0 : thickness, outline);
+            } else if (type.endsWith("ButtonColorTintTween") && !effect.isEmpty()) {
+                layer.bitmapText.setTint(GDRichText.rgb(effect));
+            }
+            return;
+        }
+        if (layer.buttonEffect==GDButtonEffect.EMPTY) {
+            layer.buttonEffect=new GDButtonEffect(type,asset,thickness,outline);
+        }
         layer.buttonEffect.update(layer,down ? "Pressed" : over ? "Focused" : "Idle",
                 down ? pressed : over ? focused : idle,this.sceneTime(),active ? easeIn : easeOut,active ? fadeIn : fadeOut);
     }
@@ -751,6 +792,30 @@ public final class GDInstructionState {
     public GDObjectSpawner spawner(final GDGameLayer layer) {
         if (!this.spawners.containsKey(layer)) { this.spawners.put(layer,new GDObjectSpawner()); }
         return this.spawners.get(layer);
+    }
+
+    final WeakHashMap<GDGameLayer, GDLinkedGrid.Motion> linkMotion = new WeakHashMap<>();
+
+    public void stepLinkedPaths(final BasicArrayList layers, final String behavior, final long elapsed,
+            final double acceleration, final double maximum, final boolean rotate,
+            final double rotationSpeed, final double offset) throws Exception {
+        for (int i = 0; i < layers.size(); i++) {
+            final GDGameLayer actor = (GDGameLayer) layers.get(i);
+            if (actor.isDestroyed()) { this.linkMotion.remove(actor); }
+            else if (this.linkMotion.containsKey(actor) && this.enabled(actor, behavior)) {
+                this.linkMotion.get(actor).step(actor, this.layerDelta(actor.gdObject.gdLayerName, elapsed),
+                        acceleration, maximum, rotate, rotationSpeed, offset);
+            }
+        }
+    }
+
+    public void stepTurrets(final BasicArrayList layers, final String name, final long elapsed) throws Exception {
+        for (int i = 0; i < layers.size(); i++) {
+            final GDGameLayer layer = (GDGameLayer) layers.get(i);
+            if (!layer.isDestroyed() && this.enabled(layer, name)) {
+                layer.gdObject.turret(name).step(layer, this.layerDelta(layer.gdObject.gdLayerName, elapsed));
+            }
+        }
     }
 
     public void updateAbilities(final GDGameLayer layer) throws Exception {
@@ -852,10 +917,61 @@ public final class GDInstructionState {
     private int sampledY;
     private int sampledColor;
     private boolean sampled;
+    private final ArrayList<GDGameLayer> strokeLayers = new ArrayList<>();
+    private int strokeBackground;
+
+    public void addStrokeSurface(final GDGameLayer layer, final int width, final int height, final int background, final int color) {
+        if (width <= 0 || height <= 0) { return; }
+        layer.strokeSurface = new GDStrokeSurface(width, height);
+        layer.strokeSurface.setColor(color);
+        this.strokeBackground = 0xff000000 | background;
+        if (!this.strokeLayers.contains(layer)) { this.strokeLayers.add(layer); }
+    }
+
+    boolean renderStroke(final GDGameLayer source, final GDGameLayer target) throws Exception {
+        if (source.strokeSurface.width() == 0 || source == target) { return false; }
+        final GDStrokeSurface copy = source.strokeSurface.snapshot();
+        target.strokeSurface = copy;
+        target.gdObject.setX(source.getXP() + source.strokeSurface.left());
+        target.gdObject.setY(source.getYP() + source.strokeSurface.top());
+        target.gdObject.updateSize(copy.width(), copy.height());
+        target.updateSize();
+        target.updatePosition();
+        this.strokeLayers.remove(target);
+        this.strokeLayers.add(target);
+        return true;
+    }
+
+    void forgetStroke(final GDGameLayer layer) {
+        if (layer.strokeSurface != GDStrokeSurface.EMPTY) { this.strokeLayers.remove(layer); }
+    }
+
+    private int strokePixel(final int x, final int y) throws Exception {
+        int color = this.strokeBackground;
+        int depth = Integer.MIN_VALUE;
+        for (int i = this.strokeLayers.size() - 1; i >= 0; i--) {
+            final GDGameLayer layer = this.strokeLayers.get(i);
+            if (layer.isDestroyed() || layer.strokeSurface == GDStrokeSurface.EMPTY) {
+                this.strokeLayers.remove(i);
+                continue;
+            }
+            if (!layer.isVisible() || !this.layerVisible(layer.gdObject.gdLayerName) || layer.getZP() <= depth) { continue; }
+            final int sample = layer.strokeSurface.pixel(x - layer.getXP(), y - layer.getYP());
+            if ((sample >>> 24) != 0) {
+                color = sample;
+                depth = layer.getZP();
+            }
+        }
+        return color;
+    }
     private boolean displayImageUnavailable;
 
     // The SWT display image is optional. Keep its classes out of the mobile runtime.
     int channel(final String function, final int x, final int y) throws Exception {
+        if (!this.strokeLayers.isEmpty()) {
+            final int component = function.endsWith("Alpha") ? 24 : function.endsWith("Red") ? 16 : function.endsWith("Green") ? 8 : 0;
+            return (this.strokePixel(x, y) >>> component) & 255;
+        }
         if (this.displayImageUnavailable) { return 0; }
         if (!this.sampled || this.sampledX != x || this.sampledY != y) {
             final Object frame;
@@ -892,7 +1008,32 @@ public final class GDInstructionState {
     }
 
     final GDNoise2D noise = new GDNoise2D();
+    final WeakHashMap<GDGameLayer,GDFieldPath> fieldPaths = new WeakHashMap<>();
+
+    public void addFieldPath(final GDGameLayer layer, final double width, final double height, final double minimumLength) {
+        this.fieldPaths.put(layer, new GDFieldPath(width, height, minimumLength));
+    }
     final HashMap<String,Double> noiseFrequencies = new HashMap<>();
+    final HashMap<String,Integer> noiseOctaves = new HashMap<>();
+    final HashMap<String,Double> noisePersistence = new HashMap<>();
+    final HashMap<String,Double> noiseLacunarity = new HashMap<>();
+
+    double noise2d(final String generator, final double x, final double y) {
+        double frequency = this.noiseFrequencies.getOrDefault(generator, 1.0);
+        final double persistence = this.noisePersistence.getOrDefault(generator, 0.5);
+        final double lacunarity = this.noiseLacunarity.getOrDefault(generator, 2.0);
+        final int octaves = this.noiseOctaves.getOrDefault(generator, 1);
+        double amplitude = 1;
+        double weights = 0;
+        double total = 0;
+        for (int i = 0; i < octaves; i++) {
+            total += amplitude * this.noise.value(x * frequency, y * frequency);
+            weights += Math.abs(amplitude);
+            amplitude *= persistence;
+            frequency *= lacunarity;
+        }
+        return weights == 0 ? 0 : total / weights;
+    }
     double rayX;
     double rayY;
     double rayZ;
@@ -921,6 +1062,7 @@ public final class GDInstructionState {
     int pointerDeltaX;
     int pointerDeltaY;
     public double timeScale = 1;
+    double dialogueDelta;
     public static class OrientationSource {
         public void update(final GDInstructionState state, final boolean listening) { }
     }
@@ -1043,6 +1185,27 @@ public final class GDInstructionState {
     final GDPositionTweens tweens = new GDPositionTweens();
 
     long sceneTime() { return this.sceneMillis; }
+
+    private long cursorSampleFrame = -1;
+    private long lastCursorMotion;
+    private int cursorX;
+    private int cursorY;
+    private boolean movedCursor;
+
+    boolean cursorMoving(final int x, final int y) {
+        if (this.cursorSampleFrame != this.frameIndex) {
+            this.cursorSampleFrame = this.frameIndex;
+            this.movedCursor = this.cursorX != x || this.cursorY != y;
+            this.cursorX = x;
+            this.cursorY = y;
+            if (this.movedCursor) { this.lastCursorMotion = this.sceneMillis; }
+        }
+        return this.movedCursor;
+    }
+
+    boolean cursorStill(final int x, final int y, final double seconds) {
+        return !this.cursorMoving(x, y) && this.sceneMillis - this.lastCursorMotion >= seconds * 1000;
+    }
     private final ArrayList<DeferredCall> deferred = new ArrayList<>();
 
     private static final class DeferredCall {
@@ -1164,6 +1327,7 @@ public final class GDInstructionState {
 
     public long beginFrame(final long elapsed, final int minimumFPS) {
         this.frameIndex++;
+        this.dialogueDelta = Math.max(0, Math.min(elapsed, 100)) / 1000.0;
         for (final GDGameLayer control : this.viewControls) { control.viewControl.beginFrame(); }
         this.sampled = false;
         this.layerDeltas.clear();
@@ -1434,6 +1598,11 @@ public final class GDInstructionState {
         this.worldImages.clear();
         this.noise.setSeed(0);
         this.noiseFrequencies.clear();
+        this.noiseOctaves.clear();
+        this.fieldPaths.clear();
+        this.strokeLayers.clear();
+        this.noisePersistence.clear();
+        this.noiseLacunarity.clear();
         this.cameraPitch = 0;
         this.cameraYaw = 0;
         this.hasViewRay = false;
@@ -1463,6 +1632,7 @@ public final class GDInstructionState {
         this.releasedGroups.clear();
         this.stacks.clear();
         this.dialogs.clear();
+        this.bombCandidates.clear();
         this.flipNames.clear();
         this.flashes.clear();
         this.platforms.reset();
@@ -1486,6 +1656,8 @@ public final class GDInstructionState {
         this.heldEvents.clear();
         this.pressed.clear();
         this.released.clear();
+        this.releasedControllers.clear();
+        this.controllerDown.clear();
         this.sceneStarted = false;
         for (final GDGameLayer layer : this.originalColors.keySet()) {
             layer.gdObject.basicColor = this.originalColors.get(layer);
@@ -1496,6 +1668,7 @@ public final class GDInstructionState {
         this.cameraZooms.clear();
         this.layersVisible.clear();
         this.spawners.clear();
+        this.linkMotion.clear();
         this.cameraAngles.clear();
         this.cameraX.clear();
         this.cameraY.clear();
@@ -1510,6 +1683,10 @@ public final class GDInstructionState {
         this.titleClicks.clear();
         this.vibration.stop();
         this.sceneMillis = 0;
+        this.cursorSampleFrame = -1;
+        this.lastCursorMotion = 0;
+        this.cursorX = 0;
+        this.cursorY = 0;
         this.frameTimes.clear();
         this.framesPerSecond = 0;
         synchronized (this) { this.deferred.clear(); }
@@ -1554,6 +1731,55 @@ public final class GDInstructionState {
     private final HashMap<Integer,String> controllerNames = new HashMap<>();
     private final HashMap<Integer,HashMap<String,String>> controllerButtons = new HashMap<>();
 
+    private final HashMap<Integer,Integer> lastButtonIds = new HashMap<>();
+
+    public void gamepadButtonState(final int player, final String controller, final String layout,
+            final String button, final int id, final boolean held) {
+        if (held) {
+            this.gamepadButton(player, controller, layout, button, id);
+        } else if (this.controllerDown.containsKey(player) && this.controllerDown.get(player).remove(id)) {
+            this.releasedControllers.add(player);
+        }
+    }
+
+    boolean anyGamepadButtonReleased(final int player) {
+        return this.releasedControllers.contains(player);
+    }
+    private final HashMap<Integer,float[]> stickPositions = new HashMap<>();
+
+    public void gamepadButton(final int player, final String controller, final String layout, final String button, final int id) {
+        this.gamepadButton(player, controller, layout, button);
+        this.lastButtonIds.put(player, id);
+        if (!this.controllerDown.containsKey(player)) { this.controllerDown.put(player, new HashSet<>()); }
+        this.controllerDown.get(player).add(id);
+    }
+
+    int lastButtonId(final int player) {
+        return this.lastButtonIds.getOrDefault(player, -1);
+    }
+
+    public void gamepadStick(final int player, final String controller, final boolean right, final float x, final float y) {
+        this.controllerNames.put(player, controller);
+        if (!this.stickPositions.containsKey(player)) { this.stickPositions.put(player, new float[4]); }
+        final float[] axes = this.stickPositions.get(player);
+        final int index = right ? 2 : 0;
+        axes[index] = Math.max(-1, Math.min(1, x));
+        axes[index + 1] = Math.max(-1, Math.min(1, y));
+    }
+
+    float axisValue(final int player, final String stick, final String direction) {
+        if (!this.stickPositions.containsKey(player)) { return 0; }
+        final float[] axes = this.stickPositions.get(player);
+        final int index = "right".equalsIgnoreCase(stick) ? 2 : 0;
+        if ("horizontal".equalsIgnoreCase(direction)) { return axes[index]; }
+        if ("vertical".equalsIgnoreCase(direction)) { return axes[index + 1]; }
+        if ("left".equalsIgnoreCase(direction)) { return Math.max(0, -axes[index]); }
+        if ("right".equalsIgnoreCase(direction)) { return Math.max(0, axes[index]); }
+        if ("up".equalsIgnoreCase(direction)) { return Math.max(0, -axes[index + 1]); }
+        if ("down".equalsIgnoreCase(direction)) { return Math.max(0, axes[index + 1]); }
+        return 0;
+    }
+
     public void gamepadButton(final int player, final String controller, final String layout, final String button) {
         this.controllerNames.put(player,controller);
         if (!this.controllerButtons.containsKey(player)) { this.controllerButtons.put(player,new HashMap<>()); }
@@ -1561,6 +1787,10 @@ public final class GDInstructionState {
     }
 
     public void disconnectGamepad(final int player) {
+        this.lastButtonIds.remove(player);
+        this.controllerDown.remove(player);
+        this.releasedControllers.remove(player);
+        this.stickPositions.remove(player);
         this.controllerNames.remove(player);
         this.controllerButtons.remove(player);
     }
@@ -1625,6 +1855,9 @@ public final class GDInstructionState {
         if ("Back".equalsIgnoreCase(name) || "Backspace".equalsIgnoreCase(name)) { return keys.contains(8); }
         if (name.length()==4 && name.startsWith("Num") && Character.isDigit(name.charAt(3))) {
             return keys.contains((int)name.charAt(3));
+        }
+        if (name.length() == 7 && name.startsWith("Numpad") && Character.isDigit(name.charAt(6))) {
+            return keys.contains((int) name.charAt(6));
         }
         if ("Escape".equalsIgnoreCase(name)) { return keys.contains(27); }
         if ("Delete".equalsIgnoreCase(name)) { return keys.contains(127); }
@@ -1727,7 +1960,8 @@ public final class GDInstructionState {
         for (int index = objects.size()-1; index >= 0; index--) {
             final GDGameLayer object = objects.get(index);
             if (!object.isDestroyed() && this.layerVisible(object.gdObject.gdLayerName)
-                    && rectangles.isInside(object.getXP(),object.getYP(),object.getX2(),object.getY2(),x,y)
+                    && rectangles.isInside(object.getXP(),object.getYP(),object.getX2(),object.getY2(),
+                            this.groupCoordinate(object, x, true), this.groupCoordinate(object, y, false))
                     && (!this.releasedGroups.containsKey(group) || this.releasedGroups.get(group).getZP() < object.getZP())) {
                 this.releasedGroups.put(group,object);
             }
@@ -1735,6 +1969,7 @@ public final class GDInstructionState {
         return this.releasedGroups.containsKey(group);
     }
 
+    public GDGameLayer groupPick(final String group) { return this.releasedGroups.get(group); }
     public void endGroupPick(final String group) { this.releasedGroups.remove(group); }
 
     public boolean deleteGroupPick(final String group) throws Exception {
@@ -1805,6 +2040,7 @@ public final class GDInstructionState {
         this.resumed = false;
         this.pressed.clear();
         this.released.clear();
+        this.releasedControllers.clear();
         this.sceneStarted = false;
     }
 

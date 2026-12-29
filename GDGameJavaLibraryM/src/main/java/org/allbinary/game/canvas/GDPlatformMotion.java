@@ -5,6 +5,7 @@ import java.util.IdentityHashMap;
 import java.util.WeakHashMap;
 import org.allbinary.game.layer.GDGameLayer;
 import org.allbinary.game.layer.GDMutableGrid;
+import org.allbinary.game.layer.GDPrimitiveDrawing;
 import org.allbinary.game.layer.GDMarchingField;
 import org.allbinary.util.BasicArrayList;
 
@@ -28,6 +29,15 @@ public final class GDPlatformMotion {
         boolean touchJumpHeld;
         double jumpSpeed;
         boolean customJumpSpeed;
+        boolean evaluator;
+        boolean customSustain;
+        double gravity = 1000;
+        double maxFall = 700;
+        boolean customGravity;
+        boolean customMaxFall;
+        double flightTime;
+        double flightSpeed;
+        double flightSustain;
         double sustainLeft;
         double sustainDuration;
         boolean diving;
@@ -146,6 +156,83 @@ public final class GDPlatformMotion {
 
     double jumpSpeed(final GDGameLayer layer) { return this.body(layer).jumpSpeed; }
 
+    public void configureEvaluator(final BasicArrayList characters, final double gravity, final double maxFall,
+            final double maxSpeed, final double sustain, final double height) throws Exception {
+        for (int index = 0; index < characters.size(); index++) {
+            final GDGameLayer layer = (GDGameLayer) characters.get(index);
+            final Body body = this.body(layer);
+            if (body.evaluator) { continue; }
+            body.evaluator = true;
+            body.gravity = gravity;
+            body.maxFall = maxFall;
+            body.maxSpeed = maxSpeed;
+            this.setJumpSustain(layer, sustain);
+            this.jumpHeight(layer, height);
+        }
+    }
+
+    double gravity(final GDGameLayer layer) { return this.body(layer).gravity; }
+    double maxFall(final GDGameLayer layer) { return this.body(layer).maxFall; }
+    double sustain(final GDGameLayer layer) { return this.body(layer).sustainDuration; }
+
+    void gravity(final GDGameLayer layer, final double value) {
+        final Body body = this.body(layer);
+        body.gravity = Math.max(0, value);
+        body.customGravity = true;
+    }
+
+    void maxFall(final GDGameLayer layer, final double value) {
+        final Body body = this.body(layer);
+        body.maxFall = Math.max(0, value);
+        body.customMaxFall = true;
+    }
+
+    void sustain(final GDGameLayer layer, final double value) {
+        final Body body = this.body(layer);
+        body.sustainDuration = Math.max(0, value);
+        body.customSustain = true;
+    }
+
+    void jumpHeight(final GDGameLayer layer, final double height) {
+        final Body body = this.body(layer);
+        this.jumpSpeed(layer, GDPlatformerTrajectory.speedForHeight(height, body.sustainDuration, body.gravity, body.maxFall));
+    }
+
+    void drawJump(final GDGameLayer layer, final GDPrimitiveDrawing painter) {
+        final Body body = this.body(layer);
+        // The extension samples three seconds of full and zero sustain at 30 Hz.
+        final int frequency = 30;
+        final int samples = 3 * frequency;
+        final int[] x = new int[samples];
+        final int[] held = new int[samples];
+        final int[] released = new int[samples];
+        final double speed = this.maximumSpeed(layer);
+        for (int index = 0; index < samples; index++) {
+            final double time = (double) index / frequency;
+            x[index] = (int) Math.round(speed * time);
+            held[index] = (int) Math.round(GDPlatformerTrajectory.jumpY(time, body.sustainDuration,
+                    body.jumpSpeed, body.gravity, body.maxFall));
+            released[index] = (int) Math.round(GDPlatformerTrajectory.jumpY(time, 0,
+                    body.jumpSpeed, body.gravity, body.maxFall));
+        }
+        painter.drawBand(x, held, released);
+    }
+
+    double evaluateJump(final GDGameLayer layer, final String property, final double value, final double sustain) {
+        final Body body = this.body(layer);
+        final double speed = body.jumpSpeed;
+        if (property.equals("JumpY")) {
+            return GDPlatformerTrajectory.jumpY(value, sustain, speed, body.gravity, body.maxFall);
+        }
+        if (property.equals("JumpPeakTime") || property.equals("JumpPeakY")) {
+            final double peak = GDPlatformerTrajectory.peakTime(sustain, speed, body.gravity, body.maxFall);
+            return property.equals("JumpPeakTime") ? peak :
+                    GDPlatformerTrajectory.jumpY(peak, sustain, speed, body.gravity, body.maxFall);
+        }
+        return GDPlatformerTrajectory.crossingTime(value, property.equals("JumpDownTime"),
+                sustain, speed, body.gravity, body.maxFall);
+    }
+
     void jumpSpeed(final GDGameLayer layer, final double value) {
         final Body body = this.body(layer);
         body.jumpSpeed = Math.max(0,value);
@@ -219,7 +306,8 @@ public final class GDPlatformMotion {
     }
 
     public void setJumpSustain(final GDGameLayer layer, final double seconds) {
-        this.body(layer).sustainDuration = Math.max(0,seconds);
+        final Body body = this.body(layer);
+        if (!body.customSustain) { body.sustainDuration = Math.max(0,seconds); }
     }
 
     void mapControls(final GDGameLayer layer,final String up,final String left,final String down,final String right,final String jump) {
@@ -297,6 +385,8 @@ public final class GDPlatformMotion {
         if (elapsed <= 0 || layer.isDestroyed()) { return; }
         final Body body = this.body(layer);
         if (!body.customJumpSpeed) { body.jumpSpeed = jump; }
+        if (!body.customGravity) { body.gravity = gravity; }
+        if (!body.customMaxFall) { body.maxFall = maxFall; }
         if (body.paused) { return; }
         body.maxSpeed = maxSpeed;
         final double limit = this.maximumSpeed(layer);
@@ -317,6 +407,11 @@ public final class GDPlatformMotion {
         if (takingOff) {
             body.remainingMillis = 0;
             body.vy = -body.jumpSpeed;
+            if (body.evaluator) {
+                body.flightTime = 0;
+                body.flightSpeed = body.jumpSpeed;
+                body.flightSustain = body.sustainDuration;
+            }
             body.sustainLeft = body.sustainDuration;
             body.canJump = false;
         }
@@ -353,16 +448,28 @@ public final class GDPlatformMotion {
             body.remainderY = 0;
         }
         body.requestDive = false;
+        if (!body.jumpHeld && body.evaluator) { body.flightSustain = Math.min(body.flightTime, body.flightSustain); }
         if (!body.jumpHeld || body.vy>=0 || body.dashing || body.diving) { body.sustainLeft = 0; }
         body.jumpHeld = false;
         final double sustained = Math.min(seconds,body.sustainLeft);
         body.sustainLeft -= sustained;
-        body.vy = body.diving ? Math.min(body.diveLimit, body.vy + body.diveGravity * seconds)
-                : Math.min(maxFall, body.vy + (body.dashing ? body.dashGravity : gravity) * (seconds-sustained));
-        if (body.climbing) { body.vy=body.climb*limit; }
-        body.climb=0;
         body.remainderX += body.vx * seconds;
-        body.remainderY += body.vy * seconds;
+        if (body.evaluator && body.flightSpeed > 0 && !body.diving && !body.dashing && !body.climbing) {
+            final double before = GDPlatformerTrajectory.jumpY(body.flightTime, body.flightSustain,
+                    body.flightSpeed, body.gravity, body.maxFall);
+            body.flightTime += seconds;
+            final double after = GDPlatformerTrajectory.jumpY(body.flightTime, body.flightSustain,
+                    body.flightSpeed, body.gravity, body.maxFall);
+            body.vy = (after - before) / seconds;
+            body.remainderY += after - before;
+        } else {
+            body.flightSpeed = 0;
+            body.vy = body.diving ? Math.min(body.diveLimit, body.vy + body.diveGravity * seconds)
+                    : Math.min(body.maxFall, body.vy + (body.dashing ? body.dashGravity : body.gravity) * (seconds-sustained));
+            if (body.climbing) { body.vy=body.climb*limit; }
+            body.remainderY += body.vy * seconds;
+        }
+        body.climb=0;
         final int dx = (int) body.remainderX;
         final int dy = (int) body.remainderY;
         body.remainderX -= dx;
@@ -394,6 +501,7 @@ public final class GDPlatformMotion {
                             && (footAtTop || layer.getYP() + height / 2 <= top) && layer.getY2() > top;
                     if (body.vy >= 0 && (layer.getY2() <= top || startsOnFloor) && y + height >= top) {
                         y = top - height;
+                        body.flightSpeed = 0;
                         body.grounded = true;
                         body.diving = false;
                         body.canJump = true;
@@ -401,6 +509,7 @@ public final class GDPlatformMotion {
                         body.remainderY = 0;
                     } else if (!this.body(platform).jumpThrough && body.vy < 0 && layer.getYP() >= bottom && y <= bottom) {
                         y = bottom;
+                        body.flightSpeed = 0;
                         body.vy = 0;
                         body.remainderY = 0;
                     }

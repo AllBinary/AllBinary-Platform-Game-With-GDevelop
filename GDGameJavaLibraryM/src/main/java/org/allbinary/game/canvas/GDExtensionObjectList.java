@@ -33,6 +33,29 @@ public final class GDExtensionObjectList {
         this.sequence = instances.size();
     }
 
+    /** Use the factory dimensions directly. A newly generated board has no instances to measure. */
+    void createGrid(final GDInstructionState state, final int rows, final int columns,
+            final double x, final double y, final double rowSpacing, final double columnSpacing,
+            final String batch, final String layer, final int depth) throws Exception {
+        final double stepX = this.width + columnSpacing;
+        final double stepY = this.height + rowSpacing;
+        int creation = 0;
+        for (int row = 0; row < rows; row++) {
+            for (int column = 0; column < columns; column++) {
+                final GDGameLayer item = this.create(state, (int) (x + column * stepX), (int) (y + row * stepY), layer);
+                state.variables.set(item.gdObject, "RowID", row + 1);
+                state.variables.set(item.gdObject, "ColumnID", column + 1);
+                state.variables.set(item.gdObject, "CreationID", ++creation);
+                state.variables.set(item.gdObject, "BatchID", batch);
+                if (depth != 0) {
+                    item.gdObject.zOrder = item.gdObject.placementDepthBase + depth;
+                    item.moveDXYZ(0, 0, item.gdObject.zOrder - item.getZP());
+                    state.updateDepth(item);
+                }
+            }
+        }
+    }
+
     void fill(final GDInstructionState state, final GDObject target, final double rowSpacing,
             final double columnSpacing, final String layer, final int depth) throws Exception {
         final double stepX = this.width+columnSpacing;

@@ -30,6 +30,14 @@ public final class GDInstructionPickingTest extends TestCase {
     public static final class Scene extends GDSceneGlobals {
         public final BasicArrayList TargetGDGameLayerList = new BasicArrayListD();
         public final BasicArrayList LabelGDGameLayerList = new BasicArrayListD();
+        public final BasicArrayList StockGDGameLayerList = new BasicArrayListD();
+        public int firstTableauIndex;
+        public int paletteIndex = 1;
+        public int paletteIndice;
+        public int contourIndex;
+        public int contourThreshold;
+        public int ContourCount = 16;
+        public int HeightMax = 8;
         public int velocity;
         public double hitX = -1;
         public double hitY = -1;
@@ -928,6 +936,369 @@ public final class GDInstructionPickingTest extends TestCase {
         assertEquals(11.0,((double[])values.get(second.gdObject,"Route"))[0],0.0);
     }
 
+    public void testStackDealAcrossIndexedDestinations() throws Exception {
+        final GDGameLayer stock = this.layer(0);
+        this.scene.StockGDGameLayerList.add(stock);
+        final GDInstructionState state = this.scene.instructions;
+        for (int index = 0; index < 7; index++) {
+            final GDGameLayer owner = this.layer(50 + index * 64);
+            this.scene.LabelGDGameLayerList.add(owner);
+            state.variables.set(owner.gdObject, "Index", index);
+        }
+        this.scene.TargetGDGameLayerList.clear();
+        for (int index = 0; index < 52; index++) {
+            state.stack(stock).add(this.layer(0));
+        }
+        final GDInstruction choose = this.node("NumberObjectVariable", false, "Label", "Index", "=", "firstTableauIndex + yIndex")
+                .withInstanceFilters(9645, new int[0]);
+        final GDInstruction top = this.node("ObjectStack::HasOnTop", false, "", "Stock", "ObjectStack", "Target", "")
+                .withInstanceFilters(9666, new int[]{9645});
+        final GDInstruction move = this.node("SetXY", false, "Target", "=", "Label.X()", "=", "128 + yIndex * 16")
+                .withInstanceFilters(-1, new int[]{9645,9666});
+        final GDInstruction remove = this.node("ObjectStack::ObjectStack::Remove", false, "Stock", "ObjectStack", "Target", "")
+                .withInstanceFilters(-1, new int[]{9645,9666});
+        final GDInstruction add = this.node("ObjectStack::ObjectStack::AddOnTop", false, "Label", "ObjectStack", "Target", "")
+                .withInstanceFilters(-1, new int[]{9645,9666});
+        this.node("ModVarScene", false, "firstTableauIndex", "=", "6").execute();
+        for (int row = 0; row < 7; row++) {
+            this.node("SetNumberVariable", false, "yIndex", "=", "6 - firstTableauIndex").execute();
+            final int count = state.repeatCount(this.scene, this.game, "7 - firstTableauIndex");
+            TestCase.assertEquals(row + 1, count);
+            for (int index = 0; index < count; index++) {
+                TestCase.assertTrue(choose.execute());
+                TestCase.assertTrue(top.execute());
+                move.execute();
+                this.node("SetNumberVariable", false, "yIndex", "-", "1").execute();
+                remove.execute();
+                add.execute();
+            }
+            this.node("ModVarScene", false, "firstTableauIndex", "-", "1").execute();
+        }
+        TestCase.assertEquals(24, state.stack(stock).size());
+        for (int index = 0; index < 7; index++) {
+            final GDGameLayer owner = (GDGameLayer)this.scene.LabelGDGameLayerList.get(index);
+            TestCase.assertEquals(index + 1, state.stack(owner).size());
+            TestCase.assertEquals(owner.getXP(), state.stack(owner).get(0).getXP());
+        }
+    }
+
+    public void testOnlyChosenStackReleasesTopCard() throws Exception {
+        final GDGameLayer first = this.layer(0);
+        final GDGameLayer second = this.layer(100);
+        this.scene.TargetGDGameLayerList.clear();
+        this.scene.LabelGDGameLayerList.add(first);
+        this.scene.LabelGDGameLayerList.add(second);
+        final GDGameLayer low = this.layer(200);
+        final GDGameLayer high = this.layer(300);
+        final GDGameLayer other = this.layer(400);
+        final GDInstructionState state = this.scene.instructions;
+        state.variables.set(first.gdObject, "Index", 0);
+        state.variables.set(second.gdObject, "Index", 1);
+        state.stack(first).add(other);
+        state.stack(second).add(low);
+        state.stack(second).add(high);
+        final GDInstruction select = this.node("NumberObjectVariable", false, "Label", "Index", "=", "1")
+                .withInstanceFilters(8645, new int[0]);
+        final GDInstruction top = this.node("ObjectStack::HasOnTop", false, "", "Label", "ObjectStack", "Target", "")
+                .withInstanceFilters(8666, new int[]{8645});
+        final GDInstruction remove = this.node("ObjectStack::ObjectStack::Remove", false, "Label", "ObjectStack", "Target", "")
+                .withInstanceFilters(-1, new int[]{8645,8666});
+        TestCase.assertTrue(select.execute());
+        TestCase.assertTrue(top.execute());
+        TestCase.assertTrue(remove.execute());
+        TestCase.assertEquals(1, state.stack(first).size());
+        TestCase.assertSame(other, state.stack(first).get(0));
+        TestCase.assertEquals(1, state.stack(second).size());
+        TestCase.assertSame(low, state.stack(second).get(0));
+        this.node("ThreeDFlip::ThreeDFlip::Flip", false, "Target", "ThreeDFlip", "200", "")
+                .withInstanceFilters(-1, new int[]{8666}).execute();
+        TestCase.assertTrue(high.gdObject.scaleX < 0);
+        TestCase.assertTrue(other.gdObject.scaleX > 0);
+    }
+
+    public void testPlayingCardDealAndExpressions() throws Exception {
+        final GDGameLayer foundation = this.layer(0);
+        this.scene.TargetGDGameLayerList.remove(foundation);
+        this.scene.LabelGDGameLayerList.add(foundation);
+        final String type = "PlayingCard::PlayingCard::";
+        final GDInstruction assign = this.node(type + "SetCardId", false, "Target", "PlayingCard", "cardId", "Variable(cardId)").withNewestInstance();
+        final GDInstruction add = this.node("ObjectStack::ObjectStack::AddOnTop", false, "Label", "ObjectStack", "Target", "").withNewestStackMember();
+        final GDInstruction increment = this.node("SetNumberVariable", false, "cardId", "+", "1");
+        this.node("SetNumberVariable", false, "cardId", "=", "0").execute();
+        for (int i = 0; i < 52; i++) {
+            final GDGameLayer card = this.layer(i);
+            add.execute();
+            assign.execute();
+            TestCase.assertEquals((double)i, assign.cardId(card, "PlayingCard"), 0.0);
+            TestCase.assertEquals((double)(i % 13), assign.number("PlayingCard::this.gdUtil.Value(cardId)"), 0.0);
+            TestCase.assertEquals((double)(i / 13), assign.number("PlayingCard::SuiteId(cardId)"), 0.0);
+            increment.execute();
+        }
+        TestCase.assertTrue(this.node("ObjectStack::ObjectStack::CheckHeight", false, "Label", "ObjectStack", "PlayingCard::Count()", "").execute());
+        final GDInstruction compare = this.node(type + "CheckValue", false, "Target", "PlayingCard", "PlayingCard::MaxValue()");
+        for (int i = 0; i < 52; i++) {
+            final GDGameLayer card = (GDGameLayer)this.scene.TargetGDGameLayerList.get(i);
+            TestCase.assertEquals((double)i, assign.cardId(card, "PlayingCard"), 0.0);
+            TestCase.assertEquals(i % 13 == 12, compare.executeIndex(i));
+            TestCase.assertEquals(i < 26, this.node(type + "CheckColor", false, "Target", "PlayingCard", "\"Red\"").executeIndex(i));
+            TestCase.assertTrue(this.node(type + "CheckSuiteId", false, "Target", "PlayingCard", Integer.toString(i / 13)).executeIndex(i));
+            TestCase.assertTrue(this.node(type + "CheckValue", false, "Target", "PlayingCard", "Target.PlayingCard::this.gdUtil.Value()").executeIndex(i));
+        }
+    }
+
+    public void testBrushSnapshotAndSampler() throws Exception {
+        final GDGameLayer brush = this.layer(0);
+        this.scene.TargetGDGameLayerList.clear();
+        this.scene.LabelGDGameLayerList.add(brush);
+        final GDGameLayer previous = this.layer(0);
+        final GDGameLayer newest = this.layer(0);
+        brush.setVisible(true);
+        newest.setVisible(true);
+        this.scene.instructions.addStrokeSurface(brush, 100, 80, 0xffffff, 0);
+        final GDInstruction wide = this.node("ResizableCapability::ResizableBehavior::Width", false, "Label", "Resizable", ">", "0");
+        final GDInstruction high = this.node("ResizableCapability::ResizableBehavior::Height", false, "Label", "Resizable", ">", "0");
+        TestCase.assertFalse(wide.execute());
+        TestCase.assertFalse(high.execute());
+        this.node("PrimitiveDrawing::FillColor", false, "Label", "\"208;27;2\"").execute();
+        this.node("PrimitiveDrawing::LineV2", false, "Label", "12", "18", "68", "38", "8").execute();
+        this.node("PrimitiveDrawing::Circle", false, "Label", "68", "38", "4").execute();
+        TestCase.assertTrue(wide.execute());
+        TestCase.assertTrue(high.execute());
+        TestCase.assertEquals(208.0, wide.number("ReadPixels::this.gdUtil.ReadPixelRed(40,28)"), 0);
+        final GDInstruction render = this.node("RenderToSprite::RenderObject", false, "", "Label", "Target", "").withNewestInstance();
+        TestCase.assertTrue(render.execute());
+        this.node("PrimitiveDrawing::Drawer::ClearShapes", false, "Label").execute();
+        TestCase.assertFalse(wide.execute());
+        TestCase.assertFalse(high.execute());
+        this.scene.instructions.startTouch(1, PointFactory.getInstance().createXY(80, 60));
+        this.node("PrimitiveDrawing::LineV2", false, "Label", "12", "18", "80", "60", "4").execute();
+        TestCase.assertEquals(0, brush.strokeSurface.pixel(46, 39));
+        TestCase.assertTrue(brush.strokeSurface.pixel(80, 60) != 0);
+        TestCase.assertEquals(0, previous.strokeSurface.width());
+        TestCase.assertEquals(8, newest.getXP());
+        TestCase.assertEquals(14, newest.getYP());
+        TestCase.assertEquals(65, newest.strokeSurface.width());
+        TestCase.assertEquals(29, newest.strokeSurface.height());
+        TestCase.assertEquals(208.0, wide.number("ReadPixels::ReadPixelRed(40,28)"), 0);
+        TestCase.assertEquals(27.0, wide.number("ReadPixels::ReadPixelGreen(40,28)"), 0);
+        TestCase.assertEquals(2.0, wide.number("ReadPixels::ReadPixelBlue(40,28)"), 0);
+        TestCase.assertEquals(255.0, wide.number("ReadPixels::ReadPixelAlpha(40,28)"), 0);
+        TestCase.assertEquals(255.0, wide.number("ReadPixels::ReadPixelBlue(12,38)"), 0);
+        this.node("Delete", false, "Target", "").execute();
+        TestCase.assertEquals(255.0, wide.number("ReadPixels::ReadPixelBlue(40,28)"), 0);
+    }
+
+    public void testQixClosesAndFloodsOnlyTheBallSide() throws Exception {
+        final GDGameLayer territory = this.layer(0);
+        territory.initField(800, 600, 10, 10);
+        territory.field.setInterpolated(true);
+        this.node("Territory::Territory::Initialize", false, "Target", "Territory", "").execute();
+        territory.gdObject.updateSize(800, 600);
+        territory.updateSize();
+        final GDGameLayer ballLayer = this.layer(400);
+        ballLayer.gdObject.setY(300);
+        ballLayer.updatePosition();
+        TestCase.assertFalse(GDInstruction.intersects(ballLayer, territory));
+        ballLayer.gdObject.setY(12);
+        ballLayer.updatePosition();
+        TestCase.assertTrue(GDInstruction.intersects(territory, ballLayer));
+        TestCase.assertTrue(territory.field.contains(8, 120));
+        TestCase.assertFalse(territory.field.contains(300, 120));
+        TestCase.assertEquals(0, territory.field.completion());
+        final GDFieldPath path = new GDFieldPath(10, 10, 32);
+        TestCase.assertTrue(path.step(0, true, 8, 120));
+        TestCase.assertTrue(path.condition("PathPainter::PathPainter::PathIsStarted"));
+        TestCase.assertFalse(path.step(0, true, 20, 120));
+        for (int x = 20; x < 800; x += 10) {
+            path.step(x, true, x, 120);
+        }
+        TestCase.assertTrue(path.condition("PathPainter::PathPainter::VertexIsAdded"));
+        TestCase.assertFalse(path.condition("PathPainter::PathPainter::HasIntersection"));
+        path.step(810, false, 792, 120);
+        TestCase.assertTrue(path.condition("PathPainter::PathPainter::PathIsDone"));
+        path.deposit(territory.field);
+        final GDMarchingField flood = new GDMarchingField(800, 600, 10, 10);
+        flood.merge(territory.field, "Addition");
+        flood.flood(400, 300, 1, 20, 0, false);
+        flood.transform(-1, 2);
+        territory.field.merge(flood, "Maximum");
+        TestCase.assertTrue(territory.field.contains(400, 60));
+        TestCase.assertFalse(territory.field.contains(400, 300));
+        TestCase.assertEquals(20, territory.field.completion());
+        path.reset(false, 0, 0);
+        path.step(820, true, 50, 50);
+        path.step(821, true, 100, 100);
+        path.step(822, true, 50, 100);
+        path.step(823, true, 100, 50);
+        TestCase.assertTrue(path.condition("PathPainter::PathPainter::HasIntersection"));
+        TestCase.assertEquals(75, path.hitX, 1e-6);
+        TestCase.assertEquals(75, path.hitY, 1e-6);
+        final GDMarchingField ball = new GDMarchingField(800, 600, 10, 10);
+        ball.stroke(50, 100, 50, 100, 20, 4, false);
+        TestCase.assertTrue(path.intersects(ball, 125, 35));
+        TestCase.assertEquals(50, path.hitX, 1e-6);
+        TestCase.assertEquals(100, path.hitY, 1e-6);
+    }
+
+    public void testIslandPalettePreservesFractionalThresholds() throws Exception {
+        final GDInstructionState state = this.scene.instructions;
+        state.structureStrings.put("Palette[0].Color", "25;52;85");
+        state.structureStrings.put("Palette[1].Color", "49;99;160");
+        state.structureStrings.put("Palette[0].Threshold", "0");
+        state.structureStrings.put("Palette[1].Threshold", "0.35");
+        final GDInstruction ratio = this.node("ModVarScene", false, "paletteIndice", "=", "contourIndex / ContourCount");
+        final GDInstruction set = this.node("ModVarScene", false, "contourThreshold", "=",
+                "ExtendedMath::this.gdUtil.Map(paletteIndice, 0, 1, -HeightMax, HeightMax)");
+        final GDInstruction advance = this.node("VarScene", false, "paletteIndice", ">",
+                "Palette[this.gdUtil.Variable(this.globals.paletteIndex)].Threshold");
+        for (int index = 0; index < this.scene.ContourCount; index++) {
+            this.scene.contourIndex = index;
+            ratio.execute();
+            set.execute();
+            TestCase.assertEquals(index - 8, this.scene.contourThreshold);
+            TestCase.assertEquals(index >= 6, advance.execute());
+            if (index == 4) {
+                TestCase.assertEquals("42;86;139", ratio.text("ColorConversion::this.gdUtil.RgbMean(Palette[paletteIndex - 1].Color, Palette[paletteIndex].Color, ExtendedMath::this.gdUtil.Map(paletteIndice, Palette[paletteIndex - 1].Threshold, Palette[paletteIndex].Threshold, 0, 1))"));
+            }
+        }
+    }
+
+    public void testIslandNoiseOctavesAndSampling() throws Exception {
+        this.node("Noise::SetSeed", false, "", "321", "").execute();
+        this.node("Noise::SetFrequency", false, "", "0.025", "").execute();
+        this.node("Noise::SetOctaves", false, "", "3", "").execute();
+        this.node("Noise::SetLacunarity", false, "", "2", "").execute();
+        final GDInstruction noise = this.node("Noise::SetPersistence", false, "", "0.5", "");
+        noise.execute();
+        final GDNoise2D expected = new GDNoise2D();
+        expected.setSeed(321);
+        final double value = (expected.value(0.25, 0.5) + 0.5 * expected.value(0.5, 1) + 0.25 * expected.value(1, 2)) / 1.75;
+        TestCase.assertEquals(value, noise.number("Noise::this.gdUtil.Simplex2(10,20)"), 1e-8);
+        TestCase.assertEquals(value, noise.number("Noise::Noise2d(\"\",10,20)"), 1e-8);
+        final GDMarchingField field = new GDMarchingField(800, 600, 10, 10);
+        field.setInterpolated(true);
+        field.setCellSize(5, 5);
+        TestCase.assertEquals(161, field.columns());
+        TestCase.assertEquals(121, field.rows());
+        field.setGridValue(10, 11, 8);
+        TestCase.assertEquals(2, field.valueAt(52.5, 57.5), 1e-6);
+        TestCase.assertTrue(field.contains(52.5, 57.5));
+        field.setFillOutside(true);
+        TestCase.assertFalse(field.contains(52.5, 57.5));
+    }
+
+    public void testRectangleFollowsNearestLinkedBorder() throws Exception {
+        final GDGameLayer first = this.layer(0);
+        final GDGameLayer second = this.layer(100);
+        this.scene.TargetGDGameLayerList.clear();
+        this.scene.LabelGDGameLayerList.add(first);
+        this.scene.LabelGDGameLayerList.add(second);
+        final GDGameLayer left = this.layer(-2);
+        final GDGameLayer right = this.layer(107);
+        for (final GDGameLayer layer : new GDGameLayer[]{first, second, left, right}) {
+            layer.gdObject.width = 10;
+            layer.gdObject.height = 10;
+        }
+        left.initRectanglePath(100, 100, 2, 2, true, "Top-left corner", "easeInOutSine");
+        right.initRectanglePath(100, 100, 2, 2, true, "Top-left corner", "easeInOutQuad");
+        final GDInstruction start = this.node("RectangleMovement::MoveToNearestCorner", false, "", "Target", "RectangleMovement", "Label", "");
+        final GDInstruction follow = this.node("RectangleMovement::MoveAlongBorderOfObject", false, "", "Target", "RectangleMovement", "Label", "");
+        TestCase.assertEquals(3, start.number("RectangleMovement::this.gdUtil.DistanceToClosestEdge(Label, Target)"), 1e-8);
+        TestCase.assertEquals(2, GDInstructionOperands.distanceToClosestEdge(second, right), 1e-8);
+        right.gdObject.setY(7);
+        TestCase.assertEquals(Math.sqrt(8), GDInstructionOperands.distanceToClosestEdge(second, right), 1e-8);
+        TestCase.assertTrue(start.execute());
+        TestCase.assertTrue(left.linkedGDGameLayerList.contains(first));
+        TestCase.assertTrue(right.linkedGDGameLayerList.contains(second));
+        TestCase.assertTrue(second.linkedGDGameLayerList.contains(right));
+        left.rectanglePath.step(left, 500);
+        right.rectanglePath.step(right, 500);
+        TestCase.assertEquals(0, left.gdObject.X());
+        TestCase.assertEquals(110, right.gdObject.X());
+        TestCase.assertEquals(10, right.gdObject.Y());
+        left.rectanglePath.step(left, 0);
+        TestCase.assertEquals(1, left.gdObject.X());
+        second.gdObject.setX(260);
+        first.gdObject.setX(110);
+        follow.execute();
+        TestCase.assertEquals(260, right.rectanglePath.value("Left"), 0.0);
+        TestCase.assertEquals(1, right.linkedGDGameLayerList.size());
+        TestCase.assertEquals(110, left.rectanglePath.value("Left"), 0.0);
+    }
+
+    public void testTerraformingHillsAndNormals() throws Exception {
+        final GDGameLayer terrain = this.layer(0);
+        terrain.initField(120, 90, 10, 10);
+        final String type = "MarchingSquares::MarchingSquaresBehavior::";
+        final String name = "MarchingSquaresBehavior";
+        final GDInstruction reset = this.node(type + "TransformField", false, "Target", name, "0", "5.5", "");
+        reset.execute();
+        TestCase.assertEquals(5.5, terrain.field.valueAt(60, 40), 0.0);
+        TestCase.assertEquals(1.0, reset.number("Target.MarchingSquaresBehavior::NormalZ(60,40)"), 1e-9);
+        this.node(type + "AddHill", false, "Target", name, "60", "40", "4", "20", "0.25", "16", "\"Addition\"", "").execute();
+        TestCase.assertEquals(6.5, terrain.field.valueAt(60, 40), 1e-6);
+        TestCase.assertEquals(5.75, terrain.field.valueAt(80, 40), 1e-8);
+        TestCase.assertTrue(reset.number("Target.MarchingSquaresBehavior::this.gdUtil.NormalX(80,40)") > 0);
+        TestCase.assertTrue(terrain.field.normal(40, 40, 0) < 0);
+        TestCase.assertTrue(terrain.field.normal(60, 20, 1) < 0);
+        for (int x = 0; x <= 120; x++) {
+            final double nx = terrain.field.normal(x, 36, 0);
+            final double ny = terrain.field.normal(x, 36, 1);
+            final double nz = terrain.field.normal(x, 36, 2);
+            TestCase.assertEquals(1.0, nx * nx + ny * ny + nz * nz, 1e-8);
+        }
+        this.node(type + "AddHill", false, "Target", name, "60", "40", "4", "20", "0.25", "16", "\"Subtraction\"", "").execute();
+        TestCase.assertEquals(5.5, terrain.field.valueAt(60, 40), 1e-8);
+        this.node(type + "ClampField", false, "Target", name, "0", "1").execute();
+        final GDMarchingField scale = new GDMarchingField(120, 90, 10, 10);
+        scale.transform(0, 0.5);
+        terrain.field.merge(scale, "Multiplication");
+        TestCase.assertEquals(0.5, terrain.field.valueAt(60, 40), 1e-8);
+        this.node(type + "SetGridValue", false, "Target", name, "6", "4", "-2").execute();
+        TestCase.assertEquals(-2.0, terrain.field.valueAt(60, 40), 0);
+        TestCase.assertEquals(13.0, reset.number("Target.MarchingSquaresBehavior::DimensionX()"), 0);
+        TestCase.assertEquals("135;151;79", reset.text("ColorConversion::this.gdUtil.RgbMean(\"90;128;0\",\"180;173;157\",0.5)"));
+    }
+
+    public void testMarchingFogMemory() throws Exception {
+        final GDGameLayer history = this.layer(0);
+        final GDGameLayer vision = this.layer(0);
+        this.scene.TargetGDGameLayerList.remove(vision);
+        this.scene.LabelGDGameLayerList.add(vision);
+        history.initField(101, 89, 20, 20);
+        vision.initField(101, 89, 20, 20);
+        final String type = "MarchingSquares::MarchingSquaresBehavior::";
+        final String name = "MarchingSquaresBehavior";
+        this.node(type + "AddDisk", false, "Label", name, "20", "40", "30", "4", "\"Maximum\"").execute();
+        this.node(type + "MergeField", false, "Target", name, "Label", name, "\"Maximum\"").execute();
+        this.node(type + "ClearField", false, "Label", name).execute();
+        TestCase.assertFalse(vision.field.contains(40, 40));
+        final GDInstruction point = this.node(type + "ContainsPoint", false, "Target", name, "40", "40");
+        TestCase.assertTrue(point.execute());
+        this.node(type + "SetFillOutside", false, "Target", name, "yes").execute();
+        TestCase.assertTrue(history.field.fillOutside());
+        TestCase.assertTrue(point.execute());
+        this.node(type + "SetThreshold", false, "Target", name, "2.25").execute();
+        TestCase.assertFalse(point.execute());
+        TestCase.assertTrue(this.node(type + "ContainsPoint", true, "Target", name, "40", "40").execute());
+        this.node(type + "SetCellWidth", false, "Target", name, "10.5").execute();
+        this.node(type + "SetCellHeight", false, "Target", name, "12.5").execute();
+        this.node(type + "ClearField", false, "Target", name).execute();
+        this.node(type + "SetThreshold", false, "Target", name, "Target.MarchingSquaresBehavior::this.gdUtil.CellWidth()/7").execute();
+        TestCase.assertEquals(1.5, history.field.threshold(), 0.0001);
+        TestCase.assertEquals(12.5, history.field.cellHeight(), 0.0001);
+        history.field.setFill(0, 0, 0, 128);
+        this.node("PrimitiveDrawing::FillOpacity", false, "Target", "=", "255").execute();
+        TestCase.assertEquals(255, history.field.fillOpacity());
+        history.field.draw();
+        history.field.updateHitboxes();
+        TestCase.assertEquals(0, history.field.hitboxes().length);
+        history.field.stroke(100, 88, 100, 88, 25, 4, false);
+        history.field.draw();
+        history.field.updateHitboxes();
+        TestCase.assertTrue(GDInstructionPickingTest.covered(history.field, 100, 88));
+    }
+
     public void testAdditiveDropsAndClearing() {
         final GDMarchingField field = new GDMarchingField(120,80,2,2);
         field.stroke(36,40,36,40,20,5,false,true);
@@ -1166,6 +1537,225 @@ public final class GDInstructionPickingTest extends TestCase {
         assertTrue(find.executePicked(picked));
         assertSame(b,picked[1]);
         assertEquals(1,state.selectedLayers(this.scene,"Label",29).length);
+    }
+
+    public void testFireAngleReadsSeparateSceneObjectInsideBehaviorArgument() throws Exception {
+        final GDGameLayer launcher = this.layer(50);
+        this.scene.TargetGDGameLayerList.remove(launcher);
+        this.scene.LabelGDGameLayerList.add(launcher);
+        launcher.gdObject.configureTurret("Turret", -165, -15, 360, 1440, 36000, false);
+        this.layer(0);
+        final double[] received = new double[1];
+        final GDExtensionExpression firing = new GDExtensionExpression(-1, this.game, this,
+                new String[]{"", "Object", "Behavior", "Angle"}) {
+            @Override
+            protected void evaluate(final Frame frame) throws Exception {
+                received[0] = frame.number("Angle");
+            }
+        };
+        this.scene.activate();
+        try {
+            final String[] params = {"Target", "FireBullet", "Label.Turret::this.gdUtil.AimingAngle()"};
+            final String[] types = {"object", "behavior", "expression"};
+            TestCase.assertTrue(firing.processBehavior(this.scene, params, types, -1, new GDGameLayer[0]));
+            TestCase.assertEquals(-90.0, received[0], 0.001);
+            launcher.gdObject.turret("Turret").aim(launcher, -27);
+            TestCase.assertTrue(firing.processBehavior(this.scene, params, types, -1, new GDGameLayer[0]));
+            TestCase.assertEquals(-27.0, received[0], 0.001);
+        } finally {
+            this.scene.deactivate();
+        }
+    }
+
+    public void testTurretAimingMotionLimitsAndExpression() throws Exception {
+        final GDGameLayer launcher = this.layer(0);
+        launcher.gdObject.configureTurret("Turret", -165, -15, 360, 1440, 36000, false);
+        final GDInstruction move = this.node("Turret::Turret::MoveToward", false, "Target", "Turret", "100", "0", "3");
+        final GDInstruction moving = this.node("Turret::Turret::IsMoving", false, "Target", "Turret");
+        TestCase.assertEquals(-90.0, move.number("Target.Turret::this.gdUtil.AimingAngle()"), 0.001);
+        TestCase.assertTrue(move.execute());
+        this.scene.instructions.stepTurrets(this.scene.TargetGDGameLayerList, "Turret", 100);
+        TestCase.assertEquals(-75.6, move.number("Target.Turret::AimingAngle()"), 0.001);
+        TestCase.assertTrue(moving.execute());
+        this.scene.instructions.stepTurrets(this.scene.TargetGDGameLayerList, "Turret", 100);
+        TestCase.assertFalse(moving.execute());
+        TestCase.assertTrue(this.node("Turret::Turret::SetAimingAngleToward", false, "Target", "Turret", "-100", "0").execute());
+        TestCase.assertEquals(-165.0, launcher.gdObject.turret("Turret").angle(), 0.001);
+        TestCase.assertTrue(this.node("Turret::Turret::MoveClockwise", false, "Target", "Turret").execute());
+        this.scene.instructions.stepTurrets(this.scene.TargetGDGameLayerList, "Turret", 1000);
+        TestCase.assertEquals(-15.0, launcher.gdObject.turret("Turret").angle(), 0.001);
+        TestCase.assertEquals(0, launcher.gdObject.Angle());
+        launcher.gdObject.configureTurret("Free", 0, 0, 360, 1440, 36000, true);
+        TestCase.assertTrue(this.node("Turret::Turret::SetAimingAngle", false, "Target", "Free", "-90").execute());
+        TestCase.assertEquals(270.0, move.number("Target.Free::AimingAngle()"), 0.001);
+        TestCase.assertEquals(270, launcher.gdObject.Angle());
+    }
+
+    public void testNearestDistanceTimerFiltersBooleanTargetWithoutPairSlots() throws Exception {
+        final GDGameLayer nearest = this.layer(0);
+        final GDGameLayer unrelated = this.layer(400);
+        this.scene.TargetGDGameLayerList.remove(nearest);
+        this.scene.TargetGDGameLayerList.remove(unrelated);
+        this.scene.LabelGDGameLayerList.add(nearest);
+        this.scene.LabelGDGameLayerList.add(unrelated);
+        final GDGameLayer close = this.layer(40);
+        final GDGameLayer far = this.layer(280);
+        final GDGameLayer waiting = this.layer(300);
+        final GDInstructionState state = this.scene.instructions;
+        state.objectSeconds(close, "MoveDelay");
+        state.objectSeconds(far, "MoveDelay");
+        state.beginFrame(2500);
+        state.objectSeconds(waiting, "MoveDelay");
+        TestCase.assertTrue(this.node("PickNearest", false, "Label", "0", "0").withNearestNode(450).execute());
+        TestCase.assertTrue(this.node("Distance", true, "Label", "Target", "200")
+                .withNearestNode(450).withDistanceTargets(451).execute());
+        TestCase.assertTrue(this.node("CompareObjectTimer", false, "Target", "\"MoveDelay\"", ">", "2")
+                .withInstanceFilters(452, new int[]{451}).execute());
+        TestCase.assertTrue(this.node("ResetObjectTimer", false, "Target", "\"MoveDelay\"")
+                .withInstanceFilters(-1, new int[]{451,452}).execute());
+        TestCase.assertTrue(this.node("SetBooleanObjectVariable", false, "Target", "CanMove", "True")
+                .withInstanceFilters(-1, new int[]{451,452}).execute());
+        TestCase.assertEquals(0.0, state.objectSeconds(far, "MoveDelay"), 0.001);
+        TestCase.assertEquals(2.5, state.objectSeconds(close, "MoveDelay"), 0.001);
+        TestCase.assertEquals(Boolean.TRUE, state.variables.get(far.gdObject, "CanMove"));
+        TestCase.assertFalse(state.variables.has(close.gdObject, "CanMove"));
+        TestCase.assertFalse(state.variables.has(waiting.gdObject, "CanMove"));
+    }
+
+    public void testAbsorbusPlaceImageAndRemoveLinkedPair() throws Exception {
+        final GDGameLayer untouched = this.layer(0);
+        final GDGameLayer source = this.layer(150);
+        source.gdObject.updateSize(62, 62);
+        source.updateSize();
+        final GDGameLayer image = this.layer(0);
+        this.scene.TargetGDGameLayerList.remove(image);
+        this.scene.LabelGDGameLayerList.add(image);
+        final GDGameLayer[] pair = {untouched, source, image};
+        final GDInstruction place = this.node("Absorbus::PlaceImage", false, "", "Target", "Label", "Sticker", "")
+                .withAbsorptionSlots(1, 2);
+        TestCase.assertTrue(place.executePicked(pair));
+        TestCase.assertEquals(0.5f, image.gdObject.scaleX, 0.001f);
+        TestCase.assertEquals(source.gdObject.CenterX(), image.gdObject.CenterX());
+        TestCase.assertEquals(source.gdObject.CenterY(), image.gdObject.CenterY());
+        this.scene.instructions.stick(image, source);
+        TestCase.assertTrue(this.node("ResizableCapability::ResizableBehavior::Width", false, "Target", "Resizable", ">=", "62")
+                .withInstanceFilters(451, new int[0]).execute());
+        TestCase.assertTrue(this.node("Absorbus::RemoveWithImage", false, "Enemies", "Target", "Label", "Sticker")
+                .withInstanceFilters(-1, new int[]{451}).execute());
+        TestCase.assertTrue(image.isDestroyed());
+        TestCase.assertTrue(source.isDestroyed());
+        TestCase.assertFalse(untouched.isDestroyed());
+    }
+
+    public void testAbsorbusMassCenterAndImpulse() throws Exception {
+        final GDGameLayer actor = this.layer(10);
+        final GDPhysicsWorld physics = this.scene.instructions.physics();
+        physics.begin(100, 0, 0);
+        physics.bind(this.scene.TargetGDGameLayerList, "Target", "Dynamic", "Circle", 5, 5, 2, 0, 2, 0, 0, 0,
+                0, 0, false, false, true, 1, 1, false, "", 0, 0, 0);
+        final GDInstruction impulse = this.node("Physics2::ApplyImpulseTowardPosition", false, "Target", "Physics2",
+                "-2 * Target.Physics2::this.gdUtil.Mass()", "115", "5", "Target.Physics2::MassCenterX()",
+                "Target.Physics2::this.gdUtil.MassCenterY()");
+        TestCase.assertEquals(2 * Math.PI * 0.05 * 0.05, impulse.number("Target.Physics2::Mass()"), 0.00001);
+        TestCase.assertEquals(17.0, impulse.number("Target.Physics2::MassCenterX()"), 0.001);
+        TestCase.assertEquals(5.0, impulse.number("Target.Physics2::MassCenterY()"), 0.001);
+        TestCase.assertTrue(impulse.execute());
+        TestCase.assertEquals(-200.0, physics.velocity(actor, true), 0.001);
+        TestCase.assertEquals(0.0, physics.velocity(actor, false), 0.001);
+        physics.resizeCircle(actor, 20);
+        TestCase.assertEquals(2 * Math.PI * 0.1 * 0.1, impulse.number("Target.Physics2::this.gdUtil.Mass()"), 0.00001);
+    }
+
+    public void testAbsorbusConservesAreaAndMomentum() throws Exception {
+        final GDGameLayer first = this.layer(0);
+        final GDGameLayer second = this.layer(5);
+        final GDPhysicsWorld physics = this.scene.instructions.physics();
+        physics.begin(100, 0, 0);
+        physics.bind(this.scene.TargetGDGameLayerList, "Target", "Dynamic", "Circle", 0, 0, 0, 0, 1, 0, 0, 0,
+                0, 0, false, false, true, 1, 1, false, "", 0, 0, 0);
+        physics.velocity(first, 8, 2);
+        physics.velocity(second, 2, -4);
+        final GDGameLayer[] pair = {first, second};
+        TestCase.assertTrue(this.node("Absorbus::AreGoingNearer", false, "", "Target", "Physics2", "Target", "Physics2")
+                .withAbsorptionSlots(0, 1).executePicked(pair));
+        TestCase.assertTrue(this.node("Absorbus::Absorb", false, "", "Target", "Physics2", "Target", "Physics2")
+                .withAbsorptionSlots(0, 1).executePicked(pair));
+        TestCase.assertEquals(14, first.gdObject.width);
+        TestCase.assertEquals(0, second.gdObject.width);
+        TestCase.assertEquals(5.0, physics.velocity(first, true), 0.001);
+        TestCase.assertEquals(-1.0, physics.velocity(first, false), 0.001);
+    }
+
+    public void testExternalPointLinksUseCallerAndHexagonalNeighbors() throws Exception {
+        final GDGameLayer previous = this.layer(12);
+        final GDGameLayer source = this.layer(100);
+        this.scene.TargetGDGameLayerList.remove(previous);
+        this.scene.TargetGDGameLayerList.remove(source);
+        this.scene.LabelGDGameLayerList.add(previous);
+        this.scene.LabelGDGameLayerList.add(source);
+        final GDGameLayer center = this.layer(100);
+        final GDGameLayer[] picks = {previous, source};
+        final GDInstruction collision = this.node("CollisionPoint", false, "Target", "Label.X()", "Label.Y()")
+                .withInstanceFilters(391, new int[0]);
+        final GDInstruction pair = this.node("LinkedObjects::LinkObjects", false, "", "Target", "Label")
+                .withInstanceFilters(-1, new int[]{391});
+        final GDInstruction hex = this.node("LinkTools::LinkHexagonalNeighbors", false, "", "Label", "Target", "32", "32");
+        final GDGameLayer far = this.layer(300);
+        TestCase.assertTrue(collision.executeLinkSource(picks, 1));
+        TestCase.assertTrue(pair.executeLinkSource(picks, 1));
+        TestCase.assertTrue(center.linkedGDGameLayerList.contains(source));
+        TestCase.assertEquals(0, previous.linkedGDGameLayerList.size());
+        TestCase.assertEquals(0, far.linkedGDGameLayerList.size());
+        for (final int[] point : new int[][]{{132,0},{68,0},{116,24},{84,24},{116,-24},{84,-24}}) {
+            final GDGameLayer neighbor = this.layer(point[0]);
+            neighbor.setPosition(point[0], point[1], 0);
+        }
+        TestCase.assertTrue(hex.executeLinkSource(picks, 1));
+        TestCase.assertTrue(hex.executeLinkSource(picks, 1));
+        TestCase.assertEquals(7, source.linkedGDGameLayerList.size());
+        TestCase.assertEquals(0, previous.linkedGDGameLayerList.size());
+        TestCase.assertEquals(0, far.linkedGDGameLayerList.size());
+    }
+
+    public void testCanReachFollowsOnlyPickedLinksAndResetsAfterDisconnection() throws Exception {
+        final GDGameLayer source = this.layer(0);
+        this.scene.TargetGDGameLayerList.remove(source);
+        this.scene.LabelGDGameLayerList.add(source);
+        final GDGameLayer first = this.layer(10);
+        final GDGameLayer second = this.layer(20);
+        final GDGameLayer otherColor = this.layer(30);
+        final GDGameLayer isolated = this.layer(40);
+        otherColor.gdObject.animation = 1;
+        source.linkedGDGameLayerList.add(first);
+        first.linkedGDGameLayerList.add(second);
+        second.linkedGDGameLayerList.add(first);
+        second.linkedGDGameLayerList.add(otherColor);
+        otherColor.linkedGDGameLayerList.add(isolated);
+        final GDInstruction color = this.node("AnimatableCapability::AnimatableBehavior::Name", false,
+                "Target", "Animation", "=", "\"Flying\"").withInstanceFilters(321, new int[0]);
+        final GDInstruction reach = this.node("LinkTools::CanReach", false, "", "Target", "Label", "6")
+                .withInstanceFilters(322, new int[]{321});
+        final GDInstruction count = this.node("PickedInstancesCount", false, "Target", "=", "2")
+                .withInstanceFilters(-1, new int[]{322});
+        TestCase.assertTrue(color.execute());
+        TestCase.assertTrue(reach.execute());
+        TestCase.assertTrue(count.execute());
+        TestCase.assertTrue(this.scene.instructions.isPicked(322, first));
+        TestCase.assertTrue(this.scene.instructions.isPicked(322, second));
+        TestCase.assertFalse(this.scene.instructions.isPicked(322, otherColor));
+        TestCase.assertFalse(this.scene.instructions.isPicked(322, isolated));
+        TestCase.assertEquals(2, this.scene.instructions.variables.get(second.gdObject, "__linkTools.weightSum"));
+        final GDInstruction flag = this.node("SetBooleanObjectVariable", false, "Target", "mustFell", "True", "")
+                .withInstanceFilters(-1, new int[]{322});
+        TestCase.assertTrue(flag.execute());
+        TestCase.assertEquals(Boolean.TRUE, this.scene.instructions.variables.get(first.gdObject, "mustFell"));
+        TestCase.assertEquals(Boolean.TRUE, this.scene.instructions.variables.get(second.gdObject, "mustFell"));
+        TestCase.assertFalse(this.scene.instructions.variables.has(otherColor.gdObject, "mustFell"));
+        TestCase.assertFalse(this.scene.instructions.variables.has(isolated.gdObject, "mustFell"));
+        source.linkedGDGameLayerList.clear();
+        TestCase.assertFalse(reach.execute());
+        TestCase.assertFalse(count.execute());
+        TestCase.assertFalse(this.scene.instructions.isPicked(322, first));
     }
 
     public void testRemoveAllLinksClearsOnlyPartners() throws Exception {

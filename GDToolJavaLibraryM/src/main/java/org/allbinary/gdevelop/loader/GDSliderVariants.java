@@ -75,12 +75,17 @@ final class GDSliderVariants {
             if (settings == null || !settings.has("MaxValue")) { continue; }
             final JSONObject variant = GDSliderVariants.named(definition.optJSONArray("variants"), bar.optString("variant"));
             final double maximum = settings.getDouble("MaxValue");
-            final double initial = settings.optDouble("InitialValue",0);
+            final double initial = settings.has("InitialValue") ? settings.getDouble("InitialValue") : 0;
             if (!Double.isFinite(maximum) || !Double.isFinite(initial)) { throw new IllegalArgumentException("Invalid continuous bar range"); }
             bar.put("type","PrimitiveDrawing::Drawer");
             bar.put("gdContinuousBar",true);
-            bar.put("gdBarWidth",Math.max(1,variant.optInt("areaMaxX",256) - variant.optInt("areaMinX",0)));
-            bar.put("gdBarHeight",Math.max(1,variant.optInt("areaMaxY",24) - variant.optInt("areaMinY",0)));
+            // Parsed project numbers can be read with getInt even when optInt returns its fallback.
+            final int minX = variant.has("areaMinX") ? variant.getInt("areaMinX") : 0;
+            final int minY = variant.has("areaMinY") ? variant.getInt("areaMinY") : 0;
+            final int maxX = variant.has("areaMaxX") ? variant.getInt("areaMaxX") : 256;
+            final int maxY = variant.has("areaMaxY") ? variant.getInt("areaMaxY") : 24;
+            bar.put("gdBarWidth",Math.max(1,maxX - minX));
+            bar.put("gdBarHeight",Math.max(1,maxY - minY));
             bar.put("gdBarMaximum",Math.max(0,maximum));
             bar.put("gdBarInitial",initial);
             bar.put("fillColor",new JSONObject().put("r",24).put("g",119).put("b",211));

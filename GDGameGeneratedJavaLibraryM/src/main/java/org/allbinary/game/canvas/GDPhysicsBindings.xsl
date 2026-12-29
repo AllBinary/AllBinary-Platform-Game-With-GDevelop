@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
     <xsl:template name="physicsBindings">
+        <xsl:variable name="layoutIndex" select="count(preceding-sibling::layouts)"/>
+        <!-- The scene's first events already query gravity, sustain and the calculated jump speed. -->
+        <xsl:for-each select="objects/behaviors[type='PlatformerTrajectory::PlatformerEvaluator']">
+            <xsl:variable name="motion" select="../behaviors[type='PlatformBehavior::PlatformerObjectBehavior' and (name=current()/PlatformerCharacter or not(current()/PlatformerCharacter))][1]"/>
+            <xsl:if test="$motion">
+        this.globals.instructions.platforms.configureEvaluator(this.globals.<xsl:value-of select="../name"/>GDGameLayerList,
+                <xsl:choose><xsl:when test="$motion/gravity"><xsl:value-of select="number($motion/gravity)"/></xsl:when><xsl:otherwise>1000</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                <xsl:choose><xsl:when test="$motion/maxFallingSpeed"><xsl:value-of select="number($motion/maxFallingSpeed)"/></xsl:when><xsl:otherwise>700</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                <xsl:choose><xsl:when test="$motion/maxSpeed"><xsl:value-of select="number($motion/maxSpeed)"/></xsl:when><xsl:otherwise>250</xsl:otherwise></xsl:choose> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale,
+                <xsl:value-of select="sum($motion/jumpSustainTime)"/>, <xsl:value-of select="sum(JumpHeight)"/> * GD<xsl:value-of select="$layoutIndex"/>LayoutUtil.getInstance().scale);
+            </xsl:if>
+        </xsl:for-each>
         <xsl:variable name="settings" select="behaviorsSharedData[type='Physics2::Physics2Behavior'][1]"/>
         <xsl:if test="objects/behaviors[type='Physics2::Physics2Behavior'] or /game/objects/behaviors[type='Physics2::Physics2Behavior']">
             this.globals.instructions.physics().begin(

@@ -184,6 +184,14 @@ Created By: Travis Berthelot
 
                         final int initialSize = gdGameLayerList.size();
                         <xsl:value-of select="$object" />GDGameLayer = (GDGameLayer) gdGameLayerList.get(index);
+                        <xsl:variable name="linkLayout" select="ancestor::layouts[1] | /game/layouts[name=current()/ancestor::externalEvents[1]/associatedLayout]"/>
+                        <xsl:for-each select="ancestor::events/conditions[starts-with(type/value,'LinkTools::CanReachWithMax') and
+                                (parameters[2]=$object or parameters[2]=$linkLayout/objectsGroups[objects/name=$object]/name)]">
+                        if (!this.globals.instructions.isPicked(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>, <xsl:value-of select="$object"/>GDGameLayer)) {
+                            index++;
+                            continue;
+                        }
+                        </xsl:for-each>
                         <xsl:for-each select="../../conditions[type/value='CollisionNP' and parameters[2]=$object and
                                 ../../conditions[type/value='AnimatableCapability::AnimatableBehavior::Name' and parameters[1]=$object]]">
                         if (!this.globals.instructions.isPicked(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>, <xsl:value-of select="$object"/>GDGameLayer)) {

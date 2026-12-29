@@ -65,7 +65,10 @@ Created By: Travis Berthelot
 
                             this.globals.<xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="translate(text(), '&quot;', '')" /></xsl:if></xsl:for-each>TimeDelayHelper.delay = (int) (1000 * (<xsl:value-of select="parameters[2]"/>));
                             //this.logUtil.put(new StringMaker().append(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />).append(this.globals.<xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="translate(text(), '&quot;', '')" /></xsl:if></xsl:for-each>TimeDelayHelper.getElapsed(this.gdUtil.globalsGameTickTimeDelayHelper.lastStartTime)).append('/').append(this.globals.<xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="translate(text(), '&quot;', '')" /></xsl:if></xsl:for-each>TimeDelayHelper.delay).toString(), this, this.commonStrings.PROCESS);
-                            if(<xsl:if test="$inverted = 'true'" >!</xsl:if>this.globals.<xsl:for-each select="parameters" ><xsl:if test="position() = 3" ><xsl:value-of select="translate(text(), '&quot;', '')" /></xsl:if></xsl:for-each>TimeDelayHelper.isTime(this.gameTickTimeDelayHelper.startTime)) {
+                            <!-- When the same timer gates several delays, only ResetTimer may restart it. -->
+                            <xsl:variable name="timer" select="parameters[3]"/>
+                            <xsl:variable name="sheet" select="ancestor::externalEvents[1] | ancestor::layouts[1]"/>
+                            if(<xsl:if test="$inverted = 'true'" >!</xsl:if>this.globals.<xsl:value-of select="translate($timer, '&quot;', '')"/>TimeDelayHelper.isTime<xsl:if test="$sheet//actions[type/value='ResetTimer' and parameters[2]=$timer] and $sheet//*[type/value='Timer' and parameters[3]=$timer and parameters[2]!=current()/parameters[2]]">WithoutReset</xsl:if>(this.gameTickTimeDelayHelper.startTime)) {
                                 //this.logUtil.putF(CONDITION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);                                
                                 return true;
                             } else {

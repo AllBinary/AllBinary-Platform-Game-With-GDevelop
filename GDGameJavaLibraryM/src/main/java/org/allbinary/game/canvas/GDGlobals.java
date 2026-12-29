@@ -158,18 +158,18 @@ public class GDGlobals {
     private final HashSet<Sound> loadedSounds = new HashSet<>();
     private final HashMap<String, Sound> extensionSounds = new HashMap<>();
 
-    private static final class ExtensionSound extends CompositeSound {
-        ExtensionSound(final String name) {
-            super("resource:/wav/" + name);
-        }
+    void playExtensionSound(final String name) throws Exception {
+        this.playExtensionSound(name, 100);
     }
 
-    void playExtensionSound(final String name) throws Exception {
+    public void playExtensionSound(final String name, final int volume) throws Exception {
         if (!name.endsWith(".wav") || name.contains("/") || name.contains("\\") || name.contains("..")) {
             throw new IllegalArgumentException("Expected a packaged WAV resource");
         }
-        if (!this.extensionSounds.containsKey(name)) { this.extensionSounds.put(name, new ExtensionSound(name)); }
-        this.prepareAudio(this.extensionSounds.get(name)).start();
+        if (!this.extensionSounds.containsKey(name)) { this.extensionSounds.put(name, new GDExtensionSound(name)); }
+        final PlayerComposite player = this.prepareAudio(this.extensionSounds.get(name));
+        this.setPlaybackVolume(player, volume);
+        player.start();
     }
 
     public PlayerComposite prepareAudio(final Sound sound) throws Exception {

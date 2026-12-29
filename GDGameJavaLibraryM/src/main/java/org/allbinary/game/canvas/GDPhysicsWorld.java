@@ -449,6 +449,18 @@ public final class GDPhysicsWorld {
         }
     }
 
+    void resizeCircle(final GDGameLayer layer, final int diameter) {
+        final Entry entry = this.bodies.get(layer);
+        if (entry == null || !entry.config.circle) { return; }
+        final CircleShape circle = new CircleShape();
+        circle.m_p.set(this.point(entry.config.offsetX, entry.config.offsetY));
+        circle.m_radius = (float) (Math.max(0.1, diameter * 0.5) / this.scale);
+        entry.config.fixture.shape = circle;
+        entry.body.destroyFixture(entry.body.getFixtureList());
+        entry.body.createFixture(entry.config.fixture);
+        entry.body.setTransform(this.center(layer.gdObject), entry.body.getAngle());
+    }
+
     double velocity(final GDGameLayer layer, final boolean velocityX) {
         final Vec2 v = this.body(layer).getLinearVelocity();
         return (velocityX ? v.x : v.y) * this.scale;
@@ -492,6 +504,28 @@ public final class GDPhysicsWorld {
         if ("SetMaxForce".equals(property)) { config.force=value; }
         if ("SetFrequency".equals(property)) { config.frequency=value; }
         if ("SetDamping".equals(property)) { config.damping=value; }
+    }
+
+    double mass(final GDGameLayer layer) {
+        if (!this.bodies.containsKey(layer) && !this.templates.containsKey(layer.gdObject.name)) { return 0; }
+        final Body body = this.body(layer);
+        body.setAwake(true);
+        return body.getMass();
+    }
+
+    double massCenter(final GDGameLayer layer, final boolean horizontal) {
+        if (!this.bodies.containsKey(layer) && !this.templates.containsKey(layer.gdObject.name)) {
+            return horizontal ? layer.gdObject.CenterX() : layer.gdObject.CenterY();
+        }
+        final Vec2 center = this.body(layer).getWorldCenter();
+        return (horizontal ? center.x : center.y) * this.scale;
+    }
+
+    void impulseToward(final GDGameLayer layer, final double magnitude, final double x, final double y,
+            final double px, final double py) {
+        final Vec2 position = this.body(layer).getPosition();
+        final double angle = Math.atan2(y / this.scale - position.y, x / this.scale - position.x);
+        this.impulseAt(layer, magnitude * Math.cos(angle), magnitude * Math.sin(angle), px, py);
     }
 
     void impulseAt(final GDGameLayer layer, final double x, final double y, final double px, final double py) {

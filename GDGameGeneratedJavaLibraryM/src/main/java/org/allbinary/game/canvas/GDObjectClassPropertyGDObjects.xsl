@@ -434,6 +434,14 @@ Created By: Travis Berthelot
                         </xsl:call-template>
                     </xsl:if>
                     );
+                    <xsl:for-each select="behaviors[type='Turret::Turret']">
+                        this.configureTurret("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>",
+                            <xsl:value-of select="sum(AngleMin)"/>, <xsl:value-of select="sum(AngleMax)"/>,
+                            <xsl:choose><xsl:when test="SpeedMax"><xsl:value-of select="number(SpeedMax)"/></xsl:when><xsl:otherwise>360</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="Acceleration"><xsl:value-of select="number(Acceleration)"/></xsl:when><xsl:otherwise>1440</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="Deceleration"><xsl:value-of select="number(Deceleration)"/></xsl:when><xsl:otherwise>36000</xsl:otherwise></xsl:choose>,
+                            <xsl:value-of select="not(Rotate='false' or Rotate='0')"/>);
+                    </xsl:for-each>
                     <xsl:if test="gdVideoFrames &gt; 0 and gdVideoStrip &gt; 0 and gdVideoRate &gt; 0">
                         this.configureClip(<xsl:value-of select="number(gdVideoFrames)"/>, <xsl:value-of select="number(gdVideoStrip)"/>, <xsl:value-of select="number(gdVideoRate)"/>, <xsl:value-of select="gdVideoLoop='true'"/>, <xsl:choose><xsl:when test="number(gdVideoVolume)=number(gdVideoVolume)"><xsl:value-of select="number(gdVideoVolume)"/></xsl:when><xsl:otherwise>100</xsl:otherwise></xsl:choose>);
                     </xsl:if>

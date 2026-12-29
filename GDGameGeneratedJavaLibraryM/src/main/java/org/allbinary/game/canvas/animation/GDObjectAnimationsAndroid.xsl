@@ -61,6 +61,9 @@ Created By: Travis Berthelot
             </xsl:when>
 -->
 
+            <xsl:when test="$typeValue='WeaponHUD::WeaponHUD' or $typeValue='UpgradePicker::UpgradePicker' or $typeValue='DialogueBox::DialogueBox' or $typeValue='GameOverDialog::GameOverDialog'">
+                <!-- GDObjectAssign supplies these dialogs' factories. GDGameLayer paints them directly. -->
+            </xsl:when>
             <xsl:when test="$typeValue = 'ScreenOrientationChecker::ScreenOrientationChecker'">
                 <!-- Child objects draw the orientation prompt. The parent supplies only bounds. -->
                 <xsl:variable name="nameInUpperCase"><xsl:call-template name="upper-case"><xsl:with-param name="text" select="$name"/></xsl:call-template></xsl:variable>

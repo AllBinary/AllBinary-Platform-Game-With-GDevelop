@@ -22,6 +22,16 @@ Created By: Travis Berthelot
         <xsl:param name="objectsGroupsAsString" />
         <xsl:param name="createdObjectsAsString" />
         <xsl:param name="instancesAsString" />
+        <xsl:choose>
+            <!-- Group members can have unrelated classes. Select layers through the shared instruction. -->
+            <xsl:when test="parameters[2]='=' and parameters[4]='=' and
+                    (ancestor::layouts[1]/objectsGroups/name=parameters[1] or /game/objectsGroups/name=parameters[1] or
+                    ancestor::layouts[1]/objectsGroups/name=substring-before(parameters[3],'.X()') or
+                    /game/objectsGroups/name=substring-before(parameters[3],'.X()')) and
+                    contains(parameters[3],'.X()') and contains(parameters[5],'.Y()')">
+                <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
+            </xsl:when>
+            <xsl:otherwise>
 
         <xsl:variable name="nodeId" ><xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /></xsl:variable>                
         <xsl:variable name="name" ><xsl:for-each select="parameters" ><xsl:if test="position() = 1" ><xsl:call-template name="positionParameter"/></xsl:if></xsl:for-each></xsl:variable>
@@ -284,6 +294,8 @@ Created By: Travis Berthelot
                             gdObject.setY(y);
                         }
 
+            </xsl:otherwise>
+        </xsl:choose>
     </xsl:template>
 
     <xsl:template name="mettreXYActionProcessGDObject2" >

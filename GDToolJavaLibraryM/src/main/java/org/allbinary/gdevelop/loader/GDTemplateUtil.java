@@ -109,6 +109,10 @@ public class GDTemplateUtil
     }
 
     // Text templates collect SAX character data without an XML serializer.
+    static String androidString(final String value) {
+        return GDTemplateUtil.xmlText(value.replace("\\", "\\\\").replace("'", "\\'").replace("\"", "\\\""));
+    }
+
     static String xmlText(final String value) {
         return value.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;");
     }

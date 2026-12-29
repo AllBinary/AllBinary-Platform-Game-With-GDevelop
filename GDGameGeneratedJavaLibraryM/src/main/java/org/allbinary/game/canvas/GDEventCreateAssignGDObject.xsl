@@ -725,8 +725,17 @@ Created By: Travis Berthelot
         <xsl:param name="expression"/>
         <xsl:variable name="words" select="concat(' ',normalize-space(translate($expression,'()+-*/,','       ')),' ')"/>
         <xsl:variable name="source" select="substring-before($expression,'.')"/>
-        <xsl:variable name="randomPick" select="ancestor::events/conditions[type/value='PickRandomInstance' and parameters[2]=$source][last()]"/>
+        <xsl:variable name="randomPick" select="ancestor::events/conditions[(type/value='PickRandomInstance' and parameters[2]=$source) or
+                (type/value='ButtonStates::ButtonFSM::IsClicked' and parameters[1]=$source and not(type/inverted='true') and
+                 ../events/conditions[type/value='BooleanObjectVariable' and parameters[1]=$source])][last()]"/>
+        <xsl:variable name="togglePress" select="ancestor::events[conditions[type/value='MouseButtonPressed' and not(type/inverted='true')]
+                and actions[type/value='SetBooleanObjectVariable' and parameters[1]=$source and parameters[3]='Toggle']
+                and conditions[type/value='BooleanObjectVariable' and parameters[1]=$source] and count(conditions)=4 and conditions[type/value='BuiltinCommonInstructions::Once']
+                and conditions[type/value='IsCursorOnObject' and parameters[1]=$source]]"/>
         <xsl:choose>
+            <xsl:when test="$togglePress and ($expression=concat($source,'.CenterX()') or $expression=concat($source,'.CenterY()'))">
+                this.globals.instructions.groupPick("<xsl:value-of select="$source"/>").gdObject.<xsl:value-of select="substring-after($expression,'.')"/>
+            </xsl:when>
             <xsl:when test="$randomPick and ($expression=concat($source,'.CenterX()') or $expression=concat($source,'.CenterY()'))">
                 this.globals.instructions.pickedLayer(this.globals,"<xsl:value-of select="$source"/>",<xsl:value-of select="number(substring(generate-id($randomPick),2)-65536)"/>).gdObject.<xsl:value-of select="substring-after($expression,'.')"/>
             </xsl:when>

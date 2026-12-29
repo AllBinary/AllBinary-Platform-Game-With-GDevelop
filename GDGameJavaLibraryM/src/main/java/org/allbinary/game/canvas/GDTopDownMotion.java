@@ -140,6 +140,15 @@ public final class GDTopDownMotion {
         return body != null && (body.vx != 0 || body.vy != 0);
     }
 
+    public void remappedControls(final GDGameLayer layer, final GDInstructionState state, final String behavior,
+            final String up, final String left, final String down, final String right) {
+        if (!state.enabled(layer, behavior)) { return; }
+        if (!up.isEmpty() && state.held(up)) { this.control(layer, "Up"); }
+        if (!left.isEmpty() && state.held(left)) { this.control(layer, "Left"); }
+        if (!down.isEmpty() && state.held(down)) { this.control(layer, "Down"); }
+        if (!right.isEmpty() && state.held(right)) { this.control(layer, "Right"); }
+    }
+
     void control(final GDGameLayer layer, final String name) {
         final Motion body = this.motion(layer);
         if ("Left".equalsIgnoreCase(name)) { body.controls |= 1; }

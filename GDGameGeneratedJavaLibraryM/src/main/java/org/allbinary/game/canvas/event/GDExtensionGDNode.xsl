@@ -171,7 +171,7 @@ Created By: Travis Berthelot
         <xsl:param name="extensionName"/>
         <xsl:variable name="numeric"><xsl:call-template name="extensionUsesNumericBody"/></xsl:variable>
         <xsl:choose>
-            <xsl:when test="$numeric = 'yes' or ($extensionName='HexagonalGrid' and name='SnapObjectToPointyToppedHexagonalGrid') or ($extensionName='Checkpoints' and name='CheckpointExist') or ($extensionName='ExtendedMath' and (name='IsEven' or name='IsOdd'))">
+            <xsl:when test="$numeric = 'yes' or ($extensionName='HexagonalGrid' and (name='SnapObjectToPointyToppedHexagonalGrid' or name='SnapObjectToBubbleGrid')) or ($extensionName='Checkpoints' and name='CheckpointExist') or ($extensionName='ExtendedMath' and (name='IsEven' or name='IsOdd'))">
                 <xsl:text>&#10;</xsl:text><xsl:value-of select="$extensionName"/>__<xsl:value-of select="name"/>GDNode =
                     new GDExtensionExpression(-<xsl:value-of select="number(substring(generate-id(), 2) - 65536)"/>, this.gameGlobals, this, new String[] {""<xsl:for-each select="parameters">, "<xsl:value-of select="name"/>"</xsl:for-each><xsl:if test="functionType = 'ActionWithOperator'">, "Value"</xsl:if>}) {
                         <xsl:if test="functionType='ActionWithOperator' and string-length(getterName)>0 and parent::eventsFunctionsExtensions">
@@ -206,6 +206,10 @@ Created By: Travis Berthelot
                             </xsl:for-each>
                             </xsl:if>
                             <xsl:choose>
+                                <xsl:when test="$extensionName='HexagonalGrid' and name='SnapObjectToBubbleGrid' and events/actions[type/value='HexagonalGrid::SnapObjectToPointyToppedHexagonalGrid']">
+                                    frame.bind("CellHeight", frame.number("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="events/actions[type/value='HexagonalGrid::SnapObjectToPointyToppedHexagonalGrid']/parameters[4]"/></xsl:call-template>"));
+                                    frame.snapPointyGrid();
+                                </xsl:when>
                                 <xsl:when test="../../name='ShadowClones' and ../name='ShadowCloneEmitter' and name='AnimateClones'">
                                     frame.animateClones();
                                 </xsl:when>
@@ -342,6 +346,12 @@ Created By: Travis Berthelot
                         <xsl:for-each select="actions" >
                             
                 <xsl:choose>
+                    <!-- Native checkpoint instructions resolve the caller's named parameters.
+                         Reusing the player for both arguments does not allocate two caller slots. -->
+                    <xsl:when test="type/value='Checkpoints::LoadCheckpoint' and parameters[2]=parameters[3] and
+                            ancestor::eventsFunctions[1]/parameters[type='objectList']/name=parameters[2]">
+                        NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />.processExtensionParams(objectArray, intArray, longArray, floatArray);
+                    </xsl:when>
                     <xsl:when test="type/value = 'Wait' and number(parameters[1]) = number(parameters[1])">
                         GDSceneGlobals.current().instructions.afterSeconds(<xsl:value-of select="number(parameters[1])"/>, new Runnable() {
                             @Override

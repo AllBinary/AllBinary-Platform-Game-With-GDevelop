@@ -272,7 +272,10 @@ Created By: Travis Berthelot
                             //extensionMapping - <xsl:value-of select="$extensionNameAndExtensionFunction" />
                             <xsl:variable name="callee" select="/game/eventsFunctionsExtensions[name=substring-before($extensionNameAndExtensionFunction,'::')]/eventsFunctions[name=substring-after($extensionNameAndExtensionFunction,'::')]"/>
         <xsl:choose>
-                            <xsl:when test="ancestor::layouts and $extensionNameAndExtensionFunction='HexagonalGrid::SnapObjectToPointyToppedHexagonalGrid'">
+                            <xsl:when test="string-length($objectOverride) &gt; 0 and count($callee/parameters)=1 and $callee/parameters[1]/type='objectList'">
+                            objectArray[1] = <xsl:value-of select="$objectOverride"/>;
+                            </xsl:when>
+                            <xsl:when test="ancestor::layouts and ($extensionNameAndExtensionFunction='HexagonalGrid::SnapObjectToPointyToppedHexagonalGrid' or $extensionNameAndExtensionFunction='HexagonalGrid::SnapObjectToBubbleGrid')">
                             objectArray[1] = <xsl:choose><xsl:when test="string-length($objectOverride) &gt; 0"><xsl:value-of select="$objectOverride"/></xsl:when><xsl:otherwise>gameLayer</xsl:otherwise></xsl:choose>;
                             <xsl:for-each select="parameters[position() &gt;= 3 and position() &lt;= 6]">
                             objectArray[<xsl:value-of select="position()+1"/>] = this.globals.instructions.readDecimal(this.globals,this.gameGlobals,"<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="."/></xsl:call-template>");

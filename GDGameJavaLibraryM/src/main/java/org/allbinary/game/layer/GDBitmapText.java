@@ -21,6 +21,18 @@ public final class GDBitmapText {
     private String text = "";
     private boolean recolor = true;
     private String outlined = "";
+    private int buttonThickness;
+    private int buttonColor;
+    private int[] buttonPixels = new int[0];
+
+    public void buttonOutline(final int thickness, final String color) {
+        if (this == GDBitmapText.EMPTY) { return; }
+        final int edge = thickness > 0 && !color.isEmpty() ? GDRichText.rgb(color) : 0;
+        if (this.buttonThickness == thickness && this.buttonColor == edge) { return; }
+        this.buttonThickness = thickness;
+        this.buttonColor = edge;
+        this.recolor = true;
+    }
 
     private GDBitmapText() {
     }
@@ -159,14 +171,25 @@ public final class GDBitmapText {
     public void paint(final Graphics graphics, final int x, final int y) {
         if (this.pixels.length==0) { return; }
         if (this.recolor) {
+            if (this.buttonThickness > 0 && this.buttonPixels.length != this.mask.length) {
+                this.buttonPixels = new int[this.mask.length];
+            }
             for (int i=0;i<this.mask.length;i++) {
                 final int pixel = this.mask[i];
+                if (this.buttonThickness > 0) { this.buttonPixels[i] = (pixel & 0xff000000) | (this.buttonColor & 0xffffff); }
                 final int red = ((pixel>>>16)&255)*((this.tint>>>16)&255)/255;
                 final int green = ((pixel>>>8)&255)*((this.tint>>>8)&255)/255;
                 final int blue = (pixel&255)*(this.tint&255)/255;
                 this.pixels[i] = (pixel&0xff000000) | (red<<16) | (green<<8) | blue;
             }
             this.recolor = false;
+        }
+        if (this.buttonThickness > 0) {
+            for (int step = 0; step < 16; step++) {
+                final int dx = (int) Math.round(this.buttonThickness * Math.cos(step * Math.PI / 8));
+                final int dy = (int) Math.round(this.buttonThickness * Math.sin(step * Math.PI / 8));
+                graphics.drawRGB(this.buttonPixels, 0, this.width, x + dx, y + dy, this.width, this.height, true);
+            }
         }
         graphics.drawRGB(this.pixels,0,this.width,x,y,this.width,this.height,true);
     }

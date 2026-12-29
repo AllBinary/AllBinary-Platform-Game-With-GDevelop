@@ -94,11 +94,18 @@ Created By: Travis Berthelot
                         @Override
                         public boolean processExtensionParams(final Object[] objectArray, final int[] intArray, final long[] longArray, final float[] floatArray) {
                             
-                            //Map from object array with action params
-                            final GDGameLayer gameLayer = (GDGameLayer) objectArray[1];
-                            this.processGDGameLayer(gameLayer, intArray[3], intArray[5]);
-
-                            return true;
+                            <xsl:choose>
+                                <xsl:when test="parameters[2]=/game/resources/resources[kind='audio']/name">
+                            try {
+                                this.gameGlobals.playExtensionSound("<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="parameters[2]"/></xsl:call-template>",
+                                    <xsl:choose><xsl:when test="number(parameters[4])=number(parameters[4])">(int)<xsl:value-of select="number(parameters[4])"/></xsl:when><xsl:otherwise>100</xsl:otherwise></xsl:choose>);
+                                return true;
+                            } catch (Exception e) {
+                                throw new IllegalStateException(e);
+                            }
+                                </xsl:when>
+                                <xsl:otherwise>return false;</xsl:otherwise>
+                            </xsl:choose>
                         }
                         </xsl:if>
 

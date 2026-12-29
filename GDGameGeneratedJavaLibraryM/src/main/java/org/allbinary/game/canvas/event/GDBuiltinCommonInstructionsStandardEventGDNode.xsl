@@ -108,6 +108,8 @@ Created By: Travis Berthelot
                     </xsl:variable>
 
                     <xsl:variable name="deleteName" select="actions[1][type/value='Delete' or type/value='MettreX' or type/value='MettreY']/parameters[1]"/>
+                    <xsl:variable name="opacityName" select="conditions[type/value='Opacity']/parameters[1]"/>
+                    <xsl:variable name="opacitySelection" select="count(conditions)=1 and not(events) and not(ancestor::events) and ancestor::externalEvents and /game/layouts[name=current()/ancestor::externalEvents/associatedLayout]/objects[name=$opacityName] and not(actions[parameters[1]!=$opacityName])"/>
                     <xsl:variable name="positionUpdate" select="count(actions)=1 and not(events) and actions[type/value='MettreX' or type/value='MettreY'] and count(conditions)=1 and conditions[parameters[1]=$deleteName and (type/value='BoundingBoxRight' or type/value='BoundingBoxBottom' or type/value='CenterX' or type/value='CenterY')]"/>
                     <xsl:variable name="deleteObject" select="(ancestor::layouts[1]/objects[name=$deleteName] | /game/objects[name=$deleteName])[1]"/>
                     <xsl:variable name="pressedDelete" select="$deleteObject and actions[1]/type/value='Delete' and not(events)
@@ -273,6 +275,37 @@ Created By: Travis Berthelot
                             this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process();
                         </xsl:for-each>
                         }
+                    </xsl:when>
+                    <xsl:when test="count(conditions)=2 and conditions[type/value='CollisionNP' and not(type/inverted='true')] and
+                            conditions[type/value='BuiltinCommonInstructions::Or' and subInstructions and
+                            not(subInstructions[type/value!='AnimatableCapability::AnimatableBehavior::Name'])]">
+                    // The OR node runs the actions itself. Supply the collision pair before evaluating animations.
+                    if (this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(conditions[type/value='CollisionNP']),2)-65536)"/>].process()) {
+                        this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(conditions[type/value='BuiltinCommonInstructions::Or']),2)-65536)"/>].processGD(this.gameGlobals.tempGameLayerArray);
+                    }
+                    </xsl:when>
+                    <xsl:when test="$opacitySelection and ((actions[1]/type/value='Opacity' and not(actions[type/value!='Opacity' and type/value!='AddForceXY'])) or (count(actions)=1 and actions/type/value='Delete'))">
+                    // Apply the fade, force or removal only to instances matching the opacity condition.
+                    final BasicArrayList candidates = <xsl:call-template name="globals"><xsl:with-param name="name" select="$opacityName"/></xsl:call-template>.<xsl:value-of select="$opacityName"/>GDGameLayerList;
+                    for (int index = candidates.size() - 1; index <xsl:text disable-output-escaping="yes">&gt;=</xsl:text> 0; index--) {
+                        final GDGameLayer candidate = (GDGameLayer) candidates.get(index);
+                        if (!candidate.isDestroyed() <xsl:text disable-output-escaping="yes">&amp;&amp;</xsl:text> this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(conditions[1]),2)-65536)"/>].processIndex(index)) {
+                            <xsl:for-each select="actions">
+                                <xsl:choose>
+                                    <xsl:when test="type/value='Delete'">
+                            candidate.setDestroyed(true);
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                            this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].processIndex(index);
+                                        <xsl:if test="type/value='Opacity'">
+                            candidate.gdObject.opacity = Math.max(0, Math.min(255, candidate.gdObject.opacity));
+                            candidate.updateGDObject(this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
+                                        </xsl:if>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                            </xsl:for-each>
+                        }
+                    }
                     </xsl:when>
                     <xsl:when test="$animationDelete or ($positionUpdate and $deleteObject)">
                     // Test every predicate against the same instance. Destruction can remove it immediately.

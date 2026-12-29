@@ -153,9 +153,9 @@ Created By: Travis Berthelot
                             GD<xsl:value-of select="$layoutIndex" />SpecialAnimation.instance = new GD<xsl:value-of select="$layoutIndex" />SpecialAnimation();
                         } else {
                             final GD<xsl:value-of select="$layoutIndex" />SpecialAnimation myInstance = (GD<xsl:value-of select="$layoutIndex" />SpecialAnimation) GD<xsl:value-of select="$layoutIndex" />SpecialAnimation.instance;
+                            myInstance.globals.instructions.layerManager = allBinaryGameLayerManager;
                             myInstance.reinitInstances();
                         }
-                        GD<xsl:value-of select="$layoutIndex"/>SpecialAnimationGlobals.getInstance().instructions.layerManager = allBinaryGameLayerManager;
                         return (GD<xsl:value-of select="$layoutIndex" />SpecialAnimation) GD<xsl:value-of select="$layoutIndex" />SpecialAnimation.instance;
 
                     }
@@ -221,6 +221,8 @@ Created By: Travis Berthelot
                         this.gdNodeStatsFactory.reset();
 
                         this.globals = GD<xsl:value-of select="$layoutIndex" />SpecialAnimationGlobals.getInstanceOrCreate();
+                        // Scene-start actions can create objects before the builder returns.
+                        this.globals.instructions.layerManager = ABToGBUtil.getInstance().allBinaryGameLayerManager;
                         GD<xsl:value-of select="$layoutIndex" />GDObjectsFactory.getInstanceOrCreate();
                         this.builder = new GD<xsl:value-of select="$layoutIndex" />SpecialAnimationBuilder();
                     
@@ -444,6 +446,16 @@ Created By: Travis Berthelot
                     //PrimitiveDrawing::Drawer - clearBetweenFrames - END
 
                         this.globals.activate();
+                        <xsl:for-each select="objects/behaviors[type='LinkTools::LinkPathFinding']">
+                        this.globals.instructions.stepLinkedPaths(this.globals.<xsl:value-of select="../name"/>GDGameLayerList,
+                            "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>",
+                            this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta,
+                            <xsl:choose><xsl:when test="Acceleration"><xsl:value-of select="number(Acceleration)"/></xsl:when><xsl:otherwise>400</xsl:otherwise></xsl:choose>,
+                            <xsl:choose><xsl:when test="SpeedMax"><xsl:value-of select="number(SpeedMax)"/></xsl:when><xsl:otherwise>200</xsl:otherwise></xsl:choose>,
+                            <xsl:value-of select="not(Rotate='false' or Rotate='0')"/>,
+                            <xsl:choose><xsl:when test="RotationSpeed"><xsl:value-of select="number(RotationSpeed)"/></xsl:when><xsl:otherwise>180</xsl:otherwise></xsl:choose>,
+                            <xsl:value-of select="sum(AngleOffset)"/>);
+                        </xsl:for-each>
                         <xsl:for-each select="objects/behaviors[type='SineMovement::SineMovement' and CenterPointX and CenterPointY and HorizontalDistance and VerticalDistance and HorizontalSpeed and VerticalSpeed and SineProgressX and SineProgressY]">
                             this.globals.instructions.sineMotion(this.globals.<xsl:value-of select="../name"/>GDGameLayerList,"<xsl:value-of select="name"/>",
                                 <xsl:value-of select="CenterPointX"/>, <xsl:value-of select="CenterPointY"/>, <xsl:value-of select="HorizontalDistance"/>, <xsl:value-of select="VerticalDistance"/>,
@@ -607,6 +619,11 @@ Created By: Travis Berthelot
                         <xsl:variable name="extensionName" select="substring-before(type, '::')"/>
                         <xsl:variable name="behaviorName" select="substring-after(type, '::')"/>
                         <xsl:variable name="definition" select="/game/eventsFunctionsExtensions[name=$extensionName]/eventsBasedBehaviors[name=$behaviorName]"/>
+                        <xsl:if test="type='Turret::Turret'">
+                        this.globals.instructions.stepTurrets(this.globals.<xsl:value-of select="../name"/>GDGameLayerList,
+                            "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>",
+                            this.gdUtil.globalsGameTickTimeDelayHelper.timeDelta);
+                        </xsl:if>
                         <xsl:variable name="post" select="$definition/eventsFunctions[name='doStepPostEvents']"/>
                         <xsl:if test="$post//actions and (type='FaceForward::FaceForward' or type='AutoTyping::Text_AutoTyping' or type='AdvancedProjectile::AdvancedProjectile' or type='FireBullet::FireBullet' or type='EllipseMovement::EllipseMovement' or type='ScreenWrap::ScreenWrap' or type='StayOnScreen::StayOnScreen' or not($post//actions[type/value!='SetStringVariable'])) and not($post//events[type='BuiltinCommonInstructions::JsCode'])">
                         ((GDExtensionExpression) GDExtensionGDNodes.getInstance().<xsl:value-of select="translate(type, ':', '_')"/>__doStepPostEventsGDNode)
@@ -692,6 +709,11 @@ Created By: Travis Berthelot
                            for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
                                gameLayer = ((GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.get(index));
                                gameLayer.sceneLayerVisible = this.globals.instructions.layerVisible(gameLayer.gdObject.gdLayerName);
+                               <!-- Prepare glyphs before button effects so a paused menu never paints its whole atlas. -->
+                               <xsl:for-each select="gdBitmap">
+                               gameLayer.initBitmapText("<xsl:value-of select="atlas"/>","<xsl:value-of select="metrics"/>",
+                                       <xsl:value-of select="scale"/>,<xsl:value-of select="wrap"/>,<xsl:value-of select="tint"/>,"<xsl:value-of select="initial"/>");
+                               </xsl:for-each>
                                <xsl:if test="type='Sprite' and behaviors[type='ButtonStates::ButtonFSM']">
                                    <xsl:for-each select="behaviors[type='RotationButtonEffect::ButtonAngleTween' or type='ButtonStates::ButtonScaleTween' or type='ButtonStates::ButtonColorTintTween' or type='ButtonStates::ButtonAnimationName' or (type='ButtonStates::ButtonObjectEffectTween' and EffectProperty='brightness') or type='ButtonStates::ButtonObjectEffects'][1]">
                                        <xsl:if test="type='ButtonStates::ButtonAnimationName' or count(../animations/directions/sprites)=1">
@@ -803,10 +825,6 @@ Created By: Travis Berthelot
                                    <xsl:if test="/game//actions/type/value='ZoomCamera' or /game//actions/type/value='FollowObjectsWithCamera::FollowMultipleObjectsWithCamera' or /game//actions/type/value='RoomBasedCameraMovement::MoveCameraToActiveRoom'">
                                    gameLayer.viewZoom = this.globals.instructions.cameraZoom(gameLayer.gdObject.gdLayerName);
                                    </xsl:if>
-                                   <xsl:for-each select="gdBitmap">
-                                   gameLayer.initBitmapText("<xsl:value-of select="atlas"/>","<xsl:value-of select="metrics"/>",
-                                           <xsl:value-of select="scale"/>,<xsl:value-of select="wrap"/>,<xsl:value-of select="tint"/>,"<xsl:value-of select="initial"/>");
-                                   </xsl:for-each>
                                    <xsl:variable name="tintTargets" select="../events//actions[type/value='ChangeColor']/parameters[1] | /game/externalEvents[associatedLayout=current()/../name]//actions[type/value='ChangeColor']/parameters[1]"/>
                                    <xsl:if test="type='Sprite' and (count(animations/directions/sprites)=1 and name=../events//actions[type/value='SetAngle' and parameters[contains(.,'DeviceSensors::')]]/parameters[1])">
                                        gameLayer.worldImage = this.globals.instructions.worldImage("<xsl:value-of select="animations/directions/sprites/image"/>");
@@ -942,6 +960,14 @@ Created By: Travis Berthelot
                                    this.globals.instructions.topDown.usePixelIsometry(gameLayer);
                                    </xsl:if>
                                    if (this.globals.instructions.topDown.active(gameLayer,this.globals.instructions,"<xsl:value-of select="name"/>")) {
+                                   <xsl:for-each select="../behaviors[type='BehaviorRemapper::RemapForTopdown' and Topdown=current()/name]">
+                                   this.globals.instructions.topDown.remappedControls(gameLayer, this.globals.instructions,
+                                           "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="name"/></xsl:call-template>",
+                                           "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="Up"/></xsl:call-template>",
+                                           "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="Left"/></xsl:call-template>",
+                                           "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="Down"/></xsl:call-template>",
+                                           "<xsl:call-template name="instructionLiteral"><xsl:with-param name="text" select="Right"/></xsl:call-template>");
+                                   </xsl:for-each>
                                    this.globals.instructions.topDown.step(gameLayer,this.globals.instructions,layerDelta,
                                            <xsl:value-of select="not(ignoreDefaultControls='true')"/>,<xsl:value-of select="not(allowDiagonals='false')"/>,
                                            <xsl:choose><xsl:when test="maxSpeed"><xsl:value-of select="maxSpeed"/></xsl:when><xsl:otherwise>200</xsl:otherwise></xsl:choose>,

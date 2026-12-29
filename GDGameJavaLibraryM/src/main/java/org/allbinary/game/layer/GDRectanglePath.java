@@ -35,6 +35,16 @@ public final class GDRectanglePath {
 
     private double duration() { return 2*(this.horizontal+this.vertical); }
 
+    public void nearestCorner(final double x, final double y) {
+        final boolean rightSide = Math.abs(this.right - x) < Math.abs(this.left - x);
+        final boolean bottomSide = Math.abs(this.bottom - y) < Math.abs(this.top - y);
+        if (bottomSide) {
+            this.corner(rightSide ? "Bottom-right corner" : "Bottom-left corner");
+        } else {
+            this.corner(rightSide ? "Top-right corner" : "Top-left corner");
+        }
+    }
+
     public void corner(final String corner) {
         switch (corner) {
             case "Top-right corner": this.progress=this.horizontal/this.duration(); break;
@@ -100,6 +110,7 @@ public final class GDRectanglePath {
     }
 
     private double ease(final double t) {
+        if ("easeInOutSine".equals(this.easing)) { return (1 - Math.cos(Math.PI * t)) * 0.5; }
         if ("easeInOutBack".equals(this.easing)) {
             final double s=1.70158*1.525;
             final double x=t<0.5 ? 2*t : 2*t-2;

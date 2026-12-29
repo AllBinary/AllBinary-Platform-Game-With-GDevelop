@@ -253,6 +253,68 @@ public class GDPrimitiveDrawing extends Animation {
     public int outlineSize = 1;
     public int outlineOpacity = 255;
 
+    /** A filled strip between two sampled curves sharing ascending horizontal coordinates. */
+    private static final class Band extends Animation {
+        private final int[] x;
+        private final int[] upper;
+        private final int[] lower;
+        private final int fill;
+        private final int outline;
+        private final int thickness;
+
+        Band(final int[] x, final int[] upper, final int[] lower, final GDPrimitiveDrawing painter) {
+            this.x = x;
+            this.upper = upper;
+            this.lower = lower;
+            this.fill = painter.filled && painter.fillOpacity > 0 ? painter.fill : -1;
+            this.outline = painter.outlineOpacity > 0 ? painter.outline : -1;
+            this.thickness = painter.outlineSize;
+        }
+
+        @Override
+        public void paintXY(final Graphics graphics, final int left, final int top) {
+            if (this.fill >= 0) {
+                graphics.setColor(0xff000000 | this.fill);
+                final int min = graphics.getClipX() - left;
+                final int max = min + graphics.getClipWidth();
+                for (int i = 1; i < this.x.length; i++) {
+                    final int start = this.x[i - 1];
+                    final int width = this.x[i] - start;
+                    final int end = Math.min(max, this.x[i]);
+                    for (int column = Math.max(min, start); column < end; column++) {
+                        final double fraction = (column - start) / (double) width;
+                        final int a = this.upper[i - 1] + (int) Math.round(fraction * (this.upper[i] - this.upper[i - 1]));
+                        final int b = this.lower[i - 1] + (int) Math.round(fraction * (this.lower[i] - this.lower[i - 1]));
+                        graphics.drawLine(left + column, top + a, left + column, top + b);
+                    }
+                }
+            }
+            if (this.outline < 0) { return; }
+            graphics.setColor(0xff000000 | this.outline);
+            for (int offset = 0; offset < this.thickness; offset++) {
+                for (int i = 1; i < this.x.length; i++) {
+                    graphics.drawLine(left + this.x[i - 1], top + this.upper[i - 1] - offset,
+                            left + this.x[i], top + this.upper[i] - offset);
+                    graphics.drawLine(left + this.x[i - 1], top + this.lower[i - 1] + offset,
+                            left + this.x[i], top + this.lower[i] + offset);
+                }
+                final int last = this.x.length - 1;
+                graphics.drawLine(left + this.x[last] + offset, top + this.upper[last],
+                        left + this.x[last] + offset, top + this.lower[last]);
+            }
+        }
+    }
+
+    public void drawBand(final int[] x, final int[] upper, final int[] lower) {
+        if (x.length < 2 || x.length != upper.length || x.length != lower.length) { return; }
+        this.animationListArray[this.circularIndexUtil.getIndex()].add(new Band(x, upper, lower, this));
+    }
+
+    public void clearShapes() {
+        this.animationListArray[this.circularIndexUtil.getIndex()].clear();
+        this.strokeIndex = this.nextStroke;
+    }
+
     public void rectangle(final int x,final int y,final int x2,final int y2) {
         this.draw(false,x,y,x2,y2,1);
         this.strokes.get(this.strokeIndex-2).rectangle=true;

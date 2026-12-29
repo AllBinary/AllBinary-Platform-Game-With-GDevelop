@@ -169,9 +169,9 @@ public final class GDWorldImage {
     public void tile(final Graphics graphics, final int x, final int y, final int w, final int h,
             final int offsetX, final int offsetY, final int opacity) {
         if (opacity <= 0) { return; }
-        final boolean repeat = opacity >= 255 && this.width>0 && this.height>0 && this.width<=128 && this.height<=128
+        final boolean repeat = !this.suppliedFrame && opacity >= 255 && this.width>0 && this.height>0 && this.width<=128 && this.height<=128
                 && (long)w*h > 256L*256;
-        final Image tile = repeat ? this.repeatedTile() : this.tileImage(opacity);
+        final Image tile = this.suppliedFrame ? this.source : repeat ? this.repeatedTile() : this.tileImage(opacity);
         final int tileWidth = tile.getWidth();
         final int tileHeight = tile.getHeight();
         final int left = Math.max(x,graphics.getClipX());
@@ -184,7 +184,11 @@ public final class GDWorldImage {
             for (int col=left;col<right;) {
                 final int sx = Math.floorMod(col-x+offsetX,tileWidth);
                 final int columns = Math.min(tileWidth-sx,right-col);
-                graphics.drawRegion(tile,sx,sy,columns,rows,0,col,row,Graphics.LEFT|Graphics.TOP);
+                if (this.suppliedFrame) {
+                    graphics.drawRGB(this.original, sy * tileWidth + sx, tileWidth, col, row, columns, rows, true);
+                } else {
+                    graphics.drawRegion(tile,sx,sy,columns,rows,0,col,row,Graphics.LEFT|Graphics.TOP);
+                }
                 col += columns;
             }
             row += rows;

@@ -197,7 +197,7 @@ public class GDExtensionExpression extends GDNode {
             this.registry = registry;
         }
 
-        private void bind(final String name, final Object value) {
+        void bind(final String name, final Object value) {
             final ArrayList<GDGameLayer> layers = new ArrayList<>();
             if (value instanceof GDExtensionObjectList) {
                 final GDExtensionObjectList factory = (GDExtensionObjectList) value;
@@ -417,6 +417,10 @@ public class GDExtensionExpression extends GDNode {
 
         public boolean condition(final String type, final boolean inverted, final String[] parameters) throws Exception {
             if (this.receiverDeleted) { return false; }
+            if (type.startsWith("PlayingCard::PlayingCard::Check")) {
+                return inverted != this.checkCard(this.target(parameters[0]), type,
+                        String.valueOf(this.arguments.getOrDefault(parameters[1], parameters[1])), parameters[2]);
+            }
             if ("GlobalVolume".equals(type)) {
                 return inverted != GDInstructionOperands.compare(this.game.masterVolume(),parameters[1],this.number(parameters[2]));
             }
@@ -671,6 +675,11 @@ public class GDExtensionExpression extends GDNode {
             final String behavior = String.valueOf(this.arguments.getOrDefault(name, name));
             final GDGameLayer owner = this.target(expression.substring(0, dot));
             final String member = expression.substring(marker + 2, expression.length() - 2);
+            if ("PlayingCard".equals(behavior) || ("Behavior".equals(name) && "PlayingCard".equals(this.behaviorType))) {
+                if ("Value".equals(member) || "SuiteId".equals(member) || "Id".equals(member)) {
+                    return GDInstructionOperands.cardNumber(this.cardId(owner, behavior), member);
+                }
+            }
             if (member.equals("MaxSpeed")) { return this.state.platforms.maximumSpeed(owner); }
             if (member.startsWith("Property")) {
                 return this.variables.get(owner.gdObject, this.propertyPath(behavior, member.substring(8)));
@@ -684,6 +693,7 @@ public class GDExtensionExpression extends GDNode {
         @Override
         double number(final String source) throws Exception {
             final String expression = source.trim().replace("::this.gdUtil.", "::").replace("this.gdUtil.", "");
+            if (expression.startsWith("PlayingCard::")) { return super.number(expression); }
             if (this.hasBehaviorField(expression) && this.behaviorField(expression) instanceof Number) {
                 return ((Number)this.behaviorField(expression)).doubleValue();
             }
@@ -703,7 +713,11 @@ public class GDExtensionExpression extends GDNode {
                 final int split = GDInstructionOperands.operator(args, ",");
                 return Math.max(this.number(args.substring(0, split)), this.number(args.substring(split + 1)));
             }
-            if (expression.indexOf("::") > 0 && expression.endsWith("()") && expression.indexOf('(') == expression.length() - 2
+            // Behavior arguments are evaluated in the caller's scene. Only an explicitly bound
+            // extension object uses the extension registry for its properties.
+            final int dot = expression.indexOf('.');
+            if (dot > 0 && expression.indexOf("::") > dot && this.arguments.get(expression.substring(0, dot)) instanceof GDGameLayer
+                    && expression.endsWith("()") && expression.indexOf('(') == expression.length() - 2
                     && expression.indexOf('*') < 0 && expression.indexOf('/') < 0 && expression.indexOf('+') < 0 && expression.indexOf('-') < 0) {
                 return ((Number) this.property(expression)).doubleValue();
             }
@@ -760,6 +774,10 @@ public class GDExtensionExpression extends GDNode {
         public void action(final String type, final boolean inverted, final String[] parameters) throws Exception {
             if (this.receiverDeleted) { return; }
             switch (type) {
+                case "PlayingCard::PlayingCard::SetCardId":
+                    this.setCardId(this.target(parameters[0]), String.valueOf(this.arguments.getOrDefault(parameters[1], parameters[1])),
+                            this.number(parameters[2]));
+                    return;
                 case "Tween::TweenBehavior::AddObjectWidthTween2":
                 case "Tween::TweenBehavior::AddObjectHeightTween2":
                     this.state.tweens.startSize(this.target(parameters[0]), this.text(parameters[2]), type.endsWith("WidthTween2"),

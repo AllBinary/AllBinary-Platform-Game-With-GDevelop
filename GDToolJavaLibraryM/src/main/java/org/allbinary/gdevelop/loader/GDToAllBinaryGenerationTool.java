@@ -716,6 +716,24 @@ public class GDToAllBinaryGenerationTool
         }
     }
     
+    private void loadExtensionSounds(final JSONArray events, final HashSet<String> resources) throws Exception {
+        if (events == null) { return; }
+        for (int i = 0; i < events.length(); i++) {
+            final JSONObject event = events.getJSONObject(i);
+            this.loadExtensionSounds(event.optJSONArray("events"), resources);
+            final JSONArray actions = event.optJSONArray("actions");
+            if (actions == null) { continue; }
+            for (int j = 0; j < actions.length(); j++) {
+                final JSONObject action = actions.getJSONObject(j);
+                final JSONArray parameters = action.optJSONArray("parameters");
+                if (parameters != null && parameters.length() > 1 && resources.contains(parameters.optString(1))
+                        && "PlaySound".equals(action.getJSONObject("type").optString("value"))) {
+                    this.loadExpressions(new GDInstruction(action).parametersExpressionList);
+                }
+            }
+        }
+    }
+
     private void loadExternalActions(final JSONArray events) throws Exception {
         if (events == null) { return; }
         for (int i = 0; i < events.length(); i++) {
@@ -770,6 +788,25 @@ public class GDToAllBinaryGenerationTool
             }
         }
         final GDResourcesManager resourcesManager = gdProject.resourcesManager;
+        // Register audio referenced only by event functions in the Android resource table.
+        final JSONArray extensions = project.optJSONArray("eventsFunctionsExtensions");
+        if (extensions != null && project.has("resources")) {
+            final HashSet<String> sounds = new HashSet<>();
+            final JSONArray entries = project.getJSONObject("resources").optJSONArray("resources");
+            if (entries != null) {
+                for (int i = 0; i < entries.length(); i++) {
+                    final JSONObject entry = entries.getJSONObject(i);
+                    if ("audio".equals(entry.optString("kind"))) { sounds.add(entry.optString("name")); }
+                }
+            }
+            for (int i = 0; i < extensions.length(); i++) {
+                final JSONArray functions = extensions.getJSONObject(i).optJSONArray("eventsFunctions");
+                if (functions == null) { continue; }
+                for (int j = 0; j < functions.length(); j++) {
+                    this.loadExtensionSounds(functions.getJSONObject(j).optJSONArray("events"), sounds);
+                }
+            }
+        }
         final BasicArrayList resourceList = resourcesManager.resourceList;
         size = resourceList.size();
         GDResource resource;
