@@ -145,7 +145,7 @@
         }
 }
 
-@global export class Texture extends JObject {
+export class Texture extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.layer.Texture";

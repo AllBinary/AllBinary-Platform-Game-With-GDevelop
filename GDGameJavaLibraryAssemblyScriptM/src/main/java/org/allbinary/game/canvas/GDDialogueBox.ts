@@ -260,14 +260,14 @@
     skip(): void {
         if (JThrowable.pending !== null) return;
         if (this.current < this.lines!.size()) { if (JThrowable.pending !== null) return;
-            { const jt = (<f64>(jnp(this.lines!.get(this.current)).body!.length())); if (JThrowable.pending !== null) return; this.revealed = jt; }; if (JThrowable.pending !== null) return;
+            { const jt = (<f64>(changetype<Line>(this.lines!.get(this.current)).body!.length)); if (JThrowable.pending !== null) return; this.revealed = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     typing(): bool {
         if (JThrowable.pending !== null) return false;
-        return this.open_f && this.current < this.lines!.size() && this.revealed < (<f64>((<f64>(jnp(this.lines!.get(this.current)).body!.length()))));
+        return this.open_f && this.current < this.lines!.size() && this.revealed < (<f64>((<f64>(changetype<Line>(this.lines!.get(this.current)).body!.length))));
     }
     
 
@@ -376,7 +376,7 @@
         } if (JThrowable.pending !== null) return;
         if (this.typing()) { if (JThrowable.pending !== null) return;
             let before: i32 = JMath.toInt(this.revealed);
-            { const jt = JMath.min(jnp(this.lines!.get(this.current)).body!.length(), this.revealed + this.speed * state!.dialogueDelta); if (JThrowable.pending !== null) return; this.revealed = jt; }; if (JThrowable.pending !== null) return;
+            { const jt = JMath.min(changetype<Line>(this.lines!.get(this.current)).body!.length, this.revealed + this.speed * state!.dialogueDelta); if (JThrowable.pending !== null) return; this.revealed = jt; }; if (JThrowable.pending !== null) return;
             if (JMath.toInt(this.revealed) > before) {
                 this.typedFrame = frame;
             }
@@ -490,19 +490,19 @@
         let color: i32 = graphics!.getColor(); if (JThrowable.pending !== null) return;
         let sx: f64 = (<f64>(width)) / (<f64>(JArrays.get(this.style, GDDialogueBox.WIDTH))); if (JThrowable.pending !== null) return;
         let sy: f64 = (<f64>(height)) / (<f64>(JArrays.get(this.style, GDDialogueBox.HEIGHT))); if (JThrowable.pending !== null) return;
-        let hasPortrait: bool = this.portrait_f && !line!.portrait!.isEmpty() && JArrays.get(this.style, GDDialogueBox.FULL_LEFT) < +JArrays.get(this.style, GDDialogueBox.BODY_LEFT); if (JThrowable.pending !== null) return;
+        let hasPortrait: bool = this.portrait_f && line!.portrait!.length > 0 && JArrays.get(this.style, GDDialogueBox.FULL_LEFT) < +JArrays.get(this.style, GDDialogueBox.BODY_LEFT); if (JThrowable.pending !== null) return;
         let left: i32 = (hasPortrait ? JArrays.get(this.style, GDDialogueBox.BODY_LEFT) : JArrays.get(this.style, GDDialogueBox.FULL_LEFT)); if (JThrowable.pending !== null) return;
         let textWidth: i32 = JMath.max(1, JMath.toInt(((<f64>((JArrays.get(this.style, GDDialogueBox.BODY_WIDTH) + JArrays.get(this.style, GDDialogueBox.BODY_LEFT) - left))) * sx))); if (JThrowable.pending !== null) return;
         let top: i32 = y + JMath.toInt(((<f64>(JArrays.get(this.style, GDDialogueBox.BODY_TOP))) * sy)); if (JThrowable.pending !== null) return;
         let accent: i32 = (JArrays.get(this.style, GDDialogueBox.WIDTH) > 800 ? 0x296451 : 0x246181); if (JThrowable.pending !== null) return;
         { do {
-            let normal: Font | null = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(10, height / 11)); if (JThrowable.pending !== null) break;
-            let bold: Font | null = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(10, height / 11)); if (JThrowable.pending !== null) break;
+            let normal: Font | null = Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(10, height / 11)); if (JThrowable.pending !== null) break;
+            let bold: Font | null = Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(10, height / 11)); if (JThrowable.pending !== null) break;
             if (this.layoutDirty) {
                 this.layoutBodyText(line!.body, normal, textWidth); if (JThrowable.pending !== null) break;
                 let widths: StaticArray<i32> | null = new StaticArray<i32>(this.labels!.size()); if (JThrowable.pending !== null) break;
                 for (let i: i32 = 0; i < widths!.length; i++) {
-                    JArrays.put(widths, i, JMath.toInt(JMath.ceil((<f64>((<f64>(bold!.stringWidth(this.labels!.get(i)))))) / sx))); if (JThrowable.pending !== null) break;
+                    JArrays.put(widths, i, JMath.toInt(JMath.ceil((<f64>((<f64>(bold!.stringWidth(changetype<string | null>(this.labels!.get(i))))))) / sx))); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
                 this.choiceBounds(JMath.toInt(((<f64>(y)) / sy)), widths); if (JThrowable.pending !== null) break;
                 this.layoutDirty = false;
@@ -523,12 +523,12 @@
             } if (JThrowable.pending !== null) break;
             graphics!.setFont(normal); if (JThrowable.pending !== null) break;
             for (let i: i32 = 0; (i < this.starts!.size()) && JThrowable.pending === null; i++) {
-                let start: i32 = JMath.toInt(this.starts!.get(i)); if (JThrowable.pending !== null) break;
-                let end: i32 = JMath.min(this.ends!.get(i), JMath.toInt(this.revealed)); if (JThrowable.pending !== null) break;
+                let start: i32 = JMath.toInt(changetype<JNumber>(this.starts!.get(i)).intValue()); if (JThrowable.pending !== null) break;
+                let end: i32 = JMath.min(changetype<JNumber>(this.ends!.get(i)).intValue(), JMath.toInt(this.revealed)); if (JThrowable.pending !== null) break;
                 if (end <= start) {
                     continue;
                 }
-                GDSettingsDialog.text(graphics, line!.body!.substring2(start, end), x + JMath.toInt(((<f64>(left)) * sx)), top + i * normal!.getHeight() + normal!.getHeight() / 2, 0xffffff); if (JThrowable.pending !== null) break;
+                GDSettingsDialog.text(graphics, line!.body!.substring(start, end), x + JMath.toInt(((<f64>(left)) * sx)), top + i * normal!.getHeight() + normal!.getHeight() / 2, 0xffffff); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             if (this.waiting()) { if (JThrowable.pending !== null) break;
                 graphics!.setFont(bold); if (JThrowable.pending !== null) break;
@@ -539,7 +539,7 @@
                     let w: i32 = JMath.toInt(((<f64>(JArrays.get(this.bounds, start + 2))) * sx)); if (JThrowable.pending !== null) break;
                     let h: i32 = JMath.toInt(((<f64>(JArrays.get(this.bounds, start + 3))) * sy)); if (JThrowable.pending !== null) break;
                     GDSettingsDialog.box(graphics, bx, by, w, h, (i == this.focused ? 0x8c5b26 : accent)); if (JThrowable.pending !== null) break;
-                    GDSettingsDialog.center(graphics, this.labels!.get(i), bx + w / 2, by + h / 2); if (JThrowable.pending !== null) break;
+                    GDSettingsDialog.center(graphics, changetype<string | null>(this.labels!.get(i)), bx + w / 2, by + h / 2); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
             } else { if (JThrowable.pending !== null) break; if (!this.typing()) { if (JThrowable.pending !== null) break;
                 GDSettingsDialog.text(graphics, ">", x + width - 46, y + height - 34, 0xffdc84); if (JThrowable.pending !== null) break;
@@ -552,7 +552,7 @@
     }
 }
 
-@global export class Line extends JObject {
+export class Line extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Line";

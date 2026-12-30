@@ -228,7 +228,7 @@
         if (this.pixels!.length < length) {
             this.pixels = new StaticArray<i32>(length + length / 4); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        JArrays.fill(this.pixels, 0, length, 0); if (JThrowable.pending !== null) return;
+        JArrays.fillRange(this.pixels, 0, length, 0); if (JThrowable.pending !== null) return;
         for (let i: i32 = 0; i < this.count; i++) {
             let p: Particle | null = JArrays.get(this.particles, i); if (JThrowable.pending !== null) return;
             let t: f64 = p!.age / p!.life; if (JThrowable.pending !== null) return;
@@ -245,7 +245,7 @@
                 for (let dy: i32 = JMath.max(-w, -cy); (dy <= JMath.min(w, rows - 1 - cy)) && JThrowable.pending === null; dy++) {
                     let extent: i32 = JMath.toInt(JMath.sqrt((<f64>(w)) * (<f64>(w)) - dy * dy)); if (JThrowable.pending !== null) return;
                     for (let dx: i32 = JMath.max(-extent, -cx); (dx <= JMath.min(extent, stride - 1 - cx)) && JThrowable.pending === null; dx++) {
-                        this.blend(((<f64>(cy)) + dy) * (<f64>(stride)) + (<f64>(cx)) + dx, alpha, red, green, blue); if (JThrowable.pending !== null) return;
+                        this.blend(i32((cy + dy) * stride + cx + dx), alpha, red, green, blue); if (JThrowable.pending !== null) return;
                     } if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
             } else if (this.line) {

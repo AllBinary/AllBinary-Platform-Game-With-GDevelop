@@ -283,9 +283,9 @@
             if (this.darken) {
                 GDSettingsDialog.box(graphics, x, y, width, height, 0x141a30); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            graphics!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(12, height / 16))); if (JThrowable.pending !== null) break;
+            graphics!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(12, height / 16))); if (JThrowable.pending !== null) break;
             GDSettingsDialog.center(graphics, this.title, x + width / 2, y + height / 15); if (JThrowable.pending !== null) break;
-            let regular: Font | null = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(10, height / 30)); if (JThrowable.pending !== null) break;
+            let regular: Font | null = Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(10, height / 30)); if (JThrowable.pending !== null) break;
             graphics!.setFont(regular); if (JThrowable.pending !== null) break;
             GDSettingsDialog.center(graphics, this.subtitle, x + width / 2, y + height / 7); if (JThrowable.pending !== null) break;
             for (let i: i32 = 0; (i < this.cards!.size()) && JThrowable.pending === null; i++) {
@@ -300,7 +300,7 @@
                 GDSettingsDialog.box(graphics, left + 4, top + 4, w - 8, h - 8, (i == this.focused ? 0x394575 : 0x283253)); if (JThrowable.pending !== null) break;
                 GDSettingsDialog.text(graphics, jstr(jstr((i + 1)) + jstr("  ")) + jstr(card!.rarity), left + 14, top + h / 10, card!.color()); if (JThrowable.pending !== null) break;
                 GDSettingsDialog.center(graphics, card!.badge, center, top + h / 4); if (JThrowable.pending !== null) break;
-                graphics!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(11, JMath.min(w / 10, h / 13)))); if (JThrowable.pending !== null) break;
+                graphics!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(11, JMath.min(w / 10, h / 13)))); if (JThrowable.pending !== null) break;
                 GDSettingsDialog.center(graphics, card!.title, center, top + h * 2 / 5); if (JThrowable.pending !== null) break;
                 graphics!.setFont(regular); if (JThrowable.pending !== null) break;
                 GDUpgradePicker.description(graphics, card!.description, center, top + h * 11 / 20, w - 26); if (JThrowable.pending !== null) break;
@@ -317,7 +317,7 @@
     }
 }
 
-@global export class Card extends JObject {
+export class Card extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Card";

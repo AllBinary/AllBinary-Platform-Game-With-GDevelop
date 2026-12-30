@@ -59,7 +59,7 @@
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         this.rotationAnimationInterfaceArrayP = initIndexedAnimationInterfaceArray;
-        return initIndexedAnimationInterfaceArray;
+        return changetype<StaticArray<IndexedAnimation | null> | null>(initIndexedAnimationInterfaceArray);
     }
     
 

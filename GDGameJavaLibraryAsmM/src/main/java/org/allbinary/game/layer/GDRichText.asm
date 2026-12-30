@@ -127,7 +127,7 @@ f_GDRichText__clinit: ; jsig >I
 .L4:
     lea rax, [g_GDRichText__sv_renderer]
     push rax
-    call f_Renderer__new_0 ; jsig >I
+    call f_GDRichText_Renderer__new_0 ; jsig >I
     push rax
     call f_jr_sset ; jsig II>I
     add rsp, 16
@@ -833,16 +833,16 @@ f_GDRichText__m_paint_4__pOOII__xGraphics_GDGameLayer_int_int: ; jsig IIIII>I
     pop rbp
     ret
 
-; jclass Renderer extends Object
-; jouter Renderer GDRichText
+; jclass GDRichText_Renderer extends Object
+; jouter GDRichText_Renderer GDRichText
 section .data
-g_Renderer__sinit: dq 0
+g_GDRichText_Renderer__sinit: dq 0
 section .text
-f_Renderer__clinit: ; jsig >I
+f_GDRichText_Renderer__clinit: ; jsig >I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_Renderer__sinit], 0
+    cmp qword [g_GDRichText_Renderer__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -850,7 +850,7 @@ f_Renderer__clinit: ; jsig >I
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_Renderer__sinit], 1
+    mov qword [g_GDRichText_Renderer__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -880,7 +880,7 @@ f_Renderer__clinit: ; jsig >I
     mov rsp, rbp
     pop rbp
     ret
-f_Renderer__initFields: ; jsig I>I
+f_GDRichText_Renderer__initFields: ; jsig I>I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -901,7 +901,7 @@ f_Renderer__initFields: ; jsig I>I
     mov rsp, rbp
     pop rbp
     ret
-f_Renderer__init_0: ; jsig I>I
+f_GDRichText_Renderer__init_0: ; jsig I>I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -927,7 +927,7 @@ f_Renderer__init_0: ; jsig I>I
     jmp .ret
 .L1:
     push qword [rbp+16]
-    call f_Renderer__initFields ; jsig I>I
+    call f_GDRichText_Renderer__initFields ; jsig I>I
     add rsp, 8
     push qword [rbp-8]
     push 0
@@ -939,11 +939,11 @@ f_Renderer__init_0: ; jsig I>I
     mov rsp, rbp
     pop rbp
     ret
-f_Renderer__new_0: ; jsig >I
+f_GDRichText_Renderer__new_0: ; jsig >I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_Renderer__clinit ; jsig >I
+    call f_GDRichText_Renderer__clinit ; jsig >I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -951,13 +951,13 @@ f_Renderer__new_0: ; jsig >I
 .L0:
     call f_jr_enter ; jsig >I
     mov [rbp-8], rax
-    push jcid_Renderer
-    push jsize_Renderer
+    push jcid_GDRichText_Renderer
+    push jsize_GDRichText_Renderer
     call f_jnew ; jsig II>I
     add rsp, 16
     mov [rbp-16], rax
     push qword [rbp-16]
-    call f_Renderer__init_0 ; jsig I>I
+    call f_GDRichText_Renderer__init_0 ; jsig I>I
     add rsp, 8
     cmp qword [g_jexc], 0
     je .L1
@@ -977,7 +977,7 @@ f_Renderer__new_0: ; jsig >I
     mov rsp, rbp
     pop rbp
     ret
-f_Renderer__m_paint_5__pOOOII__xGDRichText_Graphics_GDGameLayer_int_int: ; jsig IIIIII>I
+f_GDRichText_Renderer__m_paint_5__pOOOII__xGDRichText_Graphics_GDGameLayer_int_int: ; jsig IIIIII>I
     push rbp
     mov rbp, rsp
     sub rsp, 48

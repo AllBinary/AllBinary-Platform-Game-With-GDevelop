@@ -81,7 +81,7 @@
                 this.logUtil!.put(JObject.jtoString(gdObject), this, commonStrings!.CONSTRUCTOR, e); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        return initIndexedAnimationInterfaceArray;
+        return changetype<StaticArray<IndexedAnimation | null> | null>(initIndexedAnimationInterfaceArray);
     }
     
 

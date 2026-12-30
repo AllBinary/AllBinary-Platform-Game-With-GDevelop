@@ -330,7 +330,7 @@
                 jnn(progressCanvas).addNormalPortion(this.portion, "Initializing Game"); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             this.addPlayerGameInput(jnn(this.gdGameInputProcessor).getPlayerGameInput()); if (JThrowable.pending !== null) break;
-            this.buildGame(false); if (JThrowable.pending !== null) break;
+            this.buildGame_1_boolean(false); if (JThrowable.pending !== null) break;
             jnn(FullScreenUtil.getInstance()).initOnRun(this, this.getCustomCommandListener()); if (JThrowable.pending !== null) break;
         } while (false); if (JThrowable.pending != null &amp;&amp; JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype&lt;JException | null&gt;(JThrowable.take());
@@ -339,7 +339,7 @@
     }
     
 
-    buildGame(isProgress: bool): void {
+    buildGame_1_boolean(isProgress: bool): void {
         if (JThrowable.pending !== null) return;
         { const jt = GD0SpecialAnimation.getInstance2(this, this.gameLayerManager); if (JThrowable.pending !== null) return; this.specialAnimation = jt; }; if (JThrowable.pending !== null) return;
         this.setPlayingGameState(); if (JThrowable.pending !== null) return;
@@ -489,7 +489,7 @@
             } if (JThrowable.pending !== null) break;
         } while (false); if (JThrowable.pending != null &amp;&amp; JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype&lt;JException | null&gt;(JThrowable.take());
-            this.logUtil!.put(this.commonStrings!.EXCEPTION, this, CombatGameCanvas.SET_RUNNING, e); if (JThrowable.pending !== null) return;
+            this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.SET_RUNNING, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
@@ -862,7 +862,7 @@
                 jnn(progressCanvas).addNormalPortion(this.portion, "Initializing Game"); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             this.addPlayerGameInput(jnn(this.gdGameInputProcessor).getPlayerGameInput()); if (JThrowable.pending !== null) break;
-            this.buildGame(false); if (JThrowable.pending !== null) break;
+            this.buildGame_1_boolean(false); if (JThrowable.pending !== null) break;
         } while (false); if (JThrowable.pending != null &amp;&amp; JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype&lt;JException | null&gt;(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "_init", e); if (JThrowable.pending !== null) return;
@@ -870,7 +870,7 @@
     }
     
 
-    buildGame(isProgress: bool): void {
+    buildGame_1_boolean(isProgress: bool): void {
         if (JThrowable.pending !== null) return;
         { const jt = GD1SpecialAnimation.getInstance2(this, this.gameLayerManager); if (JThrowable.pending !== null) return; this.specialAnimation = jt; }; if (JThrowable.pending !== null) return;
         this.setPlayingGameState(); if (JThrowable.pending !== null) return;
@@ -897,12 +897,12 @@
         progressCanvas!.addNormalPortion(this.portion, "Ending Custom Build"); if (JThrowable.pending !== null) return;
         if (jnp(this.gameLayerManager!.getGameInfo()).getGameType() != jnp(GameTypeFactory.getInstance()).BOT) { if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        super.buildGame(this.portion); if (JThrowable.pending !== null) return;
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment5">
-<xsl:text>        jnp(this.getStartIntermissionInterface()).setEnabled(true); if (JThrowable.pending !== null) return;
+<xsl:text>        super.buildGame(this.portion); if (JThrowable.pending !== null) return;
+        jnp(this.getStartIntermissionInterface()).setEnabled(true); if (JThrowable.pending !== null) return;
         jnp(this.getEndLevelIntermissionInterface()).setEnabled(false); if (JThrowable.pending !== null) return;
         this.setGameState(this.gameStateFactory!.PLAYING_GAME_STATE); if (JThrowable.pending !== null) return;
     }
@@ -1016,7 +1016,7 @@
             } if (JThrowable.pending !== null) break;
         } while (false); if (JThrowable.pending != null &amp;&amp; JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype&lt;JException | null&gt;(JThrowable.take());
-            this.logUtil!.put(this.commonStrings!.EXCEPTION, this, CombatGameCanvas.SET_RUNNING, e); if (JThrowable.pending !== null) return;
+            this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.SET_RUNNING, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     

@@ -192,7 +192,7 @@
             this.line(cx, cy, cx + JMath.toInt((this.radiusX * JMath.cos(JMath.toRadians(this.sweep)))), cy + JMath.toInt((this.radiusY * JMath.sin(JMath.toRadians(this.sweep)))), 0x55bb99); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         for (let i: i32 = 0; i < this.count; i++) {
-            let dot: StaticArray<i32> | null = this.dots!.get(i); if (JThrowable.pending !== null) return;
+            let dot: StaticArray<i32> | null = changetype<StaticArray<i32> | null>(this.dots!.get(i)); if (JThrowable.pending !== null) return;
             let x: i32 = cx + JArrays.get(dot, 0); if (JThrowable.pending !== null) return;
             let y: i32 = cy + JArrays.get(dot, 1); if (JThrowable.pending !== null) return;
             let r: i32 = JArrays.get(dot, 3); if (JThrowable.pending !== null) return;

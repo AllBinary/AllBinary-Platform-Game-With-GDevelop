@@ -256,8 +256,8 @@ func (this *GDGlobals) UnloadAudio(sound ISound) {
             return
         }
         var player Player = sound.GetPlayerP(); _ = player
-        this.SoundChannels.Values().RemoveIf(/* Otherwise - expression - LambdaExpr */)
-        this.MusicChannels.Values().RemoveIf(/* Otherwise - expression - LambdaExpr */)
+        this.SoundChannels.Values().RemoveIf(NewGDGlobals_Anonymous1(this, player, NewPredicate[*Channel]()))
+        this.MusicChannels.Values().RemoveIf(NewGDGlobals_Anonymous2(this, player, NewPredicate[*Channel]()))
         this.SongVolumes.Remove(player)
         player.Stop()
         player.Deallocate()
@@ -369,6 +369,52 @@ func (this *GDGlobals) TrackMusic(index int, player *PlayerComposite, volume int
         this.SongVolumes.Put(player, volume)
         this.MusicChannels.Put(index, NewChannel(this, player, volume))
 }
+
+// Java anonymous class body: new Predicate() { ... }
+type GDGlobals_Anonymous1 struct {
+    Predicate
+    Outer *GDGlobals
+    jcapture_player Player
+}
+
+func NewGDGlobals_Anonymous1(outer *GDGlobals, jcapture_player Player, base *Predicate) *GDGlobals_Anonymous1 {
+    this := &GDGlobals_Anonymous1{}
+    this.Predicate = *base
+    this.Outer = outer
+    this.jcapture_player = jcapture_player
+    return this
+}
+
+        func (jself *GDGlobals_Anonymous1) Test(channel *Channel) bool {
+            this := jself.Outer
+            _ = this
+            player := jself.jcapture_player
+            _ = player
+                return channel.Player == player
+        }
+
+// Java anonymous class body: new Predicate() { ... }
+type GDGlobals_Anonymous2 struct {
+    Predicate
+    Outer *GDGlobals
+    jcapture_player Player
+}
+
+func NewGDGlobals_Anonymous2(outer *GDGlobals, jcapture_player Player, base *Predicate) *GDGlobals_Anonymous2 {
+    this := &GDGlobals_Anonymous2{}
+    this.Predicate = *base
+    this.Outer = outer
+    this.jcapture_player = jcapture_player
+    return this
+}
+
+        func (jself *GDGlobals_Anonymous2) Test(channel *Channel) bool {
+            this := jself.Outer
+            _ = this
+            player := jself.jcapture_player
+            _ = player
+                return channel.Player == player
+        }
 
 // Sound and music channels have separate identifiers and persist across scenes.
 type Channel struct {

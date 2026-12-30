@@ -132,7 +132,7 @@
             } if (JThrowable.pending !== null) return;
         } else {
             let delta: i32 = currentY - this.start;
-            let change: i32 = (this.thumbDrag ? JMath.round((<f32>(delta)) * (<f32>(this.limit)) / JMath.max(1, this.height - this.thumb)) : -delta); if (JThrowable.pending !== null) return;
+            let change: i32 = (this.thumbDrag ? JMath.roundf((<f32>(delta)) * (<f32>(this.limit)) / JMath.max(1, this.height - this.thumb)) : -delta); if (JThrowable.pending !== null) return;
             { const jt = JMath.max(0, JMath.min(this.limit, this.initial + change)); if (JThrowable.pending !== null) return; this.offset = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         if (released) {

@@ -491,7 +491,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_1_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_1 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_1_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_1 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_1();
@@ -563,7 +563,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_2_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_2 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_2_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_2 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_2();
@@ -640,7 +640,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_3_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_3 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_3_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_3 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_3();
@@ -725,7 +725,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_4_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_4 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_4_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_4 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_4();
@@ -814,7 +814,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_5_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_5 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_5_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_5 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_5();
@@ -905,7 +905,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_6_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_6 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_6_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_6 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_6();
@@ -988,7 +988,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_7_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_7 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_7_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_7 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_7();
@@ -1106,7 +1106,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_8_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_8 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_8_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_8 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_8();
@@ -1189,7 +1189,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_9_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_9 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_9_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_9 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_9();
@@ -1268,7 +1268,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_10_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_10 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_10_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_10 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_10();
@@ -1390,7 +1390,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_11_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_11 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_11_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_11 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_11();
@@ -1469,7 +1469,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_12_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_12 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_12_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_12 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_12();
@@ -1504,12 +1504,12 @@
             if (JThrowable.pending !== null) return false;
             super.processGDStats(gameLayerArray); if (JThrowable.pending !== null) return false;
             do {
+                let Invader2GDGameLayer: GDGameLayer | null = JArrays.getn(gameLayerArray, 5); if (JThrowable.pending !== null) break;
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment9">
-<xsl:text>                let Invader2GDGameLayer: GDGameLayer | null = JArrays.getn(gameLayerArray, 5); if (JThrowable.pending !== null) break;
-                let Invader2: Invader2 | null = changetype&lt;Invader2 | null&gt;(jnn(Invader2GDGameLayer).gdObject); if (JThrowable.pending !== null) break;
+<xsl:text>                let Invader2: Invader2 | null = changetype&lt;Invader2 | null&gt;(jnn(Invader2GDGameLayer).gdObject); if (JThrowable.pending !== null) break;
                 if (jnn(this.globals).randomValue &lt; jnn(this.gdUtil).Variable_1_int(jnn(this.globals).bombFrequency)) { if (JThrowable.pending !== null) break;
                     return true;
                 } if (JThrowable.pending !== null) break;
@@ -1552,7 +1552,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_13_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_13 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_13_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_13 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_13();
@@ -1673,7 +1673,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_14_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_14 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_14_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_14 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_14();
@@ -1682,17 +1682,17 @@
             { const jt = GD0SpecialAnimationGlobals.getInstance(); if (JThrowable.pending !== null) return this; this.globals = jt; }; if (JThrowable.pending !== null) return this;
             this.CONDITION_AS_STRING_18777 = "Condition nodeId=N84313 - 18777 type=VarScene parameters=bombCount,&lt;,this.gdUtil.Variable(this.globals.BOMB_MAX),: ";
             return this;
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>        }
+        }
         
 
         process(): bool {
             if (JThrowable.pending !== null) return false;
             super.processStats(); if (JThrowable.pending !== null) return false;
-            if (this.globals!.bombCount &lt; this.gdUtil!.Variable_1_int(this.globals!.BOMB_MAX)) { if (JThrowable.pending !== null) return false;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>            if (this.globals!.bombCount &lt; this.gdUtil!.Variable_1_int(this.globals!.BOMB_MAX)) { if (JThrowable.pending !== null) return false;
                 super.processStatsE(); if (JThrowable.pending !== null) return false;
                 return true;
             } if (JThrowable.pending !== null) return false;
@@ -1756,7 +1756,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_15_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_15 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_15_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_15 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_15();
@@ -1837,7 +1837,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_16_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_16 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_16_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_16 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_16();
@@ -1883,14 +1883,14 @@
         
 
         processGDGameLayer(gameLayer: GDGameLayer | null, x: i32, y: i32): void {
+            if (JThrowable.pending !== null) return;
+            let gdObject: GDObject | null = gameLayer!.gdObject;
+            this.processGDObject(gdObject, x, y); if (JThrowable.pending !== null) return;
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment11">
-<xsl:text>            if (JThrowable.pending !== null) return;
-            let gdObject: GDObject | null = gameLayer!.gdObject;
-            this.processGDObject(gdObject, x, y); if (JThrowable.pending !== null) return;
-        }
+<xsl:text>        }
         
 
         processGDObject(gdObject: GDObject | null, x: i32, y: i32): void {
@@ -1917,7 +1917,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_17_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_17 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_17_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_17 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_17();
@@ -1998,7 +1998,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_18_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_18 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_18_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_18 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_18();
@@ -2074,7 +2074,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_19_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_19 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_19_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_19 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_19();
@@ -2093,12 +2093,12 @@
             let EnemySize2: i32 = this.globals!.EnemyGDGameLayerListOfList!.size(); if (JThrowable.pending !== null) return false;
             for (let EnemyIndex2: i32 = 0; EnemyIndex2 &lt; EnemySize2; EnemyIndex2++) {
                 let gdGameLayerList2: BasicArrayList | null = (changetype&lt;BasicArrayList | null&gt;(this.globals!.EnemyGDGameLayerListOfList!.get(EnemyIndex2))); if (JThrowable.pending !== null) return false;
+                let gdGameLayerList: BasicArrayList | null = this.globals!.BaseGDGameLayerList;
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment12">
-<xsl:text>                let gdGameLayerList: BasicArrayList | null = this.globals!.BaseGDGameLayerList;
-                let index2: i32 = 0;
+<xsl:text>                let index2: i32 = 0;
                 while ((index2 &lt; gdGameLayerList2!.size()) &amp;&amp; JThrowable.pending === null) {
                     let initialSize2: i32 = gdGameLayerList2!.size(); if (JThrowable.pending !== null) return false;
                     let gameLayer2: GDGameLayer | null = changetype&lt;GDGameLayer | null&gt;(gdGameLayerList2!.get(index2)); if (JThrowable.pending !== null) return false;
@@ -2242,13 +2242,13 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_20_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_20 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_20_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_20 {
+            if (JThrowable.pending !== null) return this;
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment13">
-<xsl:text>            if (JThrowable.pending !== null) return this;
-            super.jinit_GDNode_1(jarg0);
+<xsl:text>            super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_20();
             { const jt = GDUtil.getInstance(); if (JThrowable.pending !== null) return this; this.gdUtil = jt; }; if (JThrowable.pending !== null) return this;
             { const jt = GDGameGlobals.getInstance(); if (JThrowable.pending !== null) return this; this.gameGlobals = jt; }; if (JThrowable.pending !== null) return this;
@@ -2323,7 +2323,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_21_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_21 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_21_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_21 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_21();
@@ -2400,7 +2400,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_22_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_22 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_22_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_22 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_22();
@@ -2481,7 +2481,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_23_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_23 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_23_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_23 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_23();
@@ -2558,7 +2558,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_24_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_24 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_24_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_24 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_24();
@@ -2639,7 +2639,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_25_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_25 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_25_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_25 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_25();
@@ -2761,7 +2761,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_26_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_26 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_26_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_26 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_26();
@@ -2917,7 +2917,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_27_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_27 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_27_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_27 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_27();
@@ -3007,7 +3007,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_28_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_28 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_28_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_28 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_28();
@@ -3163,7 +3163,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_29_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_29 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_29_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_29 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_29();
@@ -3257,7 +3257,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_30_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_30 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_30_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_30 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_30();
@@ -3413,7 +3413,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_31_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_31 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_31_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_31 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_31();
@@ -3498,7 +3498,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_32_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_32 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_32_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_32 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_32();
@@ -3670,7 +3670,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_33_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_33 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_33_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_33 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_33();
@@ -3754,7 +3754,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_34_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_34 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_34_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_34 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_34();
@@ -3785,12 +3785,12 @@
         processMotion(motionGestureEvent: MotionGestureEvent | null, lastMotionGestureInput: MotionGestureInput | null): bool {
             if (JThrowable.pending !== null) return false;
             super.processMotionStats(motionGestureEvent); if (JThrowable.pending !== null) return false;
+            return this.process();
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment21">
-<xsl:text>            return this.process();
-        }
+<xsl:text>        }
         
 
         processGD(gameLayerArray: StaticArray&lt;GDGameLayer | null&gt; | null): bool {
@@ -3926,7 +3926,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_35_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_35 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_35_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_35 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_35();
@@ -3997,13 +3997,13 @@
     jclassName(): string {
         return "org.allbinary.game.canvas.GD0SpecialAnimationConditionGDNodes_Anon_init_36";
     }
+    gdUtil: GDUtil | null = null;
+    gameGlobals: GDGameGlobals | null = null;
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment22">
-<xsl:text>    gdUtil: GDUtil | null = null;
-    gameGlobals: GDGameGlobals | null = null;
-    globals: GD0SpecialAnimationGlobals | null = null;
+<xsl:text>    globals: GD0SpecialAnimationGlobals | null = null;
     CONDITION_AS_STRING_20035: string | null = null;
 
     jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_36(): void {
@@ -4014,7 +4014,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_36_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_36 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_36_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_36 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_36();
@@ -4182,7 +4182,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_37_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_37 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_37_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_37 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_37();
@@ -4198,13 +4198,13 @@
         process(): bool {
             if (JThrowable.pending !== null) return false;
             super.processStats(); if (JThrowable.pending !== null) return false;
+            let result: bool = this.processC(); if (JThrowable.pending !== null) return false;
+            super.processStatsE(); if (JThrowable.pending !== null) return false;
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment23">
-<xsl:text>            let result: bool = this.processC(); if (JThrowable.pending !== null) return false;
-            super.processStatsE(); if (JThrowable.pending !== null) return false;
-            return result;
+<xsl:text>            return result;
         }
         
 
@@ -4271,7 +4271,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_38_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_38 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_38_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_38 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_38();
@@ -4364,16 +4364,16 @@
         processMotion(motionGestureEvent: MotionGestureEvent | null, lastMotionGestureInput: MotionGestureInput | null): bool {
             if (JThrowable.pending !== null) return false;
             super.processMotionStats(motionGestureEvent); if (JThrowable.pending !== null) return false;
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment24">
-<xsl:text>            return this.process();
+            return this.process();
         }
         
 
         processGD(gameLayerArray: StaticArray&lt;GDGameLayer | null&gt; | null): bool {
-            if (JThrowable.pending !== null) return false;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>            if (JThrowable.pending !== null) return false;
             let result: bool = false;
             do {
                 let BulletGDGameLayerList: BasicArrayList | null = jnn(this.globals).BulletGDGameLayerList; if (JThrowable.pending !== null) break;
@@ -4439,7 +4439,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_39_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_39 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_39_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_39 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_39();
@@ -4514,15 +4514,15 @@
                     result = true;
                 } if (JThrowable.pending !== null) return false;
                 if (initialSize &gt; gdGameLayerList!.size()) { if (JThrowable.pending !== null) return false;
+                    index--;
+                } if (JThrowable.pending !== null) return false;
+                index++;
+            } if (JThrowable.pending !== null) return false;
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment25">
-<xsl:text>                    index--;
-                } if (JThrowable.pending !== null) return false;
-                index++;
-            } if (JThrowable.pending !== null) return false;
-            super.processStatsE(); if (JThrowable.pending !== null) return false;
+<xsl:text>            super.processStatsE(); if (JThrowable.pending !== null) return false;
             return result;
         }
         
@@ -4598,7 +4598,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_40_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_40 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_40_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_40 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_40();
@@ -4671,13 +4671,13 @@
                     JArrays.put(this.gameGlobals!.tempGameLayerArray, 9, gameLayer2); if (JThrowable.pending !== null) return false;
                     JArrays.put(this.gameGlobals!.tempGameLayerArray, 44, gameLayer); if (JThrowable.pending !== null) return false;
                     result = true;
+                } if (JThrowable.pending !== null) return false;
+                if (initialSize &gt; gdGameLayerList!.size()) { if (JThrowable.pending !== null) return false;
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment26">
-<xsl:text>                } if (JThrowable.pending !== null) return false;
-                if (initialSize &gt; gdGameLayerList!.size()) { if (JThrowable.pending !== null) return false;
-                    index--;
+<xsl:text>                    index--;
                 } if (JThrowable.pending !== null) return false;
                 index++;
             } if (JThrowable.pending !== null) return false;
@@ -4759,7 +4759,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_41_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_41 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_41_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_41 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_41();
@@ -4837,7 +4837,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_42_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_42 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_42_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_42 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_42();
@@ -4862,17 +4862,17 @@
             if (JThrowable.pending !== null) return false;
             super.processMotionStats(motionGestureEvent); if (JThrowable.pending !== null) return false;
             return this.process();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment27">
-<xsl:text>        }
+        }
         
 
         processGD(gameLayerArray: StaticArray&lt;GDGameLayer | null&gt; | null): bool {
             if (JThrowable.pending !== null) return false;
             super.processGDStats(gameLayerArray); if (JThrowable.pending !== null) return false;
-            do {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment27">
+<xsl:text>            do {
                 let BombGDGameLayer: GDGameLayer | null = JArrays.getn(gameLayerArray, 16); if (JThrowable.pending !== null) break;
                 let Bomb: Bomb | null = changetype&lt;Bomb | null&gt;(jnn(BombGDGameLayer).gdObject); if (JThrowable.pending !== null) break;
                 if (jnn(BombGDGameLayer).getYP() &gt; jnn(this.gdUtil).SceneWindowHeight()) { if (JThrowable.pending !== null) break;
@@ -4917,7 +4917,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_43_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_43 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_43_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_43 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_43();
@@ -5024,13 +5024,13 @@
                 } if (JThrowable.pending !== null) break;
                 let BaseGDGameLayer25: GDGameLayer | null = changetype&lt;GDGameLayer | null&gt;(jnn(BaseGDGameLayerList).get(0)); if (JThrowable.pending !== null) break;
                 let Base25: Base | null = changetype&lt;Base | null&gt;(jnn(BaseGDGameLayer25).gdObject); if (JThrowable.pending !== null) break;
+                if (jnn(jnn(BaseGDGameLayer25).getCollidableInferface()).isCollision(BaseGDGameLayer25, BombGDGameLayer)) { if (JThrowable.pending !== null) break;
+                    if (jnn(BaseGDGameLayer25).isDestroyed()) { if (JThrowable.pending !== null) break;
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment28">
-<xsl:text>                if (jnn(jnn(BaseGDGameLayer25).getCollidableInferface()).isCollision(BaseGDGameLayer25, BombGDGameLayer)) { if (JThrowable.pending !== null) break;
-                    if (jnn(BaseGDGameLayer25).isDestroyed()) { if (JThrowable.pending !== null) break;
-                        jnn(this.logUtil).putF(jstr(this.CONDITION_AS_STRING_20608) + jstr(" GD Collision not allowed is already destroyed"), this, jnn(this.commonStrings).PROCESS); if (JThrowable.pending !== null) break;
+<xsl:text>                        jnn(this.logUtil).putF(jstr(this.CONDITION_AS_STRING_20608) + jstr(" GD Collision not allowed is already destroyed"), this, jnn(this.commonStrings).PROCESS); if (JThrowable.pending !== null) break;
                         return result;
                     } if (JThrowable.pending !== null) break;
                     JArrays.putn(gameLayerArray, 16, BombGDGameLayer); if (JThrowable.pending !== null) break;
@@ -5082,7 +5082,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_44_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_44 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_44_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_44 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_44();
@@ -5163,7 +5163,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_45_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_45 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_45_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_45 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_45();
@@ -5227,11 +5227,7 @@
         processGDObject(gdObject: GDObject | null, x: i32, y: i32): void {
             if (JThrowable.pending !== null) return;
             { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment29">
-<xsl:text>        }
+        }
 }
 
 @global export class GD0SpecialAnimationConditionGDNodes_Anon_init_46 extends GDNode {
@@ -5242,11 +5238,15 @@
     CONDITION_AS_STRING_20833: string | null = null;
 
     jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_46(): void {
-        
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment29">
+<xsl:text>        
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_46_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_46 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_46_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_46 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_46();
@@ -5313,7 +5313,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_47_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_47 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_47_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_47 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_47();
@@ -5411,14 +5411,14 @@
                 let BulletGDGameLayerList: BasicArrayList | null = jnn(this.globals).BulletGDGameLayerList; if (JThrowable.pending !== null) break;
                 if (jnn(BulletGDGameLayerList).size() == 0) { if (JThrowable.pending !== null) break;
                     return false;
+                } if (JThrowable.pending !== null) break;
+                let BulletGDGameLayer25: GDGameLayer | null = changetype&lt;GDGameLayer | null&gt;(jnn(BulletGDGameLayerList).get(0)); if (JThrowable.pending !== null) break;
+                let Bullet25: Bullet | null = changetype&lt;Bullet | null&gt;(jnn(BulletGDGameLayer25).gdObject); if (JThrowable.pending !== null) break;
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment30">
-<xsl:text>                } if (JThrowable.pending !== null) break;
-                let BulletGDGameLayer25: GDGameLayer | null = changetype&lt;GDGameLayer | null&gt;(jnn(BulletGDGameLayerList).get(0)); if (JThrowable.pending !== null) break;
-                let Bullet25: Bullet | null = changetype&lt;Bullet | null&gt;(jnn(BulletGDGameLayer25).gdObject); if (JThrowable.pending !== null) break;
-                let UFOGDGameLayerList: BasicArrayList | null = jnn(this.globals).UFOGDGameLayerList; if (JThrowable.pending !== null) break;
+<xsl:text>                let UFOGDGameLayerList: BasicArrayList | null = jnn(this.globals).UFOGDGameLayerList; if (JThrowable.pending !== null) break;
                 if (jnn(UFOGDGameLayerList).size() == 0) { if (JThrowable.pending !== null) break;
                     return false;
                 } if (JThrowable.pending !== null) break;
@@ -5474,7 +5474,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_48_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_48 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_48_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_48 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_48();
@@ -5559,7 +5559,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_49_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_49 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_49_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_49 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_49();
@@ -5602,11 +5602,7 @@
             } if (JThrowable.pending !== null) return false;
             if (jnp(JArrays.get(this.gameGlobals!.nodeArray, this.gameGlobals!.NODE_21198)).processMotion(motionGestureEvent, lastMotionGestureInput)) { if (JThrowable.pending !== null) return false;
                 this.processMotionSub(motionGestureEvent, lastMotionGestureInput); if (JThrowable.pending !== null) return false;
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment31">
-<xsl:text>                return true;
+                return true;
             } if (JThrowable.pending !== null) return false;
             return false;
         }
@@ -5615,7 +5611,11 @@
         processGD(gameLayerArray: StaticArray&lt;GDGameLayer | null&gt; | null): bool {
             if (JThrowable.pending !== null) return false;
             super.processGDStats(gameLayerArray); if (JThrowable.pending !== null) return false;
-            if (jnp(JArrays.get(this.gameGlobals!.nodeArray, this.gameGlobals!.NODE_21179)).processGD(gameLayerArray)) { if (JThrowable.pending !== null) return false;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment31">
+<xsl:text>            if (jnp(JArrays.get(this.gameGlobals!.nodeArray, this.gameGlobals!.NODE_21179)).processGD(gameLayerArray)) { if (JThrowable.pending !== null) return false;
                 this.processArraySub(gameLayerArray); if (JThrowable.pending !== null) return false;
                 return true;
             } if (JThrowable.pending !== null) return false;
@@ -5676,7 +5676,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_50_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_50 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_50_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_50 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_50();
@@ -5767,18 +5767,18 @@
         
 
         processMotion(motionGestureEvent: MotionGestureEvent | null, lastMotionGestureInput: MotionGestureInput | null): bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment32">
-<xsl:text>            if (JThrowable.pending !== null) return false;
+            if (JThrowable.pending !== null) return false;
             super.processMotionStats(motionGestureEvent); if (JThrowable.pending !== null) return false;
             return this.process();
         }
         
 
         processGD(gameLayerArray: StaticArray&lt;GDGameLayer | null&gt; | null): bool {
-            if (JThrowable.pending !== null) return false;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment32">
+<xsl:text>            if (JThrowable.pending !== null) return false;
             let result: bool = false;
             do {
                 let ShipGDGameLayerList: BasicArrayList | null = jnn(this.globals).ShipGDGameLayerList; if (JThrowable.pending !== null) break;
@@ -5844,7 +5844,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_51_1(jarg0: Object | null): GD0SpecialAnimationConditionGDNodes_Anon_init_51 {
+        jinit_GD0SpecialAnimationConditionGDNodes_Anon_init_51_1(jarg0: i32): GD0SpecialAnimationConditionGDNodes_Anon_init_51 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationConditionGDNodes_Anon_init_51();
@@ -5918,16 +5918,16 @@
                     JArrays.put(this.gameGlobals!.tempGameLayerArray, 41, gameLayer); if (JThrowable.pending !== null) return false;
                     result = true;
                 } if (JThrowable.pending !== null) return false;
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment33">
-<xsl:text>                if (initialSize &gt; gdGameLayerList!.size()) { if (JThrowable.pending !== null) return false;
+                if (initialSize &gt; gdGameLayerList!.size()) { if (JThrowable.pending !== null) return false;
                     index--;
                 } if (JThrowable.pending !== null) return false;
                 index++;
             } if (JThrowable.pending !== null) return false;
-            super.processStatsE(); if (JThrowable.pending !== null) return false;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment33">
+<xsl:text>            super.processStatsE(); if (JThrowable.pending !== null) return false;
             return result;
         }
         
@@ -6202,7 +6202,7 @@
     }
         
 
-        jinit_GD1SpecialAnimationConditionGDNodes_Anon_init_1_1(jarg0: Object | null): GD1SpecialAnimationConditionGDNodes_Anon_init_1 {
+        jinit_GD1SpecialAnimationConditionGDNodes_Anon_init_1_1(jarg0: i32): GD1SpecialAnimationConditionGDNodes_Anon_init_1 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD1SpecialAnimationConditionGDNodes_Anon_init_1();
@@ -6278,7 +6278,7 @@
     }
         
 
-        jinit_GD1SpecialAnimationConditionGDNodes_Anon_init_2_1(jarg0: Object | null): GD1SpecialAnimationConditionGDNodes_Anon_init_2 {
+        jinit_GD1SpecialAnimationConditionGDNodes_Anon_init_2_1(jarg0: i32): GD1SpecialAnimationConditionGDNodes_Anon_init_2 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD1SpecialAnimationConditionGDNodes_Anon_init_2();
@@ -6369,7 +6369,7 @@
     }
         
 
-        jinit_GD1SpecialAnimationConditionGDNodes_Anon_init_3_1(jarg0: Object | null): GD1SpecialAnimationConditionGDNodes_Anon_init_3 {
+        jinit_GD1SpecialAnimationConditionGDNodes_Anon_init_3_1(jarg0: i32): GD1SpecialAnimationConditionGDNodes_Anon_init_3 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD1SpecialAnimationConditionGDNodes_Anon_init_3();

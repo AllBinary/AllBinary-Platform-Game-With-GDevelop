@@ -8,6 +8,7 @@
 
     <!-- Standalone verification reactor. The game-specific build selects only requested adapters. -->
     <modules>
+        <module>../../working_thirdparty/physics/jbox2d/jbox2d-library</module>
         <module>../../working_thirdparty/physics/jolt-java</module>
         <module>../../working_thirdparty/physics/recast4j</module>
         <module>../../working_thirdparty/graphics/spine</module>

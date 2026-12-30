@@ -1,0 +1,76 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.game.gd</groupId>
+    <artifactId>GDGameNativeSWTApplicationGleam</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <properties>
+        <desktop.build>${project.basedir}/target</desktop.build>
+        <game>${project.basedir}/../../..</game>
+        <waves>${game}/Resources/sounds</waves>
+        <mydev>${project.basedir}/../../../..</mydev>
+        <erlang.home>C:/Erlang_OTP</erlang.home>
+        <gleam.home>C:/gleam</gleam.home>
+        <compiler>C:/Strawberry/c</compiler>
+        <launcher>${mydev}/work/allbinary_src/JavaAsXmlToLanguageLibraryM/planned_language_build/gleam</launcher>
+        <app>${project.build.directory}/application</app>
+        <integration>${mydev}/AllBinary-Platform-Integration/embedded/j2me/microemulator</integration>
+    </properties>
+    <build><directory>${desktop.build}</directory><plugins>
+        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version>
+            <executions><execution><id>desktop-resources</id><phase>process-resources</phase><goals><goal>copy-resources</goal></goals>
+                <configuration><outputDirectory>${app}/resources</outputDirectory><resources>
+<resource><directory>${game}/platformx/j2se/GDGameJ2SEWithSWTApplicationM/src/main/resources</directory><excludes><exclude>wav/**</exclude></excludes></resource>
+<resource><directory>${game}/platformx/j2se/GDGameJ2SEWithSWTFastBuildApplicationM/src/main/resources</directory><includes><include>*.png</include></includes></resource>
+                    <resource><directory>${integration}/custom/MicroemulatorSkinJavaLibraryM/src/main/resources</directory></resource>
+                    <resource><directory>${integration}/3.0.0/microemulator/microemu-avian-javase/src/main/resources</directory></resource>
+                    <resource><directory>${waves}</directory><targetPath>wav</targetPath><includes><include>*.wav</include></includes></resource>
+
+                </resources></configuration>
+            </execution><execution><id>desktop-swt-libraries</id><phase>process-resources</phase><goals><goal>copy-resources</goal></goals>
+                <configuration><outputDirectory>${app}/native</outputDirectory><resources><resource><directory>${mydev}/games/MiniSpaceWars/platform/j2se/MiniSpaceWarsSpriteJ2SEWithSWTApplicationM</directory>
+                <includes><include>swt-*.dll</include></includes></resource></resources></configuration>
+            </execution></executions>
+        </plugin>
+        <plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version><executions>
+            <execution><id>build-gleam-native-binding</id><phase>prepare-package</phase><goals><goal>exec</goal></goals>
+                <configuration><executable>${compiler}/bin/gcc</executable><arguments>
+                    <argument>-shared</argument><argument>-O2</argument><argument>-I${erlang.home}/usr/include</argument>
+                    <argument>-I${java.home}/include</argument><argument>-I${java.home}/include/win32</argument><argument>-I${compiler}/include</argument>
+                    <argument>-o</argument><argument>${app}/native/java_native_nif.dll</argument>
+                    <argument>${mydev}/workerlang/j2me/J2SEForErlangLibraryErlM/src/main/c/java_native_nif.c</argument>
+                    <argument>${compiler}/lib/libffi.a</argument><argument>-static-libgcc</argument>
+                </arguments></configuration>
+            </execution>
+            <execution><id>build-gleam-sound-binding</id><phase>prepare-package</phase><goals><goal>exec</goal></goals>
+                <configuration><executable>${compiler}/bin/gcc</executable><arguments>
+                    <argument>-shared</argument><argument>-O2</argument><argument>-I${erlang.home}/usr/include</argument>
+                    <argument>-o</argument><argument>${app}/native/java_sound_nif.dll</argument>
+                    <argument>${mydev}/workelixir/j2me/J2SEForElixirLibraryElixirM/src/main/c/java_sound_nif.c</argument>
+                    <argument>-lwinmm</argument><argument>-static-libgcc</argument>
+                </arguments></configuration>
+            </execution>
+            <execution><id>stage-gleam-desktop</id><phase>prepare-package</phase><goals><goal>exec</goal></goals>
+<configuration><environmentVariables><ALLBINARY_DESKTOP_TITLE>NativeBareMain</ALLBINARY_DESKTOP_TITLE><ALLBINARY_DESKTOP_GAME_ROOT>j_g_d_game_desktop_m_i_dlet.gleam</ALLBINARY_DESKTOP_GAME_ROOT></environmentVariables><executable>${erlang.home}/bin/escript</executable><arguments>
+                    <argument>${launcher}/stage_desktop.escript</argument><argument>${project.basedir}/desktop-sources.txt</argument>
+                    <argument>${mydev}</argument><argument>${app}/gleam</argument>
+                </arguments></configuration>
+            </execution>
+            <execution><id>compile-gleam-desktop</id><phase>package</phase><goals><goal>exec</goal></goals>
+                <configuration><executable>${erlang.home}/bin/escript</executable>
+                    <environmentVariables><PATH>${erlang.home}/bin;${env.PATH}</PATH></environmentVariables>
+                    <arguments><argument>${launcher}/stage_desktop.escript</argument><argument>compile</argument><argument>${gleam.home}/gleam.exe</argument><argument>${app}/gleam</argument><argument>${project.build.directory}/gleam-build.log</argument></arguments>
+                </configuration>
+            </execution>
+            <execution><id>run-swt-application</id><goals><goal>exec</goal></goals><configuration>
+                <workingDirectory>${app}</workingDirectory><executable>${erlang.home}/bin/erl</executable>
+                <environmentVariables><PATH>${compiler}/bin;${env.PATH}</PATH><SWT_LIBRARY_PATH>${app}/native</SWT_LIBRARY_PATH>
+                    <JAVA_NATIVE_NIF_PATH>${app}/native</JAVA_NATIVE_NIF_PATH><ALLBINARY_RESOURCE_ROOT>${app}/resources</ALLBINARY_RESOURCE_ROOT></environmentVariables>
+                <arguments><argument>+S</argument><argument>4</argument><argument>-noshell</argument><argument>-pa</argument>
+                    <argument>${app}/gleam/build/dev/erlang/minispacewars/ebin</argument><argument>-eval</argument>
+                    <argument>gleam_main:main(), erlang:error(swt_host_returned_before_shutdown).</argument></arguments>
+            </configuration></execution>
+        </executions></plugin>
+    </plugins></build>
+<profiles><profile><id>silent-test</id><properties><waves>${silent.wavs}</waves></properties></profile></profiles>
+</project>

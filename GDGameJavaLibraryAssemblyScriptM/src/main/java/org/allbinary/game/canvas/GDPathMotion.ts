@@ -38,7 +38,7 @@
         GDPathMotion.jv_GRID = value;
     }
     static jclinit_GRID(): void {
-        GDPathMotion.jv_GRID = /* Otherwise - expression - LambdaExpr */ JavaCodeNotConvertedToAssemblyScript;
+        GDPathMotion.jv_GRID = new GDPathMotion_Anon_GRID_1().jinit_GDPathMotion_Anon_GRID_1_0();
     }
     @lazy static jv_factory: NavigationFactory | null = null;
     static get factory(): NavigationFactory | null {
@@ -50,7 +50,7 @@
         GDPathMotion.jv_factory = value;
     }
     static jclinit_factory(): void {
-        GDPathMotion.jv_factory = /* Otherwise - expression - LambdaExpr */ JavaCodeNotConvertedToAssemblyScript;
+        GDPathMotion.jv_factory = new GDPathMotion_Anon_factory_1().jinit_GDPathMotion_Anon_factory_1_0();
     }
     @lazy static jv_EMPTY: GDPathMotion | null = null;
     static get EMPTY(): GDPathMotion | null {
@@ -139,7 +139,7 @@
         let startX: i32 = x + layer!.gdObject!.width / 2; if (JThrowable.pending !== null) return;
         let startY: i32 = y + layer!.gdObject!.height / 2; if (JThrowable.pending !== null) return;
         for (let index: i32 = route!.next; (index < route!.points!.size()) && JThrowable.pending === null; index++) {
-            let node: StaticArray<i32> | null = route!.points!.get(index); if (JThrowable.pending !== null) return;
+            let node: StaticArray<i32> | null = changetype<StaticArray<i32> | null>(route!.points!.get(index)); if (JThrowable.pending !== null) return;
             let nextX: i32 = x + JArrays.get(node, 0) - layer!.gdObject!.X() + layer!.gdObject!.width / 2; if (JThrowable.pending !== null) return;
             let nextY: i32 = y + JArrays.get(node, 1) - layer!.gdObject!.Y() + layer!.gdObject!.height / 2; if (JThrowable.pending !== null) return;
             graphics!.drawLine(startX, startY, nextX, nextY); if (JThrowable.pending !== null) return;
@@ -498,7 +498,7 @@
         bake(cells: string | null, columns: i32, rows: i32): Navigation | null;
 }
 
-@global export class Obstacle extends JObject {
+export class Obstacle extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Obstacle";
@@ -522,7 +522,7 @@
         }
 }
 
-@global export class Node extends JObject implements JComparable {
+export class Node extends JObject implements JComparable {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Node";
@@ -594,6 +594,44 @@
             this.targetX = x;
             this.targetY = y;
             return this;
+        }
+}
+
+@global export class GDPathMotion_Anon_GRID_1 extends JObject implements Navigation {
+
+    jclassName(): string {
+        return "org.allbinary.game.canvas.GDPathMotion_Anon_GRID_1";
+    }
+        
+
+        jinit_GDPathMotion_Anon_GRID_1_0(): GDPathMotion_Anon_GRID_1 {
+            if (JThrowable.pending !== null) return this;
+            super.jinit_JObject_0();
+            return this;
+        }
+        
+
+        findPath(x: f32, y: f32, tx: f32, ty: f32): StaticArray<f32> | null {
+            return changetype<StaticArray<f32> | null>(new StaticArray<f32>(0));
+        }
+}
+
+@global export class GDPathMotion_Anon_factory_1 extends JObject implements NavigationFactory {
+
+    jclassName(): string {
+        return "org.allbinary.game.canvas.GDPathMotion_Anon_factory_1";
+    }
+        
+
+        jinit_GDPathMotion_Anon_factory_1_0(): GDPathMotion_Anon_factory_1 {
+            if (JThrowable.pending !== null) return this;
+            super.jinit_JObject_0();
+            return this;
+        }
+        
+
+        bake(cells: string | null, columns: i32, rows: i32): Navigation | null {
+            return GDPathMotion.GRID;
         }
 }
 

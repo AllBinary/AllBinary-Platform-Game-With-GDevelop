@@ -582,7 +582,7 @@
     }
 }
 
-@global export class BuildingSteeringVisitor extends SteeringVisitor {
+export class BuildingSteeringVisitor extends SteeringVisitor {
 
     jclassName(): string {
         return "org.allbinary.game.layer.waypoint.BuildingSteeringVisitor";

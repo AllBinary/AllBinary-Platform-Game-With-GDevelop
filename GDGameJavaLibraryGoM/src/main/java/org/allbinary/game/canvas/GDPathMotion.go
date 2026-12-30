@@ -45,8 +45,8 @@ type GDPathMotion struct {
     NavigationObstacles string
 }
 
-var GDPathMotion_GRID *Navigation = /* Otherwise - expression - LambdaExpr */
-var GDPathMotion_Factory *NavigationFactory = /* Otherwise - expression - LambdaExpr */
+var GDPathMotion_GRID *Navigation = NewGDPathMotion_Anonymous1()
+var GDPathMotion_Factory *NavigationFactory = NewGDPathMotion_Anonymous2()
 var GDPathMotion_EMPTY *GDPathMotion = NewGDPathMotion()
 
 func (this *GDPathMotion) initFields() {
@@ -423,6 +423,32 @@ func (this *GDPathMotion) Step(layer *GDGameLayer, milliseconds int64, cellWidth
             this.Routes.Remove(layer)
         }
 }
+
+// Java anonymous class body: new Navigation() { ... }
+type GDPathMotion_Anonymous1 struct {
+}
+
+func NewGDPathMotion_Anonymous1() *GDPathMotion_Anonymous1 {
+    this := &GDPathMotion_Anonymous1{}
+    return this
+}
+
+    func (this *GDPathMotion_Anonymous1) FindPath(x float32, y float32, tx float32, ty float32) []float32 {
+            return make([]float32, 0)
+    }
+
+// Java anonymous class body: new NavigationFactory() { ... }
+type GDPathMotion_Anonymous2 struct {
+}
+
+func NewGDPathMotion_Anonymous2() *GDPathMotion_Anonymous2 {
+    this := &GDPathMotion_Anonymous2{}
+    return this
+}
+
+    func (this *GDPathMotion_Anonymous2) Bake(cells string, columns int, rows int) *Navigation {
+            return GDPathMotion_GRID
+    }
 
 // Optional mesh providers work in grid units and return XYZ triples with both endpoints. 
 type Navigation interface {

@@ -118,7 +118,7 @@ public final class SpineBinaryTest extends TestCase {
         out.writeFloat(0.2f);
         SpineBinaryTest.bytes(out, 0, 0, 0);
         final GDSpineAnimation player = GDSpineAnimation.readBinary(bytes.toByteArray(), "");
-        player.setAnimation("move", false);
+        player.setAnimationLooping("move", false);
         player.advanceMillis(500);
         final Bone bone = player.getSkeleton().getRootBone();
         final PointAttachment marker = (PointAttachment) player.getSkeleton().findSlot("marker").getAttachment();
@@ -177,7 +177,7 @@ public final class SpineBinaryTest extends TestCase {
         SpineBinaryTest.bytes(out, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         SpineBinaryTest.bytes(out, 1, 2); // Slider source animation indices.
         final GDSpineAnimation player = GDSpineAnimation.readBinary(bytes.toByteArray(), "");
-        player.setAnimation("master", false);
+        player.setAnimationLooping("master", false);
         player.advanceMillis(500);
         assertEquals(2.5f, player.getSkeleton().getRootBone().getWorldX(), 0.0001f);
         assertEquals(1, player.getEvents().size());
@@ -231,7 +231,7 @@ public final class SpineBinaryTest extends TestCase {
         final GDSpineAnimation actual;
         try (final InputStream data = Files.newInputStream(root.resolve(name + ".skel"));
                 final InputStream atlas = Files.newInputStream(atlasPath)) {
-            actual = GDSpineAnimation.readBinary(data, atlas);
+            actual = GDSpineAnimation.readBinaryStreams(data, atlas);
         }
         if ("dragon".equals(base)) {
             SpineBinaryTest.dragon(actual);
@@ -240,7 +240,7 @@ public final class SpineBinaryTest extends TestCase {
         final GDSpineAnimation expected;
         try (final InputStream data = Files.newInputStream(root.resolve(name + ".json"));
                 final InputStream atlas = Files.newInputStream(atlasPath)) {
-            expected = GDSpineAnimation.readJson(data, atlas);
+            expected = GDSpineAnimation.readJsonStreams(data, atlas);
         }
         if ("goblins".equals(base)) {
             assertTrue(expected.setSkin("goblin"));
@@ -260,7 +260,7 @@ public final class SpineBinaryTest extends TestCase {
         final SkeletonData data = animation.getSkeleton().getData();
         for (int i = 0; i < data.getAnimations().size(); i++) {
             final Animation clip = (Animation) data.getAnimations().get(i);
-            animation.setAnimation(clip.getName(), false);
+            animation.setAnimationLooping(clip.getName(), false);
             for (int step = 0; step < 16; step++) {
                 animation.update(clip.getDuration() / 16f);
                 changed |= !Arrays.equals(start, animation.getDraw(0).getVertices());
@@ -291,8 +291,8 @@ public final class SpineBinaryTest extends TestCase {
         this.pose("setup", expected, actual);
         for (int i = 0; i < reference.getAnimations().size(); i++) {
             final Animation clip = (Animation) reference.getAnimations().get(i);
-            assertTrue(expected.setAnimation(clip.getName(), false));
-            assertTrue(actual.setAnimation(clip.getName(), false));
+            assertTrue(expected.setAnimationLooping(clip.getName(), false));
+            assertTrue(actual.setAnimationLooping(clip.getName(), false));
             assertEquals(clip.getName(), expected.getDuration(), actual.getDuration(), 0.0002f);
             for (int step = 0; step < 6; step++) {
                 if (step != 0) {

@@ -97,7 +97,7 @@
     
 
     TimeDelta(): f64 {
-        return this.globalsGameTickTimeDelayHelper!.timeDelta * .001;
+        return f64(this.globalsGameTickTimeDelayHelper!.timeDelta) * .001;
     }
     
 

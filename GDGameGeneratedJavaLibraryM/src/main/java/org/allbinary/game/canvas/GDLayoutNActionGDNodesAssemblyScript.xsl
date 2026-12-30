@@ -8020,7 +8020,7 @@
             let gameLayer: GDGameLayer | null = null;
             for (let index: i32 = 0; index &lt; size; index++) {
                 { const jt = changetype&lt;GDGameLayer | null&gt;(this.globals!.ScoreNUMGDGameLayerList!.get(index)); if (JThrowable.pending !== null) return false; gameLayer = jt; }; if (JThrowable.pending !== null) return false;
-                gameLayer!.setText_1_String(this.gdUtil!.LargeNumberToString_1_long(this.gdUtil!.floor_1_int(this.gdUtil!.GlobalVariable_1_long(this.gameGlobals!.scoreLong) / 1000))); if (JThrowable.pending !== null) return false;
+                gameLayer!.setText_1_String(this.gdUtil!.LargeNumberToString_1_long(this.gdUtil!.floor_1_int(i32(this.gdUtil!.GlobalVariable_1_long(this.gameGlobals!.scoreLong) / 1000)))); if (JThrowable.pending !== null) return false;
             } if (JThrowable.pending !== null) return false;
             return true;
         }
@@ -8042,7 +8042,7 @@
             } if (JThrowable.pending !== null) return false;
             let ScoreNUMGDGameLayer: GDGameLayer | null = changetype&lt;GDGameLayer | null&gt;(ScoreNUMGDGameLayerList!.get(0)); if (JThrowable.pending !== null) return false;
             let ScoreNUM: ScoreNUM | null = changetype&lt;ScoreNUM | null&gt;(ScoreNUMGDGameLayer!.gdObject);
-            ScoreNUMGDGameLayer!.setText_1_String(this.gdUtil!.LargeNumberToString_1_long(this.gdUtil!.floor_1_int(this.gdUtil!.GlobalVariable_1_long(this.gameGlobals!.scoreLong) / 1000))); if (JThrowable.pending !== null) return false;
+            ScoreNUMGDGameLayer!.setText_1_String(this.gdUtil!.LargeNumberToString_1_long(this.gdUtil!.floor_1_int(i32(this.gdUtil!.GlobalVariable_1_long(this.gameGlobals!.scoreLong) / 1000)))); if (JThrowable.pending !== null) return false;
             return true;
         }
         
@@ -8268,7 +8268,7 @@
             let gameLayer: GDGameLayer | null = null;
             for (let index: i32 = 0; index &lt; size; index++) {
                 { const jt = changetype&lt;GDGameLayer | null&gt;(this.globals!.CountGDGameLayerList!.get(index)); if (JThrowable.pending !== null) return false; gameLayer = jt; }; if (JThrowable.pending !== null) return false;
-                gameLayer!.setText_1_String(this.gdUtil!.VariableString_1_int(this.globals!.enemyCount)); if (JThrowable.pending !== null) return false;
+                gameLayer!.setText_1_int(this.gdUtil!.VariableString_1_int(this.globals!.enemyCount)); if (JThrowable.pending !== null) return false;
             } if (JThrowable.pending !== null) return false;
             return true;
         }
@@ -8290,7 +8290,7 @@
             } if (JThrowable.pending !== null) return false;
             let CountGDGameLayer: GDGameLayer | null = changetype&lt;GDGameLayer | null&gt;(CountGDGameLayerList!.get(0)); if (JThrowable.pending !== null) return false;
             let Count: Count | null = changetype&lt;Count | null&gt;(CountGDGameLayer!.gdObject);
-            CountGDGameLayer!.setText_1_String(this.gdUtil!.VariableString_1_int(this.globals!.enemyCount)); if (JThrowable.pending !== null) return false;
+            CountGDGameLayer!.setText_1_int(this.gdUtil!.VariableString_1_int(this.globals!.enemyCount)); if (JThrowable.pending !== null) return false;
             return true;
         }
         
@@ -8389,7 +8389,7 @@
             let gameLayer: GDGameLayer | null = null;
             for (let index: i32 = 0; index &lt; size; index++) {
                 { const jt = changetype&lt;GDGameLayer | null&gt;(this.globals!.BombTextNUMGDGameLayerList!.get(index)); if (JThrowable.pending !== null) return false; gameLayer = jt; }; if (JThrowable.pending !== null) return false;
-                gameLayer!.setText_1_String(this.gdUtil!.VariableString_1_int(this.globals!.bombCount)); if (JThrowable.pending !== null) return false;
+                gameLayer!.setText_1_int(this.gdUtil!.VariableString_1_int(this.globals!.bombCount)); if (JThrowable.pending !== null) return false;
             } if (JThrowable.pending !== null) return false;
             return true;
         }
@@ -8411,7 +8411,7 @@
             } if (JThrowable.pending !== null) return false;
             let BombTextNUMGDGameLayer: GDGameLayer | null = changetype&lt;GDGameLayer | null&gt;(BombTextNUMGDGameLayerList!.get(0)); if (JThrowable.pending !== null) return false;
             let BombTextNUM: BombTextNUM | null = changetype&lt;BombTextNUM | null&gt;(BombTextNUMGDGameLayer!.gdObject);
-            BombTextNUMGDGameLayer!.setText_1_String(this.gdUtil!.VariableString_1_int(this.globals!.bombCount)); if (JThrowable.pending !== null) return false;
+            BombTextNUMGDGameLayer!.setText_1_int(this.gdUtil!.VariableString_1_int(this.globals!.bombCount)); if (JThrowable.pending !== null) return false;
             return true;
         }
         

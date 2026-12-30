@@ -30,7 +30,7 @@ public final class GDSpineAnimationTest extends TestCase {
         timelines.add(move);
         data.getAnimations().add(new Animation("Walk", timelines, 1f));
         data.getAnimations().add(new Animation("Idle", new BasicArrayListD(), 1f));
-        return new Skeleton(data, new AttachmentFactory());
+        return Skeleton.fromData(data, new AttachmentFactory());
     }
 
     public void testNamesTimingAndBoneMotion() {
@@ -55,9 +55,9 @@ public final class GDSpineAnimationTest extends TestCase {
 
     public void testOneShotAndIndependentCopy() {
         final Skeleton original = GDSpineAnimationTest.fixture();
-        final Skeleton copy = new Skeleton(original, new AttachmentFactory());
+        final Skeleton copy = Skeleton.copyOf(original, new AttachmentFactory());
         final GDSpineAnimation adapter = new GDSpineAnimation(copy);
-        assertTrue(adapter.setAnimation("Walk", false));
+        assertTrue(adapter.setAnimationLooping("Walk", false));
         adapter.update(1.5f);
         assertFalse(adapter.isPlaying());
         assertEquals(17f, copy.findBone("hand").getWorldX(), 0.001f);

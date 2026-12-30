@@ -144,7 +144,7 @@
     }
 }
 
-@global export class Renderer extends JObject {
+export class Renderer extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.layer.Renderer";

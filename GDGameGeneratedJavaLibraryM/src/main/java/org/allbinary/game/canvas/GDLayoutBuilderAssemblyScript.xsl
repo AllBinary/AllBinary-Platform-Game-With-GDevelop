@@ -296,7 +296,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationBuilder_Anon_init_1_1(jarg0: Object | null): GD0SpecialAnimationBuilder_Anon_init_1 {
+        jinit_GD0SpecialAnimationBuilder_Anon_init_1_1(jarg0: i32): GD0SpecialAnimationBuilder_Anon_init_1 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationBuilder_Anon_init_1();
@@ -326,7 +326,7 @@
     }
         
 
-        jinit_GD0SpecialAnimationBuilder_Anon_init_2_1(jarg0: Object | null): GD0SpecialAnimationBuilder_Anon_init_2 {
+        jinit_GD0SpecialAnimationBuilder_Anon_init_2_1(jarg0: i32): GD0SpecialAnimationBuilder_Anon_init_2 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0SpecialAnimationBuilder_Anon_init_2();
@@ -352,7 +352,7 @@
         }
 }
 
-@global export class MouseBaseMotionGestureEventListener extends GDMotionGestureEventListener {
+export class MouseBaseMotionGestureEventListener extends GDMotionGestureEventListener {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.MouseBaseMotionGestureEventListener";
@@ -666,7 +666,7 @@
     }
         
 
-        jinit_GD1SpecialAnimationBuilder_Anon_init_1_1(jarg0: Object | null): GD1SpecialAnimationBuilder_Anon_init_1 {
+        jinit_GD1SpecialAnimationBuilder_Anon_init_1_1(jarg0: i32): GD1SpecialAnimationBuilder_Anon_init_1 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD1SpecialAnimationBuilder_Anon_init_1();
@@ -696,7 +696,7 @@
     }
         
 
-        jinit_GD1SpecialAnimationBuilder_Anon_init_2_1(jarg0: Object | null): GD1SpecialAnimationBuilder_Anon_init_2 {
+        jinit_GD1SpecialAnimationBuilder_Anon_init_2_1(jarg0: i32): GD1SpecialAnimationBuilder_Anon_init_2 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD1SpecialAnimationBuilder_Anon_init_2();
@@ -718,7 +718,7 @@
         }
 }
 
-@global export class MouseBaseMotionGestureEventListener extends GDMotionGestureEventListener {
+export class MouseBaseMotionGestureEventListener extends GDMotionGestureEventListener {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.MouseBaseMotionGestureEventListener";
@@ -726,13 +726,13 @@
     jouter_MouseBaseMotionGestureEventListener: GD1SpecialAnimationBuilder | null = null;
     jwithOuter_MouseBaseMotionGestureEventListener(outer: GD1SpecialAnimationBuilder | null): MouseBaseMotionGestureEventListener {
         this.jouter_MouseBaseMotionGestureEventListener = outer;
+        return this;
+    }
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment5">
-<xsl:text>        return this;
-    }
-    gameGlobalsFactory: GameGlobalsFactory | null = null;
+<xsl:text>    gameGlobalsFactory: GameGlobalsFactory | null = null;
     globals: GD1SpecialAnimationGlobals | null = null;
 
     jfields_MouseBaseMotionGestureEventListener(): void {

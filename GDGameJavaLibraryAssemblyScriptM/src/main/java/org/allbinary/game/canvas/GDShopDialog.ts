@@ -410,7 +410,7 @@
     glyph(g: Graphics | null, key: string | null, x: i32, y: i32, size: i32): void {
         if (JThrowable.pending !== null) return;
         if (this.icons!.containsKey(key)) { if (JThrowable.pending !== null) return;
-            jnp(JArrays.get(this.icons!.get(key), 0)).draw_6(g, x, y, 0, size, size); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(changetype<StaticArray<GDWorldImage | null>>(this.icons!.get(key)), 0)).draw_6(g, x, y, 0, size, size); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
@@ -442,7 +442,7 @@
         let font: Font | null = g!.getFont(); if (JThrowable.pending !== null) return;
         let color: i32 = g!.getColor(); if (JThrowable.pending !== null) return;
         { do {
-            g!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 26)); if (JThrowable.pending !== null) break;
+            g!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_BOLD, 26)); if (JThrowable.pending !== null) break;
             let w: i32 = jnp<Font | null>(g!.getFont()).stringWidth(message) + 22; if (JThrowable.pending !== null) break;
             GDSettingsDialog.box(g, x - w / 2, y - 20, w, 40, 0x18354e); if (JThrowable.pending !== null) break;
             GDSettingsDialog.center(g, message, x, y); if (JThrowable.pending !== null) break;
@@ -461,7 +461,7 @@
         let width: i32 = JArrays.get(this.bounds, 0); if (JThrowable.pending !== null) return;
         let height: i32 = JArrays.get(this.bounds, 1); if (JThrowable.pending !== null) return;
         { do {
-            g!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 22)); if (JThrowable.pending !== null) break;
+            g!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_BOLD, 22)); if (JThrowable.pending !== null) break;
             if (this.counter) {
                 GDSettingsDialog.box(g, x + 5, y + 5, width - 10, height - 10, 0x162944); if (JThrowable.pending !== null) break;
                 this.glyph(g, this.title, x + 13, y + 7, 32); if (JThrowable.pending !== null) break;
@@ -469,9 +469,9 @@
                 { if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; }
             } if (JThrowable.pending !== null) break;
             GDSettingsDialog.box(g, x + 15, y + 15, width - 30, height - 30, 0x18263a); if (JThrowable.pending !== null) break;
-            g!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 30)); if (JThrowable.pending !== null) break;
+            g!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_BOLD, 30)); if (JThrowable.pending !== null) break;
             GDSettingsDialog.text(g, this.title, x + JArrays.get(this.bounds, 5), y + 64, 0xffffff); if (JThrowable.pending !== null) break;
-            g!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 22)); if (JThrowable.pending !== null) break;
+            g!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_BOLD, 22)); if (JThrowable.pending !== null) break;
             GDSettingsDialog.text(g, jstr(jstr(jstr("Coins ") + jstr(this.money_1("Coins"))) + jstr("     Gems ")) + jstr(this.money_1("Gems")), x + width / 2, y + 64, 0xfadb77); if (JThrowable.pending !== null) break;
             GDSettingsDialog.box(g, x + JArrays.get(this.bounds, 13), y + JArrays.get(this.bounds, 14), JArrays.get(this.bounds, 15), JArrays.get(this.bounds, 16), 0x9b4564); if (JThrowable.pending !== null) break;
             GDSettingsDialog.center(g, "X", x + JArrays.get(this.bounds, 13) + JArrays.get(this.bounds, 15) / 2, y + JArrays.get(this.bounds, 14) + JArrays.get(this.bounds, 16) / 2); if (JThrowable.pending !== null) break;
@@ -479,7 +479,7 @@
                 for (let i: i32 = 0; (i < this.groups!.size()) && JThrowable.pending === null; i++) {
                     let tab: i32 = x + JArrays.get(this.bounds, 9) + i * (JArrays.get(this.bounds, 11) + JArrays.get(this.bounds, 4)); if (JThrowable.pending !== null) break;
                     GDSettingsDialog.box(g, tab, y + JArrays.get(this.bounds, 10), JArrays.get(this.bounds, 11), JArrays.get(this.bounds, 12), (this.page == i ? 0x3574aa : 0x324763)); if (JThrowable.pending !== null) break;
-                    GDSettingsDialog.center(g, this.groups!.get(i), tab + JArrays.get(this.bounds, 11) / 2, y + JArrays.get(this.bounds, 10) + JArrays.get(this.bounds, 12) / 2); if (JThrowable.pending !== null) break;
+                    GDSettingsDialog.center(g, changetype<string | null>(this.groups!.get(i)), tab + JArrays.get(this.bounds, 11) / 2, y + JArrays.get(this.bounds, 10) + JArrays.get(this.bounds, 12) / 2); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             let available: i32 = 0;
@@ -516,7 +516,7 @@
     }
 }
 
-@global export class Item extends JObject {
+export class Item extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Item";

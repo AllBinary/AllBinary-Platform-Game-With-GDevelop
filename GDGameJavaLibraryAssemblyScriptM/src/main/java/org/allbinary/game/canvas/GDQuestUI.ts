@@ -122,7 +122,7 @@
         }
 }
 
-@global export class Item extends JObject {
+export class Item extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Item";
@@ -390,7 +390,7 @@
             let oldFont: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
             let oldColor: i32 = graphics!.getColor(); if (JThrowable.pending !== null) return;
             { do {
-                graphics!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 16)); if (JThrowable.pending !== null) break;
+                graphics!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_BOLD, 16)); if (JThrowable.pending !== null) break;
                 if (JString.equals1(this.type, "ObjectiveMarker")) { if (JThrowable.pending !== null) break;
                     if (this.pointing) {
                         GDSettingsDialog.center(graphics, "V", this.markerX, this.markerY); if (JThrowable.pending !== null) break;

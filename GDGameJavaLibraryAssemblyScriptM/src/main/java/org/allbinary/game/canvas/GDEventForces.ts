@@ -211,7 +211,7 @@
     }
 }
 
-@global export class Motion extends JObject {
+export class Motion extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Motion";

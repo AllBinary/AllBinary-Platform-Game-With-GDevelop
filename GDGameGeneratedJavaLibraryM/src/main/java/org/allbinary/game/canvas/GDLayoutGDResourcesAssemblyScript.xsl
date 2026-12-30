@@ -411,7 +411,7 @@
         { const jt = this.smallBasicColorCacheFactory!.getAndOrCreate(colorAsInt); if (JThrowable.pending !== null) return this; basicColor = jt; }; if (JThrowable.pending !== null) return this;
         let ScoreTEXTCustomTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.ScoreTEXTAnimationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return this;
         ScoreTEXTCustomTextAnimationFactory!.basicColor = basicColor;
-        this.ScoreTEXTLayerInfo!.setWidth((&lt;i32&gt;((ScoreTEXTCustomTextAnimationFactory!.getWidth() / scale)))); if (JThrowable.pending !== null) return this;
+        this.ScoreTEXTLayerInfo!.setWidth((&lt;i32&gt;((f32(ScoreTEXTCustomTextAnimationFactory!.getWidth()) / scale)))); if (JThrowable.pending !== null) return this;
         this.ScoreTEXTLayerInfo!.setHeight((&lt;i32&gt;((ScoreTEXTCustomTextAnimationFactory!.getHeight())))); if (JThrowable.pending !== null) return this;
         { const jt = new GD0SpecialAnimationGDResources_Anon_init_1().jinit_GD0SpecialAnimationGDResources_Anon_init_1_12(NullAnimationFactory.getFactoryInstance(), this.globals!.ScoreTEXTGDGameLayerList, this.globals!.ScoreTEXTGDGameLayerDestroyedList, StaticArray.fromArray&lt;Group | null&gt;([this.globals!.ScoreTEXTGroupInterface]), ScoreTEXTBehaviorList, this.ScoreTEXTAnimationInterfaceFactoryInterfaceArray, this.ScoreTEXTProceduralAnimationInterfaceFactoryInterfaceArray, this.ScoreTEXTLayerInfo, this.ScoreTEXTRectangleArrayOfArrays, GDAnimationBehaviorBaseFactory.getInstance(), ScoreTEXTCustomTextAnimationFactory, scale); if (JThrowable.pending !== null) return this; this.ScoreTEXTGDGameLayerFactory = jt; }; if (JThrowable.pending !== null) return this;
         let animationInterfaceFactoryInterfaceComposite11: AnimationInterfaceFactoryInterfaceComposite | null = changetype&lt;AnimationInterfaceFactoryInterfaceComposite | null&gt;(this.animationInterfaceFactoryInterfaceFactory!.getBasicAnimationInterfaceFactoryInstance(this.specialAnimationResources!.SCORENUM_ANIMATION_NAME)); if (JThrowable.pending !== null) return this;
@@ -425,7 +425,7 @@
         { const jt = this.smallBasicColorCacheFactory!.getAndOrCreate(colorAsInt); if (JThrowable.pending !== null) return this; basicColor = jt; }; if (JThrowable.pending !== null) return this;
         let ScoreNUMCustomTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.ScoreNUMAnimationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return this;
         ScoreNUMCustomTextAnimationFactory!.basicColor = basicColor;
-        this.ScoreNUMLayerInfo!.setWidth((&lt;i32&gt;((ScoreNUMCustomTextAnimationFactory!.getWidth() / scale)))); if (JThrowable.pending !== null) return this;
+        this.ScoreNUMLayerInfo!.setWidth((&lt;i32&gt;((f32(ScoreNUMCustomTextAnimationFactory!.getWidth()) / scale)))); if (JThrowable.pending !== null) return this;
         this.ScoreNUMLayerInfo!.setHeight((&lt;i32&gt;((ScoreNUMCustomTextAnimationFactory!.getHeight())))); if (JThrowable.pending !== null) return this;
         { const jt = new GD0SpecialAnimationGDResources_Anon_init_2().jinit_GD0SpecialAnimationGDResources_Anon_init_2_12(NullAnimationFactory.getFactoryInstance(), this.globals!.ScoreNUMGDGameLayerList, this.globals!.ScoreNUMGDGameLayerDestroyedList, StaticArray.fromArray&lt;Group | null&gt;([this.globals!.ScoreNUMGroupInterface]), ScoreNUMBehaviorList, this.ScoreNUMAnimationInterfaceFactoryInterfaceArray, this.ScoreNUMProceduralAnimationInterfaceFactoryInterfaceArray, this.ScoreNUMLayerInfo, this.ScoreNUMRectangleArrayOfArrays, GDAnimationBehaviorBaseFactory.getInstance(), ScoreNUMCustomTextAnimationFactory, scale); if (JThrowable.pending !== null) return this; this.ScoreNUMGDGameLayerFactory = jt; }; if (JThrowable.pending !== null) return this;
         let animationInterfaceFactoryInterfaceComposite12: AnimationInterfaceFactoryInterfaceComposite | null = changetype&lt;AnimationInterfaceFactoryInterfaceComposite | null&gt;(this.animationInterfaceFactoryInterfaceFactory!.getBasicAnimationInterfaceFactoryInstance(this.specialAnimationResources!.UFO_ANIMATION_NAME)); if (JThrowable.pending !== null) return this;
@@ -459,7 +459,7 @@
         { const jt = this.smallBasicColorCacheFactory!.getAndOrCreate(colorAsInt); if (JThrowable.pending !== null) return this; basicColor = jt; }; if (JThrowable.pending !== null) return this;
         let CountCustomTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.CountAnimationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return this;
         CountCustomTextAnimationFactory!.basicColor = basicColor;
-        this.CountLayerInfo!.setWidth((&lt;i32&gt;((CountCustomTextAnimationFactory!.getWidth() / scale)))); if (JThrowable.pending !== null) return this;
+        this.CountLayerInfo!.setWidth((&lt;i32&gt;((f32(CountCustomTextAnimationFactory!.getWidth()) / scale)))); if (JThrowable.pending !== null) return this;
         this.CountLayerInfo!.setHeight((&lt;i32&gt;((CountCustomTextAnimationFactory!.getHeight())))); if (JThrowable.pending !== null) return this;
         { const jt = new GD0SpecialAnimationGDResources_Anon_init_3().jinit_GD0SpecialAnimationGDResources_Anon_init_3_12(NullAnimationFactory.getFactoryInstance(), this.globals!.CountGDGameLayerList, this.globals!.CountGDGameLayerDestroyedList, StaticArray.fromArray&lt;Group | null&gt;([this.globals!.CountGroupInterface]), CountBehaviorList, this.CountAnimationInterfaceFactoryInterfaceArray, this.CountProceduralAnimationInterfaceFactoryInterfaceArray, this.CountLayerInfo, this.CountRectangleArrayOfArrays, GDAnimationBehaviorBaseFactory.getInstance(), CountCustomTextAnimationFactory, scale); if (JThrowable.pending !== null) return this; this.CountGDGameLayerFactory = jt; }; if (JThrowable.pending !== null) return this;
         let animationInterfaceFactoryInterfaceComposite15: AnimationInterfaceFactoryInterfaceComposite | null = changetype&lt;AnimationInterfaceFactoryInterfaceComposite | null&gt;(this.animationInterfaceFactoryInterfaceFactory!.getBasicAnimationInterfaceFactoryInstance(this.specialAnimationResources!.BOMBTEXTNUM_ANIMATION_NAME)); if (JThrowable.pending !== null) return this;
@@ -473,7 +473,7 @@
         { const jt = this.smallBasicColorCacheFactory!.getAndOrCreate(colorAsInt); if (JThrowable.pending !== null) return this; basicColor = jt; }; if (JThrowable.pending !== null) return this;
         let BombTextNUMCustomTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.BombTextNUMAnimationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return this;
         BombTextNUMCustomTextAnimationFactory!.basicColor = basicColor;
-        this.BombTextNUMLayerInfo!.setWidth((&lt;i32&gt;((BombTextNUMCustomTextAnimationFactory!.getWidth() / scale)))); if (JThrowable.pending !== null) return this;
+        this.BombTextNUMLayerInfo!.setWidth((&lt;i32&gt;((f32(BombTextNUMCustomTextAnimationFactory!.getWidth()) / scale)))); if (JThrowable.pending !== null) return this;
         this.BombTextNUMLayerInfo!.setHeight((&lt;i32&gt;((BombTextNUMCustomTextAnimationFactory!.getHeight())))); if (JThrowable.pending !== null) return this;
         { const jt = new GD0SpecialAnimationGDResources_Anon_init_4().jinit_GD0SpecialAnimationGDResources_Anon_init_4_12(NullAnimationFactory.getFactoryInstance(), this.globals!.BombTextNUMGDGameLayerList, this.globals!.BombTextNUMGDGameLayerDestroyedList, StaticArray.fromArray&lt;Group | null&gt;([this.globals!.BombTextNUMGroupInterface]), BombTextNUMBehaviorList, this.BombTextNUMAnimationInterfaceFactoryInterfaceArray, this.BombTextNUMProceduralAnimationInterfaceFactoryInterfaceArray, this.BombTextNUMLayerInfo, this.BombTextNUMRectangleArrayOfArrays, GDAnimationBehaviorBaseFactory.getInstance(), BombTextNUMCustomTextAnimationFactory, scale); if (JThrowable.pending !== null) return this; this.BombTextNUMGDGameLayerFactory = jt; }; if (JThrowable.pending !== null) return this;
         let animationInterfaceFactoryInterfaceComposite16: AnimationInterfaceFactoryInterfaceComposite | null = changetype&lt;AnimationInterfaceFactoryInterfaceComposite | null&gt;(this.animationInterfaceFactoryInterfaceFactory!.getBasicAnimationInterfaceFactoryInstance(this.specialAnimationResources!.BASE_ANIMATION_NAME)); if (JThrowable.pending !== null) return this;
@@ -526,7 +526,7 @@
         init(gdObject: GDObject | null, scaleX: f32, scaleY: f32): Rectangle | null {
             if (JThrowable.pending !== null) return null;
             let customTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.animationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return null;
-            { const jo = gdObject; const jt = (&lt;i32&gt;((this.ScoreTEXTCustomTextAnimationFactory!.getWidth() / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
+            { const jo = gdObject; const jt = (&lt;i32&gt;((f32(this.ScoreTEXTCustomTextAnimationFactory!.getWidth()) / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
             { const jo = gdObject; const jt = (&lt;i32&gt;((customTextAnimationFactory!.getHeight()))); if (JThrowable.pending !== null) return null; jo!.height = jt; }; if (JThrowable.pending !== null) return null;
             let rectangle: Rectangle | null = new Rectangle().jinit_Rectangle_3(this.pointFactory!.ZERO_ZERO, (&lt;i32&gt;((this.layerInfo!.getWidth()))), (&lt;i32&gt;((this.layerInfo!.getHeight())))); if (JThrowable.pending !== null) return null;
             return rectangle;
@@ -563,7 +563,7 @@
         init(gdObject: GDObject | null, scaleX: f32, scaleY: f32): Rectangle | null {
             if (JThrowable.pending !== null) return null;
             let customTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.animationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return null;
-            { const jo = gdObject; const jt = (&lt;i32&gt;((this.ScoreNUMCustomTextAnimationFactory!.getWidth() / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
+            { const jo = gdObject; const jt = (&lt;i32&gt;((f32(this.ScoreNUMCustomTextAnimationFactory!.getWidth()) / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
             { const jo = gdObject; const jt = (&lt;i32&gt;((customTextAnimationFactory!.getHeight()))); if (JThrowable.pending !== null) return null; jo!.height = jt; }; if (JThrowable.pending !== null) return null;
             let rectangle: Rectangle | null = new Rectangle().jinit_Rectangle_3(this.pointFactory!.ZERO_ZERO, (&lt;i32&gt;((this.layerInfo!.getWidth()))), (&lt;i32&gt;((this.layerInfo!.getHeight())))); if (JThrowable.pending !== null) return null;
             return rectangle;
@@ -600,7 +600,7 @@
         init(gdObject: GDObject | null, scaleX: f32, scaleY: f32): Rectangle | null {
             if (JThrowable.pending !== null) return null;
             let customTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.animationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return null;
-            { const jo = gdObject; const jt = (&lt;i32&gt;((this.CountCustomTextAnimationFactory!.getWidth() / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
+            { const jo = gdObject; const jt = (&lt;i32&gt;((f32(this.CountCustomTextAnimationFactory!.getWidth()) / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
             { const jo = gdObject; const jt = (&lt;i32&gt;((customTextAnimationFactory!.getHeight()))); if (JThrowable.pending !== null) return null; jo!.height = jt; }; if (JThrowable.pending !== null) return null;
             let rectangle: Rectangle | null = new Rectangle().jinit_Rectangle_3(this.pointFactory!.ZERO_ZERO, (&lt;i32&gt;((this.layerInfo!.getWidth()))), (&lt;i32&gt;((this.layerInfo!.getHeight())))); if (JThrowable.pending !== null) return null;
             return rectangle;
@@ -641,7 +641,7 @@
         init(gdObject: GDObject | null, scaleX: f32, scaleY: f32): Rectangle | null {
             if (JThrowable.pending !== null) return null;
             let customTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.animationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return null;
-            { const jo = gdObject; const jt = (&lt;i32&gt;((this.BombTextNUMCustomTextAnimationFactory!.getWidth() / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
+            { const jo = gdObject; const jt = (&lt;i32&gt;((f32(this.BombTextNUMCustomTextAnimationFactory!.getWidth()) / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
             { const jo = gdObject; const jt = (&lt;i32&gt;((customTextAnimationFactory!.getHeight()))); if (JThrowable.pending !== null) return null; jo!.height = jt; }; if (JThrowable.pending !== null) return null;
             let rectangle: Rectangle | null = new Rectangle().jinit_Rectangle_3(this.pointFactory!.ZERO_ZERO, (&lt;i32&gt;((this.layerInfo!.getWidth()))), (&lt;i32&gt;((this.layerInfo!.getHeight())))); if (JThrowable.pending !== null) return null;
             return rectangle;
@@ -854,7 +854,7 @@
         { const jt = this.smallBasicColorCacheFactory!.getAndOrCreate(colorAsInt); if (JThrowable.pending !== null) return this; basicColor = jt; }; if (JThrowable.pending !== null) return this;
         let TitleCustomTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.TitleAnimationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return this;
         TitleCustomTextAnimationFactory!.basicColor = basicColor;
-        this.TitleLayerInfo!.setWidth((&lt;i32&gt;((TitleCustomTextAnimationFactory!.getWidth() / scale)))); if (JThrowable.pending !== null) return this;
+        this.TitleLayerInfo!.setWidth((&lt;i32&gt;((f32(TitleCustomTextAnimationFactory!.getWidth()) / scale)))); if (JThrowable.pending !== null) return this;
         this.TitleLayerInfo!.setHeight((&lt;i32&gt;((TitleCustomTextAnimationFactory!.getHeight())))); if (JThrowable.pending !== null) return this;
         { const jt = new GD1SpecialAnimationGDResources_Anon_init_1().jinit_GD1SpecialAnimationGDResources_Anon_init_1_12(NullAnimationFactory.getFactoryInstance(), this.globals!.TitleGDGameLayerList, this.globals!.TitleGDGameLayerDestroyedList, StaticArray.fromArray&lt;Group | null&gt;([this.globals!.TitleGroupInterface]), TitleBehaviorList, this.TitleAnimationInterfaceFactoryInterfaceArray, this.TitleProceduralAnimationInterfaceFactoryInterfaceArray, this.TitleLayerInfo, this.TitleRectangleArrayOfArrays, GDAnimationBehaviorBaseFactory.getInstance(), TitleCustomTextAnimationFactory, scale); if (JThrowable.pending !== null) return this; this.TitleGDGameLayerFactory = jt; }; if (JThrowable.pending !== null) return this;
         let animationInterfaceFactoryInterfaceComposite3: AnimationInterfaceFactoryInterfaceComposite | null = changetype&lt;AnimationInterfaceFactoryInterfaceComposite | null&gt;(this.animationInterfaceFactoryInterfaceFactory!.getBasicAnimationInterfaceFactoryInstance(this.specialAnimationResources!.INSTRUCTION1_ANIMATION_NAME)); if (JThrowable.pending !== null) return this;
@@ -868,7 +868,7 @@
         { const jt = this.smallBasicColorCacheFactory!.getAndOrCreate(colorAsInt); if (JThrowable.pending !== null) return this; basicColor = jt; }; if (JThrowable.pending !== null) return this;
         let Instruction1CustomTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.Instruction1AnimationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return this;
         Instruction1CustomTextAnimationFactory!.basicColor = basicColor;
-        this.Instruction1LayerInfo!.setWidth((&lt;i32&gt;((Instruction1CustomTextAnimationFactory!.getWidth() / scale)))); if (JThrowable.pending !== null) return this;
+        this.Instruction1LayerInfo!.setWidth((&lt;i32&gt;((f32(Instruction1CustomTextAnimationFactory!.getWidth()) / scale)))); if (JThrowable.pending !== null) return this;
         this.Instruction1LayerInfo!.setHeight((&lt;i32&gt;((Instruction1CustomTextAnimationFactory!.getHeight())))); if (JThrowable.pending !== null) return this;
         { const jt = new GD1SpecialAnimationGDResources_Anon_init_2().jinit_GD1SpecialAnimationGDResources_Anon_init_2_12(NullAnimationFactory.getFactoryInstance(), this.globals!.Instruction1GDGameLayerList, this.globals!.Instruction1GDGameLayerDestroyedList, StaticArray.fromArray&lt;Group | null&gt;([this.globals!.Instruction1GroupInterface]), Instruction1BehaviorList, this.Instruction1AnimationInterfaceFactoryInterfaceArray, this.Instruction1ProceduralAnimationInterfaceFactoryInterfaceArray, this.Instruction1LayerInfo, this.Instruction1RectangleArrayOfArrays, GDAnimationBehaviorBaseFactory.getInstance(), Instruction1CustomTextAnimationFactory, scale); if (JThrowable.pending !== null) return this; this.Instruction1GDGameLayerFactory = jt; }; if (JThrowable.pending !== null) return this;
         let animationInterfaceFactoryInterfaceComposite4: AnimationInterfaceFactoryInterfaceComposite | null = changetype&lt;AnimationInterfaceFactoryInterfaceComposite | null&gt;(this.animationInterfaceFactoryInterfaceFactory!.getBasicAnimationInterfaceFactoryInstance(this.specialAnimationResources!.INSTRUCTION2_ANIMATION_NAME)); if (JThrowable.pending !== null) return this;
@@ -886,7 +886,7 @@
         { const jt = this.smallBasicColorCacheFactory!.getAndOrCreate(colorAsInt); if (JThrowable.pending !== null) return this; basicColor = jt; }; if (JThrowable.pending !== null) return this;
         let Instruction2CustomTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.Instruction2AnimationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return this;
         Instruction2CustomTextAnimationFactory!.basicColor = basicColor;
-        this.Instruction2LayerInfo!.setWidth((&lt;i32&gt;((Instruction2CustomTextAnimationFactory!.getWidth() / scale)))); if (JThrowable.pending !== null) return this;
+        this.Instruction2LayerInfo!.setWidth((&lt;i32&gt;((f32(Instruction2CustomTextAnimationFactory!.getWidth()) / scale)))); if (JThrowable.pending !== null) return this;
         this.Instruction2LayerInfo!.setHeight((&lt;i32&gt;((Instruction2CustomTextAnimationFactory!.getHeight())))); if (JThrowable.pending !== null) return this;
         { const jt = new GD1SpecialAnimationGDResources_Anon_init_3().jinit_GD1SpecialAnimationGDResources_Anon_init_3_12(NullAnimationFactory.getFactoryInstance(), this.globals!.Instruction2GDGameLayerList, this.globals!.Instruction2GDGameLayerDestroyedList, StaticArray.fromArray&lt;Group | null&gt;([this.globals!.Instruction2GroupInterface]), Instruction2BehaviorList, this.Instruction2AnimationInterfaceFactoryInterfaceArray, this.Instruction2ProceduralAnimationInterfaceFactoryInterfaceArray, this.Instruction2LayerInfo, this.Instruction2RectangleArrayOfArrays, GDAnimationBehaviorBaseFactory.getInstance(), Instruction2CustomTextAnimationFactory, scale); if (JThrowable.pending !== null) return this; this.Instruction2GDGameLayerFactory = jt; }; if (JThrowable.pending !== null) return this;
         let animationInterfaceFactoryInterfaceComposite5: AnimationInterfaceFactoryInterfaceComposite | null = changetype&lt;AnimationInterfaceFactoryInterfaceComposite | null&gt;(this.animationInterfaceFactoryInterfaceFactory!.getBasicAnimationInterfaceFactoryInstance(this.specialAnimationResources!.INSTRUCTION1B_ANIMATION_NAME)); if (JThrowable.pending !== null) return this;
@@ -900,7 +900,7 @@
         { const jt = this.smallBasicColorCacheFactory!.getAndOrCreate(colorAsInt); if (JThrowable.pending !== null) return this; basicColor = jt; }; if (JThrowable.pending !== null) return this;
         let Instruction1bCustomTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.Instruction1bAnimationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return this;
         Instruction1bCustomTextAnimationFactory!.basicColor = basicColor;
-        this.Instruction1bLayerInfo!.setWidth((&lt;i32&gt;((Instruction1bCustomTextAnimationFactory!.getWidth() / scale)))); if (JThrowable.pending !== null) return this;
+        this.Instruction1bLayerInfo!.setWidth((&lt;i32&gt;((f32(Instruction1bCustomTextAnimationFactory!.getWidth()) / scale)))); if (JThrowable.pending !== null) return this;
         this.Instruction1bLayerInfo!.setHeight((&lt;i32&gt;((Instruction1bCustomTextAnimationFactory!.getHeight())))); if (JThrowable.pending !== null) return this;
         { const jt = new GD1SpecialAnimationGDResources_Anon_init_4().jinit_GD1SpecialAnimationGDResources_Anon_init_4_12(NullAnimationFactory.getFactoryInstance(), this.globals!.Instruction1bGDGameLayerList, this.globals!.Instruction1bGDGameLayerDestroyedList, StaticArray.fromArray&lt;Group | null&gt;([this.globals!.Instruction1bGroupInterface]), Instruction1bBehaviorList, this.Instruction1bAnimationInterfaceFactoryInterfaceArray, this.Instruction1bProceduralAnimationInterfaceFactoryInterfaceArray, this.Instruction1bLayerInfo, this.Instruction1bRectangleArrayOfArrays, GDAnimationBehaviorBaseFactory.getInstance(), Instruction1bCustomTextAnimationFactory, scale); if (JThrowable.pending !== null) return this; this.Instruction1bGDGameLayerFactory = jt; }; if (JThrowable.pending !== null) return this;
         this.logUtil!.putF(this.commonStrings!.END, this, this.commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return this;
@@ -938,7 +938,7 @@
         init(gdObject: GDObject | null, scaleX: f32, scaleY: f32): Rectangle | null {
             if (JThrowable.pending !== null) return null;
             let customTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.animationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return null;
-            { const jo = gdObject; const jt = (&lt;i32&gt;((this.TitleCustomTextAnimationFactory!.getWidth() / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
+            { const jo = gdObject; const jt = (&lt;i32&gt;((f32(this.TitleCustomTextAnimationFactory!.getWidth()) / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
             { const jo = gdObject; const jt = (&lt;i32&gt;((customTextAnimationFactory!.getHeight()))); if (JThrowable.pending !== null) return null; jo!.height = jt; }; if (JThrowable.pending !== null) return null;
             let rectangle: Rectangle | null = new Rectangle().jinit_Rectangle_3(this.pointFactory!.ZERO_ZERO, (&lt;i32&gt;((this.layerInfo!.getWidth()))), (&lt;i32&gt;((this.layerInfo!.getHeight())))); if (JThrowable.pending !== null) return null;
             return rectangle;
@@ -979,7 +979,7 @@
         init(gdObject: GDObject | null, scaleX: f32, scaleY: f32): Rectangle | null {
             if (JThrowable.pending !== null) return null;
             let customTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.animationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return null;
-            { const jo = gdObject; const jt = (&lt;i32&gt;((this.Instruction1CustomTextAnimationFactory!.getWidth() / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
+            { const jo = gdObject; const jt = (&lt;i32&gt;((f32(this.Instruction1CustomTextAnimationFactory!.getWidth()) / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
             { const jo = gdObject; const jt = (&lt;i32&gt;((customTextAnimationFactory!.getHeight()))); if (JThrowable.pending !== null) return null; jo!.height = jt; }; if (JThrowable.pending !== null) return null;
             let rectangle: Rectangle | null = new Rectangle().jinit_Rectangle_3(this.pointFactory!.ZERO_ZERO, (&lt;i32&gt;((this.layerInfo!.getWidth()))), (&lt;i32&gt;((this.layerInfo!.getHeight())))); if (JThrowable.pending !== null) return null;
             return rectangle;
@@ -1016,7 +1016,7 @@
         init(gdObject: GDObject | null, scaleX: f32, scaleY: f32): Rectangle | null {
             if (JThrowable.pending !== null) return null;
             let customTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.animationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return null;
-            { const jo = gdObject; const jt = (&lt;i32&gt;((this.Instruction2CustomTextAnimationFactory!.getWidth() / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
+            { const jo = gdObject; const jt = (&lt;i32&gt;((f32(this.Instruction2CustomTextAnimationFactory!.getWidth()) / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
             { const jo = gdObject; const jt = (&lt;i32&gt;((customTextAnimationFactory!.getHeight()))); if (JThrowable.pending !== null) return null; jo!.height = jt; }; if (JThrowable.pending !== null) return null;
             let rectangle: Rectangle | null = new Rectangle().jinit_Rectangle_3(this.pointFactory!.ZERO_ZERO, (&lt;i32&gt;((this.layerInfo!.getWidth()))), (&lt;i32&gt;((this.layerInfo!.getHeight())))); if (JThrowable.pending !== null) return null;
             return rectangle;
@@ -1053,7 +1053,7 @@
         init(gdObject: GDObject | null, scaleX: f32, scaleY: f32): Rectangle | null {
             if (JThrowable.pending !== null) return null;
             let customTextAnimationFactory: CustomTextAnimationFactory | null = changetype&lt;CustomTextAnimationFactory | null&gt;(JArrays.get(this.animationInterfaceFactoryInterfaceArray, 0)); if (JThrowable.pending !== null) return null;
-            { const jo = gdObject; const jt = (&lt;i32&gt;((this.Instruction1bCustomTextAnimationFactory!.getWidth() / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
+            { const jo = gdObject; const jt = (&lt;i32&gt;((f32(this.Instruction1bCustomTextAnimationFactory!.getWidth()) / this.scale))); if (JThrowable.pending !== null) return null; jo!.width = jt; }; if (JThrowable.pending !== null) return null;
             { const jo = gdObject; const jt = (&lt;i32&gt;((customTextAnimationFactory!.getHeight()))); if (JThrowable.pending !== null) return null; jo!.height = jt; }; if (JThrowable.pending !== null) return null;
             let rectangle: Rectangle | null = new Rectangle().jinit_Rectangle_3(this.pointFactory!.ZERO_ZERO, (&lt;i32&gt;((this.layerInfo!.getWidth()))), (&lt;i32&gt;((this.layerInfo!.getHeight())))); if (JThrowable.pending !== null) return null;
             return rectangle;

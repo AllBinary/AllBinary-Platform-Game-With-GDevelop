@@ -547,7 +547,7 @@
     }
         
 
-        jinit_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anon_addBackgroundSpriteAnimations_1_3(jarg0: Object | null, jarg1: Object | null, jarg2: Object | null): GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anon_addBackgroundSpriteAnimations_1 {
+        jinit_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anon_addBackgroundSpriteAnimations_1_3(jarg0: i32, jarg1: i32, jarg2: BaseImageAnimationFactory | null): GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anon_addBackgroundSpriteAnimations_1 {
             if (JThrowable.pending !== null) return this;
             super.jinit_LazyImageRotationAnimationFactory_3(jarg0, jarg1, jarg2);
             return this;
@@ -795,7 +795,7 @@
     }
         
 
-        jinit_GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anon_addBackgroundSpriteAnimations_1_3(jarg0: Object | null, jarg1: Object | null, jarg2: Object | null): GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anon_addBackgroundSpriteAnimations_1 {
+        jinit_GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anon_addBackgroundSpriteAnimations_1_3(jarg0: i32, jarg1: i32, jarg2: BaseImageAnimationFactory | null): GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anon_addBackgroundSpriteAnimations_1 {
             if (JThrowable.pending !== null) return this;
             super.jinit_LazyImageRotationAnimationFactory_3(jarg0, jarg1, jarg2);
             return this;

@@ -1,0 +1,172 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.animation.compound
+
+//Similar to Slider
+class ScrollBarAnimation extends ::IndexedAnimation {
+    static jclassname = "ScrollBarAnimation";
+    static jpackage = "org.allbinary.animation.compound";
+    static jinterfaces = " ";
+    animationInterfaceArray = null;
+    width = 0;
+    height = 0;
+    dy = 0;
+    value = 0;
+    hasFocus = false;
+
+    function initFields_ScrollBarAnimation() {
+        ;
+        ;
+        ;
+        ;
+        ;
+        ;
+    }
+    
+
+    function jinit_ScrollBarAnimation_4(animationInterfaceArray, width, height, animationBehavior) {
+        base.jinit_IndexedAnimation_1(animationBehavior);
+        this.initFields_ScrollBarAnimation();
+        this.animationInterfaceArray = animationInterfaceArray;
+        this.dy = this.animationInterfaceArray[3].getDy_0();
+        this.width = width;
+        this.height = height;
+        return this;
+    }
+    
+
+    function dxhack_0() {
+        if (::J2MEUtil.isHTML_0()) {
+            return (jint(this.height * 2) / 3);
+        } else {
+            return this.height;
+        }
+    }
+    
+
+    function setFrame_1(frameIndex) {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
+            this.animationInterfaceArray[index].setFrame_1(frameIndex);
+        }
+    }
+    
+
+    function getFrame_0() {
+        return this.animationInterfaceArray[0].getFrame_0();
+    }
+    
+
+    function getSize_0() {
+        return this.animationInterfaceArray[0].getSize_0();
+    }
+    
+
+    function previousFrame_0() {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
+            this.animationInterfaceArray[index].previousFrame_0();
+        }
+    }
+    
+
+    function setSequence_1(sequence) {
+    }
+    
+
+    function getSequence_0() {
+        return ::PrimitiveIntUtil.getArrayInstance_0();
+    }
+    
+
+    function nextFrame_0() {
+        for (local index = this.animationInterfaceArray.len(); ((--index == -2147483649 ? (index += 4294967296) : index) >= 0); ) {
+            this.animationInterfaceArray[index].nextFrame_0();
+        }
+    }
+    
+
+    function paintXY_3(graphics, x, y) {
+        local size = this.animationInterfaceArray.len();
+        for (local index = 0; (index < size); index++) {
+            this.animationInterfaceArray[index].paintXY_3(graphics, x, y);
+        }
+    }
+    
+
+    function paintThreedXYZ_4(graphics, x, y, z) {
+        local size = this.animationInterfaceArray.len();
+        for (local index = 0; (index < size); index++) {
+            this.animationInterfaceArray[index].paintThreedXYZ_4(graphics, x, y, z);
+        }
+    }
+    
+
+    function getAnimationInterfaceArray_0() {
+        return this.animationInterfaceArray;
+    }
+    
+
+    function setAnimationInterfaceArray_1(animationInterfaceArray) {
+        this.animationInterfaceArray = animationInterfaceArray;
+    }
+    
+
+    function setValue_1(value) {
+        if (((value >= 0) && (value < 101))) {
+            this.value = value;
+            local newDy = jint(this.dy + ((jint(value * this.height) / 100)));
+            this.animationInterfaceArray[3].setDy_1(newDy);
+        }
+    }
+    
+
+    function setValue2_1(thumbY) {
+        local usedThumbX = thumbY;
+        local maxY = this.height;
+        if (((thumbY >= this.dy) && (thumbY < jint(this.dy + this.height)))) {
+        } else if ((thumbY < 0)) {
+            usedThumbX = 0;
+        } else if ((thumbY > maxY)) {
+            usedThumbX = maxY;
+        }
+        local value = (jint(jint(100 * usedThumbX) / this.height));
+        if ((value > 100)) {
+            value = 100;
+        }
+        this.setValue_1(value);
+    }
+    
+
+    function getThumbDy_0() {
+        return this.animationInterfaceArray[3].getDy_0();
+    }
+    
+
+    function getThumbHeight_0() {
+        return this.animationInterfaceArray[3].getHeight_0();
+    }
+    
+
+    function getValue_0() {
+        return this.value;
+    }
+    
+
+    function setFocus_1(hasFocus) {
+        this.hasFocus = hasFocus;
+    }
+}
+
+

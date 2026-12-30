@@ -1,0 +1,14 @@
+platform/j2se/GDGameJ2SEWithSWTPyM/src/main/java
+platform/j2se/GDGameJ2SEJavaLibraryPyM/src/main/java
+platform/j2se/GDGamePCClientInfoJavaLibraryPyM/src/main/java
+GDGameBaseJavaLibraryPyM/src/main/java
+GDGamePreBaseJavaLibraryPyM/src/main/java
+GDGameGeneratedJavaLibraryPyM/src/main/java
+GDGameJavaLibraryPyM/src/main/java
+GDGameTouchJavaLibraryPyM/src/main/java
+GDGameWavSoundsJavaLibraryPyM/src/main/java
+resource/GDGameLazyJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryPyM/src/main/java
+resource/GDGameOpenGLESImageAnimationInterfaceResourceFactoryJavaLibraryPyM/src/main/java
+resource/GDGameResourceJavaLibraryPyM/src/main/java
+
+replace_these_stub_projects/GDFormJavaLibraryPyM/src/main/java

@@ -16,8 +16,8 @@
 <xsl:param name="GD_DURATION"/>
 <xsl:param name="GD_FILE_NAME"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/></xsl:when>
-<xsl:when test="$index=1"><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/><xsl:call-template name="fragment28"/><xsl:call-template name="fragment29"/><xsl:call-template name="fragment30"/><xsl:call-template name="fragment31"/><xsl:call-template name="fragment32"/></xsl:when>
+<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/></xsl:when>
+<xsl:when test="$index=1"><xsl:call-template name="fragment27"/><xsl:call-template name="fragment28"/><xsl:call-template name="fragment29"/><xsl:call-template name="fragment30"/><xsl:call-template name="fragment31"/><xsl:call-template name="fragment32"/><xsl:call-template name="fragment33"/><xsl:call-template name="fragment34"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDLayoutGDObjectsFactory</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -371,7 +371,7 @@ f_GD0GDObjectsFactory__initFields: ; jsig I&gt;I
 .L14:
     push qword [rbp+16]
     push qword [rbp+16]
-    call f_BackgroundGDObjectClassGDObjectFactory__new_1 ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__new_1 ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_GD0GDObjectsFactory__uset_BackgroundGDObjectFactory ; jsig II&gt;I
@@ -432,12 +432,12 @@ f_GD0GDObjectsFactory__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment1">
-<xsl:text>    test rax, rax
+<xsl:text>    add rsp, 8
+    test rax, rax
     jz .L18
     push qword [rbp-8]
     push 0
@@ -1379,18 +1379,18 @@ f_GD0GDObjectsFactory__m_getEnemyName_1__pS: ; jsig II&gt;I
     pop rbp
     ret
 
-; jclass Enemy extends GDObject
-; jfield Enemy jouter stringUtil tsUtil
-; jfref Enemy jouter:GD0GDObjectsFactory stringUtil:StringUtil tsUtil:TsUtil
-; jouter Enemy GD0GDObjectsFactory
+; jclass GD0GDObjectsFactory_Enemy extends GDObject
+; jfield GD0GDObjectsFactory_Enemy jouter stringUtil tsUtil
+; jfref GD0GDObjectsFactory_Enemy jouter:GD0GDObjectsFactory stringUtil:StringUtil tsUtil:TsUtil
+; jouter GD0GDObjectsFactory_Enemy GD0GDObjectsFactory
 section .data
-g_Enemy__sinit: dq 0
+g_GD0GDObjectsFactory_Enemy__sinit: dq 0
 section .text
-f_Enemy__clinit: ; jsig &gt;I
+f_GD0GDObjectsFactory_Enemy__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_Enemy__sinit], 0
+    cmp qword [g_GD0GDObjectsFactory_Enemy__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -1398,7 +1398,7 @@ f_Enemy__clinit: ; jsig &gt;I
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_Enemy__sinit], 1
+    mov qword [g_GD0GDObjectsFactory_Enemy__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -1411,7 +1411,11 @@ f_Enemy__clinit: ; jsig &gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L3
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    jz .L3
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -1421,18 +1425,14 @@ f_Enemy__clinit: ; jsig &gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
     pop rbp
     ret
-f_Enemy__initFields: ; jsig I&gt;I
+f_GD0GDObjectsFactory_Enemy__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -1446,7 +1446,7 @@ f_Enemy__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Enemy__uset_stringUtil ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Enemy__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -1462,7 +1462,7 @@ f_Enemy__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_TsUtil__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Enemy__uset_tsUtil ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Enemy__uset_tsUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -1485,7 +1485,7 @@ f_Enemy__initFields: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Enemy__init_5: ; jsig IIIIII&gt;I
+f_GD0GDObjectsFactory_Enemy__init_5: ; jsig IIIIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -1498,7 +1498,7 @@ f_Enemy__init_5: ; jsig IIIIII&gt;I
     mov [rbp-8], rax
     push qword [rbp+56]
     push qword [rbp+48]
-    call f_Enemy__uset_jouter ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Enemy__uset_jouter ; jsig II&gt;I
     add rsp, 16
     mov rax, [rbp+40]
     mov [rbp-16], rax
@@ -1527,7 +1527,7 @@ f_Enemy__init_5: ; jsig IIIIII&gt;I
     jmp .ret
 .L1:
     push qword [rbp+56]
-    call f_Enemy__initFields ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Enemy__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -1550,11 +1550,11 @@ f_Enemy__init_5: ; jsig IIIIII&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Enemy__new_5: ; jsig IIIII&gt;I
+f_GD0GDObjectsFactory_Enemy__new_5: ; jsig IIIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_Enemy__clinit ; jsig &gt;I
+    call f_GD0GDObjectsFactory_Enemy__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -1562,8 +1562,8 @@ f_Enemy__new_5: ; jsig IIIII&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push jcid_Enemy
-    push jsize_Enemy
+    push jcid_GD0GDObjectsFactory_Enemy
+    push jsize_GD0GDObjectsFactory_Enemy
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
@@ -1573,7 +1573,7 @@ f_Enemy__new_5: ; jsig IIIII&gt;I
     push qword [rbp+32]
     push qword [rbp+24]
     push qword [rbp+16]
-    call f_Enemy__init_5 ; jsig IIIIII&gt;I
+    call f_GD0GDObjectsFactory_Enemy__init_5 ; jsig IIIIII&gt;I
     add rsp, 48
     cmp qword [g_jexc], 0
     je .L1
@@ -1593,7 +1593,7 @@ f_Enemy__new_5: ; jsig IIIII&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Enemy__m_reset_0: ; jsig I&gt;I
+f_GD0GDObjectsFactory_Enemy__m_reset_0: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -1605,7 +1605,7 @@ f_Enemy__m_reset_0: ; jsig I&gt;I
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     push qword [rbp+16]
-    call f_Enemy__uget_initialVariables ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Enemy__uget_initialVariables ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_reset_0 ; jsig I&gt;I
@@ -1632,7 +1632,7 @@ f_Enemy__m_reset_0: ; jsig I&gt;I
     pop rbp
     ret
 
-; jclass Invader1 extends Enemy
+; jclass Invader1 extends GD0GDObjectsFactory_Enemy
 ; jfield Invader1 jouter globals stringUtil tsUtil ANIMATION_NAMES
 ; jfref Invader1 jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter Invader1 GD0GDObjectsFactory
@@ -1659,7 +1659,7 @@ f_Invader1__clinit: ; jsig &gt;I
 .L2:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    call f_Enemy__clinit ; jsig &gt;I
+    call f_GD0GDObjectsFactory_Enemy__clinit ; jsig &gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -1812,7 +1812,7 @@ f_Invader1__init_4: ; jsig IIIII&gt;I
     call f_jgetf_SPRITE__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_Enemy__init_5 ; jsig IIIIII&gt;I
+    call f_GD0GDObjectsFactory_Enemy__init_5 ; jsig IIIIII&gt;I
     add rsp, 48
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -1931,7 +1931,11 @@ f_Invader1__m_getAnimation_1__pS: ; jsig II&gt;I
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
-    mov [rbp-8], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>    mov [rbp-8], rax
     mov rax, [rbp+16]
     mov [rbp-16], rax
     push qword [rbp+24]
@@ -1956,11 +1960,7 @@ f_Invader1__m_getAnimation_1__pS: ; jsig II&gt;I
     mov [rbp-32], rax
     mov rax, 1
     mov [rbp-40], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>.L2:
+.L2:
     cmp qword [rbp-40], 0
     jnz .L4
     mov rax, [rbp-32]
@@ -2469,10 +2469,14 @@ f_Invader1GDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     pop rbp
     ret
 
-; jclass Invader2 extends Enemy
+; jclass Invader2 extends GD0GDObjectsFactory_Enemy
 ; jfield Invader2 jouter globals stringUtil tsUtil ANIMATION_NAMES
 ; jfref Invader2 jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
-; jouter Invader2 GD0GDObjectsFactory
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>; jouter Invader2 GD0GDObjectsFactory
 section .data
 g_Invader2__sinit: dq 0
 section .text
@@ -2496,12 +2500,8 @@ f_Invader2__clinit: ; jsig &gt;I
 .L2:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    call f_Enemy__clinit ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>    push qword [rbp-8]
+    call f_GD0GDObjectsFactory_Enemy__clinit ; jsig &gt;I
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -2640,7 +2640,7 @@ f_Invader2__init_4: ; jsig IIIII&gt;I
     call f_jgetf_SPRITE__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_Enemy__init_5 ; jsig IIIIII&gt;I
+    call f_GD0GDObjectsFactory_Enemy__init_5 ; jsig IIIIII&gt;I
     add rsp, 48
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -3019,7 +3019,11 @@ f_Invader2__m_setAnimation_1__pS: ; jsig II&gt;I
     test rax, rax
     jz .L8
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -3047,11 +3051,7 @@ f_Invader2__m_setAnimation_1__pS: ; jsig II&gt;I
     push rax
     call f_jr_alen ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>    cmp rax, 1
+    cmp rax, 1
     sete al
     movzx eax, al
     push rax
@@ -3296,7 +3296,7 @@ f_Invader2GDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     pop rbp
     ret
 
-; jclass Invader3 extends Enemy
+; jclass Invader3 extends GD0GDObjectsFactory_Enemy
 ; jfield Invader3 jouter globals stringUtil tsUtil ANIMATION_NAMES
 ; jfref Invader3 jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter Invader3 GD0GDObjectsFactory
@@ -3323,7 +3323,7 @@ f_Invader3__clinit: ; jsig &gt;I
 .L2:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    call f_Enemy__clinit ; jsig &gt;I
+    call f_GD0GDObjectsFactory_Enemy__clinit ; jsig &gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -3463,7 +3463,7 @@ f_Invader3__init_4: ; jsig IIIII&gt;I
     call f_jgetf_SPRITE__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_Enemy__init_5 ; jsig IIIIII&gt;I
+    call f_GD0GDObjectsFactory_Enemy__init_5 ; jsig IIIIII&gt;I
     add rsp, 48
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -3543,7 +3543,11 @@ f_Invader3__new_4: ; jsig IIII&gt;I
     pop rbp
     ret
 f_Invader3__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
-    push rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>    push rbp
     mov rbp, rsp
     sub rsp, 16
     cmp qword [g_jexc], 0
@@ -3572,11 +3576,7 @@ f_Invader3__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
     pop rbp
     ret
 f_Invader3__m_getAnimation_1__pS: ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>    push rbp
+    push rbp
     mov rbp, rsp
     sub rsp, 40
     cmp qword [g_jexc], 0
@@ -4094,7 +4094,11 @@ f_Invader3GDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     mov rax, [rbp+32]
-    mov [rbp-16], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>    mov [rbp-16], rax
     mov rax, [rbp+24]
     mov [rbp-24], rax
     mov rax, [rbp+16]
@@ -4121,11 +4125,7 @@ f_Invader3GDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass Ship extends GDObject
 ; jfield Ship jouter globals stringUtil tsUtil ANIMATION_NAMES
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>; jfref Ship jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
+; jfref Ship jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter Ship GD0GDObjectsFactory
 section .data
 g_Ship__sinit: dq 0
@@ -4637,7 +4637,11 @@ f_Ship__m_setAnimation_1__pS: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 40
-    cmp qword [g_jexc], 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>    cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
     jmp .ret
@@ -4668,11 +4672,7 @@ f_Ship__m_setAnimation_1__pS: ; jsig II&gt;I
     mov [rbp-32], rax
     mov rax, 1
     mov [rbp-40], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>.L2:
+.L2:
     cmp qword [rbp-40], 0
     jnz .L4
     mov rax, [rbp-32]
@@ -4997,18 +4997,18 @@ f_ShipGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     pop rbp
     ret
 
-; jclass Background extends GDObject
-; jfield Background jouter globals stringUtil tsUtil ANIMATION_NAMES
-; jfref Background jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
-; jouter Background GD0GDObjectsFactory
+; jclass GD0GDObjectsFactory_Background extends GDObject
+; jfield GD0GDObjectsFactory_Background jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jfref GD0GDObjectsFactory_Background jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
+; jouter GD0GDObjectsFactory_Background GD0GDObjectsFactory
 section .data
-g_Background__sinit: dq 0
+g_GD0GDObjectsFactory_Background__sinit: dq 0
 section .text
-f_Background__clinit: ; jsig &gt;I
+f_GD0GDObjectsFactory_Background__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_Background__sinit], 0
+    cmp qword [g_GD0GDObjectsFactory_Background__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -5016,7 +5016,7 @@ f_Background__clinit: ; jsig &gt;I
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_Background__sinit], 1
+    mov qword [g_GD0GDObjectsFactory_Background__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -5046,7 +5046,7 @@ f_Background__clinit: ; jsig &gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__initFields: ; jsig I&gt;I
+f_GD0GDObjectsFactory_Background__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -5060,7 +5060,7 @@ f_Background__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GD0SpecialAnimationGlobals__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Background__uset_globals ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Background__uset_globals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5076,7 +5076,7 @@ f_Background__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Background__uset_stringUtil ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Background__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5092,7 +5092,7 @@ f_Background__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_TsUtil__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Background__uset_tsUtil ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Background__uset_tsUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5110,7 +5110,7 @@ f_Background__initFields: ; jsig I&gt;I
     call f_jr_newArrayR ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_Background__uset_ANIMATION_NAMES ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Background__uset_ANIMATION_NAMES ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5133,7 +5133,7 @@ f_Background__initFields: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__m_reset_0: ; jsig I&gt;I
+f_GD0GDObjectsFactory_Background__m_reset_0: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -5145,7 +5145,7 @@ f_Background__m_reset_0: ; jsig I&gt;I
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     push qword [rbp+16]
-    call f_Background__uget_initialVariables ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Background__uget_initialVariables ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_reset_0 ; jsig I&gt;I
@@ -5158,7 +5158,11 @@ f_Background__m_reset_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp-8]
@@ -5171,7 +5175,7 @@ f_Background__m_reset_0: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__init_4: ; jsig IIIII&gt;I
+f_GD0GDObjectsFactory_Background__init_4: ; jsig IIIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 32
@@ -5184,7 +5188,7 @@ f_Background__init_4: ; jsig IIIII&gt;I
     mov [rbp-8], rax
     push qword [rbp+48]
     push qword [rbp+40]
-    call f_Background__uset_jouter ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Background__uset_jouter ; jsig II&gt;I
     add rsp, 16
     mov rax, [rbp+32]
     mov [rbp-16], rax
@@ -5199,11 +5203,7 @@ f_Background__init_4: ; jsig IIIII&gt;I
     call f_GD0SpecialAnimationGlobals__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_jgetf_SPRITE__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_GDObject__init_4 ; jsig IIIII&gt;I
     add rsp, 40
@@ -5219,7 +5219,7 @@ f_Background__init_4: ; jsig IIIII&gt;I
     jmp .ret
 .L1:
     push qword [rbp+48]
-    call f_Background__initFields ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Background__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5242,11 +5242,11 @@ f_Background__init_4: ; jsig IIIII&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__new_4: ; jsig IIII&gt;I
+f_GD0GDObjectsFactory_Background__new_4: ; jsig IIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_Background__clinit ; jsig &gt;I
+    call f_GD0GDObjectsFactory_Background__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -5254,8 +5254,8 @@ f_Background__new_4: ; jsig IIII&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push jcid_Background
-    push jsize_Background
+    push jcid_GD0GDObjectsFactory_Background
+    push jsize_GD0GDObjectsFactory_Background
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
@@ -5264,7 +5264,7 @@ f_Background__new_4: ; jsig IIII&gt;I
     push qword [rbp+32]
     push qword [rbp+24]
     push qword [rbp+16]
-    call f_Background__init_4 ; jsig IIIII&gt;I
+    call f_GD0GDObjectsFactory_Background__init_4 ; jsig IIIII&gt;I
     add rsp, 40
     cmp qword [g_jexc], 0
     je .L1
@@ -5284,7 +5284,7 @@ f_Background__new_4: ; jsig IIII&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
+f_GD0GDObjectsFactory_Background__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -5299,7 +5299,7 @@ f_Background__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
     mov [rbp-16], rax
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_stringUtil ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Background__uget_stringUtil ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_EMPTY_STRING ; jsig I&gt;I
@@ -5313,7 +5313,7 @@ f_Background__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
+f_GD0GDObjectsFactory_Background__m_getAnimation_1__pS: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -5327,7 +5327,7 @@ f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
     mov rax, [rbp+16]
     mov [rbp-16], rax
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jr_alen ; jsig I&gt;I
@@ -5364,7 +5364,7 @@ f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
 .L5:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -5380,7 +5380,7 @@ f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
     jz .L6
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -5423,11 +5423,11 @@ f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
 .L12:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_tsUtil ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Background__uget_tsUtil ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -5447,7 +5447,7 @@ f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
     jz .L13
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -5497,7 +5497,7 @@ f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
+f_GD0GDObjectsFactory_Background__m_setAnimation_1__pS: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -5511,7 +5511,7 @@ f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
     mov rax, [rbp+16]
     mov [rbp-16], rax
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jr_alen ; jsig I&gt;I
@@ -5548,7 +5548,7 @@ f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
 .L5:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -5564,7 +5564,7 @@ f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
     jz .L6
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_animation ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Background__uget_animation ; jsig I&gt;I
     add rsp, 8
     cmp rax, [rbp-32]
     setne al
@@ -5576,7 +5576,7 @@ f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
     jz .L7
     push qword [rbp+24]
     push qword [rbp-32]
-    call f_Background__uset_animation ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Background__uset_animation ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5607,7 +5607,7 @@ f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
 .L10:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jr_alen ; jsig I&gt;I
@@ -5669,26 +5669,30 @@ f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
     pop rbp
     ret
 
-; jclass BackgroundGDObjectClassGDObjectFactory extends GDObjectFactory
-; jfield BackgroundGDObjectClassGDObjectFactory jouter
-; jfref BackgroundGDObjectClassGDObjectFactory jouter:GD0GDObjectsFactory
-; jouter BackgroundGDObjectClassGDObjectFactory GD0GDObjectsFactory
+; jclass GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory extends GDObjectFactory
+; jfield GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory jouter
+; jfref GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory jouter:GD0GDObjectsFactory
+; jouter GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory GD0GDObjectsFactory
 section .data
-g_BackgroundGDObjectClassGDObjectFactory__sinit: dq 0
+g_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__sinit: dq 0
 section .text
-f_BackgroundGDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
+f_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_BackgroundGDObjectClassGDObjectFactory__sinit], 0
-    jne .L1
+    cmp qword [g_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__sinit], 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>    jne .L1
     cmp qword [g_jexc], 0
     je .L0
 .L1:
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_BackgroundGDObjectClassGDObjectFactory__sinit], 1
+    mov qword [g_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -5718,7 +5722,7 @@ f_BackgroundGDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_BackgroundGDObjectClassGDObjectFactory__initFields: ; jsig I&gt;I
+f_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -5739,7 +5743,7 @@ f_BackgroundGDObjectClassGDObjectFactory__initFields: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_BackgroundGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
+f_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -5752,14 +5756,10 @@ f_BackgroundGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     mov [rbp-8], rax
     push qword [rbp+24]
     push qword [rbp+16]
-    call f_BackgroundGDObjectClassGDObjectFactory__uset_jouter ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__uset_jouter ; jsig II&gt;I
     add rsp, 16
     push qword [rbp+24]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>    call f_GDObjectFactory__init_0 ; jsig I&gt;I
+    call f_GDObjectFactory__init_0 ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5773,7 +5773,7 @@ f_BackgroundGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     jmp .ret
 .L1:
     push qword [rbp+24]
-    call f_BackgroundGDObjectClassGDObjectFactory__initFields ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     push 0
@@ -5785,11 +5785,11 @@ f_BackgroundGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_BackgroundGDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
+f_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_BackgroundGDObjectClassGDObjectFactory__clinit ; jsig &gt;I
+    call f_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -5797,14 +5797,14 @@ f_BackgroundGDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push jcid_BackgroundGDObjectClassGDObjectFactory
-    push jsize_BackgroundGDObjectClassGDObjectFactory
+    push jcid_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory
+    push jsize_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
     push qword [rbp-16]
     push qword [rbp+16]
-    call f_BackgroundGDObjectClassGDObjectFactory__init_1 ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__init_1 ; jsig II&gt;I
     add rsp, 16
     cmp qword [g_jexc], 0
     je .L1
@@ -5824,7 +5824,7 @@ f_BackgroundGDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_BackgroundGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
+f_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 32
@@ -5843,13 +5843,13 @@ f_BackgroundGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     mov [rbp-32], rax
     push qword [rbp-8]
     push qword [rbp+40]
-    call f_BackgroundGDObjectClassGDObjectFactory__uget_jouter ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__uget_jouter ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-16]
     push qword [rbp-24]
     push qword [rbp-32]
-    call f_Background__new_4 ; jsig IIII&gt;I
+    call f_GD0GDObjectsFactory_Background__new_4 ; jsig IIII&gt;I
     add rsp, 32
     push rax
     call f_jr_fret ; jsig II&gt;I
@@ -5861,18 +5861,18 @@ f_BackgroundGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     pop rbp
     ret
 
-; jclass Bullet extends GDObject
-; jfield Bullet jouter globals stringUtil tsUtil ANIMATION_NAMES
-; jfref Bullet jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
-; jouter Bullet GD0GDObjectsFactory
+; jclass GD0GDObjectsFactory_Bullet extends GDObject
+; jfield GD0GDObjectsFactory_Bullet jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jfref GD0GDObjectsFactory_Bullet jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
+; jouter GD0GDObjectsFactory_Bullet GD0GDObjectsFactory
 section .data
-g_Bullet__sinit: dq 0
+g_GD0GDObjectsFactory_Bullet__sinit: dq 0
 section .text
-f_Bullet__clinit: ; jsig &gt;I
+f_GD0GDObjectsFactory_Bullet__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_Bullet__sinit], 0
+    cmp qword [g_GD0GDObjectsFactory_Bullet__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -5880,7 +5880,7 @@ f_Bullet__clinit: ; jsig &gt;I
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_Bullet__sinit], 1
+    mov qword [g_GD0GDObjectsFactory_Bullet__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -5910,7 +5910,7 @@ f_Bullet__clinit: ; jsig &gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Bullet__initFields: ; jsig I&gt;I
+f_GD0GDObjectsFactory_Bullet__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -5924,7 +5924,7 @@ f_Bullet__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GD0SpecialAnimationGlobals__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Bullet__uset_globals ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uset_globals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5940,7 +5940,7 @@ f_Bullet__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Bullet__uset_stringUtil ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5956,7 +5956,7 @@ f_Bullet__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_TsUtil__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Bullet__uset_tsUtil ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uset_tsUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5974,7 +5974,7 @@ f_Bullet__initFields: ; jsig I&gt;I
     call f_jr_newArrayR ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_Bullet__uset_ANIMATION_NAMES ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uset_ANIMATION_NAMES ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5997,7 +5997,7 @@ f_Bullet__initFields: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Bullet__m_reset_0: ; jsig I&gt;I
+f_GD0GDObjectsFactory_Bullet__m_reset_0: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -6009,7 +6009,7 @@ f_Bullet__m_reset_0: ; jsig I&gt;I
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     push qword [rbp+16]
-    call f_Bullet__uget_initialVariables ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uget_initialVariables ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_reset_0 ; jsig I&gt;I
@@ -6035,7 +6035,7 @@ f_Bullet__m_reset_0: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Bullet__init_4: ; jsig IIIII&gt;I
+f_GD0GDObjectsFactory_Bullet__init_4: ; jsig IIIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 32
@@ -6048,7 +6048,7 @@ f_Bullet__init_4: ; jsig IIIII&gt;I
     mov [rbp-8], rax
     push qword [rbp+48]
     push qword [rbp+40]
-    call f_Bullet__uset_jouter ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uset_jouter ; jsig II&gt;I
     add rsp, 16
     mov rax, [rbp+32]
     mov [rbp-16], rax
@@ -6079,7 +6079,7 @@ f_Bullet__init_4: ; jsig IIIII&gt;I
     jmp .ret
 .L1:
     push qword [rbp+48]
-    call f_Bullet__initFields ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Bullet__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -6102,11 +6102,11 @@ f_Bullet__init_4: ; jsig IIIII&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Bullet__new_4: ; jsig IIII&gt;I
+f_GD0GDObjectsFactory_Bullet__new_4: ; jsig IIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_Bullet__clinit ; jsig &gt;I
+    call f_GD0GDObjectsFactory_Bullet__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -6114,8 +6114,8 @@ f_Bullet__new_4: ; jsig IIII&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push jcid_Bullet
-    push jsize_Bullet
+    push jcid_GD0GDObjectsFactory_Bullet
+    push jsize_GD0GDObjectsFactory_Bullet
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
@@ -6124,7 +6124,7 @@ f_Bullet__new_4: ; jsig IIII&gt;I
     push qword [rbp+32]
     push qword [rbp+24]
     push qword [rbp+16]
-    call f_Bullet__init_4 ; jsig IIIII&gt;I
+    call f_GD0GDObjectsFactory_Bullet__init_4 ; jsig IIIII&gt;I
     add rsp, 40
     cmp qword [g_jexc], 0
     je .L1
@@ -6144,7 +6144,7 @@ f_Bullet__new_4: ; jsig IIII&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Bullet__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
+f_GD0GDObjectsFactory_Bullet__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -6159,7 +6159,7 @@ f_Bullet__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
     mov [rbp-16], rax
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Bullet__uget_stringUtil ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uget_stringUtil ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_EMPTY_STRING ; jsig I&gt;I
@@ -6171,9 +6171,13 @@ f_Bullet__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
     xor eax, eax
 .ret:
     mov rsp, rbp
-    pop rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>    pop rbp
     ret
-f_Bullet__m_getAnimation_1__pS: ; jsig II&gt;I
+f_GD0GDObjectsFactory_Bullet__m_getAnimation_1__pS: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -6187,7 +6191,7 @@ f_Bullet__m_getAnimation_1__pS: ; jsig II&gt;I
     mov rax, [rbp+16]
     mov [rbp-16], rax
     push qword [rbp+24]
-    call f_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jr_alen ; jsig I&gt;I
@@ -6224,7 +6228,7 @@ f_Bullet__m_getAnimation_1__pS: ; jsig II&gt;I
 .L5:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -6240,7 +6244,7 @@ f_Bullet__m_getAnimation_1__pS: ; jsig II&gt;I
     jz .L6
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -6283,16 +6287,12 @@ f_Bullet__m_getAnimation_1__pS: ; jsig II&gt;I
 .L12:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Bullet__uget_tsUtil ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uget_tsUtil ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+24]
-    call f_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>    add rsp, 8
+    call f_GD0GDObjectsFactory_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
+    add rsp, 8
     push rax
     push qword [rbp-32]
     call f_jr_aget ; jsig II&gt;I
@@ -6311,7 +6311,7 @@ f_Bullet__m_getAnimation_1__pS: ; jsig II&gt;I
     jz .L13
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -6361,7 +6361,7 @@ f_Bullet__m_getAnimation_1__pS: ; jsig II&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Bullet__m_setAnimation_1__pS: ; jsig II&gt;I
+f_GD0GDObjectsFactory_Bullet__m_setAnimation_1__pS: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -6375,7 +6375,7 @@ f_Bullet__m_setAnimation_1__pS: ; jsig II&gt;I
     mov rax, [rbp+16]
     mov [rbp-16], rax
     push qword [rbp+24]
-    call f_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jr_alen ; jsig I&gt;I
@@ -6412,7 +6412,7 @@ f_Bullet__m_setAnimation_1__pS: ; jsig II&gt;I
 .L5:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -6428,7 +6428,7 @@ f_Bullet__m_setAnimation_1__pS: ; jsig II&gt;I
     jz .L6
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Bullet__uget_animation ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uget_animation ; jsig I&gt;I
     add rsp, 8
     cmp rax, [rbp-32]
     setne al
@@ -6440,7 +6440,7 @@ f_Bullet__m_setAnimation_1__pS: ; jsig II&gt;I
     jz .L7
     push qword [rbp+24]
     push qword [rbp-32]
-    call f_Bullet__uset_animation ; jsig II&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uset_animation ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -6471,7 +6471,7 @@ f_Bullet__m_setAnimation_1__pS: ; jsig II&gt;I
 .L10:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD0GDObjectsFactory_Bullet__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jr_alen ; jsig I&gt;I
@@ -6708,8 +6708,12 @@ f_BulletGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     push rax
     push qword [rbp-16]
     push qword [rbp-24]
-    push qword [rbp-32]
-    call f_Bullet__new_4 ; jsig IIII&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    push qword [rbp-32]
+    call f_GD0GDObjectsFactory_Bullet__new_4 ; jsig IIII&gt;I
     add rsp, 32
     push rax
     call f_jr_fret ; jsig II&gt;I
@@ -6827,11 +6831,7 @@ f_Left__initFields: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L3:
     push qword [rbp+16]
     push 0
@@ -7259,7 +7259,11 @@ f_Left__m_setAnimation_1__pS: ; jsig II&gt;I
 .L2:
     cmp qword [rbp-40], 0
     jnz .L4
-    mov rax, [rbp-32]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>    mov rax, [rbp-32]
     add rax, 1
     movsxd rax, eax
     mov [rbp-32], rax
@@ -7396,11 +7400,7 @@ f_Left__m_setAnimation_1__pS: ; jsig II&gt;I
 ; jclass LeftGDObjectClassGDObjectFactory extends GDObjectFactory
 ; jfield LeftGDObjectClassGDObjectFactory jouter
 ; jfref LeftGDObjectClassGDObjectFactory jouter:GD0GDObjectsFactory
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment14">
-<xsl:text>; jouter LeftGDObjectClassGDObjectFactory GD0GDObjectsFactory
+; jouter LeftGDObjectClassGDObjectFactory GD0GDObjectsFactory
 section .data
 g_LeftGDObjectClassGDObjectFactory__sinit: dq 0
 section .text
@@ -7792,7 +7792,11 @@ f_Right__init_4: ; jsig IIIII&gt;I
     call f_GDObject__init_4 ; jsig IIIII&gt;I
     add rsp, 40
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L1
@@ -7922,11 +7926,7 @@ f_Right__m_getAnimation_1__pS: ; jsig II&gt;I
     add rsp, 8
     test rax, rax
     jz .L1
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -8356,7 +8356,11 @@ f_RightGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L1:
-    push qword [rbp+24]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>    push qword [rbp+24]
     call f_RightGDObjectClassGDObjectFactory__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -8471,11 +8475,7 @@ f_Fire__clinit: ; jsig &gt;I
     jmp .ret
 .L2:
     call f_jr_enter ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>    mov [rbp-8], rax
+    mov [rbp-8], rax
     call f_GDObject__clinit ; jsig &gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -8893,7 +8893,11 @@ f_Fire__m_getAnimation_1__pS: ; jsig II&gt;I
     add rsp, 16
     test rax, rax
     jz .L13
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>    push qword [rbp-8]
     push qword [rbp+24]
     call f_Fire__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
@@ -9026,11 +9030,7 @@ f_Fire__m_setAnimation_1__pS: ; jsig II&gt;I
     push qword [rbp-32]
     call f_Fire__uset_animation ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -9437,7 +9437,11 @@ f_ScoreTEXT__m_reset_0: ; jsig I&gt;I
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
-    mov [rbp-8], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>    mov [rbp-8], rax
     push qword [rbp+16]
     call f_ScoreTEXT__uget_initialVariables ; jsig I&gt;I
     add rsp, 8
@@ -9563,11 +9567,7 @@ f_ScoreTEXT__new_4: ; jsig IIII&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment18">
-<xsl:text>.L1:
+.L1:
     push qword [rbp-8]
     push qword [rbp-16]
     call f_jr_fret ; jsig II&gt;I
@@ -9954,7 +9954,11 @@ f_ScoreNUM__init_4: ; jsig IIIII&gt;I
     add rsp, 8
     push rax
     call f_GDObject__init_4 ; jsig IIIII&gt;I
-    add rsp, 40
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>    add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -10075,11 +10079,7 @@ f_ScoreNUMGDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment19">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -10477,7 +10477,11 @@ f_UFO__new_4: ; jsig IIII&gt;I
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
-    mov [rbp-8], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>    mov [rbp-8], rax
     push jcid_UFO
     push jsize_UFO
     call f_jnew ; jsig II&gt;I
@@ -10609,11 +10613,7 @@ f_UFO__m_getAnimation_1__pS: ; jsig II&gt;I
     push rax
     push qword [rbp-32]
     call f_jr_aget ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment20">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push rax
     call f_jr_fret ; jsig II&gt;I
     add rsp, 16
@@ -11033,7 +11033,11 @@ f_UFOGDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
     cmp qword [g_jexc], 0
     je .L1
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -11159,11 +11163,7 @@ f_Bomb__initFields: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment21">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L1:
     push qword [rbp+16]
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
@@ -11581,7 +11581,11 @@ f_Bomb__m_getAnimation_1__pS: ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
-.ret:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>.ret:
     mov rsp, rbp
     pop rbp
     ret
@@ -11718,11 +11722,7 @@ f_Bomb__m_setAnimation_1__pS: ; jsig II&gt;I
     cmp qword [g_jexc], 0
     je .L14
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment22">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -12126,7 +12126,11 @@ f_Count__init_4: ; jsig IIIII&gt;I
     mov [rbp-24], rax
     mov rax, [rbp+16]
     mov [rbp-32], rax
-    push qword [rbp+48]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>    push qword [rbp+48]
     push qword [rbp-16]
     push qword [rbp-24]
     push qword [rbp-32]
@@ -12245,11 +12249,7 @@ f_CountGDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
     call f_GDObjectFactory__clinit ; jsig &gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment23">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L3
     push qword [rbp-8]
@@ -12647,7 +12647,11 @@ f_BombTextNUM__new_4: ; jsig IIII&gt;I
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
-    push qword [rbp-16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>    push qword [rbp-16]
     push qword [rbp+40]
     push qword [rbp+32]
     push qword [rbp+24]
@@ -12763,11 +12767,7 @@ f_BombTextNUMGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment24">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L1
     push qword [rbp-8]
@@ -13164,7 +13164,11 @@ f_Base__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
     push qword [rbp-8]
     push qword [rbp+24]
     call f_Base__uget_stringUtil ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment25">
+<xsl:text>    add rsp, 8
     push rax
     call f_jgetf_EMPTY_STRING ; jsig I&gt;I
     add rsp, 8
@@ -13300,11 +13304,7 @@ f_Base__m_getAnimation_1__pS: ; jsig II&gt;I
     push rax
     push qword [rbp-16]
     call f_jm_compareTo_2__hSS ; jsig III&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment25">
-<xsl:text>    add rsp, 24
+    add rsp, 24
     test rax, rax
     sete al
     movzx eax, al
@@ -13717,7 +13717,11 @@ f_BaseGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     add rsp, 32
     push rax
     call f_jr_fret ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment26">
+<xsl:text>    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -13728,7 +13732,7 @@ f_BaseGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment26">
+<xsl:template name="fragment27">
 <xsl:text>;objectsGroupsAsString=,
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.canvas
@@ -14007,7 +14011,7 @@ f_GD1GDObjectsFactory__initFields: ; jsig I&gt;I
 .L10:
     push qword [rbp+16]
     push qword [rbp+16]
-    call f_BackgroundGDObjectClassGDObjectFactory__new_1 ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__new_1 ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_GD1GDObjectsFactory__uset_BackgroundGDObjectFactory ; jsig II&gt;I
@@ -14181,13 +14185,13 @@ f_GD1GDObjectsFactory__s_getInstance_0: ; jsig &gt;I
     call f_GD1GDObjectsFactory__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
-    xor eax, eax
-    jmp .ret
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment27">
-<xsl:text>.L0:
+<xsl:template name="fragment28">
+<xsl:text>    xor eax, eax
+    jmp .ret
+.L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     push qword [rbp-8]
@@ -14356,18 +14360,18 @@ f_GD1GDObjectsFactory__new_0: ; jsig &gt;I
     pop rbp
     ret
 
-; jclass Enemy extends GDObject
-; jfield Enemy jouter stringUtil tsUtil
-; jfref Enemy jouter:GD1GDObjectsFactory stringUtil:StringUtil tsUtil:TsUtil
-; jouter Enemy GD1GDObjectsFactory
+; jclass GD1GDObjectsFactory_Enemy extends GDObject
+; jfield GD1GDObjectsFactory_Enemy jouter stringUtil tsUtil
+; jfref GD1GDObjectsFactory_Enemy jouter:GD1GDObjectsFactory stringUtil:StringUtil tsUtil:TsUtil
+; jouter GD1GDObjectsFactory_Enemy GD1GDObjectsFactory
 section .data
-g_Enemy__sinit: dq 0
+g_GD1GDObjectsFactory_Enemy__sinit: dq 0
 section .text
-f_Enemy__clinit: ; jsig &gt;I
+f_GD1GDObjectsFactory_Enemy__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_Enemy__sinit], 0
+    cmp qword [g_GD1GDObjectsFactory_Enemy__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -14375,7 +14379,7 @@ f_Enemy__clinit: ; jsig &gt;I
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_Enemy__sinit], 1
+    mov qword [g_GD1GDObjectsFactory_Enemy__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -14405,7 +14409,7 @@ f_Enemy__clinit: ; jsig &gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Enemy__initFields: ; jsig I&gt;I
+f_GD1GDObjectsFactory_Enemy__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -14419,7 +14423,7 @@ f_Enemy__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Enemy__uset_stringUtil ; jsig II&gt;I
+    call f_GD1GDObjectsFactory_Enemy__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -14435,7 +14439,7 @@ f_Enemy__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_TsUtil__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Enemy__uset_tsUtil ; jsig II&gt;I
+    call f_GD1GDObjectsFactory_Enemy__uset_tsUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -14458,7 +14462,7 @@ f_Enemy__initFields: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Enemy__init_5: ; jsig IIIIII&gt;I
+f_GD1GDObjectsFactory_Enemy__init_5: ; jsig IIIIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -14471,7 +14475,7 @@ f_Enemy__init_5: ; jsig IIIIII&gt;I
     mov [rbp-8], rax
     push qword [rbp+56]
     push qword [rbp+48]
-    call f_Enemy__uset_jouter ; jsig II&gt;I
+    call f_GD1GDObjectsFactory_Enemy__uset_jouter ; jsig II&gt;I
     add rsp, 16
     mov rax, [rbp+40]
     mov [rbp-16], rax
@@ -14500,7 +14504,7 @@ f_Enemy__init_5: ; jsig IIIIII&gt;I
     jmp .ret
 .L1:
     push qword [rbp+56]
-    call f_Enemy__initFields ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Enemy__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -14523,11 +14527,11 @@ f_Enemy__init_5: ; jsig IIIIII&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Enemy__new_5: ; jsig IIIII&gt;I
+f_GD1GDObjectsFactory_Enemy__new_5: ; jsig IIIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_Enemy__clinit ; jsig &gt;I
+    call f_GD1GDObjectsFactory_Enemy__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -14535,8 +14539,8 @@ f_Enemy__new_5: ; jsig IIIII&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push jcid_Enemy
-    push jsize_Enemy
+    push jcid_GD1GDObjectsFactory_Enemy
+    push jsize_GD1GDObjectsFactory_Enemy
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
@@ -14546,7 +14550,7 @@ f_Enemy__new_5: ; jsig IIIII&gt;I
     push qword [rbp+32]
     push qword [rbp+24]
     push qword [rbp+16]
-    call f_Enemy__init_5 ; jsig IIIIII&gt;I
+    call f_GD1GDObjectsFactory_Enemy__init_5 ; jsig IIIIII&gt;I
     add rsp, 48
     cmp qword [g_jexc], 0
     je .L1
@@ -14566,7 +14570,7 @@ f_Enemy__new_5: ; jsig IIIII&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Enemy__m_reset_0: ; jsig I&gt;I
+f_GD1GDObjectsFactory_Enemy__m_reset_0: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -14578,7 +14582,7 @@ f_Enemy__m_reset_0: ; jsig I&gt;I
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     push qword [rbp+16]
-    call f_Enemy__uget_initialVariables ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Enemy__uget_initialVariables ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_reset_0 ; jsig I&gt;I
@@ -14605,18 +14609,18 @@ f_Enemy__m_reset_0: ; jsig I&gt;I
     pop rbp
     ret
 
-; jclass Background extends GDObject
-; jfield Background jouter globals stringUtil tsUtil ANIMATION_NAMES
-; jfref Background jouter:GD1GDObjectsFactory globals:GD1SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
-; jouter Background GD1GDObjectsFactory
+; jclass GD1GDObjectsFactory_Background extends GDObject
+; jfield GD1GDObjectsFactory_Background jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jfref GD1GDObjectsFactory_Background jouter:GD1GDObjectsFactory globals:GD1SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
+; jouter GD1GDObjectsFactory_Background GD1GDObjectsFactory
 section .data
-g_Background__sinit: dq 0
+g_GD1GDObjectsFactory_Background__sinit: dq 0
 section .text
-f_Background__clinit: ; jsig &gt;I
+f_GD1GDObjectsFactory_Background__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_Background__sinit], 0
+    cmp qword [g_GD1GDObjectsFactory_Background__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -14624,7 +14628,7 @@ f_Background__clinit: ; jsig &gt;I
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_Background__sinit], 1
+    mov qword [g_GD1GDObjectsFactory_Background__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -14654,7 +14658,7 @@ f_Background__clinit: ; jsig &gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__initFields: ; jsig I&gt;I
+f_GD1GDObjectsFactory_Background__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -14668,7 +14672,7 @@ f_Background__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GD1SpecialAnimationGlobals__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Background__uset_globals ; jsig II&gt;I
+    call f_GD1GDObjectsFactory_Background__uset_globals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -14683,8 +14687,12 @@ f_Background__initFields: ; jsig I&gt;I
 .L1:
     push qword [rbp+16]
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
-    push rax
-    call f_Background__uset_stringUtil ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment29">
+<xsl:text>    push rax
+    call f_GD1GDObjectsFactory_Background__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -14700,7 +14708,7 @@ f_Background__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_TsUtil__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Background__uset_tsUtil ; jsig II&gt;I
+    call f_GD1GDObjectsFactory_Background__uset_tsUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -14711,18 +14719,14 @@ f_Background__initFields: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment28">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L3:
     push qword [rbp+16]
     push 0
     call f_jr_newArrayR ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_Background__uset_ANIMATION_NAMES ; jsig II&gt;I
+    call f_GD1GDObjectsFactory_Background__uset_ANIMATION_NAMES ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -14745,7 +14749,7 @@ f_Background__initFields: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__m_reset_0: ; jsig I&gt;I
+f_GD1GDObjectsFactory_Background__m_reset_0: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -14757,7 +14761,7 @@ f_Background__m_reset_0: ; jsig I&gt;I
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     push qword [rbp+16]
-    call f_Background__uget_initialVariables ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Background__uget_initialVariables ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_reset_0 ; jsig I&gt;I
@@ -14783,7 +14787,7 @@ f_Background__m_reset_0: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__init_4: ; jsig IIIII&gt;I
+f_GD1GDObjectsFactory_Background__init_4: ; jsig IIIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 32
@@ -14796,7 +14800,7 @@ f_Background__init_4: ; jsig IIIII&gt;I
     mov [rbp-8], rax
     push qword [rbp+48]
     push qword [rbp+40]
-    call f_Background__uset_jouter ; jsig II&gt;I
+    call f_GD1GDObjectsFactory_Background__uset_jouter ; jsig II&gt;I
     add rsp, 16
     mov rax, [rbp+32]
     mov [rbp-16], rax
@@ -14827,7 +14831,7 @@ f_Background__init_4: ; jsig IIIII&gt;I
     jmp .ret
 .L1:
     push qword [rbp+48]
-    call f_Background__initFields ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Background__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -14850,11 +14854,11 @@ f_Background__init_4: ; jsig IIIII&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__new_4: ; jsig IIII&gt;I
+f_GD1GDObjectsFactory_Background__new_4: ; jsig IIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_Background__clinit ; jsig &gt;I
+    call f_GD1GDObjectsFactory_Background__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -14862,8 +14866,8 @@ f_Background__new_4: ; jsig IIII&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push jcid_Background
-    push jsize_Background
+    push jcid_GD1GDObjectsFactory_Background
+    push jsize_GD1GDObjectsFactory_Background
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
@@ -14872,7 +14876,7 @@ f_Background__new_4: ; jsig IIII&gt;I
     push qword [rbp+32]
     push qword [rbp+24]
     push qword [rbp+16]
-    call f_Background__init_4 ; jsig IIIII&gt;I
+    call f_GD1GDObjectsFactory_Background__init_4 ; jsig IIIII&gt;I
     add rsp, 40
     cmp qword [g_jexc], 0
     je .L1
@@ -14892,7 +14896,7 @@ f_Background__new_4: ; jsig IIII&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
+f_GD1GDObjectsFactory_Background__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -14907,7 +14911,7 @@ f_Background__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
     mov [rbp-16], rax
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_stringUtil ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Background__uget_stringUtil ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_EMPTY_STRING ; jsig I&gt;I
@@ -14921,7 +14925,7 @@ f_Background__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
+f_GD1GDObjectsFactory_Background__m_getAnimation_1__pS: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -14935,7 +14939,7 @@ f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
     mov rax, [rbp+16]
     mov [rbp-16], rax
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jr_alen ; jsig I&gt;I
@@ -14972,7 +14976,7 @@ f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
 .L5:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -14988,7 +14992,7 @@ f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
     jz .L6
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -15031,11 +15035,11 @@ f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
 .L12:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_tsUtil ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Background__uget_tsUtil ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -15055,7 +15059,7 @@ f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
     jz .L13
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -15105,7 +15109,7 @@ f_Background__m_getAnimation_1__pS: ; jsig II&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
+f_GD1GDObjectsFactory_Background__m_setAnimation_1__pS: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -15119,7 +15123,7 @@ f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
     mov rax, [rbp+16]
     mov [rbp-16], rax
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jr_alen ; jsig I&gt;I
@@ -15156,7 +15160,7 @@ f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
 .L5:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -15172,7 +15176,7 @@ f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
     jz .L6
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_animation ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Background__uget_animation ; jsig I&gt;I
     add rsp, 8
     cmp rax, [rbp-32]
     setne al
@@ -15184,7 +15188,7 @@ f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
     jz .L7
     push qword [rbp+24]
     push qword [rbp-32]
-    call f_Background__uset_animation ; jsig II&gt;I
+    call f_GD1GDObjectsFactory_Background__uset_animation ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -15206,7 +15210,11 @@ f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
 .L7:
     cmp qword [g_jexc], 0
     je .L10
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment30">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -15215,7 +15223,7 @@ f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
 .L10:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_Background__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jr_alen ; jsig I&gt;I
@@ -15275,24 +15283,20 @@ f_Background__m_setAnimation_1__pS: ; jsig II&gt;I
 .ret:
     mov rsp, rbp
     pop rbp
-</xsl:text>
-</xsl:template>
+    ret
 
-<xsl:template name="fragment29">
-<xsl:text>    ret
-
-; jclass BackgroundGDObjectClassGDObjectFactory extends GDObjectFactory
-; jfield BackgroundGDObjectClassGDObjectFactory jouter
-; jfref BackgroundGDObjectClassGDObjectFactory jouter:GD1GDObjectsFactory
-; jouter BackgroundGDObjectClassGDObjectFactory GD1GDObjectsFactory
+; jclass GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory extends GDObjectFactory
+; jfield GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory jouter
+; jfref GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory jouter:GD1GDObjectsFactory
+; jouter GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory GD1GDObjectsFactory
 section .data
-g_BackgroundGDObjectClassGDObjectFactory__sinit: dq 0
+g_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__sinit: dq 0
 section .text
-f_BackgroundGDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
+f_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_BackgroundGDObjectClassGDObjectFactory__sinit], 0
+    cmp qword [g_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -15300,7 +15304,7 @@ f_BackgroundGDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_BackgroundGDObjectClassGDObjectFactory__sinit], 1
+    mov qword [g_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -15330,7 +15334,7 @@ f_BackgroundGDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_BackgroundGDObjectClassGDObjectFactory__initFields: ; jsig I&gt;I
+f_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -15351,7 +15355,7 @@ f_BackgroundGDObjectClassGDObjectFactory__initFields: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_BackgroundGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
+f_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -15364,7 +15368,7 @@ f_BackgroundGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     mov [rbp-8], rax
     push qword [rbp+24]
     push qword [rbp+16]
-    call f_BackgroundGDObjectClassGDObjectFactory__uset_jouter ; jsig II&gt;I
+    call f_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__uset_jouter ; jsig II&gt;I
     add rsp, 16
     push qword [rbp+24]
     call f_GDObjectFactory__init_0 ; jsig I&gt;I
@@ -15381,7 +15385,7 @@ f_BackgroundGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     jmp .ret
 .L1:
     push qword [rbp+24]
-    call f_BackgroundGDObjectClassGDObjectFactory__initFields ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     push 0
@@ -15393,11 +15397,11 @@ f_BackgroundGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_BackgroundGDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
+f_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_BackgroundGDObjectClassGDObjectFactory__clinit ; jsig &gt;I
+    call f_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -15405,14 +15409,14 @@ f_BackgroundGDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push jcid_BackgroundGDObjectClassGDObjectFactory
-    push jsize_BackgroundGDObjectClassGDObjectFactory
+    push jcid_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory
+    push jsize_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
     push qword [rbp-16]
     push qword [rbp+16]
-    call f_BackgroundGDObjectClassGDObjectFactory__init_1 ; jsig II&gt;I
+    call f_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__init_1 ; jsig II&gt;I
     add rsp, 16
     cmp qword [g_jexc], 0
     je .L1
@@ -15432,7 +15436,7 @@ f_BackgroundGDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_BackgroundGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
+f_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 32
@@ -15451,13 +15455,13 @@ f_BackgroundGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     mov [rbp-32], rax
     push qword [rbp-8]
     push qword [rbp+40]
-    call f_BackgroundGDObjectClassGDObjectFactory__uget_jouter ; jsig I&gt;I
+    call f_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__uget_jouter ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-16]
     push qword [rbp-24]
     push qword [rbp-32]
-    call f_Background__new_4 ; jsig IIII&gt;I
+    call f_GD1GDObjectsFactory_Background__new_4 ; jsig IIII&gt;I
     add rsp, 32
     push rax
     call f_jr_fret ; jsig II&gt;I
@@ -15717,7 +15721,11 @@ f_Title__new_4: ; jsig IIII&gt;I
     call f_Title__init_4 ; jsig IIIII&gt;I
     add rsp, 40
     cmp qword [g_jexc], 0
-    je .L1
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment31">
+<xsl:text>    je .L1
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -15789,11 +15797,7 @@ f_TitleGDObjectClassGDObjectFactory__initFields: ; jsig I&gt;I
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_jexc], 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment30">
-<xsl:text>    je .L0
+    je .L0
     xor eax, eax
     jmp .ret
 .L0:
@@ -16226,7 +16230,11 @@ f_Instruction1GDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
     add rsp, 8
     test rax, rax
     jz .L3
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment32">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -16304,11 +16312,7 @@ f_Instruction1GDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
 .ret:
     mov rsp, rbp
     pop rbp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment31">
-<xsl:text>    ret
+    ret
 f_Instruction1GDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
@@ -16738,7 +16742,11 @@ f_Instruction2GDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     add rsp, 16
     push qword [rbp+24]
     call f_GDObjectFactory__init_0 ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment33">
+<xsl:text>    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -16809,11 +16817,7 @@ f_Instruction2GDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment32">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
@@ -17241,7 +17245,11 @@ f_Instruction1bGDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
     push qword [rbp-16]
     push qword [rbp+16]
     call f_Instruction1bGDObjectClassGDObjectFactory__init_1 ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment34">
+<xsl:text>    add rsp, 16
     cmp qword [g_jexc], 0
     je .L1
     push qword [rbp-8]

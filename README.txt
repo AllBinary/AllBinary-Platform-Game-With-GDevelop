@@ -40,6 +40,10 @@ AllBinary Platform.
 The platform can create builds for Android, J2ME, HTML5, and J2SE.
 (Allowing it to run on Android, Linux/Solaris, Windows, Mac, iOS, Chrome, and More)
 
+Thirdparty Libraries (other than OS/Platform libraries)
+
+JBox2d, Spine, Jolt Phyics, and Recast4j.
+
 Future Impl:
 
 Better GDevelop support.  Extensions specific to the AllBinary Platform.

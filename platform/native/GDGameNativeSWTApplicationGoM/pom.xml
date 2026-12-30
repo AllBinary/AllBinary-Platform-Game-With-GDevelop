@@ -1,6 +1,6 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>org.allbinary.game.minispacewars</groupId>
+    <groupId>org.allbinary.game.gd</groupId>
     <artifactId>GDGameNativeSWTApplicationGo</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
@@ -127,12 +127,21 @@
             <copygo dir="${mydev}/workinggo/j2me/games/GameSoundsJavaLibraryGoM/src/main/java" includes="org/allbinary/media/audio/CompositeSound.go"/>
             <copygo dir="${mydev}/workinggo/j2me/input/TouchButtonBaseJavaLibraryGoM/src/main/java" includes="org/allbinary/input/motion/button/BaseTouchInput.go"/>
             <copygo dir="${mydev}/workinggo/j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryGoM/src/main/java" includes="**/*.go"/>
+            <copygo dir="${mydev}/working_thirdpartygo/physics/jbox2d/jbox2d-libraryGo/src/main/java" includes="**/*.go"/>
+            <copygo dir="${mydev}/AllBinary-Platform-Integrationgo/data/json/json-20230227Go/src/main/java" includes="**/*.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/media/graphics/ImageCacheLazyJ2MEJavaLibraryGoM/src/main/java" includes="**/*.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/games/strategy/rts/RTSGameJavaLibraryGoM/src/main/java" includes="**/*.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/games/strategy/rts/AdvancedRTSGameJavaLibraryGoM/src/main/java" includes="**/*.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/games/arcade/platformer/TopViewGameBehaviorJavaLibraryGoM/src/main/java" includes="**/*.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/media/graphics/geography/map/RaceTrackGeographicMapLibraryGoM/src/main/java" includes="**/*.go"/>
             <copygo dir="${mydev}/GDGamesP/platform/j2se/GDGameJ2SEWithSWTGoM/src/main/java" includes="**/*.go"/>
             <copygo dir="${mydev}/GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryGoM/src/main/java" includes="**/*.go"/>
             <copygo dir="${mydev}/GDGamesP/platform/j2se/GDGamePCClientInfoJavaLibraryGoM/src/main/java" includes="**/*.go"/>
             <copygo dir="${mydev}/GDGamesP/GDGameBaseJavaLibraryGoM/src/main/java" includes="**/*.go"/>
             <copygo dir="${mydev}/GDGamesP/GDGamePreBaseJavaLibraryGoM/src/main/java" includes="**/*.go"/>
             <copygo dir="${mydev}/GDGamesP/GDGameGeneratedJavaLibraryGoM/src/main/java" includes="**/*.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/games/GameJ2MELibraryGoM/src/main/java" includes="org/allbinary/game/canvas/ABToGBUtil.go,org/allbinary/canvas/GameGlobalsFactory.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/games/strategy/rts/RTSGameJavaLibraryGoM/src/main/java" includes="org/allbinary/game/layer/PathFindingLayerInterface.go"/>
             <copygo dir="${mydev}/GDGamesP/GDGameJavaLibraryGoM/src/main/java" includes="**/*.go"/>
             <copygo dir="${mydev}/GDGamesP/GDGameTouchJavaLibraryGoM/src/main/java" includes="**/*.go"/>
             <copygo dir="${mydev}/GDGamesP/GDGameWavSoundsJavaLibraryGoM/src/main/java" includes="**/*.go"/>
@@ -149,6 +158,7 @@
           <fileset dir="${integration}/3.0.0/microemulator/microemu-avian-javase/src/main/resources" includes="org/microemu/device/default/**"/>
         </copy>
         <copy todir="${app}/resources/wav"><fileset dir="${waves}" includes="*.wav"/></copy>
+        <copy file="${mydev}/working_thirdparty/physics/jbox2d/LICENSE" tofile="${app}/licenses/JBox2D-LICENSE"/>
         <copy todir="${app}"><fileset dir="${game}/platformx/j2se/GDGameJ2SEWithSWTFastBuildApplicationM" includes="swt-*.dll"/></copy>
       </target></configuration></execution></executions>
     </plugin>

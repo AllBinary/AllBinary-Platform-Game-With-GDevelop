@@ -817,7 +817,7 @@
     }
 }
 
-@global export class Config extends JObject {
+export class Config extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Config";

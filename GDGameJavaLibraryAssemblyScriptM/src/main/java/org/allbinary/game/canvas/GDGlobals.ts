@@ -30,6 +30,7 @@
 // import org.allbinary.logic.NullUtil
 // import org.allbinary.string.CommonStrings
 // import org.allbinary.util.ArrayUtil
+// import java.util.function.Predicate
 
 @global export class GDGlobals extends JObject {
 
@@ -282,8 +283,8 @@
             return;
         } if (JThrowable.pending !== null) return;
         let player: Player | null = sound!.getPlayerP(); if (JThrowable.pending !== null) return;
-        jnp(this.soundChannels!.values()).removeIf(/* Otherwise - expression - LambdaExpr */ JavaCodeNotConvertedToAssemblyScript); if (JThrowable.pending !== null) return;
-        jnp(this.musicChannels!.values()).removeIf(/* Otherwise - expression - LambdaExpr */ JavaCodeNotConvertedToAssemblyScript); if (JThrowable.pending !== null) return;
+        jnp(this.soundChannels!.values()).removeIf(new GDGlobals_Anon_unloadAudio_1().jinit_GDGlobals_Anon_unloadAudio_1_1(player)); if (JThrowable.pending !== null) return;
+        jnp(this.musicChannels!.values()).removeIf(new GDGlobals_Anon_unloadAudio_2().jinit_GDGlobals_Anon_unloadAudio_2_1(player)); if (JThrowable.pending !== null) return;
         this.songVolumes!.remove1(player); if (JThrowable.pending !== null) return;
         player!.stop(); if (JThrowable.pending !== null) return;
         player!.deallocate(); if (JThrowable.pending !== null) return;
@@ -465,6 +466,58 @@
             this.player = player;
             this.volume = volume;
             return this;
+        }
+}
+
+@global export class GDGlobals_Anon_unloadAudio_1 extends JObject implements Predicate<Channel | null> {
+
+    jclassName(): string {
+        return "org.allbinary.game.canvas.GDGlobals_Anon_unloadAudio_1";
+    }
+    player: Player | null = null;
+
+    jfields_GDGlobals_Anon_unloadAudio_1(): void {
+        
+    }
+        
+
+        jinit_GDGlobals_Anon_unloadAudio_1_1(player: Player | null): GDGlobals_Anon_unloadAudio_1 {
+            if (JThrowable.pending !== null) return this;
+            super.jinit_JObject_0();
+            this.jfields_GDGlobals_Anon_unloadAudio_1();
+            this.player = player;
+            return this;
+        }
+        
+
+        test(channel: Channel | null): bool {
+            return channel!.player == this.player;
+        }
+}
+
+@global export class GDGlobals_Anon_unloadAudio_2 extends JObject implements Predicate<Channel | null> {
+
+    jclassName(): string {
+        return "org.allbinary.game.canvas.GDGlobals_Anon_unloadAudio_2";
+    }
+    player: Player | null = null;
+
+    jfields_GDGlobals_Anon_unloadAudio_2(): void {
+        
+    }
+        
+
+        jinit_GDGlobals_Anon_unloadAudio_2_1(player: Player | null): GDGlobals_Anon_unloadAudio_2 {
+            if (JThrowable.pending !== null) return this;
+            super.jinit_JObject_0();
+            this.jfields_GDGlobals_Anon_unloadAudio_2();
+            this.player = player;
+            return this;
+        }
+        
+
+        test(channel: Channel | null): bool {
+            return channel!.player == this.player;
         }
 }
 

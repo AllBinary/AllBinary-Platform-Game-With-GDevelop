@@ -1831,7 +1831,7 @@
 }
 
 //ObjectsGroups - GDObject
-@global export class Enemy extends GDObject {
+export class Enemy extends GDObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Enemy";
@@ -1865,7 +1865,7 @@
 }
 
 //Generic GDObject
-@global export class Background extends GDObject {
+export class Background extends GDObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Background";
@@ -1944,7 +1944,7 @@
         }
 }
 
-@global export class BackgroundGDObjectClassGDObjectFactory extends GDObjectFactory {
+export class BackgroundGDObjectClassGDObjectFactory extends GDObjectFactory {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.BackgroundGDObjectClassGDObjectFactory";

@@ -9,7 +9,7 @@ public final class Spine43Test extends TestCase {
     private static final String HEADER = "{\"skeleton\":{\"spine\":\"4.3.0\"},";
 
     private static GDSpineAnimation layers() {
-        return GDSpineAnimation.readJson(Spine43Test.HEADER
+        return GDSpineAnimation.readJsonWithoutAtlas(Spine43Test.HEADER
                 + "\"bones\":[{\"name\":\"root\",\"x\":2},{\"name\":\"child\",\"parent\":\"root\"}],"
                 + "\"animations\":{\"base\":{\"bones\":{\"root\":{\"translate\":[{\"x\":4,\"y\":6},{\"time\":1,\"x\":8,\"y\":10}]}}},"
                 + "\"wave\":{\"bones\":{\"root\":{\"translatex\":[{\"value\":20},{\"time\":1,\"value\":20}]},"
@@ -20,7 +20,7 @@ public final class Spine43Test extends TestCase {
     public void testSparseLayerAndAdditivePlayback() {
         final GDSpineAnimation player = Spine43Test.layers();
         final Bone root = player.getSkeleton().getRootBone();
-        assertTrue(player.setAnimation("base", false));
+        assertTrue(player.setAnimationLooping("base", false));
         assertTrue(player.setTrack(3, "wave", true, 0.5f, false));
         assertEquals(14f, root.getX(), 0.001f);
         assertEquals(6f, root.getY(), 0.001f);
@@ -29,11 +29,11 @@ public final class Spine43Test extends TestCase {
         assertEquals(45f, player.getSkeleton().findBone("child").getRotation(), 0.001f);
         assertTrue(player.setTrack(3, "wave", true, 0.5f, true));
         assertEquals(18f, root.getX(), 0.001f);
-        assertEquals(0.5f, player.getTime(3), 0f);
+        assertEquals(0.5f, player.getTrackTime(3), 0f);
         player.getState().getCurrent(3).setTimeScale(0.5f);
         player.advanceMillis(500);
         assertEquals(20f, root.getX(), 0.001f);
-        assertEquals(0.75f, player.getTime(3), 0.001f);
+        assertEquals(0.75f, player.getTrackTime(3), 0.001f);
         player.advanceMillis(500);
         assertEquals(20f, root.getX(), 0.001f);
         assertTrue(player.isPlaying());
@@ -45,7 +45,7 @@ public final class Spine43Test extends TestCase {
 
     public void testMixReleasesUnkeyedChannels() {
         final GDSpineAnimation player = Spine43Test.layers();
-        player.setAnimation("base", true);
+        player.setAnimationLooping("base", true);
         player.setTrack(1, "wave", true, 0.5f, false);
         player.setMix("wave", "idle", 1f);
         player.setTrack(1, "idle", true, 0.75f, false);
@@ -64,7 +64,7 @@ public final class Spine43Test extends TestCase {
 
     public void testQueueKeepsOvershootAndMixProgress() {
         final GDSpineAnimation player = Spine43Test.layers();
-        player.setAnimation("base", false);
+        player.setAnimationLooping("base", false);
         player.setMix("base", "wave", 0.5f);
         final AnimationState.TrackEntry next = player.addAnimation(0, "wave", false, 0f);
         assertEquals(0.5f, next.getDelay(), 0f);
@@ -84,7 +84,7 @@ public final class Spine43Test extends TestCase {
                 + "\"animations\":{\"first\":{\"events\":[{\"time\":0.5,\"name\":\"cue\",\"int\":1}]},"
                 + "\"second\":{\"events\":[{\"time\":0.5,\"name\":\"cue\",\"int\":2}]},"
                 + "\"last\":{\"events\":[{\"time\":0.25,\"name\":\"cue\",\"int\":3}]}}}";
-        final GDSpineAnimation player = GDSpineAnimation.readJson(json);
+        final GDSpineAnimation player = GDSpineAnimation.readJsonWithoutAtlas(json);
         final StringBuilder notifications = new StringBuilder();
         player.getState().addListener(new AnimationState.AnimationStateAdapter() {
             @Override
@@ -96,7 +96,7 @@ public final class Spine43Test extends TestCase {
             @Override
             public void end(final int index) { notifications.append('E'); }
         });
-        player.setAnimation("first", false);
+        player.setAnimationLooping("first", false);
         player.addAnimation(0, "second", false, 0f);
         player.addAnimation(0, "last", false, 0f);
         player.advanceMillis(1250);
@@ -116,10 +116,10 @@ public final class Spine43Test extends TestCase {
                 + "\"physics\":{\"swing\":{\"gravity\":[{\"value\":2}]}}},"
                 + "\"blue\":{\"slots\":{\"badge\":{\"rgba\":[{\"color\":\"0000ffff\"}],\"attachment\":[{\"name\":\"b\"}]}},"
                 + "\"physics\":{\"swing\":{\"gravity\":[{\"value\":6}]}}}}}";
-        final GDSpineAnimation player = GDSpineAnimation.readJson(json);
+        final GDSpineAnimation player = GDSpineAnimation.readJsonWithoutAtlas(json);
         player.setMix("red", "blue", 1f);
-        player.setAnimation("red", false);
-        player.setAnimation("blue", false);
+        player.setAnimationLooping("red", false);
+        player.setAnimationLooping("blue", false);
         assertEquals("a", player.getDraw(0).getName());
         player.advanceMillis(500);
         assertEquals("b", player.getDraw(0).getName());
@@ -140,8 +140,8 @@ public final class Spine43Test extends TestCase {
                 + "\"mix\":[{\"value\":0},{\"time\":1,\"value\":1}]}}},"
                 + "\"pose\":{\"bones\":{\"root\":{\"translatex\":[{},{\"time\":1,\"value\":20}]}},"
                 + "\"slider\":{\"outer\":{\"time\":[{\"value\":1}]}}}}}";
-        final GDSpineAnimation player = GDSpineAnimation.readJson(json);
-        player.setAnimation("master", false);
+        final GDSpineAnimation player = GDSpineAnimation.readJsonWithoutAtlas(json);
+        player.setAnimationLooping("master", false);
         player.advanceMillis(500);
         assertEquals(5f, player.getSkeleton().getRootBone().getWorldX(), 0.001f);
         player.refreshPose();
@@ -155,7 +155,7 @@ public final class Spine43Test extends TestCase {
                 + "\"events\":{\"cue\":{\"audio\":\"cue.wav\",\"volume\":0.75,\"balance\":-0.5}},"
                 + "\"animations\":{\"play\":{\"events\":[{\"name\":\"cue\",\"int\":0},{\"time\":0.5,\"name\":\"cue\",\"int\":1},"
                 + "{\"time\":0.5,\"name\":\"cue\",\"int\":2,\"balance\":0.25},{\"time\":1,\"name\":\"cue\",\"int\":3}]}}}";
-        final GDSpineAnimation player = GDSpineAnimation.readJson(json);
+        final GDSpineAnimation player = GDSpineAnimation.readJsonWithoutAtlas(json);
         player.setAnimation("play");
         assertEquals(1, player.getEvents().size());
         player.advanceMillis(3500);
@@ -184,7 +184,7 @@ public final class Spine43Test extends TestCase {
                 + "\"bones\":[\"upper\"],\"properties\":{\"x\":{\"to\":{\"x\":{}}}}}],"
                 + "\"skins\":[{\"name\":\"default\",\"attachments\":{\"face\":{\"badge\":{\"width\":1,\"height\":1}}}},"
                 + "{\"name\":\"worn\",\"bones\":[\"lower\"],\"transform\":[\"follow\"]},{\"name\":\"loose\",\"bones\":[\"lower\"]}]}";
-        final GDSpineAnimation player = GDSpineAnimation.readJson(json);
+        final GDSpineAnimation player = GDSpineAnimation.readJsonWithoutAtlas(json);
         final Bone lower = player.getSkeleton().findBone("lower");
         assertFalse(lower.isActive());
         assertEquals(0, player.getDrawCount());
@@ -209,8 +209,8 @@ public final class Spine43Test extends TestCase {
                 + "{\"name\":\"aim\",\"type\":\"ik\",\"target\":\"goal\",\"bones\":[\"arm\"]}],"
                 + "\"skins\":[{\"name\":\"on\",\"physics\":[\"spring\"],\"bones\":[\"goal\"]},{\"name\":\"off\"}],"
                 + "\"animations\":{\"play\":{\"bones\":{\"root\":{\"rotate\":[{},{\"time\":2}]}}}}}";
-        final GDSpineAnimation player = GDSpineAnimation.readJson(json);
-        player.setAnimation("play", false);
+        final GDSpineAnimation player = GDSpineAnimation.readJsonWithoutAtlas(json);
+        player.setAnimationLooping("play", false);
         final Bone arm = player.getSkeleton().findBone("arm");
         player.advanceMillis(250);
         assertEquals(0f, arm.getWorldRotationX(), 0.001f);
@@ -234,9 +234,9 @@ public final class Spine43Test extends TestCase {
                 + "\"skins\":[{\"name\":\"on\",\"slider\":[\"slide\"]},{\"name\":\"off\"}],"
                 + "\"animations\":{\"sample\":{\"bones\":{\"output\":{\"translatey\":[{},{\"time\":1,\"value\":8}]}}},"
                 + "\"master\":{\"bones\":{\"control\":{\"translatex\":[{},{\"time\":1,\"value\":4}]}}}}}";
-        final GDSpineAnimation animation = GDSpineAnimation.readJson(json);
+        final GDSpineAnimation animation = GDSpineAnimation.readJsonWithoutAtlas(json);
         final Bone output = animation.getSkeleton().findBone("output");
-        animation.setAnimation("master", false);
+        animation.setAnimationLooping("master", false);
         assertEquals(0f, output.getWorldY(), 0.001f);
         animation.setSkin("on");
         assertEquals(4f, output.getWorldY(), 0.001f);
@@ -255,8 +255,8 @@ public final class Spine43Test extends TestCase {
         final String move = "{\"name\":\"move\",\"type\":\"transform\",\"source\":\"control\",\"bones\":[\"goal\"],"
                 + "\"properties\":{\"x\":{\"to\":{\"x\":{}}},\"y\":{\"to\":{\"y\":{}}}}}";
         final String ik = "{\"name\":\"arm-ik\",\"type\":\"ik\",\"target\":\"goal\",\"bones\":[\"arm\"]}";
-        final GDSpineAnimation moved = GDSpineAnimation.readJson(prefix + move + "," + ik + "]}");
-        final GDSpineAnimation original = GDSpineAnimation.readJson(prefix + ik + "," + move + "]}");
+        final GDSpineAnimation moved = GDSpineAnimation.readJsonWithoutAtlas(prefix + move + "," + ik + "]}");
+        final GDSpineAnimation original = GDSpineAnimation.readJsonWithoutAtlas(prefix + ik + "," + move + "]}");
         assertEquals(3f, moved.getSkeleton().findBone("tip").getWorldY(), 0.001f);
         assertEquals(0f, original.getSkeleton().findBone("tip").getWorldY(), 0.001f);
     }
@@ -267,8 +267,8 @@ public final class Spine43Test extends TestCase {
                 + "\"constraints\":[{\"type\":\"physics\",\"name\":\"spring\",\"bone\":\"root\","
                 + "\"x\":1,\"y\":1,\"fps\":8,\"strength\":0,\"damping\":1,\"wind\":1,\"gravity\":2}],"
                 + "\"animations\":{\"play\":{\"physics\":{\"spring\":{\"reset\":[{\"time\":0.5},{\"time\":2}]}}}}}";
-        final GDSpineAnimation animation = GDSpineAnimation.readJson(json);
-        animation.setAnimation("play", false);
+        final GDSpineAnimation animation = GDSpineAnimation.readJsonWithoutAtlas(json);
+        animation.setAnimationLooping("play", false);
         final Bone root = animation.getSkeleton().getRootBone();
         final Bone child = animation.getSkeleton().findBone("tip");
         // At each fixed-step boundary Spine renders the previous integrated offset.
@@ -292,8 +292,8 @@ public final class Spine43Test extends TestCase {
                 + "\"constraints\":[{\"type\":\"physics\",\"name\":\"swing\",\"bone\":\"base\","
                 + "\"rotate\":1,\"gravityGlobal\":true,\"strength\":0,\"damping\":1}],"
                 + "\"animations\":{\"move\":{\"physics\":{\"\":{\"gravity\":[{\"value\":1},{\"time\":1,\"value\":3}]}}}}}";
-        final GDSpineAnimation animation = GDSpineAnimation.readJson(json);
-        animation.setAnimation("move", false);
+        final GDSpineAnimation animation = GDSpineAnimation.readJsonWithoutAtlas(json);
+        animation.setAnimationLooping("move", false);
         animation.advanceMillis(500);
         assertEquals(2f, animation.getSkeleton().getPhysicsConstraint(0).getGravity(), 0.0001f);
         assertTrue(animation.getSkeleton().getRootBone().getWorldRotationX() < -5f);
@@ -304,8 +304,8 @@ public final class Spine43Test extends TestCase {
                 + "{\"name\":\"child\",\"parent\":\"root\",\"x\":5}],"
                 + "\"animations\":{\"move\":{\"bones\":{\"child\":{\"inherit\":[{\"inherit\":\"noScale\"},"
                 + "{\"time\":0.5,\"inherit\":\"onlyTranslation\"},{\"time\":1,\"inherit\":\"normal\"}]}}}}}";
-        final GDSpineAnimation player = GDSpineAnimation.readJson(json);
-        player.setAnimation("move", false);
+        final GDSpineAnimation player = GDSpineAnimation.readJsonWithoutAtlas(json);
+        player.setAnimationLooping("move", false);
         final Bone child = player.getSkeleton().findBone("child");
         assertEquals(1f, child.getC(), 0.0001f);
         player.advanceMillis(500);
@@ -325,11 +325,11 @@ public final class Spine43Test extends TestCase {
                 + "\"constraints\":[{\"name\":\"aim\",\"type\":\"ik\",\"bones\":[\"upper\",\"lower\"],"
                 + "\"stretch\":true,\"scaleY\":\"uniform\",\"target\":\"target\"}],"
                 + "\"animations\":{\"move\":{\"ik\":{\"aim\":[{\"stretch\":true},{\"time\":1,\"softness\":2}]}}}}";
-        final GDSpineAnimation animation = GDSpineAnimation.readJson(json);
+        final GDSpineAnimation animation = GDSpineAnimation.readJsonWithoutAtlas(json);
         final Bone upper = animation.getSkeleton().findBone("upper");
         assertEquals(1.5f, upper.getA(), 0.00001f);
         assertEquals(1.5f, upper.getD(), 0.00001f);
-        animation.setAnimation("move", false);
+        animation.setAnimationLooping("move", false);
         animation.advanceMillis(1000);
         assertEquals(1f, upper.getA(), 0.00001f);
     }
@@ -343,8 +343,8 @@ public final class Spine43Test extends TestCase {
                 + "\"external\":{\"e\":{}},\"b\":{\"b\":{}}}}],"
                 + "\"animations\":{\"swap\":{\"drawOrderFolder\":[{\"slots\":[\"a\",\"b\"],\"keys\":["
                 + "{\"time\":0.2,\"offsets\":[{\"slot\":\"a\",\"offset\":1}]},{\"time\":1}]}]}}}";
-        final GDSpineAnimation player = GDSpineAnimation.readJson(json);
-        player.setAnimation("swap", false);
+        final GDSpineAnimation player = GDSpineAnimation.readJsonWithoutAtlas(json);
+        player.setAnimationLooping("swap", false);
         assertEquals("a", player.getDraw(0).getName());
         player.update(0.5f);
         assertEquals("b", player.getDraw(0).getName());
@@ -362,8 +362,8 @@ public final class Spine43Test extends TestCase {
                 + "{\"time\":1,\"value\":20}]}}},\"master\":{\"slider\":{\"slide\":{"
                 + "\"time\":[{\"value\":0},{\"time\":1,\"value\":1}],"
                 + "\"mix\":[{\"value\":0},{\"time\":1,\"value\":1}]}}}}}";
-        final GDSpineAnimation player = GDSpineAnimation.readJson(json);
-        assertTrue(player.setAnimation("master", false));
+        final GDSpineAnimation player = GDSpineAnimation.readJsonWithoutAtlas(json);
+        assertTrue(player.setAnimationLooping("master", false));
         player.advanceMillis(500);
         assertEquals(5f, player.getSkeleton().getRootBone().getWorldX(), 0.001f);
         player.advanceMillis(250);
@@ -378,8 +378,8 @@ public final class Spine43Test extends TestCase {
                 + "\"animation\":\"pose\",\"bone\":\"source\",\"property\":\"x\",\"local\":true,\"from\":2,\"scale\":0.1}],"
                 + "\"animations\":{\"pose\":{\"bones\":{\"child\":{\"sheary\":[{},{\"time\":1,\"value\":50}]}}},"
                 + "\"master\":{\"bones\":{\"source\":{\"translatex\":[{},{\"time\":1,\"value\":10}]}}}}}";
-        final GDSpineAnimation player = GDSpineAnimation.readJson(json);
-        player.setAnimation("master", false);
+        final GDSpineAnimation player = GDSpineAnimation.readJsonWithoutAtlas(json);
+        player.setAnimationLooping("master", false);
         player.update(0.5f);
         final Bone child = player.getSkeleton().findBone("child");
         assertEquals(30f, child.getShearY(), 0.001f);
@@ -393,10 +393,10 @@ public final class Spine43Test extends TestCase {
                 + "{\"name\":\"target\",\"parent\":\"root\",\"y\":10}],"
                 + "\"constraints\":[{\"name\":\"point\",\"type\":\"ik\",\"bones\":[\"arm\"],\"target\":\"target\"}],"
                 + "\"animations\":{\"reach\":{\"ik\":{\"point\":[{\"mix\":0},{\"time\":1,\"mix\":1}]}}}}";
-        final GDSpineAnimation player = GDSpineAnimation.readJson(json);
+        final GDSpineAnimation player = GDSpineAnimation.readJsonWithoutAtlas(json);
         final Bone arm = player.getSkeleton().findBone("arm");
         assertEquals(90f, arm.getWorldRotationX(), 0.001f);
-        player.setAnimation("reach", false);
+        player.setAnimationLooping("reach", false);
         assertEquals(0f, arm.getWorldRotationX(), 0.001f);
         player.advanceMillis(500);
         assertEquals(45f, arm.getWorldRotationX(), 0.001f);

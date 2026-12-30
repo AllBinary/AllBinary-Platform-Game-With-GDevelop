@@ -321,7 +321,7 @@
     this.gamepadTester = GDGamepadTester.NONE;
     this.weaponHud = GDWeaponHud.EMPTY;
     this.characterSelector = GDCharacterSelector.EMPTY;
-    this.questPanel = GDQuestUI.Panel!.EMPTY;
+    this.questPanel = Panel.EMPTY;
     this.gameOverDialog = GDGameOverDialog.EMPTY;
     this.dialogueBox = GDDialogueBox.EMPTY;
     this.transition = GDFlashTransition.NONE;
@@ -1200,8 +1200,8 @@
             return;
         } if (JThrowable.pending !== null) return;
         let mask: GDObject | null = source!.gdObject;
-        let width: i32 = JMath.round(mask!.width * JMath.abs(mask!.scaleX)); if (JThrowable.pending !== null) return;
-        let height: i32 = JMath.round(mask!.height * JMath.abs(mask!.scaleY)); if (JThrowable.pending !== null) return;
+        let width: i32 = JMath.roundf(f32(mask!.width) * JMath.abs(mask!.scaleX)); if (JThrowable.pending !== null) return;
+        let height: i32 = JMath.roundf(f32(mask!.height) * JMath.abs(mask!.scaleY)); if (JThrowable.pending !== null) return;
         if (width <= 0 || height <= 0) {
             return;
         }
@@ -1296,7 +1296,7 @@
                     jnn(this.gameOverDialog).paint(graphics, x, y, jnn(this.gdObject).width, jnn(this.gdObject).height); if (JThrowable.pending !== null) break;
                     { if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; }
                 } if (JThrowable.pending !== null) break;
-                if (this.questPanel != jnn(GDQuestUI.Panel).EMPTY) { if (JThrowable.pending !== null) break;
+                if (this.questPanel != Panel.EMPTY) { if (JThrowable.pending !== null) break;
                     jnn(this.questPanel).paint(graphics, x, y); if (JThrowable.pending !== null) break;
                     { if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; }
                 } if (JThrowable.pending !== null) break;
@@ -1334,7 +1334,7 @@
                     if (this.pathFrame_f) {
                         let sx: f32 = JMath.abs(jnn(this.gdObject).scaleX); if (JThrowable.pending !== null) break;
                         let sy: f32 = JMath.abs(jnn(this.gdObject).scaleY); if (JThrowable.pending !== null) break;
-                        { const jarg1 = graphics; const jarg2 = x - (<i32>(JMath.round(this.pathOriginX * (<f64>(sx))))); const jarg3 = y - (<i32>(JMath.round(this.pathOriginY * (<f64>(sy))))); const jarg4 = jnn(this.gdObject).Angle_0(); const jarg5 = JMath.round((<f32>(jnn(this.gdObject).width)) * sx); const jarg6 = JMath.round((<f32>(jnn(this.gdObject).height)) * sy); if (JThrowable.pending !== null) break; jnn(image).draw_6(jarg1, jarg2, jarg3, jarg4, jarg5, jarg6); } if (JThrowable.pending !== null) break;
+                        { const jarg1 = graphics; const jarg2 = x - (<i32>(JMath.round(this.pathOriginX * (<f64>(sx))))); const jarg3 = y - (<i32>(JMath.round(this.pathOriginY * (<f64>(sy))))); const jarg4 = jnn(this.gdObject).Angle_0(); const jarg5 = JMath.roundf((<f32>(jnn(this.gdObject).width)) * sx); const jarg6 = JMath.roundf((<f32>(jnn(this.gdObject).height)) * sy); if (JThrowable.pending !== null) break; jnn(image).draw_6(jarg1, jarg2, jarg3, jarg4, jarg5, jarg6); } if (JThrowable.pending !== null) break;
                     } else if (JArrays.len(this.panelMargins) > 0) { if (JThrowable.pending !== null) break;
                         jnn(image).panel(graphics, x, y, jnn(this.gdObject).width, jnn(this.gdObject).height, this.panelMargins, this.panelTiled); if (JThrowable.pending !== null) break;
                     } else { if (JThrowable.pending !== null) break; if (this.tiledImage) {

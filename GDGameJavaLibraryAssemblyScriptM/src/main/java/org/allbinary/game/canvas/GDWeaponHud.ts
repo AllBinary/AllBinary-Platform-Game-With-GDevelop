@@ -116,7 +116,7 @@
 
     select(index: i32, frame: i64): void {
         if (JThrowable.pending !== null) return;
-        if (index < 1 || index > this.slots!.size() || this.selected_f == index || jnp(this.slots!.get(index - 1)).locked) { if (JThrowable.pending !== null) return;
+        if (index < 1 || index > this.slots!.size() || this.selected_f == index || changetype<Slot>(this.slots!.get(index - 1)).locked) { if (JThrowable.pending !== null) return;
             return;
         } if (JThrowable.pending !== null) return;
         this.selected_f = index;
@@ -183,7 +183,7 @@
         let color: i32 = graphics!.getColor(); if (JThrowable.pending !== null) return;
         let accent: i32 = (now < this.flashUntil ? this.flashColor : (slot!.magazine >= 0 && slot!.magazine * 4 <= slot!.capacity ? GDWeaponHud.LOW : GDWeaponHud.ACTIVE));
         GDSettingsDialog.box(graphics, x, y, this.width, this.height, GDWeaponHud.PANEL); if (JThrowable.pending !== null) return;
-        let label: string | null = (slot!.magazine < 0 ? "Unlimited" : jstr(jstr(slot!.magazine) + jstr(" / ")) + jstr(((slot!.reserve < 0 ? "Unlimited" : slot!.reserve))));
+        let label: string | null = (slot!.magazine < 0 ? "Unlimited" : jstr(jstr(slot!.magazine) + jstr(" / ")) + jstr(((slot!.reserve < 0 ? "Unlimited" : jstr(slot!.reserve)))));
         GDSettingsDialog.text(graphics, slot!.name, x + 8, y + this.height / 6, GDWeaponHud.TEXT); if (JThrowable.pending !== null) return;
         GDSettingsDialog.text(graphics, label, x + 8, y + this.height * 2 / 5, accent); if (JThrowable.pending !== null) return;
         let fill: f64 = (this.remaining > 0.0 && this.duration > 0.0 ? JMath.max(0, 1.0 - this.remaining / this.duration) : (slot!.magazine < 0 ? 1 : (<f64>(slot!.magazine)) / (<f64>(slot!.capacity)))); if (JThrowable.pending !== null) return;
@@ -196,13 +196,13 @@
             let w: i32 = JArrays.get(this.bounds, at + 2); if (JThrowable.pending !== null) return;
             let h: i32 = JArrays.get(this.bounds, at + 3); if (JThrowable.pending !== null) return;
             GDSettingsDialog.box(graphics, left, top, w, h, (this.selected_f == i + 1 ? accent : GDWeaponHud.DISABLED)); if (JThrowable.pending !== null) return;
-            GDSettingsDialog.text(graphics, (jnp(this.slots!.get(i)).locked ? "-" : JInteger.toString1(i + 1)), left + w / 2 - 4, top + h / 2, (this.selected_f == i + 1 ? GDWeaponHud.PANEL : GDWeaponHud.TEXT)); if (JThrowable.pending !== null) return;
+            GDSettingsDialog.text(graphics, (changetype<Slot>(this.slots!.get(i)).locked ? "-" : JInteger.toString1(i + 1)), left + w / 2 - 4, top + h / 2, (this.selected_f == i + 1 ? GDWeaponHud.PANEL : GDWeaponHud.TEXT)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         graphics!.setColor(color); if (JThrowable.pending !== null) return;
     }
 }
 
-@global export class Slot extends JObject {
+export class Slot extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Slot";

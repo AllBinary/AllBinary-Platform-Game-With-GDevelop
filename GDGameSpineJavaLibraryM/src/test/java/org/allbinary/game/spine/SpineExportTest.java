@@ -39,7 +39,7 @@ public final class SpineExportTest extends TestCase {
         final String suffix = edition.isEmpty() ? "" : "-" + edition;
         try (final InputStream json = Files.newInputStream(folder.resolve(name + suffix + ".json"));
                 final InputStream atlas = Files.newInputStream(folder.resolve(name + "-pma.atlas"))) {
-            return GDSpineAnimation.readJson(json, atlas);
+            return GDSpineAnimation.readJsonStreams(json, atlas);
         }
     }
 
@@ -47,7 +47,7 @@ public final class SpineExportTest extends TestCase {
         assertTrue(animation.getSkeleton().getData().getVersion().startsWith("4.3"));
         for (int i = 0; i < animation.getSkeleton().getData().getAnimations().size(); i++) {
             final Animation clip = (Animation) animation.getSkeleton().getData().getAnimations().get(i);
-            animation.setAnimation(clip.getName(), false);
+            animation.setAnimationLooping(clip.getName(), false);
             animation.restart();
             for (int step = 0; step < 16; step++) {
                 animation.update(clip.getDuration() / 16f);
@@ -58,7 +58,7 @@ public final class SpineExportTest extends TestCase {
 
     public void testSpineboy() throws Exception {
         final GDSpineAnimation animation = SpineExportTest.upstream("spineboy", "ess");
-        animation.setAnimation("run", false);
+        animation.setAnimationLooping("run", false);
         animation.advanceMillis(300);
         assertEquals(1, animation.getEvents().size());
         final Event event = (Event) animation.getEvents().get(0);
@@ -86,7 +86,7 @@ public final class SpineExportTest extends TestCase {
     public void testCloudPotPhysics() throws Exception {
         final GDSpineAnimation animation = SpineExportTest.upstream("cloud-pot", "");
         assertEquals(26, animation.getSkeleton().getPhysicsConstraintCount());
-        assertTrue(animation.setAnimation("rain", true));
+        assertTrue(animation.setAnimationLooping("rain", true));
         final float start = animation.getSkeleton().findBone("rain-white").getWorldY();
         for (int i = 0; i < 10; i++) { animation.advanceMillis(16); }
         final float moved = animation.getSkeleton().findBone("rain-white").getWorldY();
@@ -98,7 +98,7 @@ public final class SpineExportTest extends TestCase {
         final Path examples = Paths.get(System.getProperty("gd.spine.examples"));
         try (final InputStream json = Files.newInputStream(examples.resolve(path + ".json"));
                 final InputStream atlas = Files.newInputStream(examples.resolve(path + ".atlas"))) {
-            return GDSpineAnimation.readJson(json, atlas);
+            return GDSpineAnimation.readJsonStreams(json, atlas);
         }
     }
 
@@ -140,7 +140,7 @@ public final class SpineExportTest extends TestCase {
         SpineExportTest.inspect(animation, "PSX Disk.png");
         animation.advanceMillis(1000);
         assertEquals(0f, animation.getSkeleton().findBone("ArtBone").getRotation(), 0.001f);
-        assertTrue(animation.setAnimation("Disk Back", false));
+        assertTrue(animation.setAnimationLooping("Disk Back", false));
         assertEquals("Disc Art", animation.getDraw(0).getSlotName());
         animation.advanceMillis(500);
         assertEquals(3.925f, animation.getSkeleton().findBone("DiskBone").getRotation(), 0.002f);
@@ -166,7 +166,7 @@ public final class SpineExportTest extends TestCase {
                 SpineExportTest.inspect(animation, "Octopus.png");
             }
             assertEquals("idle", animation.getAnimationName());
-            assertEquals(clip.getName(), animation.getAnimationName(1));
+            assertEquals(clip.getName(), animation.getTrackAnimationName(1));
         }
         animation.clearTrack(1);
         assertFalse(Arrays.equals(initial, body.getVertices()));
@@ -192,12 +192,12 @@ public final class SpineExportTest extends TestCase {
         assertEquals("mouth_sad", SpineExportTest.part(animation, "mouth_sad").getName());
         animation.advanceMillis(550);
         assertEquals("mouth_idle", SpineExportTest.part(animation, "mouth_idle").getName());
-        assertTrue(animation.setAnimation("bubble_7", false));
+        assertTrue(animation.setAnimationLooping("bubble_7", false));
         animation.advanceMillis(300);
         assertEquals(0x231500, SpineExportTest.part(animation, "tentacle_05").getDarkTint());
         for (int i = 0; i < animation.getSkeleton().getData().getAnimations().size(); i++) {
             final Animation clip = (Animation) animation.getSkeleton().getData().getAnimations().get(i);
-            animation.setAnimation(clip.getName(), false);
+            animation.setAnimationLooping(clip.getName(), false);
             animation.restart();
             for (int tick = 0; tick < 40; tick++) {
                 animation.update(clip.getDuration() / 40f);
@@ -213,9 +213,9 @@ public final class SpineExportTest extends TestCase {
                 + "\"sequence\":{\"count\":3,\"digits\":2,\"start\":1}}}}}],"
                 + "\"animations\":{\"blink\":{\"attachments\":{\"default\":{\"slot\":{\"leaf\":{\"sequence\":["
                 + "{\"mode\":\"pingpong\",\"delay\":0.1},{\"time\":1,\"mode\":\"loopReverse\"}]}}}}}}}";
-        final GDSpineAnimation animation = GDSpineAnimation.readJson(json);
+        final GDSpineAnimation animation = GDSpineAnimation.readJsonWithoutAtlas(json);
         assertEquals("leaf01", animation.getDraw(0).getTexture());
-        animation.setAnimation("blink", false);
+        animation.setAnimationLooping("blink", false);
         animation.advanceMillis(200);
         assertEquals("leaf03", animation.getDraw(0).getTexture());
         animation.advanceMillis(100);
@@ -232,7 +232,7 @@ public final class SpineExportTest extends TestCase {
                 + "\"animations\":{\"stretch\":{\"attachments\":{\"default\":{\"slot\":{\"face\":{\"deform\":["
                 + "{},{\"time\":1,\"offset\":4,\"vertices\":[4,6]}]}}}}}}}";
         final GDSpineAnimation animation = GDSpineAnimation.readJson(json, "atlas.png\nsize:20,20\nface\nbounds:1,2,4,6\nrotate:90");
-        animation.setAnimation("stretch", false);
+        animation.setAnimationLooping("stretch", false);
         animation.advanceMillis(500);
         final SpineDrawPart part = animation.getDraw(0);
         assertEquals(3f, part.getVertices()[4], 0.0001f);
@@ -243,7 +243,7 @@ public final class SpineExportTest extends TestCase {
 
     public void testMalformedExport() {
         try {
-            GDSpineAnimation.readJson("{\"bones\":[{\"name\":\"child\",\"parent\":\"absent\"}]}");
+            GDSpineAnimation.readJsonWithoutAtlas("{\"bones\":[{\"name\":\"child\",\"parent\":\"absent\"}]}");
             fail("Missing parent accepted");
         } catch (final IllegalArgumentException expected) {
             assertTrue(expected.getMessage().contains("absent"));

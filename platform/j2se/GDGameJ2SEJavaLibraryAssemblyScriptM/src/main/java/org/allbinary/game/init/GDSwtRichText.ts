@@ -273,7 +273,7 @@
         }
 }
 
-@global export class Line extends JObject {
+export class Line extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.init.Line";

@@ -747,7 +747,7 @@
     }
 }
 
-@global export class Body extends JObject {
+export class Body extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Body";

@@ -294,7 +294,7 @@
         }
 }
 
-@global export class Obstacle extends JObject {
+export class Obstacle extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.layer.Obstacle";

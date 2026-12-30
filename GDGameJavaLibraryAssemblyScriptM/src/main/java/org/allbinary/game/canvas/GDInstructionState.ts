@@ -210,7 +210,7 @@
     sceneRemainder: f64 = 0.0;
     layerRemainders: JHashMap | null = null;
     layerDeltas: JHashMap | null = null;
-    frameTimes: ArrayDeque | null = null;
+    frameTimes: ArrayDeque<i64> | null = null;
     framesPerSecond: f64 = 0.0;
     frameIndex_f: i64 = 0;
     generation: i32 = 0;
@@ -241,7 +241,7 @@
     pollsSpace: bool = false;
     pollsControl: bool = false;
     releasedGroups: JHashMap | null = null;
-    linkedPresses: ArrayDeque | null = null;
+    linkedPresses: ArrayDeque<LinkedPress> | null = null;
     nearestByNode: JHashMap | null = null;
     instanceRandom: JRandom | null = null;
     instancePicks: JHashMap | null = null;
@@ -383,7 +383,7 @@
     this.sceneRemainder = 0.0;
     this.layerRemainders = new JHashMap().jinit_JHashMap_0();
     this.layerDeltas = new JHashMap().jinit_JHashMap_0();
-    this.frameTimes = new ArrayDeque().jinit_ArrayDeque_0();
+    this.frameTimes = new ArrayDeque<i64>().jinit_ArrayDeque_0();
     this.framesPerSecond = 0.0;
     this.frameIndex_f = 0;
     
@@ -414,7 +414,7 @@
     this.pollsSpace = false;
     this.pollsControl = false;
     this.releasedGroups = new JHashMap().jinit_JHashMap_0();
-    this.linkedPresses = new ArrayDeque().jinit_ArrayDeque_0();
+    this.linkedPresses = new ArrayDeque<LinkedPress>().jinit_ArrayDeque_0();
     this.nearestByNode = new JHashMap().jinit_JHashMap_0();
     this.instanceRandom = new JRandom().jinit_JRandom_0();
     this.instancePicks = new JHashMap().jinit_JHashMap_0();
@@ -2440,7 +2440,7 @@
             this.gamepadButton_5(player, controller, layout, button, id); if (JThrowable.pending !== null) return;
         } else if (this.controllerDown!.containsKey(jbox(player)) && jnp(this.controllerDown!.get(jbox(player))).remove(id)) { if (JThrowable.pending !== null) return;
             this.releasedControllers!.add1(jbox(player)); if (JThrowable.pending !== null) return;
-            jnp(this.heldButtons!.get(jbox(player))).remove(button); if (JThrowable.pending !== null) return;
+            jnp<JHashSet | null>(changetype<JHashSet | null>(this.heldButtons!.get(jbox(player)))).remove(button); if (JThrowable.pending !== null) return;
             if (!this.controllerReleases!.containsKey(jbox(player))) { if (JThrowable.pending !== null) return;
                 this.controllerReleases!.put(jbox(player), new JHashSet().jinit_JHashSet_0()); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
@@ -2457,7 +2457,7 @@
 
     buttonHeld(player: i32, button: string | null): bool {
         if (JThrowable.pending !== null) return false;
-        return this.heldButtons!.containsKey(jbox(player)) && ((JString.isEmpty0(button) ? !jnp(this.heldButtons!.get(jbox(player))).isEmpty() : jnp(this.heldButtons!.get(jbox(player))).contains(button)));
+        return this.heldButtons!.containsKey(jbox(player)) && ((JString.isEmpty0(button) ? !jnp<JHashSet | null>(changetype<JHashSet | null>(this.heldButtons!.get(jbox(player)))).isEmpty() : jnp<JHashSet | null>(changetype<JHashSet | null>(this.heldButtons!.get(jbox(player)))).contains(button)));
     }
     
 
@@ -2498,7 +2498,7 @@
             if (!this.heldButtons!.containsKey(jbox(player))) { if (JThrowable.pending !== null) return;
                 this.heldButtons!.put(jbox(player), new JHashSet().jinit_JHashSet_0()); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-            jnp(this.heldButtons!.get(jbox(player))).add(button); if (JThrowable.pending !== null) return;
+            jnp<JHashSet | null>(changetype<JHashSet | null>(this.heldButtons!.get(jbox(player)))).add(button); if (JThrowable.pending !== null) return;
             if (!this.controllerPresses!.containsKey(jbox(player))) { if (JThrowable.pending !== null) return;
                 this.controllerPresses!.put(jbox(player), new JHashSet().jinit_JHashSet_0()); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
@@ -2519,7 +2519,7 @@
         if (!this.stickPositions!.containsKey(jbox(player))) { if (JThrowable.pending !== null) return;
             this.stickPositions!.put(jbox(player), new StaticArray<f32>(4)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        let axes: StaticArray<f32> | null = this.stickPositions!.get(jbox(player)); if (JThrowable.pending !== null) return;
+        let axes: StaticArray<f32> | null = changetype<StaticArray<f32> | null>(this.stickPositions!.get(jbox(player))); if (JThrowable.pending !== null) return;
         let index: i32 = (right ? 2 : 0);
         JArrays.put(axes, index, JMath.max(-1, JMath.min(1, x))); if (JThrowable.pending !== null) return;
         JArrays.put(axes, index + 1, JMath.max(-1, JMath.min(1, y))); if (JThrowable.pending !== null) return;
@@ -2531,7 +2531,7 @@
         if (!this.stickPositions!.containsKey(jbox(player))) { if (JThrowable.pending !== null) return 0.0;
             return (<f32>0.0);
         } if (JThrowable.pending !== null) return 0.0;
-        let axes: StaticArray<f32> | null = this.stickPositions!.get(jbox(player)); if (JThrowable.pending !== null) return 0.0;
+        let axes: StaticArray<f32> | null = changetype<StaticArray<f32> | null>(this.stickPositions!.get(jbox(player))); if (JThrowable.pending !== null) return 0.0;
         let index: i32 = (JString.equalsIgnoreCase1("right", stick) ? 2 : 0); if (JThrowable.pending !== null) return 0.0;
         if (JString.equalsIgnoreCase1("horizontal", direction)) { if (JThrowable.pending !== null) return 0.0;
             return JArrays.get(axes, index);
@@ -2540,16 +2540,16 @@
             return JArrays.get(axes, index + 1);
         } if (JThrowable.pending !== null) return 0.0;
         if (JString.equalsIgnoreCase1("left", direction)) { if (JThrowable.pending !== null) return 0.0;
-            return JMath.max(0, -JArrays.get(axes, index));
+            return JMath.max(f32(0), -JArrays.get(axes, index));
         } if (JThrowable.pending !== null) return 0.0;
         if (JString.equalsIgnoreCase1("right", direction)) { if (JThrowable.pending !== null) return 0.0;
-            return JMath.max(0, JArrays.get(axes, index));
+            return JMath.max(f32(0), JArrays.get(axes, index));
         } if (JThrowable.pending !== null) return 0.0;
         if (JString.equalsIgnoreCase1("up", direction)) { if (JThrowable.pending !== null) return 0.0;
-            return JMath.max(0, -JArrays.get(axes, index + 1));
+            return JMath.max(f32(0), -JArrays.get(axes, index + 1));
         } if (JThrowable.pending !== null) return 0.0;
         if (JString.equalsIgnoreCase1("down", direction)) { if (JThrowable.pending !== null) return 0.0;
-            return JMath.max(0, JArrays.get(axes, index + 1));
+            return JMath.max(f32(0), JArrays.get(axes, index + 1));
         } if (JThrowable.pending !== null) return 0.0;
         return (<f32>0.0);
     }

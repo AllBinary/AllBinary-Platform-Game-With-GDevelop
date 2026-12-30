@@ -176,9 +176,9 @@
             } if (JThrowable.pending !== null) break;
             let center: i32 = left + (<i32>(JMath.round(65.0 * scale))); if (JThrowable.pending !== null) break;
             graphics!.setColor((online ? (<i32><u32>0xffe4e4e4) : (<i32><u32>0xff989898))); if (JThrowable.pending !== null) break;
-            graphics!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(12, JMath.toInt((46.0 * scale))))); if (JThrowable.pending !== null) break;
+            graphics!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(12, JMath.toInt((46.0 * scale))))); if (JThrowable.pending !== null) break;
             graphics!.drawString(jstr("P") + jstr(this.player), center, top + JMath.toInt((53.0 * scale)), Graphics.HCENTER | Graphics.TOP); if (JThrowable.pending !== null) break;
-            graphics!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(9, JMath.toInt((16.0 * scale))))); if (JThrowable.pending !== null) break;
+            graphics!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(9, JMath.toInt((16.0 * scale))))); if (JThrowable.pending !== null) break;
             graphics!.drawString((online ? "Connected" : "Disconnected"), center, top + JMath.toInt((123.0 * scale)), Graphics.HCENTER | Graphics.TOP); if (JThrowable.pending !== null) break;
         } while (false);
         { const jfin_N85410 = JThrowable.take();
@@ -188,7 +188,7 @@
     }
 }
 
-@global export class Control extends JObject {
+export class Control extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Control";

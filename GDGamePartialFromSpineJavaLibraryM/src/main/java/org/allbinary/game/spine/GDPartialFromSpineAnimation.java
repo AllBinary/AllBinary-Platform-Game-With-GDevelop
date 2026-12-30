@@ -26,7 +26,7 @@ public final class GDPartialFromSpineAnimation {
     }
 
     /** Reset the sprite player only when the generated object changed its selection. */
-    public static boolean setAnimation(final GDGameLayer layer, final String name) {
+    public static boolean setLayerAnimation(final GDGameLayer layer, final String name) {
         if (!GDPartialFromSpineAnimation.select(layer.gdObject, name)) { return false; }
         layer.resetAnimation();
         return true;

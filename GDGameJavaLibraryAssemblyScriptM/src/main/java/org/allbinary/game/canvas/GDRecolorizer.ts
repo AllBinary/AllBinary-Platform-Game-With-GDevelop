@@ -100,7 +100,7 @@
             mapped!.setFrame(pixels); if (JThrowable.pending !== null) return null;
             this.rendered!.put(source, mapped); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        return this.rendered!.get(source);
+        return changetype<GDWorldImage | null>(this.rendered!.get(source));
     }
 }
 

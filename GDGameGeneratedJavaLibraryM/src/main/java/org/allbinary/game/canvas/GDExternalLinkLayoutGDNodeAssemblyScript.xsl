@@ -162,7 +162,7 @@
     }
         
 
-        jinit_GD0Game0ExternalLinkLayoutGDNode_Anon_init_1_1(jarg0: Object | null): GD0Game0ExternalLinkLayoutGDNode_Anon_init_1 {
+        jinit_GD0Game0ExternalLinkLayoutGDNode_Anon_init_1_1(jarg0: i32): GD0Game0ExternalLinkLayoutGDNode_Anon_init_1 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0Game0ExternalLinkLayoutGDNode_Anon_init_1();
@@ -557,7 +557,7 @@
     }
         
 
-        jinit_GD0Game1ExternalLinkLayoutGDNode_Anon_init_1_1(jarg0: Object | null): GD0Game1ExternalLinkLayoutGDNode_Anon_init_1 {
+        jinit_GD0Game1ExternalLinkLayoutGDNode_Anon_init_1_1(jarg0: i32): GD0Game1ExternalLinkLayoutGDNode_Anon_init_1 {
             if (JThrowable.pending !== null) return this;
             super.jinit_GDNode_1(jarg0);
             this.jfields_GD0Game1ExternalLinkLayoutGDNode_Anon_init_1();

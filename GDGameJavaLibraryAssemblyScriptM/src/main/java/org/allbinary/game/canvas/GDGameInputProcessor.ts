@@ -219,7 +219,7 @@
                 GDGameInputProcessor.registerLetterInput(globals); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             if (!GDGameInputProcessor.LETTER_SCENES!.containsKey(globals)) { if (JThrowable.pending !== null) return;
-                for (let key: i32 = (<i32>((<u16>0x61))); key <= (<u16>0x7A) && key < globals!.inputProcessorArray!.length; key++) {
+                for (let key: i32 = (<i32>((<u16>0x61))); key <= 0x7A && key < globals!.inputProcessorArray!.length; key++) {
                     if ((JArrays.get(globals!.inputProcessorArray, key) instanceof GDRGameInputProcessor)) { if (JThrowable.pending !== null) return;
                         GDGameInputProcessor.registerLetterInput(globals); if (JThrowable.pending !== null) return;
                         break;
@@ -241,9 +241,9 @@
         }
         let edge: JInteger | null = changetype<JInteger | null>(events!.poll()); if (JThrowable.pending !== null) return;
         if (edge != null) {
-            let letter: i32 = JMath.abs(edge); if (JThrowable.pending !== null) return;
-            globals!.instructions!.key(letter, edge > 0); if (JThrowable.pending !== null) return;
-            JArrays.put(this.heldLetters, letter - (<u16>0x41), edge > 0); if (JThrowable.pending !== null) return;
+            let letter: i32 = JMath.abs(edge!.intValue()); if (JThrowable.pending !== null) return;
+            globals!.instructions!.key(letter, edge!.intValue() > 0); if (JThrowable.pending !== null) return;
+            JArrays.put(this.heldLetters, letter - (<u16>0x41), edge!.intValue() > 0); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let bindings: i32 = polled;
         for (let i: i32 = 0; i < this.heldLetters!.length; i++) {
@@ -252,7 +252,7 @@
                 continue;
             } if (JThrowable.pending !== null) return;
             bindings |= 1 << i;
-            let released: bool = edge != null && edge == -((<i32>((<u16>0x41))) + i);
+            let released: bool = edge != null && edge!.intValue() == -((<i32>((<u16>0x41))) + i);
             if (!JArrays.get(this.heldLetters, i) && !released) { if (JThrowable.pending !== null) return;
                 continue;
             } if (JThrowable.pending !== null) return;
@@ -430,7 +430,7 @@
             this.bound = true;
             let edge: JBoolean | null = changetype<JBoolean | null>(this.edges!.poll()); if (JThrowable.pending !== null) return;
             if (edge != null) {
-                this.held = edge;
+                this.held = edge!.booleanValue();
                 globals!.instructions!.key(this.code, this.held); if (JThrowable.pending !== null) return;
                 if (!this.held && hasHandler) {
                     jnp(JArrays.get(globals!.inputProcessorArray, this.code)).processReleasedEvent(manager, key); if (JThrowable.pending !== null) return;

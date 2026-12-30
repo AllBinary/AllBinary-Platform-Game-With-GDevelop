@@ -322,6 +322,35 @@ non_gwt_javascript.js
 !/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsGroovy.xsl
 !/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesGroovy.xsl
 
+# Python support counterparts and direct templates
+!/platform/native/GDGameNativeSWTApplicationPyM/desktop-sources.txt
+!/GDGameBaseJavaLibraryPyM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.py
+!/GDGameBaseJavaLibraryPyM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.py
+!/GDGameJavaLibraryPyM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.py
+!/platform/j2*/GDGameJ2*JavaLibraryPyM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.py
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryPyM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.py
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/layer/**/GDCustom*Py.xsl
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsPy.xsl
+!/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesPy.xsl
+
+# Ruby support counterparts and direct templates
+!/platform/native/GDGameNativeSWTApplicationRbM/desktop-sources.txt
+!/GDGameBaseJavaLibraryRbM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.rb
+!/GDGameBaseJavaLibraryRbM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.rb
+!/GDGameJavaLibraryRbM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.rb
+!/platform/j2*/GDGameJ2*JavaLibraryRbM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.rb
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryRbM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.rb
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/layer/**/GDCustom*Rb.xsl
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/GDLayoutSceneAsSpecialAnimationGlobalsRb.xsl
+!/resource/GDGameResourceJavaLibraryM/src/main/java/org/allbinary/game/gd/resource/GD*ResourcesRb.xsl
+
+# Rust desktop manifest and crate sources
+!/platform/native/GDGameNativeSWTApplicationRustM/desktop-sources.txt
+!/platform/native/GDGameNativeSWTApplicationRustM/src/main/
+!/platform/native/GDGameNativeSWTApplicationRustM/src/main/rust/
+!/platform/native/GDGameNativeSWTApplicationRustM/src/main/rust/main.rs
+!/platform/native/GDGameNativeSWTApplicationRustM/src/main/rust/Cargo.toml
+
 # Clojure support and direct GDevelop templates
 !/GDGameBaseJavaLibraryClojureM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.clj
 !/GDGameBaseJavaLibraryClojureM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.clj
@@ -335,3 +364,66 @@ non_gwt_javascript.js
 !/platform/native/GDGameNativeSWTApplicationClojureM/desktop-sources.txt
 !/GDGameRecast4jJavaLibraryM/src/main/resources/META-INF/services/
 !/GDGameRecast4jJavaLibraryM/src/main/resources/META-INF/services/org.allbinary.game.scene3d.GDSceneGridPath$Navigation
+
+# Squirrel desktop support and templates
+!/GDGameBaseJavaLibrarySquirrelM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.nut
+!/GDGameBaseJavaLibrarySquirrelM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.nut
+!/GDGameJavaLibrarySquirrelM/src/main/java/org/allbinary/game/canvas/GDExtensionSound.nut
+!/GDGameJavaLibrarySquirrelM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.nut
+!/platform/j2*/GDGameJ2*JavaLibrarySquirrelM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.nut
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibrarySquirrelM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.nut
+!/**/src/main/java/**/*Squirrel.xsl
+!/platform/native/GDGameNativeSWTApplicationSquirrelM/desktop-sources.txt
+# Quirrel desktop support and templates
+!/GDGameBaseJavaLibraryQuirrelM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.nut
+!/GDGameBaseJavaLibraryQuirrelM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.nut
+!/GDGameJavaLibraryQuirrelM/src/main/java/org/allbinary/game/canvas/GDExtensionSound.nut
+!/GDGameJavaLibraryQuirrelM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.nut
+!/platform/j2*/GDGameJ2*JavaLibraryQuirrelM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.nut
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryQuirrelM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.nut
+!/**/src/main/java/**/*Quirrel.xsl
+!/platform/native/GDGameNativeSWTApplicationQuirrelM/desktop-sources.txt
+
+# GDGames static providers and direct GDevelop templates
+!/GDGameBaseJavaLibraryGoM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.go
+!/GDGameBaseJavaLibraryGoM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.go
+!/GDGameJavaLibraryGoM/src/main/java/org/allbinary/game/canvas/GDExtensionSound.go
+!/GDGameJavaLibraryGoM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.go
+!/platform/j2*/GDGameJ2*JavaLibraryGoM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.go
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryGoM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.go
+!/**/src/main/java/**/*Go.xsl
+!/platform/native/GDGameNativeSWTApplicationGoM/desktop-sources.txt
+!/GDGameBaseJavaLibraryRustM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.rs
+!/GDGameBaseJavaLibraryRustM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.rs
+!/GDGameJavaLibraryRustM/src/main/java/org/allbinary/game/canvas/GDExtensionSound.rs
+!/GDGameJavaLibraryRustM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.rs
+!/platform/j2*/GDGameJ2*JavaLibraryRustM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.rs
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryRustM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.rs
+!/**/src/main/java/**/*Rust.xsl
+!/**/src/main/java/**/*Gleam.xsl
+!/platform/native/GDGameNativeSWTApplicationGleamM/desktop-sources.txt
+!/GDGameBaseJavaLibraryAsmM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.asm
+!/GDGameBaseJavaLibraryAsmM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.asm
+!/GDGameJavaLibraryAsmM/src/main/java/org/allbinary/game/canvas/GDExtensionSound.asm
+!/GDGameJavaLibraryAsmM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.asm
+!/platform/j2*/GDGameJ2*JavaLibraryAsmM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.asm
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryAsmM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.asm
+!/**/src/main/java/**/*Asm.xsl
+!/platform/native/GDGameNativeSWTApplicationAsmM/desktop-sources.txt
+!/GDGameBaseJavaLibraryLeanM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.lean
+!/GDGameBaseJavaLibraryLeanM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.lean
+!/GDGameJavaLibraryLeanM/src/main/java/org/allbinary/game/canvas/GDExtensionSound.lean
+!/GDGameJavaLibraryLeanM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.lean
+!/platform/j2*/GDGameJ2*JavaLibraryLeanM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.lean
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryLeanM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.lean
+!/**/src/main/java/**/*Lean.xsl
+!/platform/native/GDGameNativeSWTApplicationLeanM/desktop-sources.txt
+!/GDGameBaseJavaLibraryAssemblyScriptM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.ts
+!/GDGameBaseJavaLibraryAssemblyScriptM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.ts
+!/GDGameJavaLibraryAssemblyScriptM/src/main/java/org/allbinary/game/canvas/GDExtensionSound.ts
+!/GDGameJavaLibraryAssemblyScriptM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.ts
+!/platform/j2*/GDGameJ2*JavaLibraryAssemblyScriptM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.ts
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryAssemblyScriptM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.ts
+!/**/src/main/java/**/*AssemblyScript.xsl
+!/platform/html/GDGame2AssemblyScriptPlayNWarM/src/main/assembly/providers.txt
+!/platform/html/GDGame2AssemblyScriptPlayNWarM/src/main/assembly/stage-exclude.txt

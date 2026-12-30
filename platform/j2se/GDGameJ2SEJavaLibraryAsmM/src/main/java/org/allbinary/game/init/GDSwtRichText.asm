@@ -1,7 +1,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.init
 
-; jclass GDSwtRichText extends Renderer
+; jclass GDSwtRichText extends GDRichText_Renderer
 ; jfield GDSwtRichText cache
 ; jfref GDSwtRichText cache:WeakHashMap
 section .data
@@ -60,7 +60,7 @@ f_GDSwtRichText__clinit: ; jsig >I
 .L2:
     call f_jr_enter ; jsig >I
     mov [rbp-8], rax
-    call f_Renderer__clinit ; jsig >I
+    call f_GDRichText_Renderer__clinit ; jsig >I
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
     add rsp, 8
@@ -153,7 +153,7 @@ f_GDSwtRichText__init_0: ; jsig I>I
     call f_jr_enter ; jsig >I
     mov [rbp-8], rax
     push qword [rbp+16]
-    call f_Renderer__init_0 ; jsig I>I
+    call f_GDRichText_Renderer__init_0 ; jsig I>I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I>I

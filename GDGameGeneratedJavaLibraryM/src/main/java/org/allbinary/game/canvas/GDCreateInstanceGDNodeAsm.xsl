@@ -7928,7 +7928,7 @@ f_GD0Game8CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jm_get_3__hIIS__xint_int_String ; jsig IIII&gt;I
     add rsp, 32
     push rax
-    call f_jcast_Background ; jsig I&gt;I
+    call f_jcast_GD0GDObjectsFactory_Background ; jsig I&gt;I
     add rsp, 8
     mov [rbp-160], rax
     push qword [rbp-160]
@@ -10694,7 +10694,7 @@ f_GD1Game2CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     call f_jm_get_3__hIIS__xint_int_String ; jsig IIII&gt;I
     add rsp, 32
     push rax
-    call f_jcast_Background ; jsig I&gt;I
+    call f_jcast_GD1GDObjectsFactory_Background ; jsig I&gt;I
     add rsp, 8
     mov [rbp-160], rax
     push qword [rbp-160]

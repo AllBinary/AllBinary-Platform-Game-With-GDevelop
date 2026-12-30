@@ -103,7 +103,7 @@
     }
     
 
-    process(timeDelta: i64): void {
+    process_1_long(timeDelta: i64): void {
         if (JThrowable.pending !== null) return;
         do {
             let size: i32 = 0;

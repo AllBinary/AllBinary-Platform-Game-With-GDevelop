@@ -86,7 +86,7 @@
     find(id: string | null): i32 {
         if (JThrowable.pending !== null) return 0;
         for (let index: i32 = 0; (index < this.cards!.size()) && JThrowable.pending === null; index++) {
-            if (JString.equals1(id, jnp(this.cards!.get(index)).id)) { if (JThrowable.pending !== null) return 0;
+            if (JString.equals1(id, changetype<Card>(this.cards!.get(index)).id)) { if (JThrowable.pending !== null) return 0;
                 return index;
             } if (JThrowable.pending !== null) return 0;
         } if (JThrowable.pending !== null) return 0;
@@ -205,7 +205,7 @@
 
     focused(): string | null {
         if (JThrowable.pending !== null) return null;
-        return (this.cards!.isEmpty() ? "" : jnp(this.cards!.get(this.focused_f)).id);
+        return (this.cards!.isEmpty() ? "" : changetype<Card>(this.cards!.get(this.focused_f)).id);
     }
     
 
@@ -231,7 +231,7 @@
         { do {
             let center: i32 = x + JArrays.get(this.bounds, 0) / 2; if (JThrowable.pending !== null) break;
             GDSettingsDialog.box(g, x, y, JArrays.get(this.bounds, 0), JArrays.get(this.bounds, 1), 0x14263e); if (JThrowable.pending !== null) break;
-            g!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 32)); if (JThrowable.pending !== null) break;
+            g!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_BOLD, 32)); if (JThrowable.pending !== null) break;
             GDSettingsDialog.center(g, JArrays.get(this.labels, 0), center, y + 66); if (JThrowable.pending !== null) break;
             for (let delta: i32 = -1; delta <= 1; delta++) {
                 if (JMath.abs(delta) >= this.cards!.size()) { if (JThrowable.pending !== null) break;
@@ -254,9 +254,9 @@
                     let h: i32 = jidiv(<i32>(imageHeight * size), <i32>(largest)); if (JThrowable.pending !== null) break;
                     image!.draw_6(g, mid - w / 2, top + 20 + (size - h) / 2, 0, w, h); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
-                g!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 21)); if (JThrowable.pending !== null) break;
+                g!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_BOLD, 21)); if (JThrowable.pending !== null) break;
                 GDSettingsDialog.center(g, card!.name, mid, top + height - 176); if (JThrowable.pending !== null) break;
-                g!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, 15)); if (JThrowable.pending !== null) break;
+                g!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_PLAIN, 15)); if (JThrowable.pending !== null) break;
                 GDSettingsDialog.center(g, card!.description, mid, top + height - 148); if (JThrowable.pending !== null) break;
                 for (let i: i32 = 0; i < card!.stats!.length; i++) {
                     let row: i32 = top + height - 112 + 27 * i;
@@ -269,10 +269,10 @@
                     GDSettingsDialog.center(g, (card!.locked ? jstr(jstr(JArrays.get(this.labels, 6)) + jstr(" ")) + jstr(card!.price) : JArrays.get(this.labels, 5)), mid, top + height - 24); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            g!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 23)); if (JThrowable.pending !== null) break;
+            g!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_BOLD, 23)); if (JThrowable.pending !== null) break;
             GDCharacterSelector.button(g, this.bounds, 0, x, y, "<"); if (JThrowable.pending !== null) break;
             GDCharacterSelector.button(g, this.bounds, 1, x, y, ">"); if (JThrowable.pending !== null) break;
-            GDCharacterSelector.button(g, this.bounds, 2, x, y, (jnp(this.cards!.get(this.focused_f)).locked ? JArrays.get(this.labels, 6) : JArrays.get(this.labels, 4))); if (JThrowable.pending !== null) break;
+            GDCharacterSelector.button(g, this.bounds, 2, x, y, (changetype<Card>(this.cards!.get(this.focused_f)).locked ? JArrays.get(this.labels, 6) : JArrays.get(this.labels, 4))); if (JThrowable.pending !== null) break;
         } while (false);
         { const jfin_N90044 = JThrowable.take();
             g!.setFont(original); if (JThrowable.pending !== null) return;
@@ -281,7 +281,7 @@
     }
 }
 
-@global export class Card extends JObject {
+export class Card extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Card";

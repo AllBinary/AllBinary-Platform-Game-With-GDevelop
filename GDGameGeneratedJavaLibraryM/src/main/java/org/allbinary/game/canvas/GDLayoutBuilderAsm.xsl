@@ -1017,7 +1017,7 @@ f_GD0SpecialAnimationBuilder__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]
-    call f_MouseBaseMotionGestureEventListener__new_1 ; jsig I&gt;I
+    call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__new_1 ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jsetf_eventListenerInterfaceLastPoint__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig II&gt;I
@@ -1404,12 +1404,12 @@ f_GD0SpecialAnimationBuilder__init_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment3">
-<xsl:text>    jmp .ret
+<xsl:text>    add rsp, 16
+    jmp .ret
 .L22:
     push qword [rbp-176]
     lea rax, [rbp-168]
@@ -1851,12 +1851,12 @@ f_GD0SpecialAnimationBuilder__m_build_0: ; jsig I&gt;I
     jmp .L2
 .L8:
     call f_BasicArrayListD__new_0 ; jsig &gt;I
-    mov [rbp-80], rax
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment4">
-<xsl:text>    push qword [rbp-80]
+<xsl:text>    mov [rbp-80], rax
+    push qword [rbp-80]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -2224,18 +2224,18 @@ f_GD0SpecialAnimationBuilder__m_build_0: ; jsig I&gt;I
     pop rbp
     ret
 
-; jclass MouseBaseMotionGestureEventListener extends GDMotionGestureEventListener
-; jfield MouseBaseMotionGestureEventListener jouter gameGlobalsFactory globals
-; jfref MouseBaseMotionGestureEventListener jouter:GD0SpecialAnimationBuilder gameGlobalsFactory:GameGlobalsFactory globals:GD0SpecialAnimationGlobals
-; jouter MouseBaseMotionGestureEventListener GD0SpecialAnimationBuilder
+; jclass GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener extends GDMotionGestureEventListener
+; jfield GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener jouter gameGlobalsFactory globals
+; jfref GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener jouter:GD0SpecialAnimationBuilder gameGlobalsFactory:GameGlobalsFactory globals:GD0SpecialAnimationGlobals
+; jouter GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener GD0SpecialAnimationBuilder
 section .data
-g_MouseBaseMotionGestureEventListener__sinit: dq 0
+g_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__sinit: dq 0
 section .text
-f_MouseBaseMotionGestureEventListener__clinit: ; jsig &gt;I
+f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_MouseBaseMotionGestureEventListener__sinit], 0
+    cmp qword [g_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -2243,7 +2243,7 @@ f_MouseBaseMotionGestureEventListener__clinit: ; jsig &gt;I
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_MouseBaseMotionGestureEventListener__sinit], 1
+    mov qword [g_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -2273,7 +2273,7 @@ f_MouseBaseMotionGestureEventListener__clinit: ; jsig &gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_MouseBaseMotionGestureEventListener__initFields: ; jsig I&gt;I
+f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -2287,8 +2287,12 @@ f_MouseBaseMotionGestureEventListener__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GameGlobalsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_MouseBaseMotionGestureEventListener__uset_gameGlobalsFactory ; jsig II&gt;I
-    add rsp, 16
+    call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uset_gameGlobalsFactory ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -2302,12 +2306,8 @@ f_MouseBaseMotionGestureEventListener__initFields: ; jsig I&gt;I
 .L1:
     push qword [rbp+16]
     call f_GD0SpecialAnimationGlobals__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>    push rax
-    call f_MouseBaseMotionGestureEventListener__uset_globals ; jsig II&gt;I
+    push rax
+    call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uset_globals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -2330,7 +2330,7 @@ f_MouseBaseMotionGestureEventListener__initFields: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_MouseBaseMotionGestureEventListener__init_1: ; jsig II&gt;I
+f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__init_1: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -2343,7 +2343,7 @@ f_MouseBaseMotionGestureEventListener__init_1: ; jsig II&gt;I
     mov [rbp-8], rax
     push qword [rbp+24]
     push qword [rbp+16]
-    call f_MouseBaseMotionGestureEventListener__uset_jouter ; jsig II&gt;I
+    call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uset_jouter ; jsig II&gt;I
     add rsp, 16
     push qword [rbp+24]
     call f_GDMotionGestureEventListener__init_0 ; jsig I&gt;I
@@ -2360,7 +2360,7 @@ f_MouseBaseMotionGestureEventListener__init_1: ; jsig II&gt;I
     jmp .ret
 .L1:
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__initFields ; jsig I&gt;I
+    call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     push 0
@@ -2372,11 +2372,11 @@ f_MouseBaseMotionGestureEventListener__init_1: ; jsig II&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_MouseBaseMotionGestureEventListener__new_1: ; jsig I&gt;I
+f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__new_1: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_MouseBaseMotionGestureEventListener__clinit ; jsig &gt;I
+    call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -2384,14 +2384,14 @@ f_MouseBaseMotionGestureEventListener__new_1: ; jsig I&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push jcid_MouseBaseMotionGestureEventListener
-    push jsize_MouseBaseMotionGestureEventListener
+    push jcid_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener
+    push jsize_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
     push qword [rbp-16]
     push qword [rbp+16]
-    call f_MouseBaseMotionGestureEventListener__init_1 ; jsig II&gt;I
+    call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__init_1 ; jsig II&gt;I
     add rsp, 16
     cmp qword [g_jexc], 0
     je .L1
@@ -2411,7 +2411,7 @@ f_MouseBaseMotionGestureEventListener__new_1: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_MouseBaseMotionGestureEventListener__m_onMotionGestureEvent_1__pO__xMotionGestureEvent: ; jsig II&gt;I
+f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__m_onMotionGestureEvent_1__pO__xMotionGestureEvent: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 56
@@ -2429,7 +2429,7 @@ f_MouseBaseMotionGestureEventListener__m_onMotionGestureEvent_1__pO__xMotionGest
 .L1:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__uget_initialized ; jsig I&gt;I
+    call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uget_initialized ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     sete al
@@ -2452,7 +2452,7 @@ f_MouseBaseMotionGestureEventListener__m_onMotionGestureEvent_1__pO__xMotionGest
 .L5:
 .L4:
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__uget_gameGlobalsFactory ; jsig I&gt;I
+    call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uget_gameGlobalsFactory ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -2469,14 +2469,14 @@ f_MouseBaseMotionGestureEventListener__m_onMotionGestureEvent_1__pO__xMotionGest
     jmp .L2
 .L6:
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
+    call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_motionEventListOfList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
+    call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_inUseMotionEventListIndex__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
@@ -2599,7 +2599,7 @@ f_MouseBaseMotionGestureEventListener__m_onMotionGestureEvent_1__pO__xMotionGest
     mov rsp, rbp
     pop rbp
     ret
-f_MouseBaseMotionGestureEventListener__m_onScrolledMotionGestureEvent_1__pO__xMotionGestureEvent: ; jsig II&gt;I
+f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__m_onScrolledMotionGestureEvent_1__pO__xMotionGestureEvent: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -2613,14 +2613,14 @@ f_MouseBaseMotionGestureEventListener__m_onScrolledMotionGestureEvent_1__pO__xMo
     mov rax, [rbp+16]
     mov [rbp-16], rax
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
+    call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_scrollingMotionEventListOfList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
+    call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_inUseScrollingMotionEventListIndex__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
@@ -2740,7 +2740,11 @@ f_GD0SpecialAnimationBuilder_1__initFields: ; jsig I&gt;I
 f_GD0SpecialAnimationBuilder_1__new_2: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
-    sub rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>    sub rsp, 16
     call f_GDNode__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
@@ -2776,11 +2780,7 @@ f_GD0SpecialAnimationBuilder_1__new_2: ; jsig II&gt;I
     cmp qword [g_jexc], 0
     je .L2
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -4048,7 +4048,7 @@ f_GD1SpecialAnimationBuilder__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]
-    call f_MouseBaseMotionGestureEventListener__new_1 ; jsig I&gt;I
+    call f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__new_1 ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jsetf_eventListenerInterfaceLastPoint__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig II&gt;I
@@ -4412,14 +4412,14 @@ f_GD1SpecialAnimationBuilder__init_0: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
-    jz .L22
-    push qword [rbp-8]
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment10">
-<xsl:text>    push 0
+<xsl:text>    test rax, rax
+    jz .L22
+    push qword [rbp-8]
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -4867,12 +4867,12 @@ f_GD1SpecialAnimationBuilder__m_build_0: ; jsig I&gt;I
     test rax, rax
     jz .L9
     push qword [rbp+16]
-    call f_GD1SpecialAnimationBuilder__uget_globals ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment11">
-<xsl:text>    add rsp, 8
+<xsl:text>    call f_GD1SpecialAnimationBuilder__uget_globals ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_jgetf_anyKeyProcessorArray__of_org_dallbinary_dgame_dcanvas_dGDSceneGlobals ; jsig I&gt;I
     add rsp, 8
@@ -5095,18 +5095,18 @@ f_GD1SpecialAnimationBuilder__m_build_0: ; jsig I&gt;I
     pop rbp
     ret
 
-; jclass MouseBaseMotionGestureEventListener extends GDMotionGestureEventListener
-; jfield MouseBaseMotionGestureEventListener jouter gameGlobalsFactory globals
-; jfref MouseBaseMotionGestureEventListener jouter:GD1SpecialAnimationBuilder gameGlobalsFactory:GameGlobalsFactory globals:GD1SpecialAnimationGlobals
-; jouter MouseBaseMotionGestureEventListener GD1SpecialAnimationBuilder
+; jclass GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener extends GDMotionGestureEventListener
+; jfield GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener jouter gameGlobalsFactory globals
+; jfref GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener jouter:GD1SpecialAnimationBuilder gameGlobalsFactory:GameGlobalsFactory globals:GD1SpecialAnimationGlobals
+; jouter GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener GD1SpecialAnimationBuilder
 section .data
-g_MouseBaseMotionGestureEventListener__sinit: dq 0
+g_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__sinit: dq 0
 section .text
-f_MouseBaseMotionGestureEventListener__clinit: ; jsig &gt;I
+f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_MouseBaseMotionGestureEventListener__sinit], 0
+    cmp qword [g_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -5114,7 +5114,7 @@ f_MouseBaseMotionGestureEventListener__clinit: ; jsig &gt;I
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_MouseBaseMotionGestureEventListener__sinit], 1
+    mov qword [g_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -5144,7 +5144,7 @@ f_MouseBaseMotionGestureEventListener__clinit: ; jsig &gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_MouseBaseMotionGestureEventListener__initFields: ; jsig I&gt;I
+f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -5158,7 +5158,7 @@ f_MouseBaseMotionGestureEventListener__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GameGlobalsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_MouseBaseMotionGestureEventListener__uset_gameGlobalsFactory ; jsig II&gt;I
+    call f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uset_gameGlobalsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5174,7 +5174,7 @@ f_MouseBaseMotionGestureEventListener__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GD1SpecialAnimationGlobals__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_MouseBaseMotionGestureEventListener__uset_globals ; jsig II&gt;I
+    call f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uset_globals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5197,7 +5197,7 @@ f_MouseBaseMotionGestureEventListener__initFields: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_MouseBaseMotionGestureEventListener__init_1: ; jsig II&gt;I
+f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__init_1: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -5210,7 +5210,7 @@ f_MouseBaseMotionGestureEventListener__init_1: ; jsig II&gt;I
     mov [rbp-8], rax
     push qword [rbp+24]
     push qword [rbp+16]
-    call f_MouseBaseMotionGestureEventListener__uset_jouter ; jsig II&gt;I
+    call f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uset_jouter ; jsig II&gt;I
     add rsp, 16
     push qword [rbp+24]
     call f_GDMotionGestureEventListener__init_0 ; jsig I&gt;I
@@ -5227,7 +5227,7 @@ f_MouseBaseMotionGestureEventListener__init_1: ; jsig II&gt;I
     jmp .ret
 .L1:
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__initFields ; jsig I&gt;I
+    call f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     push 0
@@ -5239,11 +5239,11 @@ f_MouseBaseMotionGestureEventListener__init_1: ; jsig II&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_MouseBaseMotionGestureEventListener__new_1: ; jsig I&gt;I
+f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__new_1: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_MouseBaseMotionGestureEventListener__clinit ; jsig &gt;I
+    call f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -5251,14 +5251,14 @@ f_MouseBaseMotionGestureEventListener__new_1: ; jsig I&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push jcid_MouseBaseMotionGestureEventListener
-    push jsize_MouseBaseMotionGestureEventListener
+    push jcid_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener
+    push jsize_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
     push qword [rbp-16]
     push qword [rbp+16]
-    call f_MouseBaseMotionGestureEventListener__init_1 ; jsig II&gt;I
+    call f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__init_1 ; jsig II&gt;I
     add rsp, 16
     cmp qword [g_jexc], 0
     je .L1
@@ -5278,7 +5278,7 @@ f_MouseBaseMotionGestureEventListener__new_1: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_MouseBaseMotionGestureEventListener__m_onMotionGestureEvent_1__pO__xMotionGestureEvent: ; jsig II&gt;I
+f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__m_onMotionGestureEvent_1__pO__xMotionGestureEvent: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 56
@@ -5296,11 +5296,15 @@ f_MouseBaseMotionGestureEventListener__m_onMotionGestureEvent_1__pO__xMotionGest
 .L1:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__uget_initialized ; jsig I&gt;I
+    call f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uget_initialized ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     sete al
-    movzx eax, al
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>    movzx eax, al
     push rax
     call f_jr_cond ; jsig II&gt;I
     add rsp, 16
@@ -5319,7 +5323,7 @@ f_MouseBaseMotionGestureEventListener__m_onMotionGestureEvent_1__pO__xMotionGest
 .L5:
 .L4:
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__uget_gameGlobalsFactory ; jsig I&gt;I
+    call f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uget_gameGlobalsFactory ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -5336,18 +5340,14 @@ f_MouseBaseMotionGestureEventListener__m_onMotionGestureEvent_1__pO__xMotionGest
     jmp .L2
 .L6:
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>    add rsp, 8
+    call f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_jgetf_motionEventListOfList__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
+    call f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_inUseMotionEventListIndex__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
@@ -5470,7 +5470,7 @@ f_MouseBaseMotionGestureEventListener__m_onMotionGestureEvent_1__pO__xMotionGest
     mov rsp, rbp
     pop rbp
     ret
-f_MouseBaseMotionGestureEventListener__m_onScrolledMotionGestureEvent_1__pO__xMotionGestureEvent: ; jsig II&gt;I
+f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__m_onScrolledMotionGestureEvent_1__pO__xMotionGestureEvent: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -5484,14 +5484,14 @@ f_MouseBaseMotionGestureEventListener__m_onScrolledMotionGestureEvent_1__pO__xMo
     mov rax, [rbp+16]
     mov [rbp-16], rax
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
+    call f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_scrollingMotionEventListOfList__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+24]
-    call f_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
+    call f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uget_globals ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_inUseScrollingMotionEventListIndex__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
@@ -5768,7 +5768,11 @@ f_GD1SpecialAnimationBuilder_2__new_2: ; jsig II&gt;I
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     push jcid_GD1SpecialAnimationBuilder_2
-    push jsize_GD1SpecialAnimationBuilder_2
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    push jsize_GD1SpecialAnimationBuilder_2
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
@@ -5810,11 +5814,7 @@ f_GD1SpecialAnimationBuilder_2__new_2: ; jsig II&gt;I
     pop rbp
     ret
 f_GD1SpecialAnimationBuilder_2__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput: ; jsig III&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>    push rbp
+    push rbp
     mov rbp, rsp
     sub rsp, 24
     cmp qword [g_jexc], 0

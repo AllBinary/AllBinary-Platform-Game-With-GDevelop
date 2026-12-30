@@ -256,7 +256,7 @@
             } if (JThrowable.pending !== null) break;
             this.processMotionEvents(); if (JThrowable.pending !== null) break;
             jnn(this.gdNodes).process(); if (JThrowable.pending !== null) break;
-            jnn(this.gdGlobalsSpecialAnimation).process(jnn(jnn(this.gdUtil).globalsGameTickTimeDelayHelper).timeDelta); if (JThrowable.pending !== null) break;
+            jnn(this.gdGlobalsSpecialAnimation).process_1_long(jnn(jnn(this.gdUtil).globalsGameTickTimeDelayHelper).timeDelta); if (JThrowable.pending !== null) break;
             jnn(JArrays.getn(jnn(this.gameGlobals).nodeArray, jnn(this.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node17091"/><xsl:text>)).process(); if (JThrowable.pending !== null) break;
             jnn(JArrays.getn(jnn(this.gameGlobals).nodeArray, jnn(this.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node17114"/><xsl:text>)).process(); if (JThrowable.pending !== null) break;
             jnn(JArrays.getn(jnn(this.gameGlobals).nodeArray, jnn(this.gameGlobals).NODE_18188)).process(); if (JThrowable.pending !== null) break;
@@ -961,7 +961,7 @@
             } if (JThrowable.pending !== null) break;
             this.processMotionEvents(); if (JThrowable.pending !== null) break;
             jnn(this.gdNodes).process(); if (JThrowable.pending !== null) break;
-            jnn(this.gdGlobalsSpecialAnimation).process(jnn(jnn(this.gdUtil).globalsGameTickTimeDelayHelper).timeDelta); if (JThrowable.pending !== null) break;
+            jnn(this.gdGlobalsSpecialAnimation).process_1_long(jnn(jnn(this.gdUtil).globalsGameTickTimeDelayHelper).timeDelta); if (JThrowable.pending !== null) break;
             jnn(JArrays.getn(jnn(this.gameGlobals).nodeArray, jnn(this.gameGlobals).NODE_22250)).process(); if (JThrowable.pending !== null) break;
             jnn(JArrays.getn(jnn(this.gameGlobals).nodeArray, jnn(this.gameGlobals).NODE_22387)).process(); if (JThrowable.pending !== null) break;
             jnn(JArrays.getn(jnn(this.gameGlobals).nodeArray, jnn(this.gameGlobals).NODE_22424)).process(); if (JThrowable.pending !== null) break;

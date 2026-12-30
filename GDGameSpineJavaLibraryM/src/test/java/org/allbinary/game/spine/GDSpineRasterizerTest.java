@@ -47,7 +47,7 @@ public final class GDSpineRasterizerTest extends TestCase {
         final String atlas = new String(Files.readAllBytes(folder.resolve("dragon-pma.atlas")), StandardCharsets.UTF_8);
         final GDSpineAnimation player = GDSpineAnimation.readBinary(GDSpineSprite.Factory.unpack(new String[]{packed}), atlas);
         final Animation clip = (Animation) player.getSkeleton().getData().getAnimations().get(0);
-        player.setAnimation(clip.getName(), true);
+        player.setAnimationLooping(clip.getName(), true);
         final GDSpineRasterizer surface = new GDSpineRasterizer(256, 256, player.getBoundsX(), player.getBoundsY(),
                 player.getBoundsWidth(), player.getBoundsHeight());
         for (int i = 1; i <= 6; i++) {
@@ -103,7 +103,7 @@ public final class GDSpineRasterizerTest extends TestCase {
         final GDSpineAnimation player;
         try (final InputStream json=Files.newInputStream(folder.resolve(name+".json"));
                 final InputStream atlas=Files.newInputStream(folder.resolve(name+".atlas"))) {
-            player=GDSpineAnimation.readJson(json,atlas);
+            player=GDSpineAnimation.readJsonStreams(json,atlas);
         }
         assertTrue(player.setAnimation(clip));
         final GDSpineRasterizer surface=new GDSpineRasterizer(384,384,player.getBoundsX(),player.getBoundsY(),

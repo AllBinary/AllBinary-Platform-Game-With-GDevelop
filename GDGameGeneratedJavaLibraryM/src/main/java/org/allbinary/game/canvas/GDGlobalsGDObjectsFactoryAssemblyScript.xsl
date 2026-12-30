@@ -107,7 +107,7 @@
 }
 
 //ObjectsGroups - GDObject
-@global export class Enemy extends GDObject {
+export class Enemy extends GDObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Enemy";

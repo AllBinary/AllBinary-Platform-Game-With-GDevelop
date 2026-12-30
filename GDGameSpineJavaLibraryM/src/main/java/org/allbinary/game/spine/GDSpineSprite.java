@@ -14,13 +14,15 @@ public final class GDSpineSprite extends GDSkeletalSprite {
         private final boolean useSkeletonOrigin;
         private Texture[] cached=new Texture[0];
 
-        public Factory(final String[] skeleton, final String[] atlas, final String texture, final String[] loops) {
-            this(skeleton, atlas, texture, loops, false);
+        public static Factory singleTexture(final String[] skeleton, final String[] atlas, final String texture,
+                final String[] loops) {
+            return Factory.singleTextureWithOrigin(skeleton, atlas, texture, loops, false);
         }
 
-        public Factory(final String[] skeleton, final String[] atlas, final String texture, final String[] loops,
-                final boolean useSkeletonOrigin) {
-            this(skeleton, atlas, new String[]{Factory.firstPage(atlas)}, new String[]{texture}, loops, useSkeletonOrigin, false);
+        public static Factory singleTextureWithOrigin(final String[] skeleton, final String[] atlas, final String texture,
+                final String[] loops, final boolean useSkeletonOrigin) {
+            return new Factory(skeleton, atlas, new String[]{Factory.firstPage(atlas)}, new String[]{texture},
+                    loops, useSkeletonOrigin, false);
         }
 
         private static String firstPage(final String[] atlas) {
@@ -116,7 +118,7 @@ public final class GDSpineSprite extends GDSkeletalSprite {
 
     @Override protected int[] advance(final String name, final long millis) {
         if (!this.clip.equals(name)) {
-            if (!this.animation.setAnimation(name,this.repeats(name))) {
+            if (!this.animation.setAnimationLooping(name,this.repeats(name))) {
                 throw new IllegalArgumentException("Unknown Spine animation "+name);
             }
             this.clip=name;

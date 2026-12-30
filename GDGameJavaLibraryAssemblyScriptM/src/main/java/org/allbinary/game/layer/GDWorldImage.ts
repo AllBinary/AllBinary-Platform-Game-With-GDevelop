@@ -364,7 +364,7 @@
     }
 }
 
-@global export class Source extends JObject {
+export class Source extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.layer.Source";

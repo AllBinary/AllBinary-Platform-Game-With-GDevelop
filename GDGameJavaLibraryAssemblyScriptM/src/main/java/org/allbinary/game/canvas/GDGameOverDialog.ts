@@ -97,9 +97,9 @@
         { do {
             let center: i32 = x + width / 2; if (JThrowable.pending !== null) break;
             GDSettingsDialog.box(graphics, x, y, width, height, 0x20213b); if (JThrowable.pending !== null) break;
-            graphics!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(12, height / 11))); if (JThrowable.pending !== null) break;
+            graphics!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(12, height / 11))); if (JThrowable.pending !== null) break;
             GDSettingsDialog.center(graphics, this.header, center, y + height / 4); if (JThrowable.pending !== null) break;
-            graphics!.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(10, height / 16))); if (JThrowable.pending !== null) break;
+            graphics!.setFont(Font.getFont_3(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(10, height / 16))); if (JThrowable.pending !== null) break;
             GDSettingsDialog.center(graphics, this.scoreLabel, center, y + height * 2 / 5); if (JThrowable.pending !== null) break;
             GDSettingsDialog.center(graphics, this.challenge, center, y + height * 3 / 5); if (JThrowable.pending !== null) break;
             let left: i32 = x + jidiv(<i32>(JArrays.get(this.bounds, 2) * width), <i32>(JArrays.get(this.bounds, 0))); if (JThrowable.pending !== null) break;

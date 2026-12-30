@@ -306,7 +306,7 @@
     }
 }
 
-@global export class Slot extends JObject {
+export class Slot extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.layer.Slot";

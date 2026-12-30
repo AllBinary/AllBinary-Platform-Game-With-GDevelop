@@ -373,18 +373,18 @@ f_GDGlobalsGDObjectsFactory__new_0: ; jsig &gt;I
     pop rbp
     ret
 
-; jclass Enemy extends GDObject
-; jfield Enemy jouter stringUtil tsUtil
-; jfref Enemy jouter:GDGlobalsGDObjectsFactory stringUtil:StringUtil tsUtil:TsUtil
-; jouter Enemy GDGlobalsGDObjectsFactory
+; jclass GDGlobalsGDObjectsFactory_Enemy extends GDObject
+; jfield GDGlobalsGDObjectsFactory_Enemy jouter stringUtil tsUtil
+; jfref GDGlobalsGDObjectsFactory_Enemy jouter:GDGlobalsGDObjectsFactory stringUtil:StringUtil tsUtil:TsUtil
+; jouter GDGlobalsGDObjectsFactory_Enemy GDGlobalsGDObjectsFactory
 section .data
-g_Enemy__sinit: dq 0
+g_GDGlobalsGDObjectsFactory_Enemy__sinit: dq 0
 section .text
-f_Enemy__clinit: ; jsig &gt;I
+f_GDGlobalsGDObjectsFactory_Enemy__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_Enemy__sinit], 0
+    cmp qword [g_GDGlobalsGDObjectsFactory_Enemy__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -392,7 +392,7 @@ f_Enemy__clinit: ; jsig &gt;I
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_Enemy__sinit], 1
+    mov qword [g_GDGlobalsGDObjectsFactory_Enemy__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -422,7 +422,7 @@ f_Enemy__clinit: ; jsig &gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Enemy__initFields: ; jsig I&gt;I
+f_GDGlobalsGDObjectsFactory_Enemy__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -436,7 +436,7 @@ f_Enemy__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Enemy__uset_stringUtil ; jsig II&gt;I
+    call f_GDGlobalsGDObjectsFactory_Enemy__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -452,7 +452,7 @@ f_Enemy__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_TsUtil__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_Enemy__uset_tsUtil ; jsig II&gt;I
+    call f_GDGlobalsGDObjectsFactory_Enemy__uset_tsUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -475,7 +475,7 @@ f_Enemy__initFields: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Enemy__init_5: ; jsig IIIIII&gt;I
+f_GDGlobalsGDObjectsFactory_Enemy__init_5: ; jsig IIIIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -488,7 +488,7 @@ f_Enemy__init_5: ; jsig IIIIII&gt;I
     mov [rbp-8], rax
     push qword [rbp+56]
     push qword [rbp+48]
-    call f_Enemy__uset_jouter ; jsig II&gt;I
+    call f_GDGlobalsGDObjectsFactory_Enemy__uset_jouter ; jsig II&gt;I
     add rsp, 16
     mov rax, [rbp+40]
     mov [rbp-16], rax
@@ -503,7 +503,11 @@ f_Enemy__init_5: ; jsig IIIIII&gt;I
     push qword [rbp-24]
     push qword [rbp-32]
     push qword [rbp-40]
-    call f_GDObject__init_4 ; jsig IIIII&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    call f_GDObject__init_4 ; jsig IIIII&gt;I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -517,13 +521,9 @@ f_Enemy__init_5: ; jsig IIIIII&gt;I
     jmp .ret
 .L1:
     push qword [rbp+56]
-    call f_Enemy__initFields ; jsig I&gt;I
+    call f_GDGlobalsGDObjectsFactory_Enemy__initFields ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -544,11 +544,11 @@ f_Enemy__init_5: ; jsig IIIIII&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Enemy__new_5: ; jsig IIIII&gt;I
+f_GDGlobalsGDObjectsFactory_Enemy__new_5: ; jsig IIIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_Enemy__clinit ; jsig &gt;I
+    call f_GDGlobalsGDObjectsFactory_Enemy__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -556,8 +556,8 @@ f_Enemy__new_5: ; jsig IIIII&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push jcid_Enemy
-    push jsize_Enemy
+    push jcid_GDGlobalsGDObjectsFactory_Enemy
+    push jsize_GDGlobalsGDObjectsFactory_Enemy
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
@@ -567,7 +567,7 @@ f_Enemy__new_5: ; jsig IIIII&gt;I
     push qword [rbp+32]
     push qword [rbp+24]
     push qword [rbp+16]
-    call f_Enemy__init_5 ; jsig IIIIII&gt;I
+    call f_GDGlobalsGDObjectsFactory_Enemy__init_5 ; jsig IIIIII&gt;I
     add rsp, 48
     cmp qword [g_jexc], 0
     je .L1
@@ -587,7 +587,7 @@ f_Enemy__new_5: ; jsig IIIII&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_Enemy__m_reset_0: ; jsig I&gt;I
+f_GDGlobalsGDObjectsFactory_Enemy__m_reset_0: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -599,7 +599,7 @@ f_Enemy__m_reset_0: ; jsig I&gt;I
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     push qword [rbp+16]
-    call f_Enemy__uget_initialVariables ; jsig I&gt;I
+    call f_GDGlobalsGDObjectsFactory_Enemy__uget_initialVariables ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_reset_0 ; jsig I&gt;I

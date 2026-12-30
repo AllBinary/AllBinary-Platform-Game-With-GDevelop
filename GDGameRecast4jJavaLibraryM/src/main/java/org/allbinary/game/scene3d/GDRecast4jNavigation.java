@@ -30,7 +30,7 @@ public final class GDRecast4jNavigation {
     // repeatedly scanning every pair of polygons for a merge on the browser thread.
     private static final int GRID_POLYGON_VERTICES = 3;
     private final NavMeshQuery query;
-    private final DefaultQueryFilter filter = new DefaultQueryFilter();
+    private final DefaultQueryFilter filter = DefaultQueryFilter.defaults();
     private final float[] extent;
     private final boolean planar;
     private final float floor;
@@ -125,11 +125,11 @@ public final class GDRecast4jNavigation {
         final float[] max = geometry.getMeshBoundsMax();
         // Flat masks need no height samples. Detour triangulates the polygon surface directly.
         final boolean planar = min[1] == max[1];
-        final RecastConfig config = new RecastConfig(planar ? PartitionType.MONOTONE : PartitionType.WATERSHED,
+        final RecastConfig config = RecastConfig.singleTileWithFilters(planar ? PartitionType.MONOTONE : PartitionType.WATERSHED,
                 cellSize, cellHeight, maxSlope, true, true, true, agentHeight, radius, maxClimb, 0, 0,
-                cellSize * 12, 0.5f, polygonVertices, 6, 1, new AreaModification(1), !planar);
-        final RecastBuilder.RecastBuilderResult built = new RecastBuilder().build(geometry,
-                new RecastBuilderConfig(config, min, max));
+                cellSize * 12, 0.5f, polygonVertices, 6, 1, AreaModification.forArea(1), !planar);
+        final RecastBuilder.RecastBuilderResult built = RecastBuilder.withoutProgress().build(geometry,
+                RecastBuilderConfig.forBounds(config, min, max));
         final PolyMesh polygons = built.getMesh();
         if (polygons.npolys == 0) { throw new NoWalkableSurfaceException(); }
         final NavMeshDataCreateParams data = new NavMeshDataCreateParams();
@@ -160,7 +160,7 @@ public final class GDRecast4jNavigation {
         final MeshData mesh = NavMeshBuilder.createNavMeshData(data);
         if (mesh == null) { throw new IllegalArgumentException("Unable to build Detour mesh"); }
         final float[] extent = {cellSize, maxClimb + cellHeight * 2, cellSize};
-        return new GDRecast4jNavigation(new NavMesh(mesh, data.nvp, 0), extent, planar, min[1]);
+        return new GDRecast4jNavigation(NavMesh.fromMeshData(mesh, data.nvp, 0), extent, planar, min[1]);
     }
 
     public float[] findPath(final float startX, final float startY, final float goalX, final float goalY) {

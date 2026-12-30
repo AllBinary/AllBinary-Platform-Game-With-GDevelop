@@ -29,7 +29,7 @@ public final class GDSpineAnimation {
         return new GDSpineAnimation(SpineSkeletonReader.read(json, atlas));
     }
 
-    public static GDSpineAnimation readJson(final String json) {
+    public static GDSpineAnimation readJsonWithoutAtlas(final String json) {
         return GDSpineAnimation.readJson(json, "");
     }
 
@@ -37,12 +37,12 @@ public final class GDSpineAnimation {
         return new GDSpineAnimation(SpineSkeletonReader.readBinary(skeleton, atlas));
     }
 
-    public static GDSpineAnimation readBinary(final InputStream skeleton, final InputStream atlas) throws IOException {
-        return new GDSpineAnimation(SpineSkeletonReader.readBinary(skeleton, atlas));
+    public static GDSpineAnimation readBinaryStreams(final InputStream skeleton, final InputStream atlas) throws IOException {
+        return new GDSpineAnimation(SpineSkeletonReader.readBinaryStreams(skeleton, atlas));
     }
 
-    public static GDSpineAnimation readJson(final InputStream json, final InputStream atlas) throws IOException {
-        return new GDSpineAnimation(SpineSkeletonReader.read(json, atlas));
+    public static GDSpineAnimation readJsonStreams(final InputStream json, final InputStream atlas) throws IOException {
+        return new GDSpineAnimation(SpineSkeletonReader.readJsonStreams(json, atlas));
     }
 
     public int getDrawCount() { return this.draw.size(); }
@@ -73,13 +73,13 @@ public final class GDSpineAnimation {
 
     public Skeleton getSkeleton() { return this.skeleton; }
     public AnimationState getState() { return this.state; }
-    public String getAnimationName() { return this.getAnimationName(0); }
-    public String getAnimationName(final int track) {
+    public String getAnimationName() { return this.getTrackAnimationName(0); }
+    public String getTrackAnimationName(final int track) {
         final TrackEntry item = this.state.getCurrent(track);
         return item == null ? "" : item.getAnimation().getName();
     }
-    public float getTime() { return this.getTime(0); }
-    public float getTime(final int track) {
+    public float getTime() { return this.getTrackTime(0); }
+    public float getTrackTime(final int track) {
         final TrackEntry item = this.state.getCurrent(track);
         return item == null ? 0f : item.getAnimationTime();
     }
@@ -95,19 +95,19 @@ public final class GDSpineAnimation {
 
     public boolean setSkin(final String name) {
         if (name == null || name.isEmpty() || this.skeleton.getData().findSkin(name) == null) { return false; }
-        this.skeleton.setSkin(name);
+        this.skeleton.setSkinByName(name);
         this.pose();
         this.getEvents().clear();
         return true;
     }
 
-    public boolean setAnimation(final String name) { return this.setAnimation(name, true); }
+    public boolean setAnimation(final String name) { return this.setAnimationLooping(name, true); }
 
-    public boolean setAnimation(final String name, final boolean loop) {
-        return this.setAnimation(0, name, loop);
+    public boolean setAnimationLooping(final String name, final boolean loop) {
+        return this.setTrackAnimation(0, name, loop);
     }
 
-    public boolean setAnimation(final int track, final String name, final boolean loop) {
+    public boolean setTrackAnimation(final int track, final String name, final boolean loop) {
         return this.setTrack(track, name, loop, 1f, false);
     }
 
@@ -133,7 +133,7 @@ public final class GDSpineAnimation {
     }
 
     public void setMix(final String from, final String to, final float seconds) {
-        this.state.getData().setMix(from, to, seconds);
+        this.state.getData().setMixByName(from, to, seconds);
     }
 
     public void setDefaultMix(final float seconds) {
@@ -142,7 +142,7 @@ public final class GDSpineAnimation {
 
     public TrackEntry addAnimation(final int track, final String name, final boolean loop, final float delay) {
         final boolean empty = this.state.getCurrent(track) == null;
-        final TrackEntry entry = this.state.addAnimation(track, name, loop, delay);
+        final TrackEntry entry = this.state.addAnimationByName(track, name, loop, delay);
         if (empty) { this.pose(); }
         return entry;
     }
@@ -155,7 +155,7 @@ public final class GDSpineAnimation {
     public void restart() {
         final TrackEntry old = this.state.getCurrent(0);
         if (old == null) { return; }
-        final TrackEntry next = this.state.setAnimation(0, old.getAnimation(), old.getLoop(), 0f);
+        final TrackEntry next = this.state.setAnimationWithMix(0, old.getAnimation(), old.getLoop(), 0f);
         next.setAlpha(old.getAlpha());
         next.setAdditive(old.isAdditive());
         next.setTimeScale(old.getTimeScale());
