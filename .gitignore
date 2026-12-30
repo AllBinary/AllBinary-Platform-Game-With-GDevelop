@@ -482,3 +482,13 @@ non_gwt_javascript.js
 !/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryHxM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.hx
 !/**/src/main/java/**/*Hx.xsl
 !/platform/native/GDGameNativeSWTApplicationHxM/desktop-sources.txt
+
+# Racket support classes parallel to the tracked Java providers.
+!/GDGameBaseJavaLibraryRacketM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.rkt
+!/GDGameBaseJavaLibraryRacketM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.rkt
+!/GDGameJavaLibraryRacketM/src/main/java/org/allbinary/game/canvas/GDExtensionSound.rkt
+!/GDGameJavaLibraryRacketM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.rkt
+!/platform/j2*/GDGameJ2*JavaLibraryRacketM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.rkt
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryRacketM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.rkt
+!/**/src/main/java/**/*Rkt.xsl
+!/platform/native/GDGameNativeSWTApplicationRacketM/desktop-sources.txt

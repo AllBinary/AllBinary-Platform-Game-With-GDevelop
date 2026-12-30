@@ -144,6 +144,22 @@ public class GDLanguagePathsTest extends TestCase {
         assertSame(this.gdLanguageFactory.ERLANG, this.gdLanguageFactory.get("Erlang"));
     }
 
+    public void testRacketDesktopUsesRktStylesheetsAndRacketModules() {
+        final GDPaths paths = this.create(this.gdLanguageFactory.RACKET);
+        assertTrue(paths.isDesktopOnly());
+        assertEquals("GDLayoutRkt.xsl", paths.getXslPath("GDLayout.xsl"));
+        assertEquals("..\\GDGameBaseJavaLibraryRacketM\\src\\GDGameMIDlet.rkt",
+            paths.getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\GDGameMIDlet.java"));
+    }
+
+    public void testElixirDesktopUsesExStylesheetsAndElixirModules() {
+        final GDPaths paths = this.create(this.gdLanguageFactory.ELIXIR);
+        assertTrue(paths.isDesktopOnly());
+        assertEquals("GDLayoutEx.xsl", paths.getXslPath("GDLayout.xsl"));
+        assertEquals("..\\GDGameBaseJavaLibraryElixirM\\src\\GDGameMIDlet.ex",
+            paths.getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\GDGameMIDlet.java"));
+    }
+
     private void checkDesktopLanguage(final GDLanguage language, final String suffix, final String extension) {
         assertSame(language, this.gdLanguageFactory.get(suffix));
         assertSame(language, this.gdLanguageFactory.get(extension));

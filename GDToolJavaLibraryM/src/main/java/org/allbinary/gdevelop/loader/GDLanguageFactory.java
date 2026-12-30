@@ -66,7 +66,7 @@ public class GDLanguageFactory {
     public final GDLanguage NIM = new GDLanguage(this.commonDataFileStrings.NIM, this.commonDataFileStrings.NIM_SHORT_NAME, this.commonDataFileStrings._NIM, NO_ALIASES);
     public final GDLanguage VALA = new GDLanguage(this.commonDataFileStrings.VALA, this.commonDataFileStrings.VALA_SHORT_NAME, this.commonDataFileStrings._VALA, NO_ALIASES);
     public final GDLanguage LISP = new GDLanguage(this.commonDataFileStrings.LISP, this.commonDataFileStrings.LISP_SHORT_NAME, this.commonDataFileStrings._LISP, new String[] {this.commonDataFileStrings.COMMON_LISP});
-    public final GDLanguage RACKET = new GDLanguage(this.commonDataFileStrings.RACKET, this.commonDataFileStrings.RKT_SHORT_NAME, this.commonDataFileStrings._RKT, NO_ALIASES);
+    public final GDLanguage RACKET = new GDLanguage(this.commonDataFileStrings.RACKET, this.commonDataFileStrings.RKT_SHORT_NAME, this.commonDataFileStrings._RKT, NO_ALIASES, new String[] {}, "Racket");
     public final GDLanguage SCHEME = new GDLanguage(this.commonDataFileStrings.SCHEME, this.commonDataFileStrings.SCM_SHORT_NAME, this.commonDataFileStrings._SCM, NO_ALIASES);
     public final GDLanguage ACTIONSCRIPT = new GDLanguage(this.commonDataFileStrings.ACTIONSCRIPT, this.commonDataFileStrings.AS_SHORT_NAME, this.commonDataFileStrings._AS, NO_ALIASES);
     public final GDLanguage OBERON_PLUS = new GDLanguage(this.commonDataFileStrings.OBERON_PLUS, this.commonDataFileStrings.OBX_SHORT_NAME, this.commonDataFileStrings._OBX, new String[] {this.commonDataFileStrings.OBERON, this.commonDataFileStrings.OBERON_PLUS_ALIAS});
