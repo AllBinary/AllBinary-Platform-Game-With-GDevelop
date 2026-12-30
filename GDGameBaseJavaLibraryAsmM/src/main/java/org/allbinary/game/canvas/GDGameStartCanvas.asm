@@ -15,6 +15,7 @@
 
 ; jclass GDGameStartCanvas extends DemoCanvas
 ; jfield GDGameStartCanvas WAIT
+; jreflect GDGameStartCanvas WAIT:18:int
 ; jprim GDGameStartCanvas WAIT
 section .data
 g_GDGameStartCanvas__sinit: dq 0

@@ -47,31 +47,50 @@ pub struct GDBombLaserretro003Sound {
     pub base: CompositeSound,
 }
 
-pub static mut GDBombLaserretro003Sound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDBombLaserretro003Sound::new());
+pub static mut GDBombLaserretro003Sound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDBombLaserretro003Sound::new().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
 
 impl GDBombLaserretro003Sound {
     
 
     pub fn new_struct() -&gt; Self {
         let mut this = Self {
-            base: CompositeSound::new_struct1(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
+            base: CompositeSound::new_struct(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
         };
         // super(...) is in the struct literal above
         this
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
-    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt; {
+    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt; {
         return unsafe { GDBombLaserretro003Sound_soundInterface.clone() }.clone();
     }
     
 
     pub fn getDuration(&amp;mut self) -&gt; i32 {
         return 0;
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::Runnable&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::Runnable&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDBombLaserretro003Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDBombLaserretro003Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " GDBombLaserretro003Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+        }
+        this
     }
 }
 impl std::ops::Deref for GDBombLaserretro003Sound {
@@ -82,6 +101,23 @@ impl std::ops::DerefMut for GDBombLaserretro003Sound {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::media::audio::Sound::SoundDyn for GDBombLaserretro003Sound {
+    fn as_Sound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::Sound::Sound { &amp;self.base.base }
+    fn as_Sound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::Sound::Sound { &amp;mut self.base.base }
+    fn getDuration(&amp;mut self) -&gt; i32 { Self::getDuration(self) }
+}
+impl crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn for GDBombLaserretro003Sound {
+    fn as_CompositeSound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;self.base }
+    fn as_CompositeSound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;mut self.base }
+}
+impl crate::org::allbinary::media::audio::SoundInterface::SoundInterface for GDBombLaserretro003Sound {
+    fn getResource(&amp;mut self) -&gt; String { crate::org::allbinary::media::audio::Sound::Sound::getResource(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn getPlayerP(&amp;mut self) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::media::Player::Player&gt;&gt;&gt; { crate::org::allbinary::media::audio::Sound::Sound::getPlayerP(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn init(&amp;mut self) { crate::org::allbinary::media::audio::CompositeSound::CompositeSound::init(crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn::as_CompositeSound_mut(self)) }
+}
+impl crate::Runnable for GDBombLaserretro003Sound {
+    fn run(&amp;mut self) { crate::org::allbinary::media::audio::Sound::Sound::run(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+}
 
 
 </xsl:text>
@@ -109,31 +145,50 @@ pub struct GDLaserretro004Sound {
     pub base: CompositeSound,
 }
 
-pub static mut GDLaserretro004Sound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDLaserretro004Sound::new());
+pub static mut GDLaserretro004Sound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDLaserretro004Sound::new().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
 
 impl GDLaserretro004Sound {
     
 
     pub fn new_struct() -&gt; Self {
         let mut this = Self {
-            base: CompositeSound::new_struct1(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
+            base: CompositeSound::new_struct(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
         };
         // super(...) is in the struct literal above
         this
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
-    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt; {
+    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt; {
         return unsafe { GDLaserretro004Sound_soundInterface.clone() }.clone();
     }
     
 
     pub fn getDuration(&amp;mut self) -&gt; i32 {
         return 0;
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::Runnable&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::Runnable&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDLaserretro004Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDLaserretro004Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " GDLaserretro004Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+        }
+        this
     }
 }
 impl std::ops::Deref for GDLaserretro004Sound {
@@ -144,6 +199,23 @@ impl std::ops::DerefMut for GDLaserretro004Sound {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::media::audio::Sound::SoundDyn for GDLaserretro004Sound {
+    fn as_Sound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::Sound::Sound { &amp;self.base.base }
+    fn as_Sound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::Sound::Sound { &amp;mut self.base.base }
+    fn getDuration(&amp;mut self) -&gt; i32 { Self::getDuration(self) }
+}
+impl crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn for GDLaserretro004Sound {
+    fn as_CompositeSound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;self.base }
+    fn as_CompositeSound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;mut self.base }
+}
+impl crate::org::allbinary::media::audio::SoundInterface::SoundInterface for GDLaserretro004Sound {
+    fn getResource(&amp;mut self) -&gt; String { crate::org::allbinary::media::audio::Sound::Sound::getResource(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn getPlayerP(&amp;mut self) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::media::Player::Player&gt;&gt;&gt; { crate::org::allbinary::media::audio::Sound::Sound::getPlayerP(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn init(&amp;mut self) { crate::org::allbinary::media::audio::CompositeSound::CompositeSound::init(crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn::as_CompositeSound_mut(self)) }
+}
+impl crate::Runnable for GDLaserretro004Sound {
+    fn run(&amp;mut self) { crate::org::allbinary::media::audio::Sound::Sound::run(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+}
 
 
 </xsl:text>
@@ -171,31 +243,50 @@ pub struct GDLowrandomSound {
     pub base: CompositeSound,
 }
 
-pub static mut GDLowrandomSound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDLowrandomSound::new());
+pub static mut GDLowrandomSound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDLowrandomSound::new().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
 
 impl GDLowrandomSound {
     
 
     pub fn new_struct() -&gt; Self {
         let mut this = Self {
-            base: CompositeSound::new_struct1(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
+            base: CompositeSound::new_struct(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
         };
         // super(...) is in the struct literal above
         this
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
-    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt; {
+    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt; {
         return unsafe { GDLowrandomSound_soundInterface.clone() }.clone();
     }
     
 
     pub fn getDuration(&amp;mut self) -&gt; i32 {
         return 0;
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::Runnable&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::Runnable&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDLowrandomSound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDLowrandomSound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " GDLowrandomSound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+        }
+        this
     }
 }
 impl std::ops::Deref for GDLowrandomSound {
@@ -206,6 +297,23 @@ impl std::ops::DerefMut for GDLowrandomSound {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::media::audio::Sound::SoundDyn for GDLowrandomSound {
+    fn as_Sound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::Sound::Sound { &amp;self.base.base }
+    fn as_Sound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::Sound::Sound { &amp;mut self.base.base }
+    fn getDuration(&amp;mut self) -&gt; i32 { Self::getDuration(self) }
+}
+impl crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn for GDLowrandomSound {
+    fn as_CompositeSound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;self.base }
+    fn as_CompositeSound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;mut self.base }
+}
+impl crate::org::allbinary::media::audio::SoundInterface::SoundInterface for GDLowrandomSound {
+    fn getResource(&amp;mut self) -&gt; String { crate::org::allbinary::media::audio::Sound::Sound::getResource(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn getPlayerP(&amp;mut self) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::media::Player::Player&gt;&gt;&gt; { crate::org::allbinary::media::audio::Sound::Sound::getPlayerP(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn init(&amp;mut self) { crate::org::allbinary::media::audio::CompositeSound::CompositeSound::init(crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn::as_CompositeSound_mut(self)) }
+}
+impl crate::Runnable for GDLowrandomSound {
+    fn run(&amp;mut self) { crate::org::allbinary::media::audio::Sound::Sound::run(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+}
 
 
 </xsl:text>
@@ -233,31 +341,50 @@ pub struct GDRetroExplosionShort07Sound {
     pub base: CompositeSound,
 }
 
-pub static mut GDRetroExplosionShort07Sound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDRetroExplosionShort07Sound::new());
+pub static mut GDRetroExplosionShort07Sound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDRetroExplosionShort07Sound::new().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
 
 impl GDRetroExplosionShort07Sound {
     
 
     pub fn new_struct() -&gt; Self {
         let mut this = Self {
-            base: CompositeSound::new_struct1(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
+            base: CompositeSound::new_struct(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
         };
         // super(...) is in the struct literal above
         this
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
-    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt; {
+    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt; {
         return unsafe { GDRetroExplosionShort07Sound_soundInterface.clone() }.clone();
     }
     
 
     pub fn getDuration(&amp;mut self) -&gt; i32 {
         return 0;
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::Runnable&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::Runnable&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDRetroExplosionShort07Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDRetroExplosionShort07Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " GDRetroExplosionShort07Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+        }
+        this
     }
 }
 impl std::ops::Deref for GDRetroExplosionShort07Sound {
@@ -268,6 +395,23 @@ impl std::ops::DerefMut for GDRetroExplosionShort07Sound {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::media::audio::Sound::SoundDyn for GDRetroExplosionShort07Sound {
+    fn as_Sound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::Sound::Sound { &amp;self.base.base }
+    fn as_Sound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::Sound::Sound { &amp;mut self.base.base }
+    fn getDuration(&amp;mut self) -&gt; i32 { Self::getDuration(self) }
+}
+impl crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn for GDRetroExplosionShort07Sound {
+    fn as_CompositeSound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;self.base }
+    fn as_CompositeSound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;mut self.base }
+}
+impl crate::org::allbinary::media::audio::SoundInterface::SoundInterface for GDRetroExplosionShort07Sound {
+    fn getResource(&amp;mut self) -&gt; String { crate::org::allbinary::media::audio::Sound::Sound::getResource(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn getPlayerP(&amp;mut self) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::media::Player::Player&gt;&gt;&gt; { crate::org::allbinary::media::audio::Sound::Sound::getPlayerP(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn init(&amp;mut self) { crate::org::allbinary::media::audio::CompositeSound::CompositeSound::init(crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn::as_CompositeSound_mut(self)) }
+}
+impl crate::Runnable for GDRetroExplosionShort07Sound {
+    fn run(&amp;mut self) { crate::org::allbinary::media::audio::Sound::Sound::run(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+}
 
 
 </xsl:text>
@@ -295,31 +439,50 @@ pub struct GDRetroExplosionShort08Sound {
     pub base: CompositeSound,
 }
 
-pub static mut GDRetroExplosionShort08Sound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDRetroExplosionShort08Sound::new());
+pub static mut GDRetroExplosionShort08Sound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDRetroExplosionShort08Sound::new().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
 
 impl GDRetroExplosionShort08Sound {
     
 
     pub fn new_struct() -&gt; Self {
         let mut this = Self {
-            base: CompositeSound::new_struct1(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
+            base: CompositeSound::new_struct(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
         };
         // super(...) is in the struct literal above
         this
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
-    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt; {
+    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt; {
         return unsafe { GDRetroExplosionShort08Sound_soundInterface.clone() }.clone();
     }
     
 
     pub fn getDuration(&amp;mut self) -&gt; i32 {
         return 0;
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::Runnable&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::Runnable&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDRetroExplosionShort08Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDRetroExplosionShort08Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " GDRetroExplosionShort08Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+        }
+        this
     }
 }
 impl std::ops::Deref for GDRetroExplosionShort08Sound {
@@ -330,6 +493,23 @@ impl std::ops::DerefMut for GDRetroExplosionShort08Sound {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::media::audio::Sound::SoundDyn for GDRetroExplosionShort08Sound {
+    fn as_Sound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::Sound::Sound { &amp;self.base.base }
+    fn as_Sound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::Sound::Sound { &amp;mut self.base.base }
+    fn getDuration(&amp;mut self) -&gt; i32 { Self::getDuration(self) }
+}
+impl crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn for GDRetroExplosionShort08Sound {
+    fn as_CompositeSound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;self.base }
+    fn as_CompositeSound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;mut self.base }
+}
+impl crate::org::allbinary::media::audio::SoundInterface::SoundInterface for GDRetroExplosionShort08Sound {
+    fn getResource(&amp;mut self) -&gt; String { crate::org::allbinary::media::audio::Sound::Sound::getResource(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn getPlayerP(&amp;mut self) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::media::Player::Player&gt;&gt;&gt; { crate::org::allbinary::media::audio::Sound::Sound::getPlayerP(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn init(&amp;mut self) { crate::org::allbinary::media::audio::CompositeSound::CompositeSound::init(crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn::as_CompositeSound_mut(self)) }
+}
+impl crate::Runnable for GDRetroExplosionShort08Sound {
+    fn run(&amp;mut self) { crate::org::allbinary::media::audio::Sound::Sound::run(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+}
 
 
 </xsl:text>
@@ -357,31 +537,50 @@ pub struct GDRetroExplosionShort10Sound {
     pub base: CompositeSound,
 }
 
-pub static mut GDRetroExplosionShort10Sound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDRetroExplosionShort10Sound::new());
+pub static mut GDRetroExplosionShort10Sound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDRetroExplosionShort10Sound::new().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
 
 impl GDRetroExplosionShort10Sound {
     
 
     pub fn new_struct() -&gt; Self {
         let mut this = Self {
-            base: CompositeSound::new_struct1(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
+            base: CompositeSound::new_struct(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
         };
         // super(...) is in the struct literal above
         this
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
-    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt; {
+    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt; {
         return unsafe { GDRetroExplosionShort10Sound_soundInterface.clone() }.clone();
     }
     
 
     pub fn getDuration(&amp;mut self) -&gt; i32 {
         return 0;
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::Runnable&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::Runnable&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDRetroExplosionShort10Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDRetroExplosionShort10Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " GDRetroExplosionShort10Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+        }
+        this
     }
 }
 impl std::ops::Deref for GDRetroExplosionShort10Sound {
@@ -392,6 +591,23 @@ impl std::ops::DerefMut for GDRetroExplosionShort10Sound {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::media::audio::Sound::SoundDyn for GDRetroExplosionShort10Sound {
+    fn as_Sound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::Sound::Sound { &amp;self.base.base }
+    fn as_Sound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::Sound::Sound { &amp;mut self.base.base }
+    fn getDuration(&amp;mut self) -&gt; i32 { Self::getDuration(self) }
+}
+impl crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn for GDRetroExplosionShort10Sound {
+    fn as_CompositeSound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;self.base }
+    fn as_CompositeSound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;mut self.base }
+}
+impl crate::org::allbinary::media::audio::SoundInterface::SoundInterface for GDRetroExplosionShort10Sound {
+    fn getResource(&amp;mut self) -&gt; String { crate::org::allbinary::media::audio::Sound::Sound::getResource(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn getPlayerP(&amp;mut self) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::media::Player::Player&gt;&gt;&gt; { crate::org::allbinary::media::audio::Sound::Sound::getPlayerP(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn init(&amp;mut self) { crate::org::allbinary::media::audio::CompositeSound::CompositeSound::init(crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn::as_CompositeSound_mut(self)) }
+}
+impl crate::Runnable for GDRetroExplosionShort10Sound {
+    fn run(&amp;mut self) { crate::org::allbinary::media::audio::Sound::Sound::run(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+}
 
 
 </xsl:text>
@@ -419,31 +635,50 @@ pub struct GDTwotone2Sound {
     pub base: CompositeSound,
 }
 
-pub static mut GDTwotone2Sound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDTwotone2Sound::new());
+pub static mut GDTwotone2Sound_soundInterface: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| GDTwotone2Sound::new().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
 
 impl GDTwotone2Sound {
     
 
     pub fn new_struct() -&gt; Self {
         let mut this = Self {
-            base: CompositeSound::new_struct1(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
+            base: CompositeSound::new_struct(String::from("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")),
         };
         // super(...) is in the struct literal above
         this
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
-    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt; {
+    pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt; {
         return unsafe { GDTwotone2Sound_soundInterface.clone() }.clone();
     }
     
 
     pub fn getDuration(&amp;mut self) -&gt; i32 {
         return 0;
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::Runnable&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::Runnable&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDTwotone2Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDTwotone2Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " GDTwotone2Sound CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;));
+        }
+        this
     }
 }
 impl std::ops::Deref for GDTwotone2Sound {
@@ -454,6 +689,23 @@ impl std::ops::DerefMut for GDTwotone2Sound {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::media::audio::Sound::SoundDyn for GDTwotone2Sound {
+    fn as_Sound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::Sound::Sound { &amp;self.base.base }
+    fn as_Sound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::Sound::Sound { &amp;mut self.base.base }
+    fn getDuration(&amp;mut self) -&gt; i32 { Self::getDuration(self) }
+}
+impl crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn for GDTwotone2Sound {
+    fn as_CompositeSound(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;self.base }
+    fn as_CompositeSound_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::CompositeSound::CompositeSound { &amp;mut self.base }
+}
+impl crate::org::allbinary::media::audio::SoundInterface::SoundInterface for GDTwotone2Sound {
+    fn getResource(&amp;mut self) -&gt; String { crate::org::allbinary::media::audio::Sound::Sound::getResource(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn getPlayerP(&amp;mut self) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::media::Player::Player&gt;&gt;&gt; { crate::org::allbinary::media::audio::Sound::Sound::getPlayerP(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+    fn init(&amp;mut self) { crate::org::allbinary::media::audio::CompositeSound::CompositeSound::init(crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn::as_CompositeSound_mut(self)) }
+}
+impl crate::Runnable for GDTwotone2Sound {
+    fn run(&amp;mut self) { crate::org::allbinary::media::audio::Sound::Sound::run(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
+}
 
 
 </xsl:text>

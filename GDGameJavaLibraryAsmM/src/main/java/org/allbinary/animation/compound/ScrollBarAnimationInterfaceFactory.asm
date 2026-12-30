@@ -15,6 +15,7 @@
 
 ; jclass ScrollBarAnimationInterfaceFactory extends CompoundAnimationInterfaceFactory
 ; jfield ScrollBarAnimationInterfaceFactory width height scaleProperties
+; jreflect ScrollBarAnimationInterfaceFactory width:2:int height:2:int scaleProperties:1:ScaleProperties
 ; jprim ScrollBarAnimationInterfaceFactory width height
 ; jfref ScrollBarAnimationInterfaceFactory scaleProperties:ScaleProperties
 section .data

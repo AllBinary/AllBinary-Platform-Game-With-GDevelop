@@ -3,6 +3,7 @@
 
 ; jclass GDTurret extends Object
 ; jfield GDTurret name minimum maximum speedMax acceleration deceleration rotate origin angle speed clockwise counterClockwise moved
+; jreflect GDTurret name:16:String minimum:18:double maximum:18:double speedMax:18:double acceleration:18:double deceleration:18:double rotate:18:boolean origin:18:double angle:2:double speed:2:double clockwise:2:boolean counterClockwise:2:boolean moved:2:boolean
 ; jprim GDTurret minimum maximum speedMax acceleration deceleration rotate origin angle speed clockwise counterClockwise moved
 ; jfref GDTurret name:String
 section .data

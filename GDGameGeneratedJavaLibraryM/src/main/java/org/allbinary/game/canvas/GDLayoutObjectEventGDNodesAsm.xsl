@@ -27,6 +27,7 @@
 
 ; jclass GD0SpecialAnimationObjectEventGDNodes extends SpecialAnimation
 ; jfield GD0SpecialAnimationObjectEventGDNodes stringUtil nullUtil arrayUtil gameTickDisplayInfoSingleton smallIntegerSingletonFactory objectStrings gdUtil gameGlobals globals
+; jreflect GD0SpecialAnimationObjectEventGDNodes stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory objectStrings:18:GDObjectStrings gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD0SpecialAnimationGlobals
 ; jfref GD0SpecialAnimationObjectEventGDNodes stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory objectStrings:GDObjectStrings gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals
 section .data
 g_GD0SpecialAnimationObjectEventGDNodes__sinit: dq 0
@@ -446,7 +447,11 @@ f_GD0SpecialAnimationObjectEventGDNodes__init_0: ; jsig I&gt;I
     push qword [rbp+16]
     push qword [rbp+16]
     call f_GD0SpecialAnimationObjectEventGDNodes__uget_commonStrings ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    add rsp, 8
     push rax
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
     add rsp, 8
@@ -464,11 +469,7 @@ f_GD0SpecialAnimationObjectEventGDNodes__init_0: ; jsig I&gt;I
     jmp .L3
 .L4:
     push qword [rbp-16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    call f_jr_lto ; jsig I&gt;I
+    call f_jr_lto ; jsig I&gt;I
     add rsp, 8
     cmp qword [g_jexc], 0
     je .L7
@@ -589,6 +590,7 @@ f_GD0SpecialAnimationObjectEventGDNodes__new_0: ; jsig &gt;I
 
 ; jclass GD1SpecialAnimationObjectEventGDNodes extends SpecialAnimation
 ; jfield GD1SpecialAnimationObjectEventGDNodes stringUtil nullUtil arrayUtil gameTickDisplayInfoSingleton smallIntegerSingletonFactory objectStrings gdUtil gameGlobals globals
+; jreflect GD1SpecialAnimationObjectEventGDNodes stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory objectStrings:18:GDObjectStrings gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD1SpecialAnimationGlobals
 ; jfref GD1SpecialAnimationObjectEventGDNodes stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory objectStrings:GDObjectStrings gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD1SpecialAnimationGlobals
 section .data
 g_GD1SpecialAnimationObjectEventGDNodes__sinit: dq 0
@@ -1008,7 +1010,11 @@ f_GD1SpecialAnimationObjectEventGDNodes__init_0: ; jsig I&gt;I
     push qword [rbp+16]
     push qword [rbp+16]
     call f_GD1SpecialAnimationObjectEventGDNodes__uget_commonStrings ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    add rsp, 8
     push rax
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
     add rsp, 8
@@ -1027,11 +1033,7 @@ f_GD1SpecialAnimationObjectEventGDNodes__init_0: ; jsig I&gt;I
 .L4:
     push qword [rbp-16]
     call f_jr_lto ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     cmp qword [g_jexc], 0
     je .L7
     push jcid_Exception

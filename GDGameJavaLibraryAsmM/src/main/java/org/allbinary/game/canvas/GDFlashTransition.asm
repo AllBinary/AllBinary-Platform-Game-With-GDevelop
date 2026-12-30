@@ -3,6 +3,7 @@
 
 ; jclass GDFlashTransition extends Object
 ; jfield GDFlashTransition clock start duration color opacity type direction row
+; jreflect GDFlashTransition clock:18:GDInstructionState start:18:long duration:18:long color:18:int opacity:18:int type:18:String direction:18:String row:2:int[]
 ; jprim GDFlashTransition start duration color opacity
 ; jfref GDFlashTransition clock:GDInstructionState type:String direction:String row:int[]
 section .data

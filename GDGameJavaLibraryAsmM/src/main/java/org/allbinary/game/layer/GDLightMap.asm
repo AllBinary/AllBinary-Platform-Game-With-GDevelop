@@ -3,6 +3,7 @@
 
 ; jclass GDLightMap extends Object
 ; jfield GDLightMap lights obstacles pixels colors width height ambient ready
+; jreflect GDLightMap lights:18:ArrayList obstacles:18:ArrayList pixels:2:int[] colors:2:int[] width:2:int height:2:int ambient:2:int ready:66:boolean
 ; jprim GDLightMap width height ambient ready
 ; jfref GDLightMap lights:ArrayList obstacles:ArrayList pixels:int[] colors:int[]
 section .data
@@ -2134,6 +2135,7 @@ f_GDLightMap__m_paint_1__pO__xGraphics: ; jsig II>I
 
 ; jclass GDLightMap_Light extends Object
 ; jfield GDLightMap_Light layer textured radius tint ray reach dx dy
+; jreflect GDLightMap_Light layer:16:GDGameLayer textured:16:boolean radius:16:int tint:16:int[] ray:16:short[] reach:16:double[] dx:16:double[] dy:16:double[]
 ; jprim GDLightMap_Light textured radius
 ; jfref GDLightMap_Light layer:GDGameLayer tint:int[] ray:short[] reach:double[] dx:double[] dy:double[]
 ; jouter GDLightMap_Light GDLightMap
@@ -3521,6 +3523,7 @@ f_GDLightMap_Light__m_shadow_1__pA__xdoubleA: ; jsig II>I
 
 ; jclass GDLightMap_Obstacle extends Object
 ; jfield GDLightMap_Obstacle layer vertices world width height
+; jreflect GDLightMap_Obstacle layer:16:GDGameLayer vertices:16:double[] world:16:double[] width:16:double height:16:double
 ; jprim GDLightMap_Obstacle width height
 ; jfref GDLightMap_Obstacle layer:GDGameLayer vertices:double[] world:double[]
 ; jouter GDLightMap_Obstacle GDLightMap

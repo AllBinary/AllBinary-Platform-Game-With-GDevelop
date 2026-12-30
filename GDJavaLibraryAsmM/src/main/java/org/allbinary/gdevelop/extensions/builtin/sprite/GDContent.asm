@@ -7,6 +7,7 @@
 
 ; jclass GDContent extends Object
 ; jfield GDContent tilemapJsonFile tilesetJsonFile tilemapAtlasImage displayMode layerIndex levelIndex animationSpeedScale animationFps directionList
+; jreflect GDContent tilemapJsonFile:17:String tilesetJsonFile:17:String tilemapAtlasImage:17:String displayMode:17:String layerIndex:17:int levelIndex:17:int animationSpeedScale:17:Number animationFps:17:Number directionList:17:BasicArrayList
 ; jprim GDContent layerIndex levelIndex
 ; jfref GDContent tilemapJsonFile:String tilesetJsonFile:String tilemapAtlasImage:String displayMode:String animationSpeedScale:Number animationFps:Number directionList:BasicArrayList
 section .data

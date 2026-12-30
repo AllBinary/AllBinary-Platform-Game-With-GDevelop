@@ -3,6 +3,7 @@
 
 ; jclass GDInstructionVariables extends Object
 ; jfield GDInstructionVariables dynamic fields removed
+; jreflect GDInstructionVariables dynamic:18:WeakHashMap fields:18:HashMap removed:18:Any
 ; jfref GDInstructionVariables dynamic:WeakHashMap fields:HashMap removed:Any
 section .data
 g_GDInstructionVariables__sinit: dq 0

@@ -26,6 +26,7 @@
 
 ; jclass GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory extends BaseResourceAnimationInterfaceFactoryInterfaceFactory
 ; jfield GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory pointFactory specialAnimationResources scale NaN angleIncrement sequenceArray
+; jreflect GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory pointFactory:18:PointFactory specialAnimationResources:18:GDGlobalSpecialAnimationResources scale:17:float NaN:16:int angleIncrement:18:short sequenceArray:18:int[]
 ; jprim GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory scale NaN angleIncrement
 ; jfref GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory pointFactory:PointFactory specialAnimationResources:GDGlobalSpecialAnimationResources sequenceArray:int[]
 section .data
@@ -430,7 +431,11 @@ f_GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__
     push qword [rbp+32]
     call f_GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    push rax
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -441,11 +446,7 @@ f_GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    jz .L7
+    jz .L7
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I

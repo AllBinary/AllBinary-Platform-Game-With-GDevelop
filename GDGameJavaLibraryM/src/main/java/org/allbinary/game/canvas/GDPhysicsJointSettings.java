@@ -31,123 +31,103 @@ final class GDPhysicsJointSettings {
             final float scale, final float inverseDt) {
         if (joint instanceof DistanceJoint) {
             final DistanceJoint current = (DistanceJoint)joint;
-            switch (property) {
-                case "DistanceJointDampingRatio": return current.getDampingRatio();
-                case "DistanceJointFrequency": return current.getFrequency();
-                case "DistanceJointLength": return current.getLength()*scale;
-                default: return 0;
-            }
+            if ("DistanceJointDampingRatio".equals(property)) { return current.getDampingRatio(); }
+            if ("DistanceJointFrequency".equals(property)) { return current.getFrequency(); }
+            if ("DistanceJointLength".equals(property)) { return current.getLength()*scale; }
+            return 0;
         }
         if (joint instanceof RevoluteJoint) {
             final RevoluteJoint current = (RevoluteJoint)joint;
-            switch (property) {
-                case "RevoluteJointReferenceAngle": return Math.toDegrees(current.getReferenceAngle());
-                case "RevoluteJointAngle": return Math.toDegrees(current.getJointAngle());
-                case "RevoluteJointSpeed": return Math.toDegrees(current.getJointSpeed());
-                case "RevoluteJointMinAngle": return Math.toDegrees(current.getLowerLimit());
-                case "RevoluteJointMaxAngle": return Math.toDegrees(current.getUpperLimit());
-                case "RevoluteJointMaxMotorTorque": return current.getMaxMotorTorque();
-                case "RevoluteJointMotorTorque": return current.getMotorTorque(inverseDt);
-                case "RevoluteJointMotorSpeed": return Math.toDegrees(current.getMotorSpeed());
-                case "RevoluteJointMotorEnabled": return current.isMotorEnabled()?1:0;
-                case "RevoluteJointLimitsEnabled": return current.isLimitEnabled()?1:0;
-                default: return 0;
-            }
+            if ("RevoluteJointReferenceAngle".equals(property)) { return Math.toDegrees(current.getReferenceAngle()); }
+            if ("RevoluteJointAngle".equals(property)) { return Math.toDegrees(current.getJointAngle()); }
+            if ("RevoluteJointSpeed".equals(property)) { return Math.toDegrees(current.getJointSpeed()); }
+            if ("RevoluteJointMinAngle".equals(property)) { return Math.toDegrees(current.getLowerLimit()); }
+            if ("RevoluteJointMaxAngle".equals(property)) { return Math.toDegrees(current.getUpperLimit()); }
+            if ("RevoluteJointMaxMotorTorque".equals(property)) { return current.getMaxMotorTorque(); }
+            if ("RevoluteJointMotorTorque".equals(property)) { return current.getMotorTorque(inverseDt); }
+            if ("RevoluteJointMotorSpeed".equals(property)) { return Math.toDegrees(current.getMotorSpeed()); }
+            if ("RevoluteJointMotorEnabled".equals(property)) { return current.isMotorEnabled()?1:0; }
+            if ("RevoluteJointLimitsEnabled".equals(property)) { return current.isLimitEnabled()?1:0; }
+            return 0;
         }
         if (joint instanceof PrismaticJoint) {
             final PrismaticJoint current = (PrismaticJoint)joint;
-            switch (property) {
-                case "PrismaticJointAxisAngle": return GDPhysicsJointSettings.axisAngle(current.getLocalAxisA());
-                case "PrismaticJointSpeed": return current.getJointSpeed()*scale;
-                case "PrismaticJointTranslation": return current.getJointTranslation()*scale;
-                case "PrismaticJointReferenceAngle": return Math.toDegrees(current.getReferenceAngle());
-                case "PrismaticJointMinTranslation": return current.getLowerLimit()*scale;
-                case "PrismaticJointMaxTranslation": return current.getUpperLimit()*scale;
-                case "PrismaticJointMotorForce": return current.getMotorForce(inverseDt);
-                case "PrismaticJointMotorSpeed": return current.getMotorSpeed()*scale;
-                case "PrismaticJointMaxMotorForce": return current.getMaxMotorForce();
-                case "PrismaticJointMotorEnabled": return current.isMotorEnabled()?1:0;
-                case "PrismaticJointLimitsEnabled": return current.isLimitEnabled()?1:0;
-                default: return 0;
-            }
+            if ("PrismaticJointAxisAngle".equals(property)) { return GDPhysicsJointSettings.axisAngle(current.getLocalAxisA()); }
+            if ("PrismaticJointSpeed".equals(property)) { return current.getJointSpeed()*scale; }
+            if ("PrismaticJointTranslation".equals(property)) { return current.getJointTranslation()*scale; }
+            if ("PrismaticJointReferenceAngle".equals(property)) { return Math.toDegrees(current.getReferenceAngle()); }
+            if ("PrismaticJointMinTranslation".equals(property)) { return current.getLowerLimit()*scale; }
+            if ("PrismaticJointMaxTranslation".equals(property)) { return current.getUpperLimit()*scale; }
+            if ("PrismaticJointMotorForce".equals(property)) { return current.getMotorForce(inverseDt); }
+            if ("PrismaticJointMotorSpeed".equals(property)) { return current.getMotorSpeed()*scale; }
+            if ("PrismaticJointMaxMotorForce".equals(property)) { return current.getMaxMotorForce(); }
+            if ("PrismaticJointMotorEnabled".equals(property)) { return current.isMotorEnabled()?1:0; }
+            if ("PrismaticJointLimitsEnabled".equals(property)) { return current.isLimitEnabled()?1:0; }
+            return 0;
         }
         if (joint instanceof PulleyJoint) {
             final PulleyJoint current = (PulleyJoint)joint;
-            switch (property) {
-                case "PulleyJointFirstLength": return current.getLengthA()*scale;
-                case "PulleyJointSecondLength": return current.getLengthB()*scale;
-                case "PulleyJointFirstGroundAnchorX": return current.getGroundAnchorA().x*scale;
-                case "PulleyJointFirstGroundAnchorY": return current.getGroundAnchorA().y*scale;
-                case "PulleyJointSecondGroundAnchorX": return current.getGroundAnchorB().x*scale;
-                case "PulleyJointSecondGroundAnchorY": return current.getGroundAnchorB().y*scale;
-                case "PulleyJointRatio": return current.getRatio();
-                default: return 0;
-            }
+            if ("PulleyJointFirstLength".equals(property)) { return current.getLengthA()*scale; }
+            if ("PulleyJointSecondLength".equals(property)) { return current.getLengthB()*scale; }
+            if ("PulleyJointFirstGroundAnchorX".equals(property)) { return current.getGroundAnchorA().x*scale; }
+            if ("PulleyJointFirstGroundAnchorY".equals(property)) { return current.getGroundAnchorA().y*scale; }
+            if ("PulleyJointSecondGroundAnchorX".equals(property)) { return current.getGroundAnchorB().x*scale; }
+            if ("PulleyJointSecondGroundAnchorY".equals(property)) { return current.getGroundAnchorB().y*scale; }
+            if ("PulleyJointRatio".equals(property)) { return current.getRatio(); }
+            return 0;
         }
         if (joint instanceof GearJoint) {
             final GearJoint current = (GearJoint)joint;
-            switch (property) {
-                case "GearJointRatio": return current.getRatio();
-                case "GearJointFirstJoint": return GDPhysicsJointSettings.id(joints,current.getJoint1());
-                case "GearJointSecondJoint": return GDPhysicsJointSettings.id(joints,current.getJoint2());
-                default: return 0;
-            }
+            if ("GearJointRatio".equals(property)) { return current.getRatio(); }
+            if ("GearJointFirstJoint".equals(property)) { return GDPhysicsJointSettings.id(joints,current.getJoint1()); }
+            if ("GearJointSecondJoint".equals(property)) { return GDPhysicsJointSettings.id(joints,current.getJoint2()); }
+            return 0;
         }
         if (joint instanceof MouseJoint) {
             final MouseJoint current = (MouseJoint)joint;
-            switch (property) {
-                case "MouseJointTargetX": return current.getTarget().x*scale;
-                case "MouseJointTargetY": return current.getTarget().y*scale;
-                case "MouseJointMaxForce": return current.getMaxForce();
-                case "MouseJointFrequency": return current.getFrequency();
-                case "MouseJointDampingRatio": return current.getDampingRatio();
-                default: return 0;
-            }
+            if ("MouseJointTargetX".equals(property)) { return current.getTarget().x*scale; }
+            if ("MouseJointTargetY".equals(property)) { return current.getTarget().y*scale; }
+            if ("MouseJointMaxForce".equals(property)) { return current.getMaxForce(); }
+            if ("MouseJointFrequency".equals(property)) { return current.getFrequency(); }
+            if ("MouseJointDampingRatio".equals(property)) { return current.getDampingRatio(); }
+            return 0;
         }
         if (joint instanceof WheelJoint) {
             final WheelJoint current = (WheelJoint)joint;
-            switch (property) {
-                case "WheelJointAxisAngle": return GDPhysicsJointSettings.axisAngle(current.getLocalAxisA());
-                case "WheelJointTranslation": return current.getJointTranslation()*scale;
-                case "WheelJointSpeed": return Math.toDegrees(current.getJointSpeed());
-                case "WheelJointMaxMotorTorque": return current.getMaxMotorTorque();
-                case "WheelJointMotorTorque": return current.getMotorTorque(inverseDt);
-                case "WheelJointMotorSpeed": return Math.toDegrees(current.getMotorSpeed());
-                case "WheelJointFrequency": return current.getSpringFrequencyHz();
-                case "WheelJointDampingRatio": return current.getSpringDampingRatio();
-                case "WheelJointMotorEnabled": return current.isMotorEnabled()?1:0;
-                default: return 0;
-            }
+            if ("WheelJointAxisAngle".equals(property)) { return GDPhysicsJointSettings.axisAngle(current.getLocalAxisA()); }
+            if ("WheelJointTranslation".equals(property)) { return current.getJointTranslation()*scale; }
+            if ("WheelJointSpeed".equals(property)) { return Math.toDegrees(current.getJointSpeed()); }
+            if ("WheelJointMaxMotorTorque".equals(property)) { return current.getMaxMotorTorque(); }
+            if ("WheelJointMotorTorque".equals(property)) { return current.getMotorTorque(inverseDt); }
+            if ("WheelJointMotorSpeed".equals(property)) { return Math.toDegrees(current.getMotorSpeed()); }
+            if ("WheelJointFrequency".equals(property)) { return current.getSpringFrequencyHz(); }
+            if ("WheelJointDampingRatio".equals(property)) { return current.getSpringDampingRatio(); }
+            if ("WheelJointMotorEnabled".equals(property)) { return current.isMotorEnabled()?1:0; }
+            return 0;
         }
         if (joint instanceof FrictionJoint) {
             final FrictionJoint current = (FrictionJoint)joint;
-            switch (property) {
-                case "FrictionJointMaxForce": return current.getMaxForce();
-                case "FrictionJointMaxTorque": return current.getMaxTorque();
-                default: return 0;
-            }
+            if ("FrictionJointMaxForce".equals(property)) { return current.getMaxForce(); }
+            if ("FrictionJointMaxTorque".equals(property)) { return current.getMaxTorque(); }
+            return 0;
         }
         if (joint instanceof RopeJoint) {
             final RopeJoint current = (RopeJoint)joint;
-            switch (property) {
-                case "RopeJointMaxLength": return current.getMaxLength()*scale;
-                default: return 0;
-            }
+            if ("RopeJointMaxLength".equals(property)) { return current.getMaxLength()*scale; }
+            return 0;
         }
         if (joint instanceof WeldJoint) {
             final WeldJoint current = (WeldJoint)joint;
-            switch (property) {
-                case "WeldJointReferenceAngle": return Math.toDegrees(current.getReferenceAngle());
-                case "WeldJointFrequency": return current.getFrequency();
-                case "WeldJointDampingRatio": return current.getDampingRatio();
-                default: return 0;
-            }
+            if ("WeldJointReferenceAngle".equals(property)) { return Math.toDegrees(current.getReferenceAngle()); }
+            if ("WeldJointFrequency".equals(property)) { return current.getFrequency(); }
+            if ("WeldJointDampingRatio".equals(property)) { return current.getDampingRatio(); }
+            return 0;
         }
         return 0;
     }
 
     static void update(final Joint joint, final String property, final double value, final float scale) {
-        if (!Double.isFinite(value)) { return; }
+        if (Double.isNaN(value) || Double.isInfinite(value)) { return; }
         final float v = (float)value;
         if (joint instanceof DistanceJoint) {
             final DistanceJoint target = (DistanceJoint)joint;

@@ -1,14 +1,17 @@
 package org.allbinary.game.scene3d;
 
-import java.util.ArrayDeque;
+import java.util.LinkedList;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.PriorityQueue;
-import java.util.function.BooleanSupplier;
-import java.util.function.DoubleBinaryOperator;
+
+
 
 /** Grid navigation for PathfindingBehavior using the scene's explicitly marked barriers. */
 final class GDSceneGridPath {
+    static boolean isFinite(final double value) {
+        return !Double.isNaN(value) && !Double.isInfinite(value);
+    }
     /** Scene-local optional mesh solver. Existing grid callers retain the built-in search. */
     public static class Navigation {
         private int requests;
@@ -64,18 +67,18 @@ final class GDSceneGridPath {
             this.priority=cost+estimate;
             this.previous=previous;
         }
-        @Override public int compareTo(final Step step) {
+        public int compareTo(final Step step) {
             final int order=Double.compare(this.priority,step.priority);
             return order==0 ? Double.compare(step.cost,this.cost) : order;
         }
     }
 
     private final ArrayList<? extends GDSceneBody> pieces;
-    private final DoubleBinaryOperator terrain;
-    private final BooleanSupplier hasTerrain;
+    private final GDSceneHeightQuery terrain;
+    private final GDSceneTerrainAvailable hasTerrain;
     private final Runnable foundPath;
     private final GDSceneBody actor;
-    private final ArrayDeque<double[]> route=new ArrayDeque<>();
+    private final LinkedList<double[]> route=new LinkedList<double[]>();
     private double dx;
     private double dy;
     private double acceleration;
@@ -105,7 +108,7 @@ final class GDSceneGridPath {
     // Sample the upper walkable surface of tilted boxes and the heightfield.
     private double floor(final double x,final double y) {
         double z=this.terrain.applyAsDouble(x,y);
-        if (!Double.isFinite(z)) { return Double.NaN; }
+        if (!GDSceneGridPath.isFinite(z)) { return Double.NaN; }
         for (final GDSceneBody box : this.pieces) {
             if (!box.navSurface || box==this.actor) { continue; }
             final double dx=x-box.centerX();
@@ -172,18 +175,18 @@ final class GDSceneGridPath {
             this.y=y;
             this.z=z;
         }
-        @Override public int compareTo(final Landing other) { return Double.compare(this.priority,other.priority); }
+        public int compareTo(final Landing other) { return Double.compare(this.priority,other.priority); }
     }
 
-    private final HashMap<Long,ArrayList<Landing>> levels=new HashMap<>();
+    private final HashMap<Long,ArrayList<Landing>> levels=new HashMap<Long,ArrayList<Landing>>();
     private ArrayList<Landing> landings(final int x,final int y) {
         final long id=GDSceneGridPath.key(x,y);
         if (this.levels.containsKey(id)) { return this.levels.get(id); }
-        final ArrayList<Landing> result=new ArrayList<>();
+        final ArrayList<Landing> result=new ArrayList<Landing>();
         this.levels.put(id,result);
         final double cx=(x+0.5)*this.dx;
         final double cy=(y+0.5)*this.dy;
-        final ArrayList<GDSceneBody> column=new ArrayList<>();
+        final ArrayList<GDSceneBody> column=new ArrayList<GDSceneBody>();
         for (final GDSceneBody piece : this.pieces) {
             if (!piece.navSurface || piece==this.actor) { continue; }
             final double u=cx-piece.centerX();
@@ -249,7 +252,7 @@ final class GDSceneGridPath {
         this.targetY=y;
         this.levels.clear();
         final Landing goal=this.closestFloor(x,y,z);
-        if (!Double.isFinite(goal.z)) { return; }
+        if (!GDSceneGridPath.isFinite(goal.z)) { return; }
         final int gx=goal.x;
         final int gy=goal.y;
         final boolean exact=gx==(int)Math.floor(x/this.dx) && gy==(int)Math.floor(y/this.dy);
@@ -259,7 +262,7 @@ final class GDSceneGridPath {
         }
         final int sx=(int)Math.floor(this.actor.centerX()/this.dx);
         final int sy=(int)Math.floor(this.actor.centerY()/this.dy);
-        final PriorityQueue<Landing> open=new PriorityQueue<>();
+        final PriorityQueue<Landing> open=new PriorityQueue<Landing>();
         for (final Landing start : this.landings(sx,sy)) {
             if (Math.abs(start.z-this.actor.z)<=this.stair) { start.cost=0; open.add(start); }
         }
@@ -307,7 +310,7 @@ final class GDSceneGridPath {
     }
 
     GDSceneGridPath(final ArrayList<? extends GDSceneBody> pieces,final GDSceneBody actor,
-            final DoubleBinaryOperator terrain,final BooleanSupplier hasTerrain,final Runnable foundPath) {
+            final GDSceneHeightQuery terrain,final GDSceneTerrainAvailable hasTerrain,final Runnable foundPath) {
         this.pieces=pieces;
         this.terrain=terrain;
         this.hasTerrain=hasTerrain;
@@ -347,7 +350,7 @@ final class GDSceneGridPath {
             this.weight=weight;
         }
 
-        boolean free() { return Double.isFinite(this.elevation) && this.weight>0; }
+        boolean free() { return GDSceneGridPath.isFinite(this.elevation) && this.weight>0; }
     }
 
     private Cell cell(final HashMap<Long,Cell> cells,final int x,final int y) {
@@ -386,10 +389,10 @@ final class GDSceneGridPath {
         final int gx=(int)Math.floor(x/this.dx);
         final int gy=(int)Math.floor(y/this.dy);
         // Obstacles can move between requests. Keep all samples local to this search.
-        final HashMap<Long,Cell> cells=new HashMap<>();
+        final HashMap<Long,Cell> cells=new HashMap<Long,Cell>();
         if (!this.cell(cells,gx,gy).free()) { return; }
         final Step start=new Step((int)Math.floor(cx/this.dx),(int)Math.floor(cy/this.dy),Math.hypot(x-cx,y-cy));
-        final PriorityQueue<Step> candidates=new PriorityQueue<>();
+        final PriorityQueue<Step> candidates=new PriorityQueue<Step>();
         final double diagonal=Math.hypot(this.dx,this.dy);
         candidates.add(start);
         this.cell(cells,start.x,start.y).best=0;
@@ -418,7 +421,7 @@ final class GDSceneGridPath {
                     final double distance=i==0 ? this.dy : j==0 ? this.dx : diagonal;
                     if (this.followsSurface) {
                         final double dz=Math.abs(current.elevation-next.elevation);
-                        if (!Double.isFinite(dz) || dz>Math.max(this.stair,this.maxSlope*distance)) { continue; }
+                        if (!GDSceneGridPath.isFinite(dz) || dz>Math.max(this.stair,this.maxSlope*distance)) { continue; }
                     }
                     final double cost=node.cost+next.weight*distance;
                     if (cost>=next.best) { continue; }
@@ -453,17 +456,18 @@ final class GDSceneGridPath {
             // waypoints without snapping an actor on a bridge down to a lower floor.
             if (this.provider != GDSceneGridPath.GRID && this.hasTerrain.getAsBoolean()) {
                 final double ground=this.terrain.applyAsDouble(this.actor.centerX(),this.actor.centerY());
-                if (Double.isFinite(ground) && Math.abs(ground-this.actor.z)<=Math.max(this.stair,2*this.cellHeight)) {
+                if (GDSceneGridPath.isFinite(ground) && Math.abs(ground-this.actor.z)<=Math.max(this.stair,2*this.cellHeight)) {
                     this.actor.z=ground;
                 }
             }
         } else if (this.followsSurface) {
             final double ground=this.floor(this.actor.centerX(),this.actor.centerY());
-            if (Double.isFinite(ground)) { this.actor.z=ground; }
+            if (GDSceneGridPath.isFinite(ground)) { this.actor.z=ground; }
         }
         if (this.rotate) {
             final double turn=Math.IEEEremainder(Math.toDegrees(Math.atan2(y,x))-this.actor.angle,360);
-            this.actor.angle+=Math.copySign(Math.min(this.angularSpeed*seconds,Math.abs(turn)),turn);
+            final double magnitude = Math.abs(Math.min(this.angularSpeed * seconds, Math.abs(turn)));
+            this.actor.angle += Double.doubleToRawLongBits(turn) < 0 ? -magnitude : magnitude;
         }
         if (ratio==1) {
             this.route.removeFirst();

@@ -3,6 +3,7 @@
 
 ; jclass GDDialogueTree extends Object
 ; jfield GDDialogueTree branches visited flags lines choices destinations enabled offsets directives commands nextDirective kind line command parameters cursor visible selected changed called waitUntil
+; jreflect GDDialogueTree branches:18:HashMap visited:18:HashSet flags:18:HashMap lines:18:ArrayList choices:18:ArrayList destinations:18:ArrayList enabled:18:ArrayList offsets:18:ArrayList directives:18:ArrayList commands:18:HashMap nextDirective:2:int kind:2:String line:2:String command:2:String parameters:2:String cursor:2:int visible:2:int selected:2:int changed:2:long called:2:long waitUntil:2:long
 ; jprim GDDialogueTree nextDirective cursor visible selected changed called waitUntil
 ; jfref GDDialogueTree branches:HashMap visited:HashSet flags:HashMap lines:ArrayList choices:ArrayList destinations:ArrayList enabled:ArrayList offsets:ArrayList directives:ArrayList commands:HashMap kind:String line:String command:String parameters:String
 section .data

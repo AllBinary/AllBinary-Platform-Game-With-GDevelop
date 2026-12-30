@@ -40,8 +40,8 @@ final class GDJoltShape extends GDSceneBody.ControllerShape {
     final Quat localRotation;
     final Shape shape;
 
-    <Piece extends GDSceneBody> GDJoltShape(final Piece p, final GDSceneSphereMotion<Piece> scene) {
-        this(p, p.meshCollider ? scene.triangles(p) : new ArrayList<>());
+    static <Piece extends GDSceneBody> GDJoltShape fromScene(final Piece p, final GDSceneSphereMotion<Piece> scene) {
+        return new GDJoltShape(p, p.meshCollider ? scene.triangles(p) : new ArrayList<double[]>());
     }
 
     GDJoltShape(final GDSceneBody p, final ArrayList<double[]> triangles) {
@@ -61,19 +61,19 @@ final class GDJoltShape extends GDSceneBody.ControllerShape {
         this.cylinder = p.cylinder;
         this.mesh = p.meshCollider;
         this.orientation = p.shapeOrientation;
-        this.motion = GDJoltShape.motion(p);
+        this.motion = GDJoltShape.motionTypeFor(p);
         this.density = p.density;
         this.mass = p.massOverride;
         this.localRotation = this.axialRotation();
-        this.shape = this.mesh && this.trunk <= 0 ? GDJoltShape.mesh(triangles,p.worldScale) : this.convex(p.worldScale);
+        this.shape = this.mesh && this.trunk <= 0 ? GDJoltShape.createMesh(triangles,p.worldScale) : this.convex(p.worldScale);
     }
 
-    private static MotionType motion(final GDSceneBody p) {
+    private static MotionType motionTypeFor(final GDSceneBody p) {
         return p.pushable ? MotionType.DYNAMIC : p.kinematic ? MotionType.KINEMATIC : MotionType.STATIC;
     }
 
     boolean matches(final GDSceneBody p) {
-        return this.motion == GDJoltShape.motion(p) && this.density == p.density && this.mass == p.massOverride
+        return this.motion == GDJoltShape.motionTypeFor(p) && this.density == p.density && this.mass == p.massOverride
                 && this.width == p.width && this.height == p.height && this.depth == p.depth && this.trunk == p.trunk
                 && this.scale == p.worldScale && this.character == p.characterBody
                 && this.sphere == p.sphere && this.capsule == (p.capsule || p.characterBody) && this.mesh == p.meshCollider
@@ -109,8 +109,8 @@ final class GDJoltShape extends GDSceneBody.ControllerShape {
         this.controllerQueries++;
         final FVec3 position = GDJoltShape.point(actor.centerX(), actor.centerY(), centerZ, this.scale)
                 .add(GDJoltShape.offset(actor, rotation));
-        final boolean hit = ShapeContact.collide(this.shape, position, rotation.mul(this.localRotation),
-                other.shape, other.position(obstacle,otherRotation), otherRotation.mul(other.localRotation)).isHit();
+        final boolean hit = ShapeContact.collide(this.shape, position, rotation.multiplyQuaternion(this.localRotation),
+                other.shape, other.position(obstacle,otherRotation), otherRotation.multiplyQuaternion(other.localRotation)).isHit();
         if (hit) { this.controllerHits++; }
         return hit;
     }
@@ -158,7 +158,7 @@ final class GDJoltShape extends GDSceneBody.ControllerShape {
         return result;
     }
 
-    private static MeshShape mesh(final ArrayList<double[]> triangles, final double scale) {
+    private static MeshShape createMesh(final ArrayList<double[]> triangles, final double scale) {
         if (triangles.isEmpty()) { throw new IllegalArgumentException("A mesh collider requires indexed faces"); }
         final FVec3[] vertices = new FVec3[triangles.size() * 3];
         final int[] indices = new int[vertices.length];
@@ -186,7 +186,7 @@ final class GDJoltShape extends GDSceneBody.ControllerShape {
         final Quat yaw = Quat.sRotation(FVec3.sAxisY(), (float) Math.toRadians(p.angle));
         final Quat pitch = Quat.sRotation(FVec3.sAxisZ(), (float) Math.toRadians(-p.rotationY));
         final Quat roll = Quat.sRotation(FVec3.sAxisX(), (float) Math.toRadians(-p.rotationX));
-        return yaw.mul(pitch).mul(roll).normalized();
+        return yaw.multiplyQuaternion(pitch).multiplyQuaternion(roll).normalized();
     }
 
     static FVec3 offset(final GDSceneBody p, final Quat pose) {

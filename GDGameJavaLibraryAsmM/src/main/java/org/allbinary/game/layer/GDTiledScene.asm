@@ -3,6 +3,7 @@
 
 ; jclass GDTiledScene extends Object
 ; jfield GDTiledScene maps atlas frame stride width height fps elapsed lastIndex lastMode lastFile lastFrame tick file mode index speed
+; jreflect GDTiledScene maps:18:HashMap atlas:2:int[] frame:2:int[] stride:2:int width:2:int height:2:int fps:2:double elapsed:2:double lastIndex:2:int lastMode:2:String lastFile:2:String lastFrame:2:int tick:1:int file:1:String mode:1:String index:1:int speed:1:double
 ; jprim GDTiledScene stride width height fps elapsed lastIndex lastFrame tick index speed
 ; jfref GDTiledScene maps:HashMap atlas:int[] frame:int[] lastMode:String lastFile:String file:String mode:String
 section .data
@@ -1695,6 +1696,7 @@ f_GDTiledScene__m_update_2__pOL__xGDWorldImage_long: ; jsig III>I
 
 ; jclass GDTiledScene_MapData extends Object
 ; jfield GDTiledScene_MapData layers animated tileSize
+; jreflect GDTiledScene_MapData layers:16:int[][] animated:16:boolean tileSize:16:int
 ; jprim GDTiledScene_MapData animated tileSize
 ; jfref GDTiledScene_MapData layers:int[][]
 ; jouter GDTiledScene_MapData GDTiledScene

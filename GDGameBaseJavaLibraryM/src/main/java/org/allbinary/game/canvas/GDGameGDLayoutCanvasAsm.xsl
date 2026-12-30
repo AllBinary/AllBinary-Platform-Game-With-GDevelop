@@ -38,6 +38,7 @@
 
 ; jclass GDGamePhase1Canvas extends CombatGameCanvas
 ; jfield GDGamePhase1Canvas basicColorUtil smallBasicColorCacheFactory imageCache GD_LAYOUT_COLOR WAIT portion gdResources gdNodeStatsFactory stringBuilder specialAnimation tileLayerPaintable gdGameInputProcessor downKeyEventHandler upKeyEventHandler smallIntegerSingletonFactory musicManager abeClientInformation initGameProcessor gamePerformanceInitUpdatePaintable gyroOrientationSensor accelerometerOrientationSensor playerTimeDelayHelper primaryPlayerQueue secondaryPlayerQueue features soundGameFeature
+; jreflect GDGamePhase1Canvas basicColorUtil:18:BasicColorUtil smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory imageCache:18:ImageCache GD_LAYOUT_COLOR:18:String WAIT:18:int portion:18:int gdResources:18:GDResources gdNodeStatsFactory:18:BaseGDNodeStats stringBuilder:18:StringMaker specialAnimation:2:SpecialAnimation tileLayerPaintable:2:PaintableInterface gdGameInputProcessor:18:GDGameInputProcessor downKeyEventHandler:18:DownKeyEventHandler upKeyEventHandler:18:UpKeyEventHandler smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory musicManager:18:MusicManager abeClientInformation:18:AbeClientInformationInterface initGameProcessor:18:InitGameProcessor gamePerformanceInitUpdatePaintable:18:InitUpdatePaintable gyroOrientationSensor:18:AllBinaryOrientationSensor accelerometerOrientationSensor:18:AllBinaryOrientationSensor playerTimeDelayHelper:2:TimeDelayHelper primaryPlayerQueue:18:PlayerQueue secondaryPlayerQueue:18:PlayerQueue features:18:Features soundGameFeature:18:GameFeature
 ; jprim GDGamePhase1Canvas WAIT portion
 ; jfref GDGamePhase1Canvas basicColorUtil:BasicColorUtil smallBasicColorCacheFactory:SmallBasicColorCacheFactory imageCache:ImageCache GD_LAYOUT_COLOR:String gdResources:GDResources gdNodeStatsFactory:BaseGDNodeStats stringBuilder:StringMaker specialAnimation:SpecialAnimation tileLayerPaintable:PaintableInterface gdGameInputProcessor:GDGameInputProcessor downKeyEventHandler:DownKeyEventHandler upKeyEventHandler:UpKeyEventHandler smallIntegerSingletonFactory:SmallIntegerSingletonFactory musicManager:MusicManager abeClientInformation:AbeClientInformationInterface initGameProcessor:InitGameProcessor gamePerformanceInitUpdatePaintable:InitUpdatePaintable gyroOrientationSensor:AllBinaryOrientationSensor accelerometerOrientationSensor:AllBinaryOrientationSensor playerTimeDelayHelper:TimeDelayHelper primaryPlayerQueue:PlayerQueue secondaryPlayerQueue:PlayerQueue features:Features soundGameFeature:GameFeature
 section .data
@@ -385,7 +386,11 @@ f_GDGamePhase1Canvas__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L18
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -428,11 +433,7 @@ f_GDGamePhase1Canvas__initFields: ; jsig I&gt;I
     call f_PrimaryPlayerQueueFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GDGamePhase1Canvas__uset_primaryPlayerQueue ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -874,7 +875,11 @@ f_GDGamePhase1Canvas__m_setProcessGameProcessorInit_0: ; jsig I&gt;I
     push qword [rbp-8]
     push qword [rbp+16]
     call f_jm_getMainStateProcessor_0 ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GDGamePhase1Canvas__uget_initGameProcessor ; jsig I&gt;I
@@ -919,11 +924,7 @@ f_GDGamePhase1Canvas__m_setProcessGameProcessorInit_0: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L5
     push qword [rbp-8]
@@ -1395,7 +1396,11 @@ f_GDGamePhase1Canvas__m_initConfigurable_1__pO__xAbeClientInformationInterface: 
     push qword [rbp+24]
     call f_GDGamePhase1Canvas__uget_portion ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    push rax
     call f_CombatGameCanvas__m_initConfigurablePortion_1__hI ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -1450,11 +1455,7 @@ f_GDGamePhase1Canvas__m_initConfigurable_1__pO__xAbeClientInformationInterface: 
 .L13:
     push qword [rbp-40]
     push 4
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    lea rax, [jlso_ff8af10b49f5e38c4bb6]
+    lea rax, [jlso_ff8af10b49f5e38c4bb6]
     shr rax, 3
     push rax
     call f_jm_addNormalPortion_2__hIS ; jsig III&gt;I
@@ -1913,7 +1914,11 @@ f_GDGamePhase1Canvas__m_threadInit_0: ; jsig I&gt;I
 .L2:
     push qword [rbp-16]
     call f_jr_lto ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>    add rsp, 8
     cmp qword [g_jexc], 0
     je .L37
     push jcid_Exception
@@ -1956,11 +1961,7 @@ f_GDGamePhase1Canvas__m_threadInit_0: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L38:
     push qword [rbp-16]
     call f_jr_lto ; jsig I&gt;I
@@ -2423,7 +2424,11 @@ f_GDGamePhase1Canvas__m_buildGame_1__pZ: ; jsig II&gt;I
     push qword [rbp+24]
     call f_GDGamePhase1Canvas__uget_gameStateFactory ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>    push rax
     call f_jgetf_PLAYING_GAME_STATE ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -2470,11 +2475,7 @@ f_GDGamePhase1Canvas__m_setGameState_1__pO__xGameState: ; jsig II&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L1
     push qword [rbp-8]
     push 0
@@ -2945,7 +2946,11 @@ f_GDGamePhase1Canvas__m_processPlayingGame_0: ; jsig I&gt;I
     push rax
     call f_jm_reset_0 ; jsig I&gt;I
     add rsp, 8
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -2988,11 +2993,7 @@ f_GDGamePhase1Canvas__m_processPlayingGame_0: ; jsig I&gt;I
     call f_jm_process_2__hUO ; jsig III&gt;I
     add rsp, 24
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L3
@@ -3462,7 +3463,11 @@ f_GDGamePhase1Canvas__m_removeAllGameKeyInputListenersOnBuild_0: ; jsig I&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
-.ret:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>.ret:
     mov rsp, rbp
     pop rbp
     ret
@@ -3505,11 +3510,7 @@ f_GDGamePhase1Canvas__m_removeKeyInputListener_1__pO__xPlayerGameInput: ; jsig I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>    jz .L2
+    jz .L2
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -3935,6 +3936,7 @@ f_GDGamePhase1Canvas__m_end_0: ; jsig I&gt;I
 
 ; jclass GDGamePhase1Canvas_1 extends Paintable
 ; jfield GDGamePhase1Canvas_1 jouter specialAnimation
+; jreflect GDGamePhase1Canvas_1 specialAnimation:16:SpecialAnimation
 ; jfref GDGamePhase1Canvas_1 jouter:GDGamePhase1Canvas specialAnimation:SpecialAnimation
 ; jouter GDGamePhase1Canvas_1 GDGamePhase1Canvas
 f_GDGamePhase1Canvas_1__clinit: ; jsig &gt;I
@@ -3978,7 +3980,11 @@ f_GDGamePhase1Canvas_1__initFields: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
@@ -4029,11 +4035,7 @@ f_GDGamePhase1Canvas_1__new_1: ; jsig I&gt;I
 .L2:
     push qword [rbp-8]
     push qword [rbp-16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>    call f_jr_fret ; jsig II&gt;I
+    call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
@@ -4150,6 +4152,7 @@ f_GDGamePhase1Canvas_1__m_paintThreed_1__pO__xGraphics: ; jsig II&gt;I
 
 ; jclass GDGameTitleCanvas extends CombatGameCanvas
 ; jfield GDGameTitleCanvas basicColorUtil smallBasicColorCacheFactory imageCache GD_LAYOUT_COLOR WAIT portion gdResources gdNodeStatsFactory stringBuilder specialAnimation tileLayerPaintable gdGameInputProcessor downKeyEventHandler upKeyEventHandler smallIntegerSingletonFactory musicManager abeClientInformation initGameProcessor gamePerformanceInitUpdatePaintable gyroOrientationSensor accelerometerOrientationSensor playerTimeDelayHelper primaryPlayerQueue secondaryPlayerQueue features soundGameFeature
+; jreflect GDGameTitleCanvas basicColorUtil:18:BasicColorUtil smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory imageCache:18:ImageCache GD_LAYOUT_COLOR:18:String WAIT:18:int portion:18:int gdResources:18:GDResources gdNodeStatsFactory:18:BaseGDNodeStats stringBuilder:18:StringMaker specialAnimation:2:SpecialAnimation tileLayerPaintable:2:PaintableInterface gdGameInputProcessor:18:GDGameInputProcessor downKeyEventHandler:18:DownKeyEventHandler upKeyEventHandler:18:UpKeyEventHandler smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory musicManager:18:MusicManager abeClientInformation:18:AbeClientInformationInterface initGameProcessor:18:InitGameProcessor gamePerformanceInitUpdatePaintable:18:InitUpdatePaintable gyroOrientationSensor:18:AllBinaryOrientationSensor accelerometerOrientationSensor:18:AllBinaryOrientationSensor playerTimeDelayHelper:2:TimeDelayHelper primaryPlayerQueue:18:PlayerQueue secondaryPlayerQueue:18:PlayerQueue features:18:Features soundGameFeature:18:GameFeature
 ; jprim GDGameTitleCanvas WAIT portion
 ; jfref GDGameTitleCanvas basicColorUtil:BasicColorUtil smallBasicColorCacheFactory:SmallBasicColorCacheFactory imageCache:ImageCache GD_LAYOUT_COLOR:String gdResources:GDResources gdNodeStatsFactory:BaseGDNodeStats stringBuilder:StringMaker specialAnimation:SpecialAnimation tileLayerPaintable:PaintableInterface gdGameInputProcessor:GDGameInputProcessor downKeyEventHandler:DownKeyEventHandler upKeyEventHandler:UpKeyEventHandler smallIntegerSingletonFactory:SmallIntegerSingletonFactory musicManager:MusicManager abeClientInformation:AbeClientInformationInterface initGameProcessor:InitGameProcessor gamePerformanceInitUpdatePaintable:InitUpdatePaintable gyroOrientationSensor:AllBinaryOrientationSensor accelerometerOrientationSensor:AllBinaryOrientationSensor playerTimeDelayHelper:TimeDelayHelper primaryPlayerQueue:PlayerQueue secondaryPlayerQueue:PlayerQueue features:Features soundGameFeature:GameFeature
 section .data
@@ -4499,7 +4502,11 @@ f_GDGameTitleCanvas__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L18:
     push qword [rbp+16]
@@ -4540,11 +4547,7 @@ f_GDGameTitleCanvas__initFields: ; jsig I&gt;I
     call f_PrimaryPlayerQueueFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GDGameTitleCanvas__uset_primaryPlayerQueue ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -4986,7 +4989,11 @@ f_GDGameTitleCanvas__m_getInGameMenuBehavior_0: ; jsig I&gt;I
     pop rbp
     ret
 f_GDGameTitleCanvas__m_setProcessGameProcessorInit_0: ; jsig I&gt;I
-    push rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>    push rbp
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_jexc], 0
@@ -5031,11 +5038,7 @@ f_GDGameTitleCanvas__m_setProcessGameProcessorInit_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GDGameTitleCanvas__uget_initGameProcessor ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     mov rcx, rax
     pop rax
     cmp rax, rcx
@@ -5509,7 +5512,11 @@ f_GDGameTitleCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface: ;
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L3
@@ -5553,11 +5560,7 @@ f_GDGameTitleCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface: ;
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L7
     jmp .L2
@@ -6023,7 +6026,11 @@ f_GDGameTitleCanvas__m_threadInit_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_getPlayerGameInput_0 ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    add rsp, 8
     push rax
     call f_jm_addPlayerGameInput_1__hO ; jsig II&gt;I
     add rsp, 16
@@ -6072,11 +6079,7 @@ f_GDGameTitleCanvas__m_threadInit_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GDGameTitleCanvas__uget_commonStrings ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_EXCEPTION ; jsig I&gt;I
     add rsp, 8
@@ -6539,7 +6542,11 @@ f_GDGameTitleCanvas__m_buildGame_1__pZ: ; jsig II&gt;I
     jmp .ret
 .L29:
     push qword [rbp+24]
-    call f_jm_getEndLevelIntermissionInterface_0 ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>    call f_jm_getEndLevelIntermissionInterface_0 ; jsig I&gt;I
     add rsp, 8
     push rax
     push 0
@@ -6588,11 +6595,7 @@ f_GDGameTitleCanvas__m_buildGame_1__pZ: ; jsig II&gt;I
     pop rbp
     ret
 f_GDGameTitleCanvas__m_setGameState_1__pO__xGameState: ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment14">
-<xsl:text>    push rbp
+    push rbp
     mov rbp, rsp
     sub rsp, 24
     cmp qword [g_jexc], 0
@@ -7059,7 +7062,11 @@ f_GDGameTitleCanvas__m_processGame_0: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
@@ -7112,11 +7119,7 @@ f_GDGameTitleCanvas__m_processPlayingGame_0: ; jsig I&gt;I
 .L2:
     push qword [rbp+16]
     call f_GDGameTitleCanvas__uget_gdGameInputProcessor ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GDGameTitleCanvas__uget_gameLayerManager ; jsig I&gt;I
@@ -7575,7 +7578,11 @@ f_GDGameTitleCanvas__m_addKeyInputListener_1__pO__xPlayerGameInput: ; jsig II&gt
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -7625,11 +7632,7 @@ f_GDGameTitleCanvas__m_removeKeyInputListener_1__pO__xPlayerGameInput: ; jsig II
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L2:
     push qword [rbp+24]
@@ -8051,6 +8054,7 @@ f_GDGameTitleCanvas__m_end_0: ; jsig I&gt;I
 
 ; jclass GDGameTitleCanvas_1 extends Paintable
 ; jfield GDGameTitleCanvas_1 jouter specialAnimation
+; jreflect GDGameTitleCanvas_1 specialAnimation:16:SpecialAnimation
 ; jfref GDGameTitleCanvas_1 jouter:GDGameTitleCanvas specialAnimation:SpecialAnimation
 ; jouter GDGameTitleCanvas_1 GDGameTitleCanvas
 f_GDGameTitleCanvas_1__clinit: ; jsig &gt;I
@@ -8093,7 +8097,11 @@ f_GDGameTitleCanvas_1__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -8151,11 +8159,7 @@ f_GDGameTitleCanvas_1__new_1: ; jsig I&gt;I
     xor eax, eax
 .ret:
     mov rsp, rbp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>    pop rbp
+    pop rbp
     ret
 f_GDGameTitleCanvas_1__m_paint_1__pO__xGraphics: ; jsig II&gt;I
     push rbp

@@ -50,7 +50,7 @@ macro_rules! jcall {
 pub struct GD0GameMusicFactory {
     pub logUtil: Option&lt;Rc&lt;RefCell&lt;LogUtil&gt;&gt;&gt;,
     pub commonStrings: Option&lt;Rc&lt;RefCell&lt;CommonStrings&gt;&gt;&gt;,
-    pub soundList: Option&lt;Rc&lt;RefCell&lt;BasicArrayList&gt;&gt;&gt;,
+    pub soundList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt;,
 }
 
 pub static GD0GameMusicFactory_instance: crate::JavaStatic&lt;Option&lt;Rc&lt;RefCell&lt;GD0GameMusicFactory&gt;&gt;&gt;&gt; = crate::JavaStatic::new(|| GD0GameMusicFactory::new());
@@ -68,14 +68,17 @@ impl GD0GameMusicFactory {
     
 
     pub fn new_struct() -&gt; Self {
-        let mut this = Self {
-            logUtil: None,
-            commonStrings: None,
-            soundList: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct();
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&amp;mut self) {
+        let this: &amp;mut Self = self;
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
-        this.soundList = BasicArrayListD::new();
+        this.soundList = BasicArrayListD::new().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         })) {
@@ -83,14 +86,34 @@ impl GD0GameMusicFactory {
             Err(e) =&gt; {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
 
-            jcall!(this.logUtil).put(({ let java_field = jcall!(this.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), e.clone());
+            jcall!(this.logUtil).put(({ let java_field = jcall!(this.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
+        }
+    }
+
+    pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+        this
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0GameMusicFactory ");
         }
         this
     }
 
-    pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            soundList: None,
+        }
     }
 }
 
@@ -127,7 +150,7 @@ macro_rules! jcall {
 pub struct GD1GameMusicFactory {
     pub logUtil: Option&lt;Rc&lt;RefCell&lt;LogUtil&gt;&gt;&gt;,
     pub commonStrings: Option&lt;Rc&lt;RefCell&lt;CommonStrings&gt;&gt;&gt;,
-    pub soundList: Option&lt;Rc&lt;RefCell&lt;BasicArrayList&gt;&gt;&gt;,
+    pub soundList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt;,
 }
 
 pub static GD1GameMusicFactory_instance: crate::JavaStatic&lt;Option&lt;Rc&lt;RefCell&lt;GD1GameMusicFactory&gt;&gt;&gt;&gt; = crate::JavaStatic::new(|| GD1GameMusicFactory::new());
@@ -145,14 +168,17 @@ impl GD1GameMusicFactory {
     
 
     pub fn new_struct() -&gt; Self {
-        let mut this = Self {
-            logUtil: None,
-            commonStrings: None,
-            soundList: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct();
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&amp;mut self) {
+        let this: &amp;mut Self = self;
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
-        this.soundList = BasicArrayListD::new();
+        this.soundList = BasicArrayListD::new().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         })) {
@@ -160,14 +186,34 @@ impl GD1GameMusicFactory {
             Err(e) =&gt; {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
 
-            jcall!(this.logUtil).put(({ let java_field = jcall!(this.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), e.clone());
+            jcall!(this.logUtil).put(({ let java_field = jcall!(this.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
+        }
+    }
+
+    pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+        this
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD1GameMusicFactory ");
         }
         this
     }
 
-    pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            soundList: None,
+        }
     }
 }
 

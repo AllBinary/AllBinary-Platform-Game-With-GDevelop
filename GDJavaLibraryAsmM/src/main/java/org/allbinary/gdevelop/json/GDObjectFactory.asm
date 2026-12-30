@@ -7,6 +7,7 @@
 
 ; jclass GDObjectFactory extends Object
 ; jfield GDObjectFactory SPRITE TILE_MAP PARTICLE_SYSTEM_PARTICLE_EMITTER
+; jreflect GDObjectFactory SPRITE:18:String TILE_MAP:18:String PARTICLE_SYSTEM_PARTICLE_EMITTER:18:String
 ; jfref GDObjectFactory SPRITE:String TILE_MAP:String PARTICLE_SYSTEM_PARTICLE_EMITTER:String
 section .data
 g_GDObjectFactory__sinit: dq 0

@@ -27,6 +27,7 @@
 
 ; jclass GD0SpecialAnimationExternalOtherEventGDNodes extends SpecialAnimation
 ; jfield GD0SpecialAnimationExternalOtherEventGDNodes stringUtil nullUtil arrayUtil objectStrings gameTickDisplayInfoSingleton smallIntegerSingletonFactory gdUtil gameGlobals gdExtensionGDNodes globals gdObjectsFactory imageResources resources
+; jreflect GD0SpecialAnimationExternalOtherEventGDNodes stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil objectStrings:18:GDObjectStrings gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources
 ; jfref GD0SpecialAnimationExternalOtherEventGDNodes stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil objectStrings:GDObjectStrings gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources
 section .data
 g_GD0SpecialAnimationExternalOtherEventGDNodes__sinit: dq 0
@@ -414,7 +415,11 @@ f_GD0SpecialAnimationExternalOtherEventGDNodes__s_getInstance_0: ; jsig &gt;I
     call f_GD0SpecialAnimationExternalOtherEventGDNodes__sget_instance ; jsig &gt;I
     push rax
     call f_jcast_GD0SpecialAnimationExternalOtherEventGDNodes ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    add rsp, 8
     push rax
     call f_jr_fret ; jsig II&gt;I
     add rsp, 16
@@ -439,11 +444,7 @@ f_GD0SpecialAnimationExternalOtherEventGDNodes__init_0: ; jsig I&gt;I
     call f_AnimationBehavior__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_SpecialAnimation__init_1 ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -669,6 +670,7 @@ f_GD0SpecialAnimationExternalOtherEventGDNodes__new_0: ; jsig &gt;I
 
 ; jclass GD1SpecialAnimationExternalOtherEventGDNodes extends SpecialAnimation
 ; jfield GD1SpecialAnimationExternalOtherEventGDNodes stringUtil nullUtil arrayUtil objectStrings gameTickDisplayInfoSingleton smallIntegerSingletonFactory gdUtil gameGlobals gdExtensionGDNodes globals gdObjectsFactory imageResources resources
+; jreflect GD1SpecialAnimationExternalOtherEventGDNodes stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil objectStrings:18:GDObjectStrings gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory imageResources:18:GD1SpecialAnimationImageResources resources:18:GD1SpecialAnimationGDResources
 ; jfref GD1SpecialAnimationExternalOtherEventGDNodes stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil objectStrings:GDObjectStrings gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory imageResources:GD1SpecialAnimationImageResources resources:GD1SpecialAnimationGDResources
 section .data
 g_GD1SpecialAnimationExternalOtherEventGDNodes__sinit: dq 0
@@ -1056,7 +1058,11 @@ f_GD1SpecialAnimationExternalOtherEventGDNodes__s_getInstance_0: ; jsig &gt;I
     call f_GD1SpecialAnimationExternalOtherEventGDNodes__sget_instance ; jsig &gt;I
     push rax
     call f_jcast_GD1SpecialAnimationExternalOtherEventGDNodes ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    add rsp, 8
     push rax
     call f_jr_fret ; jsig II&gt;I
     add rsp, 16
@@ -1081,11 +1087,7 @@ f_GD1SpecialAnimationExternalOtherEventGDNodes__init_0: ; jsig I&gt;I
     call f_AnimationBehavior__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_SpecialAnimation__init_1 ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8

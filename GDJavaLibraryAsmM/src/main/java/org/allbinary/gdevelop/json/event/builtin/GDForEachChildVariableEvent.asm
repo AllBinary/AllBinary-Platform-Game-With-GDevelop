@@ -7,6 +7,7 @@
 
 ; jclass GDForEachChildVariableEvent extends GDStandardEvent
 ; jfield GDForEachChildVariableEvent valueIteratorVariableName keyIteratorVariableName iterableVariableName
+; jreflect GDForEachChildVariableEvent valueIteratorVariableName:17:String keyIteratorVariableName:17:String iterableVariableName:17:String
 ; jfref GDForEachChildVariableEvent valueIteratorVariableName:String keyIteratorVariableName:String iterableVariableName:String
 section .data
 g_GDForEachChildVariableEvent__sinit: dq 0

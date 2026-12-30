@@ -15,6 +15,7 @@
 
 ; jclass GDPrimitiveDrawingAnimationFactory extends Object implements AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface
 ; jfield GDPrimitiveDrawingAnimationFactory clearBetweenFrames absolute filled outlineSize outlineColor fillColor
+; jreflect GDPrimitiveDrawingAnimationFactory clearBetweenFrames:18:boolean absolute:18:boolean filled:18:boolean outlineSize:18:int outlineColor:18:int fillColor:18:int
 ; jprim GDPrimitiveDrawingAnimationFactory clearBetweenFrames absolute filled outlineSize outlineColor fillColor
 section .data
 g_GDPrimitiveDrawingAnimationFactory__sinit: dq 0

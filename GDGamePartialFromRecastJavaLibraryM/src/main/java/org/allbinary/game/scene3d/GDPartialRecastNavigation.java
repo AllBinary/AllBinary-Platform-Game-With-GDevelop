@@ -11,6 +11,7 @@ public final class GDPartialRecastNavigation {
     private final int columns;
     private final int rows;
     private final float tileSize;
+    private final GDFlatTerrainCallbacks terrain = new GDFlatTerrainCallbacks(this);
 
     private GDPartialRecastNavigation(final String cells, final int columns, final int rows, final float tileSize) {
         this.cells = cells;
@@ -23,7 +24,7 @@ public final class GDPartialRecastNavigation {
     public static GDPartialRecastNavigation fromGrid(final String cells, final int columns, final int rows,
                                                       final float tileSize) {
         if (columns <= 0 || rows <= 0 || (long) columns * rows != cells.length()
-                || !Float.isFinite(tileSize) || tileSize <= 0) {
+                || !GDSceneGridPath.isFinite(tileSize) || tileSize <= 0) {
             throw new IllegalArgumentException("Invalid grid dimensions");
         }
         for (int i = 0; i < cells.length(); i++) {
@@ -34,7 +35,7 @@ public final class GDPartialRecastNavigation {
         return new GDPartialRecastNavigation(cells, columns, rows, tileSize);
     }
 
-    private double elevation(final double x, final double y) {
+    double elevation(final double x, final double y) {
         if (!(x >= 0 && y >= 0 && x < (double) this.columns * this.tileSize && y < (double) this.rows * this.tileSize)) {
             return Double.NaN;
         }
@@ -45,20 +46,20 @@ public final class GDPartialRecastNavigation {
 
     /** Returns packed XYZ waypoints including both endpoints, or an empty array if unreachable. */
     public float[] findPath(final float startX, final float startY, final float goalX, final float goalY) {
-        if (!Double.isFinite(this.elevation(startX, startY)) || !Double.isFinite(this.elevation(goalX, goalY))) {
+        if (!GDSceneGridPath.isFinite(this.elevation(startX, startY)) || !GDSceneGridPath.isFinite(this.elevation(goalX, goalY))) {
             return new float[0];
         }
         final GDSceneBody actor = new GDSceneBody("Navigation", true, 0);
         actor.move(startX, startY);
         final GDSceneGridPath path = new GDSceneGridPath(new ArrayList<GDSceneBody>(), actor,
-                this::elevation, () -> true, () -> { });
+                this.terrain, this.terrain, this.terrain);
         final double stride = 4.0 * this.tileSize;
         path.configure(this.tileSize, this.tileSize, stride, stride, 0, true, false);
         path.surface(0, 0, 1);
         path.destination(goalX, goalY);
         if (!path.found) { return new float[0]; }
 
-        final ArrayList<float[]> points = new ArrayList<>();
+        final ArrayList<float[]> points = new ArrayList<float[]>();
         points.add(new float[]{startX, startY, 0});
         // Each move can consume at most one waypoint. The stride spans even a
         // diagonal from an off-center start to the opposite corner of the next tile.

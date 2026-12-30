@@ -7,6 +7,7 @@
 
 ; jclass GDIdeLayout extends Object
 ; jfield GDIdeLayout editorSettings objectsGroups
+; jreflect GDIdeLayout editorSettings:17:GDEditorSettings objectsGroups:17:JSONArray
 ; jfref GDIdeLayout editorSettings:GDEditorSettings objectsGroups:JSONArray
 section .data
 g_GDIdeLayout__sinit: dq 0

@@ -25,6 +25,7 @@
 
 ; jclass GDExtensionGDNodes extends SpecialAnimation
 ; jfield GDExtensionGDNodes stringUtil nullUtil arrayUtil gdUtil gameGlobals gdNodeStatsFactory
+; jreflect GDExtensionGDNodes stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdNodeStatsFactory:18:BaseGDNodeStats
 ; jfref GDExtensionGDNodes stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdNodeStatsFactory:BaseGDNodeStats
 section .data
 g_GDExtensionGDNodes__sinit: dq 0
@@ -509,7 +510,11 @@ f_GDExtensionGDNodes__m_round_1__pI: ; jsig II&gt;I
     mov rbp, rsp
     sub rsp, 16
     cmp qword [g_jexc], 0
-    je .L0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    je .L0
     xor eax, eax
     jmp .ret
 .L0:
@@ -518,11 +523,7 @@ f_GDExtensionGDNodes__m_round_1__pI: ; jsig II&gt;I
     mov rax, [rbp+16]
     mov [rbp-16], rax
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    push qword [rbp-16]
+    push qword [rbp-16]
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret

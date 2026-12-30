@@ -7,6 +7,7 @@
 
 ; jclass GDEvent extends Object
 ; jfield GDEvent type
+; jreflect GDEvent type:17:String
 ; jfref GDEvent type:String
 section .data
 g_GDEvent__sinit: dq 0

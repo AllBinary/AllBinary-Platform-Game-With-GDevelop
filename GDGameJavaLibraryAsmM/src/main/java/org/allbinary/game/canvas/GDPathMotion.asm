@@ -3,6 +3,7 @@
 
 ; jclass GDPathMotion extends Object
 ; jfield GDPathMotion provider obstacles speedLimits grids routes navigationCells originX originY columns rows cellWidth cellHeight navigationObstacles
+; jreflect GDPathMotion provider:2:Navigation obstacles:18:ArrayList speedLimits:18:WeakHashMap grids:18:WeakHashMap routes:18:WeakHashMap navigationCells:2:String originX:2:int originY:2:int columns:2:int rows:2:int cellWidth:2:int cellHeight:2:int navigationObstacles:2:String
 ; jprim GDPathMotion originX originY columns rows cellWidth cellHeight
 ; jfref GDPathMotion provider:Navigation obstacles:ArrayList speedLimits:WeakHashMap grids:WeakHashMap routes:WeakHashMap navigationCells:String navigationObstacles:String
 section .data
@@ -6218,6 +6219,7 @@ f_NavigationFactory__clinit: ; jsig >I
 
 ; jclass GDPathMotion_Obstacle extends Object
 ; jfield GDPathMotion_Obstacle objects cost
+; jreflect GDPathMotion_Obstacle objects:16:BasicArrayList cost:16:double
 ; jprim GDPathMotion_Obstacle cost
 ; jfref GDPathMotion_Obstacle objects:BasicArrayList
 ; jouter GDPathMotion_Obstacle GDPathMotion
@@ -6391,6 +6393,7 @@ f_GDPathMotion_Obstacle__new_2: ; jsig II>I
 
 ; jclass GDPathMotion_Node extends Object implements Comparable
 ; jfield GDPathMotion_Node id score
+; jreflect GDPathMotion_Node id:16:int score:16:double
 ; jprim GDPathMotion_Node id score
 ; jouter GDPathMotion_Node GDPathMotion
 section .data
@@ -6596,6 +6599,7 @@ f_GDPathMotion_Node__m_compareTo_1__pO__xGDPathMotion_Node: ; jsig II>I
 
 ; jclass GDPathMotion_Route extends Object
 ; jfield GDPathMotion_Route points x y speed angle heading targetX targetY next pending failedRefresh
+; jreflect GDPathMotion_Route points:16:ArrayList x:0:double y:0:double speed:0:double angle:0:double heading:0:double targetX:0:int targetY:0:int next:0:int pending:0:boolean failedRefresh:0:boolean
 ; jprim GDPathMotion_Route x y speed angle heading targetX targetY next pending failedRefresh
 ; jfref GDPathMotion_Route points:ArrayList
 ; jouter GDPathMotion_Route GDPathMotion

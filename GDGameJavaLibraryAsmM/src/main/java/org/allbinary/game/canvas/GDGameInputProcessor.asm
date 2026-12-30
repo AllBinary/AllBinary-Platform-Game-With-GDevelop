@@ -15,6 +15,7 @@
 
 ; jclass GDGameInputProcessor extends Object
 ; jfield GDGameInputProcessor logUtil gameInputStrings heldLetters currentLetters digitEvents physicalSpace physicalControl gameKeyEventList removalGameKeyEventList keyEventList removalKeyEventList playerGameInput
+; jreflect GDGameInputProcessor logUtil:20:LogUtil gameInputStrings:18:GameInputStrings heldLetters:18:boolean[] currentLetters:2:ConcurrentLinkedQueue digitEvents:18:GameKeyEvent[] physicalSpace:18:GameKeyEvent physicalControl:18:GameKeyEvent gameKeyEventList:18:BasicArrayList removalGameKeyEventList:18:BasicArrayList keyEventList:18:BasicArrayList removalKeyEventList:18:BasicArrayList playerGameInput:18:PlayerGameInput
 ; jfref GDGameInputProcessor logUtil:LogUtil gameInputStrings:GameInputStrings heldLetters:boolean[] currentLetters:ConcurrentLinkedQueue digitEvents:GameKeyEvent[] physicalSpace:GameKeyEvent physicalControl:GameKeyEvent gameKeyEventList:BasicArrayList removalGameKeyEventList:BasicArrayList keyEventList:BasicArrayList removalKeyEventList:BasicArrayList playerGameInput:PlayerGameInput
 section .data
 g_GDGameInputProcessor__sinit: dq 0
@@ -3064,6 +3065,7 @@ f_GDGameInputProcessor__m_getGameKeyEventList_0: ; jsig I>I
 
 ; jclass GDGameInputProcessor_PhysicalKey extends Object
 ; jfield GDGameInputProcessor_PhysicalKey code edges bound held
+; jreflect GDGameInputProcessor_PhysicalKey code:18:int edges:18:ConcurrentLinkedQueue bound:66:boolean held:2:boolean
 ; jprim GDGameInputProcessor_PhysicalKey code bound held
 ; jfref GDGameInputProcessor_PhysicalKey edges:ConcurrentLinkedQueue
 ; jouter GDGameInputProcessor_PhysicalKey GDGameInputProcessor

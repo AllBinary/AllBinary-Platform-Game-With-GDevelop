@@ -15,6 +15,7 @@
 
 ; jclass GDTwodBehavior extends Object
 ; jfield GDTwodBehavior animationBehavior rotationRemainder
+; jreflect GDTwodBehavior animationBehavior:18:GDAnimationBehaviorBase rotationRemainder:2:float
 ; jprim GDTwodBehavior rotationRemainder
 ; jfref GDTwodBehavior animationBehavior:GDAnimationBehaviorBase
 section .data

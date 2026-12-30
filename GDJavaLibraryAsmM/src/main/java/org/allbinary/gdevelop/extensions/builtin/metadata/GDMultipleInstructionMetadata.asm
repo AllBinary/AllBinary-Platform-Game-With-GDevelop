@@ -7,6 +7,7 @@
 
 ; jclass GDMultipleInstructionMetadata extends Object
 ; jfield GDMultipleInstructionMetadata expression conditionInstructionMetadata actionInstructionMetadata
+; jreflect GDMultipleInstructionMetadata expression:17:GDExpressionMetadata conditionInstructionMetadata:17:GDInstructionMetadata actionInstructionMetadata:17:GDInstructionMetadata
 ; jfref GDMultipleInstructionMetadata expression:GDExpressionMetadata conditionInstructionMetadata:GDInstructionMetadata actionInstructionMetadata:GDInstructionMetadata
 section .data
 g_GDMultipleInstructionMetadata__sinit: dq 0

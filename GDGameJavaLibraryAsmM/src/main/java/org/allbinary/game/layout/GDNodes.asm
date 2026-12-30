@@ -15,6 +15,7 @@
 
 ; jclass GDNodes extends Object
 ; jfield GDNodes runnableList
+; jreflect GDNodes runnableList:17:BasicArrayList
 ; jfref GDNodes runnableList:BasicArrayList
 section .data
 g_GDNodes__sinit: dq 0

@@ -12,6 +12,7 @@
     <properties>
         <game>${project.basedir}/../../..</game>
         <waves>${game}/Resources/sounds</waves>
+        <common.wave.excludes>META-INF/**</common.wave.excludes>
         <desktop.build>${project.basedir}/target</desktop.build>
         <native.desktop.application.directory>${project.build.directory}/application</native.desktop.application.directory>
         <native.desktop.binding.directory>G:/mnt/bc/mydev/workasm/j2me/NativeJ2SEForAsmLibraryAsmM</native.desktop.binding.directory>
@@ -144,6 +145,7 @@
                                     <artifactId>GameSoundsWavResourcesJavaLibrary</artifactId>
                                     <version>1.0.0-SNAPSHOT</version>
                                     <includes>wav/**</includes>
+                                    <excludes>${common.wave.excludes}</excludes>
                                     <outputDirectory>${app}/resources</outputDirectory>
                                 </artifactItem>
                                 <artifactItem>
@@ -491,5 +493,13 @@
             </plugin>
         </plugins>
     </build>
-<profiles><profile><id>silent-test</id><properties><waves>${silent.wavs}</waves></properties></profile></profiles>
+    <profiles>
+        <profile>
+            <id>silent-test</id>
+            <properties>
+                <waves>${silent.wavs}</waves>
+                <common.wave.excludes>wav/**</common.wave.excludes>
+            </properties>
+        </profile>
+    </profiles>
 </project>

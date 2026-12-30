@@ -7,6 +7,7 @@
 
 ; jclass GDTypeFactory extends Object
 ; jfield GDTypeFactory STRING NUMBER BOOLEAN STRUCTURE ARRAY
+; jreflect GDTypeFactory STRING:17:String NUMBER:17:String BOOLEAN:17:String STRUCTURE:17:String ARRAY:17:String
 ; jfref GDTypeFactory STRING:String NUMBER:String BOOLEAN:String STRUCTURE:String ARRAY:String
 section .data
 g_GDTypeFactory__sinit: dq 0

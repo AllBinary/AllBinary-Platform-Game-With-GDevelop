@@ -27,6 +27,7 @@
 
 ; jclass GD0SpecialAnimationExternalObjectEventGDNodes extends SpecialAnimation
 ; jfield GD0SpecialAnimationExternalObjectEventGDNodes stringUtil nullUtil arrayUtil gameTickDisplayInfoSingleton smallIntegerSingletonFactory objectStrings gdUtil gameGlobals gdExtensionGDNodes globals
+; jreflect GD0SpecialAnimationExternalObjectEventGDNodes stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory objectStrings:18:GDObjectStrings gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD0SpecialAnimationGlobals
 ; jfref GD0SpecialAnimationExternalObjectEventGDNodes stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory objectStrings:GDObjectStrings gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD0SpecialAnimationGlobals
 section .data
 g_GD0SpecialAnimationExternalObjectEventGDNodes__sinit: dq 0
@@ -432,7 +433,11 @@ f_GD0SpecialAnimationExternalObjectEventGDNodes__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]
-    push qword [rbp+16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    push qword [rbp+16]
     call f_GD0SpecialAnimationExternalObjectEventGDNodes__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -449,11 +454,7 @@ f_GD0SpecialAnimationExternalObjectEventGDNodes__init_0: ; jsig I&gt;I
     jmp .L4
 .L5:
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    call f_GD0SpecialAnimationExternalObjectEventGDNodes__uget_logUtil ; jsig I&gt;I
+    call f_GD0SpecialAnimationExternalObjectEventGDNodes__uget_logUtil ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]
@@ -605,6 +606,7 @@ f_GD0SpecialAnimationExternalObjectEventGDNodes__new_0: ; jsig &gt;I
 
 ; jclass GD1SpecialAnimationExternalObjectEventGDNodes extends SpecialAnimation
 ; jfield GD1SpecialAnimationExternalObjectEventGDNodes stringUtil nullUtil arrayUtil gameTickDisplayInfoSingleton smallIntegerSingletonFactory objectStrings gdUtil gameGlobals gdExtensionGDNodes globals
+; jreflect GD1SpecialAnimationExternalObjectEventGDNodes stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory objectStrings:18:GDObjectStrings gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD1SpecialAnimationGlobals
 ; jfref GD1SpecialAnimationExternalObjectEventGDNodes stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory objectStrings:GDObjectStrings gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD1SpecialAnimationGlobals
 section .data
 g_GD1SpecialAnimationExternalObjectEventGDNodes__sinit: dq 0
@@ -1011,7 +1013,11 @@ f_GD1SpecialAnimationExternalObjectEventGDNodes__init_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     push qword [rbp+16]
-    call f_GD1SpecialAnimationExternalObjectEventGDNodes__uget_commonStrings ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    call f_GD1SpecialAnimationExternalObjectEventGDNodes__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
@@ -1027,11 +1033,7 @@ f_GD1SpecialAnimationExternalObjectEventGDNodes__init_0: ; jsig I&gt;I
     jmp .L4
 .L5:
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    call f_GD1SpecialAnimationExternalObjectEventGDNodes__uget_logUtil ; jsig I&gt;I
+    call f_GD1SpecialAnimationExternalObjectEventGDNodes__uget_logUtil ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]

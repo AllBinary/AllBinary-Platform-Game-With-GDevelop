@@ -15,6 +15,7 @@
 
 ; jclass GDGlobals extends Object
 ; jfield GDGlobals extensionNodes implicitStructureStrings selectedLeaderboardIndex highScoresTitle highScoresNameArray highScoresLongArray masterVolume listenerX listenerY listenerZ pendingSoundPositions songShare soundShare songVolumes soundChannels musicChannels loadedSounds extensionSounds extraChannels nullUtil arrayUtil groupFactory commonStrings
+; jreflect GDGlobals extensionNodes:18:HashMap implicitStructureStrings:16:HashMap selectedLeaderboardIndex:1:int highScoresTitle:1:String highScoresNameArray:1:String[] highScoresLongArray:1:long[] masterVolume:2:double listenerX:2:double listenerY:2:double listenerZ:2:double pendingSoundPositions:18:HashMap songShare:2:int soundShare:2:int songVolumes:18:HashMap soundChannels:16:HashMap musicChannels:16:HashMap loadedSounds:18:HashSet extensionSounds:18:HashMap extraChannels:18:HashMap nullUtil:20:NullUtil arrayUtil:20:ArrayUtil groupFactory:20:GroupFactory commonStrings:20:CommonStrings
 ; jprim GDGlobals selectedLeaderboardIndex masterVolume listenerX listenerY listenerZ songShare soundShare
 ; jfref GDGlobals extensionNodes:HashMap implicitStructureStrings:HashMap highScoresTitle:String highScoresNameArray:String[] highScoresLongArray:long[] pendingSoundPositions:HashMap songVolumes:HashMap soundChannels:HashMap musicChannels:HashMap loadedSounds:HashSet extensionSounds:HashMap extraChannels:HashMap nullUtil:NullUtil arrayUtil:ArrayUtil groupFactory:GroupFactory commonStrings:CommonStrings
 section .data
@@ -3890,6 +3891,7 @@ f_GDGlobals__m_trackMusic_3__pIOI__xint_PlayerComposite_int: ; jsig IIII>I
 
 ; jclass Channel extends Object
 ; jfield Channel jouter player volume volumeFraction paused spatial x y z
+; jreflect Channel player:16:PlayerComposite volume:0:int volumeFraction:0:double paused:0:boolean spatial:0:boolean x:0:double y:0:double z:0:double
 ; jprim Channel volume volumeFraction paused spatial x y z
 ; jfref Channel jouter:GDGlobals player:PlayerComposite
 ; jouter Channel GDGlobals

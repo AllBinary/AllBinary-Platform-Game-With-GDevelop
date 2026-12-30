@@ -3,6 +3,7 @@
 
 ; jclass GDFlock extends Object
 ; jfield GDFlock flock stepped birds
+; jreflect GDFlock flock:18:WeakHashMap stepped:18:IdentityHashMap birds:2:GDFlock_Bird[]
 ; jfref GDFlock flock:WeakHashMap stepped:IdentityHashMap birds:GDFlock_Bird[]
 section .data
 g_GDFlock__sinit: dq 0
@@ -2074,6 +2075,7 @@ f_GDFlock__m_clear_0: ; jsig I>I
 
 ; jclass GDFlock_Bird extends Object
 ; jfield GDFlock_Bird x y vx vy ax ay requestX requestY speed acceleration cohesion separation alignment cohesionRadius separationRadius alignmentRadius rotate configured changed
+; jreflect GDFlock_Bird x:0:double y:0:double vx:0:double vy:0:double ax:0:double ay:0:double requestX:0:double requestY:0:double speed:0:double acceleration:0:double cohesion:0:double separation:0:double alignment:0:double cohesionRadius:0:double separationRadius:0:double alignmentRadius:0:double rotate:0:boolean configured:0:boolean changed:0:int
 ; jprim GDFlock_Bird x y vx vy ax ay requestX requestY speed acceleration cohesion separation alignment cohesionRadius separationRadius alignmentRadius rotate configured changed
 ; jouter GDFlock_Bird GDFlock
 section .data

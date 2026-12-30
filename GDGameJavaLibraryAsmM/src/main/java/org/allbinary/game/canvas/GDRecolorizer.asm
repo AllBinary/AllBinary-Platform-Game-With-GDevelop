@@ -3,6 +3,7 @@
 
 ; jclass GDRecolorizer extends Object
 ; jfield GDRecolorizer rules sources rendered
+; jreflect GDRecolorizer rules:18:Rule[] sources:18:GDWorldImage[][] rendered:18:HashMap
 ; jfref GDRecolorizer rules:Rule[] sources:GDWorldImage[][] rendered:HashMap
 section .data
 g_GDRecolorizer__sinit: dq 0
@@ -949,6 +950,7 @@ f_GDRecolorizer__m_frame_2__pII: ; jsig III>I
 
 ; jclass Hsl extends Object
 ; jfield Hsl hue saturation lightness
+; jreflect Hsl hue:0:double saturation:0:double lightness:0:double
 ; jprim Hsl hue saturation lightness
 ; jouter Hsl GDRecolorizer
 section .data
@@ -1436,6 +1438,7 @@ f_Hsl__m_set_1__pI: ; jsig II>I
 
 ; jclass Rule extends Object
 ; jfield Rule from to hueScope saturationScope lightnessScope
+; jreflect Rule from:18:Hsl to:18:Hsl hueScope:18:double saturationScope:18:double lightnessScope:18:double
 ; jprim Rule hueScope saturationScope lightnessScope
 ; jfref Rule from:Hsl to:Hsl
 ; jouter Rule GDRecolorizer

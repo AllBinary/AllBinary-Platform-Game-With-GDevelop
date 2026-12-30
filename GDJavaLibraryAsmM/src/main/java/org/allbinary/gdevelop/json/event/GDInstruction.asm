@@ -7,6 +7,7 @@
 
 ; jclass GDInstruction extends Object
 ; jfield GDInstruction typeValue parametersExpressionList
+; jreflect GDInstruction typeValue:17:String parametersExpressionList:17:BasicArrayList
 ; jfref GDInstruction typeValue:String parametersExpressionList:BasicArrayList
 section .data
 g_GDInstruction__sinit: dq 0

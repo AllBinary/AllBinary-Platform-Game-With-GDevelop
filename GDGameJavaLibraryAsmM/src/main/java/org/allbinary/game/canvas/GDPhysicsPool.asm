@@ -3,6 +3,7 @@
 
 ; jclass GDPhysicsPool extends Object implements IWorldPool
 ; jfield GDPhysicsPool pool rotationStack vectorStack rotations vectors
+; jreflect GDPhysicsPool pool:18:DefaultWorldPool rotationStack:18:ArrayList vectorStack:18:ArrayList rotations:2:int vectors:2:int
 ; jprim GDPhysicsPool rotations vectors
 ; jfref GDPhysicsPool pool:DefaultWorldPool rotationStack:ArrayList vectorStack:ArrayList
 section .data
@@ -585,7 +586,7 @@ f_GDPhysicsPool__m_popVec2_0: ; jsig I>I
     mov rsp, rbp
     pop rbp
     ret
-f_GDPhysicsPool__m_popVec2_1__pI: ; jsig II>I
+f_GDPhysicsPool__m_popVec2Array_1__pI: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -960,7 +961,7 @@ f_GDPhysicsPool__m_popVec3_0: ; jsig I>I
     mov rsp, rbp
     pop rbp
     ret
-f_GDPhysicsPool__m_popVec3_1__pI: ; jsig II>I
+f_GDPhysicsPool__m_popVec3Array_1__pI: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -979,7 +980,7 @@ f_GDPhysicsPool__m_popVec3_1__pI: ; jsig II>I
     add rsp, 8
     push rax
     push qword [rbp-16]
-    call f_jm_popVec3_1__hI ; jsig II>I
+    call f_jm_popVec3Array_1__hI ; jsig II>I
     add rsp, 16
     push rax
     call f_jr_fret ; jsig II>I
@@ -1058,7 +1059,7 @@ f_GDPhysicsPool__m_popMat22_0: ; jsig I>I
     mov rsp, rbp
     pop rbp
     ret
-f_GDPhysicsPool__m_popMat22_1__pI: ; jsig II>I
+f_GDPhysicsPool__m_popMat22Array_1__pI: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -1077,7 +1078,7 @@ f_GDPhysicsPool__m_popMat22_1__pI: ; jsig II>I
     add rsp, 8
     push rax
     push qword [rbp-16]
-    call f_jm_popMat22_1__hI ; jsig II>I
+    call f_jm_popMat22Array_1__hI ; jsig II>I
     add rsp, 16
     push rax
     call f_jr_fret ; jsig II>I
@@ -1224,7 +1225,7 @@ f_GDPhysicsPool__m_popAABB_0: ; jsig I>I
     mov rsp, rbp
     pop rbp
     ret
-f_GDPhysicsPool__m_popAABB_1__pI: ; jsig II>I
+f_GDPhysicsPool__m_popAABBArray_1__pI: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -1243,7 +1244,7 @@ f_GDPhysicsPool__m_popAABB_1__pI: ; jsig II>I
     add rsp, 8
     push rax
     push qword [rbp-16]
-    call f_jm_popAABB_1__hI ; jsig II>I
+    call f_jm_popAABBArray_1__hI ; jsig II>I
     add rsp, 16
     push rax
     call f_jr_fret ; jsig II>I

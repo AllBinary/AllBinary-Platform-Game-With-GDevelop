@@ -3,6 +3,7 @@
 
 ; jclass GDPointer extends Object
 ; jfield GDPointer visible latestButton
+; jreflect GDPointer visible:2:boolean latestButton:66:int
 ; jprim GDPointer visible latestButton
 section .data
 g_GDPointer__sinit: dq 0

@@ -46,162 +46,142 @@ class GDPhysicsJointSettings:
         from org.jbox2d.dynamics.joints.WheelJoint import WheelJoint
         if isinstance(joint, DistanceJoint):
             current: DistanceJoint = joint
-            switch_value = property
-            if switch_value in ("DistanceJointDampingRatio",):
-                    return current.getDampingRatio()
-            elif switch_value in ("DistanceJointFrequency",):
-                    return current.getFrequency()
-            elif switch_value in ("DistanceJointLength",):
-                    return current.getLength() * scale
-            else:
-                    return 0.0
+            if java_equals("DistanceJointDampingRatio", property):
+                return current.getDampingRatio()
+            if java_equals("DistanceJointFrequency", property):
+                return current.getFrequency()
+            if java_equals("DistanceJointLength", property):
+                return current.getLength() * scale
+            return 0.0
         if isinstance(joint, RevoluteJoint):
             current: RevoluteJoint = joint
-            switch_value = property
-            if switch_value in ("RevoluteJointReferenceAngle",):
-                    return math.degrees(current.getReferenceAngle())
-            elif switch_value in ("RevoluteJointAngle",):
-                    return math.degrees(current.getJointAngle())
-            elif switch_value in ("RevoluteJointSpeed",):
-                    return math.degrees(current.getJointSpeed())
-            elif switch_value in ("RevoluteJointMinAngle",):
-                    return math.degrees(current.getLowerLimit())
-            elif switch_value in ("RevoluteJointMaxAngle",):
-                    return math.degrees(current.getUpperLimit())
-            elif switch_value in ("RevoluteJointMaxMotorTorque",):
-                    return current.getMaxMotorTorque()
-            elif switch_value in ("RevoluteJointMotorTorque",):
-                    return current.getMotorTorque(inverseDt)
-            elif switch_value in ("RevoluteJointMotorSpeed",):
-                    return math.degrees(current.getMotorSpeed())
-            elif switch_value in ("RevoluteJointMotorEnabled",):
-                    return float((1 if java_predicate(current, "isMotorEnabled") else 0))
-            elif switch_value in ("RevoluteJointLimitsEnabled",):
-                    return float((1 if java_predicate(current, "isLimitEnabled") else 0))
-            else:
-                    return 0.0
+            if java_equals("RevoluteJointReferenceAngle", property):
+                return math.degrees(current.getReferenceAngle())
+            if java_equals("RevoluteJointAngle", property):
+                return math.degrees(current.getJointAngle())
+            if java_equals("RevoluteJointSpeed", property):
+                return math.degrees(current.getJointSpeed())
+            if java_equals("RevoluteJointMinAngle", property):
+                return math.degrees(current.getLowerLimit())
+            if java_equals("RevoluteJointMaxAngle", property):
+                return math.degrees(current.getUpperLimit())
+            if java_equals("RevoluteJointMaxMotorTorque", property):
+                return current.getMaxMotorTorque()
+            if java_equals("RevoluteJointMotorTorque", property):
+                return current.getMotorTorque(inverseDt)
+            if java_equals("RevoluteJointMotorSpeed", property):
+                return math.degrees(current.getMotorSpeed())
+            if java_equals("RevoluteJointMotorEnabled", property):
+                return float((1 if java_predicate(current, "isMotorEnabled") else 0))
+            if java_equals("RevoluteJointLimitsEnabled", property):
+                return float((1 if java_predicate(current, "isLimitEnabled") else 0))
+            return 0.0
         if isinstance(joint, PrismaticJoint):
             current: PrismaticJoint = joint
-            switch_value = property
-            if switch_value in ("PrismaticJointAxisAngle",):
-                    return GDPhysicsJointSettings.axisAngle(current.getLocalAxisA())
-            elif switch_value in ("PrismaticJointSpeed",):
-                    return current.getJointSpeed() * scale
-            elif switch_value in ("PrismaticJointTranslation",):
-                    return current.getJointTranslation() * scale
-            elif switch_value in ("PrismaticJointReferenceAngle",):
-                    return math.degrees(current.getReferenceAngle())
-            elif switch_value in ("PrismaticJointMinTranslation",):
-                    return current.getLowerLimit() * scale
-            elif switch_value in ("PrismaticJointMaxTranslation",):
-                    return current.getUpperLimit() * scale
-            elif switch_value in ("PrismaticJointMotorForce",):
-                    return current.getMotorForce(inverseDt)
-            elif switch_value in ("PrismaticJointMotorSpeed",):
-                    return current.getMotorSpeed() * scale
-            elif switch_value in ("PrismaticJointMaxMotorForce",):
-                    return current.getMaxMotorForce()
-            elif switch_value in ("PrismaticJointMotorEnabled",):
-                    return float((1 if java_predicate(current, "isMotorEnabled") else 0))
-            elif switch_value in ("PrismaticJointLimitsEnabled",):
-                    return float((1 if java_predicate(current, "isLimitEnabled") else 0))
-            else:
-                    return 0.0
+            if java_equals("PrismaticJointAxisAngle", property):
+                return GDPhysicsJointSettings.axisAngle(current.getLocalAxisA())
+            if java_equals("PrismaticJointSpeed", property):
+                return current.getJointSpeed() * scale
+            if java_equals("PrismaticJointTranslation", property):
+                return current.getJointTranslation() * scale
+            if java_equals("PrismaticJointReferenceAngle", property):
+                return math.degrees(current.getReferenceAngle())
+            if java_equals("PrismaticJointMinTranslation", property):
+                return current.getLowerLimit() * scale
+            if java_equals("PrismaticJointMaxTranslation", property):
+                return current.getUpperLimit() * scale
+            if java_equals("PrismaticJointMotorForce", property):
+                return current.getMotorForce(inverseDt)
+            if java_equals("PrismaticJointMotorSpeed", property):
+                return current.getMotorSpeed() * scale
+            if java_equals("PrismaticJointMaxMotorForce", property):
+                return current.getMaxMotorForce()
+            if java_equals("PrismaticJointMotorEnabled", property):
+                return float((1 if java_predicate(current, "isMotorEnabled") else 0))
+            if java_equals("PrismaticJointLimitsEnabled", property):
+                return float((1 if java_predicate(current, "isLimitEnabled") else 0))
+            return 0.0
         if isinstance(joint, PulleyJoint):
             current: PulleyJoint = joint
-            switch_value = property
-            if switch_value in ("PulleyJointFirstLength",):
-                    return current.getLengthA() * scale
-            elif switch_value in ("PulleyJointSecondLength",):
-                    return current.getLengthB() * scale
-            elif switch_value in ("PulleyJointFirstGroundAnchorX",):
-                    return current.getGroundAnchorA().x * scale
-            elif switch_value in ("PulleyJointFirstGroundAnchorY",):
-                    return current.getGroundAnchorA().y * scale
-            elif switch_value in ("PulleyJointSecondGroundAnchorX",):
-                    return current.getGroundAnchorB().x * scale
-            elif switch_value in ("PulleyJointSecondGroundAnchorY",):
-                    return current.getGroundAnchorB().y * scale
-            elif switch_value in ("PulleyJointRatio",):
-                    return current.getRatio()
-            else:
-                    return 0.0
+            if java_equals("PulleyJointFirstLength", property):
+                return current.getLengthA() * scale
+            if java_equals("PulleyJointSecondLength", property):
+                return current.getLengthB() * scale
+            if java_equals("PulleyJointFirstGroundAnchorX", property):
+                return current.getGroundAnchorA().x * scale
+            if java_equals("PulleyJointFirstGroundAnchorY", property):
+                return current.getGroundAnchorA().y * scale
+            if java_equals("PulleyJointSecondGroundAnchorX", property):
+                return current.getGroundAnchorB().x * scale
+            if java_equals("PulleyJointSecondGroundAnchorY", property):
+                return current.getGroundAnchorB().y * scale
+            if java_equals("PulleyJointRatio", property):
+                return current.getRatio()
+            return 0.0
         if isinstance(joint, GearJoint):
             current: GearJoint = joint
-            switch_value = property
-            if switch_value in ("GearJointRatio",):
-                    return current.getRatio()
-            elif switch_value in ("GearJointFirstJoint",):
-                    return float(GDPhysicsJointSettings.id(joints, current.getJoint1()))
-            elif switch_value in ("GearJointSecondJoint",):
-                    return float(GDPhysicsJointSettings.id(joints, current.getJoint2()))
-            else:
-                    return 0.0
+            if java_equals("GearJointRatio", property):
+                return current.getRatio()
+            if java_equals("GearJointFirstJoint", property):
+                return float(GDPhysicsJointSettings.id(joints, current.getJoint1()))
+            if java_equals("GearJointSecondJoint", property):
+                return float(GDPhysicsJointSettings.id(joints, current.getJoint2()))
+            return 0.0
         if isinstance(joint, MouseJoint):
             current: MouseJoint = joint
-            switch_value = property
-            if switch_value in ("MouseJointTargetX",):
-                    return current.getTarget().x * scale
-            elif switch_value in ("MouseJointTargetY",):
-                    return current.getTarget().y * scale
-            elif switch_value in ("MouseJointMaxForce",):
-                    return current.getMaxForce()
-            elif switch_value in ("MouseJointFrequency",):
-                    return current.getFrequency()
-            elif switch_value in ("MouseJointDampingRatio",):
-                    return current.getDampingRatio()
-            else:
-                    return 0.0
+            if java_equals("MouseJointTargetX", property):
+                return current.getTarget().x * scale
+            if java_equals("MouseJointTargetY", property):
+                return current.getTarget().y * scale
+            if java_equals("MouseJointMaxForce", property):
+                return current.getMaxForce()
+            if java_equals("MouseJointFrequency", property):
+                return current.getFrequency()
+            if java_equals("MouseJointDampingRatio", property):
+                return current.getDampingRatio()
+            return 0.0
         if isinstance(joint, WheelJoint):
             current: WheelJoint = joint
-            switch_value = property
-            if switch_value in ("WheelJointAxisAngle",):
-                    return GDPhysicsJointSettings.axisAngle(current.getLocalAxisA())
-            elif switch_value in ("WheelJointTranslation",):
-                    return current.getJointTranslation() * scale
-            elif switch_value in ("WheelJointSpeed",):
-                    return math.degrees(current.getJointSpeed())
-            elif switch_value in ("WheelJointMaxMotorTorque",):
-                    return current.getMaxMotorTorque()
-            elif switch_value in ("WheelJointMotorTorque",):
-                    return current.getMotorTorque(inverseDt)
-            elif switch_value in ("WheelJointMotorSpeed",):
-                    return math.degrees(current.getMotorSpeed())
-            elif switch_value in ("WheelJointFrequency",):
-                    return current.getSpringFrequencyHz()
-            elif switch_value in ("WheelJointDampingRatio",):
-                    return current.getSpringDampingRatio()
-            elif switch_value in ("WheelJointMotorEnabled",):
-                    return float((1 if java_predicate(current, "isMotorEnabled") else 0))
-            else:
-                    return 0.0
+            if java_equals("WheelJointAxisAngle", property):
+                return GDPhysicsJointSettings.axisAngle(current.getLocalAxisA())
+            if java_equals("WheelJointTranslation", property):
+                return current.getJointTranslation() * scale
+            if java_equals("WheelJointSpeed", property):
+                return math.degrees(current.getJointSpeed())
+            if java_equals("WheelJointMaxMotorTorque", property):
+                return current.getMaxMotorTorque()
+            if java_equals("WheelJointMotorTorque", property):
+                return current.getMotorTorque(inverseDt)
+            if java_equals("WheelJointMotorSpeed", property):
+                return math.degrees(current.getMotorSpeed())
+            if java_equals("WheelJointFrequency", property):
+                return current.getSpringFrequencyHz()
+            if java_equals("WheelJointDampingRatio", property):
+                return current.getSpringDampingRatio()
+            if java_equals("WheelJointMotorEnabled", property):
+                return float((1 if java_predicate(current, "isMotorEnabled") else 0))
+            return 0.0
         if isinstance(joint, FrictionJoint):
             current: FrictionJoint = joint
-            switch_value = property
-            if switch_value in ("FrictionJointMaxForce",):
-                    return current.getMaxForce()
-            elif switch_value in ("FrictionJointMaxTorque",):
-                    return current.getMaxTorque()
-            else:
-                    return 0.0
+            if java_equals("FrictionJointMaxForce", property):
+                return current.getMaxForce()
+            if java_equals("FrictionJointMaxTorque", property):
+                return current.getMaxTorque()
+            return 0.0
         if isinstance(joint, RopeJoint):
             current: RopeJoint = joint
-            switch_value = property
-            if switch_value in ("RopeJointMaxLength",):
-                    return current.getMaxLength() * scale
-            else:
-                    return 0.0
+            if java_equals("RopeJointMaxLength", property):
+                return current.getMaxLength() * scale
+            return 0.0
         if isinstance(joint, WeldJoint):
             current: WeldJoint = joint
-            switch_value = property
-            if switch_value in ("WeldJointReferenceAngle",):
-                    return math.degrees(current.getReferenceAngle())
-            elif switch_value in ("WeldJointFrequency",):
-                    return current.getFrequency()
-            elif switch_value in ("WeldJointDampingRatio",):
-                    return current.getDampingRatio()
-            else:
-                    return 0.0
+            if java_equals("WeldJointReferenceAngle", property):
+                return math.degrees(current.getReferenceAngle())
+            if java_equals("WeldJointFrequency", property):
+                return current.getFrequency()
+            if java_equals("WeldJointDampingRatio", property):
+                return current.getDampingRatio()
+            return 0.0
         return 0.0
     
 
@@ -217,7 +197,7 @@ class GDPhysicsJointSettings:
         from org.jbox2d.dynamics.joints.RopeJoint import RopeJoint
         from org.jbox2d.dynamics.joints.WeldJoint import WeldJoint
         from org.jbox2d.dynamics.joints.WheelJoint import WheelJoint
-        if not (Double.isFinite(value)):
+        if math.isnan(value) or math.isinf(value):
             return
         v: float = value
         if isinstance(joint, DistanceJoint):

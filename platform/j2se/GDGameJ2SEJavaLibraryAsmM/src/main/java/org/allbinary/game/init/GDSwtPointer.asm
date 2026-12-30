@@ -3,6 +3,7 @@
 
 ; jclass GDSwtPointer extends GDPointer
 ; jfield GDSwtPointer tracking
+; jreflect GDSwtPointer tracking:2:boolean
 ; jprim GDSwtPointer tracking
 section .data
 g_GDSwtPointer__sinit: dq 0

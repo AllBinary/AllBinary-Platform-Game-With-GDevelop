@@ -3,6 +3,7 @@
 
 ; jclass GDSettingsDialog extends Object
 ; jfield GDSettingsDialog pause freeze save closeOnEscape title storage resetLabel bounds buttons rows categories page selection first previousScale lastInput changed moved closed clicked
+; jreflect GDSettingsDialog pause:18:boolean freeze:18:boolean save:18:boolean closeOnEscape:18:boolean title:18:String storage:18:String resetLabel:18:String bounds:18:int[] buttons:18:String[] rows:18:ArrayList categories:18:ArrayList page:2:int selection:2:int first:2:int previousScale:2:double lastInput:2:long changed:2:long moved:2:long closed:2:long clicked:2:String
 ; jprim GDSettingsDialog pause freeze save closeOnEscape page selection first previousScale lastInput changed moved closed
 ; jfref GDSettingsDialog title:String storage:String resetLabel:String bounds:int[] buttons:String[] rows:ArrayList categories:ArrayList clicked:String
 section .data
@@ -6111,6 +6112,7 @@ f_GDSettingsDialog__m_paint_3__pOII__xGraphics_int_int: ; jsig IIII>I
 
 ; jclass Values extends Object
 ; jfield Values settings active client
+; jreflect Values settings:18:HashMap active:2:String client:2:AbeClientInformationInterface
 ; jfref Values settings:HashMap active:String client:AbeClientInformationInterface
 ; jouter Values GDSettingsDialog
 section .data
@@ -6937,6 +6939,7 @@ f_Values__m_label_1__pS: ; jsig II>I
 
 ; jclass GDSettingsDialog_Item extends Object
 ; jfield GDSettingsDialog_Item kind id low high step initial choices suffix value
+; jreflect GDSettingsDialog_Item kind:16:int id:16:String low:16:double high:16:double step:16:double initial:16:double choices:16:String[] suffix:16:String value:0:double
 ; jprim GDSettingsDialog_Item kind low high step initial value
 ; jfref GDSettingsDialog_Item id:String choices:String[] suffix:String
 ; jouter GDSettingsDialog_Item GDSettingsDialog
@@ -7494,6 +7497,7 @@ f_GDSettingsDialog_Item__m_label_0: ; jsig I>I
 
 ; jclass GDSettingsDialog_Row extends Object
 ; jfield GDSettingsDialog_Row item caption category description
+; jreflect GDSettingsDialog_Row item:16:GDSettingsDialog_Item caption:16:String category:16:String description:0:String
 ; jfref GDSettingsDialog_Row item:GDSettingsDialog_Item caption:String category:String description:String
 ; jouter GDSettingsDialog_Row GDSettingsDialog
 section .data

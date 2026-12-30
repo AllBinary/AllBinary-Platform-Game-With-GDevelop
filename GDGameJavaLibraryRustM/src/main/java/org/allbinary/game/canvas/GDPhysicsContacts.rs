@@ -5,7 +5,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::java::util::IdentityHashMap::IdentityHashMap;
+use crate::java::util::IdentityHashMap::IdentityHashMap;
 use crate::org::jbox2d::dynamics::Body::Body;
 use crate::org::jbox2d::dynamics::contacts::ContactEdge::ContactEdge;
 

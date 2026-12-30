@@ -3,6 +3,7 @@
 
 ; jclass GDMinimap extends Object
 ; jfield GDMinimap dots pixels used count width height shiftX shiftY follow round rotate sweep speed focusX focusY angle radiusX radiusY scaleX scaleY
+; jreflect GDMinimap dots:18:ArrayList pixels:2:int[] used:2:int count:2:int width:2:int height:2:int shiftX:2:int shiftY:2:int follow:2:boolean round:2:boolean rotate:2:boolean sweep:2:double speed:2:double focusX:2:double focusY:2:double angle:2:double radiusX:2:double radiusY:2:double scaleX:2:double scaleY:2:double
 ; jprim GDMinimap used count width height shiftX shiftY follow round rotate sweep speed focusX focusY angle radiusX radiusY scaleX scaleY
 ; jfref GDMinimap dots:ArrayList pixels:int[]
 section .data

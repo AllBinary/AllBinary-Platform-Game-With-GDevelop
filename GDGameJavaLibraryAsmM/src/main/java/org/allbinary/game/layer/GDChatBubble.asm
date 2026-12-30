@@ -3,6 +3,7 @@
 
 ; jclass GDChatBubble extends Object
 ; jfield GDChatBubble background tag message title lines x y width height style nameStyle nameLayers pixels heading
+; jreflect GDChatBubble background:18:int tag:18:int message:2:String title:2:String lines:2:String[] x:2:int y:2:int width:2:int height:2:int style:18:GDRichText nameStyle:18:GDRichText nameLayers:2:GDGameLayer[] pixels:2:int[] heading:2:int[]
 ; jprim GDChatBubble background tag x y width height
 ; jfref GDChatBubble message:String title:String lines:String[] style:GDRichText nameStyle:GDRichText nameLayers:GDGameLayer[] pixels:int[] heading:int[]
 section .data

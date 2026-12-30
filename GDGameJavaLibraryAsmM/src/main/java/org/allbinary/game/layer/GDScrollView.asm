@@ -3,6 +3,7 @@
 
 ; jclass GDScrollView extends Object
 ; jfield GDScrollView width height track thumb stride limit pixels view pointer start initial thumbDrag page offset
+; jreflect GDScrollView width:2:int height:2:int track:2:int thumb:2:int stride:2:int limit:2:int pixels:2:int[] view:2:int[] pointer:2:int start:2:int initial:2:int thumbDrag:2:boolean page:2:boolean offset:66:int
 ; jprim GDScrollView width height track thumb stride limit pointer start initial thumbDrag page offset
 ; jfref GDScrollView pixels:int[] view:int[]
 section .data

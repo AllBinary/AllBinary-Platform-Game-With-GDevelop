@@ -15,6 +15,7 @@
 
 ; jclass CallStackGDNodeStats extends Object
 ; jfield CallStackGDNodeStats logUtil SIZE callStack total
+; jreflect CallStackGDNodeStats logUtil:20:LogUtil SIZE:18:int callStack:18:int[][] total:2:int
 ; jprim CallStackGDNodeStats SIZE total
 ; jfref CallStackGDNodeStats logUtil:LogUtil callStack:int[][]
 section .data

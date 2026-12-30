@@ -15,6 +15,7 @@
 
 ; jclass GDTwodBehavior2 extends GDTwodBehavior
 ; jfield GDTwodBehavior2 rotationRemainder
+; jreflect GDTwodBehavior2 rotationRemainder:2:float
 ; jprim GDTwodBehavior2 rotationRemainder
 section .data
 g_GDTwodBehavior2__sinit: dq 0

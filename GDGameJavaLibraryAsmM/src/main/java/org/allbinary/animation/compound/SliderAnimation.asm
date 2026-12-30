@@ -15,6 +15,7 @@
 
 ; jclass SliderAnimation extends IndexedAnimation
 ; jfield SliderAnimation animationInterfaceArray width height dx value hasFocus
+; jreflect SliderAnimation animationInterfaceArray:2:IndexedAnimation[] width:18:int height:18:int dx:2:int value:2:int hasFocus:4:boolean
 ; jprim SliderAnimation width height dx value hasFocus
 ; jfref SliderAnimation animationInterfaceArray:IndexedAnimation[]
 section .data

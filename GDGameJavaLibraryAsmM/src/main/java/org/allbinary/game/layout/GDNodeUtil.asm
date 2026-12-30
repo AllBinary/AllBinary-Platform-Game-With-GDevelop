@@ -15,6 +15,7 @@
 
 ; jclass GDNodeUtil extends Object
 ; jfield GDNodeUtil NULL_GDNODE gdNodesList
+; jreflect GDNodeUtil NULL_GDNODE:17:GDNode gdNodesList:17:BasicArrayList
 ; jfref GDNodeUtil NULL_GDNODE:GDNode gdNodesList:BasicArrayList
 section .data
 g_GDNodeUtil__sinit: dq 0

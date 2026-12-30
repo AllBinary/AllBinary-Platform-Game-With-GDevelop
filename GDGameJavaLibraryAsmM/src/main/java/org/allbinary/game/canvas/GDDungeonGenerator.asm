@@ -3,6 +3,7 @@
 
 ; jclass GDDungeonGenerator extends Object
 ; jfield GDDungeonGenerator random width height tiles rooms steps restarts
+; jreflect GDDungeonGenerator random:18:Random width:16:int height:16:int tiles:16:int[] rooms:16:ArrayList steps:0:int restarts:0:int
 ; jprim GDDungeonGenerator width height steps restarts
 ; jfref GDDungeonGenerator random:Random tiles:int[] rooms:ArrayList
 section .data

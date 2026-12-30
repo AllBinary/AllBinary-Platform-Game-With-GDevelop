@@ -15,6 +15,7 @@
 
 ; jclass GDNode extends Object
 ; jfield GDNode logUtil commonStrings nodeStatsFactory currentRunnable matchedForElse name
+; jreflect GDNode logUtil:20:LogUtil commonStrings:20:CommonStrings nodeStatsFactory:18:BaseGDNodeStats currentRunnable:4:Runnable matchedForElse:1:boolean name:18:int
 ; jprim GDNode matchedForElse name
 ; jfref GDNode logUtil:LogUtil commonStrings:CommonStrings nodeStatsFactory:BaseGDNodeStats currentRunnable:Runnable
 section .data

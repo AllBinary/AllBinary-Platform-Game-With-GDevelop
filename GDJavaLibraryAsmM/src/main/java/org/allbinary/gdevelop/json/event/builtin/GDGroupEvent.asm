@@ -7,6 +7,7 @@
 
 ; jclass GDGroupEvent extends GDEvent
 ; jfield GDGroupEvent name source creationTime colorR colorG colorB parametersExpressionList eventList
+; jreflect GDGroupEvent name:17:String source:17:String creationTime:17:int colorR:17:int colorG:17:int colorB:17:int parametersExpressionList:17:BasicArrayList eventList:17:BasicArrayList
 ; jprim GDGroupEvent creationTime colorR colorG colorB
 ; jfref GDGroupEvent name:String source:String parametersExpressionList:BasicArrayList eventList:BasicArrayList
 section .data

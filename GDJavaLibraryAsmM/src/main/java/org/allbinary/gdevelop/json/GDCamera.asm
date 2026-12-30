@@ -7,6 +7,7 @@
 
 ; jclass GDCamera extends Object
 ; jfield GDCamera defaultSize defaultViewport x1 y1 x2 y2 width height
+; jreflect GDCamera defaultSize:17:boolean defaultViewport:17:boolean x1:17:double y1:17:double x2:17:double y2:17:double width:17:double height:17:double
 ; jprim GDCamera defaultSize defaultViewport x1 y1 x2 y2 width height
 section .data
 g_GDCamera__sinit: dq 0

@@ -26,6 +26,7 @@
 
 ; jclass GD0LayoutUtil extends Object
 ; jfield GD0LayoutUtil scale
+; jreflect GD0LayoutUtil scale:17:float
 ; jprim GD0LayoutUtil scale
 section .data
 g_GD0LayoutUtil__sinit: dq 0
@@ -288,6 +289,7 @@ f_GD0LayoutUtil__new_0: ; jsig &gt;I
 
 ; jclass GD1LayoutUtil extends Object
 ; jfield GD1LayoutUtil scale
+; jreflect GD1LayoutUtil scale:17:float
 ; jprim GD1LayoutUtil scale
 section .data
 g_GD1LayoutUtil__sinit: dq 0

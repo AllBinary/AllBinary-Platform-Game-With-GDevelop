@@ -27,6 +27,7 @@
 
 ; jclass GD0SpecialAnimationExternalActionGDNodes extends SpecialAnimation
 ; jfield GD0SpecialAnimationExternalActionGDNodes gdUtil gameGlobals gdExtensionGDNodes abeClientInformation
+; jreflect GD0SpecialAnimationExternalActionGDNodes gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes abeClientInformation:18:AbeClientInformationInterface
 ; jfref GD0SpecialAnimationExternalActionGDNodes gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes abeClientInformation:AbeClientInformationInterface
 section .data
 g_GD0SpecialAnimationExternalActionGDNodes__sinit: dq 0
@@ -462,7 +463,11 @@ f_GD0SpecialAnimationExternalActionGDNodes__init_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L10:
     push qword [rbp-8]
@@ -473,11 +478,7 @@ f_GD0SpecialAnimationExternalActionGDNodes__init_0: ; jsig I&gt;I
     xor eax, eax
 .ret:
     mov rsp, rbp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    pop rbp
+    pop rbp
     ret
 f_GD0SpecialAnimationExternalActionGDNodes__new_0: ; jsig &gt;I
     push rbp
@@ -528,6 +529,7 @@ f_GD0SpecialAnimationExternalActionGDNodes__new_0: ; jsig &gt;I
 
 ; jclass GD1SpecialAnimationExternalActionGDNodes extends SpecialAnimation
 ; jfield GD1SpecialAnimationExternalActionGDNodes gdUtil gameGlobals gdExtensionGDNodes abeClientInformation
+; jreflect GD1SpecialAnimationExternalActionGDNodes gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes abeClientInformation:18:AbeClientInformationInterface
 ; jfref GD1SpecialAnimationExternalActionGDNodes gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes abeClientInformation:AbeClientInformationInterface
 section .data
 g_GD1SpecialAnimationExternalActionGDNodes__sinit: dq 0
@@ -958,7 +960,11 @@ f_GD1SpecialAnimationExternalActionGDNodes__init_0: ; jsig I&gt;I
     push rax
     push qword [rbp-24]
     call f_jm_put_4__hUOUO ; jsig IIIII&gt;I
-    add rsp, 40
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -968,11 +974,7 @@ f_GD1SpecialAnimationExternalActionGDNodes__init_0: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L10:
     push qword [rbp-16]
     call f_jr_lto ; jsig I&gt;I

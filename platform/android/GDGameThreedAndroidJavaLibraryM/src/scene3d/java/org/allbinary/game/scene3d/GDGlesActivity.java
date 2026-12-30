@@ -1,6 +1,7 @@
 package org.allbinary.game.scene3d;
 
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.PixelFormat;
 import android.content.pm.ActivityInfo;
 import java.util.ArrayList;
@@ -147,9 +148,7 @@ public class GDGlesActivity extends Activity implements GLSurfaceView.Renderer {
     private boolean stationary;
     private boolean secondaryButton;
     private void bindStorage(final GDGlesScene scene) {
-        scene.bindStorage(scene.title,
-                key -> this.getSharedPreferences("scene3d",MODE_PRIVATE).getString(key,""),
-                (key,value) -> this.getSharedPreferences("scene3d",MODE_PRIVATE).edit().putString(key,value).apply());
+        scene.bindStorage(scene.title,new GDGlesSceneStorage(this.getSharedPreferences("scene3d",Context.MODE_PRIVATE)));
     }
 
     private GDGlesScene renderer;

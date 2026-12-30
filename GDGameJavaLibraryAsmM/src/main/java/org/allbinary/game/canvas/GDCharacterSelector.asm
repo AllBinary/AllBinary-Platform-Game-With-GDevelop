@@ -3,6 +3,7 @@
 
 ; jclass GDCharacterSelector extends Object
 ; jfield GDCharacterSelector cards labels bounds animations focused selected lockedChoice selectedFrame lockedFrame inputFrame
+; jreflect GDCharacterSelector cards:18:ArrayList labels:18:String[] bounds:18:int[] animations:18:String[][] focused:2:int selected:2:String lockedChoice:2:String selectedFrame:2:long lockedFrame:2:long inputFrame:2:long
 ; jprim GDCharacterSelector focused selectedFrame lockedFrame inputFrame
 ; jfref GDCharacterSelector cards:ArrayList labels:String[] bounds:int[] animations:String[][] selected:String lockedChoice:String
 section .data
@@ -3188,6 +3189,7 @@ f_GDCharacterSelector__m_paint_3__pOII__xGraphics_int_int: ; jsig IIII>I
 
 ; jclass GDCharacterSelector_Card extends Object
 ; jfield GDCharacterSelector_Card id name description animation stats images locked price
+; jreflect GDCharacterSelector_Card id:16:String name:16:String description:16:String animation:16:String stats:16:int[] images:0:GDWorldImage[] locked:0:boolean price:0:int
 ; jprim GDCharacterSelector_Card locked price
 ; jfref GDCharacterSelector_Card id:String name:String description:String animation:String stats:int[] images:GDWorldImage[]
 ; jouter GDCharacterSelector_Card GDCharacterSelector

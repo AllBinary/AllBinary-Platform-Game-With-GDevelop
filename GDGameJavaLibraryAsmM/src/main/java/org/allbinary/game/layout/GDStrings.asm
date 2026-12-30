@@ -15,6 +15,7 @@
 
 ; jclass GDStrings extends Object
 ; jfield GDStrings CANVAS_NEW SCENE_NEW LONG_RUNNING_WHILE_LOOP
+; jreflect GDStrings CANVAS_NEW:17:String SCENE_NEW:17:String LONG_RUNNING_WHILE_LOOP:17:String
 ; jfref GDStrings CANVAS_NEW:String SCENE_NEW:String LONG_RUNNING_WHILE_LOOP:String
 section .data
 g_GDStrings__sinit: dq 0

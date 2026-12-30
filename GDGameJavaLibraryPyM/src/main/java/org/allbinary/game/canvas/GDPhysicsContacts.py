@@ -12,6 +12,7 @@ class GDPhysicsContacts:
 
     def _init_fields(self) -> None:
         from java.util.IdentityHashMap import IdentityHashMap
+        from org.jbox2d.dynamics.Body import Body
         self.previous: IdentityHashMap[Body, bool] = IdentityHashMap()
         self.current: IdentityHashMap[Body, bool] = IdentityHashMap()
 

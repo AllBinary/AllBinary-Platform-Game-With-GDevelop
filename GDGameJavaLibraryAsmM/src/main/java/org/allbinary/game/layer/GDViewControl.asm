@@ -3,6 +3,7 @@
 
 ; jclass GDViewControl extends Object
 ; jfield GDViewControl width size color trackHeight low high spacing value checkbox checked readOnly topAligned border left top right bottom outline thickness drawBorder pixels lineColor filledWidth
+; jreflect GDViewControl width:2:int size:2:int color:2:int trackHeight:2:int low:2:double high:2:double spacing:2:double value:2:double checkbox:2:boolean checked:2:boolean readOnly:2:boolean topAligned:2:boolean border:2:boolean left:2:int top:2:int right:2:int bottom:2:int outline:1:int thickness:1:int drawBorder:2:boolean pixels:2:int[] lineColor:2:int filledWidth:2:int
 ; jprim GDViewControl width size color trackHeight low high spacing value checkbox checked readOnly topAligned border left top right bottom outline thickness drawBorder lineColor filledWidth
 ; jfref GDViewControl pixels:int[]
 section .data

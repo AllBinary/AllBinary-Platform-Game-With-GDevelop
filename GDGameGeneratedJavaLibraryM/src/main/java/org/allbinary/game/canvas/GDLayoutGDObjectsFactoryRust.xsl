@@ -16,8 +16,8 @@
 <xsl:param name="GD_DURATION"/>
 <xsl:param name="GD_FILE_NAME"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/></xsl:when>
-<xsl:when test="$index=1"><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/></xsl:when>
+<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/></xsl:when>
+<xsl:when test="$index=1"><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDLayoutGDObjectsFactory</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -29,7 +29,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::javax::microedition::lcdui::Graphics::Graphics;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
 use crate::org::allbinary::AndroidUtil::AndroidUtil;
 use crate::org::allbinary::game::layout::GDConfig::GDConfig;
 use crate::org::allbinary::game::layout::GDUtil::GDUtil;
@@ -74,26 +74,26 @@ pub struct GD0GDObjectsFactory {
     pub gameGlobals: Option&lt;Rc&lt;RefCell&lt;GDGameGlobals&gt;&gt;&gt;,
     pub gdExtensionGDNodes: Option&lt;Rc&lt;RefCell&lt;GDExtensionGDNodes&gt;&gt;&gt;,
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
-    pub Invader1GDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub Invader2GDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub Invader3GDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub ShipGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub BackgroundGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub BulletGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub LeftGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub RightGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub FireGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub ScoreTEXTGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub ScoreNUMGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub UFOGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub BombGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub CountGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub BombTextNUMGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub BaseGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub EnemyGDObjectFactoryList: Option&lt;Rc&lt;RefCell&lt;BasicArrayList&gt;&gt;&gt;,
+    pub Invader1GDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub Invader2GDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub Invader3GDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub ShipGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub BackgroundGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub BulletGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub LeftGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub RightGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub FireGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub ScoreTEXTGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub ScoreNUMGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub UFOGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub BombGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub CountGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub BombTextNUMGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub BaseGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub EnemyGDObjectFactoryList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt;,
 }
 
-pub static mut GD0GDObjectsFactory_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()));
+pub static mut GD0GDObjectsFactory_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl GD0GDObjectsFactory {
 
@@ -104,7 +104,7 @@ impl GD0GDObjectsFactory {
 
     pub fn getInstanceOrCreate() -&gt; Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt; {
         if match (&amp;unsafe { GD0GDObjectsFactory_instance.clone() }, &amp;({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
-            unsafe { *GD0GDObjectsFactory_instance = crate::java_into_object(GD0GDObjectsFactory::new()) };
+            unsafe { *GD0GDObjectsFactory_instance = crate::java::lang::JavaSelf::java_box_reference(GD0GDObjectsFactory::new()) };
         }
         return { let java_object = (unsafe { GD0GDObjectsFactory_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
     }
@@ -116,35 +116,14 @@ impl GD0GDObjectsFactory {
     
 
     pub fn new_struct() -&gt; Self {
-        let mut this = Self {
-            logUtil: None,
-            commonStrings: None,
-            stringUtil: None,
-            pointFactory: None,
-            basicColorUtil: None,
-            gdBehaviorUtil: None,
-            gdUtil: None,
-            gameGlobals: None,
-            gdExtensionGDNodes: None,
-            globals: None,
-            Invader1GDObjectFactory: None,
-            Invader2GDObjectFactory: None,
-            Invader3GDObjectFactory: None,
-            ShipGDObjectFactory: None,
-            BackgroundGDObjectFactory: None,
-            BulletGDObjectFactory: None,
-            LeftGDObjectFactory: None,
-            RightGDObjectFactory: None,
-            FireGDObjectFactory: None,
-            ScoreTEXTGDObjectFactory: None,
-            ScoreNUMGDObjectFactory: None,
-            UFOGDObjectFactory: None,
-            BombGDObjectFactory: None,
-            CountGDObjectFactory: None,
-            BombTextNUMGDObjectFactory: None,
-            BaseGDObjectFactory: None,
-            EnemyGDObjectFactoryList: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct();
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&amp;mut self) {
+        let this: &amp;mut Self = self;
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.stringUtil = StringUtil::getInstance();
@@ -155,37 +134,37 @@ impl GD0GDObjectsFactory {
         this.gameGlobals = GDGameGlobals::getInstance();
         this.gdExtensionGDNodes = GDExtensionGDNodes::getInstance();
         this.globals = GD0SpecialAnimationGlobals::getInstance();
-        this.EnemyGDObjectFactoryList = BasicArrayListD::new();
-        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
-        jcall!(this.EnemyGDObjectFactoryList).add(this.Invader1GDObjectFactory.clone());
-        jcall!(this.EnemyGDObjectFactoryList).add(this.Invader2GDObjectFactory.clone());
-        jcall!(this.EnemyGDObjectFactoryList).add(this.Invader3GDObjectFactory.clone());
-        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).END.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
-        this
-    }
-
-    pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct())));
-        jcall!(this).Invader1GDObjectFactory = Invader1GDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).Invader2GDObjectFactory = Invader2GDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).Invader3GDObjectFactory = Invader3GDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).ShipGDObjectFactory = ShipGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).BackgroundGDObjectFactory = BackgroundGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).BulletGDObjectFactory = BulletGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).LeftGDObjectFactory = LeftGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).RightGDObjectFactory = RightGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        this.Invader1GDObjectFactory = Invader1GDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.Invader2GDObjectFactory = Invader2GDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.Invader3GDObjectFactory = Invader3GDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.ShipGDObjectFactory = ShipGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.BackgroundGDObjectFactory = BackgroundGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.BulletGDObjectFactory = BulletGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment1">
-<xsl:text>        jcall!(this).FireGDObjectFactory = FireGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).ScoreTEXTGDObjectFactory = ScoreTEXTGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).ScoreNUMGDObjectFactory = ScoreNUMGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).UFOGDObjectFactory = UFOGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).BombGDObjectFactory = BombGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).CountGDObjectFactory = CountGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).BombTextNUMGDObjectFactory = BombTextNUMGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).BaseGDObjectFactory = BaseGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+<xsl:text>        this.LeftGDObjectFactory = LeftGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.RightGDObjectFactory = RightGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.FireGDObjectFactory = FireGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.ScoreTEXTGDObjectFactory = ScoreTEXTGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.ScoreNUMGDObjectFactory = ScoreNUMGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.UFOGDObjectFactory = UFOGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.BombGDObjectFactory = BombGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.CountGDObjectFactory = CountGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.BombTextNUMGDObjectFactory = BombTextNUMGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.BaseGDObjectFactory = BaseGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::GD0GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.EnemyGDObjectFactoryList = BasicArrayListD::new().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;);
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
+        { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(this.Invader1GDObjectFactory.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(this.EnemyGDObjectFactoryList), java_arguments.0) };
+        { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(this.Invader2GDObjectFactory.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(this.EnemyGDObjectFactoryList), java_arguments.0) };
+        { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(this.Invader3GDObjectFactory.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(this.EnemyGDObjectFactoryList), java_arguments.0) };
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).END.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
+    }
+
+    pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
     }
     
@@ -218,6 +197,53 @@ impl GD0GDObjectsFactory {
         }
         panic!("{:?}", format!("{}: {:?}", "RuntimeException", (format!("{}{}", String::from("Missing Name: "), name))));
     }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0GDObjectsFactory ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            stringUtil: None,
+            pointFactory: None,
+            basicColorUtil: None,
+            gdBehaviorUtil: None,
+            gdUtil: None,
+            gameGlobals: None,
+            gdExtensionGDNodes: None,
+            globals: None,
+            Invader1GDObjectFactory: None,
+            Invader2GDObjectFactory: None,
+            Invader3GDObjectFactory: None,
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>            ShipGDObjectFactory: None,
+            BackgroundGDObjectFactory: None,
+            BulletGDObjectFactory: None,
+            LeftGDObjectFactory: None,
+            RightGDObjectFactory: None,
+            FireGDObjectFactory: None,
+            ScoreTEXTGDObjectFactory: None,
+            ScoreNUMGDObjectFactory: None,
+            UFOGDObjectFactory: None,
+            BombGDObjectFactory: None,
+            CountGDObjectFactory: None,
+            BombTextNUMGDObjectFactory: None,
+            BaseGDObjectFactory: None,
+            EnemyGDObjectFactoryList: None,
+        }
+    }
 }
 
 //ObjectsGroups - GDObject
@@ -234,27 +260,58 @@ impl Enemy {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String, mut r#type: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), r#type.clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            stringUtil: None,
-            tsUtil: None,
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name, r#type);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String, mut r#type: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), r#type.clone());
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String, mut r#type: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name, r#type))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name, r#type);
+            this
         }
         
 
         pub fn reset(&amp;mut self) {
             jcall!(self.initialVariables).reset();
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Enemy GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Enemy GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            stringUtil: None,
+            tsUtil: None,
+        }
+    }
 }
 impl std::ops::Deref for Enemy {
     type Target = GDObject;
@@ -264,6 +321,20 @@ impl std::ops::DerefMut for Enemy {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+pub trait EnemyDyn: crate::org::allbinary::game::layout::GDObject::GDObjectDyn {
+    fn as_Enemy(&amp;self) -&gt; &amp;Enemy;
+    fn as_Enemy_mut(&amp;mut self) -&gt; &amp;mut Enemy;
+}
+impl EnemyDyn for Enemy {
+    fn as_Enemy(&amp;self) -&gt; &amp;Enemy { self }
+    fn as_Enemy_mut(&amp;mut self) -&gt; &amp;mut Enemy { self }
+}
+
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Enemy {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 //Generic GDObject
@@ -282,25 +353,29 @@ impl Invader1 {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: Enemy::new_struct(jouter, jouter_rc.clone(), width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            ANIMATION_NAMES: Vec::new(),
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base = Enemy::new_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
         this.ANIMATION_NAMES = vec![({ let java_field = jcall!(this.globals).INVADER.clone(); java_field }).clone()];
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
         
 
@@ -341,6 +416,40 @@ impl Invader1 {
             }
             return false;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Invader1 Enemy GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;&gt;));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Invader1 Enemy GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " Invader1 Enemy GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: Enemy::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+            ANIMATION_NAMES: Vec::new(),
+        }
+    }
 }
 impl std::ops::Deref for Invader1 {
     type Target = Enemy;
@@ -350,6 +459,18 @@ impl std::ops::DerefMut for Invader1 {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn for Invader1 {
+    fn as_Enemy(&amp;self) -&gt; &amp;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::Enemy { &amp;self.base }
+    fn as_Enemy_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::canvas::GD0GDObjectsFactory::Enemy { &amp;mut self.base }
+}
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Invader1 {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base.base }
+    fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String { Self::getAnimationFromIndex(self, index) }
+    fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String { Self::getAnimation(self, animationName) }
+    fn setAnimation(&amp;mut self, mut animationName: String) -&gt; bool { Self::setAnimation(self, animationName) }
+    fn reset(&amp;mut self) { crate::org::allbinary::game::canvas::GD0GDObjectsFactory::Enemy::reset(crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn::as_Enemy_mut(self)) }
+}
 
 
 pub struct Invader1GDObjectClassGDObjectFactory {
@@ -371,17 +492,26 @@ impl Invader1GDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Invader1::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base.base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Invader1::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Invader1GDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Invader1GDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for Invader1GDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -391,6 +521,11 @@ impl std::ops::DerefMut for Invader1GDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for Invader1GDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -409,25 +544,29 @@ impl Invader2 {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: Enemy::new_struct(jouter, jouter_rc.clone(), width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            ANIMATION_NAMES: Vec::new(),
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base = Enemy::new_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
         this.ANIMATION_NAMES = vec![];
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
         
 
@@ -445,7 +584,11 @@ impl Invader2 {
             }
             for index in (0..size) {
                 if { let left = (self.ANIMATION_NAMES[(index) as usize]).clone(); let right = (animationName).clone(); let mut left_units = left.encode_utf16(); let mut right_units = right.encode_utf16(); loop { match (left_units.next(), right_units.next()) { (Some(a), Some(b)) if a != b =&gt; break a as i32 - b as i32, (Some(_), Some(_)) =&gt; {}, (None, None) =&gt; break 0, _ =&gt; break left.encode_utf16().count() as i32 - right.encode_utf16().count() as i32 } } } == 0 {
-                    return self.ANIMATION_NAMES[(index) as usize].clone();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>                    return self.ANIMATION_NAMES[(index) as usize].clone();
                 }
             }
             panic!("{:?}", format!("{}: {:?}", "RuntimeException", (animationName.clone())));
@@ -468,6 +611,36 @@ impl Invader2 {
             }
             return false;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Invader2 Enemy GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Invader2 Enemy GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " Invader2 Enemy GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: Enemy::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+            ANIMATION_NAMES: Vec::new(),
+        }
+    }
 }
 impl std::ops::Deref for Invader2 {
     type Target = Enemy;
@@ -477,6 +650,18 @@ impl std::ops::DerefMut for Invader2 {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn for Invader2 {
+    fn as_Enemy(&amp;self) -&gt; &amp;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::Enemy { &amp;self.base }
+    fn as_Enemy_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::canvas::GD0GDObjectsFactory::Enemy { &amp;mut self.base }
+}
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Invader2 {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base.base }
+    fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String { Self::getAnimationFromIndex(self, index) }
+    fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String { Self::getAnimation(self, animationName) }
+    fn setAnimation(&amp;mut self, mut animationName: String) -&gt; bool { Self::setAnimation(self, animationName) }
+    fn reset(&amp;mut self) { crate::org::allbinary::game::canvas::GD0GDObjectsFactory::Enemy::reset(crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn::as_Enemy_mut(self)) }
+}
 
 
 pub struct Invader2GDObjectClassGDObjectFactory {
@@ -498,13 +683,26 @@ impl Invader2GDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Invader2::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base.base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Invader2::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Invader2GDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Invader2GDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for Invader2GDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -514,6 +712,11 @@ impl std::ops::DerefMut for Invader2GDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for Invader2GDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -532,25 +735,33 @@ impl Invader3 {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: Enemy::new_struct(jouter, jouter_rc.clone(), width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            ANIMATION_NAMES: Vec::new(),
-            };
-        this.globals = GD0SpecialAnimationGlobals::getInstance();
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base = Enemy::new_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone(); java_argument });
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>        this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
         this.ANIMATION_NAMES = vec![];
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
         
 
@@ -591,6 +802,36 @@ impl Invader3 {
             }
             return false;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Invader3 Enemy GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Invader3 Enemy GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " Invader3 Enemy GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: Enemy::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+            ANIMATION_NAMES: Vec::new(),
+        }
+    }
 }
 impl std::ops::Deref for Invader3 {
     type Target = Enemy;
@@ -600,6 +841,18 @@ impl std::ops::DerefMut for Invader3 {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn for Invader3 {
+    fn as_Enemy(&amp;self) -&gt; &amp;crate::org::allbinary::game::canvas::GD0GDObjectsFactory::Enemy { &amp;self.base }
+    fn as_Enemy_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::canvas::GD0GDObjectsFactory::Enemy { &amp;mut self.base }
+}
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Invader3 {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base.base }
+    fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String { Self::getAnimationFromIndex(self, index) }
+    fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String { Self::getAnimation(self, animationName) }
+    fn setAnimation(&amp;mut self, mut animationName: String) -&gt; bool { Self::setAnimation(self, animationName) }
+    fn reset(&amp;mut self) { crate::org::allbinary::game::canvas::GD0GDObjectsFactory::Enemy::reset(crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn::as_Enemy_mut(self)) }
+}
 
 
 pub struct Invader3GDObjectClassGDObjectFactory {
@@ -616,22 +869,31 @@ impl Invader3GDObjectClassGDObjectFactory {
             base: GDObjectFactory::new_struct(),
             jouter: jouter,
             jouter_rc: jouter_rc.clone(),
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>        };
+        };
         this
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Invader3::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base.base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Invader3::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Invader3GDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Invader3GDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for Invader3GDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -641,6 +903,15 @@ impl std::ops::DerefMut for Invader3GDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for Invader3GDObjectClassGDObjectFactory {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -664,25 +935,29 @@ impl Ship {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            ANIMATION_NAMES: Vec::new(),
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
         this.ANIMATION_NAMES = vec![({ let java_field = jcall!(this.globals).SHIP.clone(); java_field }).clone()];
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
         
 
@@ -723,6 +998,32 @@ impl Ship {
             }
             return false;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Ship GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Ship GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+            ANIMATION_NAMES: Vec::new(),
+        }
+    }
 }
 impl std::ops::Deref for Ship {
     type Target = GDObject;
@@ -732,6 +1033,14 @@ impl std::ops::DerefMut for Ship {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Ship {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String { Self::getAnimationFromIndex(self, index) }
+    fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String { Self::getAnimation(self, animationName) }
+    fn setAnimation(&amp;mut self, mut animationName: String) -&gt; bool { Self::setAnimation(self, animationName) }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct ShipGDObjectClassGDObjectFactory {
@@ -753,22 +1062,44 @@ impl ShipGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Ship::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Ship::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ShipGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " ShipGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for ShipGDObjectClassGDObjectFactory {
-    type Target = GDObjectFactory;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>    type Target = GDObjectFactory;
     fn deref(&amp;self) -&gt; &amp;Self::Target { &amp;self.base }
 }
 impl std::ops::DerefMut for ShipGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for ShipGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -792,25 +1123,29 @@ impl Background {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            ANIMATION_NAMES: Vec::new(),
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
         this.ANIMATION_NAMES = vec![];
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
         
 
@@ -851,6 +1186,32 @@ impl Background {
             }
             return false;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Background GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Background GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+            ANIMATION_NAMES: Vec::new(),
+        }
+    }
 }
 impl std::ops::Deref for Background {
     type Target = GDObject;
@@ -860,17 +1221,21 @@ impl std::ops::DerefMut for Background {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Background {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String { Self::getAnimationFromIndex(self, index) }
+    fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String { Self::getAnimation(self, animationName) }
+    fn setAnimation(&amp;mut self, mut animationName: String) -&gt; bool { Self::setAnimation(self, animationName) }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct BackgroundGDObjectClassGDObjectFactory {
     pub base: GDObjectFactory,
     pub jouter: *mut GD0GDObjectsFactory,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;,
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>}
+}
 
 
 impl BackgroundGDObjectClassGDObjectFactory {
@@ -885,13 +1250,30 @@ impl BackgroundGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Background::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Background::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BackgroundGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " BackgroundGDObjectClassGDObjectFactory GDObjectFactory ");
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for BackgroundGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -901,6 +1283,11 @@ impl std::ops::DerefMut for BackgroundGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for BackgroundGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -924,25 +1311,29 @@ impl Bullet {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            ANIMATION_NAMES: Vec::new(),
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
         this.ANIMATION_NAMES = vec![];
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
         
 
@@ -983,6 +1374,32 @@ impl Bullet {
             }
             return false;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Bullet GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Bullet GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+            ANIMATION_NAMES: Vec::new(),
+        }
+    }
 }
 impl std::ops::Deref for Bullet {
     type Target = GDObject;
@@ -992,6 +1409,14 @@ impl std::ops::DerefMut for Bullet {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Bullet {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String { Self::getAnimationFromIndex(self, index) }
+    fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String { Self::getAnimation(self, animationName) }
+    fn setAnimation(&amp;mut self, mut animationName: String) -&gt; bool { Self::setAnimation(self, animationName) }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct BulletGDObjectClassGDObjectFactory {
@@ -1013,13 +1438,30 @@ impl BulletGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Bullet::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Bullet::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BulletGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " BulletGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for BulletGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -1029,6 +1471,11 @@ impl std::ops::DerefMut for BulletGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for BulletGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -1052,25 +1499,29 @@ impl Left {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            ANIMATION_NAMES: Vec::new(),
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
         this.ANIMATION_NAMES = vec![];
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
         
 
@@ -1111,19 +1562,49 @@ impl Left {
             }
             return false;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Left GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Left GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+            ANIMATION_NAMES: Vec::new(),
+        }
+    }
 }
 impl std::ops::Deref for Left {
     type Target = GDObject;
     fn deref(&amp;self) -&gt; &amp;Self::Target { &amp;self.base }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>}
+}
 impl std::ops::DerefMut for Left {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Left {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String { Self::getAnimationFromIndex(self, index) }
+    fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String { Self::getAnimation(self, animationName) }
+    fn setAnimation(&amp;mut self, mut animationName: String) -&gt; bool { Self::setAnimation(self, animationName) }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct LeftGDObjectClassGDObjectFactory {
@@ -1145,13 +1626,30 @@ impl LeftGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Left::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Left::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " LeftGDObjectClassGDObjectFactory GDObjectFactory ");
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " LeftGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for LeftGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -1161,6 +1659,11 @@ impl std::ops::DerefMut for LeftGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for LeftGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -1184,25 +1687,29 @@ impl Right {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            ANIMATION_NAMES: Vec::new(),
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
         this.ANIMATION_NAMES = vec![];
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
         
 
@@ -1243,6 +1750,32 @@ impl Right {
             }
             return false;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Right GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Right GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+            ANIMATION_NAMES: Vec::new(),
+        }
+    }
 }
 impl std::ops::Deref for Right {
     type Target = GDObject;
@@ -1252,6 +1785,14 @@ impl std::ops::DerefMut for Right {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Right {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String { Self::getAnimationFromIndex(self, index) }
+    fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String { Self::getAnimation(self, animationName) }
+    fn setAnimation(&amp;mut self, mut animationName: String) -&gt; bool { Self::setAnimation(self, animationName) }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct RightGDObjectClassGDObjectFactory {
@@ -1273,13 +1814,30 @@ impl RightGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Right::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Right::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " RightGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " RightGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for RightGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -1289,6 +1847,11 @@ impl std::ops::DerefMut for RightGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for RightGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -1312,25 +1875,29 @@ impl Fire {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            ANIMATION_NAMES: Vec::new(),
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
         this.ANIMATION_NAMES = vec![];
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
         
 
@@ -1364,17 +1931,39 @@ impl Fire {
                         return true;
                     } else if (self.ANIMATION_NAMES.len() as i32) == 1 {
                         return true;
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>                    } else {
+                    } else {
                         return false;
                     }
                 }
             }
             return false;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Fire GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Fire GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+            ANIMATION_NAMES: Vec::new(),
+        }
+    }
 }
 impl std::ops::Deref for Fire {
     type Target = GDObject;
@@ -1384,6 +1973,14 @@ impl std::ops::DerefMut for Fire {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Fire {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String { Self::getAnimationFromIndex(self, index) }
+    fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String { Self::getAnimation(self, animationName) }
+    fn setAnimation(&amp;mut self, mut animationName: String) -&gt; bool { Self::setAnimation(self, animationName) }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct FireGDObjectClassGDObjectFactory {
@@ -1405,13 +2002,30 @@ impl FireGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Fire::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Fire::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>        }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " FireGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " FireGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
         }
+        this
+    }
 }
 impl std::ops::Deref for FireGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -1421,6 +2035,11 @@ impl std::ops::DerefMut for FireGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for FireGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -1443,24 +2062,54 @@ impl ScoreTEXT {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ScoreTEXT GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " ScoreTEXT GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+        }
+    }
 }
 impl std::ops::Deref for ScoreTEXT {
     type Target = GDObject;
@@ -1470,6 +2119,11 @@ impl std::ops::DerefMut for ScoreTEXT {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for ScoreTEXT {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct ScoreTEXTGDObjectClassGDObjectFactory {
@@ -1491,13 +2145,26 @@ impl ScoreTEXTGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return ScoreTEXT::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return ScoreTEXT::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ScoreTEXTGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " ScoreTEXTGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for ScoreTEXTGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -1507,6 +2174,15 @@ impl std::ops::DerefMut for ScoreTEXTGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for ScoreTEXTGDObjectClassGDObjectFactory {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -1529,24 +2205,54 @@ impl ScoreNUM {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ScoreNUM GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " ScoreNUM GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+        }
+    }
 }
 impl std::ops::Deref for ScoreNUM {
     type Target = GDObject;
@@ -1556,6 +2262,11 @@ impl std::ops::DerefMut for ScoreNUM {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for ScoreNUM {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct ScoreNUMGDObjectClassGDObjectFactory {
@@ -1577,13 +2288,26 @@ impl ScoreNUMGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return ScoreNUM::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return ScoreNUM::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ScoreNUMGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " ScoreNUMGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for ScoreNUMGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -1593,6 +2317,11 @@ impl std::ops::DerefMut for ScoreNUMGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for ScoreNUMGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -1616,35 +2345,39 @@ impl UFO {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            ANIMATION_NAMES: Vec::new(),
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
-        this.stringUtil = StringUtil::getInstance();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>        this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
         this.ANIMATION_NAMES = vec![];
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
         
 
         pub fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String {
             return ({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>        }
+        }
         
 
         pub fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String {
@@ -1679,6 +2412,32 @@ impl UFO {
             }
             return false;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " UFO GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " UFO GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+            ANIMATION_NAMES: Vec::new(),
+        }
+    }
 }
 impl std::ops::Deref for UFO {
     type Target = GDObject;
@@ -1688,6 +2447,14 @@ impl std::ops::DerefMut for UFO {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for UFO {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String { Self::getAnimationFromIndex(self, index) }
+    fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String { Self::getAnimation(self, animationName) }
+    fn setAnimation(&amp;mut self, mut animationName: String) -&gt; bool { Self::setAnimation(self, animationName) }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct UFOGDObjectClassGDObjectFactory {
@@ -1709,13 +2476,26 @@ impl UFOGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return UFO::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return UFO::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " UFOGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " UFOGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for UFOGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -1725,6 +2505,11 @@ impl std::ops::DerefMut for UFOGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for UFOGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -1748,25 +2533,33 @@ impl Bomb {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            ANIMATION_NAMES: Vec::new(),
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
         this.ANIMATION_NAMES = vec![];
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
         
 
@@ -1807,6 +2600,32 @@ impl Bomb {
             }
             return false;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Bomb GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Bomb GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+            ANIMATION_NAMES: Vec::new(),
+        }
+    }
 }
 impl std::ops::Deref for Bomb {
     type Target = GDObject;
@@ -1816,6 +2635,14 @@ impl std::ops::DerefMut for Bomb {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Bomb {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String { Self::getAnimationFromIndex(self, index) }
+    fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String { Self::getAnimation(self, animationName) }
+    fn setAnimation(&amp;mut self, mut animationName: String) -&gt; bool { Self::setAnimation(self, animationName) }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct BombGDObjectClassGDObjectFactory {
@@ -1837,13 +2664,26 @@ impl BombGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Bomb::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Bomb::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BombGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " BombGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for BombGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -1853,6 +2693,11 @@ impl std::ops::DerefMut for BombGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for BombGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -1875,37 +2720,72 @@ impl Count {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Count GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Count GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+        }
+    }
 }
 impl std::ops::Deref for Count {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>    type Target = GDObject;
+    type Target = GDObject;
     fn deref(&amp;self) -&gt; &amp;Self::Target { &amp;self.base }
 }
 impl std::ops::DerefMut for Count {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Count {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct CountGDObjectClassGDObjectFactory {
@@ -1927,13 +2807,26 @@ impl CountGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Count::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Count::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " CountGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " CountGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for CountGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -1943,6 +2836,11 @@ impl std::ops::DerefMut for CountGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for CountGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -1965,24 +2863,58 @@ impl BombTextNUM {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BombTextNUM GDObject ");
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " BombTextNUM GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+        }
+    }
 }
 impl std::ops::Deref for BombTextNUM {
     type Target = GDObject;
@@ -1992,6 +2924,11 @@ impl std::ops::DerefMut for BombTextNUM {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for BombTextNUM {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct BombTextNUMGDObjectClassGDObjectFactory {
@@ -2013,13 +2950,26 @@ impl BombTextNUMGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return BombTextNUM::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return BombTextNUM::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BombTextNUMGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " BombTextNUMGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for BombTextNUMGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -2029,6 +2979,11 @@ impl std::ops::DerefMut for BombTextNUMGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for BombTextNUMGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -2052,25 +3007,29 @@ impl Base {
         
 
         pub fn new_struct(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            ANIMATION_NAMES: Vec::new(),
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(GD0SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone(); java_argument });
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
         this.ANIMATION_NAMES = vec![];
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
         
 
@@ -2111,6 +3070,36 @@ impl Base {
             }
             return false;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Base GDObject ");
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Base GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+            ANIMATION_NAMES: Vec::new(),
+        }
+    }
 }
 impl std::ops::Deref for Base {
     type Target = GDObject;
@@ -2120,6 +3109,14 @@ impl std::ops::DerefMut for Base {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Base {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String { Self::getAnimationFromIndex(self, index) }
+    fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String { Self::getAnimation(self, animationName) }
+    fn setAnimation(&amp;mut self, mut animationName: String) -&gt; bool { Self::setAnimation(self, animationName) }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct BaseGDObjectClassGDObjectFactory {
@@ -2141,13 +3138,26 @@ impl BaseGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD0GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Base::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Base::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BaseGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " BaseGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for BaseGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -2157,12 +3167,17 @@ impl std::ops::DerefMut for BaseGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for BaseGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment9">
+<xsl:template name="fragment19">
 <xsl:text>//objectsGroupsAsString=,
 // Generated Code Do Not Modify
 // package org.allbinary.game.canvas
@@ -2171,7 +3186,7 @@ impl std::ops::DerefMut for BaseGDObjectClassGDObjectFactory {
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::javax::microedition::lcdui::Graphics::Graphics;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
 use crate::org::allbinary::AndroidUtil::AndroidUtil;
 use crate::org::allbinary::game::layout::GDConfig::GDConfig;
 use crate::org::allbinary::game::layout::GDUtil::GDUtil;
@@ -2216,14 +3231,14 @@ pub struct GD1GDObjectsFactory {
     pub gameGlobals: Option&lt;Rc&lt;RefCell&lt;GDGameGlobals&gt;&gt;&gt;,
     pub gdExtensionGDNodes: Option&lt;Rc&lt;RefCell&lt;GDExtensionGDNodes&gt;&gt;&gt;,
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationGlobals&gt;&gt;&gt;,
-    pub BackgroundGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub TitleGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub Instruction1GDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub Instruction2GDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
-    pub Instruction1bGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;GDObjectFactory&gt;&gt;&gt;,
+    pub BackgroundGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub TitleGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub Instruction1GDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub Instruction2GDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
+    pub Instruction1bGDObjectFactory: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;&gt;,
 }
 
-pub static mut GD1GDObjectsFactory_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()));
+pub static mut GD1GDObjectsFactory_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl GD1GDObjectsFactory {
 
@@ -2234,7 +3249,7 @@ impl GD1GDObjectsFactory {
 
     pub fn getInstanceOrCreate() -&gt; Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt; {
         if match (&amp;unsafe { GD1GDObjectsFactory_instance.clone() }, &amp;({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
-            unsafe { *GD1GDObjectsFactory_instance = crate::java_into_object(GD1GDObjectsFactory::new()) };
+            unsafe { *GD1GDObjectsFactory_instance = crate::java::lang::JavaSelf::java_box_reference(GD1GDObjectsFactory::new()) };
         }
         return { let java_object = (unsafe { GD1GDObjectsFactory_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
     }
@@ -2246,23 +3261,14 @@ impl GD1GDObjectsFactory {
     
 
     pub fn new_struct() -&gt; Self {
-        let mut this = Self {
-            logUtil: None,
-            commonStrings: None,
-            stringUtil: None,
-            pointFactory: None,
-            basicColorUtil: None,
-            gdBehaviorUtil: None,
-            gdUtil: None,
-            gameGlobals: None,
-            gdExtensionGDNodes: None,
-            globals: None,
-            BackgroundGDObjectFactory: None,
-            TitleGDObjectFactory: None,
-            Instruction1GDObjectFactory: None,
-            Instruction2GDObjectFactory: None,
-            Instruction1bGDObjectFactory: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct();
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&amp;mut self) {
+        let this: &amp;mut Self = self;
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.stringUtil = StringUtil::getInstance();
@@ -2273,19 +3279,54 @@ impl GD1GDObjectsFactory {
         this.gameGlobals = GDGameGlobals::getInstance();
         this.gdExtensionGDNodes = GDExtensionGDNodes::getInstance();
         this.globals = GD1SpecialAnimationGlobals::getInstance();
+        this.BackgroundGDObjectFactory = BackgroundGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD1GDObjectsFactory::GD1GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.TitleGDObjectFactory = TitleGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD1GDObjectsFactory::GD1GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.Instruction1GDObjectFactory = Instruction1GDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD1GDObjectsFactory::GD1GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.Instruction2GDObjectFactory = Instruction2GDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD1GDObjectsFactory::GD1GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
+        this.Instruction1bGDObjectFactory = Instruction1bGDObjectClassGDObjectFactory::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD1GDObjectsFactory::GD1GDObjectsFactory&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;);
         jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).END.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
-        this
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct())));
-        jcall!(this).BackgroundGDObjectFactory = BackgroundGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).TitleGDObjectFactory = TitleGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).Instruction1GDObjectFactory = Instruction1GDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).Instruction2GDObjectFactory = Instruction2GDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        jcall!(this).Instruction1bGDObjectFactory = Instruction1bGDObjectClassGDObjectFactory::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD1GDObjectsFactory ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            stringUtil: None,
+            pointFactory: None,
+            basicColorUtil: None,
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>            gdBehaviorUtil: None,
+            gdUtil: None,
+            gameGlobals: None,
+            gdExtensionGDNodes: None,
+            globals: None,
+            BackgroundGDObjectFactory: None,
+            TitleGDObjectFactory: None,
+            Instruction1GDObjectFactory: None,
+            Instruction2GDObjectFactory: None,
+            Instruction1bGDObjectFactory: None,
+        }
     }
 }
 
@@ -2303,27 +3344,58 @@ impl Enemy {
         
 
         pub fn new_struct(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String, mut r#type: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), r#type.clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            stringUtil: None,
-            tsUtil: None,
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name, r#type);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String, mut r#type: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), r#type.clone());
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String, mut r#type: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name, r#type))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name, r#type);
+            this
         }
         
 
         pub fn reset(&amp;mut self) {
             jcall!(self.initialVariables).reset();
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Enemy GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::canvas::GD0GDObjectsFactory::EnemyDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Enemy GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            stringUtil: None,
+            tsUtil: None,
+        }
+    }
 }
 impl std::ops::Deref for Enemy {
     type Target = GDObject;
@@ -2333,6 +3405,20 @@ impl std::ops::DerefMut for Enemy {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+pub trait EnemyDyn: crate::org::allbinary::game::layout::GDObject::GDObjectDyn {
+    fn as_Enemy(&amp;self) -&gt; &amp;Enemy;
+    fn as_Enemy_mut(&amp;mut self) -&gt; &amp;mut Enemy;
+}
+impl EnemyDyn for Enemy {
+    fn as_Enemy(&amp;self) -&gt; &amp;Enemy { self }
+    fn as_Enemy_mut(&amp;mut self) -&gt; &amp;mut Enemy { self }
+}
+
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Enemy {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 //Generic GDObject
@@ -2356,29 +3442,29 @@ impl Background {
         
 
         pub fn new_struct(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(GD1SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone()),
-</xsl:text>
-</xsl:template>
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
 
-<xsl:template name="fragment10">
-<xsl:text>            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            ANIMATION_NAMES: Vec::new(),
-            };
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(GD1SpecialAnimationGlobals::getInstance()).SPRITE.clone(); java_field }).clone(); java_argument });
         this.globals = GD1SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
         this.ANIMATION_NAMES = vec![];
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
         
 
@@ -2419,6 +3505,36 @@ impl Background {
             }
             return false;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Background GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Background GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+            ANIMATION_NAMES: Vec::new(),
+        }
+    }
 }
 impl std::ops::Deref for Background {
     type Target = GDObject;
@@ -2428,6 +3544,14 @@ impl std::ops::DerefMut for Background {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Background {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn getAnimationFromIndex(&amp;mut self, mut index: i32) -&gt; String { Self::getAnimationFromIndex(self, index) }
+    fn getAnimation(&amp;mut self, mut animationName: String) -&gt; String { Self::getAnimation(self, animationName) }
+    fn setAnimation(&amp;mut self, mut animationName: String) -&gt; bool { Self::setAnimation(self, animationName) }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct BackgroundGDObjectClassGDObjectFactory {
@@ -2449,13 +3573,26 @@ impl BackgroundGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Background::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Background::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BackgroundGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " BackgroundGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for BackgroundGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -2465,6 +3602,11 @@ impl std::ops::DerefMut for BackgroundGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for BackgroundGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -2487,24 +3629,54 @@ impl Title {
         
 
         pub fn new_struct(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument });
         this.globals = GD1SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Title GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Title GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+        }
+    }
 }
 impl std::ops::Deref for Title {
     type Target = GDObject;
@@ -2514,12 +3686,21 @@ impl std::ops::DerefMut for Title {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Title {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct TitleGDObjectClassGDObjectFactory {
     pub base: GDObjectFactory,
     pub jouter: *mut GD1GDObjectsFactory,
-    pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;,
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>    pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;,
 }
 
 
@@ -2535,13 +3716,26 @@ impl TitleGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Title::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Title::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " TitleGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " TitleGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for TitleGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -2551,6 +3745,11 @@ impl std::ops::DerefMut for TitleGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for TitleGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -2573,24 +3772,54 @@ impl Instruction1 {
         
 
         pub fn new_struct(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument });
         this.globals = GD1SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Instruction1 GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Instruction1 GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+        }
+    }
 }
 impl std::ops::Deref for Instruction1 {
     type Target = GDObject;
@@ -2600,6 +3829,11 @@ impl std::ops::DerefMut for Instruction1 {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Instruction1 {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct Instruction1GDObjectClassGDObjectFactory {
@@ -2621,17 +3855,30 @@ impl Instruction1GDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
+    }
+        
+
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Instruction1::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
+        }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Instruction1GDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment11">
-<xsl:text>    }
-        
-
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Instruction1::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+<xsl:template name="fragment23">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Instruction1GDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
         }
+        this
+    }
 }
 impl std::ops::Deref for Instruction1GDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -2641,6 +3888,11 @@ impl std::ops::DerefMut for Instruction1GDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for Instruction1GDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -2663,24 +3915,54 @@ impl Instruction2 {
         
 
         pub fn new_struct(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument });
         this.globals = GD1SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Instruction2 GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Instruction2 GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+        }
+    }
 }
 impl std::ops::Deref for Instruction2 {
     type Target = GDObject;
@@ -2690,6 +3972,11 @@ impl std::ops::DerefMut for Instruction2 {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Instruction2 {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct Instruction2GDObjectClassGDObjectFactory {
@@ -2711,13 +3998,26 @@ impl Instruction2GDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Instruction2::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Instruction2::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Instruction2GDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Instruction2GDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for Instruction2GDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -2727,6 +4027,11 @@ impl std::ops::DerefMut for Instruction2GDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for Instruction2GDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 //Generic GDObject
@@ -2737,7 +4042,11 @@ pub struct Instruction1b {
     pub tsUtil: Option&lt;Rc&lt;RefCell&lt;TsUtil&gt;&gt;&gt;,
     pub jouter: *mut GD1GDObjectsFactory,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;,
-}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>}
 
 
 impl Instruction1b {
@@ -2749,24 +4058,54 @@ impl Instruction1b {
         
 
         pub fn new_struct(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Self {
-            let mut this = Self {
-            base: GDObject::new_struct4(width.clone(), height.clone(), name.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            globals: None,
-            stringUtil: None,
-            tsUtil: None,
-            };
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct(width, height, name);
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self, mut width: i32, mut height: i32, mut name: String) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(width.clone(), height.clone(), name.clone(), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument });
         this.globals = GD1SpecialAnimationGlobals::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.tsUtil = TsUtil::getInstance();
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), width, height, name))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name);
+            this
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Instruction1b GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Instruction1b GDObject ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDObject::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            globals: None,
+            stringUtil: None,
+            tsUtil: None,
+        }
+    }
 }
 impl std::ops::Deref for Instruction1b {
     type Target = GDObject;
@@ -2776,6 +4115,11 @@ impl std::ops::DerefMut for Instruction1b {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObject::GDObjectDyn for Instruction1b {
+    fn as_GDObject(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObject::GDObject { &amp;self.base }
+    fn as_GDObject_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObject::GDObject { &amp;mut self.base }
+    fn reset(&amp;mut self) { Self::reset(self) }
+}
 
 
 pub struct Instruction1bGDObjectClassGDObjectFactory {
@@ -2797,13 +4141,26 @@ impl Instruction1bGDObjectClassGDObjectFactory {
     }
 
     pub fn new(jouter: *mut GD1GDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
-        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;GDObject&gt;&gt;&gt; {
-            return Instruction1b::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        pub fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; {
+            return Instruction1b::new(self.jouter, self.jouter_rc.clone(), width.clone(), height.clone(), name.clone()).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;);
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Instruction1bGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " Instruction1bGDObjectClassGDObjectFactory GDObjectFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn&gt;&gt;));
+        }
+        this
+    }
 }
 impl std::ops::Deref for Instruction1bGDObjectClassGDObjectFactory {
     type Target = GDObjectFactory;
@@ -2813,6 +4170,11 @@ impl std::ops::DerefMut for Instruction1bGDObjectClassGDObjectFactory {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactoryDyn for Instruction1bGDObjectClassGDObjectFactory {
+    fn as_GDObjectFactory(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;self.base }
+    fn as_GDObjectFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDObjectFactory::GDObjectFactory { &amp;mut self.base }
+    fn get(&amp;mut self, mut width: i32, mut height: i32, mut name: String) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; { Self::get(self, width, height, name) }
+}
 
 
 </xsl:text>

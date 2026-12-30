@@ -7,6 +7,7 @@
 
 ; jclass GDCommentEvent extends GDEvent
 ; jfield GDCommentEvent r g b textR textG textB comment1 comment2
+; jreflect GDCommentEvent r:17:int g:17:int b:17:int textR:17:int textG:17:int textB:17:int comment1:17:String comment2:17:String
 ; jprim GDCommentEvent r g b textR textG textB
 ; jfref GDCommentEvent comment1:String comment2:String
 section .data

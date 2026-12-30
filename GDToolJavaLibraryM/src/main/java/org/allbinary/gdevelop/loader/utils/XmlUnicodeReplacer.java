@@ -2,6 +2,8 @@ package org.allbinary.gdevelop.loader.utils;
 
 import java.io.IOException;
 import java.nio.charset.Charset;
+import java.nio.ByteBuffer;
+import java.io.BufferedWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -71,10 +73,12 @@ public class XmlUnicodeReplacer {
             return;
         }
 
-        final String content = Files.readString(inputPath, charset);
+        final String content = charset.newDecoder().decode(ByteBuffer.wrap(Files.readAllBytes(inputPath))).toString();
         final String replaced = XmlUnicodeReplacer.sanitize(content);
         
-        Files.writeString(outputPath, replaced, charset);
+        try (final BufferedWriter writer = Files.newBufferedWriter(outputPath, charset)) {
+            writer.write(replaced);
+        }
 
         final StringBuilder messageBuilder = new StringBuilder();
         messageBuilder.append(XmlUnicodeReplacer.OUTPUT_WRITTEN_PREFIX);

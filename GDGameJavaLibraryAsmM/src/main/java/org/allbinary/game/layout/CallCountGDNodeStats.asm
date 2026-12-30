@@ -15,6 +15,7 @@
 
 ; jclass CallCountGDNodeStats extends Object
 ; jfield CallCountGDNodeStats logUtil TOTAL_CALLS SIZE totalCalls
+; jreflect CallCountGDNodeStats logUtil:20:LogUtil TOTAL_CALLS:18:String SIZE:18:int totalCalls:18:long[][]
 ; jprim CallCountGDNodeStats SIZE
 ; jfref CallCountGDNodeStats logUtil:LogUtil TOTAL_CALLS:String totalCalls:long[][]
 section .data

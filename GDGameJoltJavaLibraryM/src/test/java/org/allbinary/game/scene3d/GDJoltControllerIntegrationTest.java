@@ -217,7 +217,7 @@ public final class GDJoltControllerIntegrationTest {
                 }
             }
             if (shape.controllerQueries == 0) {
-                final GDJoltBodies.Terrain terrain = (GDJoltBodies.Terrain) scene.spheres.terrain;
+                final GDJoltBodiesTerrain terrain = (GDJoltBodiesTerrain) scene.spheres.terrain;
                 boolean grounded = false;
                 for (final GDSceneCharacter3D<Piece> controller : scene.controllers) {
                     if (controller.actor == actor) { grounded = controller.grounded(); }

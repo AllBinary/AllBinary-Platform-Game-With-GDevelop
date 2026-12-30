@@ -15,6 +15,7 @@
 
 ; jclass GDStructure extends Object
 ; jfield GDStructure Size
+; jreflect GDStructure Size:1:int
 ; jprim GDStructure Size
 section .data
 g_GDStructure__sinit: dq 0

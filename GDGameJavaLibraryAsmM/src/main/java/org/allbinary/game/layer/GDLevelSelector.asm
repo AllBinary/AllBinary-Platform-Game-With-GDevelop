@@ -3,6 +3,7 @@
 
 ; jclass GDLevelSelector extends Object
 ; jfield GDLevelSelector positions total slots atlas showStars stars unlocked chosen page
+; jreflect GDLevelSelector positions:18:int[] total:18:int slots:18:int atlas:18:Image[] showStars:18:boolean stars:2:Any[] unlocked:1:int chosen:1:int page:1:int
 ; jprim GDLevelSelector total slots showStars unlocked chosen page
 ; jfref GDLevelSelector positions:int[] atlas:Image[] stars:Any[]
 section .data

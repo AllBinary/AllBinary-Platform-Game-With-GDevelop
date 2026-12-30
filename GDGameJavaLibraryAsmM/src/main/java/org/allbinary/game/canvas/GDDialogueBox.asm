@@ -3,6 +3,7 @@
 
 ; jclass GDDialogueBox extends Object
 ; jfield GDDialogueBox lines ids labels starts ends initialSpeed openOnAdd anywhere initialPause escape initialPortrait closeAtEnd controls widthMode spacing style bounds current focused speed revealed priorScale open pause portrait pendingClose layoutDirty picked inputFrame openedFrame pickedFrame advancedFrame typedFrame finishedFrame
+; jreflect GDDialogueBox lines:18:ArrayList ids:18:ArrayList labels:18:ArrayList starts:18:ArrayList ends:18:ArrayList initialSpeed:18:double openOnAdd:18:boolean anywhere:18:boolean initialPause:18:boolean escape:18:boolean initialPortrait:18:boolean closeAtEnd:18:boolean controls:18:boolean widthMode:18:String spacing:18:int style:18:int[] bounds:2:int[] current:2:int focused:2:int speed:2:double revealed:2:double priorScale:2:double open:2:boolean pause:2:boolean portrait:2:boolean pendingClose:2:boolean layoutDirty:2:boolean picked:2:String inputFrame:2:long openedFrame:2:long pickedFrame:2:long advancedFrame:2:long typedFrame:2:long finishedFrame:2:long
 ; jprim GDDialogueBox initialSpeed openOnAdd anywhere initialPause escape initialPortrait closeAtEnd controls spacing current focused speed revealed priorScale open pause portrait pendingClose layoutDirty inputFrame openedFrame pickedFrame advancedFrame typedFrame finishedFrame
 ; jfref GDDialogueBox lines:ArrayList ids:ArrayList labels:ArrayList starts:ArrayList ends:ArrayList widthMode:String style:int[] bounds:int[] picked:String
 section .data
@@ -5918,6 +5919,7 @@ f_GDDialogueBox__m_paint_5__pOIIII__xGraphics_int_int_int_int: ; jsig IIIIII>I
 
 ; jclass GDDialogueBox_Line extends Object
 ; jfield GDDialogueBox_Line speaker body portrait
+; jreflect GDDialogueBox_Line speaker:18:String body:18:String portrait:18:String
 ; jfref GDDialogueBox_Line speaker:String body:String portrait:String
 ; jouter GDDialogueBox_Line GDDialogueBox
 section .data

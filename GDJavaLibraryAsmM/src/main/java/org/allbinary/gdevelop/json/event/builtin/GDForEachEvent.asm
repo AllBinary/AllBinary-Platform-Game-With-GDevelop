@@ -7,6 +7,7 @@
 
 ; jclass GDForEachEvent extends GDStandardEvent
 ; jfield GDForEachEvent objectsToPickExpression objectsToPickSelected
+; jreflect GDForEachEvent objectsToPickExpression:17:GDExpression objectsToPickSelected:17:boolean
 ; jprim GDForEachEvent objectsToPickSelected
 ; jfref GDForEachEvent objectsToPickExpression:GDExpression
 section .data

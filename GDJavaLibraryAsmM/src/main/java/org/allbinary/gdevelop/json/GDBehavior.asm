@@ -7,6 +7,7 @@
 
 ; jclass GDBehavior extends Object
 ; jfield GDBehavior name type jsonObject
+; jreflect GDBehavior name:17:String type:17:String jsonObject:17:JSONObject
 ; jfref GDBehavior name:String type:String jsonObject:JSONObject
 section .data
 g_GDBehavior__sinit: dq 0

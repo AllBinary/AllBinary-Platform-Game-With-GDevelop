@@ -4136,21 +4136,81 @@ def m_run_0 (this : JV) (jargs : Array JV) : JM JV := do
             let _ := (<- JR.call l_connection "setRequestProperty_2" #[(JV.str "Content-Type"), (<- JR.cond (<- JR.call (<- JR.getField this "jc_contentType") "isEmpty_0" #[]) (do pure (JV.str "application/x-www-form-urlencoded")) (do pure (<- JR.getField this "jc_contentType")))])
             if JR.truth (<- JR.cand (JR.not (<- JR.call (<- JR.getField this "jc_body") "isEmpty_0" #[])) (do pure (JR.not (<- JR.call (JV.str "GET") "equalsIgnoreCase_1" #[(<- JR.call l_connection "getRequestMethod_0" #[])])))) then
                 let _ := (<- JR.call l_connection "setDoOutput_1" #[(JV.bool true)])
-                try
-                    let _ := (<- JR.call l_output "write_1" #[(<- JR.call (<- JR.getField this "jc_body") "getBytes_1" #[(JV.str "UTF-8")])])
+                if true then
+                    let mut l_output : JV := (<- JR.call l_connection "getOutputStream_0" #[])
+                    let mut l_jtrP2 : JV := JV.null
+                    try
+                        let _ := (<- JR.call l_output "write_1" #[(<- JR.call (<- JR.getField this "jc_body") "getBytes_1" #[(JV.str "UTF-8")])])
+                        pure ()
+                    catch jex7 =>
+                        if (<- JR.isInstanceOfAny jex7 #["Throwable"]) then
+                            let mut l_jtrT2 : JV := jex7
+                            l_jtrP2 := l_jtrT2
+                            throw l_jtrT2
+                        else
+                            throw jex7
+                    finally
+                        if JR.truth (<- JR.ne l_output JV.null) then
+                            if JR.truth (<- JR.ne l_jtrP2 JV.null) then
+                                try
+                                    let _ := (<- JR.call l_output "close_0" #[])
+                                    pure ()
+                                catch jex8 =>
+                                    if (<- JR.isInstanceOfAny jex8 #["Throwable"]) then
+                                        let mut l_jtrX2 : JV := jex8
+                                        let _ := (<- JR.call l_jtrP2 "addSuppressed_1" #[l_jtrX2])
+                                        pure ()
+                                    else
+                                        throw jex8
+                                pure ()
+                            else
+                                let _ := (<- JR.call l_output "close_0" #[])
+                                pure ()
+                            pure ()
+                        pure ()
                     pure ()
                 pure ()
-            try
-                let mut l_data : JV := (<- JR.new "ByteArrayOutputStream" #[])
-                let mut l_buffer : JV := (<- JR.newArray "B" 1 #[(JV.int 4096)])
-                let mut l_length : JV := (JR.asI (JV.int 0))
-                repeat
-                    l_length := (JR.asI (<- JR.call l_input "read_1" #[l_buffer]))
-                    
-                    if !(JR.truth (<- JR.ne (l_length) (JV.int (-1)))) then break
-                    let _ := (<- JR.call l_data "write_3" #[l_buffer, (JV.int 0), l_length])
+            if true then
+                let mut l_input : JV := (<- JR.call l_connection "getInputStream_0" #[])
+                let mut l_jtrP1 : JV := JV.null
+                try
+                    let mut l_data : JV := (<- JR.new "ByteArrayOutputStream" #[])
+                    let mut l_buffer : JV := (<- JR.newArray "B" 1 #[(JV.int 4096)])
+                    let mut l_length : JV := (JR.asI (JV.int 0))
+                    repeat
+                        l_length := (JR.asI (<- JR.call l_input "read_1" #[l_buffer]))
+                        
+                        if !(JR.truth (<- JR.ne (l_length) (JV.int (-1)))) then break
+                        let _ := (<- JR.call l_data "write_3" #[l_buffer, (JV.int 0), l_length])
+                        pure ()
+                    let _ := (<- JR.call (<- JR.getField (<- JR.outer this 1) "responses") "add_1" #[(<- JR.new "GDInstructionState_Response" #[(<- JR.getField this "jc_token"), (<- JR.getField this "jc_result"), (<- JR.call l_data "toString_1" #[(JV.str "UTF-8")]), (<- JR.getField this "jc_continuation")])])
                     pure ()
-                let _ := (<- JR.call (<- JR.getField (<- JR.outer this 1) "responses") "add_1" #[(<- JR.new "GDInstructionState_Response" #[(<- JR.getField this "jc_token"), (<- JR.getField this "jc_result"), (<- JR.call l_data "toString_1" #[(JV.str "UTF-8")]), (<- JR.getField this "jc_continuation")])])
+                catch jex9 =>
+                    if (<- JR.isInstanceOfAny jex9 #["Throwable"]) then
+                        let mut l_jtrT1 : JV := jex9
+                        l_jtrP1 := l_jtrT1
+                        throw l_jtrT1
+                    else
+                        throw jex9
+                finally
+                    if JR.truth (<- JR.ne l_input JV.null) then
+                        if JR.truth (<- JR.ne l_jtrP1 JV.null) then
+                            try
+                                let _ := (<- JR.call l_input "close_0" #[])
+                                pure ()
+                            catch jex10 =>
+                                if (<- JR.isInstanceOfAny jex10 #["Throwable"]) then
+                                    let mut l_jtrX1 : JV := jex10
+                                    let _ := (<- JR.call l_jtrP1 "addSuppressed_1" #[l_jtrX1])
+                                    pure ()
+                                else
+                                    throw jex10
+                            pure ()
+                        else
+                            let _ := (<- JR.call l_input "close_0" #[])
+                            pure ()
+                        pure ()
+                    pure ()
                 pure ()
             pure ()
         finally

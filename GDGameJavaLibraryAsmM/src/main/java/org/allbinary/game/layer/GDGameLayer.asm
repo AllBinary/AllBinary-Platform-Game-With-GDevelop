@@ -15,6 +15,7 @@
 
 ; jclass GDGameLayer extends MultiPlayerGameLayer
 ; jfield GDGameLayer stringUtil frameUtil scaleFactorFactory SCALE_FACTOR SCALE_FACTOR2 quarterWidth quarterHeight combatBaseBehaviorP initIndexedAnimationInterfaceArrayP indexedAnimationInterfaceArrayP resetAnimationBehavior velocityInterface realX realY dimensionalBehavior gameLayerList gameLayerDestroyedList behaviorList rectangleArrayOfArrays linkedGDGameLayerList tileSurfaces spriteMask maskSource assignment maskAssignment bitmapText rectanglePath strokeSurface abilities score viewControl field fieldMask barMaximum barValue scrollView buttonEffect styledText pathOverlay emitters tiledImage mirrored unitWidth fullWidth panelMargins panelTiled textureOffsetX textureOffsetY worldImage recolorizer skeleton tiledScene grid pathFrame pathOriginX pathOriginY hasPathBox pathLeft pathTop pathRight pathBottom sliderAngle viewOriginX renderView lightMap selector minimap chatBubble viewOriginY viewZoom spriteRasterWidth spriteRasterHeight projectWidth titleMenu upgradePicker gamepadTester weaponHud characterSelector questPanel gameOverDialog dialogueBox transition dialog shop floatingLabel sceneLayerVisible gdObject primitiveDrawing scalableProcessor moveProcessor processor velocityBehavior centeredTextBox textChangeListener placementX placementY hasPlacement timedAnimation animationPaused pausedFrame singleFrameElapsed singleFrameDuration textEntryActive textEntryValue
+; jreflect GDGameLayer stringUtil:20:StringUtil frameUtil:20:FrameUtil scaleFactorFactory:18:ScaleFactorFactory SCALE_FACTOR:20:int SCALE_FACTOR2:20:int quarterWidth:20:int quarterHeight:20:int combatBaseBehaviorP:20:CombatBaseBehavior initIndexedAnimationInterfaceArrayP:20:IndexedAnimation[] indexedAnimationInterfaceArrayP:4:IndexedAnimation[] resetAnimationBehavior:18:ResetAnimationBehavior velocityInterface:20:VelocityProperties realX:4:long realY:4:long dimensionalBehavior:18:GDTwodBehavior gameLayerList:20:BasicArrayList gameLayerDestroyedList:20:BasicArrayList behaviorList:20:BasicArrayList rectangleArrayOfArrays:17:Rectangle[][] linkedGDGameLayerList:17:BasicArrayList tileSurfaces:1:int[] spriteMask:2:GDGameLayer maskSource:2:boolean assignment:2:int maskAssignment:2:int bitmapText:1:GDBitmapText rectanglePath:1:GDRectanglePath strokeSurface:1:GDStrokeSurface abilities:1:GDAbilityBar score:2:double viewControl:1:GDViewControl field:1:GDMarchingField fieldMask:1:GDMarchingField barMaximum:2:int barValue:2:double scrollView:1:GDScrollView buttonEffect:1:GDButtonEffect styledText:2:GDRichText pathOverlay:1:GDPathMotion emitters:1:GDParticleEmitter[] tiledImage:1:boolean mirrored:2:boolean unitWidth:2:int fullWidth:2:int panelMargins:2:int[] panelTiled:2:boolean textureOffsetX:1:double textureOffsetY:1:double worldImage:1:GDWorldImage[] recolorizer:65:GDRecolorizer skeleton:1:GDSkeletalSprite tiledScene:1:GDTiledScene grid:1:GDMutableGrid pathFrame:2:boolean pathOriginX:2:double pathOriginY:2:double hasPathBox:2:boolean pathLeft:2:double pathTop:2:double pathRight:2:double pathBottom:2:double sliderAngle:2:int viewOriginX:1:int renderView:1:GDRenderView lightMap:1:GDLightMap selector:1:GDLevelSelector minimap:1:GDMinimap chatBubble:1:GDChatBubble viewOriginY:1:int viewZoom:1:double spriteRasterWidth:18:int spriteRasterHeight:18:int projectWidth:2:boolean titleMenu:1:GDTitleMenu upgradePicker:1:GDUpgradePicker gamepadTester:1:GDGamepadTester[] weaponHud:1:GDWeaponHud characterSelector:1:GDCharacterSelector questPanel:1:Panel gameOverDialog:1:GDGameOverDialog dialogueBox:1:GDDialogueBox transition:1:GDFlashTransition[] dialog:1:GDSettingsDialog shop:1:GDShopDialog floatingLabel:1:String sceneLayerVisible:65:boolean gdObject:1:GDObject primitiveDrawing:1:Animation scalableProcessor:4:ScalableBaseProcessor moveProcessor:4:Processor processor:4:Processor velocityBehavior:1:VelocityBehaviorBase centeredTextBox:2:boolean textChangeListener:2:TextChangeListener placementX:2:int placementY:2:int hasPlacement:2:boolean timedAnimation:2:int animationPaused:1:boolean pausedFrame:2:int singleFrameElapsed:2:long singleFrameDuration:2:int textEntryActive:1:boolean textEntryValue:1:String
 ; jprim GDGameLayer SCALE_FACTOR SCALE_FACTOR2 quarterWidth quarterHeight realX realY maskSource assignment maskAssignment score barMaximum barValue tiledImage mirrored unitWidth fullWidth panelTiled textureOffsetX textureOffsetY pathFrame pathOriginX pathOriginY hasPathBox pathLeft pathTop pathRight pathBottom sliderAngle viewOriginX viewOriginY viewZoom spriteRasterWidth spriteRasterHeight projectWidth sceneLayerVisible centeredTextBox placementX placementY hasPlacement timedAnimation animationPaused pausedFrame singleFrameElapsed singleFrameDuration textEntryActive
 ; jfref GDGameLayer stringUtil:StringUtil frameUtil:FrameUtil scaleFactorFactory:ScaleFactorFactory combatBaseBehaviorP:CombatBaseBehavior initIndexedAnimationInterfaceArrayP:IndexedAnimation[] indexedAnimationInterfaceArrayP:IndexedAnimation[] resetAnimationBehavior:ResetAnimationBehavior velocityInterface:VelocityProperties dimensionalBehavior:GDTwodBehavior gameLayerList:BasicArrayList gameLayerDestroyedList:BasicArrayList behaviorList:BasicArrayList rectangleArrayOfArrays:Rectangle[][] linkedGDGameLayerList:BasicArrayList tileSurfaces:int[] spriteMask:GDGameLayer bitmapText:GDBitmapText rectanglePath:GDRectanglePath strokeSurface:GDStrokeSurface abilities:GDAbilityBar viewControl:GDViewControl field:GDMarchingField fieldMask:GDMarchingField scrollView:GDScrollView buttonEffect:GDButtonEffect styledText:GDRichText pathOverlay:GDPathMotion emitters:GDParticleEmitter[] panelMargins:int[] worldImage:GDWorldImage[] recolorizer:GDRecolorizer skeleton:GDSkeletalSprite tiledScene:GDTiledScene grid:GDMutableGrid renderView:GDRenderView lightMap:GDLightMap selector:GDLevelSelector minimap:GDMinimap chatBubble:GDChatBubble titleMenu:GDTitleMenu upgradePicker:GDUpgradePicker gamepadTester:GDGamepadTester[] weaponHud:GDWeaponHud characterSelector:GDCharacterSelector questPanel:Panel gameOverDialog:GDGameOverDialog dialogueBox:GDDialogueBox transition:GDFlashTransition[] dialog:GDSettingsDialog shop:GDShopDialog floatingLabel:String gdObject:GDObject primitiveDrawing:Animation scalableProcessor:ScalableBaseProcessor moveProcessor:Processor processor:Processor velocityBehavior:VelocityBehaviorBase textChangeListener:TextChangeListener textEntryValue:String
 section .data
@@ -1048,10 +1049,7 @@ f_GDGameLayer__initFields: ; jsig I>I
     jmp .ret
 .L40:
     push qword [rbp+16]
-    call f_GDQuestUI__sget_Panel ; jsig >I
-    push rax
-    call f_jgetf_EMPTY ; jsig I>I
-    add rsp, 8
+    call f_Panel__sget_EMPTY ; jsig >I
     push rax
     call f_GDGameLayer__uset_questPanel ; jsig II>I
     add rsp, 16
@@ -11756,10 +11754,7 @@ f_GDGameLayer__m_paintContents_4__pOIIZ__xGraphics_int_int_boolean: ; jsig IIIII
     call f_GDGameLayer__uget_questPanel ; jsig I>I
     add rsp, 8
     push rax
-    call f_GDQuestUI__sget_Panel ; jsig >I
-    push rax
-    call f_jgetf_EMPTY ; jsig I>I
-    add rsp, 8
+    call f_Panel__sget_EMPTY ; jsig >I
     mov rcx, rax
     pop rax
     cmp rax, rcx
@@ -14668,6 +14663,7 @@ f_GDGameLayer__m_toString_0: ; jsig I>I
 
 ; jclass MoveProcessor extends Processor
 ; jfield MoveProcessor jouter gameLayer
+; jreflect MoveProcessor gameLayer:18:GDGameLayer
 ; jfref MoveProcessor jouter:GDGameLayer gameLayer:GDGameLayer
 ; jouter MoveProcessor GDGameLayer
 section .data
@@ -14878,6 +14874,7 @@ f_MoveProcessor__m_processt_1__pL: ; jsig II>I
 
 ; jclass MoveAndUpdateProcessor extends Processor
 ; jfield MoveAndUpdateProcessor jouter gameLayer
+; jreflect MoveAndUpdateProcessor gameLayer:18:GDGameLayer
 ; jfref MoveAndUpdateProcessor jouter:GDGameLayer gameLayer:GDGameLayer
 ; jouter MoveAndUpdateProcessor GDGameLayer
 section .data
@@ -15106,6 +15103,7 @@ f_MoveAndUpdateProcessor__m_processt_1__pL: ; jsig II>I
 
 ; jclass GDTextChangeListener extends TextChangeListener
 ; jfield GDTextChangeListener jouter gameLayer
+; jreflect GDTextChangeListener gameLayer:18:GDGameLayer
 ; jfref GDTextChangeListener jouter:GDGameLayer gameLayer:GDGameLayer
 ; jouter GDTextChangeListener GDGameLayer
 section .data

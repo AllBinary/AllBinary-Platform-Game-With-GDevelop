@@ -3,6 +3,7 @@
 
 ; jclass GDSceneSave extends Object
 ; jfield GDSceneSave settings saveFrame loadFrame lastSave lastLoad saved loaded
+; jreflect GDSceneSave settings:18:HashMap saveFrame:2:long loadFrame:2:long lastSave:2:long lastLoad:2:long saved:2:boolean loaded:2:boolean
 ; jprim GDSceneSave saveFrame loadFrame lastSave lastLoad saved loaded
 ; jfref GDSceneSave settings:HashMap
 section .data
@@ -2299,6 +2300,7 @@ f_GDSceneSave__m_run_8__pOOOOSSZO__xGDInstructionState_GDSceneGlobals_GDGlobals_
 
 ; jclass GDSceneSave_Profiles extends Object
 ; jfield GDSceneSave_Profiles standard names
+; jreflect GDSceneSave_Profiles standard:18:boolean names:18:String[]
 ; jprim GDSceneSave_Profiles standard
 ; jfref GDSceneSave_Profiles names:String[]
 ; jouter GDSceneSave_Profiles GDSceneSave
@@ -2779,6 +2781,7 @@ f_GDSceneSave_Profiles__m_allows_1__pS: ; jsig II>I
 
 ; jclass Definition extends Object
 ; jfield Definition profiles types globals locals
+; jreflect Definition profiles:18:HashMap types:18:HashMap globals:18:ArrayList locals:18:ArrayList
 ; jfref Definition profiles:HashMap types:HashMap globals:ArrayList locals:ArrayList
 ; jouter Definition GDSceneSave
 section .data

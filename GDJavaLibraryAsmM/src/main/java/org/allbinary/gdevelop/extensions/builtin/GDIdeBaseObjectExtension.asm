@@ -7,6 +7,7 @@
 
 ; jclass GDIdeBaseObjectExtension extends Object
 ; jfield GDIdeBaseObjectExtension parameterFactory stringUtil platformExtension behaviorMetadata
+; jreflect GDIdeBaseObjectExtension parameterFactory:18:GDParameterFactory stringUtil:18:StringUtil platformExtension:17:GDPlatformExtension behaviorMetadata:17:GDBehaviorMetadata
 ; jfref GDIdeBaseObjectExtension parameterFactory:GDParameterFactory stringUtil:StringUtil platformExtension:GDPlatformExtension behaviorMetadata:GDBehaviorMetadata
 section .data
 g_GDIdeBaseObjectExtension__sinit: dq 0

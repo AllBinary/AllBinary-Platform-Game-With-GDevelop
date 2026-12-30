@@ -7,6 +7,7 @@
 
 ; jclass GDInitialInstance extends Object
 ; jfield GDInitialInstance numberPropertiesMap stringPropertiesMap name x y angle zOrder layer personalizedSize width height initialVariableList persistentUuid
+; jreflect GDInitialInstance numberPropertiesMap:17:ABHashMap stringPropertiesMap:17:ABHashMap name:17:String x:17:double y:17:double angle:17:double zOrder:17:int layer:17:String personalizedSize:17:boolean width:17:double height:17:double initialVariableList:17:BasicArrayList persistentUuid:17:String
 ; jprim GDInitialInstance x y angle zOrder personalizedSize width height
 ; jfref GDInitialInstance numberPropertiesMap:ABHashMap stringPropertiesMap:ABHashMap name:String layer:String initialVariableList:BasicArrayList persistentUuid:String
 section .data

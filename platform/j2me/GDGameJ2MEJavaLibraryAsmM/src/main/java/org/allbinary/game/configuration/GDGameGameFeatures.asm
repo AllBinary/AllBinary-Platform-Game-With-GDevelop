@@ -15,6 +15,7 @@
 
 ; jclass GDGameGameFeatures extends Object implements InitInterface
 ; jfield GDGameGameFeatures GRAPHICS_OPTIONS
+; jreflect GDGameGameFeatures GRAPHICS_OPTIONS:18:String
 ; jfref GDGameGameFeatures GRAPHICS_OPTIONS:String
 section .data
 g_GDGameGameFeatures__sinit: dq 0

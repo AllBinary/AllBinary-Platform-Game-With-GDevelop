@@ -7,6 +7,7 @@
 
 ; jclass GDEventTypeFactory extends Object
 ; jfield GDEventTypeFactory COMMENT FOR_EACH FOR_EACH_CHILD GROUP LINK REPEAT STANDARD WHILE
+; jreflect GDEventTypeFactory COMMENT:17:String FOR_EACH:17:String FOR_EACH_CHILD:17:String GROUP:17:String LINK:17:String REPEAT:17:String STANDARD:17:String WHILE:17:String
 ; jfref GDEventTypeFactory COMMENT:String FOR_EACH:String FOR_EACH_CHILD:String GROUP:String LINK:String REPEAT:String STANDARD:String WHILE:String
 section .data
 g_GDEventTypeFactory__sinit: dq 0

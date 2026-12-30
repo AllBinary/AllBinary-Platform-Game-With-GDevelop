@@ -61,7 +61,7 @@ def m_popVec2_0 (this : JV) (jargs : Array JV) : JM JV := do
     return (<- JR.call (<- JR.getField this "vectorStack") "get_1" #[jtemp2])
 
 
-def m_popVec2_1 (this : JV) (jargs : Array JV) : JM JV := do
+def m_popVec2Array_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_count : JV := (JR.asI (JR.arg jargs 0))
     let mut l_values : JV := (<- JR.newArray "L" 1 #[l_count])
     if true then
@@ -115,9 +115,9 @@ def m_popVec3_0 (this : JV) (jargs : Array JV) : JM JV := do
     return (<- JR.call (<- JR.getField this "pool") "popVec3_0" #[])
 
 
-def m_popVec3_1 (this : JV) (jargs : Array JV) : JM JV := do
+def m_popVec3Array_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_count : JV := (JR.asI (JR.arg jargs 0))
-    return (<- JR.call (<- JR.getField this "pool") "popVec3_1" #[l_count])
+    return (<- JR.call (<- JR.getField this "pool") "popVec3Array_1" #[l_count])
 
 
 def m_pushVec3_1 (this : JV) (jargs : Array JV) : JM JV := do
@@ -130,9 +130,9 @@ def m_popMat22_0 (this : JV) (jargs : Array JV) : JM JV := do
     return (<- JR.call (<- JR.getField this "pool") "popMat22_0" #[])
 
 
-def m_popMat22_1 (this : JV) (jargs : Array JV) : JM JV := do
+def m_popMat22Array_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_count : JV := (JR.asI (JR.arg jargs 0))
-    return (<- JR.call (<- JR.getField this "pool") "popMat22_1" #[l_count])
+    return (<- JR.call (<- JR.getField this "pool") "popMat22Array_1" #[l_count])
 
 
 def m_pushMat22_1 (this : JV) (jargs : Array JV) : JM JV := do
@@ -155,9 +155,9 @@ def m_popAABB_0 (this : JV) (jargs : Array JV) : JM JV := do
     return (<- JR.call (<- JR.getField this "pool") "popAABB_0" #[])
 
 
-def m_popAABB_1 (this : JV) (jargs : Array JV) : JM JV := do
+def m_popAABBArray_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_count : JV := (JR.asI (JR.arg jargs 0))
-    return (<- JR.call (<- JR.getField this "pool") "popAABB_1" #[l_count])
+    return (<- JR.call (<- JR.getField this "pool") "popAABBArray_1" #[l_count])
 
 
 def m_pushAABB_1 (this : JV) (jargs : Array JV) : JM JV := do
@@ -211,7 +211,7 @@ initialize JR.registerClass {
         ("popRot_0", #[], false, m_popRot_0), 
         ("pushRot_1", #["int"], false, m_pushRot_1), 
         ("popVec2_0", #[], false, m_popVec2_0), 
-        ("popVec2_1", #["int"], false, m_popVec2_1), 
+        ("popVec2Array_1", #["int"], false, m_popVec2Array_1), 
         ("pushVec2_1", #["int"], false, m_pushVec2_1), 
         ("getPolyContactStack_0", #[], false, m_getPolyContactStack_0), 
         ("getCircleContactStack_0", #[], false, m_getCircleContactStack_0), 
@@ -221,15 +221,15 @@ initialize JR.registerClass {
         ("getChainCircleContactStack_0", #[], false, m_getChainCircleContactStack_0), 
         ("getChainPolyContactStack_0", #[], false, m_getChainPolyContactStack_0), 
         ("popVec3_0", #[], false, m_popVec3_0), 
-        ("popVec3_1", #["int"], false, m_popVec3_1), 
+        ("popVec3Array_1", #["int"], false, m_popVec3Array_1), 
         ("pushVec3_1", #["int"], false, m_pushVec3_1), 
         ("popMat22_0", #[], false, m_popMat22_0), 
-        ("popMat22_1", #["int"], false, m_popMat22_1), 
+        ("popMat22Array_1", #["int"], false, m_popMat22Array_1), 
         ("pushMat22_1", #["int"], false, m_pushMat22_1), 
         ("popMat33_0", #[], false, m_popMat33_0), 
         ("pushMat33_1", #["int"], false, m_pushMat33_1), 
         ("popAABB_0", #[], false, m_popAABB_0), 
-        ("popAABB_1", #["int"], false, m_popAABB_1), 
+        ("popAABBArray_1", #["int"], false, m_popAABBArray_1), 
         ("pushAABB_1", #["int"], false, m_pushAABB_1), 
         ("getCollision_0", #[], false, m_getCollision_0), 
         ("getTimeOfImpact_0", #[], false, m_getTimeOfImpact_0), 

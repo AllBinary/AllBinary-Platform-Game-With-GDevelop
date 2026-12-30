@@ -7,6 +7,7 @@
 
 ; jclass GDProject extends Object
 ; jfield GDProject logUtil LOAD OBJECTS VARIABLES LAYOUTS EXTERNAL_LAYOUT gdIde packageName name version gameResolutionSize maxFPS minFPS verticalSyncActivatedByDefault scaleMode adaptGameResolutionAtRuntime sizeOnStartupMode projectUuid resourcesManager objectList variableList layoutList externalLayoutList
+; jreflect GDProject logUtil:20:LogUtil LOAD:18:String OBJECTS:18:String VARIABLES:18:String LAYOUTS:18:String EXTERNAL_LAYOUT:18:String gdIde:17:GDIde packageName:1:String name:1:String version:1:String gameResolutionSize:1:Rectangle maxFPS:1:int minFPS:1:int verticalSyncActivatedByDefault:1:boolean scaleMode:1:String adaptGameResolutionAtRuntime:1:boolean sizeOnStartupMode:1:String projectUuid:1:String resourcesManager:1:GDResourcesManager objectList:17:BasicArrayList variableList:17:BasicArrayList layoutList:17:BasicArrayList externalLayoutList:17:BasicArrayList
 ; jprim GDProject maxFPS minFPS verticalSyncActivatedByDefault adaptGameResolutionAtRuntime
 ; jfref GDProject logUtil:LogUtil LOAD:String OBJECTS:String VARIABLES:String LAYOUTS:String EXTERNAL_LAYOUT:String gdIde:GDIde packageName:String name:String version:String gameResolutionSize:Rectangle scaleMode:String sizeOnStartupMode:String projectUuid:String resourcesManager:GDResourcesManager objectList:BasicArrayList variableList:BasicArrayList layoutList:BasicArrayList externalLayoutList:BasicArrayList
 section .data

@@ -27,6 +27,7 @@
 
 ; jclass GD0Game0ExternalLinkLayoutGDNode extends Object
 ; jfield GD0Game0ExternalLinkLayoutGDNode logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD0Game0ExternalLinkLayoutGDNode logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory
 ; jfref GD0Game0ExternalLinkLayoutGDNode logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory
 section .data
 g_GD0Game0ExternalLinkLayoutGDNode__sinit: dq 0
@@ -473,7 +474,11 @@ f_GD0Game0ExternalLinkLayoutGDNode__m_init_2__pOO__xGD0SpecialAnimationImageReso
     add rsp, 8
     push rax
     push qword [rbp+32]
-    call f_GD0Game0ExternalLinkLayoutGDNode__uget_commonStrings ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    call f_GD0Game0ExternalLinkLayoutGDNode__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_START ; jsig I&gt;I
@@ -482,11 +487,7 @@ f_GD0Game0ExternalLinkLayoutGDNode__m_init_2__pOO__xGD0SpecialAnimationImageReso
     push qword [rbp+32]
     push qword [rbp+32]
     call f_GD0Game0ExternalLinkLayoutGDNode__uget_commonStrings ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
     add rsp, 8
@@ -726,6 +727,7 @@ f_GD0Game0ExternalLinkLayoutGDNode__m_init_2__pOO__xGD0SpecialAnimationImageReso
 
 ; jclass GD0Game0ExternalLinkLayoutGDNode_1 extends GDNode
 ; jfield GD0Game0ExternalLinkLayoutGDNode_1 jouter imageResources resources EVENT_AS_STRING_106
+; jreflect GD0Game0ExternalLinkLayoutGDNode_1 imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources EVENT_AS_STRING_106:18:String
 ; jfref GD0Game0ExternalLinkLayoutGDNode_1 jouter:GD0Game0ExternalLinkLayoutGDNode imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources EVENT_AS_STRING_106:String
 ; jouter GD0Game0ExternalLinkLayoutGDNode_1 GD0Game0ExternalLinkLayoutGDNode
 f_GD0Game0ExternalLinkLayoutGDNode_1__clinit: ; jsig &gt;I
@@ -908,7 +910,11 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>    jmp .ret
 .L1:
     call f_GD0GameExternal0CreateInstance__s_getInstance_0 ; jsig &gt;I
     push rax
@@ -924,11 +930,7 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L2
     push qword [rbp-8]
@@ -1329,7 +1331,11 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     jmp .ret
 .L19:
     call f_GD0GameExternal18CreateInstance__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    push rax
     push qword [rbp+16]
     call f_GD0Game0ExternalLinkLayoutGDNode_1__uget_imageResources ; jsig I&gt;I
     add rsp, 8
@@ -1348,11 +1354,7 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L20:
     call f_GD0GameExternal19CreateInstance__s_getInstance_0 ; jsig &gt;I
@@ -1750,7 +1752,11 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GD0Game0ExternalLinkLayoutGDNode_1__uget_imageResources ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD0Game0ExternalLinkLayoutGDNode_1__uget_resources ; jsig I&gt;I
@@ -1770,11 +1776,7 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     jmp .ret
 .L38:
     call f_GD0GameExternal37CreateInstance__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>    push rax
+    push rax
     push qword [rbp+16]
     call f_GD0Game0ExternalLinkLayoutGDNode_1__uget_imageResources ; jsig I&gt;I
     add rsp, 8
@@ -2172,7 +2174,11 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GD0Game0ExternalLinkLayoutGDNode_1__uget_resources ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>    add rsp, 8
     push rax
     call f_jm_init_2__hOO ; jsig III&gt;I
     add rsp, 24
@@ -2191,11 +2197,7 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GD0Game0ExternalLinkLayoutGDNode_1__uget_imageResources ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD0Game0ExternalLinkLayoutGDNode_1__uget_resources ; jsig I&gt;I
@@ -2593,7 +2595,11 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_init_2__hOO ; jsig III&gt;I
-    add rsp, 24
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>    add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -2613,11 +2619,7 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GD0Game0ExternalLinkLayoutGDNode_1__uget_resources ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jm_init_2__hOO ; jsig III&gt;I
     add rsp, 24
@@ -3014,7 +3016,11 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L92
     push qword [rbp-8]
@@ -3034,11 +3040,7 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_init_2__hOO ; jsig III&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>    add rsp, 24
+    add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -3434,7 +3436,11 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L110
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>    jz .L110
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -3454,11 +3460,7 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     call f_jm_init_2__hOO ; jsig III&gt;I
     add rsp, 24
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L111
@@ -3853,7 +3855,11 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L128
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -3873,11 +3879,7 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L129
     push qword [rbp-8]
@@ -4272,7 +4274,11 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     test rax, rax
     jz .L146
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -4292,11 +4298,7 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L147
     push qword [rbp-8]
     push 0
@@ -4691,7 +4693,11 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     jz .L164
     push qword [rbp-8]
     push 0
-    call f_jr_fretp ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L164:
@@ -4711,11 +4717,7 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>    jz .L165
+    jz .L165
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -5110,7 +5112,11 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L182:
     call f_GD0GameExternal181CreateInstance__s_getInstance_0 ; jsig &gt;I
@@ -5130,11 +5136,7 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L183
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -5529,7 +5531,11 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    jmp .ret
 .L200:
     call f_GD0GameExternal199CreateInstance__s_getInstance_0 ; jsig &gt;I
     push rax
@@ -5549,11 +5555,7 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     test rax, rax
     jz .L201
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -5947,6 +5949,7 @@ f_GD0Game0ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
 
 ; jclass GD0Game1ExternalLinkLayoutGDNode extends Object
 ; jfield GD0Game1ExternalLinkLayoutGDNode logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD0Game1ExternalLinkLayoutGDNode logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory
 ; jfref GD0Game1ExternalLinkLayoutGDNode logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory
 section .data
 g_GD0Game1ExternalLinkLayoutGDNode__sinit: dq 0
@@ -6393,7 +6396,11 @@ f_GD0Game1ExternalLinkLayoutGDNode__m_init_2__pOO__xGD0SpecialAnimationImageReso
     add rsp, 8
     push rax
     push qword [rbp+32]
-    call f_GD0Game1ExternalLinkLayoutGDNode__uget_commonStrings ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>    call f_GD0Game1ExternalLinkLayoutGDNode__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_START ; jsig I&gt;I
@@ -6402,11 +6409,7 @@ f_GD0Game1ExternalLinkLayoutGDNode__m_init_2__pOO__xGD0SpecialAnimationImageReso
     push qword [rbp+32]
     push qword [rbp+32]
     call f_GD0Game1ExternalLinkLayoutGDNode__uget_commonStrings ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
     add rsp, 8
@@ -6646,6 +6649,7 @@ f_GD0Game1ExternalLinkLayoutGDNode__m_init_2__pOO__xGD0SpecialAnimationImageReso
 
 ; jclass GD0Game1ExternalLinkLayoutGDNode_1 extends GDNode
 ; jfield GD0Game1ExternalLinkLayoutGDNode_1 jouter imageResources resources EVENT_AS_STRING_7074
+; jreflect GD0Game1ExternalLinkLayoutGDNode_1 imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources EVENT_AS_STRING_7074:18:String
 ; jfref GD0Game1ExternalLinkLayoutGDNode_1 jouter:GD0Game1ExternalLinkLayoutGDNode imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources EVENT_AS_STRING_7074:String
 ; jouter GD0Game1ExternalLinkLayoutGDNode_1 GD0Game1ExternalLinkLayoutGDNode
 f_GD0Game1ExternalLinkLayoutGDNode_1__clinit: ; jsig &gt;I
@@ -6828,7 +6832,11 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>    jmp .ret
 .L1:
     call f_GD0GameExternal0CreateInstance__s_getInstance_0 ; jsig &gt;I
     push rax
@@ -6844,11 +6852,7 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L2
     push qword [rbp-8]
@@ -7249,7 +7253,11 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     jmp .ret
 .L19:
     call f_GD0GameExternal18CreateInstance__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>    push rax
     push qword [rbp+16]
     call f_GD0Game1ExternalLinkLayoutGDNode_1__uget_imageResources ; jsig I&gt;I
     add rsp, 8
@@ -7268,11 +7276,7 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L20:
     call f_GD0GameExternal19CreateInstance__s_getInstance_0 ; jsig &gt;I
@@ -7670,7 +7674,11 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GD0Game1ExternalLinkLayoutGDNode_1__uget_imageResources ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD0Game1ExternalLinkLayoutGDNode_1__uget_resources ; jsig I&gt;I
@@ -7690,11 +7698,7 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     jmp .ret
 .L38:
     call f_GD0GameExternal37CreateInstance__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment18">
-<xsl:text>    push rax
+    push rax
     push qword [rbp+16]
     call f_GD0Game1ExternalLinkLayoutGDNode_1__uget_imageResources ; jsig I&gt;I
     add rsp, 8
@@ -8092,7 +8096,11 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GD0Game1ExternalLinkLayoutGDNode_1__uget_resources ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>    add rsp, 8
     push rax
     call f_jm_init_2__hOO ; jsig III&gt;I
     add rsp, 24
@@ -8111,11 +8119,7 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GD0Game1ExternalLinkLayoutGDNode_1__uget_imageResources ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment19">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD0Game1ExternalLinkLayoutGDNode_1__uget_resources ; jsig I&gt;I
@@ -8513,7 +8517,11 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_init_2__hOO ; jsig III&gt;I
-    add rsp, 24
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>    add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -8533,11 +8541,7 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GD0Game1ExternalLinkLayoutGDNode_1__uget_resources ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment20">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jm_init_2__hOO ; jsig III&gt;I
     add rsp, 24
@@ -8934,7 +8938,11 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L92
     push qword [rbp-8]
@@ -8954,11 +8962,7 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_init_2__hOO ; jsig III&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment21">
-<xsl:text>    add rsp, 24
+    add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -9354,7 +9358,11 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L110
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>    jz .L110
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -9374,11 +9382,7 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     call f_jm_init_2__hOO ; jsig III&gt;I
     add rsp, 24
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment22">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L111
@@ -9773,7 +9777,11 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L128
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -9793,11 +9801,7 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment23">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L129
     push qword [rbp-8]
@@ -10192,7 +10196,11 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     test rax, rax
     jz .L146
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -10212,11 +10220,7 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment24">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L147
     push qword [rbp-8]
     push 0
@@ -10611,7 +10615,11 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     jz .L164
     push qword [rbp-8]
     push 0
-    call f_jr_fretp ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment25">
+<xsl:text>    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L164:
@@ -10631,11 +10639,7 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment25">
-<xsl:text>    jz .L165
+    jz .L165
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -11030,7 +11034,11 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment26">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L182:
     call f_GD0GameExternal181CreateInstance__s_getInstance_0 ; jsig &gt;I
@@ -11050,11 +11058,7 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L183
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment26">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -11449,7 +11453,11 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment27">
+<xsl:text>    jmp .ret
 .L200:
     call f_GD0GameExternal199CreateInstance__s_getInstance_0 ; jsig &gt;I
     push rax
@@ -11469,11 +11477,7 @@ f_GD0Game1ExternalLinkLayoutGDNode_1__m_process_0: ; jsig I&gt;I
     test rax, rax
     jz .L201
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment27">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret

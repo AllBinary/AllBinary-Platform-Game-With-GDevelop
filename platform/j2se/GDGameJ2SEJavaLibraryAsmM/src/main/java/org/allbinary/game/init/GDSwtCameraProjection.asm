@@ -1759,6 +1759,7 @@ f_GDSwtCameraProjection__m_transform_2__pOD__xGraphics_double: ; jsig III>I
 
 ; jclass GDSwtCameraProjection_WidthGraphics extends SwtDisplayGraphics
 ; jfield GDSwtCameraProjection_WidthGraphics scale origin
+; jreflect GDSwtCameraProjection_WidthGraphics scale:18:float origin:18:int
 ; jprim GDSwtCameraProjection_WidthGraphics scale origin
 ; jouter GDSwtCameraProjection_WidthGraphics GDSwtCameraProjection
 section .data

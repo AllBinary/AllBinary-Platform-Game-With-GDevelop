@@ -27,6 +27,7 @@
 
 ; jclass GD0GDObjectsFactory extends Object
 ; jfield GD0GDObjectsFactory logUtil commonStrings stringUtil pointFactory basicColorUtil gdBehaviorUtil gdUtil gameGlobals gdExtensionGDNodes globals Invader1GDObjectFactory Invader2GDObjectFactory Invader3GDObjectFactory ShipGDObjectFactory BackgroundGDObjectFactory BulletGDObjectFactory LeftGDObjectFactory RightGDObjectFactory FireGDObjectFactory ScoreTEXTGDObjectFactory ScoreNUMGDObjectFactory UFOGDObjectFactory BombGDObjectFactory CountGDObjectFactory BombTextNUMGDObjectFactory BaseGDObjectFactory EnemyGDObjectFactoryList
+; jreflect GD0GDObjectsFactory logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil pointFactory:18:PointFactory basicColorUtil:18:BasicColorUtil gdBehaviorUtil:18:GDBehaviorUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD0SpecialAnimationGlobals Invader1GDObjectFactory:17:GDObjectFactory Invader2GDObjectFactory:17:GDObjectFactory Invader3GDObjectFactory:17:GDObjectFactory ShipGDObjectFactory:17:GDObjectFactory BackgroundGDObjectFactory:17:GDObjectFactory BulletGDObjectFactory:17:GDObjectFactory LeftGDObjectFactory:17:GDObjectFactory RightGDObjectFactory:17:GDObjectFactory FireGDObjectFactory:17:GDObjectFactory ScoreTEXTGDObjectFactory:17:GDObjectFactory ScoreNUMGDObjectFactory:17:GDObjectFactory UFOGDObjectFactory:17:GDObjectFactory BombGDObjectFactory:17:GDObjectFactory CountGDObjectFactory:17:GDObjectFactory BombTextNUMGDObjectFactory:17:GDObjectFactory BaseGDObjectFactory:17:GDObjectFactory EnemyGDObjectFactoryList:17:BasicArrayList
 ; jfref GD0GDObjectsFactory logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil pointFactory:PointFactory basicColorUtil:BasicColorUtil gdBehaviorUtil:GDBehaviorUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD0SpecialAnimationGlobals Invader1GDObjectFactory:GDObjectFactory Invader2GDObjectFactory:GDObjectFactory Invader3GDObjectFactory:GDObjectFactory ShipGDObjectFactory:GDObjectFactory BackgroundGDObjectFactory:GDObjectFactory BulletGDObjectFactory:GDObjectFactory LeftGDObjectFactory:GDObjectFactory RightGDObjectFactory:GDObjectFactory FireGDObjectFactory:GDObjectFactory ScoreTEXTGDObjectFactory:GDObjectFactory ScoreNUMGDObjectFactory:GDObjectFactory UFOGDObjectFactory:GDObjectFactory BombGDObjectFactory:GDObjectFactory CountGDObjectFactory:GDObjectFactory BombTextNUMGDObjectFactory:GDObjectFactory BaseGDObjectFactory:GDObjectFactory EnemyGDObjectFactoryList:BasicArrayList
 section .data
 g_GD0GDObjectsFactory__sinit: dq 0
@@ -390,7 +391,11 @@ f_GD0GDObjectsFactory__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     push qword [rbp+16]
     call f_BulletGDObjectClassGDObjectFactory__new_1 ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    add rsp, 8
     push rax
     call f_GD0GDObjectsFactory__uset_BulletGDObjectFactory ; jsig II&gt;I
     add rsp, 16
@@ -432,11 +437,7 @@ f_GD0GDObjectsFactory__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L18
     push qword [rbp-8]
@@ -870,7 +871,11 @@ f_GD0GDObjectsFactory__init_0: ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L7
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -922,11 +927,7 @@ f_GD0GDObjectsFactory__new_0: ; jsig &gt;I
     xor eax, eax
 .ret:
     mov rsp, rbp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>    pop rbp
+    pop rbp
     ret
 ; jstr 4d0c25772941b7ae4fd4 24 77 105 115 115 105 110 103 32 105 110 100 101 120 32 102 111 114 32 78 97 109 101 58 32
 f_GD0GDObjectsFactory__m_getEnemyIndex_1__pS: ; jsig II&gt;I
@@ -1367,7 +1368,11 @@ f_GD0GDObjectsFactory__m_getEnemyName_1__pS: ; jsig II&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-.L24:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>.L24:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -1381,6 +1386,7 @@ f_GD0GDObjectsFactory__m_getEnemyName_1__pS: ; jsig II&gt;I
 
 ; jclass GD0GDObjectsFactory_Enemy extends GDObject
 ; jfield GD0GDObjectsFactory_Enemy jouter stringUtil tsUtil
+; jreflect GD0GDObjectsFactory_Enemy stringUtil:18:StringUtil tsUtil:18:TsUtil
 ; jfref GD0GDObjectsFactory_Enemy jouter:GD0GDObjectsFactory stringUtil:StringUtil tsUtil:TsUtil
 ; jouter GD0GDObjectsFactory_Enemy GD0GDObjectsFactory
 section .data
@@ -1411,11 +1417,7 @@ f_GD0GDObjectsFactory_Enemy__clinit: ; jsig &gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    jz .L3
+    jz .L3
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -1634,6 +1636,7 @@ f_GD0GDObjectsFactory_Enemy__m_reset_0: ; jsig I&gt;I
 
 ; jclass Invader1 extends GD0GDObjectsFactory_Enemy
 ; jfield Invader1 jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jreflect Invader1 globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil ANIMATION_NAMES:17:String[]
 ; jfref Invader1 jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter Invader1 GD0GDObjectsFactory
 section .data
@@ -1869,7 +1872,11 @@ f_Invader1__new_4: ; jsig IIII&gt;I
     push qword [rbp-16]
     push qword [rbp+40]
     push qword [rbp+32]
-    push qword [rbp+24]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>    push qword [rbp+24]
     push qword [rbp+16]
     call f_Invader1__init_4 ; jsig IIIII&gt;I
     add rsp, 40
@@ -1931,11 +1938,7 @@ f_Invader1__m_getAnimation_1__pS: ; jsig II&gt;I
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>    mov [rbp-8], rax
+    mov [rbp-8], rax
     mov rax, [rbp+16]
     mov [rbp-16], rax
     push qword [rbp+24]
@@ -2417,7 +2420,11 @@ f_Invader1GDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
     cmp qword [g_jexc], 0
     je .L1
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -2471,12 +2478,9 @@ f_Invader1GDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass Invader2 extends GD0GDObjectsFactory_Enemy
 ; jfield Invader2 jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jreflect Invader2 globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil ANIMATION_NAMES:17:String[]
 ; jfref Invader2 jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>; jouter Invader2 GD0GDObjectsFactory
+; jouter Invader2 GD0GDObjectsFactory
 section .data
 g_Invader2__sinit: dq 0
 section .text
@@ -2947,7 +2951,11 @@ f_Invader2__m_setAnimation_1__pS: ; jsig II&gt;I
     mov [rbp-16], rax
     push qword [rbp+24]
     call f_Invader2__uget_ANIMATION_NAMES ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>    add rsp, 8
     push rax
     call f_jr_alen ; jsig I&gt;I
     add rsp, 8
@@ -3019,11 +3027,7 @@ f_Invader2__m_setAnimation_1__pS: ; jsig II&gt;I
     test rax, rax
     jz .L8
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -3298,6 +3302,7 @@ f_Invader2GDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass Invader3 extends GD0GDObjectsFactory_Enemy
 ; jfield Invader3 jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jreflect Invader3 globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil ANIMATION_NAMES:17:String[]
 ; jfref Invader3 jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter Invader3 GD0GDObjectsFactory
 section .data
@@ -3464,7 +3469,11 @@ f_Invader3__init_4: ; jsig IIIII&gt;I
     add rsp, 8
     push rax
     call f_GD0GDObjectsFactory_Enemy__init_5 ; jsig IIIIII&gt;I
-    add rsp, 48
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>    add rsp, 48
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -3543,11 +3552,7 @@ f_Invader3__new_4: ; jsig IIII&gt;I
     pop rbp
     ret
 f_Invader3__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>    push rbp
+    push rbp
     mov rbp, rsp
     sub rsp, 16
     cmp qword [g_jexc], 0
@@ -4022,7 +4027,11 @@ f_Invader3GDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>    test rax, rax
     jz .L1
     push qword [rbp-8]
     push 0
@@ -4094,11 +4103,7 @@ f_Invader3GDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     mov rax, [rbp+32]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>    mov [rbp-16], rax
+    mov [rbp-16], rax
     mov rax, [rbp+24]
     mov [rbp-24], rax
     mov rax, [rbp+16]
@@ -4125,6 +4130,7 @@ f_Invader3GDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass Ship extends GDObject
 ; jfield Ship jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jreflect Ship globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil ANIMATION_NAMES:17:String[]
 ; jfref Ship jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter Ship GD0GDObjectsFactory
 section .data
@@ -4550,7 +4556,11 @@ f_Ship__m_getAnimation_1__pS: ; jsig II&gt;I
     add rax, 1
     movsxd rax, eax
     mov [rbp-32], rax
-.L11:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>.L11:
     mov qword [rbp-40], 0
     mov rax, [rbp-32]
     cmp rax, [rbp-24]
@@ -4637,11 +4647,7 @@ f_Ship__m_setAnimation_1__pS: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 40
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>    cmp qword [g_jexc], 0
+    cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
     jmp .ret
@@ -4999,6 +5005,7 @@ f_ShipGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass GD0GDObjectsFactory_Background extends GDObject
 ; jfield GD0GDObjectsFactory_Background jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jreflect GD0GDObjectsFactory_Background globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil ANIMATION_NAMES:17:String[]
 ; jfref GD0GDObjectsFactory_Background jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter GD0GDObjectsFactory_Background GD0GDObjectsFactory
 section .data
@@ -5074,7 +5081,11 @@ f_GD0GDObjectsFactory_Background__initFields: ; jsig I&gt;I
     jmp .ret
 .L1:
     push qword [rbp+16]
-    call f_StringUtil__s_getInstance_0 ; jsig &gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    call f_StringUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD0GDObjectsFactory_Background__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
@@ -5158,11 +5169,7 @@ f_GD0GDObjectsFactory_Background__m_reset_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp-8]
@@ -5595,7 +5602,11 @@ f_GD0GDObjectsFactory_Background__m_setAnimation_1__pS: ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     jmp .L9
-.L7:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>.L7:
     cmp qword [g_jexc], 0
     je .L10
     push qword [rbp-8]
@@ -5681,11 +5692,7 @@ f_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__clinit: ; jsig &gt
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__sinit], 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>    jne .L1
+    jne .L1
     cmp qword [g_jexc], 0
     je .L0
 .L1:
@@ -5863,6 +5870,7 @@ f_GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__m_get_3__pIIS: ; j
 
 ; jclass GD0GDObjectsFactory_Bullet extends GDObject
 ; jfield GD0GDObjectsFactory_Bullet jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jreflect GD0GDObjectsFactory_Bullet globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil ANIMATION_NAMES:17:String[]
 ; jfref GD0GDObjectsFactory_Bullet jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter GD0GDObjectsFactory_Bullet GD0GDObjectsFactory
 section .data
@@ -6075,7 +6083,11 @@ f_GD0GDObjectsFactory_Bullet__init_4: ; jsig IIIII&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp+48]
@@ -6171,11 +6183,7 @@ f_GD0GDObjectsFactory_Bullet__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
     xor eax, eax
 .ret:
     mov rsp, rbp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>    pop rbp
+    pop rbp
     ret
 f_GD0GDObjectsFactory_Bullet__m_getAnimation_1__pS: ; jsig II&gt;I
     push rbp
@@ -6617,7 +6625,11 @@ f_BulletGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     push qword [rbp+24]
     push qword [rbp+16]
     call f_BulletGDObjectClassGDObjectFactory__uset_jouter ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    add rsp, 16
     push qword [rbp+24]
     call f_GDObjectFactory__init_0 ; jsig I&gt;I
     add rsp, 8
@@ -6708,11 +6720,7 @@ f_BulletGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     push rax
     push qword [rbp-16]
     push qword [rbp-24]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>    push qword [rbp-32]
+    push qword [rbp-32]
     call f_GD0GDObjectsFactory_Bullet__new_4 ; jsig IIII&gt;I
     add rsp, 32
     push rax
@@ -6727,6 +6735,7 @@ f_BulletGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass Left extends GDObject
 ; jfield Left jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jreflect Left globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil ANIMATION_NAMES:17:String[]
 ; jfref Left jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter Left GD0GDObjectsFactory
 section .data
@@ -7148,7 +7157,11 @@ f_Left__m_getAnimation_1__pS: ; jsig II&gt;I
     push qword [rbp-8]
     push qword [rbp+24]
     call f_Left__uget_tsUtil ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+24]
     call f_Left__uget_ANIMATION_NAMES ; jsig I&gt;I
@@ -7259,11 +7272,7 @@ f_Left__m_setAnimation_1__pS: ; jsig II&gt;I
 .L2:
     cmp qword [rbp-40], 0
     jnz .L4
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment14">
-<xsl:text>    mov rax, [rbp-32]
+    mov rax, [rbp-32]
     add rax, 1
     movsxd rax, eax
     mov [rbp-32], rax
@@ -7587,6 +7596,7 @@ f_LeftGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass Right extends GDObject
 ; jfield Right jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jreflect Right globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil ANIMATION_NAMES:17:String[]
 ; jfref Right jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter Right GD0GDObjectsFactory
 section .data
@@ -7681,7 +7691,11 @@ f_Right__initFields: ; jsig I&gt;I
     call f_TsUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_Right__uset_tsUtil ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -7792,11 +7806,7 @@ f_Right__init_4: ; jsig IIIII&gt;I
     call f_GDObject__init_4 ; jsig IIIII&gt;I
     add rsp, 40
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L1
@@ -8250,7 +8260,11 @@ f_Right__m_setAnimation_1__pS: ; jsig II&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
@@ -8356,11 +8370,7 @@ f_RightGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L1:
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>    push qword [rbp+24]
+    push qword [rbp+24]
     call f_RightGDObjectClassGDObjectFactory__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -8451,6 +8461,7 @@ f_RightGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass Fire extends GDObject
 ; jfield Fire jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jreflect Fire globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil ANIMATION_NAMES:17:String[]
 ; jfref Fire jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter Fire GD0GDObjectsFactory
 section .data
@@ -8769,7 +8780,11 @@ f_Fire__m_getAnimation_1__pS: ; jsig II&gt;I
     je .L0
     xor eax, eax
     jmp .ret
-.L0:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>.L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     mov rax, [rbp+16]
@@ -8893,11 +8908,7 @@ f_Fire__m_getAnimation_1__pS: ; jsig II&gt;I
     add rsp, 16
     test rax, rax
     jz .L13
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     push qword [rbp+24]
     call f_Fire__uget_ANIMATION_NAMES ; jsig I&gt;I
     add rsp, 8
@@ -9311,8 +9322,13 @@ f_FireGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass ScoreTEXT extends GDObject
 ; jfield ScoreTEXT jouter globals stringUtil tsUtil
+; jreflect ScoreTEXT globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil
 ; jfref ScoreTEXT jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil
-; jouter ScoreTEXT GD0GDObjectsFactory
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>; jouter ScoreTEXT GD0GDObjectsFactory
 section .data
 g_ScoreTEXT__sinit: dq 0
 section .text
@@ -9437,11 +9453,7 @@ f_ScoreTEXT__m_reset_0: ; jsig I&gt;I
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment18">
-<xsl:text>    mov [rbp-8], rax
+    mov [rbp-8], rax
     push qword [rbp+16]
     call f_ScoreTEXT__uget_initialVariables ; jsig I&gt;I
     add rsp, 8
@@ -9769,6 +9781,7 @@ f_ScoreTEXTGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass ScoreNUM extends GDObject
 ; jfield ScoreNUM jouter globals stringUtil tsUtil
+; jreflect ScoreNUM globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil
 ; jfref ScoreNUM jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil
 ; jouter ScoreNUM GD0GDObjectsFactory
 section .data
@@ -9829,7 +9842,11 @@ f_ScoreNUM__initFields: ; jsig I&gt;I
     mov [rbp-8], rax
     push qword [rbp+16]
     call f_GD0SpecialAnimationGlobals__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>    push rax
     call f_ScoreNUM__uset_globals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -9954,11 +9971,7 @@ f_ScoreNUM__init_4: ; jsig IIIII&gt;I
     add rsp, 8
     push rax
     call f_GDObject__init_4 ; jsig IIIII&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment19">
-<xsl:text>    add rsp, 40
+    add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -10227,6 +10240,7 @@ f_ScoreNUMGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass UFO extends GDObject
 ; jfield UFO jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jreflect UFO globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil ANIMATION_NAMES:17:String[]
 ; jfref UFO jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter UFO GD0GDObjectsFactory
 section .data
@@ -10341,7 +10355,11 @@ f_UFO__initFields: ; jsig I&gt;I
     call f_UFO__uset_ANIMATION_NAMES ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L4
@@ -10477,11 +10495,7 @@ f_UFO__new_4: ; jsig IIII&gt;I
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment20">
-<xsl:text>    mov [rbp-8], rax
+    mov [rbp-8], rax
     push jcid_UFO
     push jsize_UFO
     call f_jnew ; jsig II&gt;I
@@ -10906,7 +10920,11 @@ g_UFOGDObjectClassGDObjectFactory__sinit: dq 0
 section .text
 f_UFOGDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
     push rbp
-    mov rbp, rsp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>    mov rbp, rsp
     sub rsp, 8
     cmp qword [g_UFOGDObjectClassGDObjectFactory__sinit], 0
     jne .L1
@@ -11033,11 +11051,7 @@ f_UFOGDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
     cmp qword [g_jexc], 0
     je .L1
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment21">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -11091,6 +11105,7 @@ f_UFOGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass Bomb extends GDObject
 ; jfield Bomb jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jreflect Bomb globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil ANIMATION_NAMES:17:String[]
 ; jfref Bomb jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter Bomb GD0GDObjectsFactory
 section .data
@@ -11434,7 +11449,11 @@ f_Bomb__m_getAnimation_1__pS: ; jsig II&gt;I
 .L1:
     xor eax, eax
     mov [rbp-32], rax
-    mov rax, 1
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>    mov rax, 1
     mov [rbp-40], rax
 .L2:
     cmp qword [rbp-40], 0
@@ -11581,11 +11600,7 @@ f_Bomb__m_getAnimation_1__pS: ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment22">
-<xsl:text>.ret:
+.ret:
     mov rsp, rbp
     pop rbp
     ret
@@ -11951,6 +11966,7 @@ f_BombGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass Count extends GDObject
 ; jfield Count jouter globals stringUtil tsUtil
+; jreflect Count globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil
 ; jfref Count jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil
 ; jouter Count GD0GDObjectsFactory
 section .data
@@ -11979,7 +11995,11 @@ f_Count__clinit: ; jsig &gt;I
     call f_GDObject__clinit ; jsig &gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L3
     push qword [rbp-8]
@@ -12126,11 +12146,7 @@ f_Count__init_4: ; jsig IIIII&gt;I
     mov [rbp-24], rax
     mov rax, [rbp+16]
     mov [rbp-32], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment23">
-<xsl:text>    push qword [rbp+48]
+    push qword [rbp+48]
     push qword [rbp-16]
     push qword [rbp-24]
     push qword [rbp-32]
@@ -12409,6 +12425,7 @@ f_CountGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass BombTextNUM extends GDObject
 ; jfield BombTextNUM jouter globals stringUtil tsUtil
+; jreflect BombTextNUM globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil
 ; jfref BombTextNUM jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil
 ; jouter BombTextNUM GD0GDObjectsFactory
 section .data
@@ -12499,7 +12516,11 @@ f_BombTextNUM__initFields: ; jsig I&gt;I
     add rsp, 16
     jmp .ret
 .L2:
-    push qword [rbp+16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>    push qword [rbp+16]
     call f_TsUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_BombTextNUM__uset_tsUtil ; jsig II&gt;I
@@ -12647,11 +12668,7 @@ f_BombTextNUM__new_4: ; jsig IIII&gt;I
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment24">
-<xsl:text>    push qword [rbp-16]
+    push qword [rbp-16]
     push qword [rbp+40]
     push qword [rbp+32]
     push qword [rbp+24]
@@ -12867,6 +12884,7 @@ f_BombTextNUMGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass Base extends GDObject
 ; jfield Base jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jreflect Base globals:18:GD0SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil ANIMATION_NAMES:17:String[]
 ; jfref Base jouter:GD0GDObjectsFactory globals:GD0SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter Base GD0GDObjectsFactory
 section .data
@@ -13012,7 +13030,11 @@ f_Base__m_reset_0: ; jsig I&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push qword [rbp+16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment25">
+<xsl:text>    push qword [rbp+16]
     call f_Base__uget_initialVariables ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -13164,11 +13186,7 @@ f_Base__m_getAnimationFromIndex_1__pI: ; jsig II&gt;I
     push qword [rbp-8]
     push qword [rbp+24]
     call f_Base__uget_stringUtil ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment25">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_EMPTY_STRING ; jsig I&gt;I
     add rsp, 8
@@ -13569,7 +13587,11 @@ f_BaseGDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L3
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment26">
+<xsl:text>    jz .L3
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -13717,11 +13739,7 @@ f_BaseGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
     add rsp, 32
     push rax
     call f_jr_fret ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment26">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -13739,6 +13757,7 @@ f_BaseGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass GD1GDObjectsFactory extends Object
 ; jfield GD1GDObjectsFactory logUtil commonStrings stringUtil pointFactory basicColorUtil gdBehaviorUtil gdUtil gameGlobals gdExtensionGDNodes globals BackgroundGDObjectFactory TitleGDObjectFactory Instruction1GDObjectFactory Instruction2GDObjectFactory Instruction1bGDObjectFactory
+; jreflect GD1GDObjectsFactory logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil pointFactory:18:PointFactory basicColorUtil:18:BasicColorUtil gdBehaviorUtil:18:GDBehaviorUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD1SpecialAnimationGlobals BackgroundGDObjectFactory:17:GDObjectFactory TitleGDObjectFactory:17:GDObjectFactory Instruction1GDObjectFactory:17:GDObjectFactory Instruction2GDObjectFactory:17:GDObjectFactory Instruction1bGDObjectFactory:17:GDObjectFactory
 ; jfref GD1GDObjectsFactory logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil pointFactory:PointFactory basicColorUtil:BasicColorUtil gdBehaviorUtil:GDBehaviorUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD1SpecialAnimationGlobals BackgroundGDObjectFactory:GDObjectFactory TitleGDObjectFactory:GDObjectFactory Instruction1GDObjectFactory:GDObjectFactory Instruction2GDObjectFactory:GDObjectFactory Instruction1bGDObjectFactory:GDObjectFactory
 section .data
 g_GD1GDObjectsFactory__sinit: dq 0
@@ -14160,7 +14179,11 @@ f_GD1GDObjectsFactory__s_getInstanceOrCreate_0: ; jsig &gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment28">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L4:
 .L3:
@@ -14185,11 +14208,7 @@ f_GD1GDObjectsFactory__s_getInstance_0: ; jsig &gt;I
     call f_GD1GDObjectsFactory__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment28">
-<xsl:text>    xor eax, eax
+    xor eax, eax
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
@@ -14362,6 +14381,7 @@ f_GD1GDObjectsFactory__new_0: ; jsig &gt;I
 
 ; jclass GD1GDObjectsFactory_Enemy extends GDObject
 ; jfield GD1GDObjectsFactory_Enemy jouter stringUtil tsUtil
+; jreflect GD1GDObjectsFactory_Enemy stringUtil:18:StringUtil tsUtil:18:TsUtil
 ; jfref GD1GDObjectsFactory_Enemy jouter:GD1GDObjectsFactory stringUtil:StringUtil tsUtil:TsUtil
 ; jouter GD1GDObjectsFactory_Enemy GD1GDObjectsFactory
 section .data
@@ -14611,6 +14631,7 @@ f_GD1GDObjectsFactory_Enemy__m_reset_0: ; jsig I&gt;I
 
 ; jclass GD1GDObjectsFactory_Background extends GDObject
 ; jfield GD1GDObjectsFactory_Background jouter globals stringUtil tsUtil ANIMATION_NAMES
+; jreflect GD1GDObjectsFactory_Background globals:18:GD1SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil ANIMATION_NAMES:17:String[]
 ; jfref GD1GDObjectsFactory_Background jouter:GD1GDObjectsFactory globals:GD1SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil ANIMATION_NAMES:String[]
 ; jouter GD1GDObjectsFactory_Background GD1GDObjectsFactory
 section .data
@@ -14652,7 +14673,11 @@ f_GD1GDObjectsFactory_Background__clinit: ; jsig &gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment29">
+<xsl:text>    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
@@ -14687,11 +14712,7 @@ f_GD1GDObjectsFactory_Background__initFields: ; jsig I&gt;I
 .L1:
     push qword [rbp+16]
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment29">
-<xsl:text>    push rax
+    push rax
     call f_GD1GDObjectsFactory_Background__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -15174,7 +15195,11 @@ f_GD1GDObjectsFactory_Background__m_setAnimation_1__pS: ; jsig II&gt;I
     add rsp, 16
     test rax, rax
     jz .L6
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment30">
+<xsl:text>    push qword [rbp-8]
     push qword [rbp+24]
     call f_GD1GDObjectsFactory_Background__uget_animation ; jsig I&gt;I
     add rsp, 8
@@ -15210,11 +15235,7 @@ f_GD1GDObjectsFactory_Background__m_setAnimation_1__pS: ; jsig II&gt;I
 .L7:
     cmp qword [g_jexc], 0
     je .L10
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment30">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -15475,6 +15496,7 @@ f_GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory__m_get_3__pIIS: ; j
 
 ; jclass Title extends GDObject
 ; jfield Title jouter globals stringUtil tsUtil
+; jreflect Title globals:18:GD1SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil
 ; jfref Title jouter:GD1GDObjectsFactory globals:GD1SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil
 ; jouter Title GD1GDObjectsFactory
 section .data
@@ -15677,7 +15699,11 @@ f_Title__init_4: ; jsig IIIII&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment31">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L2
     push qword [rbp-8]
@@ -15721,11 +15747,7 @@ f_Title__new_4: ; jsig IIII&gt;I
     call f_Title__init_4 ; jsig IIIII&gt;I
     add rsp, 40
     cmp qword [g_jexc], 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment31">
-<xsl:text>    je .L1
+    je .L1
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -15933,6 +15955,7 @@ f_TitleGDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass Instruction1 extends GDObject
 ; jfield Instruction1 jouter globals stringUtil tsUtil
+; jreflect Instruction1 globals:18:GD1SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil
 ; jfref Instruction1 jouter:GD1GDObjectsFactory globals:GD1SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil
 ; jouter Instruction1 GD1GDObjectsFactory
 section .data
@@ -16196,7 +16219,11 @@ f_Instruction1__new_4: ; jsig IIII&gt;I
     mov rsp, rbp
     pop rbp
     ret
+</xsl:text>
+</xsl:template>
 
+<xsl:template name="fragment32">
+<xsl:text>
 ; jclass Instruction1GDObjectClassGDObjectFactory extends GDObjectFactory
 ; jfield Instruction1GDObjectClassGDObjectFactory jouter
 ; jfref Instruction1GDObjectClassGDObjectFactory jouter:GD1GDObjectsFactory
@@ -16230,11 +16257,7 @@ f_Instruction1GDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
     add rsp, 8
     test rax, rax
     jz .L3
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment32">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -16391,6 +16414,7 @@ f_Instruction1GDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass Instruction2 extends GDObject
 ; jfield Instruction2 jouter globals stringUtil tsUtil
+; jreflect Instruction2 globals:18:GD1SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil
 ; jfref Instruction2 jouter:GD1GDObjectsFactory globals:GD1SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil
 ; jouter Instruction2 GD1GDObjectsFactory
 section .data
@@ -16690,7 +16714,11 @@ f_Instruction2GDObjectClassGDObjectFactory__clinit: ; jsig &gt;I
     jz .L3
     push qword [rbp-8]
     push 0
-    call f_jr_fretp ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment33">
+<xsl:text>    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L3:
@@ -16742,11 +16770,7 @@ f_Instruction2GDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     add rsp, 16
     push qword [rbp+24]
     call f_GDObjectFactory__init_0 ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment33">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -16849,6 +16873,7 @@ f_Instruction2GDObjectClassGDObjectFactory__m_get_3__pIIS: ; jsig IIII&gt;I
 
 ; jclass Instruction1b extends GDObject
 ; jfield Instruction1b jouter globals stringUtil tsUtil
+; jreflect Instruction1b globals:18:GD1SpecialAnimationGlobals stringUtil:18:StringUtil tsUtil:18:TsUtil
 ; jfref Instruction1b jouter:GD1GDObjectsFactory globals:GD1SpecialAnimationGlobals stringUtil:StringUtil tsUtil:TsUtil
 ; jouter Instruction1b GD1GDObjectsFactory
 section .data
@@ -17197,7 +17222,11 @@ f_Instruction1bGDObjectClassGDObjectFactory__init_1: ; jsig II&gt;I
     push qword [rbp+24]
     push qword [rbp+16]
     call f_Instruction1bGDObjectClassGDObjectFactory__uset_jouter ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment34">
+<xsl:text>    add rsp, 16
     push qword [rbp+24]
     call f_GDObjectFactory__init_0 ; jsig I&gt;I
     add rsp, 8
@@ -17245,11 +17274,7 @@ f_Instruction1bGDObjectClassGDObjectFactory__new_1: ; jsig I&gt;I
     push qword [rbp-16]
     push qword [rbp+16]
     call f_Instruction1bGDObjectClassGDObjectFactory__init_1 ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment34">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     cmp qword [g_jexc], 0
     je .L1
     push qword [rbp-8]

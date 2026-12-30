@@ -7,6 +7,7 @@
 
 ; jclass GDRepeatEvent extends GDStandardEvent
 ; jfield GDRepeatEvent repeatNumberExpression repeatNumberExpressionSelected
+; jreflect GDRepeatEvent repeatNumberExpression:17:GDExpression repeatNumberExpressionSelected:17:boolean
 ; jprim GDRepeatEvent repeatNumberExpressionSelected
 ; jfref GDRepeatEvent repeatNumberExpression:GDExpression
 section .data

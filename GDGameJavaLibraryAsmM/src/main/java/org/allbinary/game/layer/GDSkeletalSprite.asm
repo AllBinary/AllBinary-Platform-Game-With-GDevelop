@@ -3,6 +3,7 @@
 
 ; jclass GDSkeletalSprite extends Object
 ; jfield GDSkeletalSprite fractionalMillis horizontalAnchor verticalAnchor
+; jreflect GDSkeletalSprite fractionalMillis:2:double horizontalAnchor:4:float verticalAnchor:4:float
 ; jprim GDSkeletalSprite fractionalMillis horizontalAnchor verticalAnchor
 section .data
 g_GDSkeletalSprite__sinit: dq 0
@@ -1111,6 +1112,7 @@ f_Factory__m_create_2__pII: ; jsig III>I
 
 ; jclass Texture extends Object
 ; jfield Texture width height pixels
+; jreflect Texture width:17:int height:17:int pixels:17:int[]
 ; jprim Texture width height
 ; jfref Texture pixels:int[]
 ; jouter Texture GDSkeletalSprite

@@ -7,6 +7,7 @@
 
 ; jclass GDObject extends Object
 ; jfield GDObject jsonObject type name tags variableList effectsList behaviorContentList
+; jreflect GDObject jsonObject:17:JSONObject type:17:String name:17:String tags:17:String variableList:17:BasicArrayList effectsList:17:BasicArrayList behaviorContentList:17:BasicArrayList
 ; jfref GDObject jsonObject:JSONObject type:String name:String tags:String variableList:BasicArrayList effectsList:BasicArrayList behaviorContentList:BasicArrayList
 section .data
 g_GDObject__sinit: dq 0

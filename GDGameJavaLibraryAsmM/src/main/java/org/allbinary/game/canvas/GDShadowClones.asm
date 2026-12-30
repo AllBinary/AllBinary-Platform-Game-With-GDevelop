@@ -3,6 +3,7 @@
 
 ; jclass GDShadowClones extends Object
 ; jfield GDShadowClones owner clones history head
+; jreflect GDShadowClones owner:18:GDGameLayer clones:18:ArrayList history:18:ArrayList head:2:int
 ; jprim GDShadowClones head
 ; jfref GDShadowClones owner:GDGameLayer clones:ArrayList history:ArrayList
 section .data
@@ -1593,6 +1594,7 @@ f_GDShadowClones__m_animate_14__pOOIIDDDZZZZZZZ__xGDInstructionState_GDExtension
 
 ; jclass GDShadowClones_Pose extends Object
 ; jfield GDShadowClones_Pose x y angle scaleX scaleY animation frame
+; jreflect GDShadowClones_Pose x:2:int y:2:int angle:2:short scaleX:2:float scaleY:2:float animation:2:int frame:2:int
 ; jprim GDShadowClones_Pose x y angle scaleX scaleY animation frame
 ; jouter GDShadowClones_Pose GDShadowClones
 section .data

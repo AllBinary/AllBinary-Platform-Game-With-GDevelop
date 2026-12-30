@@ -15,6 +15,7 @@
 
 ; jclass GDAnimationBehaviorBase extends Object
 ; jfield GDAnimationBehaviorBase logUtil
+; jreflect GDAnimationBehaviorBase logUtil:20:LogUtil
 ; jfref GDAnimationBehaviorBase logUtil:LogUtil
 section .data
 g_GDAnimationBehaviorBase__sinit: dq 0

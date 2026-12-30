@@ -1,5 +1,7 @@
 # Python desktop SWT game
 
+The shared JBox2D physics sources are loaded from `working_thirdpartypython/physics/jbox2d/jbox2d-libraryPy`. The package includes the upstream license at `licenses/jbox2d/LICENSE`.
+
 Run GDGenerator with `-language=Py` from GDToolJavaLibraryM after changing the Mini Space invaders game. The direct templates target the current two layouts and event structure. The other game modules come from the Python converter.
 
 Use Windows x64, CPython 3.14, a JDK with Java source-file launch, the sibling shared Python platform checkouts, installed Python platform artifacts and existing GDGamesP SWT resources. Set `$output` to a fresh absolute scratch directory and run in this project.

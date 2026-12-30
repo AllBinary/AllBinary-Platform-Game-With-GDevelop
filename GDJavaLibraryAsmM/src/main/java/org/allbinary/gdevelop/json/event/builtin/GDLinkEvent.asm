@@ -7,6 +7,7 @@
 
 ; jclass GDLinkEvent extends GDEvent
 ; jfield GDLinkEvent logUtil target includeConfig eventsGroupName includeStart includeEnd linkWasInvalid
+; jreflect GDLinkEvent logUtil:20:LogUtil target:17:String includeConfig:17:int eventsGroupName:17:String includeStart:17:int includeEnd:17:int linkWasInvalid:17:boolean
 ; jprim GDLinkEvent includeConfig includeStart includeEnd linkWasInvalid
 ; jfref GDLinkEvent logUtil:LogUtil target:String eventsGroupName:String
 section .data

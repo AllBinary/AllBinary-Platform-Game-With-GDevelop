@@ -15,6 +15,7 @@
 
 ; jclass GDSoftJoystickAnimationBehavior extends GDAnimationBehaviorBase
 ; jfield GDSoftJoystickAnimationBehavior touchMotionGestureFactory initialX initialY
+; jreflect GDSoftJoystickAnimationBehavior touchMotionGestureFactory:18:TouchMotionGestureFactory initialX:2:int initialY:2:int
 ; jprim GDSoftJoystickAnimationBehavior initialX initialY
 ; jfref GDSoftJoystickAnimationBehavior touchMotionGestureFactory:TouchMotionGestureFactory
 section .data

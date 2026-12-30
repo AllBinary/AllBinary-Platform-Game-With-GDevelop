@@ -3,6 +3,7 @@
 
 ; jclass GDBitmapText extends Object
 ; jfield GDBitmapText glyphs lineHeight wrap atlasWidth scale atlas pixels mask width height tint text recolor outlined buttonThickness buttonColor buttonPixels
+; jreflect GDBitmapText glyphs:18:HashMap lineHeight:2:int wrap:2:int atlasWidth:2:int scale:2:double atlas:2:int[] pixels:2:int[] mask:2:int[] width:2:int height:2:int tint:2:int text:2:String recolor:2:boolean outlined:2:String buttonThickness:2:int buttonColor:2:int buttonPixels:2:int[]
 ; jprim GDBitmapText lineHeight wrap atlasWidth scale width height tint recolor buttonThickness buttonColor
 ; jfref GDBitmapText glyphs:HashMap atlas:int[] pixels:int[] mask:int[] text:String outlined:String buttonPixels:int[]
 section .data

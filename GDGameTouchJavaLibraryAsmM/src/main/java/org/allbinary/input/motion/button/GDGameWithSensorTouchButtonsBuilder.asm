@@ -15,6 +15,7 @@
 
 ; jclass GDGameWithSensorTouchButtonsBuilder extends BaseTouchInput
 ; jfield GDGameWithSensorTouchButtonsBuilder logUtil
+; jreflect GDGameWithSensorTouchButtonsBuilder logUtil:20:LogUtil
 ; jfref GDGameWithSensorTouchButtonsBuilder logUtil:LogUtil
 section .data
 g_GDGameWithSensorTouchButtonsBuilder__sinit: dq 0

@@ -18,6 +18,7 @@
 
 ; jclass GDGeographicMap extends RaceTrackGeographicMap
 ; jfield GDGeographicMap map animationTileIndexArray startTimeFrameArray currentFrameArray animationArray
+; jreflect GDGeographicMap map:18:TiledMap animationTileIndexArray:18:int[] startTimeFrameArray:18:long[] currentFrameArray:18:int[] animationArray:18:MapeditorAnimation[]
 ; jfref GDGeographicMap map:TiledMap animationTileIndexArray:int[] startTimeFrameArray:long[] currentFrameArray:int[] animationArray:MapeditorAnimation[]
 section .data
 g_GDGeographicMap__sinit: dq 0
@@ -1027,7 +1028,7 @@ f_GDGeographicMap__m_setAnimations_1__pO__xBasicArrayList: ; jsig II>I
     call f_jm_get_1__hI ; jsig II>I
     add rsp, 16
     push rax
-    call f_jcast_Frame ; jsig I>I
+    call f_jcast_MapeditorFrame ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_getTileid_0 ; jsig I>I
@@ -1278,7 +1279,7 @@ f_GDGeographicMap__m_update_0: ; jsig I>I
     call f_jm_get_1__hI ; jsig II>I
     add rsp, 16
     push rax
-    call f_jcast_Frame ; jsig I>I
+    call f_jcast_MapeditorFrame ; jsig I>I
     add rsp, 8
     push rax
     call f_jr_lset ; jsig III>I

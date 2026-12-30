@@ -3,6 +3,7 @@
 
 ; jclass GDButtonEffect extends Object
 ; jfield GDButtonEffect mode state target easing start duration from to value color fromColor toColor source output width height drawWidth drawHeight thickness edge outlined outline
+; jreflect GDButtonEffect mode:2:String state:2:String target:2:String easing:2:String start:2:long duration:2:long from:2:double to:2:double value:2:double color:2:int fromColor:2:int toColor:2:int source:2:int[] output:2:int[] width:2:int height:2:int drawWidth:2:int drawHeight:2:int thickness:2:int edge:2:int outlined:2:boolean outline:2:int[]
 ; jprim GDButtonEffect start duration from to value color fromColor toColor width height drawWidth drawHeight thickness edge outlined
 ; jfref GDButtonEffect mode:String state:String target:String easing:String source:int[] output:int[] outline:int[]
 section .data

@@ -107,6 +107,28 @@ impl GDResources {
     pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;GDResources&gt;&gt;&gt; {
         return GDResources_instance.with(Clone::clone).clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            currentLayoutRequiredTotal: 0,
+            BLANK: String::new(),
+            BASE: String::new(),
+            LEFT: String::new(),
+            RIGHT: String::new(),
+            FIRE: String::new(),
+            BG_2: String::new(),
+            SPACESTATION_002: String::new(),
+            BALACTIC_BACKGROUND_H_01_VH: String::new(),
+            PLAYER_18_25_SPACE_SHIPS_46: String::new(),
+            LASER: String::new(),
+            BOMB: String::new(),
+            A18_25_SPACE_SHIPS_05: String::new(),
+            A18_25_SPACE_SHIPS_29: String::new(),
+            A18_25_SPACE_SHIPS_44: String::new(),
+            resourceStringArray: Vec::new(),
+        }
+    }
 }
 
 </xsl:text>

@@ -15,6 +15,7 @@
 
 ; jclass SliderAnimationInterfaceFactory extends CompoundAnimationInterfaceFactory
 ; jfield SliderAnimationInterfaceFactory width height scaleProperties
+; jreflect SliderAnimationInterfaceFactory width:2:int height:2:int scaleProperties:1:ScaleProperties
 ; jprim SliderAnimationInterfaceFactory width height
 ; jfref SliderAnimationInterfaceFactory scaleProperties:ScaleProperties
 section .data

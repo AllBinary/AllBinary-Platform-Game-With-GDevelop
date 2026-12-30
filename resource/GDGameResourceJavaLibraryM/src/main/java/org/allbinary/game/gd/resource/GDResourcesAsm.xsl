@@ -25,6 +25,7 @@
 
 ; jclass GDResources extends Object
 ; jfield GDResources currentLayoutRequiredTotal BLANK BASE LEFT RIGHT FIRE BG_2 SPACESTATION_002 BALACTIC_BACKGROUND_H_01_VH PLAYER_18_25_SPACE_SHIPS_46 LASER BOMB A18_25_SPACE_SHIPS_05 A18_25_SPACE_SHIPS_29 A18_25_SPACE_SHIPS_44 resourceStringArray
+; jreflect GDResources currentLayoutRequiredTotal:1:int BLANK:17:String BASE:17:String LEFT:17:String RIGHT:17:String FIRE:17:String BG_2:17:String SPACESTATION_002:17:String BALACTIC_BACKGROUND_H_01_VH:17:String PLAYER_18_25_SPACE_SHIPS_46:17:String LASER:17:String BOMB:17:String A18_25_SPACE_SHIPS_05:17:String A18_25_SPACE_SHIPS_29:17:String A18_25_SPACE_SHIPS_44:17:String resourceStringArray:17:String[]
 ; jprim GDResources currentLayoutRequiredTotal
 ; jfref GDResources BLANK:String BASE:String LEFT:String RIGHT:String FIRE:String BG_2:String SPACESTATION_002:String BALACTIC_BACKGROUND_H_01_VH:String PLAYER_18_25_SPACE_SHIPS_46:String LASER:String BOMB:String A18_25_SPACE_SHIPS_05:String A18_25_SPACE_SHIPS_29:String A18_25_SPACE_SHIPS_44:String resourceStringArray:String[]
 section .data
@@ -442,7 +443,11 @@ f_GDResources__initFields: ; jsig I&gt;I
     push 6
     push qword [rbp+16]
     call f_GDResources__uget_SPACESTATION_002 ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    add rsp, 8
     push rax
     call f_jr_elementSet ; jsig III&gt;I
     add rsp, 24
@@ -458,11 +463,7 @@ f_GDResources__initFields: ; jsig I&gt;I
     push 8
     push qword [rbp+16]
     call f_GDResources__uget_PLAYER_18_25_SPACE_SHIPS_46 ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jr_elementSet ; jsig III&gt;I
     add rsp, 24

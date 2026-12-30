@@ -5,7 +5,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::javax::microedition::lcdui::Graphics::Graphics;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
 use crate::java::util::ArrayList::ArrayList;
 use crate::java::util::Collections::Collections;
 use crate::java::util::PriorityQueue::PriorityQueue;
@@ -28,9 +28,9 @@ macro_rules! jcall {
 pub struct GDPathMotion {
     pub provider: Option<Rc<RefCell<dyn Navigation>>>,
     pub obstacles: Option<Rc<RefCell<ArrayList<crate::JavaObject>>>>,
-    pub speedLimits: Option<Rc<RefCell<WeakHashMap<Option<Rc<RefCell<GDGameLayer>>>, Option<f64>>>>>,
-    pub grids: Option<Rc<RefCell<WeakHashMap<Option<Rc<RefCell<GDGameLayer>>>, Vec<i32>>>>>,
-    pub routes: Option<Rc<RefCell<WeakHashMap<Option<Rc<RefCell<GDGameLayer>>>, Option<Rc<RefCell<Route>>>>>>>,
+    pub speedLimits: Option<Rc<RefCell<WeakHashMap<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, Option<f64>>>>>,
+    pub grids: Option<Rc<RefCell<WeakHashMap<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, Vec<i32>>>>>,
+    pub routes: Option<Rc<RefCell<WeakHashMap<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, Option<Rc<RefCell<Route>>>>>>>,
     pub navigationCells: String,
     pub originX: i32,
     pub originY: i32,
@@ -87,37 +87,37 @@ impl GDPathMotion {
     }
     
 
-    pub fn movingAround(&mut self, mut layer: Option<Rc<RefCell<GDGameLayer>>>, mut angle: f64, mut tolerance: f64) -> bool {
+    pub fn movingAround(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut angle: f64, mut tolerance: f64) -> bool {
         let mut route: Option<Rc<RefCell<Route>>> = jcall!(self.routes).get(layer.clone());
-        return route.is_some() && ({ let java_field = jcall!(route).speed.clone(); java_field }) > 0.0 && (((({ let java_field = jcall!(route).heading.clone(); java_field }) - angle, 360) as f64).IEEEremainder()).abs() <= tolerance;
+        return !crate::java::lang::JavaSelf::java_is_null(&(route)) && ({ let java_field = jcall!(route).speed.clone(); java_field }) > 0.0 && (((({ let java_field = jcall!(route).heading.clone(); java_field }) - angle, 360) as f64).IEEEremainder()).abs() <= tolerance;
     }
     
 
-    pub fn speed(&mut self, mut layer: Option<Rc<RefCell<GDGameLayer>>>) -> f64 {
+    pub fn speed(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>) -> f64 {
         let mut route: Option<Rc<RefCell<Route>>> = jcall!(self.routes).get(layer.clone());
-        return (if route.is_none() { 0.0 } else { ({ let java_field = jcall!(route).speed.clone(); java_field }).clone() });
+        return (if crate::java::lang::JavaSelf::java_is_null(&(route)) { 0.0 } else { ({ let java_field = jcall!(route).speed.clone(); java_field }).clone() });
     }
     
 
-    pub fn found(&mut self, mut layer: Option<Rc<RefCell<GDGameLayer>>>) -> bool {
+    pub fn found(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>) -> bool {
         let mut route: Option<Rc<RefCell<Route>>> = jcall!(self.routes).get(layer.clone());
-        return route.is_some() && !({ let java_field = jcall!(route).pending.clone(); java_field }) && !({ let java_field = jcall!(route).failedRefresh.clone(); java_field }) && !jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).isEmpty();
+        return !crate::java::lang::JavaSelf::java_is_null(&(route)) && !({ let java_field = jcall!(route).pending.clone(); java_field }) && !({ let java_field = jcall!(route).failedRefresh.clone(); java_field }) && !jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).isEmpty();
     }
     
 
-    pub fn paint(&mut self, mut layer: Option<Rc<RefCell<GDGameLayer>>>, mut graphics: Option<Rc<RefCell<Graphics>>>, mut x: i32, mut y: i32) {
+    pub fn paint(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
         let mut route: Option<Rc<RefCell<Route>>> = jcall!(self.routes).get(layer.clone());
-        if route.is_none() || ({ let java_field = jcall!(route).pending.clone(); java_field }) {
+        if crate::java::lang::JavaSelf::java_is_null(&(route)) || ({ let java_field = jcall!(route).pending.clone(); java_field }) {
             return;
         }
         let mut previous: i32 = jcall!(graphics).getColor();
         jcall!(graphics).setColor(0x4a4a4a);
-        let mut startX: i32 = x + ({ let java_field = jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).width.clone(); java_field }) / 2;
-        let mut startY: i32 = y + ({ let java_field = jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).height.clone(); java_field }) / 2;
+        let mut startX: i32 = x + ({ let java_field = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().width.clone(); java_field }) / 2;
+        let mut startY: i32 = y + ({ let java_field = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().height.clone(); java_field }) / 2;
         for index in ({ let java_bound = ({ let java_field = jcall!(route).next.clone(); java_field }); java_bound }..{ let java_bound = jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).size(); java_bound }) {
             let mut node: Vec<i32> = jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).get(index.clone());
-            let mut nextX: i32 = x + node[(0) as usize] - jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).X() + ({ let java_field = jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).width.clone(); java_field }) / 2;
-            let mut nextY: i32 = y + node[(1) as usize] - jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).Y() + ({ let java_field = jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).height.clone(); java_field }) / 2;
+            let mut nextX: i32 = x + node[(0) as usize] - jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).X() + ({ let java_field = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().width.clone(); java_field }) / 2;
+            let mut nextY: i32 = y + node[(1) as usize] - jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).Y() + ({ let java_field = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().height.clone(); java_field }) / 2;
             jcall!(graphics).drawLine(startX.clone(), startY.clone(), nextX.clone(), nextY.clone());
             jcall!(graphics).drawLine(startX.clone(), startY + 1, nextX.clone(), nextY + 1);
             startX = nextX.clone();
@@ -127,18 +127,18 @@ impl GDPathMotion {
     }
     
 
-    pub fn limit(&mut self, mut layer: Option<Rc<RefCell<GDGameLayer>>>) -> f64 {
+    pub fn limit(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>) -> f64 {
         return jcall!(self.speedLimits).getOrDefault(layer.clone(), 0.0);
     }
     
 
-    pub fn setSpeedLimit(&mut self, mut layer: Option<Rc<RefCell<GDGameLayer>>>, mut limit: f64) {
+    pub fn setSpeedLimit(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut limit: f64) {
         { let java_receiver = self.speedLimits.clone(); let java_arguments = (layer.clone(), (0).max(limit),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
     }
     
 
-    pub fn containsObstacle(&mut self, mut obstacle: Option<Rc<RefCell<GDGameLayer>>>) -> bool {
-        return !self.navigationCells.is_empty() && self.navigationObstacles.contains(&format!("{}{}", format!("{}{}", String::from("|"), ({ let java_field = jcall!(({ let java_field = jcall!(obstacle).gdObject.clone(); java_field })).name.clone(); java_field })), String::from("|")));
+    pub fn containsObstacle(&mut self, mut obstacle: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>) -> bool {
+        return ({ let java_value = !self.navigationCells.is_empty(); java_value }) && self.navigationObstacles.contains(&format!("{}{}", format!("{}{}", String::from("|"), ({ let java_field = jcall!(({ let java_field = jcall!(obstacle).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().name.clone(); java_field })), String::from("|")));
     }
     
 
@@ -149,7 +149,7 @@ impl GDPathMotion {
     
 
     pub fn setNavigation(&mut self, mut cells: String, mut x: i32, mut y: i32, mut width: i32, mut height: i32, mut cellWidth: i32, mut cellHeight: i32, mut obstacles: String) {
-        if self.columns == width && self.rows == height && self.originX == x && self.originY == y && self.cellWidth == cellWidth && self.cellHeight == cellHeight && (self.navigationCells == cells.clone()) && (self.navigationObstacles == obstacles.clone()) {
+        if ({ let java_value = self.columns == width && self.rows == height && self.originX == x && self.originY == y && self.cellWidth == cellWidth && self.cellHeight == cellHeight && (self.navigationCells == cells.clone()); java_value }) && (self.navigationObstacles == obstacles.clone()) {
             return;
         }
         if (cells.chars().count() as i32) != width * height || cellWidth < 1 || cellHeight < 1 {
@@ -167,29 +167,29 @@ impl GDPathMotion {
     }
     
 
-    pub fn distanceSquared(&mut self, mut layer: Option<Rc<RefCell<GDGameLayer>>>) -> i32 {
+    pub fn distanceSquared(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>) -> i32 {
         let mut route: Option<Rc<RefCell<Route>>> = jcall!(self.routes).get(layer.clone());
-        if route.is_none() {
+        if crate::java::lang::JavaSelf::java_is_null(&(route)) {
             return 0;
         }
-        let mut dx: f64 = ((jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).X() - ({ let java_field = jcall!(route).targetX.clone(); java_field })) as f64);
-        let mut dy: f64 = ((jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).Y() - ({ let java_field = jcall!(route).targetY.clone(); java_field })) as f64);
+        let mut dx: f64 = ((jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).X() - ({ let java_field = jcall!(route).targetX.clone(); java_field })) as f64);
+        let mut dy: f64 = ((jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).Y() - ({ let java_field = jcall!(route).targetY.clone(); java_field })) as f64);
         return (((dx * dx + dy * dy)) as i32);
     }
     
 
-    pub fn moving(&mut self, mut layer: Option<Rc<RefCell<GDGameLayer>>>) -> bool {
-        return self.found(layer.clone()) && self.speed(layer.clone()) > 0.0;
+    pub fn moving(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>) -> bool {
+        return ({ let java_value = self.found(layer.clone()); java_value }) && self.speed(layer.clone()) > 0.0;
     }
     
 
-    pub fn reached(&mut self, mut layer: Option<Rc<RefCell<GDGameLayer>>>) -> bool {
+    pub fn reached(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>) -> bool {
         return !jcall!(self.routes).containsKey(layer.clone());
     }
     
 
     // throws Exception
-    pub fn stepNavigation(&mut self, mut layer: Option<Rc<RefCell<GDGameLayer>>>, mut state: Option<Rc<RefCell<GDInstructionState>>>, mut behavior: String, mut elapsed: i64, mut speed: f64, mut acceleration: f64, mut rotate: bool, mut rotation: f64, mut offset: f64, mut prefix: String, mut directions: i32, mut directionOffset: f64) {
+    pub fn stepNavigation(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut state: Option<Rc<RefCell<GDInstructionState>>>, mut behavior: String, mut elapsed: i64, mut speed: f64, mut acceleration: f64, mut rotate: bool, mut rotation: f64, mut offset: f64, mut prefix: String, mut directions: i32, mut directionOffset: f64) {
         if !jcall!(state).enabled(layer.clone(), behavior.clone()) {
             jcall!(self.routes).remove(layer.clone());
             return;
@@ -197,14 +197,14 @@ impl GDPathMotion {
         let mut width: i32 = (1).max(self.cellWidth);
         let mut height: i32 = (1).max(self.cellHeight);
         { let java_arguments = (layer.clone(), elapsed.clone(), width.clone(), height.clone(), true, speed.clone(), acceleration.clone(), rotate.clone(), rotation.clone(), offset.clone(), 0, self.originX.clone(), self.originY.clone(),); self.step(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5, java_arguments.6, java_arguments.7, java_arguments.8, java_arguments.9, java_arguments.10, java_arguments.11, java_arguments.12) };
-        if !self.moving(layer.clone()) || directions <= 0 || ({ let java_value = prefix.is_empty(); java_value }) {
+        if ({ let java_value = !self.moving(layer.clone()) || directions <= 0; java_value }) || ({ let java_value = prefix.is_empty(); java_value }) {
             return;
         }
         let mut route: Option<Rc<RefCell<Route>>> = jcall!(self.routes).get(layer.clone());
         let mut angle: f64 = ({ let java_field = jcall!(route).heading.clone(); java_field }) - directionOffset;
         let mut direction: i32 = ((((((angle * ((directions) as f64) / 360.0) as f64).round() as i64) as i32), directions.clone()) as f64).floorMod();
-        let mut animation: String = jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).getAnimation(format!("{}{}", prefix, direction));
-        if jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).setAnimation(animation.clone()) {
+        let mut animation: String = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).getAnimation(format!("{}{}", prefix, direction));
+        if { let java_arguments = (animation.clone(),); crate::org::allbinary::game::layout::GDObject::GDObjectDyn::setAnimation(jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })), java_arguments.0) } {
             jcall!(layer).resetAnimation();
         }
     }
@@ -225,20 +225,20 @@ impl GDPathMotion {
     }
     
 
-    pub fn obstacles(&mut self, mut objects: Option<Rc<RefCell<BasicArrayList>>>, mut blocked: bool, mut cost: f64) {
-        { let java_receiver = self.obstacles.clone(); let java_arguments = (crate::java_into_object(Obstacle::new(objects.clone(), (if blocked { ((-1) as f64) } else { (1).max(cost) }))),); jcall!(java_receiver).add(java_arguments.0); };
+    pub fn obstacles(&mut self, mut objects: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut blocked: bool, mut cost: f64) {
+        { let java_receiver = self.obstacles.clone(); let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(Obstacle::new(objects.clone(), { let java_argument = (if blocked { ((-1) as f64) } else { (1).max(cost) }); java_argument })),); jcall!(java_receiver).add(java_arguments.0); };
     }
     
 
     // throws Exception
-    pub fn destination(&mut self, mut layer: Option<Rc<RefCell<GDGameLayer>>>, mut x: i32, mut y: i32) {
+    pub fn destination(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut x: i32, mut y: i32) {
         let mut previous: Option<Rc<RefCell<Route>>> = jcall!(self.routes).get(layer.clone());
-        if previous.is_some() && ({ let java_field = jcall!(previous).targetX.clone(); java_field }) == x && ({ let java_field = jcall!(previous).targetY.clone(); java_field }) == y {
+        if !crate::java::lang::JavaSelf::java_is_null(&(previous)) && ({ let java_field = jcall!(previous).targetX.clone(); java_field }) == x && ({ let java_field = jcall!(previous).targetY.clone(); java_field }) == y {
             jcall!(previous).failedRefresh = false;
             return;
         }
-        let mut route: Option<Rc<RefCell<Route>>> = Route::new(({ let java_field = jcall!(layer).gdObject.clone(); java_field }).clone(), x.clone(), y.clone());
-        if previous.is_some() && ((({ let java_field = jcall!(previous).x.clone(); java_field }).clone()) as f64).round() as i64 == ((jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).X()) as i64) && ((({ let java_field = jcall!(previous).y.clone(); java_field }).clone()) as f64).round() as i64 == ((jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).Y()) as i64) {
+        let mut route: Option<Rc<RefCell<Route>>> = Route::new(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone(), x.clone(), y.clone());
+        if ({ let java_value = !crate::java::lang::JavaSelf::java_is_null(&(previous)) && ({ let java_value = ((({ let java_field = jcall!(previous).x.clone(); java_field }).clone()) as f64).round() as i64; java_value }) == ((jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).X()) as i64); java_value }) && ({ let java_value = ((({ let java_field = jcall!(previous).y.clone(); java_field }).clone()) as f64).round() as i64; java_value }) == ((jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).Y()) as i64) {
             jcall!(route).x = ({ let java_field = jcall!(previous).x.clone(); java_field }).clone();
             jcall!(route).y = ({ let java_field = jcall!(previous).y.clone(); java_field }).clone();
             jcall!(route).speed = ({ let java_field = jcall!(previous).speed.clone(); java_field }).clone();
@@ -249,7 +249,7 @@ impl GDPathMotion {
         let mut grid: Vec<i32> = jcall!(self.grids).get(layer.clone());
         if !grid.is_empty() {
             self.plan(route.clone(), layer.clone(), grid[(0) as usize].clone(), grid[(1) as usize].clone(), grid[(2) as usize] != 0, grid[(3) as usize].clone(), grid[(4) as usize].clone(), grid[(5) as usize].clone());
-            if jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).isEmpty() && previous.is_some() && ({ let java_field = jcall!(previous).next.clone(); java_field }) < jcall!(({ let java_field = jcall!(previous).points.clone(); java_field })).size() && ((({ let java_field = jcall!(previous).x.clone(); java_field }).clone()) as f64).round() as i64 == ((jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).X()) as i64) && ((({ let java_field = jcall!(previous).y.clone(); java_field }).clone()) as f64).round() as i64 == ((jcall!(({ let java_field = jcall!(layer).gdObject.clone(); java_field })).Y()) as i64) {
+            if ({ let java_value = ({ let java_value = ({ let java_value = jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).isEmpty() && !crate::java::lang::JavaSelf::java_is_null(&(previous)); java_value }) && ({ let java_field = jcall!(previous).next.clone(); java_field }) < jcall!(({ let java_field = jcall!(previous).points.clone(); java_field })).size(); java_value }) && ({ let java_value = ((({ let java_field = jcall!(previous).x.clone(); java_field }).clone()) as f64).round() as i64; java_value }) == ((jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).X()) as i64); java_value }) && ({ let java_value = ((({ let java_field = jcall!(previous).y.clone(); java_field }).clone()) as f64).round() as i64; java_value }) == ((jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).Y()) as i64) {
                 jcall!(previous).failedRefresh = true;
                 jcall!(self.routes).put(layer.clone(), previous.clone());
             }
@@ -281,13 +281,13 @@ impl GDPathMotion {
             let java_list = (self.obstacles).clone();
             for java_index in 0..jcall!(java_list).size() {
                 let mut set: Option<Rc<RefCell<Obstacle>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_list).get(java_index));
-            for i in (0..{ let java_bound = jcall!(({ let java_field = jcall!(set).objects.clone(); java_field })).size(); java_bound }) {
-                let mut obstacle: Option<Rc<RefCell<GDGameLayer>>> = (jcall!(({ let java_field = jcall!(set).objects.clone(); java_field })).get(i.clone())).clone();
-                if jcall!(obstacle).isDestroyed() {
+            for i in (0..{ let java_bound = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(set).objects.clone(); java_field }))) }; java_bound }) {
+                let mut obstacle: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = { let erased = ({ let java_arguments = (i.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(({ let java_field = jcall!(set).objects.clone(); java_field })), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>) }) };
+                if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(obstacle)) } {
                     continue;
                 }
-                let mut obj: Option<Rc<RefCell<GDObject>>> = ({ let java_field = jcall!(obstacle).gdObject.clone(); java_field }).clone();
-                if x >= jcall!(obj).X() - borderX && x < jcall!(obj).X() + ({ let java_field = jcall!(obj).width.clone(); java_field }) + borderX && y >= jcall!(obj).Y() - borderY && y < jcall!(obj).Y() + ({ let java_field = jcall!(obj).height.clone(); java_field }) + borderY {
+                let mut obj: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>>> = ({ let java_field = jcall!(obstacle).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone();
+                if ({ let java_value = ({ let java_value = ({ let java_value = x >= jcall!(obj).X() - borderX; java_value }) && x < jcall!(obj).X() + ({ let java_field = jcall!(obj).as_GDObject_mut().width.clone(); java_field }) + borderX; java_value }) && y >= jcall!(obj).Y() - borderY; java_value }) && y < jcall!(obj).Y() + ({ let java_field = jcall!(obj).as_GDObject_mut().height.clone(); java_field }) + borderY {
                     if ({ let java_field = jcall!(set).cost.clone(); java_field }) < 0.0 {
                         return ((-1) as f64);
                     }
@@ -301,15 +301,15 @@ impl GDPathMotion {
     
 
     // throws Exception
-    pub fn plan(&mut self, mut route: Option<Rc<RefCell<Route>>>, mut layer: Option<Rc<RefCell<GDGameLayer>>>, mut width: i32, mut height: i32, mut diagonal: bool, mut border: i32, mut offsetX: i32, mut offsetY: i32) {
+    pub fn plan(&mut self, mut route: Option<Rc<RefCell<Route>>>, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut width: i32, mut height: i32, mut diagonal: bool, mut border: i32, mut offsetX: i32, mut offsetY: i32) {
         jcall!(route).pending = false;
-        let mut obj: Option<Rc<RefCell<GDObject>>> = ({ let java_field = jcall!(layer).gdObject.clone(); java_field }).clone();
+        let mut obj: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>>> = ({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone();
         if !match (&self.provider, &GDPathMotion_GRID.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            { let java_arguments = (jcall!(obj).X(), jcall!(obj).Y(), ({ let java_field = jcall!(route).targetX.clone(); java_field }).clone(), ({ let java_field = jcall!(route).targetY.clone(); java_field }).clone(), ({ let java_field = jcall!(route).points.clone(); java_field }).clone(),); self.findRoute(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4) };
+            { let java_arguments = ({ let java_argument = jcall!(obj).X(); java_argument }, jcall!(obj).Y(), ({ let java_field = jcall!(route).targetX.clone(); java_field }).clone(), ({ let java_field = jcall!(route).targetY.clone(); java_field }).clone(), ({ let java_field = jcall!(route).points.clone(); java_field }).clone(),); self.findRoute(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4) };
             return;
         }
-        let mut halfWidth: i32 = (if jcall!(layer).hasPathOrigin() || !self.navigationCells.is_empty() { 0 } else { ({ let java_field = jcall!(obj).width.clone(); java_field }) / 2 });
-        let mut halfHeight: i32 = (if jcall!(layer).hasPathOrigin() || !self.navigationCells.is_empty() { 0 } else { ({ let java_field = jcall!(obj).height.clone(); java_field }) / 2 });
+        let mut halfWidth: i32 = (if ({ let java_value = jcall!(layer).hasPathOrigin(); java_value }) || !self.navigationCells.is_empty() { 0 } else { ({ let java_field = jcall!(obj).as_GDObject_mut().width.clone(); java_field }) / 2 });
+        let mut halfHeight: i32 = (if ({ let java_value = jcall!(layer).hasPathOrigin(); java_value }) || !self.navigationCells.is_empty() { 0 } else { ({ let java_field = jcall!(obj).as_GDObject_mut().height.clone(); java_field }) / 2 });
         let mut borderX: i32 = halfWidth + border;
         let mut borderY: i32 = halfHeight + border;
         let mut sx: i32 = ((jcall!(obj).X() + halfWidth - offsetX, width.clone()) as f64).floorDiv();
@@ -358,7 +358,7 @@ impl GDPathMotion {
                     let mut px: i32 = offsetX + (x + dx + left) * width + width / 2;
                     let mut py: i32 = offsetY + (y + dy + top) * height + height / 2;
                     let mut cost: f64 = self.cellCost(costs.clone(), next.clone(), px.clone(), py.clone(), borderX.clone(), borderY.clone());
-                    if cost < 0.0 || (dx * dy != 0 && (self.cellCost(costs.clone(), next - dx, px - dx * width, py.clone(), borderX.clone(), borderY.clone()) < 0.0 || self.cellCost(costs.clone(), next - dy * cols, px.clone(), py - dy * height, borderX.clone(), borderY.clone()) < 0.0)) {
+                    if cost < 0.0 || (dx * dy != 0 && (({ let java_value = self.cellCost(costs.clone(), next - dx, px - dx * width, py.clone(), borderX.clone(), borderY.clone()) < 0.0; java_value }) || self.cellCost(costs.clone(), next - dy * cols, px.clone(), py - dy * height, borderX.clone(), borderY.clone()) < 0.0)) {
                         continue;
                     }
                     let mut d: f64 = distances[(id) as usize] + ((dx * width, dy * height) as f64).hypot() * cost;
@@ -367,7 +367,7 @@ impl GDPathMotion {
                     }
                     distances[(next) as usize] = d.clone();
                     parent[(next) as usize] = id.clone();
-                    jcall!(queue).add(Node::new(next.clone(), d + (((tx - x - dx - left) * width, (ty - y - dy - top) * height) as f64).hypot()));
+                    { let java_receiver = queue.clone(); let java_arguments = (Node::new(next.clone(), { let java_argument = d + (((tx - x - dx - left) * width, (ty - y - dy - top) * height) as f64).hypot(); java_argument }),); jcall!(java_receiver).add(java_arguments.0); };
                 }
             }
         }
@@ -390,36 +390,36 @@ impl GDPathMotion {
 
     // throws Exception
     pub fn findRoute(&mut self, mut x: i32, mut y: i32, mut tx: i32, mut ty: i32, mut points: Option<Rc<RefCell<ArrayList<crate::JavaObject>>>>) {
-        if !self.traversable(x.clone(), y.clone()) || !self.traversable(tx.clone(), ty.clone()) {
+        if ({ let java_value = !self.traversable(x.clone(), y.clone()); java_value }) || !self.traversable(tx.clone(), ty.clone()) {
             return;
         }
-        let mut path: Vec<f32> = { let java_receiver = self.provider.clone(); let java_arguments = (((x - self.originX, self.cellWidth.clone()) as f64).floorDiv() + 0.5_f32, ((y - self.originY, self.cellHeight.clone()) as f64).floorDiv() + 0.5_f32, ((tx - self.originX, self.cellWidth.clone()) as f64).floorDiv() + 0.5_f32, ((ty - self.originY, self.cellHeight.clone()) as f64).floorDiv() + 0.5_f32,); let java_result = jcall!(java_receiver).findPath(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); java_result };
+        let mut path: Vec<f32> = { let java_receiver = self.provider.clone(); let java_arguments = ({ let java_argument = ((x - self.originX, self.cellWidth.clone()) as f64).floorDiv() + 0.5_f32; java_argument }, { let java_argument = ((y - self.originY, self.cellHeight.clone()) as f64).floorDiv() + 0.5_f32; java_argument }, { let java_argument = ((tx - self.originX, self.cellWidth.clone()) as f64).floorDiv() + 0.5_f32; java_argument }, ((ty - self.originY, self.cellHeight.clone()) as f64).floorDiv() + 0.5_f32,); let java_result = jcall!(java_receiver).findPath(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); java_result };
         if (path.len() as i32) == 0 {
             return;
         }
         for i in (3..(path.len() as i32) - 3).step_by((3) as usize) {
-            jcall!(points).add(crate::java_into_object(vec![self.originX + ((path[(i) as usize] * ((self.cellWidth) as f32)) as f32).round() as i32, self.originY + ((path[(i + 1) as usize] * ((self.cellHeight) as f32)) as f32).round() as i32]));
+            { let java_receiver = points.clone(); let java_arguments = (crate::java_into_object(vec![self.originX + ((path[(i) as usize] * ((self.cellWidth) as f32)) as f32).round() as i32, self.originY + ((path[(i + 1) as usize] * ((self.cellHeight) as f32)) as f32).round() as i32]),); jcall!(java_receiver).add(java_arguments.0); };
         }
         jcall!(points).add(crate::java_into_object(vec![tx.clone(), ty.clone()]));
     }
     
 
     // throws Exception
-    pub fn step(&mut self, mut layer: Option<Rc<RefCell<GDGameLayer>>>, mut milliseconds: i64, mut cellWidth: i32, mut cellHeight: i32, mut diagonal: bool, mut speed: f64, mut acceleration: f64, mut rotate: bool, mut rotationSpeed: f64, mut offset: f64, mut border: i32, mut offsetX: i32, mut offsetY: i32) {
+    pub fn step(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut milliseconds: i64, mut cellWidth: i32, mut cellHeight: i32, mut diagonal: bool, mut speed: f64, mut acceleration: f64, mut rotate: bool, mut rotationSpeed: f64, mut offset: f64, mut border: i32, mut offsetX: i32, mut offsetY: i32) {
         let mut route: Option<Rc<RefCell<Route>>> = jcall!(self.routes).get(layer.clone());
         if !jcall!(self.grids).containsKey(layer.clone()) {
             { let java_receiver = self.grids.clone(); let java_arguments = (layer.clone(), vec![(1).max(cellWidth), (1).max(cellHeight), (if diagonal { 1 } else { 0 }), border.clone(), offsetX.clone(), offsetY.clone()],); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
         }
-        if route.is_none() || milliseconds <= 0_i64 {
+        if crate::java::lang::JavaSelf::java_is_null(&(route)) || milliseconds <= 0_i64 {
             return;
         }
-        let mut obj: Option<Rc<RefCell<GDObject>>> = ({ let java_field = jcall!(layer).gdObject.clone(); java_field }).clone();
+        let mut obj: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>>> = ({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone();
         if ({ let java_field = jcall!(route).pending.clone(); java_field }) {
-            { let java_arguments = (route.clone(), layer.clone(), (1).max(cellWidth), (1).max(cellHeight), diagonal.clone(), border.clone(), offsetX.clone(), offsetY.clone(),); self.plan(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5, java_arguments.6, java_arguments.7) };
+            { let java_arguments = (route.clone(), layer.clone(), { let java_argument = (1).max(cellWidth); java_argument }, (1).max(cellHeight), diagonal.clone(), border.clone(), offsetX.clone(), offsetY.clone(),); self.plan(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5, java_arguments.6, java_arguments.7) };
         }
         let mut seconds: f64 = ((milliseconds) as f64) * 0.001;
         let mut limitSpeed: f64 = jcall!(self.speedLimits).getOrDefault(layer.clone(), speed.clone());
-        jcall!(route).speed = (if acceleration > 0.0 { (limitSpeed).min(({ let java_field = jcall!(route).speed.clone(); java_field }) + acceleration * seconds) } else { limitSpeed.clone() });
+        jcall!(route).speed = { let assigned = (if acceleration > 0.0 { (limitSpeed).min(({ let java_field = jcall!(route).speed.clone(); java_field }) + acceleration * seconds) } else { limitSpeed.clone() }); assigned };
         let mut remaining: f64 = ({ let java_field = jcall!(route).speed.clone(); java_field }) * seconds;
         while ({ let java_field = jcall!(route).next.clone(); java_field }) < jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).size() && remaining > 0.0 {
             let mut point: Vec<i32> = jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).get(({ let java_field = jcall!(route).next.clone(); java_field }).clone());
@@ -433,7 +433,7 @@ impl GDPathMotion {
                 let mut turn: f64 = ((({ let java_field = jcall!(route).heading.clone(); java_field }) + offset - ({ let java_field = jcall!(route).angle.clone(); java_field }), 360) as f64).IEEEremainder();
                 let mut limit: f64 = rotationSpeed * seconds;
                 jcall!(route).angle += (-limit).max((turn).min(limit));
-                jcall!(obj).setAngle2(((((({ let java_field = jcall!(route).angle.clone(); java_field }).clone()) as f64).round() as i64) as i16), layer.clone());
+                { let java_receiver = obj.clone(); let java_arguments = (((((({ let java_field = jcall!(route).angle.clone(); java_field }).clone()) as f64).round() as i64) as i16), layer.clone(),); jcall!(java_receiver).setAngle2(java_arguments.0, java_arguments.1); };
             }
             if distance <= remaining {
                 jcall!(route).x = { let java_value = (((point[(0) as usize]) as f64)).clone(); java_value }.clone();
@@ -447,12 +447,31 @@ impl GDPathMotion {
             }
         }
         if !jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).isEmpty() {
-            jcall!(obj).setX_int(((((({ let java_field = jcall!(route).x.clone(); java_field }).clone()) as f64).round() as i64) as i32));
-            jcall!(obj).setY_int(((((({ let java_field = jcall!(route).y.clone(); java_field }).clone()) as f64).round() as i64) as i32));
+            { let java_receiver = obj.clone(); let java_arguments = (((((({ let java_field = jcall!(route).x.clone(); java_field }).clone()) as f64).round() as i64) as i32),); jcall!(java_receiver).as_GDObject_mut().setX_int(java_arguments.0); };
+            { let java_receiver = obj.clone(); let java_arguments = (((((({ let java_field = jcall!(route).y.clone(); java_field }).clone()) as f64).round() as i64) as i32),); jcall!(java_receiver).as_GDObject_mut().setY_int(java_arguments.0); };
             jcall!(layer).updatePosition();
         }
         if ({ let java_field = jcall!(route).next.clone(); java_field }) >= jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).size() {
             jcall!(self.routes).remove(layer.clone());
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            provider: None,
+            obstacles: None,
+            speedLimits: None,
+            grids: None,
+            routes: None,
+            navigationCells: String::new(),
+            originX: 0,
+            originY: 0,
+            columns: 0,
+            rows: 0,
+            cellWidth: 0,
+            cellHeight: 0,
+            navigationObstacles: String::new(),
         }
     }
 }
@@ -473,7 +492,7 @@ pub trait NavigationFactory: std::any::Any + crate::java::lang::Object::JavaObje
 
 
 pub struct Obstacle {
-    pub objects: Option<Rc<RefCell<BasicArrayList>>>,
+    pub objects: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub cost: f64,
 }
 
@@ -485,7 +504,7 @@ impl Obstacle {
     }
         
 
-        pub fn new_struct(mut objects: Option<Rc<RefCell<BasicArrayList>>>, mut cost: f64) -> Self {
+        pub fn new_struct(mut objects: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut cost: f64) -> Self {
             let mut this = Self {
             objects: None,
             cost: 0.0,
@@ -495,7 +514,7 @@ impl Obstacle {
             this
         }
 
-        pub fn new(mut objects: Option<Rc<RefCell<BasicArrayList>>>, mut cost: f64) -> Option<Rc<RefCell<Self>>> {
+        pub fn new(mut objects: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut cost: f64) -> Option<Rc<RefCell<Self>>> {
             Some(Rc::new(RefCell::new(Self::new_struct(objects, cost))))
         }
 }
@@ -556,7 +575,7 @@ impl Route {
     }
         
 
-        pub fn new_struct(mut anyType: Option<Rc<RefCell<GDObject>>>, mut x: i32, mut y: i32) -> Self {
+        pub fn new_struct(mut anyType: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>>>, mut x: i32, mut y: i32) -> Self {
             let mut this = Self {
             points: None,
             x: 0.0,
@@ -580,7 +599,7 @@ impl Route {
             this
         }
 
-        pub fn new(mut anyType: Option<Rc<RefCell<GDObject>>>, mut x: i32, mut y: i32) -> Option<Rc<RefCell<Self>>> {
+        pub fn new(mut anyType: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>>>, mut x: i32, mut y: i32) -> Option<Rc<RefCell<Self>>> {
             Some(Rc::new(RefCell::new(Self::new_struct(anyType, x, y))))
         }
 }

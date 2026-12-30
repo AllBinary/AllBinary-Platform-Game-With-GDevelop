@@ -7,6 +7,7 @@
 
 ; jclass GDSpriteObject extends GDObject
 ; jfield GDSpriteObject animationList
+; jreflect GDSpriteObject animationList:18:BasicArrayList
 ; jfref GDSpriteObject animationList:BasicArrayList
 section .data
 g_GDSpriteObject__sinit: dq 0

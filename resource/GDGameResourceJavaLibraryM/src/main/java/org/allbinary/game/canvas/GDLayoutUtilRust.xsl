@@ -68,6 +68,13 @@ impl GD0LayoutUtil {
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
         Some(Rc::new(RefCell::new(Self::new_struct())))
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            scale: 0.0_f32,
+        }
+    }
 }
 
 </xsl:text>
@@ -120,6 +127,13 @@ impl GD1LayoutUtil {
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
         Some(Rc::new(RefCell::new(Self::new_struct())))
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            scale: 0.0_f32,
+        }
     }
 }
 

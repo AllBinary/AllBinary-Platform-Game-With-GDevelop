@@ -7,6 +7,7 @@
 
 ; jclass GDIde extends Object
 ; jfield GDIde major minor build revision author packageName orientation folderProject latestCompilationDirectory platformSpecificAssets loadingScreen extensionProperties currentPlatformName platforms objectsGroups externalEvents eventsFunctionsExtensions
+; jreflect GDIde major:1:int minor:1:int build:1:int revision:1:int author:1:String packageName:1:String orientation:1:String folderProject:1:boolean latestCompilationDirectory:1:String platformSpecificAssets:1:JSONObject loadingScreen:1:JSONObject extensionProperties:1:JSONArray currentPlatformName:1:String platforms:1:JSONArray objectsGroups:1:JSONArray externalEvents:1:JSONArray eventsFunctionsExtensions:1:JSONArray
 ; jprim GDIde major minor build revision folderProject
 ; jfref GDIde author:String packageName:String orientation:String latestCompilationDirectory:String platformSpecificAssets:JSONObject loadingScreen:JSONObject extensionProperties:JSONArray currentPlatformName:String platforms:JSONArray objectsGroups:JSONArray externalEvents:JSONArray eventsFunctionsExtensions:JSONArray
 section .data

@@ -38,6 +38,7 @@
 
 ; jclass GDGamePhase1CanvasRunnable extends Object implements Runnable
 ; jfield GDGamePhase1CanvasRunnable logUtil commonStrings demoGameMidlet hashtable startGameMidletEvent
+; jreflect GDGamePhase1CanvasRunnable logUtil:20:LogUtil commonStrings:18:CommonStrings demoGameMidlet:18:GDGameMIDlet hashtable:18:ABHashtable startGameMidletEvent:18:DemoGameMidletEvent
 ; jfref GDGamePhase1CanvasRunnable logUtil:LogUtil commonStrings:CommonStrings demoGameMidlet:GDGameMIDlet hashtable:ABHashtable startGameMidletEvent:DemoGameMidletEvent
 section .data
 g_GDGamePhase1CanvasRunnable__sinit: dq 0
@@ -472,18 +473,18 @@ f_GDGamePhase1CanvasRunnable__m_run_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]
-    call f_GDGamePhase1CanvasRunnable__uget_commonStrings ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    call f_GDGamePhase1CanvasRunnable__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_EXCEPTION ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    push qword [rbp+16]
+    push qword [rbp+16]
     call f_GDGamePhase1CanvasRunnable__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -548,6 +549,7 @@ f_GDGamePhase1CanvasRunnable__m_run_0: ; jsig I&gt;I
 
 ; jclass GDGameTitleCanvasRunnable extends Object implements Runnable
 ; jfield GDGameTitleCanvasRunnable logUtil commonStrings demoGameMidlet hashtable startGameMidletEvent
+; jreflect GDGameTitleCanvasRunnable logUtil:20:LogUtil commonStrings:18:CommonStrings demoGameMidlet:18:GDGameMIDlet hashtable:18:ABHashtable startGameMidletEvent:18:DemoGameMidletEvent
 ; jfref GDGameTitleCanvasRunnable logUtil:LogUtil commonStrings:CommonStrings demoGameMidlet:GDGameMIDlet hashtable:ABHashtable startGameMidletEvent:DemoGameMidletEvent
 section .data
 g_GDGameTitleCanvasRunnable__sinit: dq 0
@@ -983,7 +985,11 @@ f_GDGameTitleCanvasRunnable__m_run_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GDGameTitleCanvasRunnable__uget_commonStrings ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    add rsp, 8
     push rax
     call f_jgetf_EXCEPTION ; jsig I&gt;I
     add rsp, 8
@@ -991,11 +997,7 @@ f_GDGameTitleCanvasRunnable__m_run_0: ; jsig I&gt;I
     push qword [rbp+16]
     push qword [rbp+16]
     call f_GDGameTitleCanvasRunnable__uget_commonStrings ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_RUN ; jsig I&gt;I
     add rsp, 8

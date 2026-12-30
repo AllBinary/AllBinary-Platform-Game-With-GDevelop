@@ -12,17 +12,22 @@ import org.allbinary.game.scene3d.GDJoglScene.Piece;
 import org.junit.Assert;
 import org.junit.Test;
 
-public final class GDJoltGeometryTest {
+public final class GDJoltGeometryTest implements GDSceneMeshQuery<Piece> {
     private final ArrayList<Piece> pieces = new ArrayList<>();
     private final HashMap<String, Piece> selected = new HashMap<>();
     private final ArrayList<double[]> triangles = new ArrayList<>();
-    private final GDSceneSphereMotion<Piece> motion = new GDSceneSphereMotion<>(this.pieces, this.selected,
-            piece -> { throw new AssertionError("Unexpected bounding-box fallback"); }, piece -> this.triangles);
+    private final GDSceneSphereMotion<Piece> motion = new GDSceneSphereMotion<Piece>(this.pieces, this.selected, this);
+
+    public ArrayList<double[]> meshBounds(final Piece piece) {
+        throw new AssertionError("Unexpected bounding-box fallback");
+    }
+
+    public ArrayList<double[]> meshTriangles(final Piece piece) { return this.triangles; }
     private final GDJoltSceneBodies provider = new GDJoltSceneBodies();
 
     @Test
     public void liveTerrainProjectsBothTrianglesAndTracksSculpting() {
-        final GDJoltBodies.Terrain terrain = new GDJoltBodies.Terrain();
+        final GDJoltBodiesTerrain terrain = new GDJoltBodiesTerrain();
         final float[] samples = {0,10,20,50};
         Assert.assertEquals(7.5,terrain.surface(samples,0,2,0.25,0.25),0.0001);
         Assert.assertEquals(32.5,terrain.surface(samples,0,2,0.75,0.75),0.0001);
@@ -141,7 +146,7 @@ public final class GDJoltGeometryTest {
         capsule.capsule = true;
         capsule.kinematic = true;
         capsule.collider = false;
-        final GDJoltShape geometry = new GDJoltShape(capsule, this.motion);
+        final GDJoltShape geometry = GDJoltShape.fromScene(capsule, this.motion);
         Assert.assertTrue(geometry.shape instanceof CapsuleShape);
         Assert.assertEquals(MotionType.KINEMATIC, geometry.motion);
         final Piece ball = this.ball(13,0,58);
@@ -160,7 +165,7 @@ public final class GDJoltGeometryTest {
         final Piece mesh = this.body("Goal",0,0,0,100,100,1);
         mesh.meshCollider = true;
         this.triangles.add(new double[]{0,0,0, 0,100,0, 100,0,0});
-        final GDJoltShape geometry = new GDJoltShape(mesh, this.motion);
+        final GDJoltShape geometry = GDJoltShape.fromScene(mesh, this.motion);
         Assert.assertTrue(geometry.shape instanceof MeshShape);
         final Piece ball = this.ball(80,80,4);
         this.tick();
@@ -191,7 +196,7 @@ public final class GDJoltGeometryTest {
         cylinder.shapeDimensionB = 70;
         cylinder.shapeOffsetX = 15;
         cylinder.angle = 90;
-        final GDJoltShape geometry = new GDJoltShape(cylinder, this.motion);
+        final GDJoltShape geometry = GDJoltShape.fromScene(cylinder, this.motion);
         Assert.assertTrue(geometry.shape instanceof CylinderShape);
         Assert.assertTrue(geometry.localRotation.rotateAxisY().isClose(FVec3.sAxisX()));
         final Piece ball = this.ball(0,52,10);
@@ -204,7 +209,7 @@ public final class GDJoltGeometryTest {
         cylinder.cylinder = false;
         cylinder.capsule = true;
         cylinder.shapeDimensionB = 8;
-        Assert.assertTrue(new GDJoltShape(cylinder,this.motion).shape instanceof SphereShape);
+        Assert.assertTrue(GDJoltShape.fromScene(cylinder,this.motion).shape instanceof SphereShape);
     }
 
     @Test
@@ -217,9 +222,9 @@ public final class GDJoltGeometryTest {
         box.angle = 35;
         box.vx = 150;
         box.bodyGravity = 980;
-        final GDJoltShape geometry = new GDJoltShape(box,this.motion);
+        final GDJoltShape geometry = GDJoltShape.fromScene(box,this.motion);
         final GDJoltPhysics game = new GDJoltPhysics(1,100);
-        final int id = game.addBody(geometry.shape,FVec3.of(),GDJoltShape.rotation(box),geometry.motion,(float) geometry.mass);
+        final int id = game.addBody(geometry.shape,FVec3.zero(),GDJoltShape.rotation(box),geometry.motion,(float) geometry.mass);
         Assert.assertEquals(30,game.getMass(id),0.001);
         game.close();
         this.provider.update(this.pieces,this.motion,0.1,false);

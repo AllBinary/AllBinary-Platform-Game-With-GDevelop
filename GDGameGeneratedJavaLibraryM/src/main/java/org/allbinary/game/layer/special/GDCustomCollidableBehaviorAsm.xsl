@@ -25,6 +25,7 @@
 
 ; jclass GDCustomCollidableBehavior extends CollidableBaseBehavior
 ; jfield GDCustomCollidableBehavior stringUtil conditionWIthGroupActions
+; jreflect GDCustomCollidableBehavior stringUtil:18:StringUtil conditionWIthGroupActions:17:GDConditionWithGroupActions
 ; jfref GDCustomCollidableBehavior stringUtil:StringUtil conditionWIthGroupActions:GDConditionWithGroupActions
 section .data
 g_GDCustomCollidableBehavior__sinit: dq 0
@@ -509,18 +510,18 @@ f_GDCustomCollidableBehavior__m_collide_2__pOO__xCollidableCompositeLayer_Collid
     add rsp, 8
     cmp qword [rbp-104], 0
     jnz .L12
-    mov rax, [rbp-88]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    mov rax, [rbp-88]
     add rax, 1
     movsxd rax, eax
     mov [rbp-88], rax
 .L12:
     mov qword [rbp-104], 0
     mov rax, [rbp-88]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    cmp rax, [rbp-48]
+    cmp rax, [rbp-48]
     jl .L13
     jmp .L11
 .L13:

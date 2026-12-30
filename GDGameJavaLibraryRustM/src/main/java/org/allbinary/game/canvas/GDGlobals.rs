@@ -19,12 +19,12 @@ use std::rc::Rc;
 use super::*;
 use crate::java::util::HashMap::HashMap;
 use crate::java::util::HashSet::HashSet;
-// use crate::javax::microedition::media::Control::Control;
-// use crate::javax::microedition::media::control::RateControl::RateControl;
+use crate::javax::microedition::media::Control::Control;
+use crate::javax::microedition::media::control::RateControl::RateControl;
 use crate::org::allbinary::game::layout::GDNode::GDNode;
 use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
 use crate::org::allbinary::util::BasicArrayListD::BasicArrayListD;
-// use crate::javax::microedition::media::Player::Player;
+use crate::javax::microedition::media::Player::Player;
 use crate::org::allbinary::media::audio::CompositeSound::CompositeSound;
 use crate::org::allbinary::media::audio::NoPlayer::NoPlayer;
 use crate::org::allbinary::media::audio::Sound::Sound;
@@ -130,15 +130,15 @@ impl GDGlobals {
     }
     
 
-    pub fn registerExtensionNode(&mut self, mut name: String, mut node: Option<Rc<RefCell<GDNode>>>) {
-        if node.is_some() {
-            jcall!(self.extensionNodes).put(crate::java_into_object(name.clone()), crate::java_into_object(node.clone()));
+    pub fn registerExtensionNode(&mut self, mut name: String, mut node: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn>>>) {
+        if !crate::java::lang::JavaSelf::java_is_null(&(node)) {
+            jcall!(self.extensionNodes).put(crate::java_into_object(name.clone()), crate::java::lang::JavaSelf::java_box_reference(node.clone()));
         }
     }
     
 
     // throws Exception
-    pub fn extensionNode(&mut self, mut name: String, mut registry: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<GDNode>>> {
+    pub fn extensionNode(&mut self, mut name: String, mut registry: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn>>> {
         if jcall!(self.extensionNodes).containsKey(crate::java_into_object(name.clone())) {
             return jcall!(self.extensionNodes).get(crate::java_into_object(name.clone()));
         }
@@ -148,7 +148,7 @@ impl GDGlobals {
 
     pub fn positionSound(&mut self, mut index: i32, mut x: f64, mut y: f64, mut z: f64) {
         let mut sound: Option<Rc<RefCell<Channel>>> = { let java_object = (jcall!(self.soundChannels).get(crate::java_into_object(index.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<Channel>>>>().cloned().expect("ClassCastException")) };
-        if sound.is_none() {
+        if crate::java::lang::JavaSelf::java_is_null(&(sound)) {
             jcall!(self.pendingSoundPositions).put(crate::java_into_object(index.clone()), crate::java_into_object(vec![x.clone(), y.clone(), z.clone()]));
             return;
         }
@@ -156,7 +156,7 @@ impl GDGlobals {
         jcall!(sound).x = x.clone();
         jcall!(sound).y = y.clone();
         jcall!(sound).z = z.clone();
-        jcall!(sound).setVolume(({ let java_field = jcall!(sound).volume.clone(); java_field }).clone());
+        { let java_receiver = sound.clone(); let java_arguments = (({ let java_field = jcall!(sound).volume.clone(); java_field }).clone(),); jcall!(java_receiver).setVolume(java_arguments.0); };
     }
     
 
@@ -173,7 +173,7 @@ impl GDGlobals {
             while jcall!(java_iterator).hasNext() {
                 let mut sound: Option<Rc<RefCell<Channel>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
             if ({ let java_field = jcall!(sound).spatial.clone(); java_field }) {
-                jcall!(sound).setVolume(({ let java_field = jcall!(sound).volume.clone(); java_field }).clone());
+                { let java_receiver = sound.clone(); let java_arguments = (({ let java_field = jcall!(sound).volume.clone(); java_field }).clone(),); jcall!(java_receiver).setVolume(java_arguments.0); };
             }
             }
         }
@@ -186,15 +186,15 @@ impl GDGlobals {
     
 
     pub fn setPlaybackVolume(&mut self, mut player: Option<Rc<RefCell<PlayerComposite>>>, mut requested: i32) {
-        let mut share: i32 = (if jcall!(self.songVolumes).containsKey(crate::java_into_object(player.clone())) { self.songShare.clone() } else { self.soundShare.clone() });
+        let mut share: i32 = (if jcall!(self.songVolumes).containsKey(crate::java::lang::JavaSelf::java_box_reference(player.clone())) { self.songShare.clone() } else { self.soundShare.clone() });
         let mut level: i32 = ((((((requested) as f64) * self.masterVolume / 100.0 * ((share) as f64) / 100.0) as f64).round() as i64) as i32);
         jcall!(player).setVolume(level.clone(), level.clone());
     }
     
 
     pub fn setSongVolume(&mut self, mut player: Option<Rc<RefCell<PlayerComposite>>>, mut requested: i32) {
-        jcall!(self.songVolumes).put(crate::java_into_object(player.clone()), crate::java_into_object(requested.clone()));
-        self.setPlaybackVolume(player.clone(), requested.clone());
+        jcall!(self.songVolumes).put(crate::java::lang::JavaSelf::java_box_reference(player.clone()), crate::java_into_object(requested.clone()));
+        { let java_arguments = (player.clone(), requested.clone(),); crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn::setPlaybackVolume(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) };
     }
     
 
@@ -214,7 +214,7 @@ impl GDGlobals {
             let java_iterator = jcall!(java_iterable).iterator();
             while jcall!(java_iterator).hasNext() {
                 let mut player: Option<Rc<RefCell<PlayerComposite>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-            { let java_arguments = (player.clone(), jcall!(self.songVolumes).get(crate::java_into_object(player.clone())),); self.setPlaybackVolume(java_arguments.0, java_arguments.1) };
+            { let java_arguments = (player.clone(), { let java_argument = jcall!(self.songVolumes).get(crate::java::lang::JavaSelf::java_box_reference(player.clone())); java_argument },); crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn::setPlaybackVolume(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) };
             }
         }
         {
@@ -222,7 +222,7 @@ impl GDGlobals {
             let java_iterator = jcall!(java_iterable).iterator();
             while jcall!(java_iterator).hasNext() {
                 let mut channel: Option<Rc<RefCell<Channel>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-            jcall!(channel).setVolume(({ let java_field = jcall!(channel).volume.clone(); java_field }).clone());
+            { let java_receiver = channel.clone(); let java_arguments = (({ let java_field = jcall!(channel).volume.clone(); java_field }).clone(),); jcall!(java_receiver).setVolume(java_arguments.0); };
             }
         }
         {
@@ -230,7 +230,7 @@ impl GDGlobals {
             let java_iterator = jcall!(java_iterable).iterator();
             while jcall!(java_iterator).hasNext() {
                 let mut channel: Option<Rc<RefCell<Channel>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-            jcall!(channel).setVolume(({ let java_field = jcall!(channel).volume.clone(); java_field }).clone());
+            { let java_receiver = channel.clone(); let java_arguments = (({ let java_field = jcall!(channel).volume.clone(); java_field }).clone(),); jcall!(java_receiver).setVolume(java_arguments.0); };
             }
         }
     }
@@ -243,7 +243,7 @@ impl GDGlobals {
             let java_iterator = jcall!(java_iterable).iterator();
             while jcall!(java_iterator).hasNext() {
                 let mut channel: Option<Rc<RefCell<Channel>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-            jcall!(channel).setVolume(({ let java_field = jcall!(channel).volume.clone(); java_field }).clone());
+            { let java_receiver = channel.clone(); let java_arguments = (({ let java_field = jcall!(channel).volume.clone(); java_field }).clone(),); jcall!(java_receiver).setVolume(java_arguments.0); };
             }
         }
         {
@@ -251,7 +251,7 @@ impl GDGlobals {
             let java_iterator = jcall!(java_iterable).iterator();
             while jcall!(java_iterator).hasNext() {
                 let mut channel: Option<Rc<RefCell<Channel>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-            jcall!(channel).setVolume(({ let java_field = jcall!(channel).volume.clone(); java_field }).clone());
+            { let java_receiver = channel.clone(); let java_arguments = (({ let java_field = jcall!(channel).volume.clone(); java_field }).clone(),); jcall!(java_receiver).setVolume(java_arguments.0); };
             }
         }
     }
@@ -266,44 +266,44 @@ impl GDGlobals {
     // throws Exception
     // Java overloaded method: Rust needs a different name
     pub fn playExtensionSound2(&mut self, mut name: String, mut volume: i32) {
-        if !name.ends_with(&String::from(".wav")) || name.contains(&String::from("/")) || name.contains(&String::from("\\")) || name.contains(&String::from("..")) {
+        if ({ let java_value = ({ let java_value = ({ let java_value = !name.ends_with(&String::from(".wav")); java_value }) || name.contains(&String::from("/")); java_value }) || name.contains(&String::from("\\")); java_value }) || name.contains(&String::from("..")) {
             panic!("{:?}", format!("{}: {:?}", "IllegalArgumentException", (String::from("Expected a packaged WAV resource"))));
         }
         if !jcall!(self.extensionSounds).containsKey(crate::java_into_object(name.clone())) {
-            jcall!(self.extensionSounds).put(crate::java_into_object(name.clone()), crate::java_into_object(GDExtensionSound::new(name.clone())));
+            jcall!(self.extensionSounds).put(crate::java_into_object(name.clone()), crate::java::lang::JavaSelf::java_box_reference(GDExtensionSound::new(name.clone())));
         }
-        let mut player: Option<Rc<RefCell<PlayerComposite>>> = { let java_arguments = (jcall!(self.extensionSounds).get(crate::java_into_object(name.clone())),); self.prepareAudio(java_arguments.0) };
-        self.setPlaybackVolume(player.clone(), volume.clone());
+        let mut player: Option<Rc<RefCell<PlayerComposite>>> = { let java_arguments = ({ let java_argument = jcall!(self.extensionSounds).get(crate::java_into_object(name.clone())); java_argument },); crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn::prepareAudio(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = (player.clone(), volume.clone(),); crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn::setPlaybackVolume(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) };
         jcall!(player).start();
     }
     
 
     // throws Exception
-    pub fn prepareAudio(&mut self, mut sound: Option<Rc<RefCell<Sound>>>) -> Option<Rc<RefCell<PlayerComposite>>> {
-        jcall!(self.loadedSounds).add(crate::java_into_object(sound.clone()));
-        if match (&jcall!(sound).getPlayerP(), &unsafe { crate::org::allbinary::media::audio::NoPlayer::NoPlayer_NO_PLAYER.clone() }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            jcall!(sound).init();
+    pub fn prepareAudio(&mut self, mut sound: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>) -> Option<Rc<RefCell<PlayerComposite>>> {
+        jcall!(self.loadedSounds).add(crate::java::lang::JavaSelf::java_box_reference(sound.clone()));
+        if match (&{ let java_arguments = (); crate::org::allbinary::media::audio::SoundInterface::SoundInterface::getPlayerP(jcall!(sound)) }, &crate::org::allbinary::media::audio::NoPlayer::NoPlayer_NO_PLAYER.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            { let java_arguments = (); crate::org::allbinary::media::audio::SoundInterface::SoundInterface::init(jcall!(sound)) };
         }
-        return (jcall!(sound).getPlayerP()).clone() /* as PlayerComposite */;
+        return ({ let java_arguments = (); crate::org::allbinary::media::audio::SoundInterface::SoundInterface::getPlayerP(jcall!(sound)) }).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<PlayerComposite>() }, "ClassCastException: not a PlayerComposite"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<PlayerComposite>) } });
     }
     
 
     // throws Exception
-    pub fn includeLoadedAudio(&mut self, mut sounds: Option<Rc<RefCell<BasicArrayList>>>) {
-        for i in (0..{ let java_bound = jcall!(sounds).size(); java_bound }) {
-            { let java_receiver = self.loadedSounds.clone(); let java_arguments = (crate::java_into_object((jcall!(sounds).get(i.clone())).clone() /* as Sound */),); jcall!(java_receiver).add(java_arguments.0); };
+    pub fn includeLoadedAudio(&mut self, mut sounds: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) {
+        for i in (0..{ let java_bound = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(sounds)) }; java_bound }) {
+            { let java_receiver = self.loadedSounds.clone(); let java_arguments = (crate::java_into_object({ let erased = ({ let java_arguments = (i.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(sounds), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::media::audio::Sound::Sound>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>) }) }),); jcall!(java_receiver).add(java_arguments.0); };
         }
     }
     
 
     // throws Exception
-    pub fn unloadAllAudio(&mut self, mut channels: Vec<Option<Rc<RefCell<BasicArrayList>>>>) {
+    pub fn unloadAllAudio(&mut self, mut channels: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>) {
         {
             let java_iterable = (HashSet::new1(self.loadedSounds.clone())).clone();
             let java_iterator = jcall!(java_iterable).iterator();
             while jcall!(java_iterator).hasNext() {
-                let mut sound: Option<Rc<RefCell<Sound>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-            self.unloadAudio(sound.clone());
+                let mut sound: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
+            { let java_arguments = (sound.clone(),); crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn::unloadAudio(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
             }
         }
         jcall!(self.musicChannels).clear();
@@ -311,69 +311,69 @@ impl GDGlobals {
         jcall!(self.soundChannels).clear();
         jcall!(self.extraChannels).clear();
         for mut list in (channels).clone() {
-            if list.is_some() {
-                jcall!(list).clear();
+            if !crate::java::lang::JavaSelf::java_is_null(&(list)) {
+                { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::clear(jcall!(list)) };
             }
         }
     }
     
 
     // throws Exception
-    pub fn unloadAudio(&mut self, mut sound: Option<Rc<RefCell<Sound>>>) {
-        jcall!(self.loadedSounds).remove(crate::java_into_object(sound.clone()));
-        if match (&jcall!(sound).getPlayerP(), &unsafe { crate::org::allbinary::media::audio::NoPlayer::NoPlayer_NO_PLAYER.clone() }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+    pub fn unloadAudio(&mut self, mut sound: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>) {
+        jcall!(self.loadedSounds).remove(crate::java::lang::JavaSelf::java_box_reference(sound.clone()));
+        if match (&{ let java_arguments = (); crate::org::allbinary::media::audio::SoundInterface::SoundInterface::getPlayerP(jcall!(sound)) }, &crate::org::allbinary::media::audio::NoPlayer::NoPlayer_NO_PLAYER.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return;
         }
-        let mut player: Option<Rc<RefCell<Player>>> = jcall!(sound).getPlayerP();
+        let mut player: Option<Rc<RefCell<dyn Player>>> = { let java_arguments = (); crate::org::allbinary::media::audio::SoundInterface::SoundInterface::getPlayerP(jcall!(sound)) };
         jcall!(jcall!(self.soundChannels).values()).removeIf(GDGlobalsAnonymous2::new(self as *const Self as *mut Self, None, player.clone()));
         jcall!(jcall!(self.musicChannels).values()).removeIf(GDGlobalsAnonymous1::new(self as *const Self as *mut Self, None, player.clone()));
-        jcall!(self.songVolumes).remove(crate::java_into_object(player.clone()));
+        jcall!(self.songVolumes).remove(crate::java::lang::JavaSelf::java_box_reference(player.clone()));
         jcall!(player).stop();
         jcall!(player).deallocate();
         jcall!(player).close();
-        jcall!(sound).setPlayerP(unsafe { crate::org::allbinary::media::audio::NoPlayer::NoPlayer_NO_PLAYER.clone() }.clone());
+        jcall!(sound).setPlayerP(crate::org::allbinary::media::audio::NoPlayer::NoPlayer_NO_PLAYER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn Player>>));
     }
     
 
     pub fn musicPaused(&mut self, mut index: i32) -> bool {
         let mut music: Option<Rc<RefCell<Channel>>> = { let java_object = (jcall!(self.musicChannels).get(crate::java_into_object(index.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<Channel>>>>().cloned().expect("ClassCastException")) };
-        return music.is_some() && ({ let java_field = jcall!(music).paused.clone(); java_field });
+        return !crate::java::lang::JavaSelf::java_is_null(&(music)) && ({ let java_field = jcall!(music).paused.clone(); java_field });
     }
     
 
     pub fn musicPlaying(&mut self, mut index: i32) -> bool {
         let mut music: Option<Rc<RefCell<Channel>>> = { let java_object = (jcall!(self.musicChannels).get(crate::java_into_object(index.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<Channel>>>>().cloned().expect("ClassCastException")) };
-        return music.is_some() && !({ let java_field = jcall!(music).paused.clone(); java_field }) && match (&jcall!(({ let java_field = jcall!(music).player.clone(); java_field })).getState(), &unsafe { crate::javax::microedition::media::Player::Player_STARTED.clone() }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false };
+        return !crate::java::lang::JavaSelf::java_is_null(&(music)) && !({ let java_field = jcall!(music).paused.clone(); java_field }) && jcall!(({ let java_field = jcall!(music).player.clone(); java_field })).getState() == crate::javax::microedition::media::Player::Player_STARTED.with(Clone::clone);
     }
     
 
     pub fn soundPaused(&mut self, mut index: i32) -> bool {
         let mut channel: Option<Rc<RefCell<Channel>>> = { let java_object = (jcall!(self.soundChannels).get(crate::java_into_object(index.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<Channel>>>>().cloned().expect("ClassCastException")) };
-        return channel.is_some() && ({ let java_field = jcall!(channel).paused.clone(); java_field });
+        return !crate::java::lang::JavaSelf::java_is_null(&(channel)) && ({ let java_field = jcall!(channel).paused.clone(); java_field });
     }
     
 
     pub fn soundStopped(&mut self, mut index: i32) -> bool {
         let mut channel: Option<Rc<RefCell<Channel>>> = { let java_object = (jcall!(self.soundChannels).get(crate::java_into_object(index.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<Channel>>>>().cloned().expect("ClassCastException")) };
-        if channel.is_none() {
+        if crate::java::lang::JavaSelf::java_is_null(&(channel)) {
             return true;
         }
         if ({ let java_field = jcall!(channel).paused.clone(); java_field }) {
             return false;
         }
         let mut state: i32 = jcall!(({ let java_field = jcall!(channel).player.clone(); java_field })).getState();
-        return state == unsafe { crate::javax::microedition::media::Player::Player_PREFETCHED.clone() } || state == unsafe { crate::javax::microedition::media::Player::Player_CLOSED.clone() };
+        return state == crate::javax::microedition::media::Player::Player_PREFETCHED.with(Clone::clone) || state == crate::javax::microedition::media::Player::Player_CLOSED.with(Clone::clone);
     }
     
 
-    pub fn channelIndex(&mut self, mut expression: Option<Rc<RefCell<GDNode>>>, mut argument: String) -> i32 {
+    pub fn channelIndex(&mut self, mut expression: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn>>>, mut argument: String) -> i32 {
         let mut objects: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = vec![crate::java_into_object(String::from("")), crate::java_into_object(argument.clone())];
         jcall!(expression).processExtensionParams(objects.clone(), vec![0; (2) as usize], vec![0_i64; (2) as usize], vec![0.0_f32; (2) as usize]);
         return crate::java::lang::Number::java_number_int(&(((jcall!(expression).getReturnValue()).clone() /* as Number */)));
     }
     
 
-    pub fn channelList(&mut self, mut channels: Vec<Option<Rc<RefCell<BasicArrayList>>>>, mut index: i32) -> Option<Rc<RefCell<BasicArrayList>>> {
+    pub fn channelList(&mut self, mut channels: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>, mut index: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
         if index >= 0 && index < (channels.len() as i32) {
             return channels[(index) as usize].clone();
         }
@@ -381,7 +381,7 @@ impl GDGlobals {
             panic!("{:?}", format!("{}: {:?}", "IllegalArgumentException", (format!("{}{}", String::from("Negative channel "), index))));
         }
         if !jcall!(self.extraChannels).containsKey(crate::java_into_object(index.clone())) {
-            jcall!(self.extraChannels).put(crate::java_into_object(index.clone()), crate::java_into_object(BasicArrayListD::new()));
+            jcall!(self.extraChannels).put(crate::java_into_object(index.clone()), crate::java::lang::JavaSelf::java_box_reference(BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListD::BasicArrayListDDyn>>)));
         }
         return jcall!(self.extraChannels).get(crate::java_into_object(index.clone()));
     }
@@ -390,7 +390,7 @@ impl GDGlobals {
     // throws Exception
     pub fn stopSoundChannel(&mut self, mut index: i32) {
         let mut channel: Option<Rc<RefCell<Channel>>> = { let java_object = (jcall!(self.soundChannels).remove(crate::java_into_object(index.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<Channel>>>>().cloned().expect("ClassCastException")) };
-        if channel.is_some() {
+        if !crate::java::lang::JavaSelf::java_is_null(&(channel)) {
             jcall!(({ let java_field = jcall!(channel).player.clone(); java_field })).stop();
         }
     }
@@ -399,46 +399,110 @@ impl GDGlobals {
     // throws Exception
     pub fn stopMusicChannel(&mut self, mut index: i32) {
         let mut channel: Option<Rc<RefCell<Channel>>> = { let java_object = (jcall!(self.musicChannels).remove(crate::java_into_object(index.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<Channel>>>>().cloned().expect("ClassCastException")) };
-        if channel.is_some() {
+        if !crate::java::lang::JavaSelf::java_is_null(&(channel)) {
             jcall!(({ let java_field = jcall!(channel).player.clone(); java_field })).stop();
         }
     }
     
 
     pub fn pitch(mut channel: Option<Rc<RefCell<Channel>>>) -> f64 {
-        if channel.is_none() {
+        if crate::java::lang::JavaSelf::java_is_null(&(channel)) {
             return 1.0;
         }
-        let mut control: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDGamepadTester::ControlDyn>>> = jcall!(({ let java_field = jcall!(channel).player.clone(); java_field })).getControl(String::from("RateControl"));
-        if (control).is_some() /* instanceof RateControl */ {
-            return jcall!(((control).clone() /* as RateControl */)).getRate() / 100000.0;
+        let mut control: Option<Rc<RefCell<dyn Control>>> = jcall!(({ let java_field = jcall!(channel).player.clone(); java_field })).getControl(String::from("RateControl"));
+        if crate::java::lang::JavaSelf::java_interface_cast::<dyn crate::javax::microedition::media::control::RateControl::RateControl, _>(&(control)).is_some() {
+            return ((jcall!(({ let source = (control).clone(); source.as_ref().map(|reference| crate::java::lang::JavaSelf::java_interface_cast::<dyn RateControl, _>(&source).expect("ClassCastException: incompatible Java interface")) })).getRate()) as f64) / 100000.0;
         }
         return 1.0;
     }
     
 
     pub fn applyPitch(mut player: Option<Rc<RefCell<PlayerComposite>>>, mut pitch: f64) {
-        let mut control: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDGamepadTester::ControlDyn>>> = jcall!(player).getControl(String::from("RateControl"));
-        if (control).is_some() /* instanceof RateControl */ {
-            jcall!(((control).clone() /* as RateControl */)).setRate((((((0.5).max((4).min(pitch)) * 100000.0) as f64).round() as i64) as i32));
+        let mut control: Option<Rc<RefCell<dyn Control>>> = jcall!(player).getControl(String::from("RateControl"));
+        if crate::java::lang::JavaSelf::java_interface_cast::<dyn crate::javax::microedition::media::control::RateControl::RateControl, _>(&(control)).is_some() {
+            jcall!(({ let source = (control).clone(); source.as_ref().map(|reference| crate::java::lang::JavaSelf::java_interface_cast::<dyn RateControl, _>(&source).expect("ClassCastException: incompatible Java interface")) })).setRate((((((0.5).max((4).min(pitch)) * 100000.0) as f64).round() as i64) as i32));
         }
     }
     
 
     pub fn trackSound(&mut self, mut index: i32, mut player: Option<Rc<RefCell<PlayerComposite>>>, mut volume: i32) {
-        jcall!(self.soundChannels).put(crate::java_into_object(index.clone()), crate::java_into_object(Channel::new(self as *const Self as *mut Self, None, player.clone(), volume.clone())));
+        jcall!(self.soundChannels).put(crate::java_into_object(index.clone()), crate::java::lang::JavaSelf::java_box_reference(Channel::new(self as *const Self as *mut Self, None, player.clone(), volume.clone())));
         let mut pending: Vec<f64> = jcall!(self.pendingSoundPositions).remove(crate::java_into_object(index.clone()));
         if !pending.is_empty() {
-            self.positionSound(index.clone(), pending[(0) as usize].clone(), pending[(1) as usize].clone(), pending[(2) as usize].clone());
+            { let java_arguments = (index.clone(), pending[(0) as usize].clone(), pending[(1) as usize].clone(), pending[(2) as usize].clone(),); crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn::positionSound(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) };
         }
     }
     
 
     pub fn trackMusic(&mut self, mut index: i32, mut player: Option<Rc<RefCell<PlayerComposite>>>, mut volume: i32) {
-        jcall!(self.songVolumes).put(crate::java_into_object(player.clone()), crate::java_into_object(volume.clone()));
-        jcall!(self.musicChannels).put(crate::java_into_object(index.clone()), crate::java_into_object(Channel::new(self as *const Self as *mut Self, None, player.clone(), volume.clone())));
+        jcall!(self.songVolumes).put(crate::java::lang::JavaSelf::java_box_reference(player.clone()), crate::java_into_object(volume.clone()));
+        jcall!(self.musicChannels).put(crate::java_into_object(index.clone()), crate::java::lang::JavaSelf::java_box_reference(Channel::new(self as *const Self as *mut Self, None, player.clone(), volume.clone())));
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            extensionNodes: None,
+            implicitStructureStrings: None,
+            selectedLeaderboardIndex: 0,
+            highScoresTitle: String::new(),
+            highScoresNameArray: Vec::new(),
+            highScoresLongArray: Vec::new(),
+            masterVolume: 0.0,
+            listenerX: 0.0,
+            listenerY: 0.0,
+            listenerZ: 0.0,
+            pendingSoundPositions: None,
+            songShare: 0,
+            soundShare: 0,
+            songVolumes: None,
+            soundChannels: None,
+            musicChannels: None,
+            loadedSounds: None,
+            extensionSounds: None,
+            extraChannels: None,
+            nullUtil: None,
+            arrayUtil: None,
+            groupFactory: None,
+            commonStrings: None,
+        }
     }
 }
+pub trait GDGlobalsDyn: std::any::Any {
+    fn as_GDGlobals(&self) -> &GDGlobals;
+    fn as_GDGlobals_mut(&mut self) -> &mut GDGlobals;
+    fn registerExtensionNode(&mut self, mut name: String, mut node: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn>>>) { GDGlobals::registerExtensionNode(self.as_GDGlobals_mut(), name, node) }
+    fn extensionNode(&mut self, mut name: String, mut registry: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn>>> { GDGlobals::extensionNode(self.as_GDGlobals_mut(), name, registry) }
+    fn positionSound(&mut self, mut index: i32, mut x: f64, mut y: f64, mut z: f64) { GDGlobals::positionSound(self.as_GDGlobals_mut(), index, x, y, z) }
+    fn moveListener(&mut self, mut x: f64, mut y: f64, mut z: f64) { GDGlobals::moveListener(self.as_GDGlobals_mut(), x, y, z) }
+    fn masterVolume(&mut self) -> f64 { GDGlobals::masterVolume(self.as_GDGlobals_mut()) }
+    fn setPlaybackVolume(&mut self, mut player: Option<Rc<RefCell<PlayerComposite>>>, mut requested: i32) { GDGlobals::setPlaybackVolume(self.as_GDGlobals_mut(), player, requested) }
+    fn setSongVolume(&mut self, mut player: Option<Rc<RefCell<PlayerComposite>>>, mut requested: i32) { GDGlobals::setSongVolume(self.as_GDGlobals_mut(), player, requested) }
+    fn songLevel(&mut self, mut requested: i32) -> i32 { GDGlobals::songLevel(self.as_GDGlobals_mut(), requested) }
+    fn setVolumeShares(&mut self, mut songShare: i32, mut soundShare: i32) { GDGlobals::setVolumeShares(self.as_GDGlobals_mut(), songShare, soundShare) }
+    fn setMasterVolume(&mut self, mut value: f64) { GDGlobals::setMasterVolume(self.as_GDGlobals_mut(), value) }
+    fn playExtensionSound(&mut self, mut name: String) { GDGlobals::playExtensionSound(self.as_GDGlobals_mut(), name) }
+    fn playExtensionSound2(&mut self, mut name: String, mut volume: i32) { GDGlobals::playExtensionSound2(self.as_GDGlobals_mut(), name, volume) }
+    fn prepareAudio(&mut self, mut sound: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>) -> Option<Rc<RefCell<PlayerComposite>>> { GDGlobals::prepareAudio(self.as_GDGlobals_mut(), sound) }
+    fn includeLoadedAudio(&mut self, mut sounds: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) { GDGlobals::includeLoadedAudio(self.as_GDGlobals_mut(), sounds) }
+    fn unloadAllAudio(&mut self, mut channels: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>) { GDGlobals::unloadAllAudio(self.as_GDGlobals_mut(), channels) }
+    fn unloadAudio(&mut self, mut sound: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>) { GDGlobals::unloadAudio(self.as_GDGlobals_mut(), sound) }
+    fn musicPaused(&mut self, mut index: i32) -> bool { GDGlobals::musicPaused(self.as_GDGlobals_mut(), index) }
+    fn musicPlaying(&mut self, mut index: i32) -> bool { GDGlobals::musicPlaying(self.as_GDGlobals_mut(), index) }
+    fn soundPaused(&mut self, mut index: i32) -> bool { GDGlobals::soundPaused(self.as_GDGlobals_mut(), index) }
+    fn soundStopped(&mut self, mut index: i32) -> bool { GDGlobals::soundStopped(self.as_GDGlobals_mut(), index) }
+    fn channelIndex(&mut self, mut expression: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn>>>, mut argument: String) -> i32 { GDGlobals::channelIndex(self.as_GDGlobals_mut(), expression, argument) }
+    fn channelList(&mut self, mut channels: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>, mut index: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { GDGlobals::channelList(self.as_GDGlobals_mut(), channels, index) }
+    fn stopSoundChannel(&mut self, mut index: i32) { GDGlobals::stopSoundChannel(self.as_GDGlobals_mut(), index) }
+    fn stopMusicChannel(&mut self, mut index: i32) { GDGlobals::stopMusicChannel(self.as_GDGlobals_mut(), index) }
+    fn trackSound(&mut self, mut index: i32, mut player: Option<Rc<RefCell<PlayerComposite>>>, mut volume: i32) { GDGlobals::trackSound(self.as_GDGlobals_mut(), index, player, volume) }
+    fn trackMusic(&mut self, mut index: i32, mut player: Option<Rc<RefCell<PlayerComposite>>>, mut volume: i32) { GDGlobals::trackMusic(self.as_GDGlobals_mut(), index, player, volume) }
+}
+impl GDGlobalsDyn for GDGlobals {
+    fn as_GDGlobals(&self) -> &GDGlobals { self }
+    fn as_GDGlobals_mut(&mut self) -> &mut GDGlobals { self }
+}
+
 
 // Sound and music channels have separate identifiers and persist across scenes.
 pub struct Channel {
@@ -451,7 +515,7 @@ pub struct Channel {
     pub y: f64,
     pub z: f64,
     pub jouter: *mut GDGlobals,
-    pub jouter_rc: Option<Rc<RefCell<GDGlobals>>>,
+    pub jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>,
 }
 
 
@@ -465,7 +529,7 @@ impl Channel {
         pub fn setVolume(&mut self, mut volume: i32) {
             self.volume = volume.clone();
             if !self.spatial {
-                (unsafe { &mut *self.jouter }).setPlaybackVolume(self.player.clone(), volume.clone());
+                { let java_arguments = (self.player.clone(), volume.clone(),); (unsafe { &mut *self.jouter }).setPlaybackVolume(java_arguments.0, java_arguments.1) };
                 return;
             }
             let mut dx: f64 = self.x - (unsafe { &mut *self.jouter }).listenerX;
@@ -476,11 +540,11 @@ impl Channel {
             let mut pan: f64 = (if horizontal == 0.0 { ((0) as f64) } else { dx / horizontal });
             let mut level: f64 = volume * (unsafe { &mut *self.jouter }).masterVolume * (unsafe { &mut *self.jouter }).soundShare / (10000.0 * (1).max(distance));
             let mut angle: f64 = (pan + 1.0) * std::f64::consts::PI / 4.0;
-            { let java_receiver = self.player.clone(); let java_arguments = (((((level * ((angle.clone()) as f64).cos()) as f64).round() as i64) as i32), ((((level * ((angle.clone()) as f64).sin()) as f64).round() as i64) as i32),); jcall!(java_receiver).setVolume(java_arguments.0, java_arguments.1); };
+            { let java_receiver = self.player.clone(); let java_arguments = ({ let java_argument = ((((level * ((angle.clone()) as f64).cos()) as f64).round() as i64) as i32); java_argument }, ((((level * ((angle.clone()) as f64).sin()) as f64).round() as i64) as i32),); jcall!(java_receiver).setVolume(java_arguments.0, java_arguments.1); };
         }
         
 
-        pub fn new_struct(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<GDGlobals>>>, mut player: Option<Rc<RefCell<PlayerComposite>>>, mut volume: i32) -> Self {
+        pub fn new_struct(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>, mut player: Option<Rc<RefCell<PlayerComposite>>>, mut volume: i32) -> Self {
             let mut this = Self {
             jouter: jouter,
             jouter_rc: jouter_rc.clone(),
@@ -498,23 +562,23 @@ impl Channel {
             this
         }
 
-        pub fn new(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<GDGlobals>>>, mut player: Option<Rc<RefCell<PlayerComposite>>>, mut volume: i32) -> Option<Rc<RefCell<Self>>> {
+        pub fn new(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>, mut player: Option<Rc<RefCell<PlayerComposite>>>, mut volume: i32) -> Option<Rc<RefCell<Self>>> {
             Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), player, volume))))
         }
 }
 
 pub struct GDGlobalsAnonymous1 {
     pub base: Predicate<Option<Rc<RefCell<Channel>>>>,
-    pub player: Option<Rc<RefCell<Player>>>,
+    pub player: Option<Rc<RefCell<dyn Player>>>,
     pub jouter: *mut GDGlobals,
-    pub jouter_rc: Option<Rc<RefCell<GDGlobals>>>,
+    pub jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>,
 }
 
 
 impl GDGlobalsAnonymous1 {
         
 
-        pub fn new_struct(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<GDGlobals>>>, mut player: Option<Rc<RefCell<Player>>>) -> Self {
+        pub fn new_struct(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>, mut player: Option<Rc<RefCell<dyn Player>>>) -> Self {
             let mut this = Self {
             base: Predicate::new_struct(),
             jouter: jouter,
@@ -525,7 +589,7 @@ impl GDGlobalsAnonymous1 {
             this
         }
 
-        pub fn new(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<GDGlobals>>>, mut player: Option<Rc<RefCell<Player>>>) -> Option<Rc<RefCell<Self>>> {
+        pub fn new(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>, mut player: Option<Rc<RefCell<dyn Player>>>) -> Option<Rc<RefCell<Self>>> {
             Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), player))))
         }
         
@@ -546,16 +610,16 @@ impl std::ops::DerefMut for GDGlobalsAnonymous1 {
 
 pub struct GDGlobalsAnonymous2 {
     pub base: Predicate<Option<Rc<RefCell<Channel>>>>,
-    pub player: Option<Rc<RefCell<Player>>>,
+    pub player: Option<Rc<RefCell<dyn Player>>>,
     pub jouter: *mut GDGlobals,
-    pub jouter_rc: Option<Rc<RefCell<GDGlobals>>>,
+    pub jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>,
 }
 
 
 impl GDGlobalsAnonymous2 {
         
 
-        pub fn new_struct(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<GDGlobals>>>, mut player: Option<Rc<RefCell<Player>>>) -> Self {
+        pub fn new_struct(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>, mut player: Option<Rc<RefCell<dyn Player>>>) -> Self {
             let mut this = Self {
             base: Predicate::new_struct(),
             jouter: jouter,
@@ -566,7 +630,7 @@ impl GDGlobalsAnonymous2 {
             this
         }
 
-        pub fn new(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<GDGlobals>>>, mut player: Option<Rc<RefCell<Player>>>) -> Option<Rc<RefCell<Self>>> {
+        pub fn new(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>, mut player: Option<Rc<RefCell<dyn Player>>>) -> Option<Rc<RefCell<Self>>> {
             Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), player))))
         }
         

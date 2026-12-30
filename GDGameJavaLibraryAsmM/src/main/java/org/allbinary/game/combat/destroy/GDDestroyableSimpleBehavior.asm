@@ -15,6 +15,7 @@
 
 ; jclass GDDestroyableSimpleBehavior extends DestroyableSimpleBehavior
 ; jfield GDDestroyableSimpleBehavior logUtil
+; jreflect GDDestroyableSimpleBehavior logUtil:20:LogUtil
 ; jfref GDDestroyableSimpleBehavior logUtil:LogUtil
 section .data
 g_GDDestroyableSimpleBehavior__sinit: dq 0

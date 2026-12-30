@@ -73,6 +73,16 @@ impl GDLazyResources {
     pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;GDLazyResources&gt;&gt;&gt; {
         return GDLazyResources_instance.with(Clone::clone).clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            gdResources: None,
+            imageResourceWidthArray: Vec::new(),
+            imageResourceHeightArray: Vec::new(),
+            requiredResourcesBeforeLoadingArray: Vec::new(),
+        }
+    }
 }
 
 </xsl:text>

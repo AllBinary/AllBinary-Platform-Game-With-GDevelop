@@ -3,6 +3,7 @@
 
 ; jclass GDNoise2D extends Object
 ; jfield GDNoise2D permutation seed
+; jreflect GDNoise2D permutation:18:int[] seed:2:int
 ; jprim GDNoise2D seed
 ; jfref GDNoise2D permutation:int[]
 section .data

@@ -10,15 +10,15 @@ import org.jbox2d.dynamics.World;
 
 public final class GDPhysicsContactsTest extends TestCase {
     public void testIntermediateImpactAndPersistentOverlap() {
-        final World world=new World(new Vec2());
+        final World world=World.create(new Vec2());
         final CircleShape shape=new CircleShape();
         shape.setRadius(0.5f);
         final BodyDef definition=new BodyDef();
         final Body sensor=world.createBody(definition);
-        sensor.createFixture(shape,0).setSensor(true);
+        sensor.createFixtureFromShape(shape,0).setSensor(true);
         definition.type=BodyType.DYNAMIC;
         final Body actor=world.createBody(definition);
-        actor.createFixture(shape,1);
+        actor.createFixtureFromShape(shape,1);
         final GDPhysicsContacts contacts=new GDPhysicsContacts();
         contacts.begin(actor);
         world.step(1f/60,8,4);
@@ -29,13 +29,13 @@ public final class GDPhysicsContactsTest extends TestCase {
         contacts.sample(actor);
         assertTrue(contacts.touching(sensor,false));
         assertFalse(contacts.touching(sensor,true));
-        actor.setTransform(new Vec2(4,0),0);
+        actor.setTransform(Vec2.of(4,0),0);
         world.step(1f/60,8,4);
         contacts.begin(actor);
         actor.setTransform(new Vec2(),0);
         world.step(1f/60,8,4);
         contacts.sample(actor);
-        actor.setTransform(new Vec2(4,0),0);
+        actor.setTransform(Vec2.of(4,0),0);
         world.step(1f/60,8,4);
         contacts.sample(actor);
         assertTrue(contacts.touching(sensor,true));

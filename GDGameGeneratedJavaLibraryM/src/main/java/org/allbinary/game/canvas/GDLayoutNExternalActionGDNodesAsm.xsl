@@ -29,6 +29,7 @@
 
 ; jclass GD0ExternalAction0GDNodes extends Object
 ; jfield GD0ExternalAction0GDNodes stringUtil EMPTY_STRING nullUtil arrayUtil basicColorUtil smallBasicColorCacheFactory pointFactory gameTickTimeDelayHelper gameTickDisplayInfoSingleton smallIntegerSingletonFactory gameGlobalsFactory gdBehaviorUtil gdUtil gameGlobals gdExtensionGDNodes globals gdObjectsFactory imageResources resources abeClientInformation scale halfScale scaleTouchButtons
+; jreflect GD0ExternalAction0GDNodes stringUtil:18:StringUtil EMPTY_STRING:18:String nullUtil:18:NullUtil arrayUtil:18:ArrayUtil basicColorUtil:18:BasicColorUtil smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory pointFactory:18:PointFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory gameGlobalsFactory:18:GameGlobalsFactory gdBehaviorUtil:18:GDBehaviorUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources abeClientInformation:18:AbeClientInformationInterface scale:18:float halfScale:18:float scaleTouchButtons:18:float
 ; jprim GD0ExternalAction0GDNodes scale halfScale scaleTouchButtons
 ; jfref GD0ExternalAction0GDNodes stringUtil:StringUtil EMPTY_STRING:String nullUtil:NullUtil arrayUtil:ArrayUtil basicColorUtil:BasicColorUtil smallBasicColorCacheFactory:SmallBasicColorCacheFactory pointFactory:PointFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory gameGlobalsFactory:GameGlobalsFactory gdBehaviorUtil:GDBehaviorUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources abeClientInformation:AbeClientInformationInterface
 section .data
@@ -403,7 +404,11 @@ f_GD0ExternalAction0GDNodes__initFields: ; jsig I&gt;I
 .L16:
     push qword [rbp+16]
     call f_GD0GDObjectsFactory__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    push rax
     call f_GD0ExternalAction0GDNodes__uset_gdObjectsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -437,11 +442,7 @@ f_GD0ExternalAction0GDNodes__initFields: ; jsig I&gt;I
     call f_GD0SpecialAnimationGDResources__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD0ExternalAction0GDNodes__uset_resources ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -715,6 +716,7 @@ f_GD0ExternalAction0GDNodes__s_getInstance_0: ; jsig &gt;I
 
 ; jclass GD0ExternalAction1GDNodes extends Object
 ; jfield GD0ExternalAction1GDNodes stringUtil EMPTY_STRING nullUtil arrayUtil basicColorUtil smallBasicColorCacheFactory pointFactory gameTickTimeDelayHelper gameTickDisplayInfoSingleton smallIntegerSingletonFactory gameGlobalsFactory gdBehaviorUtil gdUtil gameGlobals gdExtensionGDNodes globals gdObjectsFactory imageResources resources abeClientInformation scale halfScale scaleTouchButtons
+; jreflect GD0ExternalAction1GDNodes stringUtil:18:StringUtil EMPTY_STRING:18:String nullUtil:18:NullUtil arrayUtil:18:ArrayUtil basicColorUtil:18:BasicColorUtil smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory pointFactory:18:PointFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory gameGlobalsFactory:18:GameGlobalsFactory gdBehaviorUtil:18:GDBehaviorUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources abeClientInformation:18:AbeClientInformationInterface scale:18:float halfScale:18:float scaleTouchButtons:18:float
 ; jprim GD0ExternalAction1GDNodes scale halfScale scaleTouchButtons
 ; jfref GD0ExternalAction1GDNodes stringUtil:StringUtil EMPTY_STRING:String nullUtil:NullUtil arrayUtil:ArrayUtil basicColorUtil:BasicColorUtil smallBasicColorCacheFactory:SmallBasicColorCacheFactory pointFactory:PointFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory gameGlobalsFactory:GameGlobalsFactory gdBehaviorUtil:GDBehaviorUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources abeClientInformation:AbeClientInformationInterface
 section .data
@@ -1089,7 +1091,11 @@ f_GD0ExternalAction1GDNodes__initFields: ; jsig I&gt;I
 .L16:
     push qword [rbp+16]
     call f_GD0GDObjectsFactory__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    push rax
     call f_GD0ExternalAction1GDNodes__uset_gdObjectsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -1123,11 +1129,7 @@ f_GD0ExternalAction1GDNodes__initFields: ; jsig I&gt;I
     call f_GD0SpecialAnimationGDResources__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD0ExternalAction1GDNodes__uset_resources ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -1401,6 +1403,7 @@ f_GD0ExternalAction1GDNodes__s_getInstance_0: ; jsig &gt;I
 
 ; jclass GD1ExternalAction0GDNodes extends Object
 ; jfield GD1ExternalAction0GDNodes stringUtil EMPTY_STRING nullUtil arrayUtil basicColorUtil smallBasicColorCacheFactory pointFactory gameTickTimeDelayHelper gameTickDisplayInfoSingleton smallIntegerSingletonFactory gameGlobalsFactory gdBehaviorUtil gdUtil gameGlobals gdExtensionGDNodes globals gdObjectsFactory imageResources resources abeClientInformation scale halfScale scaleTouchButtons
+; jreflect GD1ExternalAction0GDNodes stringUtil:18:StringUtil EMPTY_STRING:18:String nullUtil:18:NullUtil arrayUtil:18:ArrayUtil basicColorUtil:18:BasicColorUtil smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory pointFactory:18:PointFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory gameGlobalsFactory:18:GameGlobalsFactory gdBehaviorUtil:18:GDBehaviorUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory imageResources:18:GD1SpecialAnimationImageResources resources:18:GD1SpecialAnimationGDResources abeClientInformation:18:AbeClientInformationInterface scale:18:float halfScale:18:float scaleTouchButtons:18:float
 ; jprim GD1ExternalAction0GDNodes scale halfScale scaleTouchButtons
 ; jfref GD1ExternalAction0GDNodes stringUtil:StringUtil EMPTY_STRING:String nullUtil:NullUtil arrayUtil:ArrayUtil basicColorUtil:BasicColorUtil smallBasicColorCacheFactory:SmallBasicColorCacheFactory pointFactory:PointFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory gameGlobalsFactory:GameGlobalsFactory gdBehaviorUtil:GDBehaviorUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory imageResources:GD1SpecialAnimationImageResources resources:GD1SpecialAnimationGDResources abeClientInformation:AbeClientInformationInterface
 section .data
@@ -1775,7 +1778,11 @@ f_GD1ExternalAction0GDNodes__initFields: ; jsig I&gt;I
 .L16:
     push qword [rbp+16]
     call f_GD1GDObjectsFactory__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>    push rax
     call f_GD1ExternalAction0GDNodes__uset_gdObjectsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -1809,11 +1816,7 @@ f_GD1ExternalAction0GDNodes__initFields: ; jsig I&gt;I
     call f_GD1SpecialAnimationGDResources__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD1ExternalAction0GDNodes__uset_resources ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -2090,6 +2093,7 @@ f_GD1ExternalAction0GDNodes__s_getInstance_0: ; jsig &gt;I
 
 ; jclass GD1ExternalAction1GDNodes extends Object
 ; jfield GD1ExternalAction1GDNodes stringUtil EMPTY_STRING nullUtil arrayUtil basicColorUtil smallBasicColorCacheFactory pointFactory gameTickTimeDelayHelper gameTickDisplayInfoSingleton smallIntegerSingletonFactory gameGlobalsFactory gdBehaviorUtil gdUtil gameGlobals gdExtensionGDNodes globals gdObjectsFactory imageResources resources abeClientInformation scale halfScale scaleTouchButtons
+; jreflect GD1ExternalAction1GDNodes stringUtil:18:StringUtil EMPTY_STRING:18:String nullUtil:18:NullUtil arrayUtil:18:ArrayUtil basicColorUtil:18:BasicColorUtil smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory pointFactory:18:PointFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory gameGlobalsFactory:18:GameGlobalsFactory gdBehaviorUtil:18:GDBehaviorUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory imageResources:18:GD1SpecialAnimationImageResources resources:18:GD1SpecialAnimationGDResources abeClientInformation:18:AbeClientInformationInterface scale:18:float halfScale:18:float scaleTouchButtons:18:float
 ; jprim GD1ExternalAction1GDNodes scale halfScale scaleTouchButtons
 ; jfref GD1ExternalAction1GDNodes stringUtil:StringUtil EMPTY_STRING:String nullUtil:NullUtil arrayUtil:ArrayUtil basicColorUtil:BasicColorUtil smallBasicColorCacheFactory:SmallBasicColorCacheFactory pointFactory:PointFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory gameGlobalsFactory:GameGlobalsFactory gdBehaviorUtil:GDBehaviorUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory imageResources:GD1SpecialAnimationImageResources resources:GD1SpecialAnimationGDResources abeClientInformation:AbeClientInformationInterface
 section .data
@@ -2464,7 +2468,11 @@ f_GD1ExternalAction1GDNodes__initFields: ; jsig I&gt;I
 .L16:
     push qword [rbp+16]
     call f_GD1GDObjectsFactory__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>    push rax
     call f_GD1ExternalAction1GDNodes__uset_gdObjectsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -2498,11 +2506,7 @@ f_GD1ExternalAction1GDNodes__initFields: ; jsig I&gt;I
     call f_GD1SpecialAnimationGDResources__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD1ExternalAction1GDNodes__uset_resources ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8

@@ -21,7 +21,7 @@ public final class GDPartialFromSpineAnimation {
     }
 
     private static boolean select(final GDObject object, final String name) {
-        if (name == null || name.isEmpty()) { return false; }
+        if (name == null || (name.length() == 0)) { return false; }
         return object.setAnimation(object.getAnimation(name));
     }
 

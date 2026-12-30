@@ -7,6 +7,7 @@
 
 ; jclass GDImageResource extends GDResource
 ; jfield GDImageResource smooth
+; jreflect GDImageResource smooth:17:boolean
 ; jprim GDImageResource smooth
 section .data
 g_GDImageResource__sinit: dq 0

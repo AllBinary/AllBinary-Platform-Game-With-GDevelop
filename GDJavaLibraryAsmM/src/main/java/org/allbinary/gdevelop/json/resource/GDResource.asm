@@ -7,6 +7,7 @@
 
 ; jclass GDResource extends Object
 ; jfield GDResource kind name metadata originName originIdentifier userAdded fileAsString
+; jreflect GDResource kind:17:String name:17:String metadata:17:String originName:17:String originIdentifier:17:String userAdded:17:boolean fileAsString:17:String
 ; jprim GDResource userAdded
 ; jfref GDResource kind:String name:String metadata:String originName:String originIdentifier:String fileAsString:String
 section .data

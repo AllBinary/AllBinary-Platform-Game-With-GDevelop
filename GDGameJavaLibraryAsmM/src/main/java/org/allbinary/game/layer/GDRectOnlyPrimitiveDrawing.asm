@@ -15,6 +15,7 @@
 
 ; jclass GDRectOnlyPrimitiveDrawing extends Animation
 ; jfield GDRectOnlyPrimitiveDrawing logUtil rectangleFilledAnimation x y
+; jreflect GDRectOnlyPrimitiveDrawing logUtil:20:LogUtil rectangleFilledAnimation:18:ARectangleFilledAnimation x:1:int y:1:int
 ; jprim GDRectOnlyPrimitiveDrawing x y
 ; jfref GDRectOnlyPrimitiveDrawing logUtil:LogUtil rectangleFilledAnimation:ARectangleFilledAnimation
 section .data

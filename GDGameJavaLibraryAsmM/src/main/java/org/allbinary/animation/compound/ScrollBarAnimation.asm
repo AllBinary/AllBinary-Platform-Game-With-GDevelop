@@ -15,6 +15,7 @@
 
 ; jclass ScrollBarAnimation extends IndexedAnimation
 ; jfield ScrollBarAnimation animationInterfaceArray width height dy value hasFocus
+; jreflect ScrollBarAnimation animationInterfaceArray:2:IndexedAnimation[] width:18:int height:18:int dy:2:int value:2:int hasFocus:4:boolean
 ; jprim ScrollBarAnimation width height dy value hasFocus
 ; jfref ScrollBarAnimation animationInterfaceArray:IndexedAnimation[]
 section .data

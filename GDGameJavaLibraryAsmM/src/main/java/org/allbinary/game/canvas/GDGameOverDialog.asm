@@ -3,6 +3,7 @@
 
 ; jclass GDGameOverDialog extends Object
 ; jfield GDGameOverDialog header highScore retry maximum bounds ready scoreLabel challenge
+; jreflect GDGameOverDialog header:18:String highScore:18:String retry:18:String maximum:18:int bounds:18:int[] ready:2:boolean scoreLabel:2:String challenge:2:String
 ; jprim GDGameOverDialog maximum ready
 ; jfref GDGameOverDialog header:String highScore:String retry:String bounds:int[] scoreLabel:String challenge:String
 section .data

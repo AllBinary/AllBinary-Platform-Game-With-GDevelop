@@ -60,15 +60,16 @@ class GDPhysicsPool
     java_overload :pushRot, 1
     
 
-    def popVec2_j0()
+    def popVec2()
         if @vectors == @vectorStack.size()
             @vectorStack.add(::Org::Jbox2d::Common::Vec2.new())
         end
         return @vectorStack.get((jp = @vectors; @vectors = ((((@vectors + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000); jp))
     end
+    java_overload :popVec2, 0
     
 
-    def popVec2_j1(count)
+    def popVec2Array(count)
         values = Array.new(count, nil)
         index = 0
         while index < count
@@ -77,12 +78,7 @@ class GDPhysicsPool
         end
         return values
     end
-
-    def popVec2(*java_overload_args)
-        return popVec2_j0(*java_overload_args) if java_overload_args.length == 0
-        return popVec2_j1(*java_overload_args) if java_overload_args.length == 1
-        raise ArgumentError, "No method popVec2 takes #{java_overload_args.length} arguments"
-    end
+    java_overload :popVec2Array, 1
     
 
     def pushVec2(count)
@@ -136,20 +132,16 @@ class GDPhysicsPool
     java_overload :getChainPolyContactStack, 0
     
 
-    def popVec3_j0()
+    def popVec3()
         return @pool.popVec3()
     end
+    java_overload :popVec3, 0
     
 
-    def popVec3_j1(count)
-        return @pool.popVec3(count)
+    def popVec3Array(count)
+        return @pool.popVec3Array(count)
     end
-
-    def popVec3(*java_overload_args)
-        return popVec3_j0(*java_overload_args) if java_overload_args.length == 0
-        return popVec3_j1(*java_overload_args) if java_overload_args.length == 1
-        raise ArgumentError, "No method popVec3 takes #{java_overload_args.length} arguments"
-    end
+    java_overload :popVec3Array, 1
     
 
     def pushVec3(count)
@@ -158,20 +150,16 @@ class GDPhysicsPool
     java_overload :pushVec3, 1
     
 
-    def popMat22_j0()
+    def popMat22()
         return @pool.popMat22()
     end
+    java_overload :popMat22, 0
     
 
-    def popMat22_j1(count)
-        return @pool.popMat22(count)
+    def popMat22Array(count)
+        return @pool.popMat22Array(count)
     end
-
-    def popMat22(*java_overload_args)
-        return popMat22_j0(*java_overload_args) if java_overload_args.length == 0
-        return popMat22_j1(*java_overload_args) if java_overload_args.length == 1
-        raise ArgumentError, "No method popMat22 takes #{java_overload_args.length} arguments"
-    end
+    java_overload :popMat22Array, 1
     
 
     def pushMat22(count)
@@ -192,20 +180,16 @@ class GDPhysicsPool
     java_overload :pushMat33, 1
     
 
-    def popAABB_j0()
+    def popAABB()
         return @pool.popAABB()
     end
+    java_overload :popAABB, 0
     
 
-    def popAABB_j1(count)
-        return @pool.popAABB(count)
+    def popAABBArray(count)
+        return @pool.popAABBArray(count)
     end
-
-    def popAABB(*java_overload_args)
-        return popAABB_j0(*java_overload_args) if java_overload_args.length == 0
-        return popAABB_j1(*java_overload_args) if java_overload_args.length == 1
-        raise ArgumentError, "No method popAABB takes #{java_overload_args.length} arguments"
-    end
+    java_overload :popAABBArray, 1
     
 
     def pushAABB(count)

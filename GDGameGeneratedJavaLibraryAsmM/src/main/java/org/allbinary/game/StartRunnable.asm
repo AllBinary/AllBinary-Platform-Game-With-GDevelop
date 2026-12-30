@@ -15,6 +15,7 @@
 
 ; jclass StartRunnable extends Object implements Runnable
 ; jfield StartRunnable logUtil commonStrings demoGameMidlet startDemoGameMidletEvent
+; jreflect StartRunnable logUtil:20:LogUtil commonStrings:18:CommonStrings demoGameMidlet:18:DemoGameMidlet startDemoGameMidletEvent:18:DemoGameMidletEvent
 ; jfref StartRunnable logUtil:LogUtil commonStrings:CommonStrings demoGameMidlet:DemoGameMidlet startDemoGameMidletEvent:DemoGameMidletEvent
 section .data
 g_StartRunnable__sinit: dq 0

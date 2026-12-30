@@ -15,6 +15,7 @@
 
 ; jclass GDSceneGlobals extends Object
 ; jfield GDSceneGlobals instructions anyKeyProcessorArray inputProcessorArray unmappedInputProcessorArray
+; jreflect GDSceneGlobals instructions:17:GDInstructionState anyKeyProcessorArray:17:GameInputProcessor[] inputProcessorArray:17:GameInputProcessor[] unmappedInputProcessorArray:17:GameInputProcessor[]
 ; jfref GDSceneGlobals instructions:GDInstructionState anyKeyProcessorArray:GameInputProcessor[] inputProcessorArray:GameInputProcessor[] unmappedInputProcessorArray:GameInputProcessor[]
 section .data
 g_GDSceneGlobals__sinit: dq 0
@@ -479,6 +480,7 @@ f_GDSceneGlobals__m_activate_0: ; jsig I>I
 
 ; jclass VariablePoint extends Object
 ; jfield VariablePoint X Y
+; jreflect VariablePoint X:1:double Y:1:double
 ; jprim VariablePoint X Y
 ; jouter VariablePoint GDSceneGlobals
 section .data

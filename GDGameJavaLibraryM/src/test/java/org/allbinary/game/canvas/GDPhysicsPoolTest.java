@@ -11,7 +11,7 @@ import org.jbox2d.dynamics.joints.RopeJointDef;
 public final class GDPhysicsPoolTest extends TestCase {
     public void testCoincidentAnchorsAcrossSteps() {
         final GDPhysicsPool pool = new GDPhysicsPool();
-        final World world = new World(new Vec2(),pool);
+        final World world = World.withPool(new Vec2(),pool);
         final BodyDef body = new BodyDef();
         final RopeJointDef rope = new RopeJointDef();
         rope.bodyA = world.createBody(body);
@@ -35,7 +35,7 @@ public final class GDPhysicsPoolTest extends TestCase {
         assertSame(vector,pool.popVec2());
         pool.pushVec2(1);
         pool.pushRot(1);
-        rope.bodyB.setLinearVelocity(new Vec2(4,0));
+        rope.bodyB.setLinearVelocity(Vec2.of(4,0));
         for (int index = 0; index < 120; index++) {
             pool.step(world,1.0f/60,8,4);
         }

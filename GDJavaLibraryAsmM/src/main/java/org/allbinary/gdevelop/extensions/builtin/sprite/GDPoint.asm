@@ -7,6 +7,7 @@
 
 ; jclass GDPoint extends Object
 ; jfield GDPoint logUtil name automatic x y
+; jreflect GDPoint logUtil:20:LogUtil name:17:String automatic:17:boolean x:17:int y:17:int
 ; jprim GDPoint automatic x y
 ; jfref GDPoint logUtil:LogUtil name:String
 section .data

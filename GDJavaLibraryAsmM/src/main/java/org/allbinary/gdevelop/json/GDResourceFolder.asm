@@ -7,6 +7,7 @@
 
 ; jclass GDResourceFolder extends Object
 ; jfield GDResourceFolder logUtil name resourceList
+; jreflect GDResourceFolder logUtil:20:LogUtil name:17:String resourceList:17:BasicArrayList
 ; jfref GDResourceFolder logUtil:LogUtil name:String resourceList:BasicArrayList
 section .data
 g_GDResourceFolder__sinit: dq 0

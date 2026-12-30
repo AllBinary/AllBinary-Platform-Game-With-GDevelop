@@ -15,6 +15,7 @@
 
 ; jclass GDMotionGestureEventListener extends Object implements BaseMotionGestureEventListener
 ; jfield GDMotionGestureEventListener initialized
+; jreflect GDMotionGestureEventListener initialized:1:boolean
 ; jprim GDMotionGestureEventListener initialized
 section .data
 g_GDMotionGestureEventListener__sinit: dq 0

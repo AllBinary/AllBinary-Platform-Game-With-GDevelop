@@ -3,6 +3,7 @@
 
 ; jclass GDPhysicsContacts extends Object
 ; jfield GDPhysicsContacts previous current
+; jreflect GDPhysicsContacts previous:18:IdentityHashMap current:18:IdentityHashMap
 ; jfref GDPhysicsContacts previous:IdentityHashMap current:IdentityHashMap
 section .data
 g_GDPhysicsContacts__sinit: dq 0

@@ -43,8 +43,8 @@ use super::*;
 // use crate::java::io::ByteArrayInputStream::ByteArrayInputStream;
 use crate::java::io::InputStream::InputStream;
 use crate::java::util::Arrays::Arrays;
-// use crate::javax::microedition::lcdui::Image::Image;
-// use crate::javax::microedition::lcdui::game::TiledLayer::TiledLayer;
+use crate::javax::microedition::lcdui::Image::Image;
+use crate::javax::microedition::lcdui::game::TiledLayer::TiledLayer;
 use crate::org::allbinary::J2MEUtil::J2MEUtil;
 use crate::org::allbinary::game::ai::ArtificialIntelligenceInterfaceFactoryInterfaceFactory::ArtificialIntelligenceInterfaceFactoryInterfaceFactory;
 use crate::org::allbinary::game::canvas::GD0LayoutUtil::GD0LayoutUtil;
@@ -119,12 +119,14 @@ pub struct GDGamePhase1LevelBuilder {
     pub commonSeps: Option&lt;Rc&lt;RefCell&lt;CommonSeps&gt;&gt;&gt;,
     pub COLORS: Vec&lt;Option&lt;Rc&lt;RefCell&lt;BasicColor&gt;&gt;&gt;&gt;,
     pub gdResources: Option&lt;Rc&lt;RefCell&lt;GDResources&gt;&gt;&gt;,
-    pub layerManager: Option&lt;Rc&lt;RefCell&lt;AllBinaryGameLayerManager&gt;&gt;&gt;,
+    pub layerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn&gt;&gt;&gt;,
     pub generatedWidth: i32,
     pub generatedHeight: i32,
 }
 
-// impl LayerInterfaceVisitor for GDGamePhase1LevelBuilder with the methods of the trait
+impl LayerInterfaceVisitor for GDGamePhase1LevelBuilder {
+    fn visit(&amp;mut self, mut layerInterface: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;&gt;) { Self::visit(self, layerInterface) }
+}
 
 impl GDGamePhase1LevelBuilder {
 
@@ -133,7 +135,7 @@ impl GDGamePhase1LevelBuilder {
     }
     
 
-    pub fn new_struct(mut layerManager: Option&lt;Rc&lt;RefCell&lt;AllBinaryGameLayerManager&gt;&gt;&gt;) -&gt; Self {
+    pub fn new_struct(mut layerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn&gt;&gt;&gt;) -&gt; Self {
         let mut this = Self {
             logUtil: None,
             commonStrings: None,
@@ -153,7 +155,7 @@ impl GDGamePhase1LevelBuilder {
         this
     }
 
-    pub fn new(mut layerManager: Option&lt;Rc&lt;RefCell&lt;AllBinaryGameLayerManager&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+    pub fn new(mut layerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
         Some(Rc::new(RefCell::new(Self::new_struct(layerManager))))
     }
     
@@ -165,7 +167,7 @@ impl GDGamePhase1LevelBuilder {
         let mut scaleTouchButtons: f32 = 1.0_f32;
         let mut layerInterfaceFactory: Option&lt;Rc&lt;RefCell&lt;LayerInterfaceFactory&gt;&gt;&gt; = LayerInterfaceFactory::getInstance();
         jcall!(layerInterfaceFactory).init();
-        jcall!(TempMovementBehaviorFactory::getInstance()).movementBehavior = TempNoMapMovementBehavior::getInstance();
+        jcall!(TempMovementBehaviorFactory::getInstance()).movementBehavior = TempNoMapMovementBehavior::getInstance().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::special::TempMovementBehavior::TempMovementBehaviorDyn&gt;&gt;);
         let mut artificialIntelligenceInterfaceFactoryInterfaceFactory: Option&lt;Rc&lt;RefCell&lt;ArtificialIntelligenceInterfaceFactoryInterfaceFactory&gt;&gt;&gt; = ArtificialIntelligenceInterfaceFactoryInterfaceFactory::getInstance();
         jcall!(artificialIntelligenceInterfaceFactoryInterfaceFactory).clear();
     }
@@ -178,9 +180,29 @@ impl GDGamePhase1LevelBuilder {
     
 
     // throws Exception
-    pub fn visit(&amp;mut self, mut layerInterface: Option&lt;Rc&lt;RefCell&lt;AllBinaryLayer&gt;&gt;&gt;) {
-        jcall!(layerInterface).setVisible(true);
-        jcall!(self.layerManager).append(layerInterface.clone());
+    pub fn visit(&amp;mut self, mut layerInterface: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;&gt;) {
+        { let java_arguments = (true,); crate::org::allbinary::layer::Layer::LayerDyn::setVisible(jcall!(layerInterface), java_arguments.0) };
+        { let java_arguments = (layerInterface.clone(),); crate::org::allbinary::layer::LayerManager::LayerManagerDyn::append(jcall!(self.layerManager), java_arguments.0) };
+    }
+    
+
+    // throws Exception
+    pub fn buildOnReference(mut sharedReceiver: Option&lt;Rc&lt;RefCell&lt;GDGamePhase1LevelBuilder&gt;&gt;&gt;) {
+        jcall!(sharedReceiver).init();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            commonSeps: None,
+            COLORS: Vec::new(),
+            gdResources: None,
+            layerManager: None,
+            generatedWidth: 0,
+            generatedHeight: 0,
+        }
     }
 }
 
@@ -210,8 +232,8 @@ use super::*;
 // use crate::java::io::ByteArrayInputStream::ByteArrayInputStream;
 use crate::java::io::InputStream::InputStream;
 use crate::java::util::Arrays::Arrays;
-// use crate::javax::microedition::lcdui::Image::Image;
-// use crate::javax::microedition::lcdui::game::TiledLayer::TiledLayer;
+use crate::javax::microedition::lcdui::Image::Image;
+use crate::javax::microedition::lcdui::game::TiledLayer::TiledLayer;
 use crate::org::allbinary::J2MEUtil::J2MEUtil;
 use crate::org::allbinary::game::ai::ArtificialIntelligenceInterfaceFactoryInterfaceFactory::ArtificialIntelligenceInterfaceFactoryInterfaceFactory;
 use crate::org::allbinary::game::canvas::GD1LayoutUtil::GD1LayoutUtil;
@@ -286,12 +308,14 @@ pub struct GDGameTitleLevelBuilder {
     pub commonSeps: Option&lt;Rc&lt;RefCell&lt;CommonSeps&gt;&gt;&gt;,
     pub COLORS: Vec&lt;Option&lt;Rc&lt;RefCell&lt;BasicColor&gt;&gt;&gt;&gt;,
     pub gdResources: Option&lt;Rc&lt;RefCell&lt;GDResources&gt;&gt;&gt;,
-    pub layerManager: Option&lt;Rc&lt;RefCell&lt;AllBinaryGameLayerManager&gt;&gt;&gt;,
+    pub layerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn&gt;&gt;&gt;,
     pub generatedWidth: i32,
     pub generatedHeight: i32,
 }
 
-// impl LayerInterfaceVisitor for GDGameTitleLevelBuilder with the methods of the trait
+impl LayerInterfaceVisitor for GDGameTitleLevelBuilder {
+    fn visit(&amp;mut self, mut layerInterface: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;&gt;) { Self::visit(self, layerInterface) }
+}
 
 impl GDGameTitleLevelBuilder {
 
@@ -300,7 +324,7 @@ impl GDGameTitleLevelBuilder {
     }
     
 
-    pub fn new_struct(mut layerManager: Option&lt;Rc&lt;RefCell&lt;AllBinaryGameLayerManager&gt;&gt;&gt;) -&gt; Self {
+    pub fn new_struct(mut layerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn&gt;&gt;&gt;) -&gt; Self {
         let mut this = Self {
             logUtil: None,
             commonStrings: None,
@@ -320,7 +344,7 @@ impl GDGameTitleLevelBuilder {
         this
     }
 
-    pub fn new(mut layerManager: Option&lt;Rc&lt;RefCell&lt;AllBinaryGameLayerManager&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+    pub fn new(mut layerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
         Some(Rc::new(RefCell::new(Self::new_struct(layerManager))))
     }
     
@@ -332,7 +356,7 @@ impl GDGameTitleLevelBuilder {
         let mut scaleTouchButtons: f32 = jcall!(GDConfig::getInstance()).getGameScale(1.0_f32, 1.0_f32, 1.0_f32);
         let mut layerInterfaceFactory: Option&lt;Rc&lt;RefCell&lt;LayerInterfaceFactory&gt;&gt;&gt; = LayerInterfaceFactory::getInstance();
         jcall!(layerInterfaceFactory).init();
-        jcall!(TempMovementBehaviorFactory::getInstance()).movementBehavior = TempNoMapMovementBehavior::getInstance();
+        jcall!(TempMovementBehaviorFactory::getInstance()).movementBehavior = TempNoMapMovementBehavior::getInstance().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::special::TempMovementBehavior::TempMovementBehaviorDyn&gt;&gt;);
         let mut artificialIntelligenceInterfaceFactoryInterfaceFactory: Option&lt;Rc&lt;RefCell&lt;ArtificialIntelligenceInterfaceFactoryInterfaceFactory&gt;&gt;&gt; = ArtificialIntelligenceInterfaceFactoryInterfaceFactory::getInstance();
         jcall!(artificialIntelligenceInterfaceFactoryInterfaceFactory).clear();
     }
@@ -345,9 +369,29 @@ impl GDGameTitleLevelBuilder {
     
 
     // throws Exception
-    pub fn visit(&amp;mut self, mut layerInterface: Option&lt;Rc&lt;RefCell&lt;AllBinaryLayer&gt;&gt;&gt;) {
-        jcall!(layerInterface).setVisible(true);
-        jcall!(self.layerManager).append(layerInterface.clone());
+    pub fn visit(&amp;mut self, mut layerInterface: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;&gt;) {
+        { let java_arguments = (true,); crate::org::allbinary::layer::Layer::LayerDyn::setVisible(jcall!(layerInterface), java_arguments.0) };
+        { let java_arguments = (layerInterface.clone(),); crate::org::allbinary::layer::LayerManager::LayerManagerDyn::append(jcall!(self.layerManager), java_arguments.0) };
+    }
+    
+
+    // throws Exception
+    pub fn buildOnReference(mut sharedReceiver: Option&lt;Rc&lt;RefCell&lt;GDGameTitleLevelBuilder&gt;&gt;&gt;) {
+        jcall!(sharedReceiver).init();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            commonSeps: None,
+            COLORS: Vec::new(),
+            gdResources: None,
+            layerManager: None,
+            generatedWidth: 0,
+            generatedHeight: 0,
+        }
     }
 }
 

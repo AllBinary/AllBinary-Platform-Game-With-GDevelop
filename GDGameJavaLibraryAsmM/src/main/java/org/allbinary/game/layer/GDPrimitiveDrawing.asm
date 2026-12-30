@@ -15,6 +15,7 @@
 
 ; jclass GDPrimitiveDrawing extends Animation
 ; jfield GDPrimitiveDrawing logUtil animationListArray circularIndexUtil colorAnimationInUseList colorAnimationCacheList aRetangleFilledAnimationInUseList aRetangleFilledAnimationCacheList animationList composite fill outline clearBetweenFrames strokes strokeIndex nextStroke absolute filled fillOpacity outlineSize outlineOpacity
+; jreflect GDPrimitiveDrawing logUtil:20:LogUtil animationListArray:17:BasicArrayList[] circularIndexUtil:18:CircularIndexUtil colorAnimationInUseList:17:BasicArrayList colorAnimationCacheList:17:BasicArrayList aRetangleFilledAnimationInUseList:17:BasicArrayList aRetangleFilledAnimationCacheList:17:BasicArrayList animationList:1:BasicArrayList composite:2:int[] fill:2:int outline:2:int clearBetweenFrames:0:boolean strokes:18:ArrayList strokeIndex:2:int nextStroke:2:int absolute:1:boolean filled:1:boolean fillOpacity:1:int outlineSize:1:int outlineOpacity:1:int
 ; jprim GDPrimitiveDrawing fill outline clearBetweenFrames strokeIndex nextStroke absolute filled fillOpacity outlineSize outlineOpacity
 ; jfref GDPrimitiveDrawing logUtil:LogUtil animationListArray:BasicArrayList[] circularIndexUtil:CircularIndexUtil colorAnimationInUseList:BasicArrayList colorAnimationCacheList:BasicArrayList aRetangleFilledAnimationInUseList:BasicArrayList aRetangleFilledAnimationCacheList:BasicArrayList animationList:BasicArrayList composite:int[] strokes:ArrayList
 section .data
@@ -3139,6 +3140,7 @@ f_GDPrimitiveDrawing__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int: ; jsig I
 
 ; jclass GDPrimitiveDrawing_Stroke extends Animation
 ; jfield GDPrimitiveDrawing_Stroke x1 y1 x2 y2 size fill outline thickness opacity circle rectangle outlineAlpha pixels
+; jreflect GDPrimitiveDrawing_Stroke x1:0:int y1:0:int x2:0:int y2:0:int size:0:int fill:0:int outline:0:int thickness:0:int opacity:0:int circle:0:boolean rectangle:0:boolean outlineAlpha:0:int pixels:2:int[]
 ; jprim GDPrimitiveDrawing_Stroke x1 y1 x2 y2 size fill outline thickness opacity circle rectangle outlineAlpha
 ; jfref GDPrimitiveDrawing_Stroke pixels:int[]
 ; jouter GDPrimitiveDrawing_Stroke GDPrimitiveDrawing
@@ -5601,6 +5603,7 @@ f_GDPrimitiveDrawing_Stroke__m_paintXY_3__pOII__xGraphics_int_int: ; jsig IIII>I
 
 ; jclass GDPrimitiveDrawing_Band extends Animation
 ; jfield GDPrimitiveDrawing_Band x upper lower fill outline thickness
+; jreflect GDPrimitiveDrawing_Band x:18:int[] upper:18:int[] lower:18:int[] fill:18:int outline:18:int thickness:18:int
 ; jprim GDPrimitiveDrawing_Band fill outline thickness
 ; jfref GDPrimitiveDrawing_Band x:int[] upper:int[] lower:int[]
 ; jouter GDPrimitiveDrawing_Band GDPrimitiveDrawing

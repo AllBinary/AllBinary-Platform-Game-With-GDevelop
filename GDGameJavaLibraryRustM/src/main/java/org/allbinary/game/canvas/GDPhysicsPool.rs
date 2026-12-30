@@ -37,7 +37,37 @@ pub struct GDPhysicsPool {
     pub vectors: i32,
 }
 
-// impl IWorldPool for GDPhysicsPool with the methods of the trait
+impl IWorldPool for GDPhysicsPool {
+    fn getPolyContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> { Self::getPolyContactStack(self) }
+    fn getCircleContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> { Self::getCircleContactStack(self) }
+    fn getPolyCircleContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> { Self::getPolyCircleContactStack(self) }
+    fn getEdgeCircleContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> { Self::getEdgeCircleContactStack(self) }
+    fn getEdgePolyContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> { Self::getEdgePolyContactStack(self) }
+    fn getChainCircleContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> { Self::getChainCircleContactStack(self) }
+    fn getChainPolyContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> { Self::getChainPolyContactStack(self) }
+    fn popVec2(&mut self) -> Option<Rc<RefCell<Vec2>>> { Self::popVec2(self) }
+    fn popVec2Array(&mut self, mut count: i32) -> Vec<Option<Rc<RefCell<Vec2>>>> { Self::popVec2Array(self, count) }
+    fn pushVec2(&mut self, mut count: i32) { Self::pushVec2(self, count) }
+    fn popVec3(&mut self) -> Option<Rc<RefCell<Vec3>>> { Self::popVec3(self) }
+    fn popVec3Array(&mut self, mut count: i32) -> Vec<Option<Rc<RefCell<Vec3>>>> { Self::popVec3Array(self, count) }
+    fn pushVec3(&mut self, mut count: i32) { Self::pushVec3(self, count) }
+    fn popMat22(&mut self) -> Option<Rc<RefCell<Mat22>>> { Self::popMat22(self) }
+    fn popMat22Array(&mut self, mut count: i32) -> Vec<Option<Rc<RefCell<Mat22>>>> { Self::popMat22Array(self, count) }
+    fn pushMat22(&mut self, mut count: i32) { Self::pushMat22(self, count) }
+    fn popMat33(&mut self) -> Option<Rc<RefCell<Mat33>>> { Self::popMat33(self) }
+    fn pushMat33(&mut self, mut count: i32) { Self::pushMat33(self, count) }
+    fn popAABB(&mut self) -> Option<Rc<RefCell<AABB>>> { Self::popAABB(self) }
+    fn popAABBArray(&mut self, mut count: i32) -> Vec<Option<Rc<RefCell<AABB>>>> { Self::popAABBArray(self, count) }
+    fn pushAABB(&mut self, mut count: i32) { Self::pushAABB(self, count) }
+    fn popRot(&mut self) -> Option<Rc<RefCell<Rot>>> { Self::popRot(self) }
+    fn pushRot(&mut self, mut count: i32) { Self::pushRot(self, count) }
+    fn getCollision(&mut self) -> Option<Rc<RefCell<Collision>>> { Self::getCollision(self) }
+    fn getTimeOfImpact(&mut self) -> Option<Rc<RefCell<TimeOfImpact>>> { Self::getTimeOfImpact(self) }
+    fn getDistance(&mut self) -> Option<Rc<RefCell<Distance>>> { Self::getDistance(self) }
+    fn getFloatArray(&mut self, mut count: i32) -> Vec<f32> { Self::getFloatArray(self, count) }
+    fn getIntArray(&mut self, mut count: i32) -> Vec<i32> { Self::getIntArray(self, count) }
+    fn getVec2Array(&mut self, mut count: i32) -> Vec<Option<Rc<RefCell<Vec2>>>> { Self::getVec2Array(self, count) }
+}
 
 impl GDPhysicsPool {
 
@@ -53,7 +83,7 @@ impl GDPhysicsPool {
             rotations: 0,
             vectors: 0,
         };
-        this.pool = DefaultWorldPool::new(unsafe { crate::org::jbox2d::dynamics::World::World_WORLD_POOL_SIZE.clone() }.clone(), unsafe { crate::org::jbox2d::dynamics::World::World_WORLD_POOL_CONTAINER_SIZE.clone() }.clone());
+        this.pool = DefaultWorldPool::new(crate::org::jbox2d::dynamics::World::World_WORLD_POOL_SIZE.with(Clone::clone).clone(), crate::org::jbox2d::dynamics::World::World_WORLD_POOL_CONTAINER_SIZE.with(Clone::clone).clone());
         this.rotationStack = ArrayList::new();
         this.vectorStack = ArrayList::new();
         this
@@ -79,7 +109,7 @@ impl GDPhysicsPool {
 
     pub fn popRot(&mut self) -> Option<Rc<RefCell<Rot>>> {
         if self.rotations == jcall!(self.rotationStack).size() {
-            jcall!(self.rotationStack).add(crate::java_into_object(Rot::new()));
+            jcall!(self.rotationStack).add(crate::java::lang::JavaSelf::java_box_reference(Rot::new()));
         }
         return jcall!(self.rotationStack).get({ let value = self.rotations; self.rotations += 1; value });
     }
@@ -95,14 +125,13 @@ impl GDPhysicsPool {
 
     pub fn popVec2(&mut self) -> Option<Rc<RefCell<Vec2>>> {
         if self.vectors == jcall!(self.vectorStack).size() {
-            jcall!(self.vectorStack).add(crate::java_into_object(Vec2::new()));
+            jcall!(self.vectorStack).add(crate::java::lang::JavaSelf::java_box_reference(Vec2::new()));
         }
         return jcall!(self.vectorStack).get({ let value = self.vectors; self.vectors += 1; value });
     }
     
 
-    // Java overloaded method: Rust needs a different name
-    pub fn popVec21(&mut self, mut count: i32) -> Vec<Option<Rc<RefCell<Vec2>>>> {
+    pub fn popVec2Array(&mut self, mut count: i32) -> Vec<Option<Rc<RefCell<Vec2>>>> {
         let mut values: Vec<Option<Rc<RefCell<Vec2>>>> = vec![None; (count) as usize];
         for index in (0..count) {
             values[(index) as usize] = self.popVec2();
@@ -119,37 +148,37 @@ impl GDPhysicsPool {
     }
     
 
-    pub fn getPolyContactStack(&mut self) -> Option<Rc<RefCell<IDynamicStack<Option<Rc<RefCell<Contact>>>>>>> {
+    pub fn getPolyContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> {
         return jcall!(self.pool).getPolyContactStack();
     }
     
 
-    pub fn getCircleContactStack(&mut self) -> Option<Rc<RefCell<IDynamicStack<Option<Rc<RefCell<Contact>>>>>>> {
+    pub fn getCircleContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> {
         return jcall!(self.pool).getCircleContactStack();
     }
     
 
-    pub fn getPolyCircleContactStack(&mut self) -> Option<Rc<RefCell<IDynamicStack<Option<Rc<RefCell<Contact>>>>>>> {
+    pub fn getPolyCircleContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> {
         return jcall!(self.pool).getPolyCircleContactStack();
     }
     
 
-    pub fn getEdgeCircleContactStack(&mut self) -> Option<Rc<RefCell<IDynamicStack<Option<Rc<RefCell<Contact>>>>>>> {
+    pub fn getEdgeCircleContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> {
         return jcall!(self.pool).getEdgeCircleContactStack();
     }
     
 
-    pub fn getEdgePolyContactStack(&mut self) -> Option<Rc<RefCell<IDynamicStack<Option<Rc<RefCell<Contact>>>>>>> {
+    pub fn getEdgePolyContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> {
         return jcall!(self.pool).getEdgePolyContactStack();
     }
     
 
-    pub fn getChainCircleContactStack(&mut self) -> Option<Rc<RefCell<IDynamicStack<Option<Rc<RefCell<Contact>>>>>>> {
+    pub fn getChainCircleContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> {
         return jcall!(self.pool).getChainCircleContactStack();
     }
     
 
-    pub fn getChainPolyContactStack(&mut self) -> Option<Rc<RefCell<IDynamicStack<Option<Rc<RefCell<Contact>>>>>>> {
+    pub fn getChainPolyContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> {
         return jcall!(self.pool).getChainPolyContactStack();
     }
     
@@ -159,9 +188,8 @@ impl GDPhysicsPool {
     }
     
 
-    // Java overloaded method: Rust needs a different name
-    pub fn popVec31(&mut self, mut count: i32) -> Vec<Option<Rc<RefCell<Vec3>>>> {
-        return jcall!(self.pool).popVec3(count.clone());
+    pub fn popVec3Array(&mut self, mut count: i32) -> Vec<Option<Rc<RefCell<Vec3>>>> {
+        return jcall!(self.pool).popVec3Array(count.clone());
     }
     
 
@@ -175,9 +203,8 @@ impl GDPhysicsPool {
     }
     
 
-    // Java overloaded method: Rust needs a different name
-    pub fn popMat221(&mut self, mut count: i32) -> Vec<Option<Rc<RefCell<Mat22>>>> {
-        return jcall!(self.pool).popMat22(count.clone());
+    pub fn popMat22Array(&mut self, mut count: i32) -> Vec<Option<Rc<RefCell<Mat22>>>> {
+        return jcall!(self.pool).popMat22Array(count.clone());
     }
     
 
@@ -201,9 +228,8 @@ impl GDPhysicsPool {
     }
     
 
-    // Java overloaded method: Rust needs a different name
-    pub fn popAABB1(&mut self, mut count: i32) -> Vec<Option<Rc<RefCell<AABB>>>> {
-        return jcall!(self.pool).popAABB(count.clone());
+    pub fn popAABBArray(&mut self, mut count: i32) -> Vec<Option<Rc<RefCell<AABB>>>> {
+        return jcall!(self.pool).popAABBArray(count.clone());
     }
     
 

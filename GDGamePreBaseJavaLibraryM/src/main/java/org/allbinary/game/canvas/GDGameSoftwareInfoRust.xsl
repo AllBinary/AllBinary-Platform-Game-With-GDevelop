@@ -42,7 +42,7 @@ pub struct GDGameSoftwareInfo {
 }
 
 pub static GDGameSoftwareInfo_USES_RIGHT_MOUSE_BUTTON: crate::JavaStatic&lt;bool&gt; = crate::JavaStatic::new(|| false);
-pub static mut GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()));
+pub static mut GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 pub static GDGameSoftwareInfo_SINGLETON: crate::JavaStatic&lt;Option&lt;Rc&lt;RefCell&lt;SoftwareInformation&gt;&gt;&gt;&gt; = crate::JavaStatic::new(|| SoftwareInformation::new(String::from("</xsl:text><xsl:value-of select="/game/properties/packageName"/><xsl:text>.GDGame"), String::from("1.2.0"), String::from("invaders")));
 
 impl GDGameSoftwareInfo {
@@ -62,13 +62,19 @@ impl GDGameSoftwareInfo {
     }
     
 
-    pub fn setTempClientInformation(mut clientInformation: Option&lt;Rc&lt;RefCell&lt;ClientInformation&gt;&gt;&gt;) {
-        unsafe { *GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION = crate::java_into_object(clientInformation.clone()) };
+    pub fn setTempClientInformation(mut clientInformation: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn&gt;&gt;&gt;) {
+        unsafe { *GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION = crate::java::lang::JavaSelf::java_box_reference(clientInformation.clone()) };
     }
     
 
     pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;SoftwareInformation&gt;&gt;&gt; {
         return GDGameSoftwareInfo_SINGLETON.with(Clone::clone).clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+        }
     }
 }
 

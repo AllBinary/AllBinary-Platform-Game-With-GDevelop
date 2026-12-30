@@ -30,14 +30,14 @@ class GDPhysicsJoints
     def self.axis(owner, degrees)
         degrees = degrees.to_f
         angle = ((degrees) * Math::PI / 180) - owner.getAngle()
-        return ::Org::Jbox2d::Common::Vec2.new(Math.cos(angle), Math.sin(angle))
+        return ::Org::Jbox2d::Common::Vec2.of(Math.cos(angle), Math.sin(angle))
     end
     
 
     # throws Exception
     def self.position(action, index, scale)
         scale = scale.to_f
-        return ::Org::Jbox2d::Common::Vec2.new((action.n(index)).to_f / scale, (action.n(((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).to_f / scale)
+        return ::Org::Jbox2d::Common::Vec2.of((action.n(index)).to_f / scale, (action.n(((((index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))).to_f / scale)
     end
     
 
@@ -49,94 +49,85 @@ class GDPhysicsJoints
         localA = a.getLocalPoint(first)
         localB = b.getLocalPoint(second)
         result = nil
-        case type
-        when "Physics2::AddDistanceJoint"
-                distance = ::Org::Jbox2d::Dynamics::Joints::DistanceJointDef.new()
-                distance.initialize(a, b, first, second)
-                if data.n(7) > 0
-                    distance.length = ((data.n(7)).to_f / scale).java_d2i
-                end
-                distance.frequencyHz = ((0).java_max(data.n(8))).to_f
-                distance.dampingRatio = (data.p(9).isEmpty() ? 1 : ((0).java_max(data.n(9))).to_f)
-                result = distance
-                
-        when "Physics2::AddRevoluteJointBetweenTwoBodies"
-                pivot = ::Org::Jbox2d::Dynamics::Joints::RevoluteJointDef.new()
-                pivot.localAnchorA.set(localA)
-                pivot.localAnchorB.set(localB)
-                pivot.enableLimit = GDPhysicsJoints.enabled(data.p(7))
-                pivot.referenceAngle = GDPhysicsJoints.angle(data.n(8))
-                pivot.lowerAngle = GDPhysicsJoints.angle(data.n(9))
-                pivot.upperAngle = GDPhysicsJoints.angle(data.n(10))
-                pivot.enableMotor = GDPhysicsJoints.enabled(data.p(11))
-                pivot.motorSpeed = GDPhysicsJoints.angle(data.n(12))
-                pivot.maxMotorTorque = ((0).java_max(data.n(13))).to_f
-                result = pivot
-                
-        when "Physics2::AddPrismaticJoint"
-                slider = ::Org::Jbox2d::Dynamics::Joints::PrismaticJointDef.new()
-                slider.localAnchorA.set(localA)
-                slider.localAnchorB.set(localB)
-                slider.localAxisA.set(GDPhysicsJoints.axis(a, data.n(7)))
-                slider.referenceAngle = GDPhysicsJoints.angle(data.n(8))
-                slider.enableLimit = GDPhysicsJoints.enabled(data.p(9))
-                slider.lowerTranslation = (data.n(10)).to_f / scale
-                slider.upperTranslation = (data.n(11)).to_f / scale
-                slider.enableMotor = GDPhysicsJoints.enabled(data.p(12))
-                slider.motorSpeed = (data.n(13)).to_f / scale
-                slider.maxMotorForce = ((0).java_max(data.n(14))).to_f
-                result = slider
-                
-        when "Physics2::AddPulleyJoint"
-                pulley = ::Org::Jbox2d::Dynamics::Joints::PulleyJointDef.new()
-                ratio = (data.n(13)).to_f
-                pulley.initialize(a, b, GDPhysicsJoints.position(data, 7, scale), GDPhysicsJoints.position(data, 9, scale), first, second, (ratio > 0.0 ? ratio : 1))
-                if data.n(11) > 0
-                    pulley.lengthA = (data.n(11)).to_f / scale
-                end
-                if data.n(12) > 0
-                    pulley.lengthB = (data.n(12)).to_f / scale
-                end
-                result = pulley
-                
-        when "Physics2::AddWheelJoint"
-                wheel = ::Org::Jbox2d::Dynamics::Joints::WheelJointDef.new()
-                wheel.localAnchorA.set(localA)
-                wheel.localAnchorB.set(localB)
-                wheel.localAxisA.set(GDPhysicsJoints.axis(a, data.n(7)))
-                wheel.frequencyHz = (data.n(8) > 0 ? (data.n(8)).to_f : 1)
-                wheel.dampingRatio = ((0).java_max(data.n(9))).to_f
-                wheel.enableMotor = GDPhysicsJoints.enabled(data.p(10))
-                wheel.motorSpeed = GDPhysicsJoints.angle(data.n(11))
-                wheel.maxMotorTorque = ((0).java_max(data.n(12))).to_f
-                result = wheel
-                
-        when "Physics2::AddWeldJoint"
-                weld = ::Org::Jbox2d::Dynamics::Joints::WeldJointDef.new()
-                weld.localAnchorA.set(localA)
-                weld.localAnchorB.set(localB)
-                weld.referenceAngle = GDPhysicsJoints.angle(data.n(7))
-                weld.frequencyHz = (data.n(8) > 0 ? (data.n(8)).to_f : 1)
-                weld.dampingRatio = ((0).java_max(data.n(9))).to_f
-                result = weld
-                
-        when "Physics2::AddRopeJoint"
-                rope = ::Org::Jbox2d::Dynamics::Joints::RopeJointDef.new()
-                rope.localAnchorA.set(localA)
-                rope.localAnchorB.set(localB)
-                rope.maxLength = (data.n(7) > 0 ? (data.n(7)).to_f / scale : second.sub(first).length())
-                result = rope
-                
-        when "Physics2::AddFrictionJoint"
-                friction = ::Org::Jbox2d::Dynamics::Joints::FrictionJointDef.new()
-                friction.localAnchorA.set(localA)
-                friction.localAnchorB.set(localB)
-                friction.maxForce = ((0).java_max(data.n(7))).to_f
-                friction.maxTorque = ((0).java_max(data.n(8))).to_f
-                result = friction
-                
+        if ("Physics2::AddDistanceJoint" == type)
+            distance = ::Org::Jbox2d::Dynamics::Joints::DistanceJointDef.new()
+            distance.initialize(a, b, first, second)
+            if data.n(7) > 0
+                distance.length = ((data.n(7)).to_f / scale).java_d2i
+            end
+            distance.frequencyHz = ((0).java_max(data.n(8))).to_f
+            distance.dampingRatio = (data.p(9).length() == 0 ? 1 : ((0).java_max(data.n(9))).to_f)
+            result = distance
+        elsif ("Physics2::AddRevoluteJointBetweenTwoBodies" == type)
+            pivot = ::Org::Jbox2d::Dynamics::Joints::RevoluteJointDef.new()
+            pivot.localAnchorA.set(localA)
+            pivot.localAnchorB.set(localB)
+            pivot.enableLimit = GDPhysicsJoints.enabled(data.p(7))
+            pivot.referenceAngle = GDPhysicsJoints.angle(data.n(8))
+            pivot.lowerAngle = GDPhysicsJoints.angle(data.n(9))
+            pivot.upperAngle = GDPhysicsJoints.angle(data.n(10))
+            pivot.enableMotor = GDPhysicsJoints.enabled(data.p(11))
+            pivot.motorSpeed = GDPhysicsJoints.angle(data.n(12))
+            pivot.maxMotorTorque = ((0).java_max(data.n(13))).to_f
+            result = pivot
+        elsif ("Physics2::AddPrismaticJoint" == type)
+            slider = ::Org::Jbox2d::Dynamics::Joints::PrismaticJointDef.new()
+            slider.localAnchorA.set(localA)
+            slider.localAnchorB.set(localB)
+            slider.localAxisA.set(GDPhysicsJoints.axis(a, data.n(7)))
+            slider.referenceAngle = GDPhysicsJoints.angle(data.n(8))
+            slider.enableLimit = GDPhysicsJoints.enabled(data.p(9))
+            slider.lowerTranslation = (data.n(10)).to_f / scale
+            slider.upperTranslation = (data.n(11)).to_f / scale
+            slider.enableMotor = GDPhysicsJoints.enabled(data.p(12))
+            slider.motorSpeed = (data.n(13)).to_f / scale
+            slider.maxMotorForce = ((0).java_max(data.n(14))).to_f
+            result = slider
+        elsif ("Physics2::AddPulleyJoint" == type)
+            pulley = ::Org::Jbox2d::Dynamics::Joints::PulleyJointDef.new()
+            ratio = (data.n(13)).to_f
+            pulley.initialize(a, b, GDPhysicsJoints.position(data, 7, scale), GDPhysicsJoints.position(data, 9, scale), first, second, (ratio > 0.0 ? ratio : 1))
+            if data.n(11) > 0
+                pulley.lengthA = (data.n(11)).to_f / scale
+            end
+            if data.n(12) > 0
+                pulley.lengthB = (data.n(12)).to_f / scale
+            end
+            result = pulley
+        elsif ("Physics2::AddWheelJoint" == type)
+            wheel = ::Org::Jbox2d::Dynamics::Joints::WheelJointDef.new()
+            wheel.localAnchorA.set(localA)
+            wheel.localAnchorB.set(localB)
+            wheel.localAxisA.set(GDPhysicsJoints.axis(a, data.n(7)))
+            wheel.frequencyHz = (data.n(8) > 0 ? (data.n(8)).to_f : 1)
+            wheel.dampingRatio = ((0).java_max(data.n(9))).to_f
+            wheel.enableMotor = GDPhysicsJoints.enabled(data.p(10))
+            wheel.motorSpeed = GDPhysicsJoints.angle(data.n(11))
+            wheel.maxMotorTorque = ((0).java_max(data.n(12))).to_f
+            result = wheel
+        elsif ("Physics2::AddWeldJoint" == type)
+            weld = ::Org::Jbox2d::Dynamics::Joints::WeldJointDef.new()
+            weld.localAnchorA.set(localA)
+            weld.localAnchorB.set(localB)
+            weld.referenceAngle = GDPhysicsJoints.angle(data.n(7))
+            weld.frequencyHz = (data.n(8) > 0 ? (data.n(8)).to_f : 1)
+            weld.dampingRatio = ((0).java_max(data.n(9))).to_f
+            result = weld
+        elsif ("Physics2::AddRopeJoint" == type)
+            rope = ::Org::Jbox2d::Dynamics::Joints::RopeJointDef.new()
+            rope.localAnchorA.set(localA)
+            rope.localAnchorB.set(localB)
+            rope.maxLength = (data.n(7) > 0 ? (data.n(7)).to_f / scale : second.sub(first).length())
+            result = rope
+        elsif ("Physics2::AddFrictionJoint" == type)
+            friction = ::Org::Jbox2d::Dynamics::Joints::FrictionJointDef.new()
+            friction.localAnchorA.set(localA)
+            friction.localAnchorB.set(localB)
+            friction.maxForce = ((0).java_max(data.n(7))).to_f
+            friction.maxTorque = ((0).java_max(data.n(8))).to_f
+            result = friction
         else
-                raise ::Java::Lang::IllegalArgumentException.new(type)
+            raise ::Java::Lang::IllegalArgumentException.new(type)
         end
         result.bodyA = a
         result.bodyB = b

@@ -3,6 +3,7 @@
 
 ; jclass GDPhysicsWorld extends Object
 ; jfield GDPhysicsWorld pool world fixed bodies contactQueries joints cameraTargets templates sequence scale rate frame drives inverseStep
+; jreflect GDPhysicsWorld pool:18:GDPhysicsPool world:18:World fixed:18:Body bodies:18:IdentityHashMap contactQueries:18:ArrayList joints:18:HashMap cameraTargets:18:HashMap templates:18:HashMap sequence:2:int scale:2:float rate:2:double frame:2:int drives:18:IdentityHashMap inverseStep:2:float
 ; jprim GDPhysicsWorld sequence scale rate frame inverseStep
 ; jfref GDPhysicsWorld pool:GDPhysicsPool world:World fixed:Body bodies:IdentityHashMap contactQueries:ArrayList joints:HashMap cameraTargets:HashMap templates:HashMap drives:IdentityHashMap
 section .data
@@ -85,14 +86,14 @@ f_GDPhysicsWorld__initFields: ; jsig I>I
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    call f_Vec2__new_2 ; jsig II>I
+    call f_Vec2__s_of_2__hID ; jsig II>I
     add rsp, 16
     push rax
     push qword [rbp+16]
     call f_GDPhysicsWorld__uget_pool ; jsig I>I
     add rsp, 8
     push rax
-    call f_World__new_2 ; jsig II>I
+    call f_World__s_withPool_2__hUO ; jsig II>I
     add rsp, 16
     push rax
     call f_GDPhysicsWorld__uset_world ; jsig II>I
@@ -511,10 +512,10 @@ f_GDPhysicsWorld__m_gravity_2__pDD: ; jsig III>I
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    call f_Vec2__new_2 ; jsig II>I
+    call f_Vec2__s_of_2__hDD ; jsig II>I
     add rsp, 16
     push rax
-    call f_jm_setGravity_1__hO__xVec2 ; jsig II>I
+    call f_jm_setGravity_1__hU ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -1000,10 +1001,10 @@ f_GDPhysicsWorld__m_begin_3__pDDD: ; jsig IIII>I
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    call f_Vec2__new_2 ; jsig II>I
+    call f_Vec2__s_of_2__hDD ; jsig II>I
     add rsp, 16
     push rax
-    call f_jm_setGravity_1__hO__xVec2 ; jsig II>I
+    call f_jm_setGravity_1__hU ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -2013,10 +2014,10 @@ f_GDPhysicsWorld__m_anchor_4__pSSDD: ; jsig IIIII>I
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    call f_Vec2__new_2 ; jsig II>I
+    call f_Vec2__s_of_2__hDD ; jsig II>I
     add rsp, 16
     push rax
-    call f_jm_put_2__hSO__xString_Vec2 ; jsig III>I
+    call f_jm_put_2__hSU ; jsig III>I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -2452,7 +2453,7 @@ f_GDPhysicsWorld__m_point_2__pDD: ; jsig III>I
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    call f_Vec2__new_2 ; jsig II>I
+    call f_Vec2__s_of_2__hDD ; jsig II>I
     add rsp, 16
     push rax
     call f_jr_fret ; jsig II>I
@@ -3073,7 +3074,7 @@ f_GDPhysicsWorld__m_attach_2__pOS__xGDGameLayer_String: ; jsig III>I
     add rsp, 24
     push rax
     push 0
-    call f_jm_setAsBox_4__hDDOI ; jsig IIIII>I
+    call f_jm_setAsOrientedBox_4__hDDOI ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -3669,10 +3670,10 @@ f_GDPhysicsWorld__m_gear_1__pO__xGDInstruction: ; jsig II>I
     call f_jm_p_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
-    call f_jm_isEmpty_0 ; jsig I>I
+    call f_jm_length_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L11
+    jne .L11
     mov rax, 1
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -3938,7 +3939,7 @@ f_GDPhysicsWorld__m_changeGravityY_1__pO__xGDInstruction: ; jsig II>I
 f_GDPhysicsWorld__m_jointValue_2__pSI: ; jsig III>I
     push rbp
     mov rbp, rsp
-    sub rsp, 64
+    sub rsp, 48
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -4012,35 +4013,18 @@ f_GDPhysicsWorld__m_jointValue_2__pSI: ; jsig III>I
     add rsp, 16
     jmp .ret
 .L3:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-56], rax
-.L4:
-    push qword [rbp-16]
-    call f_jr_unnull ; jsig I>I
-    add rsp, 8
-    mov [rbp-64], rax
-    push qword [rbp-64]
-    call f_jr_lin ; jsig I>I
-    add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L6
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L6:
-    push qword [rbp-64]
     lea rax, [jlso_98c14379107065cfc9f9]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-16]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L7
+    jz .L4
     push qword [rbp-8]
     push qword [rbp-48]
     call f_jgetf_offset__of_org_dallbinary_dgame_dcanvas_dGDPhysicsWorld_iDrive ; jsig I>I
@@ -4066,16 +4050,29 @@ f_GDPhysicsWorld__m_jointValue_2__pSI: ; jsig III>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L8
-.L7:
-    push qword [rbp-64]
+    jmp .L5
+.L4:
+    cmp qword [g_jexc], 0
+    je .L6
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L6:
+.L5:
+    push qword [rbp-8]
     lea rax, [jlso_855d27966c1de99ce98e]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-16]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L9
+    jz .L7
     push qword [rbp-8]
     push qword [rbp-48]
     call f_jgetf_offset__of_org_dallbinary_dgame_dcanvas_dGDPhysicsWorld_iDrive ; jsig I>I
@@ -4101,16 +4098,29 @@ f_GDPhysicsWorld__m_jointValue_2__pSI: ; jsig III>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L10
+    jmp .L8
+.L7:
+    cmp qword [g_jexc], 0
+    je .L9
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
 .L9:
-    push qword [rbp-64]
+.L8:
+    push qword [rbp-8]
     lea rax, [jlso_c731ecc36f722d9c4ba9]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-16]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L11
+    jz .L10
     push qword [rbp-8]
     push qword [rbp-48]
     call f_jgetf_angle__of_org_dallbinary_dgame_dcanvas_dGDPhysicsWorld_iDrive ; jsig I>I
@@ -4122,13 +4132,26 @@ f_GDPhysicsWorld__m_jointValue_2__pSI: ; jsig III>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L12
+    jmp .L11
+.L10:
+    cmp qword [g_jexc], 0
+    je .L12
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L12:
 .L11:
-    push qword [rbp-64]
+    push qword [rbp-8]
     lea rax, [jlso_6cf19039cca714be1c05]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-16]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
     jz .L13
@@ -4142,14 +4165,27 @@ f_GDPhysicsWorld__m_jointValue_2__pSI: ; jsig III>I
     jmp .ret
     jmp .L14
 .L13:
-    push qword [rbp-64]
+    cmp qword [g_jexc], 0
+    je .L15
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L15:
+.L14:
+    push qword [rbp-8]
     lea rax, [jlso_9436044f200d1b0ab185]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-16]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L15
+    jz .L16
     push qword [rbp-8]
     push qword [rbp-48]
     call f_jgetf_torque__of_org_dallbinary_dgame_dcanvas_dGDPhysicsWorld_iDrive ; jsig I>I
@@ -4158,16 +4194,29 @@ f_GDPhysicsWorld__m_jointValue_2__pSI: ; jsig III>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L16
-.L15:
-    push qword [rbp-64]
+    jmp .L17
+.L16:
+    cmp qword [g_jexc], 0
+    je .L18
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L18:
+.L17:
+    push qword [rbp-8]
     lea rax, [jlso_add47f40c74666f8ca5a]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-16]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L17
+    jz .L19
     push qword [rbp-8]
     push qword [rbp-48]
     call f_jgetf_correction__of_org_dallbinary_dgame_dcanvas_dGDPhysicsWorld_iDrive ; jsig I>I
@@ -4176,8 +4225,17 @@ f_GDPhysicsWorld__m_jointValue_2__pSI: ; jsig III>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L18
-.L17:
+    jmp .L20
+.L19:
+    cmp qword [g_jexc], 0
+    je .L21
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L21:
+.L20:
     push qword [rbp-8]
     xor eax, eax
     cvtsi2sd xmm0, rax
@@ -4186,35 +4244,17 @@ f_GDPhysicsWorld__m_jointValue_2__pSI: ; jsig III>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L18:
-.L16:
-.L14:
-.L12:
-.L10:
-.L8:
-    jmp .L5
-    jmp .L4
-.L5:
-    push qword [rbp-56]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_tp ; jsig I>I
-    add rsp, 8
-    push qword [rbp-40]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    jmp .L19
+    jmp .L22
 .L2:
     cmp qword [g_jexc], 0
-    je .L20
+    je .L23
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L20:
-.L19:
+.L23:
+.L22:
     push qword [rbp-8]
     push qword [rbp+32]
     call f_GDPhysicsWorld__uget_joints ; jsig I>I
@@ -5043,7 +5083,7 @@ f_GDPhysicsWorld__m_adjustJoint_2__pSO__xString_GDInstruction: ; jsig III>I
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    call f_jm_set_2__hDD ; jsig III>I
+    call f_jm_setXY_2__hDD ; jsig III>I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -7936,7 +7976,7 @@ f_GDPhysicsWorld__m_impulseAt_5__pODDDD__xGDGameLayer_double_double_double_doubl
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    call f_Vec2__new_2 ; jsig II>I
+    call f_Vec2__s_of_2__hDD ; jsig II>I
     add rsp, 16
     push rax
     push qword [rbp+56]
@@ -7945,7 +7985,7 @@ f_GDPhysicsWorld__m_impulseAt_5__pODDDD__xGDGameLayer_double_double_double_doubl
     call f_jm_point_2__hDD__xdouble_double__of_org_dallbinary_dgame_dcanvas_dGDPhysicsWorld ; jsig III>I
     add rsp, 24
     push rax
-    call f_jm_applyLinearImpulse_2__hOO ; jsig III>I
+    call f_jm_applyLinearImpulse_2__hUO ; jsig III>I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -8006,7 +8046,7 @@ f_GDPhysicsWorld__m_forceAt_5__pODDDD__xGDGameLayer_double_double_double_double:
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    call f_Vec2__new_2 ; jsig II>I
+    call f_Vec2__s_of_2__hDD ; jsig II>I
     add rsp, 16
     push rax
     push qword [rbp+56]
@@ -8015,7 +8055,7 @@ f_GDPhysicsWorld__m_forceAt_5__pODDDD__xGDGameLayer_double_double_double_double:
     call f_jm_point_2__hDD__xdouble_double__of_org_dallbinary_dgame_dcanvas_dGDPhysicsWorld ; jsig III>I
     add rsp, 24
     push rax
-    call f_jm_applyForce_2__hOO ; jsig III>I
+    call f_jm_applyForce_2__hUO ; jsig III>I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -9153,10 +9193,10 @@ f_GDPhysicsWorld__m_step_2__pOL__xGDInstructionState_long: ; jsig III>I
     call f_jgetf_activationName__of_org_dallbinary_dgame_dcanvas_dGDPhysicsWorld_iConfig ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_isEmpty_0 ; jsig I>I
+    call f_jm_length_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    sete al
+    setg al
     movzx eax, al
     push rax
     call f_jr_cond ; jsig II>I
@@ -11134,6 +11174,7 @@ f_GDPhysicsWorld__m_step_2__pOL__xGDInstructionState_long: ; jsig III>I
 
 ; jclass GDPhysicsWorld_Config extends Object
 ; jfield GDPhysicsWorld_Config activationName body fixture anchors circle width height offsetX offsetY draggable button force frequency damping
+; jreflect GDPhysicsWorld_Config activationName:0:String body:16:BodyDef fixture:16:FixtureDef anchors:16:HashMap circle:0:boolean width:0:double height:0:double offsetX:0:double offsetY:0:double draggable:0:boolean button:0:String force:0:double frequency:0:double damping:0:double
 ; jprim GDPhysicsWorld_Config circle width height offsetX offsetY draggable force frequency damping
 ; jfref GDPhysicsWorld_Config activationName:String body:BodyDef fixture:FixtureDef anchors:HashMap button:String
 ; jouter GDPhysicsWorld_Config GDPhysicsWorld
@@ -11366,6 +11407,7 @@ f_GDPhysicsWorld_Config__new_0: ; jsig >I
 
 ; jclass GDPhysicsWorld_Entry extends Object
 ; jfield GDPhysicsWorld_Entry body config x y angle seen dragId dragPointer trackingContacts contacts
+; jreflect GDPhysicsWorld_Entry body:16:Body config:16:GDPhysicsWorld_Config x:0:int y:0:int angle:0:short seen:0:int dragId:0:int dragPointer:0:int trackingContacts:0:boolean contacts:16:GDPhysicsContacts
 ; jprim GDPhysicsWorld_Entry x y angle seen dragId dragPointer trackingContacts
 ; jfref GDPhysicsWorld_Entry body:Body config:GDPhysicsWorld_Config contacts:GDPhysicsContacts
 ; jouter GDPhysicsWorld_Entry GDPhysicsWorld
@@ -11628,6 +11670,7 @@ f_GDPhysicsWorld_Entry__new_3: ; jsig III>I
 
 ; jclass GDPhysicsWorld_Drive extends Object
 ; jfield GDPhysicsWorld_Drive offset angle force torque correction
+; jreflect GDPhysicsWorld_Drive offset:16:Vec2 angle:0:float force:0:float torque:0:float correction:0:float
 ; jprim GDPhysicsWorld_Drive angle force torque correction
 ; jfref GDPhysicsWorld_Drive offset:Vec2
 ; jouter GDPhysicsWorld_Drive GDPhysicsWorld
@@ -11777,7 +11820,7 @@ f_GDPhysicsWorld_Drive__init_2: ; jsig III>I
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    call f_Vec2__new_2 ; jsig II>I
+    call f_Vec2__s_of_2__hDD ; jsig II>I
     add rsp, 16
     push rax
     call f_GDPhysicsWorld_Drive__uset_offset ; jsig II>I
@@ -11885,10 +11928,10 @@ f_GDPhysicsWorld_Drive__init_2: ; jsig III>I
     call f_jm_p_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
-    call f_jm_isEmpty_0 ; jsig I>I
+    call f_jm_length_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L7
+    jne .L7
     mov rax, 4599075939470750515 ; 0.3
     movq xmm0, rax
     cvtsd2ss xmm0, xmm0

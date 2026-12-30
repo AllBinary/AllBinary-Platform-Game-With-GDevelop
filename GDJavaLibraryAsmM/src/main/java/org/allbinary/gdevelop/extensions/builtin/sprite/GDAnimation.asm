@@ -7,6 +7,7 @@
 
 ; jclass GDAnimation extends Object
 ; jfield GDAnimation name useMultipleDirections directionList
+; jreflect GDAnimation name:17:String useMultipleDirections:17:boolean directionList:17:BasicArrayList
 ; jprim GDAnimation useMultipleDirections
 ; jfref GDAnimation name:String directionList:BasicArrayList
 section .data

@@ -25,6 +25,7 @@
 
 ; jclass GDCustomGameLayer extends GDGameLayer implements TopViewCharacterInterface
 ; jfield GDCustomGameLayer basicGeographicMapUtil gdBehaviorUtil gdUtil gameGlobals groupCommonFactory scale
+; jreflect GDCustomGameLayer basicGeographicMapUtil:18:BasicGeographicMapUtil gdBehaviorUtil:18:GDBehaviorUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals groupCommonFactory:18:GroupCommonFactory scale:2:float
 ; jprim GDCustomGameLayer scale
 ; jfref GDCustomGameLayer basicGeographicMapUtil:BasicGeographicMapUtil gdBehaviorUtil:GDBehaviorUtil gdUtil:GDUtil gameGlobals:GDGameGlobals groupCommonFactory:GroupCommonFactory
 section .data
@@ -501,7 +502,11 @@ f_GDCustomGameLayer__m_onMeasure_0: ; jsig I&gt;I
     push rax
     push 0
     call f_jr_aget ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    add rsp, 16
     push rax
     call f_jcast_TextInterface ; jsig I&gt;I
     add rsp, 8
@@ -509,11 +514,7 @@ f_GDCustomGameLayer__m_onMeasure_0: ; jsig I&gt;I
     push qword [rbp-16]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax

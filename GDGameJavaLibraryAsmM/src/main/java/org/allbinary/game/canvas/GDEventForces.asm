@@ -3,6 +3,7 @@
 
 ; jclass GDEventForces extends Object
 ; jfield GDEventForces motions
+; jreflect GDEventForces motions:18:WeakHashMap
 ; jfref GDEventForces motions:WeakHashMap
 section .data
 g_GDEventForces__sinit: dq 0
@@ -2567,6 +2568,7 @@ f_GDEventForces__m_reset_0: ; jsig I>I
 
 ; jclass GDEventForces_Motion extends Object
 ; jfield GDEventForces_Motion vx vy xFraction yFraction angleFraction impulseFrame frameX frameY
+; jreflect GDEventForces_Motion vx:0:double vy:0:double xFraction:0:double yFraction:0:double angleFraction:0:double impulseFrame:0:long frameX:0:double frameY:0:double
 ; jprim GDEventForces_Motion vx vy xFraction yFraction angleFraction impulseFrame frameX frameY
 ; jouter GDEventForces_Motion GDEventForces
 section .data

@@ -3,6 +3,7 @@
 
 ; jclass GDSwtRichText extends GDRichText_Renderer
 ; jfield GDSwtRichText cache
+; jreflect GDSwtRichText cache:18:WeakHashMap
 ; jfref GDSwtRichText cache:WeakHashMap
 section .data
 g_GDSwtRichText__sinit: dq 0
@@ -1239,6 +1240,7 @@ f_GDSwtRichText__m_paint_5__pOOOII__xGDRichText_Graphics_GDGameLayer_int_int: ; 
 
 ; jclass GDSwtRichText_Span extends Object
 ; jfield GDSwtRichText_Span begin end style size color outline shadow spacing family
+; jreflect GDSwtRichText_Span begin:0:int end:0:int style:0:int size:0:int color:0:int outline:0:int shadow:0:int spacing:0:float family:0:String
 ; jprim GDSwtRichText_Span begin end style size color outline shadow spacing
 ; jfref GDSwtRichText_Span family:String
 ; jouter GDSwtRichText_Span GDSwtRichText
@@ -2659,6 +2661,7 @@ f_GDSwtRichText_Span__m_attribute_1__pO__xAttributedString: ; jsig II>I
 
 ; jclass GDSwtRichText_Line extends Object
 ; jfield GDSwtRichText_Line layout start baseline
+; jreflect GDSwtRichText_Line layout:16:TextLayout start:16:int baseline:16:int
 ; jprim GDSwtRichText_Line start baseline
 ; jfref GDSwtRichText_Line layout:TextLayout
 ; jouter GDSwtRichText_Line GDSwtRichText
@@ -2839,6 +2842,7 @@ f_GDSwtRichText_Line__new_3: ; jsig III>I
 
 ; jclass GDSwtRichText_Frame extends Object
 ; jfield GDSwtRichText_Frame source signature width height pixels
+; jreflect GDSwtRichText_Frame source:18:String signature:18:int width:18:int height:18:int pixels:18:int[]
 ; jprim GDSwtRichText_Frame signature width height
 ; jfref GDSwtRichText_Frame source:String pixels:int[]
 ; jouter GDSwtRichText_Frame GDSwtRichText

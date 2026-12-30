@@ -3,6 +3,7 @@
 
 ; jclass GDMutableGrid extends Object
 ; jfield GDMutableGrid columns rows size stride ids source picture solid bounds
+; jreflect GDMutableGrid columns:2:int rows:2:int size:2:int stride:2:int ids:2:int[] source:2:int[] picture:2:int[] solid:2:boolean[] bounds:1:int[]
 ; jprim GDMutableGrid columns rows size stride
 ; jfref GDMutableGrid ids:int[] source:int[] picture:int[] solid:boolean[] bounds:int[]
 section .data

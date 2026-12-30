@@ -31,8 +31,8 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::javax::microedition::lcdui::Graphics::Graphics;
-// use crate::javax::microedition::lcdui::Image::Image;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
+use crate::javax::microedition::lcdui::Image::Image;
 use crate::org::json::me::JSONArray::JSONArray;
 use crate::org::json::me::JSONObject::JSONObject;
 use crate::org::json::me::JSONTokener::JSONTokener;
@@ -130,7 +130,7 @@ pub struct GD0ExternalAction0GDNodes {
     pub scaleTouchButtons: f32,
 }
 
-pub static mut GD0ExternalAction0GDNodes_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()));
+pub static mut GD0ExternalAction0GDNodes_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl GD0ExternalAction0GDNodes {
 
@@ -183,7 +183,7 @@ impl GD0ExternalAction0GDNodes {
         this.gdObjectsFactory = GD0GDObjectsFactory::getInstance();
         this.imageResources = GD0SpecialAnimationImageResources::getInstance();
         this.resources = GD0SpecialAnimationGDResources::getInstance();
-        this.abeClientInformation = (unsafe { crate::org::allbinary::game::canvas::GDGameSoftwareInfo::GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION.clone() }).clone() /* as AbeClientInformationInterface */;
+        this.abeClientInformation = { let java_object = (unsafe { crate::org::allbinary::game::canvas::GDGameSoftwareInfo::GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION.clone() }).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn AbeClientInformationInterface&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
         this.scale = ({ let java_field = jcall!(GD0LayoutUtil::getInstance()).scale.clone(); java_field }).clone();
         this.halfScale = (this.scale) / 2.0_f32;
         this.scaleTouchButtons = 1.0_f32;
@@ -197,14 +197,43 @@ impl GD0ExternalAction0GDNodes {
 
     pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;GD0ExternalAction0GDNodes&gt;&gt;&gt; {
         if match (&amp;unsafe { GD0ExternalAction0GDNodes_instance.clone() }, &amp;({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
-            unsafe { *GD0ExternalAction0GDNodes_instance = crate::java_into_object(GD0ExternalAction0GDNodes::new()) };
-        }
-        return { let java_object = (unsafe { GD0ExternalAction0GDNodes_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;GD0ExternalAction0GDNodes&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment1">
-<xsl:text>    }
+<xsl:text>            unsafe { *GD0ExternalAction0GDNodes_instance = crate::java::lang::JavaSelf::java_box_reference(GD0ExternalAction0GDNodes::new()) };
+        }
+        return { let java_object = (unsafe { GD0ExternalAction0GDNodes_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;GD0ExternalAction0GDNodes&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            stringUtil: None,
+            EMPTY_STRING: String::new(),
+            nullUtil: None,
+            arrayUtil: None,
+            basicColorUtil: None,
+            smallBasicColorCacheFactory: None,
+            pointFactory: None,
+            gameTickTimeDelayHelper: None,
+            gameTickDisplayInfoSingleton: None,
+            smallIntegerSingletonFactory: None,
+            gameGlobalsFactory: None,
+            gdBehaviorUtil: None,
+            gdUtil: None,
+            gameGlobals: None,
+            gdExtensionGDNodes: None,
+            globals: None,
+            gdObjectsFactory: None,
+            imageResources: None,
+            resources: None,
+            abeClientInformation: None,
+            scale: 0.0_f32,
+            halfScale: 0.0_f32,
+            scaleTouchButtons: 0.0_f32,
+        }
+    }
 }
 
 </xsl:text>
@@ -219,8 +248,8 @@ impl GD0ExternalAction0GDNodes {
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::javax::microedition::lcdui::Graphics::Graphics;
-// use crate::javax::microedition::lcdui::Image::Image;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
+use crate::javax::microedition::lcdui::Image::Image;
 use crate::org::json::me::JSONArray::JSONArray;
 use crate::org::json::me::JSONObject::JSONObject;
 use crate::org::json::me::JSONTokener::JSONTokener;
@@ -318,7 +347,7 @@ pub struct GD0ExternalAction1GDNodes {
     pub scaleTouchButtons: f32,
 }
 
-pub static mut GD0ExternalAction1GDNodes_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()));
+pub static mut GD0ExternalAction1GDNodes_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl GD0ExternalAction1GDNodes {
 
@@ -371,7 +400,7 @@ impl GD0ExternalAction1GDNodes {
         this.gdObjectsFactory = GD0GDObjectsFactory::getInstance();
         this.imageResources = GD0SpecialAnimationImageResources::getInstance();
         this.resources = GD0SpecialAnimationGDResources::getInstance();
-        this.abeClientInformation = (unsafe { crate::org::allbinary::game::canvas::GDGameSoftwareInfo::GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION.clone() }).clone() /* as AbeClientInformationInterface */;
+        this.abeClientInformation = { let java_object = (unsafe { crate::org::allbinary::game::canvas::GDGameSoftwareInfo::GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION.clone() }).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn AbeClientInformationInterface&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
         this.scale = ({ let java_field = jcall!(GD0LayoutUtil::getInstance()).scale.clone(); java_field }).clone();
         this.halfScale = (this.scale) / 2.0_f32;
         this.scaleTouchButtons = 1.0_f32;
@@ -385,14 +414,43 @@ impl GD0ExternalAction1GDNodes {
 
     pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;GD0ExternalAction1GDNodes&gt;&gt;&gt; {
         if match (&amp;unsafe { GD0ExternalAction1GDNodes_instance.clone() }, &amp;({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
-            unsafe { *GD0ExternalAction1GDNodes_instance = crate::java_into_object(GD0ExternalAction1GDNodes::new()) };
-        }
-        return { let java_object = (unsafe { GD0ExternalAction1GDNodes_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;GD0ExternalAction1GDNodes&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment3">
-<xsl:text>    }
+<xsl:text>            unsafe { *GD0ExternalAction1GDNodes_instance = crate::java::lang::JavaSelf::java_box_reference(GD0ExternalAction1GDNodes::new()) };
+        }
+        return { let java_object = (unsafe { GD0ExternalAction1GDNodes_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;GD0ExternalAction1GDNodes&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            stringUtil: None,
+            EMPTY_STRING: String::new(),
+            nullUtil: None,
+            arrayUtil: None,
+            basicColorUtil: None,
+            smallBasicColorCacheFactory: None,
+            pointFactory: None,
+            gameTickTimeDelayHelper: None,
+            gameTickDisplayInfoSingleton: None,
+            smallIntegerSingletonFactory: None,
+            gameGlobalsFactory: None,
+            gdBehaviorUtil: None,
+            gdUtil: None,
+            gameGlobals: None,
+            gdExtensionGDNodes: None,
+            globals: None,
+            gdObjectsFactory: None,
+            imageResources: None,
+            resources: None,
+            abeClientInformation: None,
+            scale: 0.0_f32,
+            halfScale: 0.0_f32,
+            scaleTouchButtons: 0.0_f32,
+        }
+    }
 }
 
 </xsl:text>
@@ -407,8 +465,8 @@ impl GD0ExternalAction1GDNodes {
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::javax::microedition::lcdui::Graphics::Graphics;
-// use crate::javax::microedition::lcdui::Image::Image;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
+use crate::javax::microedition::lcdui::Image::Image;
 use crate::org::json::me::JSONArray::JSONArray;
 use crate::org::json::me::JSONObject::JSONObject;
 use crate::org::json::me::JSONTokener::JSONTokener;
@@ -506,7 +564,7 @@ pub struct GD1ExternalAction0GDNodes {
     pub scaleTouchButtons: f32,
 }
 
-pub static mut GD1ExternalAction0GDNodes_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()));
+pub static mut GD1ExternalAction0GDNodes_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl GD1ExternalAction0GDNodes {
 
@@ -559,7 +617,7 @@ impl GD1ExternalAction0GDNodes {
         this.gdObjectsFactory = GD1GDObjectsFactory::getInstance();
         this.imageResources = GD1SpecialAnimationImageResources::getInstance();
         this.resources = GD1SpecialAnimationGDResources::getInstance();
-        this.abeClientInformation = (unsafe { crate::org::allbinary::game::canvas::GDGameSoftwareInfo::GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION.clone() }).clone() /* as AbeClientInformationInterface */;
+        this.abeClientInformation = { let java_object = (unsafe { crate::org::allbinary::game::canvas::GDGameSoftwareInfo::GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION.clone() }).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn AbeClientInformationInterface&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
         this.scale = ({ let java_field = jcall!(GD1LayoutUtil::getInstance()).scale.clone(); java_field }).clone();
         this.halfScale = (this.scale) / 2.0_f32;
         this.scaleTouchButtons = jcall!(GDConfig::getInstance()).getGameScale(1.0_f32, 1.0_f32, 1.0_f32);
@@ -573,13 +631,42 @@ impl GD1ExternalAction0GDNodes {
 
     pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;GD1ExternalAction0GDNodes&gt;&gt;&gt; {
         if match (&amp;unsafe { GD1ExternalAction0GDNodes_instance.clone() }, &amp;({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
-            unsafe { *GD1ExternalAction0GDNodes_instance = crate::java_into_object(GD1ExternalAction0GDNodes::new()) };
-        }
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment5">
-<xsl:text>        return { let java_object = (unsafe { GD1ExternalAction0GDNodes_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;GD1ExternalAction0GDNodes&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
+<xsl:text>            unsafe { *GD1ExternalAction0GDNodes_instance = crate::java::lang::JavaSelf::java_box_reference(GD1ExternalAction0GDNodes::new()) };
+        }
+        return { let java_object = (unsafe { GD1ExternalAction0GDNodes_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;GD1ExternalAction0GDNodes&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            stringUtil: None,
+            EMPTY_STRING: String::new(),
+            nullUtil: None,
+            arrayUtil: None,
+            basicColorUtil: None,
+            smallBasicColorCacheFactory: None,
+            pointFactory: None,
+            gameTickTimeDelayHelper: None,
+            gameTickDisplayInfoSingleton: None,
+            smallIntegerSingletonFactory: None,
+            gameGlobalsFactory: None,
+            gdBehaviorUtil: None,
+            gdUtil: None,
+            gameGlobals: None,
+            gdExtensionGDNodes: None,
+            globals: None,
+            gdObjectsFactory: None,
+            imageResources: None,
+            resources: None,
+            abeClientInformation: None,
+            scale: 0.0_f32,
+            halfScale: 0.0_f32,
+            scaleTouchButtons: 0.0_f32,
+        }
     }
 }
 
@@ -595,8 +682,8 @@ impl GD1ExternalAction0GDNodes {
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::javax::microedition::lcdui::Graphics::Graphics;
-// use crate::javax::microedition::lcdui::Image::Image;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
+use crate::javax::microedition::lcdui::Image::Image;
 use crate::org::json::me::JSONArray::JSONArray;
 use crate::org::json::me::JSONObject::JSONObject;
 use crate::org::json::me::JSONTokener::JSONTokener;
@@ -694,7 +781,7 @@ pub struct GD1ExternalAction1GDNodes {
     pub scaleTouchButtons: f32,
 }
 
-pub static mut GD1ExternalAction1GDNodes_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()));
+pub static mut GD1ExternalAction1GDNodes_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl GD1ExternalAction1GDNodes {
 
@@ -747,7 +834,7 @@ impl GD1ExternalAction1GDNodes {
         this.gdObjectsFactory = GD1GDObjectsFactory::getInstance();
         this.imageResources = GD1SpecialAnimationImageResources::getInstance();
         this.resources = GD1SpecialAnimationGDResources::getInstance();
-        this.abeClientInformation = (unsafe { crate::org::allbinary::game::canvas::GDGameSoftwareInfo::GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION.clone() }).clone() /* as AbeClientInformationInterface */;
+        this.abeClientInformation = { let java_object = (unsafe { crate::org::allbinary::game::canvas::GDGameSoftwareInfo::GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION.clone() }).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn AbeClientInformationInterface&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
         this.scale = ({ let java_field = jcall!(GD1LayoutUtil::getInstance()).scale.clone(); java_field }).clone();
         this.halfScale = (this.scale) / 2.0_f32;
         this.scaleTouchButtons = jcall!(GDConfig::getInstance()).getGameScale(1.0_f32, 1.0_f32, 1.0_f32);
@@ -761,13 +848,42 @@ impl GD1ExternalAction1GDNodes {
 
     pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;GD1ExternalAction1GDNodes&gt;&gt;&gt; {
         if match (&amp;unsafe { GD1ExternalAction1GDNodes_instance.clone() }, &amp;({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
-            unsafe { *GD1ExternalAction1GDNodes_instance = crate::java_into_object(GD1ExternalAction1GDNodes::new()) };
-        }
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment7">
-<xsl:text>        return { let java_object = (unsafe { GD1ExternalAction1GDNodes_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;GD1ExternalAction1GDNodes&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
+<xsl:text>            unsafe { *GD1ExternalAction1GDNodes_instance = crate::java::lang::JavaSelf::java_box_reference(GD1ExternalAction1GDNodes::new()) };
+        }
+        return { let java_object = (unsafe { GD1ExternalAction1GDNodes_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;GD1ExternalAction1GDNodes&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            stringUtil: None,
+            EMPTY_STRING: String::new(),
+            nullUtil: None,
+            arrayUtil: None,
+            basicColorUtil: None,
+            smallBasicColorCacheFactory: None,
+            pointFactory: None,
+            gameTickTimeDelayHelper: None,
+            gameTickDisplayInfoSingleton: None,
+            smallIntegerSingletonFactory: None,
+            gameGlobalsFactory: None,
+            gdBehaviorUtil: None,
+            gdUtil: None,
+            gameGlobals: None,
+            gdExtensionGDNodes: None,
+            globals: None,
+            gdObjectsFactory: None,
+            imageResources: None,
+            resources: None,
+            abeClientInformation: None,
+            scale: 0.0_f32,
+            halfScale: 0.0_f32,
+            scaleTouchButtons: 0.0_f32,
+        }
     }
 }
 

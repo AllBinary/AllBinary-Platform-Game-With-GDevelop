@@ -3,6 +3,7 @@
 
 ; jclass GDRenderView extends Object
 ; jfield GDRenderView layers left top width height excluded
+; jreflect GDRenderView layers:2:AllBinaryGameLayerManager left:1:int top:1:int width:2:int height:2:int excluded:2:String
 ; jprim GDRenderView left top width height
 ; jfref GDRenderView layers:AllBinaryGameLayerManager excluded:String
 section .data

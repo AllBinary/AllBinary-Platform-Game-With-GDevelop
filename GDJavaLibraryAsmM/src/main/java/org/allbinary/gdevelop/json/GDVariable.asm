@@ -7,6 +7,7 @@
 
 ; jclass GDVariable extends Object
 ; jfield GDVariable type string value boolValue childVariableMap childVariableList
+; jreflect GDVariable type:17:String string:17:String value:17:double boolValue:17:boolean childVariableMap:17:ABHashMap childVariableList:17:BasicArrayList
 ; jprim GDVariable value boolValue
 ; jfref GDVariable type:String string:String childVariableMap:ABHashMap childVariableList:BasicArrayList
 section .data

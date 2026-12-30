@@ -26,6 +26,7 @@
 
 ; jclass GD0SpecialAnimationExternalLayoutGDNodes extends SpecialAnimation
 ; jfield GD0SpecialAnimationExternalLayoutGDNodes globals layoutNameList layoutGDNodeList
+; jreflect GD0SpecialAnimationExternalLayoutGDNodes globals:18:GD0SpecialAnimationGlobals layoutNameList:17:BasicArrayList layoutGDNodeList:17:BasicArrayList
 ; jfref GD0SpecialAnimationExternalLayoutGDNodes globals:GD0SpecialAnimationGlobals layoutNameList:BasicArrayList layoutGDNodeList:BasicArrayList
 section .data
 g_GD0SpecialAnimationExternalLayoutGDNodes__sinit: dq 0
@@ -476,18 +477,18 @@ f_GD0SpecialAnimationExternalLayoutGDNodes__m_createSpecialAnimationGDResources_
     call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-    xor eax, eax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    xor eax, eax
 .ret:
     mov rsp, rbp
     pop rbp
     ret
 ; jstr 328143d443b22453c080 14 76 97 110 100 115 99 97 112 101 66 97 115 101 115
 ; jstr f76e9c9efc5a6106f712 13 80 111 114 116 114 97 105 116 66 97 115 101 115
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>f_GD0SpecialAnimationExternalLayoutGDNodes__init_0: ; jsig I&gt;I
+f_GD0SpecialAnimationExternalLayoutGDNodes__init_0: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -842,6 +843,7 @@ f_GD0SpecialAnimationExternalLayoutGDNodes__new_0: ; jsig &gt;I
 
 ; jclass GD1SpecialAnimationExternalLayoutGDNodes extends SpecialAnimation
 ; jfield GD1SpecialAnimationExternalLayoutGDNodes globals layoutNameList layoutGDNodeList
+; jreflect GD1SpecialAnimationExternalLayoutGDNodes globals:18:GD1SpecialAnimationGlobals layoutNameList:17:BasicArrayList layoutGDNodeList:17:BasicArrayList
 ; jfref GD1SpecialAnimationExternalLayoutGDNodes globals:GD1SpecialAnimationGlobals layoutNameList:BasicArrayList layoutGDNodeList:BasicArrayList
 section .data
 g_GD1SpecialAnimationExternalLayoutGDNodes__sinit: dq 0
@@ -1292,7 +1294,11 @@ f_GD1SpecialAnimationExternalLayoutGDNodes__m_createSpecialAnimationGDResources_
     call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-    xor eax, eax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    xor eax, eax
 .ret:
     mov rsp, rbp
     pop rbp
@@ -1300,11 +1306,7 @@ f_GD1SpecialAnimationExternalLayoutGDNodes__m_createSpecialAnimationGDResources_
 f_GD1SpecialAnimationExternalLayoutGDNodes__init_0: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    sub rsp, 40
+    sub rsp, 40
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax

@@ -15,6 +15,7 @@
 
 ; jclass ResetRotationAnimationBehavior extends ResetAnimationBehavior
 ; jfield ResetRotationAnimationBehavior frameUtil
+; jreflect ResetRotationAnimationBehavior frameUtil:18:FrameUtil
 ; jfref ResetRotationAnimationBehavior frameUtil:FrameUtil
 section .data
 g_ResetRotationAnimationBehavior__sinit: dq 0

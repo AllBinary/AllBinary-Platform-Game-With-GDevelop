@@ -461,12 +461,12 @@ impl GDObject {
     
 
     pub fn CenterX(&mut self) -> i32 {
-        return (if self.centerAtOrigin { { let java_arguments = (); crate::org::allbinary::game::layout::GDObject::GDObjectDyn::X(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } } else { { let java_arguments = (); crate::org::allbinary::game::layout::GDObject::GDObjectDyn::X(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } + self.width / 2 - (((((self.width) as f64) * self.maskAnchorX)) as i32) });
+        return (if self.centerAtOrigin { { let java_arguments = (); crate::org::allbinary::game::layout::GDObject::GDObjectDyn::X(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } } else { ({ let java_arguments = (); crate::org::allbinary::game::layout::GDObject::GDObjectDyn::X(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }) + self.width / 2 - (((((self.width) as f64) * self.maskAnchorX)) as i32) });
     }
     
 
     pub fn CenterY(&mut self) -> i32 {
-        return (if self.centerAtOrigin { { let java_arguments = (); crate::org::allbinary::game::layout::GDObject::GDObjectDyn::Y(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } } else { { let java_arguments = (); crate::org::allbinary::game::layout::GDObject::GDObjectDyn::Y(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } + self.height / 2 - (((((self.height) as f64) * self.maskAnchorY)) as i32) });
+        return (if self.centerAtOrigin { { let java_arguments = (); crate::org::allbinary::game::layout::GDObject::GDObjectDyn::Y(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } } else { ({ let java_arguments = (); crate::org::allbinary::game::layout::GDObject::GDObjectDyn::Y(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }) + self.height / 2 - (((((self.height) as f64) * self.maskAnchorY)) as i32) });
     }
     
 

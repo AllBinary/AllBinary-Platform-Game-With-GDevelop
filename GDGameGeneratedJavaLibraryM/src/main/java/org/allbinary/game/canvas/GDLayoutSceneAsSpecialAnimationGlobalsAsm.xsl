@@ -16,8 +16,8 @@
 <xsl:param name="GD_DURATION"/>
 <xsl:param name="GD_FILE_NAME"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/></xsl:when>
-<xsl:when test="$index=1"><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/></xsl:when>
+<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/></xsl:when>
+<xsl:when test="$index=1"><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDLayoutSceneAsSpecialAnimationGlobals</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -27,8 +27,13 @@
 
 ; jclass GD0SpecialAnimationGlobals extends GDSceneGlobals
 ; jfield GD0SpecialAnimationGlobals logUtil commonStrings stringUtil EMPTY_STRING nullUtil arrayUtil groupFactory gameTickDisplayInfoSingleton smallIntegerSingletonFactory pointFactory gdNodeUtil touchMotionGestureFactory PROCESS_RELEASE highscoreSubmissionComplete LandscapeBasesGDNode PortraitBasesGDNode graphics ENEMY_OBJECT_GROUPS_NAME EnemyGroupInterface EnemyGDGameLayerListOfList EnemyGDGameLayerRemoveListOfList EnemyCacheGDGameLayerListOfList EnemyGDConditionWithGroupActionsList Invader1GDGameLayerList Invader1RemoveList Invader1RectangleList INVADER Invader2GDGameLayerList Invader2RemoveList Invader2RectangleList Invader3GDGameLayerList Invader3RemoveList Invader3RectangleList ShipGDGameLayerList ShipRemoveList ShipRectangleList SHIP BackgroundGDGameLayerList BackgroundRemoveList BackgroundRectangleList BulletGDGameLayerList BulletRemoveList BulletRectangleList LeftGDGameLayerList LeftRemoveList LeftRectangleList RightGDGameLayerList RightRemoveList RightRectangleList FireGDGameLayerList FireRemoveList FireRectangleList ScoreTEXTGDGameLayerList ScoreTEXTRemoveList ScoreTEXTRectangleList ScoreNUMGDGameLayerList ScoreNUMRemoveList ScoreNUMRectangleList UFOGDGameLayerList UFORemoveList UFORectangleList BombGDGameLayerList BombRemoveList BombRectangleList CountGDGameLayerList CountRemoveList CountRectangleList BombTextNUMGDGameLayerList BombTextNUMRemoveList BombTextNUMRectangleList BaseGDGameLayerList BaseRemoveList BaseRectangleList ShipGDInstanceGDGameLayerList BackgroundGDInstanceGDGameLayerList LeftGDInstanceGDGameLayerList RightGDInstanceGDGameLayerList FireGDInstanceGDGameLayerList ScoreTEXTGDInstanceGDGameLayerList ScoreNUMGDInstanceGDGameLayerList CountGDInstanceGDGameLayerList BombTextNUMGDInstanceGDGameLayerList BaseGDInstanceGDGameLayerList destroyOutsideBehavior Invader1CacheGDGameLayerList Invader2CacheGDGameLayerList Invader3CacheGDGameLayerList ShipCacheGDGameLayerList BackgroundCacheGDGameLayerList BulletCacheGDGameLayerList LeftCacheGDGameLayerList RightCacheGDGameLayerList FireCacheGDGameLayerList ScoreTEXTCacheGDGameLayerList ScoreNUMCacheGDGameLayerList UFOCacheGDGameLayerList BombCacheGDGameLayerList CountCacheGDGameLayerList BombTextNUMCacheGDGameLayerList BaseCacheGDGameLayerList INVADER1_OBJECT_NAME INVADER2_OBJECT_NAME INVADER3_OBJECT_NAME SHIP_OBJECT_NAME BACKGROUND_OBJECT_NAME BULLET_OBJECT_NAME LEFT_OBJECT_NAME RIGHT_OBJECT_NAME FIRE_OBJECT_NAME SCORETEXT_OBJECT_NAME SCORENUM_OBJECT_NAME UFO_OBJECT_NAME BOMB_OBJECT_NAME COUNT_OBJECT_NAME BOMBTEXTNUM_OBJECT_NAME BASE_OBJECT_NAME gdUtil gameGlobals gdExtensionGDNodes SPRITE TEXTOBJECT__TEXT enemyDirection enemyCount delayNominator enemyRow invader1Count invader2Count invader3Count UFOTime bombCount randomValue BOMB_MAX bombFrequency InvaderTimerTimeDelayHelper mouseButtonGDNode_19564 UFOTimerTimeDelayHelper eventListenerInterfaceLastPoint lastPointGDNode inUseMotionEventListIndex processingMotionEventListIndex motionEventListOfList inUseScrollingMotionEventListIndex processingScrollingMotionEventListIndex scrollingMotionEventListOfList lastMotionGestureInput lastScrollingMotionGestureInput Invader1GroupInterface Invader2GroupInterface Invader3GroupInterface ShipGroupInterface BackgroundGroupInterface BulletGroupInterface LeftGroupInterface RightGroupInterface FireGroupInterface ScoreTEXTGroupInterface ScoreNUMGroupInterface UFOGroupInterface BombGroupInterface CountGroupInterface BombTextNUMGroupInterface BaseGroupInterface Invader1GDGameLayerDestroyedList Invader2GDGameLayerDestroyedList Invader3GDGameLayerDestroyedList ShipGDGameLayerDestroyedList BackgroundGDGameLayerDestroyedList BulletGDGameLayerDestroyedList LeftGDGameLayerDestroyedList RightGDGameLayerDestroyedList FireGDGameLayerDestroyedList ScoreTEXTGDGameLayerDestroyedList ScoreNUMGDGameLayerDestroyedList UFOGDGameLayerDestroyedList BombGDGameLayerDestroyedList CountGDGameLayerDestroyedList BombTextNUMGDGameLayerDestroyedList BaseGDGameLayerDestroyedList layerManagerEventListener
+; jreflect GD0SpecialAnimationGlobals logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil EMPTY_STRING:18:String nullUtil:18:NullUtil arrayUtil:18:ArrayUtil groupFactory:18:GroupFactory gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory pointFactory:18:PointFactory gdNodeUtil:18:GDNodeUtil touchMotionGestureFactory:18:TouchMotionGestureFactory PROCESS_RELEASE:17:String highscoreSubmissionComplete:1:boolean LandscapeBasesGDNode:1:GDNode PortraitBasesGDNode:1:GDNode graphics:17:Graphics ENEMY_OBJECT_GROUPS_NAME:17:String EnemyGroupInterface:17:Group EnemyGDGameLayerListOfList:17:BasicArrayList EnemyGDGameLayerRemoveListOfList:17:BasicArrayList EnemyCacheGDGameLayerListOfList:17:BasicArrayList EnemyGDConditionWithGroupActionsList:17:BasicArrayList Invader1GDGameLayerList:17:BasicArrayList Invader1RemoveList:17:BasicArrayList Invader1RectangleList:17:BasicArrayList INVADER:17:String Invader2GDGameLayerList:17:BasicArrayList Invader2RemoveList:17:BasicArrayList Invader2RectangleList:17:BasicArrayList Invader3GDGameLayerList:17:BasicArrayList Invader3RemoveList:17:BasicArrayList Invader3RectangleList:17:BasicArrayList ShipGDGameLayerList:17:BasicArrayList ShipRemoveList:17:BasicArrayList ShipRectangleList:17:BasicArrayList SHIP:17:String BackgroundGDGameLayerList:17:BasicArrayList BackgroundRemoveList:17:BasicArrayList BackgroundRectangleList:17:BasicArrayList BulletGDGameLayerList:17:BasicArrayList BulletRemoveList:17:BasicArrayList BulletRectangleList:17:BasicArrayList LeftGDGameLayerList:17:BasicArrayList LeftRemoveList:17:BasicArrayList LeftRectangleList:17:BasicArrayList RightGDGameLayerList:17:BasicArrayList RightRemoveList:17:BasicArrayList RightRectangleList:17:BasicArrayList FireGDGameLayerList:17:BasicArrayList FireRemoveList:17:BasicArrayList FireRectangleList:17:BasicArrayList ScoreTEXTGDGameLayerList:17:BasicArrayList ScoreTEXTRemoveList:17:BasicArrayList ScoreTEXTRectangleList:17:BasicArrayList ScoreNUMGDGameLayerList:17:BasicArrayList ScoreNUMRemoveList:17:BasicArrayList ScoreNUMRectangleList:17:BasicArrayList UFOGDGameLayerList:17:BasicArrayList UFORemoveList:17:BasicArrayList UFORectangleList:17:BasicArrayList BombGDGameLayerList:17:BasicArrayList BombRemoveList:17:BasicArrayList BombRectangleList:17:BasicArrayList CountGDGameLayerList:17:BasicArrayList CountRemoveList:17:BasicArrayList CountRectangleList:17:BasicArrayList BombTextNUMGDGameLayerList:17:BasicArrayList BombTextNUMRemoveList:17:BasicArrayList BombTextNUMRectangleList:17:BasicArrayList BaseGDGameLayerList:17:BasicArrayList BaseRemoveList:17:BasicArrayList BaseRectangleList:17:BasicArrayList ShipGDInstanceGDGameLayerList:17:BasicArrayList BackgroundGDInstanceGDGameLayerList:17:BasicArrayList LeftGDInstanceGDGameLayerList:17:BasicArrayList RightGDInstanceGDGameLayerList:17:BasicArrayList FireGDInstanceGDGameLayerList:17:BasicArrayList ScoreTEXTGDInstanceGDGameLayerList:17:BasicArrayList ScoreNUMGDInstanceGDGameLayerList:17:BasicArrayList CountGDInstanceGDGameLayerList:17:BasicArrayList BombTextNUMGDInstanceGDGameLayerList:17:BasicArrayList BaseGDInstanceGDGameLayerList:17:BasicArrayList destroyOutsideBehavior:17:GDBehavior Invader1CacheGDGameLayerList:17:BasicArrayList Invader2CacheGDGameLayerList:17:BasicArrayList Invader3CacheGDGameLayerList:17:BasicArrayList ShipCacheGDGameLayerList:17:BasicArrayList BackgroundCacheGDGameLayerList:17:BasicArrayList BulletCacheGDGameLayerList:17:BasicArrayList LeftCacheGDGameLayerList:17:BasicArrayList RightCacheGDGameLayerList:17:BasicArrayList FireCacheGDGameLayerList:17:BasicArrayList ScoreTEXTCacheGDGameLayerList:17:BasicArrayList ScoreNUMCacheGDGameLayerList:17:BasicArrayList UFOCacheGDGameLayerList:17:BasicArrayList BombCacheGDGameLayerList:17:BasicArrayList CountCacheGDGameLayerList:17:BasicArrayList BombTextNUMCacheGDGameLayerList:17:BasicArrayList BaseCacheGDGameLayerList:17:BasicArrayList INVADER1_OBJECT_NAME:17:String INVADER2_OBJECT_NAME:17:String INVADER3_OBJECT_NAME:17:String SHIP_OBJECT_NAME:17:String BACKGROUND_OBJECT_NAME:17:String BULLET_OBJECT_NAME:17:String LEFT_OBJECT_NAME:17:String RIGHT_OBJECT_NAME:17:String FIRE_OBJECT_NAME:17:String SCORETEXT_OBJECT_NAME:17:String SCORENUM_OBJECT_NAME:17:String UFO_OBJECT_NAME:17:String BOMB_OBJECT_NAME:17:String COUNT_OBJECT_NAME:17:String BOMBTEXTNUM_OBJECT_NAME:17:String BASE_OBJECT_NAME:17:String gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes SPRITE:17:String TEXTOBJECT__TEXT:17:String enemyDirection:1:int enemyCount:1:int delayNominator:1:int enemyRow:1:int invader1Count:1:int invader2Count:1:int invader3Count:1:int UFOTime:1:long bombCount:1:int randomValue:1:int BOMB_MAX:1:int bombFrequency:1:int InvaderTimerTimeDelayHelper:1:TimeDelayHelper mouseButtonGDNode_19564:1:GDNode UFOTimerTimeDelayHelper:1:TimeDelayHelper eventListenerInterfaceLastPoint:1:GDMotionGestureEventListener lastPointGDNode:1:GDNode inUseMotionEventListIndex:1:int processingMotionEventListIndex:1:int motionEventListOfList:1:BasicArrayList[] inUseScrollingMotionEventListIndex:1:int processingScrollingMotionEventListIndex:1:int scrollingMotionEventListOfList:1:BasicArrayList[] lastMotionGestureInput:0:MotionGestureInput lastScrollingMotionGestureInput:0:MotionGestureInput Invader1GroupInterface:16:Group Invader2GroupInterface:16:Group Invader3GroupInterface:16:Group ShipGroupInterface:16:Group BackgroundGroupInterface:16:Group BulletGroupInterface:16:Group LeftGroupInterface:16:Group RightGroupInterface:16:Group FireGroupInterface:16:Group ScoreTEXTGroupInterface:16:Group ScoreNUMGroupInterface:16:Group UFOGroupInterface:16:Group BombGroupInterface:16:Group CountGroupInterface:16:Group BombTextNUMGroupInterface:16:Group BaseGroupInterface:16:Group Invader1GDGameLayerDestroyedList:17:BasicArrayList Invader2GDGameLayerDestroyedList:17:BasicArrayList Invader3GDGameLayerDestroyedList:17:BasicArrayList ShipGDGameLayerDestroyedList:17:BasicArrayList BackgroundGDGameLayerDestroyedList:17:BasicArrayList BulletGDGameLayerDestroyedList:17:BasicArrayList LeftGDGameLayerDestroyedList:17:BasicArrayList RightGDGameLayerDestroyedList:17:BasicArrayList FireGDGameLayerDestroyedList:17:BasicArrayList ScoreTEXTGDGameLayerDestroyedList:17:BasicArrayList ScoreNUMGDGameLayerDestroyedList:17:BasicArrayList UFOGDGameLayerDestroyedList:17:BasicArrayList BombGDGameLayerDestroyedList:17:BasicArrayList CountGDGameLayerDestroyedList:17:BasicArrayList BombTextNUMGDGameLayerDestroyedList:17:BasicArrayList BaseGDGameLayerDestroyedList:17:BasicArrayList layerManagerEventListener:18:LayerManagerEventListener
 ; jprim GD0SpecialAnimationGlobals highscoreSubmissionComplete enemyDirection enemyCount delayNominator enemyRow invader1Count invader2Count invader3Count UFOTime bombCount randomValue BOMB_MAX bombFrequency inUseMotionEventListIndex processingMotionEventListIndex inUseScrollingMotionEventListIndex processingScrollingMotionEventListIndex
-; jfref GD0SpecialAnimationGlobals logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil EMPTY_STRING:String nullUtil:NullUtil arrayUtil:ArrayUtil groupFactory:GroupFactory gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory pointFactory:PointFactory gdNodeUtil:GDNodeUtil touchMotionGestureFactory:TouchMotionGestureFactory PROCESS_RELEASE:String LandscapeBasesGDNode:GDNode PortraitBasesGDNode:GDNode graphics:Graphics ENEMY_OBJECT_GROUPS_NAME:String EnemyGroupInterface:Group EnemyGDGameLayerListOfList:BasicArrayList EnemyGDGameLayerRemoveListOfList:BasicArrayList EnemyCacheGDGameLayerListOfList:BasicArrayList EnemyGDConditionWithGroupActionsList:BasicArrayList Invader1GDGameLayerList:BasicArrayList Invader1RemoveList:BasicArrayList Invader1RectangleList:BasicArrayList INVADER:String Invader2GDGameLayerList:BasicArrayList Invader2RemoveList:BasicArrayList Invader2RectangleList:BasicArrayList Invader3GDGameLayerList:BasicArrayList Invader3RemoveList:BasicArrayList Invader3RectangleList:BasicArrayList ShipGDGameLayerList:BasicArrayList ShipRemoveList:BasicArrayList ShipRectangleList:BasicArrayList SHIP:String BackgroundGDGameLayerList:BasicArrayList BackgroundRemoveList:BasicArrayList BackgroundRectangleList:BasicArrayList BulletGDGameLayerList:BasicArrayList BulletRemoveList:BasicArrayList BulletRectangleList:BasicArrayList LeftGDGameLayerList:BasicArrayList LeftRemoveList:BasicArrayList LeftRectangleList:BasicArrayList RightGDGameLayerList:BasicArrayList RightRemoveList:BasicArrayList RightRectangleList:BasicArrayList FireGDGameLayerList:BasicArrayList FireRemoveList:BasicArrayList FireRectangleList:BasicArrayList ScoreTEXTGDGameLayerList:BasicArrayList ScoreTEXTRemoveList:BasicArrayList ScoreTEXTRectangleList:BasicArrayList ScoreNUMGDGameLayerList:BasicArrayList ScoreNUMRemoveList:BasicArrayList ScoreNUMRectangleList:BasicArrayList UFOGDGameLayerList:BasicArrayList UFORemoveList:BasicArrayList UFORectangleList:BasicArrayList BombGDGameLayerList:BasicArrayList BombRemoveList:BasicArrayList BombRectangleList:BasicArrayList CountGDGameLayerList:BasicArrayList CountRemoveList:BasicArrayList CountRectangleList:BasicArrayList BombTextNUMGDGameLayerList:BasicArrayList BombTextNUMRemoveList:BasicArrayList BombTextNUMRectangleList:BasicArrayList BaseGDGameLayerList:BasicArrayList BaseRemoveList:BasicArrayList BaseRectangleList:BasicArrayList ShipGDInstanceGDGameLayerList:BasicArrayList BackgroundGDInstanceGDGameLayerList:BasicArrayList LeftGDInstanceGDGameLayerList:BasicArrayList RightGDInstanceGDGameLayerList:BasicArrayList FireGDInstanceGDGameLayerList:BasicArrayList ScoreTEXTGDInstanceGDGameLayerList:BasicArrayList ScoreNUMGDInstanceGDGameLayerList:BasicArrayList CountGDInstanceGDGameLayerList:BasicArrayList BombTextNUMGDInstanceGDGameLayerList:BasicArrayList BaseGDInstanceGDGameLayerList:BasicArrayList destroyOutsideBehavior:GDBehavior Invader1CacheGDGameLayerList:BasicArrayList Invader2CacheGDGameLayerList:BasicArrayList Invader3CacheGDGameLayerList:BasicArrayList ShipCacheGDGameLayerList:BasicArrayList BackgroundCacheGDGameLayerList:BasicArrayList BulletCacheGDGameLayerList:BasicArrayList LeftCacheGDGameLayerList:BasicArrayList RightCacheGDGameLayerList:BasicArrayList FireCacheGDGameLayerList:BasicArrayList ScoreTEXTCacheGDGameLayerList:BasicArrayList ScoreNUMCacheGDGameLayerList:BasicArrayList UFOCacheGDGameLayerList:BasicArrayList BombCacheGDGameLayerList:BasicArrayList CountCacheGDGameLayerList:BasicArrayList BombTextNUMCacheGDGameLayerList:BasicArrayList BaseCacheGDGameLayerList:BasicArrayList INVADER1_OBJECT_NAME:String INVADER2_OBJECT_NAME:String INVADER3_OBJECT_NAME:String SHIP_OBJECT_NAME:String BACKGROUND_OBJECT_NAME:String BULLET_OBJECT_NAME:String LEFT_OBJECT_NAME:String RIGHT_OBJECT_NAME:String FIRE_OBJECT_NAME:String SCORETEXT_OBJECT_NAME:String SCORENUM_OBJECT_NAME:String UFO_OBJECT_NAME:String BOMB_OBJECT_NAME:String COUNT_OBJECT_NAME:String BOMBTEXTNUM_OBJECT_NAME:String BASE_OBJECT_NAME:String gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes SPRITE:String TEXTOBJECT__TEXT:String InvaderTimerTimeDelayHelper:TimeDelayHelper mouseButtonGDNode_19564:GDNode UFOTimerTimeDelayHelper:TimeDelayHelper eventListenerInterfaceLastPoint:GDMotionGestureEventListener lastPointGDNode:GDNode motionEventListOfList:BasicArrayList[] scrollingMotionEventListOfList:BasicArrayList[] lastMotionGestureInput:MotionGestureInput lastScrollingMotionGestureInput:MotionGestureInput Invader1GroupInterface:Group Invader2GroupInterface:Group Invader3GroupInterface:Group ShipGroupInterface:Group BackgroundGroupInterface:Group BulletGroupInterface:Group LeftGroupInterface:Group RightGroupInterface:Group FireGroupInterface:Group ScoreTEXTGroupInterface:Group ScoreNUMGroupInterface:Group UFOGroupInterface:Group BombGroupInterface:Group CountGroupInterface:Group BombTextNUMGroupInterface:Group BaseGroupInterface:Group Invader1GDGameLayerDestroyedList:BasicArrayList Invader2GDGameLayerDestroyedList:BasicArrayList Invader3GDGameLayerDestroyedList:BasicArrayList ShipGDGameLayerDestroyedList:BasicArrayList BackgroundGDGameLayerDestroyedList:BasicArrayList BulletGDGameLayerDestroyedList:BasicArrayList LeftGDGameLayerDestroyedList:BasicArrayList RightGDGameLayerDestroyedList:BasicArrayList FireGDGameLayerDestroyedList:BasicArrayList ScoreTEXTGDGameLayerDestroyedList:BasicArrayList ScoreNUMGDGameLayerDestroyedList:BasicArrayList UFOGDGameLayerDestroyedList:BasicArrayList BombGDGameLayerDestroyedList:BasicArrayList CountGDGameLayerDestroyedList:BasicArrayList BombTextNUMGDGameLayerDestroyedList:BasicArrayList BaseGDGameLayerDestroyedList:BasicArrayList layerManagerEventListener:LayerManagerEventListener
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>; jfref GD0SpecialAnimationGlobals logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil EMPTY_STRING:String nullUtil:NullUtil arrayUtil:ArrayUtil groupFactory:GroupFactory gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory pointFactory:PointFactory gdNodeUtil:GDNodeUtil touchMotionGestureFactory:TouchMotionGestureFactory PROCESS_RELEASE:String LandscapeBasesGDNode:GDNode PortraitBasesGDNode:GDNode graphics:Graphics ENEMY_OBJECT_GROUPS_NAME:String EnemyGroupInterface:Group EnemyGDGameLayerListOfList:BasicArrayList EnemyGDGameLayerRemoveListOfList:BasicArrayList EnemyCacheGDGameLayerListOfList:BasicArrayList EnemyGDConditionWithGroupActionsList:BasicArrayList Invader1GDGameLayerList:BasicArrayList Invader1RemoveList:BasicArrayList Invader1RectangleList:BasicArrayList INVADER:String Invader2GDGameLayerList:BasicArrayList Invader2RemoveList:BasicArrayList Invader2RectangleList:BasicArrayList Invader3GDGameLayerList:BasicArrayList Invader3RemoveList:BasicArrayList Invader3RectangleList:BasicArrayList ShipGDGameLayerList:BasicArrayList ShipRemoveList:BasicArrayList ShipRectangleList:BasicArrayList SHIP:String BackgroundGDGameLayerList:BasicArrayList BackgroundRemoveList:BasicArrayList BackgroundRectangleList:BasicArrayList BulletGDGameLayerList:BasicArrayList BulletRemoveList:BasicArrayList BulletRectangleList:BasicArrayList LeftGDGameLayerList:BasicArrayList LeftRemoveList:BasicArrayList LeftRectangleList:BasicArrayList RightGDGameLayerList:BasicArrayList RightRemoveList:BasicArrayList RightRectangleList:BasicArrayList FireGDGameLayerList:BasicArrayList FireRemoveList:BasicArrayList FireRectangleList:BasicArrayList ScoreTEXTGDGameLayerList:BasicArrayList ScoreTEXTRemoveList:BasicArrayList ScoreTEXTRectangleList:BasicArrayList ScoreNUMGDGameLayerList:BasicArrayList ScoreNUMRemoveList:BasicArrayList ScoreNUMRectangleList:BasicArrayList UFOGDGameLayerList:BasicArrayList UFORemoveList:BasicArrayList UFORectangleList:BasicArrayList BombGDGameLayerList:BasicArrayList BombRemoveList:BasicArrayList BombRectangleList:BasicArrayList CountGDGameLayerList:BasicArrayList CountRemoveList:BasicArrayList CountRectangleList:BasicArrayList BombTextNUMGDGameLayerList:BasicArrayList BombTextNUMRemoveList:BasicArrayList BombTextNUMRectangleList:BasicArrayList BaseGDGameLayerList:BasicArrayList BaseRemoveList:BasicArrayList BaseRectangleList:BasicArrayList ShipGDInstanceGDGameLayerList:BasicArrayList BackgroundGDInstanceGDGameLayerList:BasicArrayList LeftGDInstanceGDGameLayerList:BasicArrayList RightGDInstanceGDGameLayerList:BasicArrayList FireGDInstanceGDGameLayerList:BasicArrayList ScoreTEXTGDInstanceGDGameLayerList:BasicArrayList ScoreNUMGDInstanceGDGameLayerList:BasicArrayList CountGDInstanceGDGameLayerList:BasicArrayList BombTextNUMGDInstanceGDGameLayerList:BasicArrayList BaseGDInstanceGDGameLayerList:BasicArrayList destroyOutsideBehavior:GDBehavior Invader1CacheGDGameLayerList:BasicArrayList Invader2CacheGDGameLayerList:BasicArrayList Invader3CacheGDGameLayerList:BasicArrayList ShipCacheGDGameLayerList:BasicArrayList BackgroundCacheGDGameLayerList:BasicArrayList BulletCacheGDGameLayerList:BasicArrayList LeftCacheGDGameLayerList:BasicArrayList RightCacheGDGameLayerList:BasicArrayList FireCacheGDGameLayerList:BasicArrayList ScoreTEXTCacheGDGameLayerList:BasicArrayList ScoreNUMCacheGDGameLayerList:BasicArrayList UFOCacheGDGameLayerList:BasicArrayList BombCacheGDGameLayerList:BasicArrayList CountCacheGDGameLayerList:BasicArrayList BombTextNUMCacheGDGameLayerList:BasicArrayList BaseCacheGDGameLayerList:BasicArrayList INVADER1_OBJECT_NAME:String INVADER2_OBJECT_NAME:String INVADER3_OBJECT_NAME:String SHIP_OBJECT_NAME:String BACKGROUND_OBJECT_NAME:String BULLET_OBJECT_NAME:String LEFT_OBJECT_NAME:String RIGHT_OBJECT_NAME:String FIRE_OBJECT_NAME:String SCORETEXT_OBJECT_NAME:String SCORENUM_OBJECT_NAME:String UFO_OBJECT_NAME:String BOMB_OBJECT_NAME:String COUNT_OBJECT_NAME:String BOMBTEXTNUM_OBJECT_NAME:String BASE_OBJECT_NAME:String gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes SPRITE:String TEXTOBJECT__TEXT:String InvaderTimerTimeDelayHelper:TimeDelayHelper mouseButtonGDNode_19564:GDNode UFOTimerTimeDelayHelper:TimeDelayHelper eventListenerInterfaceLastPoint:GDMotionGestureEventListener lastPointGDNode:GDNode motionEventListOfList:BasicArrayList[] scrollingMotionEventListOfList:BasicArrayList[] lastMotionGestureInput:MotionGestureInput lastScrollingMotionGestureInput:MotionGestureInput Invader1GroupInterface:Group Invader2GroupInterface:Group Invader3GroupInterface:Group ShipGroupInterface:Group BackgroundGroupInterface:Group BulletGroupInterface:Group LeftGroupInterface:Group RightGroupInterface:Group FireGroupInterface:Group ScoreTEXTGroupInterface:Group ScoreNUMGroupInterface:Group UFOGroupInterface:Group BombGroupInterface:Group CountGroupInterface:Group BombTextNUMGroupInterface:Group BaseGroupInterface:Group Invader1GDGameLayerDestroyedList:BasicArrayList Invader2GDGameLayerDestroyedList:BasicArrayList Invader3GDGameLayerDestroyedList:BasicArrayList ShipGDGameLayerDestroyedList:BasicArrayList BackgroundGDGameLayerDestroyedList:BasicArrayList BulletGDGameLayerDestroyedList:BasicArrayList LeftGDGameLayerDestroyedList:BasicArrayList RightGDGameLayerDestroyedList:BasicArrayList FireGDGameLayerDestroyedList:BasicArrayList ScoreTEXTGDGameLayerDestroyedList:BasicArrayList ScoreNUMGDGameLayerDestroyedList:BasicArrayList UFOGDGameLayerDestroyedList:BasicArrayList BombGDGameLayerDestroyedList:BasicArrayList CountGDGameLayerDestroyedList:BasicArrayList BombTextNUMGDGameLayerDestroyedList:BasicArrayList BaseGDGameLayerDestroyedList:BasicArrayList layerManagerEventListener:LayerManagerEventListener
 section .data
 g_GD0SpecialAnimationGlobals__sinit: dq 0
 g_GD0SpecialAnimationGlobals__sv_instance: dq 0
@@ -56,11 +61,7 @@ f_GD0SpecialAnimationGlobals__sset_instance: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_jr_sset ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    add rsp, 16
+    add rsp, 16
 .L0:
     mov rax, [rbp+16]
     jmp .ret
@@ -235,7 +236,11 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     push rax
     call f_GD0SpecialAnimationGlobals__uset_nullUtil ; jsig II&gt;I
     add rsp, 16
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -502,11 +507,7 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     jz .L20
     push qword [rbp-8]
     push 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>    call f_jr_fretp ; jsig II&gt;I
+    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L20:
@@ -691,7 +692,11 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     call f_BasicArrayListD__new_0 ; jsig &gt;I
     push rax
     call f_GD0SpecialAnimationGlobals__uset_Invader3RemoveList ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -966,11 +971,7 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     call f_GD0SpecialAnimationGlobals__uset_RightRectangleList ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L49
@@ -1160,7 +1161,11 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     call f_BasicArrayListD__new_0 ; jsig &gt;I
     push rax
     call f_GD0SpecialAnimationGlobals__uset_UFORectangleList ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -1427,11 +1432,7 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L76
     push qword [rbp-8]
@@ -1612,7 +1613,11 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     call f_DestroyOutsideBehavior__new_0 ; jsig &gt;I
     push rax
     call f_GD0SpecialAnimationGlobals__uset_destroyOutsideBehavior ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -1872,11 +1877,7 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     call f_jgetf_NULL_OBJECT_ARRAY ; jsig I&gt;I
     add rsp, 8
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>    call f_BasicArrayList__new_1 ; jsig I&gt;I
+    call f_BasicArrayList__new_1 ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_GD0SpecialAnimationGlobals__uset_ScoreNUMCacheGDGameLayerList ; jsig II&gt;I
@@ -2062,7 +2063,11 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-.L103:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>.L103:
     push qword [rbp+16]
     lea rax, [jlso_fc5bf4e5bf9d9e0dd925]
     shr rax, 3
@@ -2338,11 +2343,7 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_SPRITE__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_GD0SpecialAnimationGlobals__uset_SPRITE ; jsig II&gt;I
     add rsp, 16
@@ -2546,7 +2547,11 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     push 0
     call f_GD0SpecialAnimationGlobals__uset_bombFrequency ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -2807,11 +2812,7 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L144
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -2990,7 +2991,11 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_GD0SpecialAnimationGlobals__uset_BulletGDGameLayerDestroyedList ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -3251,11 +3256,7 @@ f_GD0SpecialAnimationGlobals__initFields: ; jsig I&gt;I
 .ret:
     mov rsp, rbp
     pop rbp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>    ret
+    ret
 f_GD0SpecialAnimationGlobals__s_getInstanceOrCreate_0: ; jsig &gt;I
     push rbp
     mov rbp, rsp
@@ -3447,7 +3448,11 @@ f_GD0SpecialAnimationGlobals__init_0: ; jsig I&gt;I
 .L1:
     push qword [rbp+16]
     call f_GD0SpecialAnimationGlobals__initFields ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -3694,11 +3699,7 @@ f_GD0SpecialAnimationGlobals__init_0: ; jsig I&gt;I
     call f_GD0SpecialAnimationGlobals__uset_FireGroupInterface ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L12
@@ -3871,7 +3872,11 @@ f_GD0SpecialAnimationGlobals__init_0: ; jsig I&gt;I
     add rsp, 16
     push rax
     call f_GD0SpecialAnimationGlobals__uset_BaseGroupInterface ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -4091,7 +4096,7 @@ f_GD0SpecialAnimationGlobals__init_0: ; jsig I&gt;I
     push qword [rbp+16]
     push qword [rbp+16]
     push qword [rbp+16]
-    call f_LayoutSceneLayerManagerEventListener__new_2 ; jsig II&gt;I
+    call f_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__new_2 ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_GD0SpecialAnimationGlobals__uset_layerManagerEventListener ; jsig II&gt;I
@@ -4135,11 +4140,7 @@ f_GD0SpecialAnimationGlobals__init_0: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>f_GD0SpecialAnimationGlobals__new_0: ; jsig &gt;I
+f_GD0SpecialAnimationGlobals__new_0: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -4332,7 +4333,11 @@ f_GD0SpecialAnimationGlobals__m_layerManagerEventListenerRemove_1__pO__xAllBinar
     push rax
     push qword [rbp-16]
     call f_jm_add_1__hO__xAllBinaryLayer ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -4627,11 +4632,7 @@ f_GD0SpecialAnimationGlobals__m_layerManagerEventListenerRemove_1__pO__xAllBinar
     jmp .L44
 .L37:
     cmp qword [g_jexc], 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>    je .L45
+    je .L45
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -4832,7 +4833,11 @@ f_GD0SpecialAnimationGlobals__m_layerManagerEventListenerRemove_1__pO__xAllBinar
     jz .L64
     push qword [rbp+24]
     call f_GD0SpecialAnimationGlobals__uget_RightGDGameLayerDestroyedList ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp-16]
     call f_jm_remove_1__hO__xAllBinaryLayer ; jsig II&gt;I
@@ -5120,11 +5125,7 @@ f_GD0SpecialAnimationGlobals__m_layerManagerEventListenerRemove_1__pO__xAllBinar
     call f_GD0SpecialAnimationGlobals__uget_BombCacheGDGameLayerList ; jsig I&gt;I
     add rsp, 8
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>    push qword [rbp-16]
+    push qword [rbp-16]
     call f_jm_contains_1__hO__xAllBinaryLayer ; jsig II&gt;I
     add rsp, 16
     test rax, rax
@@ -5277,18 +5278,19 @@ f_GD0SpecialAnimationGlobals__m_layerManagerEventListenerRemove_1__pO__xAllBinar
     pop rbp
     ret
 
-; jclass LayoutSceneLayerManagerEventListener extends LayerManagerEventListener
-; jfield LayoutSceneLayerManagerEventListener jouter gdGameGlobals
-; jfref LayoutSceneLayerManagerEventListener jouter:GD0SpecialAnimationGlobals gdGameGlobals:GD0SpecialAnimationGlobals
-; jouter LayoutSceneLayerManagerEventListener GD0SpecialAnimationGlobals
+; jclass GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener extends LayerManagerEventListener
+; jfield GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener jouter gdGameGlobals
+; jreflect GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener gdGameGlobals:18:GD0SpecialAnimationGlobals
+; jfref GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener jouter:GD0SpecialAnimationGlobals gdGameGlobals:GD0SpecialAnimationGlobals
+; jouter GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener GD0SpecialAnimationGlobals
 section .data
-g_LayoutSceneLayerManagerEventListener__sinit: dq 0
+g_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__sinit: dq 0
 section .text
-f_LayoutSceneLayerManagerEventListener__clinit: ; jsig &gt;I
+f_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_LayoutSceneLayerManagerEventListener__sinit], 0
+    cmp qword [g_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -5296,7 +5298,7 @@ f_LayoutSceneLayerManagerEventListener__clinit: ; jsig &gt;I
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_LayoutSceneLayerManagerEventListener__sinit], 1
+    mov qword [g_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -5307,7 +5309,11 @@ f_LayoutSceneLayerManagerEventListener__clinit: ; jsig &gt;I
     call f_LayerManagerEventListener__clinit ; jsig &gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L3
     push qword [rbp-8]
@@ -5326,7 +5332,7 @@ f_LayoutSceneLayerManagerEventListener__clinit: ; jsig &gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_LayoutSceneLayerManagerEventListener__initFields: ; jsig I&gt;I
+f_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -5347,7 +5353,7 @@ f_LayoutSceneLayerManagerEventListener__initFields: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_LayoutSceneLayerManagerEventListener__init_2: ; jsig III&gt;I
+f_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__init_2: ; jsig III&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -5360,7 +5366,7 @@ f_LayoutSceneLayerManagerEventListener__init_2: ; jsig III&gt;I
     mov [rbp-8], rax
     push qword [rbp+32]
     push qword [rbp+24]
-    call f_LayoutSceneLayerManagerEventListener__uset_jouter ; jsig II&gt;I
+    call f_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__uset_jouter ; jsig II&gt;I
     add rsp, 16
     mov rax, [rbp+16]
     mov [rbp-16], rax
@@ -5379,7 +5385,7 @@ f_LayoutSceneLayerManagerEventListener__init_2: ; jsig III&gt;I
     jmp .ret
 .L1:
     push qword [rbp+32]
-    call f_LayoutSceneLayerManagerEventListener__initFields ; jsig I&gt;I
+    call f_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5394,7 +5400,7 @@ f_LayoutSceneLayerManagerEventListener__init_2: ; jsig III&gt;I
 .L2:
     push qword [rbp+32]
     push qword [rbp-16]
-    call f_LayoutSceneLayerManagerEventListener__uset_gdGameGlobals ; jsig II&gt;I
+    call f_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__uset_gdGameGlobals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     push 0
@@ -5406,11 +5412,11 @@ f_LayoutSceneLayerManagerEventListener__init_2: ; jsig III&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_LayoutSceneLayerManagerEventListener__new_2: ; jsig II&gt;I
+f_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__new_2: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_LayoutSceneLayerManagerEventListener__clinit ; jsig &gt;I
+    call f_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -5418,15 +5424,15 @@ f_LayoutSceneLayerManagerEventListener__new_2: ; jsig II&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push jcid_LayoutSceneLayerManagerEventListener
-    push jsize_LayoutSceneLayerManagerEventListener
+    push jcid_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener
+    push jsize_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
     push qword [rbp-16]
     push qword [rbp+24]
     push qword [rbp+16]
-    call f_LayoutSceneLayerManagerEventListener__init_2 ; jsig III&gt;I
+    call f_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__init_2 ; jsig III&gt;I
     add rsp, 24
     cmp qword [g_jexc], 0
     je .L1
@@ -5446,7 +5452,7 @@ f_LayoutSceneLayerManagerEventListener__new_2: ; jsig II&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_LayoutSceneLayerManagerEventListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent: ; jsig II&gt;I
+f_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 24
@@ -5478,7 +5484,7 @@ f_LayoutSceneLayerManagerEventListener__m_onDeleteLayerManagerEvent_1__pO__xLaye
     jmp .ret
 .L1:
     push qword [rbp+24]
-    call f_LayoutSceneLayerManagerEventListener__uget_gdGameGlobals ; jsig I&gt;I
+    call f_GD0SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__uget_gdGameGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-24]
@@ -5509,13 +5515,14 @@ f_LayoutSceneLayerManagerEventListener__m_onDeleteLayerManagerEvent_1__pO__xLaye
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment13">
+<xsl:template name="fragment14">
 <xsl:text>;game
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.canvas
 
 ; jclass GD1SpecialAnimationGlobals extends GDSceneGlobals
 ; jfield GD1SpecialAnimationGlobals logUtil commonStrings stringUtil EMPTY_STRING nullUtil arrayUtil groupFactory gameTickDisplayInfoSingleton smallIntegerSingletonFactory pointFactory gdNodeUtil touchMotionGestureFactory PROCESS_RELEASE highscoreSubmissionComplete graphics BackgroundGDGameLayerList BackgroundRemoveList BackgroundRectangleList TitleGDGameLayerList TitleRemoveList TitleRectangleList Instruction1GDGameLayerList Instruction1RemoveList Instruction1RectangleList Instruction2GDGameLayerList Instruction2RemoveList Instruction2RectangleList Instruction1bGDGameLayerList Instruction1bRemoveList Instruction1bRectangleList BackgroundGDInstanceGDGameLayerList TitleGDInstanceGDGameLayerList Instruction1GDInstanceGDGameLayerList Instruction2GDInstanceGDGameLayerList Instruction1bGDInstanceGDGameLayerList BackgroundCacheGDGameLayerList TitleCacheGDGameLayerList Instruction1CacheGDGameLayerList Instruction2CacheGDGameLayerList Instruction1bCacheGDGameLayerList BACKGROUND_OBJECT_NAME TITLE_OBJECT_NAME INSTRUCTION1_OBJECT_NAME INSTRUCTION2_OBJECT_NAME INSTRUCTION1B_OBJECT_NAME gdUtil gameGlobals gdExtensionGDNodes SPRITE TEXTOBJECT__TEXT mouseButtonGDNode_22392 eventListenerInterfaceLastPoint lastPointGDNode inUseMotionEventListIndex processingMotionEventListIndex motionEventListOfList inUseScrollingMotionEventListIndex processingScrollingMotionEventListIndex scrollingMotionEventListOfList lastMotionGestureInput lastScrollingMotionGestureInput BackgroundGroupInterface TitleGroupInterface Instruction1GroupInterface Instruction2GroupInterface Instruction1bGroupInterface BackgroundGDGameLayerDestroyedList TitleGDGameLayerDestroyedList Instruction1GDGameLayerDestroyedList Instruction2GDGameLayerDestroyedList Instruction1bGDGameLayerDestroyedList layerManagerEventListener
+; jreflect GD1SpecialAnimationGlobals logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil EMPTY_STRING:18:String nullUtil:18:NullUtil arrayUtil:18:ArrayUtil groupFactory:18:GroupFactory gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory pointFactory:18:PointFactory gdNodeUtil:18:GDNodeUtil touchMotionGestureFactory:18:TouchMotionGestureFactory PROCESS_RELEASE:17:String highscoreSubmissionComplete:1:boolean graphics:17:Graphics BackgroundGDGameLayerList:17:BasicArrayList BackgroundRemoveList:17:BasicArrayList BackgroundRectangleList:17:BasicArrayList TitleGDGameLayerList:17:BasicArrayList TitleRemoveList:17:BasicArrayList TitleRectangleList:17:BasicArrayList Instruction1GDGameLayerList:17:BasicArrayList Instruction1RemoveList:17:BasicArrayList Instruction1RectangleList:17:BasicArrayList Instruction2GDGameLayerList:17:BasicArrayList Instruction2RemoveList:17:BasicArrayList Instruction2RectangleList:17:BasicArrayList Instruction1bGDGameLayerList:17:BasicArrayList Instruction1bRemoveList:17:BasicArrayList Instruction1bRectangleList:17:BasicArrayList BackgroundGDInstanceGDGameLayerList:17:BasicArrayList TitleGDInstanceGDGameLayerList:17:BasicArrayList Instruction1GDInstanceGDGameLayerList:17:BasicArrayList Instruction2GDInstanceGDGameLayerList:17:BasicArrayList Instruction1bGDInstanceGDGameLayerList:17:BasicArrayList BackgroundCacheGDGameLayerList:17:BasicArrayList TitleCacheGDGameLayerList:17:BasicArrayList Instruction1CacheGDGameLayerList:17:BasicArrayList Instruction2CacheGDGameLayerList:17:BasicArrayList Instruction1bCacheGDGameLayerList:17:BasicArrayList BACKGROUND_OBJECT_NAME:17:String TITLE_OBJECT_NAME:17:String INSTRUCTION1_OBJECT_NAME:17:String INSTRUCTION2_OBJECT_NAME:17:String INSTRUCTION1B_OBJECT_NAME:17:String gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes SPRITE:17:String TEXTOBJECT__TEXT:17:String mouseButtonGDNode_22392:1:GDNode eventListenerInterfaceLastPoint:1:GDMotionGestureEventListener lastPointGDNode:1:GDNode inUseMotionEventListIndex:1:int processingMotionEventListIndex:1:int motionEventListOfList:1:BasicArrayList[] inUseScrollingMotionEventListIndex:1:int processingScrollingMotionEventListIndex:1:int scrollingMotionEventListOfList:1:BasicArrayList[] lastMotionGestureInput:0:MotionGestureInput lastScrollingMotionGestureInput:0:MotionGestureInput BackgroundGroupInterface:16:Group TitleGroupInterface:16:Group Instruction1GroupInterface:16:Group Instruction2GroupInterface:16:Group Instruction1bGroupInterface:16:Group BackgroundGDGameLayerDestroyedList:17:BasicArrayList TitleGDGameLayerDestroyedList:17:BasicArrayList Instruction1GDGameLayerDestroyedList:17:BasicArrayList Instruction2GDGameLayerDestroyedList:17:BasicArrayList Instruction1bGDGameLayerDestroyedList:17:BasicArrayList layerManagerEventListener:18:LayerManagerEventListener
 ; jprim GD1SpecialAnimationGlobals highscoreSubmissionComplete inUseMotionEventListIndex processingMotionEventListIndex inUseScrollingMotionEventListIndex processingScrollingMotionEventListIndex
 ; jfref GD1SpecialAnimationGlobals logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil EMPTY_STRING:String nullUtil:NullUtil arrayUtil:ArrayUtil groupFactory:GroupFactory gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory pointFactory:PointFactory gdNodeUtil:GDNodeUtil touchMotionGestureFactory:TouchMotionGestureFactory PROCESS_RELEASE:String graphics:Graphics BackgroundGDGameLayerList:BasicArrayList BackgroundRemoveList:BasicArrayList BackgroundRectangleList:BasicArrayList TitleGDGameLayerList:BasicArrayList TitleRemoveList:BasicArrayList TitleRectangleList:BasicArrayList Instruction1GDGameLayerList:BasicArrayList Instruction1RemoveList:BasicArrayList Instruction1RectangleList:BasicArrayList Instruction2GDGameLayerList:BasicArrayList Instruction2RemoveList:BasicArrayList Instruction2RectangleList:BasicArrayList Instruction1bGDGameLayerList:BasicArrayList Instruction1bRemoveList:BasicArrayList Instruction1bRectangleList:BasicArrayList BackgroundGDInstanceGDGameLayerList:BasicArrayList TitleGDInstanceGDGameLayerList:BasicArrayList Instruction1GDInstanceGDGameLayerList:BasicArrayList Instruction2GDInstanceGDGameLayerList:BasicArrayList Instruction1bGDInstanceGDGameLayerList:BasicArrayList BackgroundCacheGDGameLayerList:BasicArrayList TitleCacheGDGameLayerList:BasicArrayList Instruction1CacheGDGameLayerList:BasicArrayList Instruction2CacheGDGameLayerList:BasicArrayList Instruction1bCacheGDGameLayerList:BasicArrayList BACKGROUND_OBJECT_NAME:String TITLE_OBJECT_NAME:String INSTRUCTION1_OBJECT_NAME:String INSTRUCTION2_OBJECT_NAME:String INSTRUCTION1B_OBJECT_NAME:String gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes SPRITE:String TEXTOBJECT__TEXT:String mouseButtonGDNode_22392:GDNode eventListenerInterfaceLastPoint:GDMotionGestureEventListener lastPointGDNode:GDNode motionEventListOfList:BasicArrayList[] scrollingMotionEventListOfList:BasicArrayList[] lastMotionGestureInput:MotionGestureInput lastScrollingMotionGestureInput:MotionGestureInput BackgroundGroupInterface:Group TitleGroupInterface:Group Instruction1GroupInterface:Group Instruction2GroupInterface:Group Instruction1bGroupInterface:Group BackgroundGDGameLayerDestroyedList:BasicArrayList TitleGDGameLayerDestroyedList:BasicArrayList Instruction1GDGameLayerDestroyedList:BasicArrayList Instruction2GDGameLayerDestroyedList:BasicArrayList Instruction1bGDGameLayerDestroyedList:BasicArrayList layerManagerEventListener:LayerManagerEventListener
 section .data
@@ -5656,7 +5663,11 @@ f_GD1SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L2
     push qword [rbp-8]
@@ -5779,11 +5790,7 @@ f_GD1SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment14">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L9:
     push qword [rbp+16]
@@ -6120,7 +6127,11 @@ f_GD1SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>    jmp .ret
 .L30:
     push qword [rbp+16]
     push qword [rbp+16]
@@ -6235,11 +6246,7 @@ f_GD1SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>    jz .L35
+    jz .L35
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -6565,7 +6572,11 @@ f_GD1SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GDMotionGestureEventListener__sget_NULL_GD_MOTION_GESTURE_EVENT_LISTENER ; jsig &gt;I
     push rax
-    call f_GD1SpecialAnimationGlobals__uset_eventListenerInterfaceLastPoint ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>    call f_GD1SpecialAnimationGlobals__uset_eventListenerInterfaceLastPoint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -6688,11 +6699,7 @@ f_GD1SpecialAnimationGlobals__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L58:
     push qword [rbp+16]
@@ -7037,7 +7044,11 @@ f_GD1SpecialAnimationGlobals__init_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp+16]
@@ -7155,11 +7166,7 @@ f_GD1SpecialAnimationGlobals__init_0: ; jsig I&gt;I
     push rax
     call f_jm_getNextGroupByName_1__hS ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>    push rax
+    push rax
     call f_GD1SpecialAnimationGlobals__uset_Instruction1GroupInterface ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -7242,7 +7249,7 @@ f_GD1SpecialAnimationGlobals__init_0: ; jsig I&gt;I
     push qword [rbp+16]
     push qword [rbp+16]
     push qword [rbp+16]
-    call f_LayoutSceneLayerManagerEventListener__new_2 ; jsig II&gt;I
+    call f_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__new_2 ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_GD1SpecialAnimationGlobals__uset_layerManagerEventListener ; jsig II&gt;I
@@ -7437,18 +7444,19 @@ f_GD1SpecialAnimationGlobals__m_layerManagerEventListenerRemove_1__pO__xAllBinar
     pop rbp
     ret
 
-; jclass LayoutSceneLayerManagerEventListener extends LayerManagerEventListener
-; jfield LayoutSceneLayerManagerEventListener jouter gdGameGlobals
-; jfref LayoutSceneLayerManagerEventListener jouter:GD1SpecialAnimationGlobals gdGameGlobals:GD1SpecialAnimationGlobals
-; jouter LayoutSceneLayerManagerEventListener GD1SpecialAnimationGlobals
+; jclass GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener extends LayerManagerEventListener
+; jfield GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener jouter gdGameGlobals
+; jreflect GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener gdGameGlobals:18:GD1SpecialAnimationGlobals
+; jfref GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener jouter:GD1SpecialAnimationGlobals gdGameGlobals:GD1SpecialAnimationGlobals
+; jouter GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener GD1SpecialAnimationGlobals
 section .data
-g_LayoutSceneLayerManagerEventListener__sinit: dq 0
+g_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__sinit: dq 0
 section .text
-f_LayoutSceneLayerManagerEventListener__clinit: ; jsig &gt;I
+f_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_LayoutSceneLayerManagerEventListener__sinit], 0
+    cmp qword [g_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -7456,7 +7464,7 @@ f_LayoutSceneLayerManagerEventListener__clinit: ; jsig &gt;I
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_LayoutSceneLayerManagerEventListener__sinit], 1
+    mov qword [g_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -7481,12 +7489,16 @@ f_LayoutSceneLayerManagerEventListener__clinit: ; jsig &gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-    xor eax, eax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>    xor eax, eax
 .ret:
     mov rsp, rbp
     pop rbp
     ret
-f_LayoutSceneLayerManagerEventListener__initFields: ; jsig I&gt;I
+f_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -7507,7 +7519,7 @@ f_LayoutSceneLayerManagerEventListener__initFields: ; jsig I&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_LayoutSceneLayerManagerEventListener__init_2: ; jsig III&gt;I
+f_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__init_2: ; jsig III&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -7520,7 +7532,7 @@ f_LayoutSceneLayerManagerEventListener__init_2: ; jsig III&gt;I
     mov [rbp-8], rax
     push qword [rbp+32]
     push qword [rbp+24]
-    call f_LayoutSceneLayerManagerEventListener__uset_jouter ; jsig II&gt;I
+    call f_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__uset_jouter ; jsig II&gt;I
     add rsp, 16
     mov rax, [rbp+16]
     mov [rbp-16], rax
@@ -7539,7 +7551,7 @@ f_LayoutSceneLayerManagerEventListener__init_2: ; jsig III&gt;I
     jmp .ret
 .L1:
     push qword [rbp+32]
-    call f_LayoutSceneLayerManagerEventListener__initFields ; jsig I&gt;I
+    call f_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -7554,7 +7566,7 @@ f_LayoutSceneLayerManagerEventListener__init_2: ; jsig III&gt;I
 .L2:
     push qword [rbp+32]
     push qword [rbp-16]
-    call f_LayoutSceneLayerManagerEventListener__uset_gdGameGlobals ; jsig II&gt;I
+    call f_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__uset_gdGameGlobals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     push 0
@@ -7566,11 +7578,11 @@ f_LayoutSceneLayerManagerEventListener__init_2: ; jsig III&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_LayoutSceneLayerManagerEventListener__new_2: ; jsig II&gt;I
+f_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__new_2: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_LayoutSceneLayerManagerEventListener__clinit ; jsig &gt;I
+    call f_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -7578,15 +7590,15 @@ f_LayoutSceneLayerManagerEventListener__new_2: ; jsig II&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push jcid_LayoutSceneLayerManagerEventListener
-    push jsize_LayoutSceneLayerManagerEventListener
+    push jcid_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener
+    push jsize_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
     push qword [rbp-16]
     push qword [rbp+24]
     push qword [rbp+16]
-    call f_LayoutSceneLayerManagerEventListener__init_2 ; jsig III&gt;I
+    call f_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__init_2 ; jsig III&gt;I
     add rsp, 24
     cmp qword [g_jexc], 0
     je .L1
@@ -7606,7 +7618,7 @@ f_LayoutSceneLayerManagerEventListener__new_2: ; jsig II&gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_LayoutSceneLayerManagerEventListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent: ; jsig II&gt;I
+f_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 24
@@ -7634,15 +7646,11 @@ f_LayoutSceneLayerManagerEventListener__m_onDeleteLayerManagerEvent_1__pO__xLaye
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment18">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp+24]
-    call f_LayoutSceneLayerManagerEventListener__uget_gdGameGlobals ; jsig I&gt;I
+    call f_GD1SpecialAnimationGlobals_local0_LayoutSceneLayerManagerEventListener__uget_gdGameGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-24]

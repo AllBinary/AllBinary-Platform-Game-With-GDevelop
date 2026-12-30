@@ -3,6 +3,7 @@
 
 ; jclass GDFieldPath extends Object
 ; jfield GDFieldPath width height minimumLength x y count frame length start vertex done drawing hitX hitY
+; jreflect GDFieldPath width:18:double height:18:double minimumLength:18:double x:2:double[] y:2:double[] count:2:int frame:2:long length:2:double start:2:boolean vertex:2:boolean done:2:boolean drawing:2:boolean hitX:0:double hitY:0:double
 ; jprim GDFieldPath width height minimumLength count frame length start vertex done drawing hitX hitY
 ; jfref GDFieldPath x:double[] y:double[]
 section .data

@@ -3,6 +3,7 @@
 
 ; jclass GDInstanceSelection extends Object
 ; jfield GDInstanceSelection members
+; jreflect GDInstanceSelection members:18:IdentityHashMap
 ; jfref GDInstanceSelection members:IdentityHashMap
 section .data
 g_GDInstanceSelection__sinit: dq 0

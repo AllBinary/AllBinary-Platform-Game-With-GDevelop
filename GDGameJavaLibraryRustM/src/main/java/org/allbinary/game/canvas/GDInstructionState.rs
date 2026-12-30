@@ -1962,14 +1962,14 @@ impl GDInstructionState {
     
 
     pub fn recordFrame(&mut self, mut now: i64) {
-        if ({ let java_value = !jcall!(self.frameTimes).isEmpty(); java_value }) && now < jcall!(self.frameTimes).getLast() {
+        if ({ let java_value = !jcall!(self.frameTimes).isEmpty(); java_value }) && now < (jcall!(self.frameTimes).getLast()).unwrap() {
             jcall!(self.frameTimes).clear();
         }
-        let mut duration: i64 = (if jcall!(self.frameTimes).isEmpty() { 0 } else { now - jcall!(self.frameTimes).getFirst() });
+        let mut duration: i64 = (if jcall!(self.frameTimes).isEmpty() { 0 } else { now - (jcall!(self.frameTimes).getFirst()).unwrap() });
         if duration > 0_i64 {
             self.framesPerSecond = { let java_value = (((jcall!(self.frameTimes).size()) as f64) * 1000.0 / ((duration) as f64)).clone(); java_value };
         }
-        while ({ let java_value = !jcall!(self.frameTimes).isEmpty(); java_value }) && jcall!(self.frameTimes).getFirst() < now - 1000_i64 {
+        while ({ let java_value = !jcall!(self.frameTimes).isEmpty(); java_value }) && (jcall!(self.frameTimes).getFirst()).unwrap() < now - 1000_i64 {
             jcall!(self.frameTimes).removeFirst();
         }
         jcall!(self.frameTimes).addLast(now.clone());

@@ -40,7 +40,7 @@ impl GDSwtPointer {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -49,7 +49,7 @@ impl GDSwtPointer {
         if jcall!(display).isDisposed() {
             return;
         }
-        jcall!(display).asyncExec(GDSwtPointerAnonymous4::new(self as *const Self as *mut Self, None, display.clone()));
+        jcall!(display).asyncExec(GDSwtPointerAnonymous4::new(self as *const Self as *mut Self, None, display.clone()).map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>));
     }
     
 
@@ -58,7 +58,20 @@ impl GDSwtPointer {
         if jcall!(display).isDisposed() {
             return;
         }
-        jcall!(display).asyncExec(GDSwtPointerAnonymous2::new(self as *const Self as *mut Self, None, show.clone(), display.clone()));
+        jcall!(display).asyncExec(GDSwtPointerAnonymous2::new(self as *const Self as *mut Self, None, show.clone(), display.clone()).map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>));
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDSwtPointer GDPointer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layout::GDPointer::GDPointerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layout::GDPointer::GDPointerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDSwtPointer GDPointer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layout::GDPointer::GDPointerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layout::GDPointer::GDPointerDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for GDSwtPointer {
@@ -69,6 +82,12 @@ impl std::ops::DerefMut for GDSwtPointer {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDPointer::GDPointerDyn for GDSwtPointer {
+    fn as_GDPointer(&self) -> &crate::org::allbinary::game::layout::GDPointer::GDPointer { &self.base }
+    fn as_GDPointer_mut(&mut self) -> &mut crate::org::allbinary::game::layout::GDPointer::GDPointer { &mut self.base }
+    fn watchButtons(&mut self) { Self::watchButtons(self) }
+    fn updateCursor(&mut self, mut show: bool) { Self::updateCursor(self, show) }
+}
 
 
 pub struct GDSwtPointerAnonymous2 {
@@ -112,25 +131,25 @@ impl GDSwtPointerAnonymous2 {
                 let java_iterator = jcall!(java_iterable).iterator();
                 while jcall!(java_iterator).hasNext() {
                     let mut shell: Option<Rc<RefCell<Shell>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-                if jcall!(shell).isDisposed() || jcall!(shell).getParent().is_some() {
+                if ({ let java_value = jcall!(shell).isDisposed(); java_value }) || !crate::java::lang::JavaSelf::java_is_null(&(jcall!(shell).getParent())) {
                     continue;
                 }
                 let mut key: String = jcall!(std::any::type_name::<GDSwtPointer>()).getName();
                 if self.show {
-                    if (jcall!(shell).getData(key.clone())).is_some() /* instanceof Cursor */ {
-                        jcall!(shell).setCursor((jcall!(shell).getData(format!("{}{}", key, String::from(".original")))).clone() /* as Cursor */);
+                    if (jcall!(shell).getData1(key.clone())).as_ref().is_some_and(|object| crate::java::lang::JavaSelf::java_unbox_reference::<crate::org::eclipse::swt::graphics::Cursor::Cursor>(object).is_some() || object.borrow().downcast_ref::<Option<Rc<RefCell<crate::org::eclipse::swt::graphics::Cursor::Cursor>>>>().is_some_and(Option::is_some)) {
+                        { let java_receiver = shell.clone(); let java_arguments = ({ let java_object = (jcall!(shell).getData1(format!("{}{}", key, String::from(".original")))).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Resource::ResourceDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<Cursor, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<Cursor>>>>().expect("ClassCastException").clone() }) },); jcall!(java_receiver).setCursor1(java_arguments.0); };
                     }
                 } else {
-                    if !((jcall!(shell).getData(key.clone())).is_some() /* instanceof Cursor */) {
-                        let mut image: Option<Rc<RefCell<ImageData>>> = ImageData::new(16, 16, 24, PaletteData::new(0xff0000, 0xff00, 0xff));
+                    if !((jcall!(shell).getData1(key.clone())).as_ref().is_some_and(|object| crate::java::lang::JavaSelf::java_unbox_reference::<crate::org::eclipse::swt::graphics::Cursor::Cursor>(object).is_some() || object.borrow().downcast_ref::<Option<Rc<RefCell<crate::org::eclipse::swt::graphics::Cursor::Cursor>>>>().is_some_and(Option::is_some))) {
+                        let mut image: Option<Rc<RefCell<ImageData>>> = ImageData::new4(16, 16, 24, PaletteData::new3(0xff0000, 0xff00, 0xff));
                         jcall!(image).alphaData = vec![0; (256) as usize];
-                        let mut hidden: Option<Rc<RefCell<Cursor>>> = Cursor::new(self.display.clone(), image.clone(), 0, 0);
-                        jcall!(shell).setData(key.clone(), hidden.clone());
-                        jcall!(shell).addListener(unsafe { crate::org::eclipse::swt::SWT::SWT_Dispose.clone() }.clone(), GDSwtPointerAnonymous1::new(self as *const Self as *mut Self, None, hidden.clone()));
+                        let mut hidden: Option<Rc<RefCell<Cursor>>> = Cursor::new4(self.display.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Device::DeviceDyn>>), image.clone(), 0, 0);
+                        jcall!(shell).setData2(key.clone(), hidden.clone());
+                        jcall!(shell).addListener(crate::org::eclipse::swt::SWT::SWT_Dispose.with(Clone::clone).clone(), GDSwtPointerAnonymous1::new(self as *const Self as *mut Self, None, hidden.clone()).map(|reference| reference as Rc<RefCell<dyn Listener>>));
                     }
-                    if !match (&jcall!(shell).getCursor(), &jcall!(shell).getData(key.clone())) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                        jcall!(shell).setData(format!("{}{}", key, String::from(".original")), jcall!(shell).getCursor());
-                        jcall!(shell).setCursor((jcall!(shell).getData(key.clone())).clone() /* as Cursor */);
+                    if !crate::java::lang::JavaSelf::java_erased_reference_equals(&(jcall!(shell).getData1(key.clone())), &(jcall!(shell).getCursor())) {
+                        { let java_receiver = shell.clone(); let java_arguments = (format!("{}{}", key, String::from(".original")), { let java_argument = jcall!(shell).getCursor(); java_argument },); jcall!(java_receiver).setData2(java_arguments.0, java_arguments.1); };
+                        { let java_receiver = shell.clone(); let java_arguments = ({ let java_object = (jcall!(shell).getData1(key.clone())).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Resource::ResourceDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<Cursor, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<Cursor>>>>().expect("ClassCastException").clone() }) },); jcall!(java_receiver).setCursor1(java_arguments.0); };
                     }
                 }
                 }
@@ -139,19 +158,24 @@ impl GDSwtPointerAnonymous2 {
 }
 
 pub struct GDSwtPointerAnonymous1 {
-    pub base: Listener,
     pub hidden: Option<Rc<RefCell<Cursor>>>,
     pub jouter: *mut GDSwtPointerAnonymous2,
     pub jouter_rc: Option<Rc<RefCell<GDSwtPointerAnonymous2>>>,
 }
 
+impl Listener for GDSwtPointerAnonymous1 {
+    fn handleEvent(&mut self, mut event: Option<Rc<RefCell<dyn crate::org::eclipse::swt::widgets::Event::EventDyn>>>) { Self::handleEvent(self, event) }
+}
 
 impl GDSwtPointerAnonymous1 {
+
+    pub fn toString(&mut self) -> String {
+        String::from(std::any::type_name::<Self>())
+    }
             
 
             pub fn new_struct(jouter: *mut GDSwtPointerAnonymous2, jouter_rc: Option<Rc<RefCell<GDSwtPointerAnonymous2>>>, mut hidden: Option<Rc<RefCell<Cursor>>>) -> Self {
                 let mut this = Self {
-            base: Listener::new_struct(),
             jouter: jouter,
             jouter_rc: jouter_rc.clone(),
             hidden: None,
@@ -165,19 +189,10 @@ impl GDSwtPointerAnonymous1 {
             }
             
 
-            pub fn handleEvent(&mut self, mut event: Option<Rc<RefCell<Event>>>) {
+            pub fn handleEvent(&mut self, mut event: Option<Rc<RefCell<dyn crate::org::eclipse::swt::widgets::Event::EventDyn>>>) {
                 jcall!(self.hidden).dispose();
             }
 }
-impl std::ops::Deref for GDSwtPointerAnonymous1 {
-    type Target = Listener;
-    fn deref(&self) -> &Self::Target { &self.base }
-}
-impl std::ops::DerefMut for GDSwtPointerAnonymous1 {
-    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
-}
-
-
 
 pub struct GDSwtPointerAnonymous4 {
     pub display: Option<Rc<RefCell<Display>>>,
@@ -216,22 +231,27 @@ impl GDSwtPointerAnonymous4 {
                 return;
             }
             (unsafe { &mut *self.jouter }).tracking = true;
-            jcall!(self.display).addFilter(unsafe { crate::org::eclipse::swt::SWT::SWT_MouseDown.clone() }.clone(), GDSwtPointerAnonymous3::new(self as *const Self as *mut Self, None));
+            jcall!(self.display).addFilter(crate::org::eclipse::swt::SWT::SWT_MouseDown.with(Clone::clone).clone(), GDSwtPointerAnonymous3::new(self as *const Self as *mut Self, None).map(|reference| reference as Rc<RefCell<dyn Listener>>));
         }
 }
 
 pub struct GDSwtPointerAnonymous3 {
-    pub base: Listener,
     pub jouter: *mut GDSwtPointerAnonymous4,
     pub jouter_rc: Option<Rc<RefCell<GDSwtPointerAnonymous4>>>,
 }
 
+impl Listener for GDSwtPointerAnonymous3 {
+    fn handleEvent(&mut self, mut event: Option<Rc<RefCell<dyn crate::org::eclipse::swt::widgets::Event::EventDyn>>>) { Self::handleEvent(self, event) }
+}
 
 impl GDSwtPointerAnonymous3 {
 
+    pub fn toString(&mut self) -> String {
+        String::from(std::any::type_name::<Self>())
+    }
+
     pub fn new_struct(jouter: *mut GDSwtPointerAnonymous4, jouter_rc: Option<Rc<RefCell<GDSwtPointerAnonymous4>>>) -> Self {
         let mut this = Self {
-            base: Listener::new_struct(),
             jouter: jouter,
             jouter_rc: jouter_rc.clone(),
         };
@@ -243,17 +263,8 @@ impl GDSwtPointerAnonymous3 {
     }
             
 
-            pub fn handleEvent(&mut self, mut event: Option<Rc<RefCell<Event>>>) {
-                (unsafe { &mut *self.jouter }).recordButton(({ let java_field = jcall!(event).button.clone(); java_field }).clone());
+            pub fn handleEvent(&mut self, mut event: Option<Rc<RefCell<dyn crate::org::eclipse::swt::widgets::Event::EventDyn>>>) {
+                (unsafe { &mut *self.jouter }).recordButton(({ let java_field = jcall!(event).as_Event_mut().button.clone(); java_field }).clone());
             }
 }
-impl std::ops::Deref for GDSwtPointerAnonymous3 {
-    type Target = Listener;
-    fn deref(&self) -> &Self::Target { &self.base }
-}
-impl std::ops::DerefMut for GDSwtPointerAnonymous3 {
-    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
-}
-
-
 

@@ -1,5 +1,7 @@
 package org.allbinary.game.scene3d;
 
+import jolt.Jolt;
+
 import jolt.math.FVec3;
 import jolt.math.Quat;
 import jolt.physics.Activation;
@@ -19,10 +21,10 @@ public final class GDJoltPhysics {
     private final float scale;
 
     public GDJoltPhysics(final int maxBodies, final float pixelsPerMetre) {
-        if (!Float.isFinite(pixelsPerMetre) || pixelsPerMetre <= 0) {
+        if (!Jolt.isFinite(pixelsPerMetre) || pixelsPerMetre <= 0) {
             throw new IllegalArgumentException("pixelsPerMetre");
         }
-        this.world = PhysicsSystem.of(maxBodies);
+        this.world = PhysicsSystem.withCapacity(maxBodies);
         this.scale = pixelsPerMetre;
     }
 
@@ -35,7 +37,7 @@ public final class GDJoltPhysics {
     }
     private int add(final ConvexShape shape, final float x, final float y, final float z,
             final float angle, final boolean dynamic, final float density) {
-        if (!Float.isFinite(density) || density <= 0) { throw new IllegalArgumentException("density"); }
+        if (!Jolt.isFinite(density) || density <= 0) { throw new IllegalArgumentException("density"); }
         shape.setDensity(density);
         final Quat rotation = Quat.ofRotation(FVec3.sAxisY(),(float) Math.toRadians(angle));
         return this.addBody(shape,this.toMetres(x,y,z),rotation,dynamic ? MotionType.DYNAMIC : MotionType.STATIC,0);

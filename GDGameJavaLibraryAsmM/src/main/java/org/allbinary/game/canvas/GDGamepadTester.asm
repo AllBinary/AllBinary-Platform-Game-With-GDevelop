@@ -3,6 +3,7 @@
 
 ; jclass GDGamepadTester extends Object
 ; jfield GDGamepadTester state controls sceneWidth sceneHeight width height player
+; jreflect GDGamepadTester state:18:GDInstructionState controls:18:ArrayList sceneWidth:18:int sceneHeight:18:int width:18:int height:18:int player:16:int
 ; jprim GDGamepadTester sceneWidth sceneHeight width height player
 ; jfref GDGamepadTester state:GDInstructionState controls:ArrayList
 section .data
@@ -2178,6 +2179,7 @@ f_GDGamepadTester__m_paint_4__pOOII__xGraphics_GDGameLayer_int_int: ; jsig IIIII
 
 ; jclass GDGamepadTester_Control extends Object
 ; jfield GDGamepadTester_Control name frame button x y image
+; jreflect GDGamepadTester_Control name:16:String frame:16:String button:16:String x:16:int y:16:int image:16:GDWorldImage
 ; jprim GDGamepadTester_Control x y
 ; jfref GDGamepadTester_Control name:String frame:String button:String image:GDWorldImage
 ; jouter GDGamepadTester_Control GDGamepadTester

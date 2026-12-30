@@ -94,7 +94,7 @@ public final class GDSpineAnimation {
     public boolean wereEventsTruncated() { return this.state.wereEventsTruncated(); }
 
     public boolean setSkin(final String name) {
-        if (name == null || name.isEmpty() || this.skeleton.getData().findSkin(name) == null) { return false; }
+        if (name == null || (name.length() == 0) || this.skeleton.getData().findSkin(name) == null) { return false; }
         this.skeleton.setSkinByName(name);
         this.pose();
         this.getEvents().clear();
@@ -113,7 +113,7 @@ public final class GDSpineAnimation {
 
     /** Repeated GD actions preserve playback time. Each track has an independent clock. */
     public boolean setTrack(final int track, final String name, final boolean loop, final float weight, final boolean additive) {
-        if (name == null || name.isEmpty()) { return false; }
+        if (name == null || (name.length() == 0)) { return false; }
         if (!(weight >= 0f && weight <= 1f)) { throw new IllegalArgumentException("Weight outside 0..1"); }
         final Animation next = this.skeleton.getData().findAnimation(name);
         if (next == null) { return false; }

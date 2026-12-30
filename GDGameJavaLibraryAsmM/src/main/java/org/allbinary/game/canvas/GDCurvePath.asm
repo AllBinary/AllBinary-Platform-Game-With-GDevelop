@@ -3,6 +3,7 @@
 
 ; jclass GDCurvePath extends Object
 ; jfield GDCurvePath paths motions
+; jreflect GDCurvePath paths:18:HashMap motions:18:WeakHashMap
 ; jfref GDCurvePath paths:HashMap motions:WeakHashMap
 section .data
 g_GDCurvePath__sinit: dq 0
@@ -1689,6 +1690,7 @@ f_GDCurvePath__m_step_2__pOL__xGDGameLayer_long: ; jsig III>I
 
 ; jclass GDCurvePath_Track extends Object
 ; jfield GDCurvePath_Track points length x y cx cy
+; jreflect GDCurvePath_Track points:16:ArrayList length:0:double x:0:double y:0:double cx:0:double cy:0:double
 ; jprim GDCurvePath_Track length x y cx cy
 ; jfref GDCurvePath_Track points:ArrayList
 ; jouter GDCurvePath_Track GDCurvePath
@@ -3020,6 +3022,7 @@ f_GDCurvePath_Track__m_parse_1__pS: ; jsig II>I
 
 ; jclass GDCurvePath_Motion extends Object
 ; jfield GDCurvePath_Motion track x y repeat speed target acceleration offset angle
+; jreflect GDCurvePath_Motion track:16:GDCurvePath_Track x:16:double y:16:double repeat:16:boolean speed:0:double target:0:double acceleration:0:double offset:0:double angle:0:double
 ; jprim GDCurvePath_Motion x y repeat speed target acceleration offset angle
 ; jfref GDCurvePath_Motion track:GDCurvePath_Track
 ; jouter GDCurvePath_Motion GDCurvePath

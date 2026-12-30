@@ -6,7 +6,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 use crate::java::util::ArrayList::ArrayList;
-// use crate::java::util::IdentityHashMap::IdentityHashMap;
+use crate::java::util::IdentityHashMap::IdentityHashMap;
 use crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer;
 use crate::org::allbinary::game::layout::GDObject::GDObject;
 use crate::java::lang::Exception::*;
@@ -115,7 +115,7 @@ impl GDHedgehogMotion {
             let mut dy: f64 = ({ let java_field = jcall!(body).vy.clone(); java_field }) * dt;
             let mut snap: f64 = (if ({ let java_field = jcall!(body).grounded.clone(); java_field }) { (3).max((dx.clone()).abs() + 1.0) } else { ((1) as f64) });
             let mut surface: f64 = { let java_receiver = profile.clone(); let java_arguments = (({ let java_field = jcall!(body).x.clone(); java_field }) + sensor, bottom.clone(), snap.clone(), (snap).max(dy),); let java_result = jcall!(java_receiver).support(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); java_result };
-            if ({ let java_field = jcall!(body).vy.clone(); java_field }) >= 0.0 && Double::Double::isFinite(surface.clone()) {
+            if ({ let java_field = jcall!(body).vy.clone(); java_field }) >= 0.0 && (surface.clone()).is_finite() {
                 jcall!(body).y = surface - foot;
                 jcall!(body).vy = 0.0;
                 jcall!(body).grounded = true;

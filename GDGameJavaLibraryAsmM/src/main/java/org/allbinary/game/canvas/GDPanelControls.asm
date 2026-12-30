@@ -3,6 +3,7 @@
 
 ; jclass GDPanelControls extends Object
 ; jfield GDPanelControls values pending
+; jreflect GDPanelControls values:18:WeakHashMap pending:18:WeakHashMap
 ; jfref GDPanelControls values:WeakHashMap pending:WeakHashMap
 section .data
 g_GDPanelControls__sinit: dq 0
@@ -895,6 +896,7 @@ f_GDPanelControls__m_reset_0: ; jsig I>I
 
 ; jclass GDPanelControls_Range extends Object
 ; jfield GDPanelControls_Range min max step value percent
+; jreflect GDPanelControls_Range min:16:double max:16:double step:16:double value:0:double percent:0:int
 ; jprim GDPanelControls_Range min max step value percent
 ; jouter GDPanelControls_Range GDPanelControls
 section .data

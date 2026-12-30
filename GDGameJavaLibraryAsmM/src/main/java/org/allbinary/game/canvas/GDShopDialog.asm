@@ -3,6 +3,7 @@
 
 ; jclass GDShopDialog extends Object
 ; jfield GDShopDialog items groups byId equipped balances icons bounds title counter autoEquip page offset amount last closed bought failure
+; jreflect GDShopDialog items:18:ArrayList groups:18:ArrayList byId:18:HashMap equipped:18:HashMap balances:18:HashMap icons:18:HashMap bounds:18:int[] title:18:String counter:18:boolean autoEquip:18:boolean page:2:int offset:2:int amount:2:int last:2:long closed:2:long bought:2:String failure:2:String
 ; jprim GDShopDialog counter autoEquip page offset amount last closed
 ; jfref GDShopDialog items:ArrayList groups:ArrayList byId:HashMap equipped:HashMap balances:HashMap icons:HashMap bounds:int[] title:String bought:String failure:String
 section .data
@@ -5737,6 +5738,7 @@ f_GDShopDialog__m_paint_3__pOII__xGraphics_int_int: ; jsig IIII>I
 
 ; jclass GDShopDialog_Item extends Object
 ; jfield GDShopDialog_Item id title description icon category base currency lockReason multiplier level max equip locked
+; jreflect GDShopDialog_Item id:16:String title:16:String description:16:String icon:16:String category:16:String base:16:int currency:0:String lockReason:0:String multiplier:0:double level:0:int max:0:int equip:0:boolean locked:0:boolean
 ; jprim GDShopDialog_Item base multiplier level max equip locked
 ; jfref GDShopDialog_Item id:String title:String description:String icon:String category:String currency:String lockReason:String
 ; jouter GDShopDialog_Item GDShopDialog

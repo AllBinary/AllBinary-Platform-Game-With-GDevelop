@@ -3,6 +3,7 @@
 
 ; jclass GDWeaponHud extends Object
 ; jfield GDWeaponHud slots hotkeys width height bounds selected changedFrame lastInput flashUntil flashColor remaining duration
+; jreflect GDWeaponHud slots:18:ArrayList hotkeys:18:boolean width:18:int height:18:int bounds:2:int[] selected:2:int changedFrame:2:long lastInput:2:long flashUntil:2:long flashColor:2:int remaining:2:double duration:2:double
 ; jprim GDWeaponHud hotkeys width height selected changedFrame lastInput flashUntil flashColor remaining duration
 ; jfref GDWeaponHud slots:ArrayList bounds:int[]
 section .data
@@ -2329,6 +2330,7 @@ f_GDWeaponHud__m_paint_4__pOIIL__xGraphics_int_int_long: ; jsig IIIII>I
 
 ; jclass GDWeaponHud_Slot extends Object
 ; jfield GDWeaponHud_Slot name magazine capacity reserve locked
+; jreflect GDWeaponHud_Slot name:0:String magazine:0:int capacity:0:int reserve:0:int locked:0:boolean
 ; jprim GDWeaponHud_Slot magazine capacity reserve locked
 ; jfref GDWeaponHud_Slot name:String
 ; jouter GDWeaponHud_Slot GDWeaponHud

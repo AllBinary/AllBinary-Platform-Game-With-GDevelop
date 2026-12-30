@@ -15,11 +15,17 @@ package org.allbinary.gdevelop.loader;
 
 import java.nio.file.Path;
 import java.nio.file.Files;
+import java.nio.charset.StandardCharsets;
+import java.io.IOException;
 import junit.framework.TestCase;
 
 import org.allbinary.logic.NullUtil;
 
 public class GDLanguagePathsTest extends TestCase {
+    private static String readSource(final Path file) throws IOException {
+        return new String(Files.readAllBytes(file), StandardCharsets.UTF_8);
+    }
+
 
     private final GDLanguageFactory gdLanguageFactory = GDLanguageFactory.getInstance();
 
@@ -93,14 +99,14 @@ public class GDLanguagePathsTest extends TestCase {
         final Path folder = Files.createTempDirectory("gd-haxe-");
         final Path owner = folder.resolve("Scene.hx");
         paths.writeGeneratedFile(owner.toString(), "class Scene {}\n// GD_MODULE Scene_Child\nclass Scene_Child {}");
-        assertEquals("class Scene {}", Files.readString(owner).trim());
-        assertEquals("class Scene_Child {}", Files.readString(folder.resolve("Scene_Child.hx")).trim());
+        assertEquals("class Scene {}", GDLanguagePathsTest.readSource(owner).trim());
+        assertEquals("class Scene_Child {}", GDLanguagePathsTest.readSource(folder.resolve("Scene_Child.hx")).trim());
         for (final String invalid : new String[]{"../Child", "Other/Child", "Scene", "child", "Child.hx"}) {
             try {
                 paths.writeGeneratedFile(owner.toString(), "bad\n// GD_MODULE " + invalid + "\nclass Invalid {}");
                 fail("Invalid nested name accepted");
             } catch (final IllegalArgumentException expected) {
-                assertEquals("class Scene {}", Files.readString(owner).trim());
+                assertEquals("class Scene {}", GDLanguagePathsTest.readSource(owner).trim());
             }
         }
     }
@@ -209,15 +215,15 @@ public class GDLanguagePathsTest extends TestCase {
         final Path source = folder.resolve("Game.cpp");
         final Path header = folder.resolve("Game.h");
         paths.writeGeneratedFile(source.toString(), "class Game {};\n" + GDPaths.C_SOURCE_MARKER + "\n#include \"Game.h\"");
-        assertEquals("class Game {};", Files.readString(header).trim());
-        assertEquals("#include \"Game.h\"", Files.readString(source).trim());
+        assertEquals("class Game {};", GDLanguagePathsTest.readSource(header).trim());
+        assertEquals("#include \"Game.h\"", GDLanguagePathsTest.readSource(source).trim());
         for (final String invalid : new String[]{"incomplete", "header" + GDPaths.C_SOURCE_MARKER, "a" + GDPaths.C_SOURCE_MARKER + "b" + GDPaths.C_SOURCE_MARKER + "c"}) {
             try {
                 paths.writeGeneratedFile(source.toString(), invalid);
                 fail("Invalid pair was accepted");
             } catch (final IllegalArgumentException expected) {
-                assertEquals("class Game {};", Files.readString(header).trim());
-                assertEquals("#include \"Game.h\"", Files.readString(source).trim());
+                assertEquals("class Game {};", GDLanguagePathsTest.readSource(header).trim());
+                assertEquals("#include \"Game.h\"", GDLanguagePathsTest.readSource(source).trim());
             }
         }
     }

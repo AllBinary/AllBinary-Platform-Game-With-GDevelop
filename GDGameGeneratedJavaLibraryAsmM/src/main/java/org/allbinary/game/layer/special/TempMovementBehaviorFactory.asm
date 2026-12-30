@@ -15,6 +15,7 @@
 
 ; jclass TempMovementBehaviorFactory extends Object
 ; jfield TempMovementBehaviorFactory movementBehavior
+; jreflect TempMovementBehaviorFactory movementBehavior:1:TempMovementBehavior
 ; jfref TempMovementBehaviorFactory movementBehavior:TempMovementBehavior
 section .data
 g_TempMovementBehaviorFactory__sinit: dq 0

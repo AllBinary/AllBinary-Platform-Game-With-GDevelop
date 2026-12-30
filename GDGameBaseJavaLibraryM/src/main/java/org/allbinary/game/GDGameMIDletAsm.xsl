@@ -37,6 +37,7 @@
 
 ; jclass GDGameMIDlet extends SpecialDemoGameMidlet
 ; jfield GDGameMIDlet gameTickTimeDelayHelper gameGlobalsFactory
+; jreflect GDGameMIDlet gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory
 ; jfref GDGameMIDlet gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory
 section .data
 g_GDGameMIDlet__sinit: dq 0
@@ -514,16 +515,16 @@ f_GDGameMIDlet__m_setGDGamePhase1CanvasRunnableInterface_0: ; jsig I&gt;I
     je .L0
     xor eax, eax
     jmp .ret
-.L0:
-    call f_jr_enter ; jsig &gt;I
-    mov [rbp-8], rax
-    push qword [rbp+16]
-    call f_GDGameMIDlet__uget_logUtil ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment1">
-<xsl:text>    add rsp, 8
+<xsl:text>.L0:
+    call f_jr_enter ; jsig &gt;I
+    mov [rbp-8], rax
+    push qword [rbp+16]
+    call f_GDGameMIDlet__uget_logUtil ; jsig I&gt;I
+    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GDGameMIDlet__uget_commonStrings ; jsig I&gt;I
@@ -995,18 +996,18 @@ f_GDGameMIDlet__m_createGameLayerManager_0: ; jsig I&gt;I
     mov [rbp-24], rax
     push qword [rbp-24]
     call f_jr_lin ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L2
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -1495,17 +1496,17 @@ f_GDGameMIDlet__m_commandAction_2__pOO__xCommand_Displayable: ; jsig III&gt;I
     add rsp, 8
     push rax
     call f_jm_putF_3__hSOU ; jsig IIII&gt;I
-    add rsp, 32
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L24
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    jmp .L2
+    jmp .L2
 .L24:
 .L23:
 .L21:

@@ -26,6 +26,7 @@
 
 ; jclass GDGlobalSpecialAnimationImageResources extends SpecialAnimation
 ; jfield GDGlobalSpecialAnimationImageResources imageCopyUtil imageScaleUtil imageCache gdResources animationInterfaceFactoryInterfaceFactory platformAssetManager
+; jreflect GDGlobalSpecialAnimationImageResources imageCopyUtil:18:ImageCopyUtil imageScaleUtil:18:ImageScaleUtil imageCache:18:ImageCache gdResources:18:GDResources animationInterfaceFactoryInterfaceFactory:18:GDGlobalSpecialAnimationResources platformAssetManager:18:PlatformAssetManager
 ; jfref GDGlobalSpecialAnimationImageResources imageCopyUtil:ImageCopyUtil imageScaleUtil:ImageScaleUtil imageCache:ImageCache gdResources:GDResources animationInterfaceFactoryInterfaceFactory:GDGlobalSpecialAnimationResources platformAssetManager:PlatformAssetManager
 section .data
 g_GDGlobalSpecialAnimationImageResources__sinit: dq 0
@@ -453,7 +454,11 @@ f_GDGlobalSpecialAnimationImageResources__init_0: ; jsig I&gt;I
     push rax
     mov rax, 4607182418800017408 ; 1.0
     push rax
-    mov rax, 4607182418800017408 ; 1.0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    mov rax, 4607182418800017408 ; 1.0
     push rax
     call f_jm_getGameScale_3__hDDD__xfloat_float_float ; jsig IIII&gt;I
     add rsp, 32
@@ -465,11 +470,7 @@ f_GDGlobalSpecialAnimationImageResources__init_0: ; jsig I&gt;I
     jz .L6
     push qword [rbp-8]
     push 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    call f_jr_fretp ; jsig II&gt;I
+    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L6:

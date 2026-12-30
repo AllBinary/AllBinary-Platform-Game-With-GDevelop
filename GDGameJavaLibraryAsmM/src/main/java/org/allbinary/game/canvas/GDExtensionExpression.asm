@@ -3,6 +3,7 @@
 
 ; jclass GDExtensionExpression extends GDNode
 ; jfield GDExtensionExpression game registry names result
+; jreflect GDExtensionExpression game:18:GDGlobals registry:18:Any names:18:String[] result:2:Any
 ; jfref GDExtensionExpression game:GDGlobals registry:Any names:String[] result:Any
 section .data
 g_GDExtensionExpression__sinit: dq 0
@@ -2649,6 +2650,7 @@ f_GDExtensionExpression__m_getReturnValue_0: ; jsig I>I
 
 ; jclass Frame extends GDInstructionOperands
 ; jfield Frame groups factories iterationCount result returned hasReturn receiverDeleted registry extension behaviorType opacity outlineOpacity outlineWidth fillColor outlineColor
+; jreflect Frame groups:18:HashMap factories:18:HashMap iterationCount:2:int result:2:double returned:2:Any hasReturn:2:boolean receiverDeleted:2:boolean registry:18:Any extension:1:String behaviorType:1:String opacity:2:int outlineOpacity:2:int outlineWidth:2:int fillColor:2:String outlineColor:2:String
 ; jprim Frame iterationCount result hasReturn receiverDeleted opacity outlineOpacity outlineWidth
 ; jfref Frame groups:HashMap factories:HashMap returned:Any registry:Any extension:String behaviorType:String fillColor:String outlineColor:String
 ; jouter Frame GDExtensionExpression

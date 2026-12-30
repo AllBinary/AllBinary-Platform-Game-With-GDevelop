@@ -7,6 +7,7 @@
 
 ; jclass GDExtraInformation extends Object
 ; jfield GDExtraInformation type
+; jreflect GDExtraInformation type:1:String
 ; jfref GDExtraInformation type:String
 section .data
 g_GDExtraInformation__sinit: dq 0

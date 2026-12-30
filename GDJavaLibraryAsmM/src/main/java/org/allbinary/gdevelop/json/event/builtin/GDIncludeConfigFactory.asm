@@ -7,6 +7,7 @@
 
 ; jclass GDIncludeConfigFactory extends Object
 ; jfield GDIncludeConfigFactory INCLUDE_ALL INCLUDE_EVENTS_GROUP
+; jreflect GDIncludeConfigFactory INCLUDE_ALL:17:int INCLUDE_EVENTS_GROUP:17:int
 ; jprim GDIncludeConfigFactory INCLUDE_ALL INCLUDE_EVENTS_GROUP
 section .data
 g_GDIncludeConfigFactory__sinit: dq 0

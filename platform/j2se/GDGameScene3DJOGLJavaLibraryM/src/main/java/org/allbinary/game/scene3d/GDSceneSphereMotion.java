@@ -2,36 +2,27 @@ package org.allbinary.game.scene3d;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.function.Function;
 
 /** Physics3D spheres, with contact selection retained until the end of each event. */
 final class GDSceneSphereMotion<Piece extends GDSceneBody> {
     private final ArrayList<Piece> pieces;
     private final HashMap<String,Piece> selection;
-    private final Function<Piece,ArrayList<double[]>> meshBounds;
-    private Function<Piece,ArrayList<double[]>> meshTriangles;
-    private Solver<Piece> solver = new Solver<>();
-    private final ArrayList<Piece> contacts=new ArrayList<>();
-    private final HashMap<Piece,ArrayList<double[]>> faces=new HashMap<>();
+    private final GDSceneMeshQuery<Piece> meshes;
+    private Solver<Piece> solver = new Solver<Piece>();
+    private final ArrayList<Piece> contacts=new ArrayList<Piece>();
+    private final HashMap<Piece,ArrayList<double[]> > faces=new HashMap<Piece,ArrayList<double[]> >();
     boolean active;
     boolean characterMotion;
     GDSceneBody.ControllerShape terrain = GDSceneBody.DEFAULT_SHAPE;
     int strikes;
     GDSceneSphereMotion(final ArrayList<Piece> pieces,final HashMap<String,Piece> selection,
-            final Function<Piece,ArrayList<double[]>> meshBounds) {
-        this(pieces,selection,meshBounds,piece -> new ArrayList<>());
-    }
-
-    GDSceneSphereMotion(final ArrayList<Piece> pieces,final HashMap<String,Piece> selection,
-            final Function<Piece,ArrayList<double[]>> meshBounds,
-            final Function<Piece,ArrayList<double[]>> meshTriangles) {
+            final GDSceneMeshQuery<Piece> meshes) {
         this.pieces=pieces;
         this.selection=selection;
-        this.meshBounds=meshBounds;
-        this.meshTriangles=meshTriangles;
+        this.meshes=meshes;
     }
 
-    ArrayList<double[]> triangles(final Piece piece) { return this.meshTriangles.apply(piece); }
+    ArrayList<double[]> triangles(final Piece piece) { return this.meshes.meshTriangles(piece); }
 
     /** The shared scene stays usable without a dependency on an optional solver. */
     static class Solver<Actor extends GDSceneBody> {
@@ -45,14 +36,14 @@ final class GDSceneSphereMotion<Piece extends GDSceneBody> {
     boolean customSolver;
     String statistics() {
         final String readings=this.solver.statistics(this.pieces);
-        if (this.characterMotion || readings.isEmpty()) { return readings; }
+        if (this.characterMotion || readings.length()==0) { return readings; }
         String moving="";
         String paddle="";
         for (final Piece body : this.pieces) {
             if (!body.physicsActive || !body.carControllers.isEmpty()) { continue; }
-            if (body.pushable && moving.isEmpty()) {
+            if (body.pushable && moving.length()==0) {
                 moving=" dynamic="+body.name+" at="+Math.round(body.x)+","+Math.round(body.y)+","+Math.round(body.z);
-            } else if (body.kinematic && paddle.isEmpty()) {
+            } else if (body.kinematic && paddle.length()==0) {
                 paddle=" kinematic="+body.name+" at="+Math.round(body.x)+","+Math.round(body.y)+","+Math.round(body.z);
             }
         }
@@ -62,7 +53,6 @@ final class GDSceneSphereMotion<Piece extends GDSceneBody> {
         this.solver = solver;
         this.customSolver = true;
     }
-    void useTriangles(final Function<Piece,ArrayList<double[]>> triangles) { this.meshTriangles = triangles; }
     void step(final double seconds, final boolean projectiles, final boolean hasCharacters) {
         this.characterMotion = hasCharacters;
         this.advanceKinematic(seconds);
@@ -128,7 +118,11 @@ final class GDSceneSphereMotion<Piece extends GDSceneBody> {
         final double x=c*dx+s*dy;
         final double y=c*dy-s*dx;
         if (obstacle.meshCollider && obstacle.model) {
-            final ArrayList<double[]> bounds=this.faces.computeIfAbsent(obstacle,this.meshBounds);
+            ArrayList<double[]> bounds=this.faces.get(obstacle);
+            if (bounds == null) {
+                bounds=this.meshes.meshBounds(obstacle);
+                this.faces.put(obstacle,bounds);
+            }
             final double height=ball.centerZ()-obstacle.z;
             for (final double[] box : bounds) {
                 final double u=x-Math.max(box[0],Math.min(x,box[3]));

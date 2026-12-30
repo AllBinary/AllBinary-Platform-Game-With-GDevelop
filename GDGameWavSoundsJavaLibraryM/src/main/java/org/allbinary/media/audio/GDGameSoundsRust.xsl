@@ -47,7 +47,7 @@ macro_rules! jcall {
 
 pub struct GDGameSounds {
     pub base: BaseSoundsFactory,
-    pub soundInterfaceArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt;&gt;,
+    pub soundInterfaceArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt;&gt;,
 }
 
 
@@ -63,15 +63,15 @@ impl GDGameSounds {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
     pub fn init(&amp;mut self) {
         let mut index: i32 = 0;
-        let mut list: Option&lt;Rc&lt;RefCell&lt;BasicArrayList&gt;&gt;&gt; = BasicArrayListD::new();
-        jcall!(list).add(SelectSound::SelectSound::getInstance());
-        jcall!(list).add(ErrorSound::ErrorSound::getInstance());
+        let mut list: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = BasicArrayListD::new().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;);
+        { let java_arguments = ({ let java_argument = crate::java::lang::JavaSelf::java_box_reference(SelectSound::SelectSound::getInstance()); java_argument },); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(list), java_arguments.0) };
+        { let java_arguments = ({ let java_argument = crate::java::lang::JavaSelf::java_box_reference(ErrorSound::ErrorSound::getInstance()); java_argument },); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(list), java_arguments.0) };
         let mut gd0GameMusicFactory: Option&lt;Rc&lt;RefCell&lt;GD0GameMusicFactory&gt;&gt;&gt; = GD0GameMusicFactory::getInstance();
         jcall!(list).addAllList(({ let java_field = jcall!(gd0GameMusicFactory).soundList.clone(); java_field }).clone());
         let mut gd0GameSoundsFactory: Option&lt;Rc&lt;RefCell&lt;GD0GameSoundsFactory&gt;&gt;&gt; = GD0GameSoundsFactory::getInstance();
@@ -80,17 +80,31 @@ impl GDGameSounds {
         jcall!(list).addAllList(({ let java_field = jcall!(gd1GameMusicFactory).soundList.clone(); java_field }).clone());
         let mut gd1GameSoundsFactory: Option&lt;Rc&lt;RefCell&lt;GD1GameSoundsFactory&gt;&gt;&gt; = GD1GameSoundsFactory::getInstance();
         jcall!(list).addAllList(({ let java_field = jcall!(gd1GameSoundsFactory).soundList.clone(); java_field }).clone());
-        let mut size: i32 = jcall!(list).size();
+        let mut size: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(list)) };
         self.soundInterfaceArray = vec![None; (size) as usize];
         for index2 in (0..size) {
-            { let java_index = (index2) as usize; self.soundInterfaceArray[java_index] = (jcall!(list).get(index2.clone())).clone() /* as Sound */; };
+            { let java_index = (index2) as usize; self.soundInterfaceArray[java_index] = { let erased = ({ let java_arguments = (index2.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(list), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::media::audio::Sound::Sound&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;) }) }; };
         }
     }
     
 
     // throws Exception
-    pub fn getSoundInterfaceArray(&amp;mut self) -&gt; Vec&lt;Option&lt;Rc&lt;RefCell&lt;Sound&gt;&gt;&gt;&gt; {
+    pub fn getSoundInterfaceArray(&amp;mut self) -&gt; Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt;&gt; {
         return self.soundInterfaceArray.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::SoundsFactoryInterface::SoundsFactoryInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::SoundsFactoryInterface::SoundsFactoryInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDGameSounds BaseSoundsFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::BaseSoundsFactory::BaseSoundsFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::BaseSoundsFactory::BaseSoundsFactoryDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDGameSounds BaseSoundsFactory ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::media::audio::BaseSoundsFactory::BaseSoundsFactoryDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::BaseSoundsFactory::BaseSoundsFactoryDyn&gt;&gt;));
+        }
+        this
     }
 }
 impl std::ops::Deref for GDGameSounds {
@@ -101,6 +115,16 @@ impl std::ops::DerefMut for GDGameSounds {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::media::audio::BaseSoundsFactory::BaseSoundsFactoryDyn for GDGameSounds {
+    fn as_BaseSoundsFactory(&amp;self) -&gt; &amp;crate::org::allbinary::media::audio::BaseSoundsFactory::BaseSoundsFactory { &amp;self.base }
+    fn as_BaseSoundsFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::media::audio::BaseSoundsFactory::BaseSoundsFactory { &amp;mut self.base }
+}
+impl crate::org::allbinary::media::audio::SoundsFactoryInterface::SoundsFactoryInterface for GDGameSounds {
+    fn init(&amp;mut self) { Self::init(self) }
+    fn getSoundInterfaceArray(&amp;mut self) -&gt; Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::media::audio::Sound::SoundDyn&gt;&gt;&gt;&gt; { Self::getSoundInterfaceArray(self) }
+    fn setInitialized(&amp;mut self, p1: bool) { crate::org::allbinary::media::audio::BaseSoundsFactory::BaseSoundsFactory::setInitialized(crate::org::allbinary::media::audio::BaseSoundsFactory::BaseSoundsFactoryDyn::as_BaseSoundsFactory_mut(self), p1) }
+    fn isInitialized(&amp;mut self) -&gt; bool { crate::org::allbinary::media::audio::BaseSoundsFactory::BaseSoundsFactory::isInitialized(crate::org::allbinary::media::audio::BaseSoundsFactory::BaseSoundsFactoryDyn::as_BaseSoundsFactory_mut(self)) }
+}
 
 
 </xsl:text>

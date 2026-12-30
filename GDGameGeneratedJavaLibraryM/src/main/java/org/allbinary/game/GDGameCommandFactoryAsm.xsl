@@ -37,6 +37,7 @@
 
 ; jclass GDGameCommandFactory extends Object
 ; jfield GDGameCommandFactory PHASE1_GD_LAYOUT TITLE_GD_LAYOUT
+; jreflect GDGameCommandFactory PHASE1_GD_LAYOUT:17:Command TITLE_GD_LAYOUT:17:Command
 ; jfref GDGameCommandFactory PHASE1_GD_LAYOUT:Command TITLE_GD_LAYOUT:Command
 section .data
 g_GDGameCommandFactory__sinit: dq 0

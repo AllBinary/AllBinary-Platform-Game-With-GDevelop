@@ -32,181 +32,205 @@ class GDPhysicsJointSettings
         inverseDt = inverseDt.to_f
         if joint.is_a?(::Org::Jbox2d::Dynamics::Joints::DistanceJoint)
             current = joint
-            case property
-            when "DistanceJointDampingRatio"
-                    return current.getDampingRatio()
-            when "DistanceJointFrequency"
-                    return current.getFrequency()
-            when "DistanceJointLength"
-                    return current.getLength() * scale
-            else
-                    return 0.0
+            if ("DistanceJointDampingRatio" == property)
+                return current.getDampingRatio()
             end
+            if ("DistanceJointFrequency" == property)
+                return current.getFrequency()
+            end
+            if ("DistanceJointLength" == property)
+                return current.getLength() * scale
+            end
+            return 0.0
         end
         if joint.is_a?(::Org::Jbox2d::Dynamics::Joints::RevoluteJoint)
             current = joint
-            case property
-            when "RevoluteJointReferenceAngle"
-                    return ((current.getReferenceAngle()) * 180 / Math::PI)
-            when "RevoluteJointAngle"
-                    return ((current.getJointAngle()) * 180 / Math::PI)
-            when "RevoluteJointSpeed"
-                    return ((current.getJointSpeed()) * 180 / Math::PI)
-            when "RevoluteJointMinAngle"
-                    return ((current.getLowerLimit()) * 180 / Math::PI)
-            when "RevoluteJointMaxAngle"
-                    return ((current.getUpperLimit()) * 180 / Math::PI)
-            when "RevoluteJointMaxMotorTorque"
-                    return current.getMaxMotorTorque()
-            when "RevoluteJointMotorTorque"
-                    return current.getMotorTorque(inverseDt)
-            when "RevoluteJointMotorSpeed"
-                    return ((current.getMotorSpeed()) * 180 / Math::PI)
-            when "RevoluteJointMotorEnabled"
-                    return ((current.isMotorEnabled() ? 1 : 0)).to_f
-            when "RevoluteJointLimitsEnabled"
-                    return ((current.isLimitEnabled() ? 1 : 0)).to_f
-            else
-                    return 0.0
+            if ("RevoluteJointReferenceAngle" == property)
+                return ((current.getReferenceAngle()) * 180 / Math::PI)
             end
+            if ("RevoluteJointAngle" == property)
+                return ((current.getJointAngle()) * 180 / Math::PI)
+            end
+            if ("RevoluteJointSpeed" == property)
+                return ((current.getJointSpeed()) * 180 / Math::PI)
+            end
+            if ("RevoluteJointMinAngle" == property)
+                return ((current.getLowerLimit()) * 180 / Math::PI)
+            end
+            if ("RevoluteJointMaxAngle" == property)
+                return ((current.getUpperLimit()) * 180 / Math::PI)
+            end
+            if ("RevoluteJointMaxMotorTorque" == property)
+                return current.getMaxMotorTorque()
+            end
+            if ("RevoluteJointMotorTorque" == property)
+                return current.getMotorTorque(inverseDt)
+            end
+            if ("RevoluteJointMotorSpeed" == property)
+                return ((current.getMotorSpeed()) * 180 / Math::PI)
+            end
+            if ("RevoluteJointMotorEnabled" == property)
+                return ((current.isMotorEnabled() ? 1 : 0)).to_f
+            end
+            if ("RevoluteJointLimitsEnabled" == property)
+                return ((current.isLimitEnabled() ? 1 : 0)).to_f
+            end
+            return 0.0
         end
         if joint.is_a?(::Org::Jbox2d::Dynamics::Joints::PrismaticJoint)
             current = joint
-            case property
-            when "PrismaticJointAxisAngle"
-                    return GDPhysicsJointSettings.axisAngle(current.getLocalAxisA())
-            when "PrismaticJointSpeed"
-                    return current.getJointSpeed() * scale
-            when "PrismaticJointTranslation"
-                    return current.getJointTranslation() * scale
-            when "PrismaticJointReferenceAngle"
-                    return ((current.getReferenceAngle()) * 180 / Math::PI)
-            when "PrismaticJointMinTranslation"
-                    return current.getLowerLimit() * scale
-            when "PrismaticJointMaxTranslation"
-                    return current.getUpperLimit() * scale
-            when "PrismaticJointMotorForce"
-                    return current.getMotorForce(inverseDt)
-            when "PrismaticJointMotorSpeed"
-                    return current.getMotorSpeed() * scale
-            when "PrismaticJointMaxMotorForce"
-                    return current.getMaxMotorForce()
-            when "PrismaticJointMotorEnabled"
-                    return ((current.isMotorEnabled() ? 1 : 0)).to_f
-            when "PrismaticJointLimitsEnabled"
-                    return ((current.isLimitEnabled() ? 1 : 0)).to_f
-            else
-                    return 0.0
+            if ("PrismaticJointAxisAngle" == property)
+                return GDPhysicsJointSettings.axisAngle(current.getLocalAxisA())
             end
+            if ("PrismaticJointSpeed" == property)
+                return current.getJointSpeed() * scale
+            end
+            if ("PrismaticJointTranslation" == property)
+                return current.getJointTranslation() * scale
+            end
+            if ("PrismaticJointReferenceAngle" == property)
+                return ((current.getReferenceAngle()) * 180 / Math::PI)
+            end
+            if ("PrismaticJointMinTranslation" == property)
+                return current.getLowerLimit() * scale
+            end
+            if ("PrismaticJointMaxTranslation" == property)
+                return current.getUpperLimit() * scale
+            end
+            if ("PrismaticJointMotorForce" == property)
+                return current.getMotorForce(inverseDt)
+            end
+            if ("PrismaticJointMotorSpeed" == property)
+                return current.getMotorSpeed() * scale
+            end
+            if ("PrismaticJointMaxMotorForce" == property)
+                return current.getMaxMotorForce()
+            end
+            if ("PrismaticJointMotorEnabled" == property)
+                return ((current.isMotorEnabled() ? 1 : 0)).to_f
+            end
+            if ("PrismaticJointLimitsEnabled" == property)
+                return ((current.isLimitEnabled() ? 1 : 0)).to_f
+            end
+            return 0.0
         end
         if joint.is_a?(::Org::Jbox2d::Dynamics::Joints::PulleyJoint)
             current = joint
-            case property
-            when "PulleyJointFirstLength"
-                    return current.getLengthA() * scale
-            when "PulleyJointSecondLength"
-                    return current.getLengthB() * scale
-            when "PulleyJointFirstGroundAnchorX"
-                    return current.getGroundAnchorA().x * scale
-            when "PulleyJointFirstGroundAnchorY"
-                    return current.getGroundAnchorA().y * scale
-            when "PulleyJointSecondGroundAnchorX"
-                    return current.getGroundAnchorB().x * scale
-            when "PulleyJointSecondGroundAnchorY"
-                    return current.getGroundAnchorB().y * scale
-            when "PulleyJointRatio"
-                    return current.getRatio()
-            else
-                    return 0.0
+            if ("PulleyJointFirstLength" == property)
+                return current.getLengthA() * scale
             end
+            if ("PulleyJointSecondLength" == property)
+                return current.getLengthB() * scale
+            end
+            if ("PulleyJointFirstGroundAnchorX" == property)
+                return current.getGroundAnchorA().x * scale
+            end
+            if ("PulleyJointFirstGroundAnchorY" == property)
+                return current.getGroundAnchorA().y * scale
+            end
+            if ("PulleyJointSecondGroundAnchorX" == property)
+                return current.getGroundAnchorB().x * scale
+            end
+            if ("PulleyJointSecondGroundAnchorY" == property)
+                return current.getGroundAnchorB().y * scale
+            end
+            if ("PulleyJointRatio" == property)
+                return current.getRatio()
+            end
+            return 0.0
         end
         if joint.is_a?(::Org::Jbox2d::Dynamics::Joints::GearJoint)
             current = joint
-            case property
-            when "GearJointRatio"
-                    return current.getRatio()
-            when "GearJointFirstJoint"
-                    return (GDPhysicsJointSettings.id(joints, current.getJoint1())).to_f
-            when "GearJointSecondJoint"
-                    return (GDPhysicsJointSettings.id(joints, current.getJoint2())).to_f
-            else
-                    return 0.0
+            if ("GearJointRatio" == property)
+                return current.getRatio()
             end
+            if ("GearJointFirstJoint" == property)
+                return (GDPhysicsJointSettings.id(joints, current.getJoint1())).to_f
+            end
+            if ("GearJointSecondJoint" == property)
+                return (GDPhysicsJointSettings.id(joints, current.getJoint2())).to_f
+            end
+            return 0.0
         end
         if joint.is_a?(::Org::Jbox2d::Dynamics::Joints::MouseJoint)
             current = joint
-            case property
-            when "MouseJointTargetX"
-                    return current.getTarget().x * scale
-            when "MouseJointTargetY"
-                    return current.getTarget().y * scale
-            when "MouseJointMaxForce"
-                    return current.getMaxForce()
-            when "MouseJointFrequency"
-                    return current.getFrequency()
-            when "MouseJointDampingRatio"
-                    return current.getDampingRatio()
-            else
-                    return 0.0
+            if ("MouseJointTargetX" == property)
+                return current.getTarget().x * scale
             end
+            if ("MouseJointTargetY" == property)
+                return current.getTarget().y * scale
+            end
+            if ("MouseJointMaxForce" == property)
+                return current.getMaxForce()
+            end
+            if ("MouseJointFrequency" == property)
+                return current.getFrequency()
+            end
+            if ("MouseJointDampingRatio" == property)
+                return current.getDampingRatio()
+            end
+            return 0.0
         end
         if joint.is_a?(::Org::Jbox2d::Dynamics::Joints::WheelJoint)
             current = joint
-            case property
-            when "WheelJointAxisAngle"
-                    return GDPhysicsJointSettings.axisAngle(current.getLocalAxisA())
-            when "WheelJointTranslation"
-                    return current.getJointTranslation() * scale
-            when "WheelJointSpeed"
-                    return ((current.getJointSpeed()) * 180 / Math::PI)
-            when "WheelJointMaxMotorTorque"
-                    return current.getMaxMotorTorque()
-            when "WheelJointMotorTorque"
-                    return current.getMotorTorque(inverseDt)
-            when "WheelJointMotorSpeed"
-                    return ((current.getMotorSpeed()) * 180 / Math::PI)
-            when "WheelJointFrequency"
-                    return current.getSpringFrequencyHz()
-            when "WheelJointDampingRatio"
-                    return current.getSpringDampingRatio()
-            when "WheelJointMotorEnabled"
-                    return ((current.isMotorEnabled() ? 1 : 0)).to_f
-            else
-                    return 0.0
+            if ("WheelJointAxisAngle" == property)
+                return GDPhysicsJointSettings.axisAngle(current.getLocalAxisA())
             end
+            if ("WheelJointTranslation" == property)
+                return current.getJointTranslation() * scale
+            end
+            if ("WheelJointSpeed" == property)
+                return ((current.getJointSpeed()) * 180 / Math::PI)
+            end
+            if ("WheelJointMaxMotorTorque" == property)
+                return current.getMaxMotorTorque()
+            end
+            if ("WheelJointMotorTorque" == property)
+                return current.getMotorTorque(inverseDt)
+            end
+            if ("WheelJointMotorSpeed" == property)
+                return ((current.getMotorSpeed()) * 180 / Math::PI)
+            end
+            if ("WheelJointFrequency" == property)
+                return current.getSpringFrequencyHz()
+            end
+            if ("WheelJointDampingRatio" == property)
+                return current.getSpringDampingRatio()
+            end
+            if ("WheelJointMotorEnabled" == property)
+                return ((current.isMotorEnabled() ? 1 : 0)).to_f
+            end
+            return 0.0
         end
         if joint.is_a?(::Org::Jbox2d::Dynamics::Joints::FrictionJoint)
             current = joint
-            case property
-            when "FrictionJointMaxForce"
-                    return current.getMaxForce()
-            when "FrictionJointMaxTorque"
-                    return current.getMaxTorque()
-            else
-                    return 0.0
+            if ("FrictionJointMaxForce" == property)
+                return current.getMaxForce()
             end
+            if ("FrictionJointMaxTorque" == property)
+                return current.getMaxTorque()
+            end
+            return 0.0
         end
         if joint.is_a?(::Org::Jbox2d::Dynamics::Joints::RopeJoint)
             current = joint
-            case property
-            when "RopeJointMaxLength"
-                    return current.getMaxLength() * scale
-            else
-                    return 0.0
+            if ("RopeJointMaxLength" == property)
+                return current.getMaxLength() * scale
             end
+            return 0.0
         end
         if joint.is_a?(::Org::Jbox2d::Dynamics::Joints::WeldJoint)
             current = joint
-            case property
-            when "WeldJointReferenceAngle"
-                    return ((current.getReferenceAngle()) * 180 / Math::PI)
-            when "WeldJointFrequency"
-                    return current.getFrequency()
-            when "WeldJointDampingRatio"
-                    return current.getDampingRatio()
-            else
-                    return 0.0
+            if ("WeldJointReferenceAngle" == property)
+                return ((current.getReferenceAngle()) * 180 / Math::PI)
             end
+            if ("WeldJointFrequency" == property)
+                return current.getFrequency()
+            end
+            if ("WeldJointDampingRatio" == property)
+                return current.getDampingRatio()
+            end
+            return 0.0
         end
         return 0.0
     end
@@ -215,7 +239,7 @@ class GDPhysicsJointSettings
     def self.update(joint, property, value, scale)
         value = value.to_f
         scale = scale.to_f
-        if !(Double.isFinite(value))
+        if (value).nan? || (value).infinite?
             return
         end
         v = value

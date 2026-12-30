@@ -3,6 +3,7 @@
 
 ; jclass GDStrokeSurface extends Object
 ; jfield GDStrokeSurface stride rows pixels left top right bottom color
+; jreflect GDStrokeSurface stride:18:int rows:18:int pixels:18:int[] left:2:int top:2:int right:2:int bottom:2:int color:2:int
 ; jprim GDStrokeSurface stride rows left top right bottom color
 ; jfref GDStrokeSurface pixels:int[]
 section .data

@@ -7,6 +7,7 @@
 
 ; jclass GDPlatformExtension extends GDBehaviorMetadata
 ; jfield GDPlatformExtension NAMESPACE_SEP
+; jreflect GDPlatformExtension NAMESPACE_SEP:17:String
 ; jfref GDPlatformExtension NAMESPACE_SEP:String
 section .data
 g_GDPlatformExtension__sinit: dq 0

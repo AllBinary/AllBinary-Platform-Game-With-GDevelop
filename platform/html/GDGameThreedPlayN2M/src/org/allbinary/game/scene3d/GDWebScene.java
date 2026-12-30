@@ -23,7 +23,7 @@ import playn.core.Pointer;
 import react.Slot;
 
 /** Browser services used by generated native Scene3D events. */
-public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements GDSceneCar3D.World {
+public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements GDSceneCar3D.World, GDSceneMeshQuery<GDWebScene.Actor> {
     protected final ArrayList<GDSceneTerrainData> terrains = new ArrayList<>();
     private final HashSet<GDSceneTerrainData> editedTerrains = new HashSet<>();
 
@@ -241,7 +241,19 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
     private final HashMap<String, ImageElement> panelImages = new HashMap<>();
     private final HashMap<Actor, ArrayList<double[]>> meshContacts = new HashMap<>();
     protected final GDSceneSphereMotion<Actor> spheres =
-            new GDSceneSphereMotion<>(this.pieces, this.selection, actor -> this.meshContacts.get(actor));
+            new GDSceneSphereMotion<Actor>(this.pieces, this.selection, this);
+    private GDWebSceneRenderer triangleRenderer;
+
+    public ArrayList<double[]> meshBounds(final Actor actor) {
+        return this.meshContacts.get(actor);
+    }
+
+    public ArrayList<double[]> meshTriangles(final Actor actor) {
+        if (this.triangleRenderer == null) {
+            return new ArrayList<double[]>();
+        }
+        return this.triangleRenderer.collisionTriangles(actor,actor.asset);
+    }
     protected boolean firstFrame = true;
     protected String backdrop = "";
     protected double backgroundOffset;
@@ -921,10 +933,30 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
 
     protected GDSceneGridPath navigator(final String name) { return this.navigator(this.first(name)); }
 
+    private static final class WebGridCallbacks implements GDSceneHeightQuery, GDSceneTerrainAvailable, Runnable {
+        private final GDWebScene scene;
+
+        WebGridCallbacks(final GDWebScene scene) {
+            this.scene = scene;
+        }
+
+        public double applyAsDouble(final double x, final double y) {
+            return this.scene.terrainZ(x, y);
+        }
+
+        public boolean getAsBoolean() {
+            return !this.scene.terrains.isEmpty();
+        }
+
+        public void run() {
+            this.scene.paths++;
+        }
+    }
+
     protected GDSceneGridPath navigator(final Actor actor) {
         if (!this.navigation.containsKey(actor)) {
-            final GDSceneGridPath path = new GDSceneGridPath(this.pieces, actor, this::terrainZ,
-                    () -> !this.terrains.isEmpty(), () -> this.paths++);
+            final WebGridCallbacks callbacks = new WebGridCallbacks(this);
+            final GDSceneGridPath path = new GDSceneGridPath(this.pieces, actor, callbacks, callbacks, callbacks);
             path.provider(this.navigationProvider);
             this.navigation.put(actor, path);
         }
@@ -1686,9 +1718,9 @@ public class GDWebScene extends GDSceneDisplayState<GDWebScene.Actor> implements
     }
 
     private void initialize(final Platform platform, final GDWebSceneRenderer renderer) {
-        this.bindStorage(this.title,key -> platform.storage().getItem(key),(key,value) -> platform.storage().setItem(key,value));
+        this.bindStorage(this.title,new GDWebSceneStorage(platform));
         if (this.spheres.customSolver) {
-            this.spheres.useTriangles(actor -> renderer.collisionTriangles(actor,actor.asset));
+            this.triangleRenderer = renderer;
         }
         for (final Actor tree : this.vegetation) {
             final double scale = tree.depth / Math.max(0.000001, renderer.modelSize(tree.asset, 1));

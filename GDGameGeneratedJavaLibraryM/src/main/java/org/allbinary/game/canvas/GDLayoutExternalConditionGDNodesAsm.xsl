@@ -27,6 +27,7 @@
 
 ; jclass GD0SpecialAnimationExternalConditionGDNodes extends SpecialAnimation
 ; jfield GD0SpecialAnimationExternalConditionGDNodes stringUtil nullUtil arrayUtil rectangleCollisionUtil basicColorUtil smallBasicColorCacheFactory touchScreenFactory touchMotionGestureFactory gameTickDisplayInfoSingleton gameTickTimeDelayHelper smallIntegerSingletonFactory groupLayerManagerListener gameGlobalsFactory gdNodes gdNodeStatsFactory gdUtil gameGlobals gdExtensionGDNodes globals gdObjectsFactory imageResources
+; jreflect GD0SpecialAnimationExternalConditionGDNodes stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil rectangleCollisionUtil:18:RectangleCollisionUtil basicColorUtil:18:BasicColorUtil smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory touchScreenFactory:18:TouchScreenFactory touchMotionGestureFactory:18:TouchMotionGestureFactory gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton gameTickTimeDelayHelper:18:GameTickTimeDelayHelper smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory groupLayerManagerListener:18:GroupLayerManagerListener gameGlobalsFactory:18:GameGlobalsFactory gdNodes:18:GDNodes gdNodeStatsFactory:18:BaseGDNodeStats gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources
 ; jfref GD0SpecialAnimationExternalConditionGDNodes stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil rectangleCollisionUtil:RectangleCollisionUtil basicColorUtil:BasicColorUtil smallBasicColorCacheFactory:SmallBasicColorCacheFactory touchScreenFactory:TouchScreenFactory touchMotionGestureFactory:TouchMotionGestureFactory gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton gameTickTimeDelayHelper:GameTickTimeDelayHelper smallIntegerSingletonFactory:SmallIntegerSingletonFactory groupLayerManagerListener:GroupLayerManagerListener gameGlobalsFactory:GameGlobalsFactory gdNodes:GDNodes gdNodeStatsFactory:BaseGDNodeStats gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources
 section .data
 g_GD0SpecialAnimationExternalConditionGDNodes__sinit: dq 0
@@ -369,7 +370,11 @@ f_GD0SpecialAnimationExternalConditionGDNodes__initFields: ; jsig I&gt;I
     call f_GDNodeStatsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD0SpecialAnimationExternalConditionGDNodes__uset_gdNodeStatsFactory ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -407,11 +412,7 @@ f_GD0SpecialAnimationExternalConditionGDNodes__initFields: ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L17
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -801,6 +802,7 @@ f_GD0SpecialAnimationExternalConditionGDNodes__new_0: ; jsig &gt;I
 
 ; jclass GD1SpecialAnimationExternalConditionGDNodes extends SpecialAnimation
 ; jfield GD1SpecialAnimationExternalConditionGDNodes stringUtil nullUtil arrayUtil rectangleCollisionUtil basicColorUtil smallBasicColorCacheFactory touchScreenFactory touchMotionGestureFactory gameTickDisplayInfoSingleton gameTickTimeDelayHelper smallIntegerSingletonFactory groupLayerManagerListener gameGlobalsFactory gdNodes gdNodeStatsFactory gdUtil gameGlobals gdExtensionGDNodes globals gdObjectsFactory imageResources
+; jreflect GD1SpecialAnimationExternalConditionGDNodes stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil rectangleCollisionUtil:18:RectangleCollisionUtil basicColorUtil:18:BasicColorUtil smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory touchScreenFactory:18:TouchScreenFactory touchMotionGestureFactory:18:TouchMotionGestureFactory gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton gameTickTimeDelayHelper:18:GameTickTimeDelayHelper smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory groupLayerManagerListener:18:GroupLayerManagerListener gameGlobalsFactory:18:GameGlobalsFactory gdNodes:18:GDNodes gdNodeStatsFactory:18:BaseGDNodeStats gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory imageResources:18:GD1SpecialAnimationImageResources
 ; jfref GD1SpecialAnimationExternalConditionGDNodes stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil rectangleCollisionUtil:RectangleCollisionUtil basicColorUtil:BasicColorUtil smallBasicColorCacheFactory:SmallBasicColorCacheFactory touchScreenFactory:TouchScreenFactory touchMotionGestureFactory:TouchMotionGestureFactory gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton gameTickTimeDelayHelper:GameTickTimeDelayHelper smallIntegerSingletonFactory:SmallIntegerSingletonFactory groupLayerManagerListener:GroupLayerManagerListener gameGlobalsFactory:GameGlobalsFactory gdNodes:GDNodes gdNodeStatsFactory:BaseGDNodeStats gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory imageResources:GD1SpecialAnimationImageResources
 section .data
 g_GD1SpecialAnimationExternalConditionGDNodes__sinit: dq 0
@@ -1143,7 +1145,11 @@ f_GD1SpecialAnimationExternalConditionGDNodes__initFields: ; jsig I&gt;I
     call f_GDNodeStatsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD1SpecialAnimationExternalConditionGDNodes__uset_gdNodeStatsFactory ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -1181,11 +1187,7 @@ f_GD1SpecialAnimationExternalConditionGDNodes__initFields: ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L17
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16

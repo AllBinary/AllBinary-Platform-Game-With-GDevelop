@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
-import java.util.function.BiConsumer;
-import java.util.function.Function;
 
 /** Native scene state that generated event blocks access on both backends. */
 public class GDSceneEventState<Actor extends GDSceneBody> {
@@ -43,8 +41,8 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
                 final double screenX,final double screenY) {
             if (!this.enabled) { return; }
             this.ended=false;
-            final double x=this.layer.isEmpty() ? worldX : screenX;
-            final double y=this.layer.isEmpty() ? worldY : screenY;
+            final double x=this.layer.length()==0 ? worldX : screenX;
+            final double y=this.layer.length()==0 ? worldY : screenY;
             if (down) {
                 this.originX=x;
                 this.originY=y;
@@ -67,14 +65,14 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
     }
 
     protected final Swipe swipe=new Swipe();
-    private final HashMap<String,Double> floatingRates=new HashMap<>();
+    private final HashMap<String,Double> floatingRates=new HashMap<String,Double>();
     protected void floatBy(final String name,final double distance,final double seconds) {
         if (seconds>0) { this.floatingRates.put(name,distance/seconds); }
     }
     protected double floatingOffset(final String name,final double age) {
-        return this.floatingRates.getOrDefault(name,-50.0)*age;
+        return (this.floatingRates.containsKey(name) ? this.floatingRates.get(name) : -50.0)*age;
     }
-    private final ArrayList<Actor> flock=new ArrayList<>();
+    private final ArrayList<Actor> flock=new ArrayList<Actor>();
 
     protected boolean inView(final Actor actor,final double margin) {
         return Math.abs(actor.centerX()-this.cameraX)<=(this.width+actor.width)/2+margin
@@ -140,15 +138,11 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
 
     /** Primitive GDevelop save values. The project and file lengths separate arbitrary key names. */
     private String storagePrefix="";
-    private Function<String,String> readStorage=key -> "";
-    private BiConsumer<String,String> writeStorage=(key,value) -> {
-        throw new IllegalStateException("Scene storage is not connected");
-    };
+    private GDSceneStorage storage = new GDSceneStorage();
 
-    final void bindStorage(final String project, final Function<String,String> reader, final BiConsumer<String,String> writer) {
+    final void bindStorage(final String project, final GDSceneStorage storage) {
         this.storagePrefix="GDScene3D/"+project.length()+"/"+project+"/";
-        this.readStorage=reader;
-        this.writeStorage=writer;
+        this.storage=storage;
     }
 
     private String storageKey(final String file, final String path) {
@@ -156,20 +150,20 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
     }
 
     protected final boolean groupExists(final String file, final String path) {
-        final String record=this.readStorage.apply(this.storageKey(file,path));
-        return record!=null && !record.isEmpty();
+        final String record=this.storage.get(this.storageKey(file,path));
+        return record!=null && record.length()!=0;
     }
 
     private void writeValue(final String file, final String path, final String record) {
         for (int slash=path.indexOf('/');slash>=0;slash=path.indexOf('/',slash+1)) {
             final String group=path.substring(0,slash);
-            if (!this.groupExists(file,group)) { this.writeStorage.accept(this.storageKey(file,group),"g"); }
+            if (!this.groupExists(file,group)) { this.storage.put(this.storageKey(file,group),"g"); }
         }
-        this.writeStorage.accept(this.storageKey(file,path),record);
+        this.storage.put(this.storageKey(file,path),record);
     }
 
     protected final void saveNumber(final String file, final String path, final double value) {
-        if (Double.isFinite(value)) { this.writeValue(file,path,"n"+value); }
+        if (!Double.isInfinite(value) && !Double.isNaN(value)) { this.writeValue(file,path,"n"+value); }
     }
 
     protected final void saveText(final String file, final String path, final String value) {
@@ -177,11 +171,11 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
     }
 
     protected final void readNumber(final String file, final String path, final String destination) {
-        final String record=this.readStorage.apply(this.storageKey(file,path));
+        final String record=this.storage.get(this.storageKey(file,path));
         if (record!=null && record.startsWith("n")) {
             try {
                 final double value=Double.parseDouble(record.substring(1));
-                if (Double.isFinite(value)) { this.numbers.put(destination,value); }
+                if (!Double.isInfinite(value) && !Double.isNaN(value)) { this.numbers.put(destination,value); }
             } catch (final NumberFormatException invalid) {
                 // Preserve the scene default when saved numeric data is malformed.
             }
@@ -189,7 +183,7 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
     }
 
     protected final void readText(final String file, final String path, final String destination) {
-        final String record=this.readStorage.apply(this.storageKey(file,path));
+        final String record=this.storage.get(this.storageKey(file,path));
         if (record!=null && record.startsWith("s")) { this.strings.put(destination,record.substring(1)); }
     }
 
@@ -201,7 +195,7 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
             this.owner=owner;
         }
 
-        final HashSet<String> cursorAreas=new HashSet<>();
+        final HashSet<String> cursorAreas=new HashSet<String>();
 
         void cursorArea(final String name, final double x, final double y, final double width, final double height,
                 final String layer) {
@@ -210,7 +204,7 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
             this.owner.last().visible=true;
             this.cursorAreas.add(name);
         }
-        private final HashMap<Actor,String> panelLabels=new HashMap<>();
+        private final HashMap<Actor,String> panelLabels=new HashMap<Actor,String>();
 
         void bindPanel(final Actor panel, final String label) {
             this.panelLabels.put(panel,label);
@@ -259,12 +253,15 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
             }
         }
         boolean enabled;
-        final HashMap<String,LinkedHashMap<String,Frame>> sprites=new HashMap<>();
-        final HashSet<String> labelNames = new HashSet<>();
-        final ArrayList<Instance> instances=new ArrayList<>();
+        final HashMap<String,LinkedHashMap<String,Frame> > sprites=new HashMap<String,LinkedHashMap<String,Frame> >();
+        final HashSet<String> labelNames = new HashSet<String>();
+        final ArrayList<Instance> instances=new ArrayList<Instance>();
 
         void sprite(final String name,final String animation,final String image,final double ox,final double oy) {
-            this.sprites.computeIfAbsent(name,key -> new LinkedHashMap<>()).put(animation,new Frame(image,ox,oy));
+            if (!this.sprites.containsKey(name)) {
+                this.sprites.put(name,new LinkedHashMap<String,Frame>());
+            }
+            this.sprites.get(name).put(animation,new Frame(image,ox,oy));
         }
         void create(final String name,final double x,final double y,final String layer) {
             final Instance instance=new Instance(name,layer,x,y);
@@ -286,7 +283,11 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         }
         boolean delete(final String name) {
             if (!this.sprites.containsKey(name) && !this.labelNames.contains(name)) { return false; }
-            this.instances.removeIf(item -> item.name.equals(name));
+            for (int index = this.instances.size() - 1; index >= 0; index--) {
+                if (this.instances.get(index).name.equals(name)) {
+                    this.instances.remove(index);
+                }
+            }
             return true;
         }
     }
@@ -327,7 +328,7 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         }
     }
     protected static final class Marker {
-        final HashMap<String,String> frames=new HashMap<>();
+        final HashMap<String,String> frames=new HashMap<String,String>();
         String animation="";
         boolean visible=true;
         double x;
@@ -341,7 +342,7 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
             this.z=z;
         }
         void pose(final String animation,final String image) {
-            if (this.animation.isEmpty()) { this.animation=animation; }
+            if (this.animation.length()==0) { this.animation=animation; }
             this.frames.put(animation,image);
         }
         double centerX() { return this.x+this.width/2; }
@@ -351,24 +352,24 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
             this.y=h*Math.round((this.y-dy)/h)+dy;
         }
     }
-    protected final ArrayList<Button> buttons = new ArrayList<>();
-    protected final HashMap<String, Marker> markers = new HashMap<>();
+    protected final ArrayList<Button> buttons = new ArrayList<Button>();
+    protected final HashMap<String, Marker> markers = new HashMap<String, Marker>();
 
-    public final ArrayList<Actor> pieces=new ArrayList<>();
-    public final HashMap<String,Double> numbers=new HashMap<>();
-    protected final HashMap<String,Actor> selection=new HashMap<>();
-    protected final HashSet<String> hiddenLayers=new HashSet<>();
-    protected final GDSceneDynamics<Actor> events=new GDSceneDynamics<>(this);
+    public final ArrayList<Actor> pieces=new ArrayList<Actor>();
+    public final HashMap<String,Double> numbers=new HashMap<String,Double>();
+    protected final HashMap<String,Actor> selection=new HashMap<String,Actor>();
+    protected final HashSet<String> hiddenLayers=new HashSet<String>();
+    protected final GDSceneDynamics<Actor> events=new GDSceneDynamics<Actor>(this);
     protected double cameraX;
     protected double cameraY;
     protected double cameraZ;
     protected double yaw;
     protected double pitch;
     protected double elapsed;
-    protected final HashMap<String,Boolean> layerShake=new HashMap<>();
+    protected final HashMap<String,Boolean> layerShake=new HashMap<String,Boolean>();
     protected double shakeX;
     protected double shakeY;
-    protected final HashMap<String,double[]> overlayShakes=new HashMap<>();
+    protected final HashMap<String,double[]> overlayShakes=new HashMap<String,double[]>();
 
     protected void shakeOverlay(final String name,final double seconds,final double x,final double y) {
         this.overlayShakes.put(name,new double[]{this.elapsed+seconds,x,y});
@@ -379,8 +380,8 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         if (this.elapsed>=values[0]) { return 0; }
         return values[axis]*Math.sin((axis==1 ? 110 : 130)*this.elapsed);
     }
-    protected final HashMap<String,String> strings=new HashMap<>();
-    protected final HashSet<String> faceAssets=new HashSet<>();
+    protected final HashMap<String,String> strings=new HashMap<String,String>();
+    protected final HashSet<String> faceAssets=new HashSet<String>();
 
     protected boolean pickedControl(final String name,final String clicked) {
         for (final Actor piece : this.pieces) {
@@ -445,7 +446,7 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
     }
 
     public int forces;
-    final GDSceneBombs<Actor> bombs=new GDSceneBombs<>(this);
+    final GDSceneBombs<Actor> bombs=new GDSceneBombs<Actor>(this);
 
     void overlayProxy(final String name,final double x,final double y,final double width,final double height) {}
     ArrayList<Actor> matching(final String name) { return this.events.selected(name); }
@@ -480,7 +481,7 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         return Math.toDegrees(Math.atan2(y-source.centerY(),x-source.centerX()));
     }
 
-    protected final HashSet<String> fired=new HashSet<>();
+    protected final HashSet<String> fired=new HashSet<String>();
     public int shots;
     public int expired;
 
@@ -518,28 +519,18 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
             target.persistentY=0;
         }
     }
-    protected final HashMap<String,Double> layerZoom=new HashMap<>();
+    protected final HashMap<String,Double> layerZoom=new HashMap<String,Double>();
     boolean hasProjectileBodies;
     protected double shakeFrequency;
     protected double shakeAmplitude;
     protected double shakeUntil;
-    final GDSceneBallistics<Actor> ballistics=new GDSceneBallistics<>(this);
+    final GDSceneBallistics<Actor> ballistics=new GDSceneBallistics<Actor>(this);
 
     boolean belongs(final String member,final String group) { return member.equals(group); }
     double terrainZ(final String name,final double x,final double y) { return Double.NEGATIVE_INFINITY; }
     public int impulses;
     protected Runnable withSelection(final Runnable callback) {
-        final HashMap<String,Actor> pickedAtWait=new HashMap<>(this.selection);
-        return () -> {
-            final HashMap<String,Actor> previous=new HashMap<>(this.selection);
-            this.selection.clear();
-            this.selection.putAll(pickedAtWait);
-            try { callback.run(); }
-            finally {
-                this.selection.clear();
-                this.selection.putAll(previous);
-            }
-        };
+        return new GDSceneSelectionRestore<Actor>(this.selection,callback);
     }
     protected void launchImpulse(final Actor piece,final double x,final double y,final double z) {
         this.impulse(piece,x,y,z,piece.centerX(),piece.centerY(),piece.centerZ());
@@ -580,8 +571,8 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         this.shakeFrequency=30;
     }
     protected double overlayZoom(final String layer) {
-        if (this.elapsed>=this.shakeUntil || !this.layerShake.getOrDefault(layer,false)) { return 1; }
-        return 1+0.01*this.layerZoom.getOrDefault(layer,0.0)*Math.sin(this.elapsed*this.shakeFrequency*2*Math.PI);
+        if (this.elapsed>=this.shakeUntil || !Boolean.TRUE.equals(this.layerShake.get(layer))) { return 1; }
+        return 1+0.01*(this.layerZoom.containsKey(layer) ? this.layerZoom.get(layer) : 0.0)*Math.sin(this.elapsed*this.shakeFrequency*2*Math.PI);
     }
     public int bursts;
 
@@ -656,8 +647,8 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         }
     }
 
-    protected final HashMap<String,Emitter> emitters=new HashMap<>();
-    protected final ArrayList<Particle> particles=new ArrayList<>();
+    protected final HashMap<String,Emitter> emitters=new HashMap<String,Emitter>();
+    protected final ArrayList<Particle> particles=new ArrayList<Particle>();
 
     protected void emit(final String name,final double x,final double y) {
         final Emitter emitter=this.emitters.get(name);
@@ -732,7 +723,7 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
             if (dx!=0 || dy!=0) { piece.angle=Math.toDegrees(Math.atan2(dy,dx)); }
         }
     }
-    private final ArrayList<Actor> blockedModels=new ArrayList<>();
+    private final ArrayList<Actor> blockedModels=new ArrayList<Actor>();
 
     public int occluders() { return this.blockedModels.size(); }
     protected boolean occluded(final Actor model) { return this.blockedModels.contains(model); }
@@ -773,7 +764,7 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
     protected String resizeMode="";
     private int authoredWidth;
     private int authoredHeight;
-    protected final ArrayList<Runnable> anchors=new ArrayList<>();
+    protected final ArrayList<Runnable> anchors=new ArrayList<Runnable>();
 
     protected double anchoredY(final double top, final double height, final int mode) {
         final double delta=this.height-this.authoredHeight;
@@ -844,10 +835,10 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
             actor.y+=y-actor.centerY();
         }
     }
-    private final HashMap<String,Double> repeats=new HashMap<>();
+    private final HashMap<String,Double> repeats=new HashMap<String,Double>();
 
     protected boolean repeatEvery(final String key,final double interval) {
-        final double last=this.repeats.getOrDefault(key,0.0);
+        final double last=this.repeats.containsKey(key) ? this.repeats.get(key) : 0.0;
         if (this.elapsed<last || this.elapsed-last>=interval) {
             this.repeats.put(key,this.elapsed);
             return true;
@@ -869,7 +860,7 @@ public class GDSceneEventState<Actor extends GDSceneBody> {
         }
         return false;
     }
-    protected double variable(final String name) { return this.numbers.getOrDefault(name,0.0); }
+    protected double variable(final String name) { return this.numbers.containsKey(name) ? this.numbers.get(name) : 0.0; }
     protected double lerp(final double from,final double to,final double amount) { return from+(to-from)*amount; }
     protected void orbit(final double x,final double y,final double distance,final double rotation,final double elevation) {
         this.yaw=Math.toRadians(rotation-90);

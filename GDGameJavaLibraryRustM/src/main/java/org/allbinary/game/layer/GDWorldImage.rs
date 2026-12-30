@@ -5,8 +5,8 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::javax::microedition::lcdui::Graphics::Graphics;
-// use crate::javax::microedition::lcdui::Image::Image;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
+use crate::javax::microedition::lcdui::Image::Image;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -18,7 +18,7 @@ macro_rules! jcall {
 
 // Unscaled single-frame scene images, projected around the sprite center. 
 pub struct GDWorldImage {
-    pub source: Option<Rc<RefCell<Image>>>,
+    pub source: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>,
     pub width: i32,
     pub height: i32,
     pub original: Vec<i32>,
@@ -33,8 +33,8 @@ pub struct GDWorldImage {
     pub panelBorders: Vec<i32>,
     pub tiledPanel: bool,
     pub lastAlpha: i32,
-    pub translucent: Vec<Option<Rc<RefCell<Image>>>>,
-    pub repeated: Vec<Option<Rc<RefCell<Image>>>>,
+    pub translucent: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>,
+    pub repeated: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>,
     pub lastTint: i32,
 }
 
@@ -68,7 +68,7 @@ impl GDWorldImage {
     
 
     // throws Exception
-    pub fn load(mut resource: String) -> Option<Rc<RefCell<Image>>> {
+    pub fn load(mut resource: String) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
         return jcall!(unsafe { GDWorldImage_loader.clone() }).load(resource.clone());
     }
     
@@ -104,8 +104,8 @@ impl GDWorldImage {
         this.repeated = vec![None; (0) as usize];
         this.lastTint = 0xffffffff_u32 as i32;
         this.source = { let java_value = (GDWorldImage::load(resource.clone())).clone(); java_value };
-        this.width = { let java_value = (jcall!(this.source).getWidth()).clone(); java_value };
-        this.height = { let java_value = (jcall!(this.source).getHeight()).clone(); java_value };
+        this.width = { let java_value = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getWidth(jcall!(this.source)) }).clone(); java_value };
+        this.height = { let java_value = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getHeight(jcall!(this.source)) }).clone(); java_value };
         this
     }
 
@@ -114,12 +114,12 @@ impl GDWorldImage {
     }
     
 
-    pub fn getSource(&mut self) -> Option<Rc<RefCell<Image>>> {
+    pub fn getSource(&mut self) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
         return self.source.clone();
     }
     
 
-    pub fn new_struct1_Image(mut image: Option<Rc<RefCell<Image>>>) -> Self {
+    pub fn new_struct1_Image(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>) -> Self {
         let mut this = Self {
             source: None,
             width: 0,
@@ -150,12 +150,12 @@ impl GDWorldImage {
         this.repeated = vec![None; (0) as usize];
         this.lastTint = 0xffffffff_u32 as i32;
         this.source = image.clone();
-        this.width = { let java_value = (jcall!(image).getWidth()).clone(); java_value };
-        this.height = { let java_value = (jcall!(image).getHeight()).clone(); java_value };
+        this.width = { let java_value = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getWidth(jcall!(image)) }).clone(); java_value };
+        this.height = { let java_value = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getHeight(jcall!(image)) }).clone(); java_value };
         this
     }
 
-    pub fn new1_Image(mut image: Option<Rc<RefCell<Image>>>) -> Option<Rc<RefCell<Self>>> {
+    pub fn new1_Image(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>) -> Option<Rc<RefCell<Self>>> {
         Some(Rc::new(RefCell::new(Self::new_struct1_Image(image))))
     }
     
@@ -192,7 +192,7 @@ impl GDWorldImage {
                 }
             }
         }
-        return GDWorldImage::new1(Image::createRGBImage(result.clone(), self.width.clone(), self.height.clone(), true));
+        return GDWorldImage::new1_Image({ let java_argument = Image::createRGBImage(result.clone(), self.width.clone(), self.height.clone(), true); java_argument });
     }
     
 
@@ -213,7 +213,7 @@ impl GDWorldImage {
     }
     
 
-    pub fn panel(&mut self, mut graphics: Option<Rc<RefCell<Graphics>>>, mut x: i32, mut y: i32, mut w: i32, mut h: i32, mut borders: Vec<i32>, mut tiled: bool) {
+    pub fn panel(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32, mut w: i32, mut h: i32, mut borders: Vec<i32>, mut tiled: bool) {
         if w <= 0 || h <= 0 || ((w) as i64) * ((h) as i64) > 4194304_i64 {
             return;
         }
@@ -241,7 +241,7 @@ impl GDWorldImage {
     }
     
 
-    pub fn tileImage(&mut self, mut opacity: i32) -> Option<Rc<RefCell<Image>>> {
+    pub fn tileImage(&mut self, mut opacity: i32) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
         if opacity >= 255 {
             return self.source.clone();
         }
@@ -259,7 +259,7 @@ impl GDWorldImage {
     }
     
 
-    pub fn repeatedTile(&mut self) -> Option<Rc<RefCell<Image>>> {
+    pub fn repeatedTile(&mut self) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
         if (self.repeated.len() as i32) == 0 {
             let mut width: i32 = 256 / self.width * self.width;
             let mut height: i32 = 256 / self.height * self.height;
@@ -278,18 +278,18 @@ impl GDWorldImage {
     }
     
 
-    pub fn tile(&mut self, mut graphics: Option<Rc<RefCell<Graphics>>>, mut x: i32, mut y: i32, mut w: i32, mut h: i32, mut offsetX: i32, mut offsetY: i32, mut opacity: i32) {
+    pub fn tile(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32, mut w: i32, mut h: i32, mut offsetX: i32, mut offsetY: i32, mut opacity: i32) {
         if opacity <= 0 {
             return;
         }
         let mut repeat: bool = !self.suppliedFrame && opacity >= 255 && self.width > 0 && self.height > 0 && self.width <= 128 && self.height <= 128 && ((w) as i64) * ((h) as i64) > 256_i64 * 256_i64;
-        let mut tile: Option<Rc<RefCell<Image>>> = (if self.suppliedFrame { self.source.clone() } else { (if repeat { self.repeatedTile() } else { self.tileImage(opacity.clone()) }) });
-        let mut tileWidth: i32 = jcall!(tile).getWidth();
-        let mut tileHeight: i32 = jcall!(tile).getHeight();
+        let mut tile: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = (if self.suppliedFrame { self.source.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>) } else { ((if repeat { self.repeatedTile() } else { self.tileImage(opacity.clone()) })).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>) });
+        let mut tileWidth: i32 = { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getWidth(jcall!(tile)) };
+        let mut tileHeight: i32 = { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getHeight(jcall!(tile)) };
         let mut left: i32 = (x).max(jcall!(graphics).getClipX());
         let mut top: i32 = (y).max(jcall!(graphics).getClipY());
-        let mut right: i32 = (x + w).min(jcall!(graphics).getClipX() + jcall!(graphics).getClipWidth());
-        let mut bottom: i32 = (y + h).min(jcall!(graphics).getClipY() + jcall!(graphics).getClipHeight());
+        let mut right: i32 = (x + w).min(({ let java_value = jcall!(graphics).getClipX(); java_value }) + jcall!(graphics).getClipWidth());
+        let mut bottom: i32 = (y + h).min(({ let java_value = jcall!(graphics).getClipY(); java_value }) + jcall!(graphics).getClipHeight());
         {
             let mut row: i32 = top.clone();
             while row < bottom {
@@ -303,7 +303,7 @@ impl GDWorldImage {
                 if self.suppliedFrame {
                     jcall!(graphics).drawRGB(self.original.clone(), sy * tileWidth + sx, tileWidth.clone(), col.clone(), row.clone(), columns.clone(), rows.clone(), true);
                 } else {
-                    jcall!(graphics).drawRegion(tile.clone(), sx.clone(), sy.clone(), columns.clone(), rows.clone(), 0, col.clone(), row.clone(), unsafe { crate::javax::microedition::lcdui::Graphics::Graphics_LEFT.clone() } | unsafe { crate::javax::microedition::lcdui::Graphics::Graphics_TOP.clone() });
+                    jcall!(graphics).drawRegion(tile.clone(), sx.clone(), sy.clone(), columns.clone(), rows.clone(), 0, col.clone(), row.clone(), crate::javax::microedition::lcdui::Graphics::Graphics_LEFT.with(Clone::clone) | crate::javax::microedition::lcdui::Graphics::Graphics_TOP.with(Clone::clone));
                 }
                 col += columns.clone();
                 }
@@ -314,13 +314,13 @@ impl GDWorldImage {
     }
     
 
-    pub fn region(&mut self, mut graphics: Option<Rc<RefCell<Graphics>>>, mut x: i32, mut y: i32, mut maskX: i32, mut maskY: i32, mut maskWidth: i32, mut maskHeight: i32) {
+    pub fn region(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32, mut maskX: i32, mut maskY: i32, mut maskWidth: i32, mut maskHeight: i32) {
         let mut left: i32 = (x).max(maskX);
         let mut top: i32 = (y).max(maskY);
         let mut right: i32 = (x + self.width).min(maskX + maskWidth);
         let mut bottom: i32 = (y + self.height).min(maskY + maskHeight);
         if left < right && top < bottom {
-            jcall!(graphics).drawRegion(self.source.clone(), left - x, top - y, right - left, bottom - top, 0, left.clone(), top.clone(), unsafe { crate::javax::microedition::lcdui::Graphics::Graphics_LEFT.clone() } | unsafe { crate::javax::microedition::lcdui::Graphics::Graphics_TOP.clone() });
+            jcall!(graphics).drawRegion(self.source.clone(), left - x, top - y, right - left, bottom - top, 0, left.clone(), top.clone(), crate::javax::microedition::lcdui::Graphics::Graphics_LEFT.with(Clone::clone) | crate::javax::microedition::lcdui::Graphics::Graphics_TOP.with(Clone::clone));
         }
     }
     
@@ -337,14 +337,14 @@ impl GDWorldImage {
     }
     
 
-    pub fn draw(&mut self, mut graphics: Option<Rc<RefCell<Graphics>>>, mut x: i32, mut y: i32, mut angle: i32, mut w: i32, mut h: i32) {
+    pub fn draw(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32, mut angle: i32, mut w: i32, mut h: i32) {
         self.draw7(graphics.clone(), x.clone(), y.clone(), angle.clone(), w.clone(), h.clone(), 0xffffffff_u32 as i32);
     }
     
 
     // Java overloaded method: Rust needs a different name
     // synchronized
-    pub fn draw7(&mut self, mut graphics: Option<Rc<RefCell<Graphics>>>, mut x: i32, mut y: i32, mut angle: i32, mut w: i32, mut h: i32, mut tint: i32) {
+    pub fn draw7(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32, mut angle: i32, mut w: i32, mut h: i32, mut tint: i32) {
         if w <= 0 || h <= 0 {
             return;
         }
@@ -356,10 +356,10 @@ impl GDWorldImage {
         if !self.suppliedFrame && ((tint == 0xffffffff_u32 as i32 && heading == 0 && w == self.width && h == self.height) || ((w) as i64) * ((h) as i64) > 1048576_i64) {
             let mut left: i32 = (x).max(jcall!(graphics).getClipX());
             let mut top: i32 = (y).max(jcall!(graphics).getClipY());
-            let mut right: i32 = (x + self.width).min(jcall!(graphics).getClipX() + jcall!(graphics).getClipWidth());
-            let mut bottom: i32 = (y + self.height).min(jcall!(graphics).getClipY() + jcall!(graphics).getClipHeight());
+            let mut right: i32 = (x + self.width).min(({ let java_value = jcall!(graphics).getClipX(); java_value }) + jcall!(graphics).getClipWidth());
+            let mut bottom: i32 = (y + self.height).min(({ let java_value = jcall!(graphics).getClipY(); java_value }) + jcall!(graphics).getClipHeight());
             if left < right && top < bottom {
-                jcall!(graphics).drawRegion(self.source.clone(), left - x, top - y, right - left, bottom - top, 0, left.clone(), top.clone(), unsafe { crate::javax::microedition::lcdui::Graphics::Graphics_LEFT.clone() } | unsafe { crate::javax::microedition::lcdui::Graphics::Graphics_TOP.clone() });
+                jcall!(graphics).drawRegion(self.source.clone(), left - x, top - y, right - left, bottom - top, 0, left.clone(), top.clone(), crate::javax::microedition::lcdui::Graphics::Graphics_LEFT.with(Clone::clone) | crate::javax::microedition::lcdui::Graphics::Graphics_TOP.with(Clone::clone));
             }
             return;
         }
@@ -367,7 +367,7 @@ impl GDWorldImage {
         let mut rows: i32 = (if heading == 0 { h.clone() } else { columns.clone() });
         let mut drawX: i32 = x + (w - columns) / 2;
         let mut drawY: i32 = y + (h - rows) / 2;
-        if drawX + columns <= jcall!(graphics).getClipX() || drawY + rows <= jcall!(graphics).getClipY() || drawX >= jcall!(graphics).getClipX() + jcall!(graphics).getClipWidth() || drawY >= jcall!(graphics).getClipY() + jcall!(graphics).getClipHeight() {
+        if ({ let java_value = ({ let java_value = ({ let java_value = drawX + columns <= jcall!(graphics).getClipX(); java_value }) || drawY + rows <= jcall!(graphics).getClipY(); java_value }) || drawX >= ({ let java_value = jcall!(graphics).getClipX(); java_value }) + jcall!(graphics).getClipWidth(); java_value }) || drawY >= ({ let java_value = jcall!(graphics).getClipY(); java_value }) + jcall!(graphics).getClipHeight() {
             return;
         }
         if (self.original.len() as i32) == 0 {
@@ -396,6 +396,30 @@ impl GDWorldImage {
         }
         jcall!(graphics).drawRGB(self.rotated.clone(), 0, columns.clone(), drawX.clone(), drawY.clone(), columns.clone(), rows.clone(), true);
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            source: None,
+            width: 0,
+            height: 0,
+            original: Vec::new(),
+            suppliedFrame: false,
+            rotated: Vec::new(),
+            lastWidth: 0,
+            lastHeight: 0,
+            lastAngle: 0,
+            panelPixels: Vec::new(),
+            panelWidth: 0,
+            panelHeight: 0,
+            panelBorders: Vec::new(),
+            tiledPanel: false,
+            lastAlpha: 0,
+            translucent: Vec::new(),
+            repeated: Vec::new(),
+            lastTint: 0,
+        }
+    }
 }
 
 pub struct Source {
@@ -420,7 +444,7 @@ impl Source {
         
 
         // throws Exception
-        pub fn load(&mut self, mut resource: String) -> Option<Rc<RefCell<Image>>> {
+        pub fn load(&mut self, mut resource: String) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
             return Image::createImage(format!("{}{}", String::from("/"), resource));
         }
 }

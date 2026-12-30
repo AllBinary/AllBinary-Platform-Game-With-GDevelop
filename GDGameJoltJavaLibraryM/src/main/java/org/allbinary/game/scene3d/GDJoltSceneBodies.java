@@ -5,7 +5,7 @@ import org.allbinary.game.scene3d.GDJoglScene.Piece;
 
 /** JOGL service entry point for the portable GD Jolt solver. */
 public final class GDJoltSceneBodies extends GDSceneRigidBodies {
-    private final GDJoltBodies<Piece> solver = new GDJoltBodies<>();
+    private final GDJoltBodies<Piece> solver = new GDJoltBodies<Piece>();
 
     @Override
     public String library() { return "Jolt"; }

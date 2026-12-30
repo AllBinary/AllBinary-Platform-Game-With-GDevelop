@@ -3407,6 +3407,7 @@ f_GDLinkedGrid__s_inCell_4__pDDDD: ; jsig IIII>I
 
 ; jclass GDLinkedGrid_Node extends Object
 ; jfield GDLinkedGrid_Node layer cost depth
+; jreflect GDLinkedGrid_Node layer:16:GDGameLayer cost:16:double depth:16:int
 ; jprim GDLinkedGrid_Node cost depth
 ; jfref GDLinkedGrid_Node layer:GDGameLayer
 ; jouter GDLinkedGrid_Node GDLinkedGrid
@@ -3587,6 +3588,7 @@ f_GDLinkedGrid_Node__new_3: ; jsig III>I
 
 ; jclass Motion extends Object
 ; jfield Motion path next x y speed atNode
+; jreflect Motion path:18:ArrayList next:2:int x:2:double y:2:double speed:2:double atNode:0:boolean
 ; jprim Motion next x y speed atNode
 ; jfref Motion path:ArrayList
 ; jouter Motion GDLinkedGrid

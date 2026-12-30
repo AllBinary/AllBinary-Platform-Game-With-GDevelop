@@ -390,7 +390,7 @@ f_GDPhysicsJointSettings__s_id_2__pOO: ; jsig II>I
 f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     push rbp
     mov rbp, rsp
-    sub rsp, 80
+    sub rsp, 64
     call f_GDPhysicsJointSettings__clinit ; jsig >I
     cmp qword [g_jexc], 0
     je .L0
@@ -438,35 +438,18 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     add rsp, 16
     jmp .ret
 .L2:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-72], rax
-.L3:
-    push qword [rbp-32]
-    call f_jr_unnull ; jsig I>I
-    add rsp, 8
-    mov [rbp-80], rax
-    push qword [rbp-80]
-    call f_jr_lin ; jsig I>I
-    add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L5
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L5:
-    push qword [rbp-80]
     lea rax, [jlso_88fddc5d4cc9adedf7c3]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L6
+    jz .L3
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getDampingRatio_0 ; jsig I>I
@@ -475,16 +458,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L7
-.L6:
-    push qword [rbp-80]
+    jmp .L4
+.L3:
+    cmp qword [g_jexc], 0
+    je .L5
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L5:
+.L4:
+    push qword [rbp-8]
     lea rax, [jlso_4a9687924010d45e3a70]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L8
+    jz .L6
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getFrequency_0 ; jsig I>I
@@ -493,16 +489,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L9
+    jmp .L7
+.L6:
+    cmp qword [g_jexc], 0
+    je .L8
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
 .L8:
-    push qword [rbp-80]
+.L7:
+    push qword [rbp-8]
     lea rax, [jlso_05ad6b42b3de676a5ce4]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L10
+    jz .L9
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getLength_0 ; jsig I>I
@@ -520,7 +529,16 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L11
+    jmp .L10
+.L9:
+    cmp qword [g_jexc], 0
+    je .L11
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L11:
 .L10:
     push qword [rbp-8]
     xor eax, eax
@@ -530,21 +548,6 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L11:
-.L9:
-.L7:
-    jmp .L4
-    jmp .L3
-.L4:
-    push qword [rbp-72]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_tp ; jsig I>I
-    add rsp, 8
-    push qword [rbp-56]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
 .L1:
     push qword [rbp-24]
     call f_jclass ; jsig I>I
@@ -575,35 +578,18 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     add rsp, 16
     jmp .ret
 .L13:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-72], rax
-.L14:
-    push qword [rbp-32]
-    call f_jr_unnull ; jsig I>I
-    add rsp, 8
-    mov [rbp-80], rax
-    push qword [rbp-80]
-    call f_jr_lin ; jsig I>I
-    add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L16
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L16:
-    push qword [rbp-80]
     lea rax, [jlso_6370c96afcee2eafb596]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L17
+    jz .L14
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getReferenceAngle_0 ; jsig I>I
@@ -617,16 +603,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L18
-.L17:
-    push qword [rbp-80]
+    jmp .L15
+.L14:
+    cmp qword [g_jexc], 0
+    je .L16
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L16:
+.L15:
+    push qword [rbp-8]
     lea rax, [jlso_3f32b29bab0ad27addb2]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L19
+    jz .L17
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getJointAngle_0 ; jsig I>I
@@ -640,16 +639,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L20
+    jmp .L18
+.L17:
+    cmp qword [g_jexc], 0
+    je .L19
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
 .L19:
-    push qword [rbp-80]
+.L18:
+    push qword [rbp-8]
     lea rax, [jlso_46136695aeafe382169c]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L21
+    jz .L20
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getJointSpeed_0 ; jsig I>I
@@ -663,13 +675,26 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L22
+    jmp .L21
+.L20:
+    cmp qword [g_jexc], 0
+    je .L22
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L22:
 .L21:
-    push qword [rbp-80]
+    push qword [rbp-8]
     lea rax, [jlso_7f9b01c671bdd1e865b1]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
     jz .L23
@@ -688,14 +713,27 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     jmp .ret
     jmp .L24
 .L23:
-    push qword [rbp-80]
+    cmp qword [g_jexc], 0
+    je .L25
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L25:
+.L24:
+    push qword [rbp-8]
     lea rax, [jlso_cf974a2e1738ce8dc71d]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L25
+    jz .L26
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getUpperLimit_0 ; jsig I>I
@@ -709,16 +747,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L26
-.L25:
-    push qword [rbp-80]
+    jmp .L27
+.L26:
+    cmp qword [g_jexc], 0
+    je .L28
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L28:
+.L27:
+    push qword [rbp-8]
     lea rax, [jlso_b3af222f181467d3aae3]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L27
+    jz .L29
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getMaxMotorTorque_0 ; jsig I>I
@@ -727,16 +778,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L28
-.L27:
-    push qword [rbp-80]
+    jmp .L30
+.L29:
+    cmp qword [g_jexc], 0
+    je .L31
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L31:
+.L30:
+    push qword [rbp-8]
     lea rax, [jlso_4c594e227f65af18b536]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L29
+    jz .L32
     push qword [rbp-8]
     push qword [rbp-64]
     push qword [rbp-48]
@@ -746,16 +810,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L30
-.L29:
-    push qword [rbp-80]
+    jmp .L33
+.L32:
+    cmp qword [g_jexc], 0
+    je .L34
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L34:
+.L33:
+    push qword [rbp-8]
     lea rax, [jlso_1be5fcd6d7eabf907d6c]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L31
+    jz .L35
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getMotorSpeed_0 ; jsig I>I
@@ -769,62 +846,97 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L32
-.L31:
-    push qword [rbp-80]
+    jmp .L36
+.L35:
+    cmp qword [g_jexc], 0
+    je .L37
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L37:
+.L36:
+    push qword [rbp-8]
     lea rax, [jlso_3b77b8ca5b85f389daf8]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L33
+    jz .L38
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_isMotorEnabled_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L34
+    jz .L39
     mov rax, 1
-    jmp .L35
-.L34:
+    jmp .L40
+.L39:
     xor eax, eax
-.L35:
+.L40:
     cvtsi2sd xmm0, rax
     movq rax, xmm0
     push rax
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L36
-.L33:
-    push qword [rbp-80]
+    jmp .L41
+.L38:
+    cmp qword [g_jexc], 0
+    je .L42
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L42:
+.L41:
+    push qword [rbp-8]
     lea rax, [jlso_eecda823fcba45f1282e]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L37
+    jz .L43
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_isLimitEnabled_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L38
+    jz .L44
     mov rax, 1
-    jmp .L39
-.L38:
+    jmp .L45
+.L44:
     xor eax, eax
-.L39:
+.L45:
     cvtsi2sd xmm0, rax
     movq rax, xmm0
     push rax
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L40
-.L37:
+    jmp .L46
+.L43:
+    cmp qword [g_jexc], 0
+    je .L47
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L47:
+.L46:
     push qword [rbp-8]
     xor eax, eax
     cvtsi2sd xmm0, rax
@@ -833,28 +945,6 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L40:
-.L36:
-.L32:
-.L30:
-.L28:
-.L26:
-.L24:
-.L22:
-.L20:
-.L18:
-    jmp .L15
-    jmp .L14
-.L15:
-    push qword [rbp-72]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_tp ; jsig I>I
-    add rsp, 8
-    push qword [rbp-56]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
 .L12:
     push qword [rbp-24]
     call f_jclass ; jsig I>I
@@ -864,7 +954,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L41
+    jz .L48
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-24]
@@ -878,42 +968,25 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L42
+    jz .L49
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L42:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-72], rax
-.L43:
-    push qword [rbp-32]
-    call f_jr_unnull ; jsig I>I
-    add rsp, 8
-    mov [rbp-80], rax
-    push qword [rbp-80]
-    call f_jr_lin ; jsig I>I
-    add rsp, 8
+.L49:
     push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L45
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L45:
-    push qword [rbp-80]
     lea rax, [jlso_d605d55b63167dbe1ed1]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L46
+    jz .L50
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getLocalAxisA_0 ; jsig I>I
@@ -925,16 +998,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L47
-.L46:
-    push qword [rbp-80]
+    jmp .L51
+.L50:
+    cmp qword [g_jexc], 0
+    je .L52
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L52:
+.L51:
+    push qword [rbp-8]
     lea rax, [jlso_09572219a2f3c179dcd4]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L48
+    jz .L53
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getJointSpeed_0 ; jsig I>I
@@ -952,16 +1038,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L49
-.L48:
-    push qword [rbp-80]
+    jmp .L54
+.L53:
+    cmp qword [g_jexc], 0
+    je .L55
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L55:
+.L54:
+    push qword [rbp-8]
     lea rax, [jlso_35814fb30170030c38e7]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L50
+    jz .L56
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getJointTranslation_0 ; jsig I>I
@@ -979,16 +1078,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L51
-.L50:
-    push qword [rbp-80]
+    jmp .L57
+.L56:
+    cmp qword [g_jexc], 0
+    je .L58
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L58:
+.L57:
+    push qword [rbp-8]
     lea rax, [jlso_13b372e6b3da41583482]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L52
+    jz .L59
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getReferenceAngle_0 ; jsig I>I
@@ -1002,16 +1114,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L53
-.L52:
-    push qword [rbp-80]
+    jmp .L60
+.L59:
+    cmp qword [g_jexc], 0
+    je .L61
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L61:
+.L60:
+    push qword [rbp-8]
     lea rax, [jlso_f0ec12ccd8e96796e56e]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L54
+    jz .L62
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getLowerLimit_0 ; jsig I>I
@@ -1029,16 +1154,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L55
-.L54:
-    push qword [rbp-80]
+    jmp .L63
+.L62:
+    cmp qword [g_jexc], 0
+    je .L64
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L64:
+.L63:
+    push qword [rbp-8]
     lea rax, [jlso_db7eea5352ee9fec2db9]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L56
+    jz .L65
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getUpperLimit_0 ; jsig I>I
@@ -1056,16 +1194,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L57
-.L56:
-    push qword [rbp-80]
+    jmp .L66
+.L65:
+    cmp qword [g_jexc], 0
+    je .L67
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L67:
+.L66:
+    push qword [rbp-8]
     lea rax, [jlso_017ab358b2e886ab6043]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L58
+    jz .L68
     push qword [rbp-8]
     push qword [rbp-64]
     push qword [rbp-48]
@@ -1075,16 +1226,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L59
-.L58:
-    push qword [rbp-80]
+    jmp .L69
+.L68:
+    cmp qword [g_jexc], 0
+    je .L70
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L70:
+.L69:
+    push qword [rbp-8]
     lea rax, [jlso_dcbf3ff464b3aa308e79]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L60
+    jz .L71
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getMotorSpeed_0 ; jsig I>I
@@ -1102,16 +1266,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L61
-.L60:
-    push qword [rbp-80]
+    jmp .L72
+.L71:
+    cmp qword [g_jexc], 0
+    je .L73
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L73:
+.L72:
+    push qword [rbp-8]
     lea rax, [jlso_b845b9a513bcafeb58f6]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L62
+    jz .L74
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getMaxMotorForce_0 ; jsig I>I
@@ -1120,62 +1297,97 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L63
-.L62:
-    push qword [rbp-80]
+    jmp .L75
+.L74:
+    cmp qword [g_jexc], 0
+    je .L76
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L76:
+.L75:
+    push qword [rbp-8]
     lea rax, [jlso_69409c25d5d8962a2c18]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L64
+    jz .L77
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_isMotorEnabled_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L65
+    jz .L78
     mov rax, 1
-    jmp .L66
-.L65:
+    jmp .L79
+.L78:
     xor eax, eax
-.L66:
+.L79:
     cvtsi2sd xmm0, rax
     movq rax, xmm0
     push rax
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L67
-.L64:
-    push qword [rbp-80]
+    jmp .L80
+.L77:
+    cmp qword [g_jexc], 0
+    je .L81
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L81:
+.L80:
+    push qword [rbp-8]
     lea rax, [jlso_7aafe71113f02a63fc53]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L68
+    jz .L82
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_isLimitEnabled_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L69
+    jz .L83
     mov rax, 1
-    jmp .L70
-.L69:
+    jmp .L84
+.L83:
     xor eax, eax
-.L70:
+.L84:
     cvtsi2sd xmm0, rax
     movq rax, xmm0
     push rax
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L71
-.L68:
+    jmp .L85
+.L82:
+    cmp qword [g_jexc], 0
+    je .L86
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L86:
+.L85:
     push qword [rbp-8]
     xor eax, eax
     cvtsi2sd xmm0, rax
@@ -1184,30 +1396,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L71:
-.L67:
-.L63:
-.L61:
-.L59:
-.L57:
-.L55:
-.L53:
-.L51:
-.L49:
-.L47:
-    jmp .L44
-    jmp .L43
-.L44:
-    push qword [rbp-72]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_tp ; jsig I>I
-    add rsp, 8
-    push qword [rbp-56]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-.L41:
+.L48:
     push qword [rbp-24]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -1216,7 +1405,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L72
+    jz .L87
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-24]
@@ -1230,42 +1419,25 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L73
+    jz .L88
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L73:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-72], rax
-.L74:
-    push qword [rbp-32]
-    call f_jr_unnull ; jsig I>I
-    add rsp, 8
-    mov [rbp-80], rax
-    push qword [rbp-80]
-    call f_jr_lin ; jsig I>I
-    add rsp, 8
+.L88:
     push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L76
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L76:
-    push qword [rbp-80]
     lea rax, [jlso_1af02e725070c3cc3b5f]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L77
+    jz .L89
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getLengthA_0 ; jsig I>I
@@ -1283,16 +1455,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L78
-.L77:
-    push qword [rbp-80]
+    jmp .L90
+.L89:
+    cmp qword [g_jexc], 0
+    je .L91
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L91:
+.L90:
+    push qword [rbp-8]
     lea rax, [jlso_9da826c5560083dc3454]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L79
+    jz .L92
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getLengthB_0 ; jsig I>I
@@ -1310,16 +1495,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L80
-.L79:
-    push qword [rbp-80]
+    jmp .L93
+.L92:
+    cmp qword [g_jexc], 0
+    je .L94
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L94:
+.L93:
+    push qword [rbp-8]
     lea rax, [jlso_06d1f134b851d48b99a8]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L81
+    jz .L95
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getGroundAnchorA_0 ; jsig I>I
@@ -1340,16 +1538,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L82
-.L81:
-    push qword [rbp-80]
+    jmp .L96
+.L95:
+    cmp qword [g_jexc], 0
+    je .L97
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L97:
+.L96:
+    push qword [rbp-8]
     lea rax, [jlso_e6bdb7953f6ecb36d68f]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L83
+    jz .L98
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getGroundAnchorA_0 ; jsig I>I
@@ -1370,16 +1581,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L84
-.L83:
-    push qword [rbp-80]
+    jmp .L99
+.L98:
+    cmp qword [g_jexc], 0
+    je .L100
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L100:
+.L99:
+    push qword [rbp-8]
     lea rax, [jlso_597caeb5f8cfbf36cf64]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L85
+    jz .L101
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getGroundAnchorB_0 ; jsig I>I
@@ -1400,16 +1624,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L86
-.L85:
-    push qword [rbp-80]
+    jmp .L102
+.L101:
+    cmp qword [g_jexc], 0
+    je .L103
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L103:
+.L102:
+    push qword [rbp-8]
     lea rax, [jlso_d85932d2314a50bd0525]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L87
+    jz .L104
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getGroundAnchorB_0 ; jsig I>I
@@ -1430,16 +1667,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L88
-.L87:
-    push qword [rbp-80]
+    jmp .L105
+.L104:
+    cmp qword [g_jexc], 0
+    je .L106
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L106:
+.L105:
+    push qword [rbp-8]
     lea rax, [jlso_46cf8178c9252fb87a49]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L89
+    jz .L107
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getRatio_0 ; jsig I>I
@@ -1448,8 +1698,17 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L90
-.L89:
+    jmp .L108
+.L107:
+    cmp qword [g_jexc], 0
+    je .L109
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L109:
+.L108:
     push qword [rbp-8]
     xor eax, eax
     cvtsi2sd xmm0, rax
@@ -1458,26 +1717,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L90:
-.L88:
-.L86:
-.L84:
-.L82:
-.L80:
-.L78:
-    jmp .L75
-    jmp .L74
-.L75:
-    push qword [rbp-72]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_tp ; jsig I>I
-    add rsp, 8
-    push qword [rbp-56]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-.L72:
+.L87:
     push qword [rbp-24]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -1486,7 +1726,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L91
+    jz .L110
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-24]
@@ -1500,42 +1740,25 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L92
+    jz .L111
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L92:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-72], rax
-.L93:
-    push qword [rbp-32]
-    call f_jr_unnull ; jsig I>I
-    add rsp, 8
-    mov [rbp-80], rax
-    push qword [rbp-80]
-    call f_jr_lin ; jsig I>I
-    add rsp, 8
+.L111:
     push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L95
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L95:
-    push qword [rbp-80]
     lea rax, [jlso_e51488d3d5b09df427c1]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L96
+    jz .L112
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getRatio_0 ; jsig I>I
@@ -1544,16 +1767,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L97
-.L96:
-    push qword [rbp-80]
+    jmp .L113
+.L112:
+    cmp qword [g_jexc], 0
+    je .L114
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L114:
+.L113:
+    push qword [rbp-8]
     lea rax, [jlso_3fb738e337b9edfd91d5]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L98
+    jz .L115
     push qword [rbp-8]
     push qword [rbp-16]
     push qword [rbp-64]
@@ -1568,16 +1804,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L99
-.L98:
-    push qword [rbp-80]
+    jmp .L116
+.L115:
+    cmp qword [g_jexc], 0
+    je .L117
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L117:
+.L116:
+    push qword [rbp-8]
     lea rax, [jlso_5dd462227472e481f093]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L100
+    jz .L118
     push qword [rbp-8]
     push qword [rbp-16]
     push qword [rbp-64]
@@ -1592,8 +1841,17 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L101
-.L100:
+    jmp .L119
+.L118:
+    cmp qword [g_jexc], 0
+    je .L120
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L120:
+.L119:
     push qword [rbp-8]
     xor eax, eax
     cvtsi2sd xmm0, rax
@@ -1602,22 +1860,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L101:
-.L99:
-.L97:
-    jmp .L94
-    jmp .L93
-.L94:
-    push qword [rbp-72]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_tp ; jsig I>I
-    add rsp, 8
-    push qword [rbp-56]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-.L91:
+.L110:
     push qword [rbp-24]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -1626,7 +1869,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L102
+    jz .L121
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-24]
@@ -1640,42 +1883,25 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L103
+    jz .L122
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L103:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-72], rax
-.L104:
-    push qword [rbp-32]
-    call f_jr_unnull ; jsig I>I
-    add rsp, 8
-    mov [rbp-80], rax
-    push qword [rbp-80]
-    call f_jr_lin ; jsig I>I
-    add rsp, 8
+.L122:
     push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L106
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L106:
-    push qword [rbp-80]
     lea rax, [jlso_3a5b9e57d3bfd4274b52]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L107
+    jz .L123
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getTarget_0 ; jsig I>I
@@ -1696,16 +1922,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L108
-.L107:
-    push qword [rbp-80]
+    jmp .L124
+.L123:
+    cmp qword [g_jexc], 0
+    je .L125
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L125:
+.L124:
+    push qword [rbp-8]
     lea rax, [jlso_898cdf5c628ae2337623]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L109
+    jz .L126
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getTarget_0 ; jsig I>I
@@ -1726,16 +1965,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L110
-.L109:
-    push qword [rbp-80]
+    jmp .L127
+.L126:
+    cmp qword [g_jexc], 0
+    je .L128
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L128:
+.L127:
+    push qword [rbp-8]
     lea rax, [jlso_0b053f3af236dbd95c66]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L111
+    jz .L129
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getMaxForce_0 ; jsig I>I
@@ -1744,16 +1996,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L112
-.L111:
-    push qword [rbp-80]
+    jmp .L130
+.L129:
+    cmp qword [g_jexc], 0
+    je .L131
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L131:
+.L130:
+    push qword [rbp-8]
     lea rax, [jlso_edd98efd11f9ba50b983]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L113
+    jz .L132
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getFrequency_0 ; jsig I>I
@@ -1762,16 +2027,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L114
-.L113:
-    push qword [rbp-80]
+    jmp .L133
+.L132:
+    cmp qword [g_jexc], 0
+    je .L134
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L134:
+.L133:
+    push qword [rbp-8]
     lea rax, [jlso_1fb7b7dce12b37533487]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L115
+    jz .L135
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getDampingRatio_0 ; jsig I>I
@@ -1780,8 +2058,17 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L116
-.L115:
+    jmp .L136
+.L135:
+    cmp qword [g_jexc], 0
+    je .L137
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L137:
+.L136:
     push qword [rbp-8]
     xor eax, eax
     cvtsi2sd xmm0, rax
@@ -1790,24 +2077,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L116:
-.L114:
-.L112:
-.L110:
-.L108:
-    jmp .L105
-    jmp .L104
-.L105:
-    push qword [rbp-72]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_tp ; jsig I>I
-    add rsp, 8
-    push qword [rbp-56]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-.L102:
+.L121:
     push qword [rbp-24]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -1816,7 +2086,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L117
+    jz .L138
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-24]
@@ -1830,42 +2100,25 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L118
+    jz .L139
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L118:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-72], rax
-.L119:
-    push qword [rbp-32]
-    call f_jr_unnull ; jsig I>I
-    add rsp, 8
-    mov [rbp-80], rax
-    push qword [rbp-80]
-    call f_jr_lin ; jsig I>I
-    add rsp, 8
+.L139:
     push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L121
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L121:
-    push qword [rbp-80]
     lea rax, [jlso_63eca63916866abab147]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L122
+    jz .L140
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getLocalAxisA_0 ; jsig I>I
@@ -1877,16 +2130,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L123
-.L122:
-    push qword [rbp-80]
+    jmp .L141
+.L140:
+    cmp qword [g_jexc], 0
+    je .L142
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L142:
+.L141:
+    push qword [rbp-8]
     lea rax, [jlso_6adea18e1043d7498da8]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L124
+    jz .L143
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getJointTranslation_0 ; jsig I>I
@@ -1904,16 +2170,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L125
-.L124:
-    push qword [rbp-80]
+    jmp .L144
+.L143:
+    cmp qword [g_jexc], 0
+    je .L145
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L145:
+.L144:
+    push qword [rbp-8]
     lea rax, [jlso_2c44cb88729d8347d8e1]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L126
+    jz .L146
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getJointSpeed_0 ; jsig I>I
@@ -1927,16 +2206,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L127
-.L126:
-    push qword [rbp-80]
+    jmp .L147
+.L146:
+    cmp qword [g_jexc], 0
+    je .L148
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L148:
+.L147:
+    push qword [rbp-8]
     lea rax, [jlso_e421d38e0b85b86c5769]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L128
+    jz .L149
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getMaxMotorTorque_0 ; jsig I>I
@@ -1945,16 +2237,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L129
-.L128:
-    push qword [rbp-80]
+    jmp .L150
+.L149:
+    cmp qword [g_jexc], 0
+    je .L151
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L151:
+.L150:
+    push qword [rbp-8]
     lea rax, [jlso_6212d4705564a775be22]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L130
+    jz .L152
     push qword [rbp-8]
     push qword [rbp-64]
     push qword [rbp-48]
@@ -1964,16 +2269,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L131
-.L130:
-    push qword [rbp-80]
+    jmp .L153
+.L152:
+    cmp qword [g_jexc], 0
+    je .L154
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L154:
+.L153:
+    push qword [rbp-8]
     lea rax, [jlso_7172451f6ea3663cd5f9]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L132
+    jz .L155
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getMotorSpeed_0 ; jsig I>I
@@ -1987,16 +2305,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L133
-.L132:
-    push qword [rbp-80]
+    jmp .L156
+.L155:
+    cmp qword [g_jexc], 0
+    je .L157
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L157:
+.L156:
+    push qword [rbp-8]
     lea rax, [jlso_1a80d2d3b4971ee8901c]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L134
+    jz .L158
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getSpringFrequencyHz_0 ; jsig I>I
@@ -2005,16 +2336,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L135
-.L134:
-    push qword [rbp-80]
+    jmp .L159
+.L158:
+    cmp qword [g_jexc], 0
+    je .L160
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L160:
+.L159:
+    push qword [rbp-8]
     lea rax, [jlso_b03de9d7f56b7e6f829f]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L136
+    jz .L161
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getSpringDampingRatio_0 ; jsig I>I
@@ -2023,65 +2367,66 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L137
-.L136:
-    push qword [rbp-80]
+    jmp .L162
+.L161:
+    cmp qword [g_jexc], 0
+    je .L163
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L163:
+.L162:
+    push qword [rbp-8]
     lea rax, [jlso_06eb1b991fc0c73bcdb1]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L138
+    jz .L164
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_isMotorEnabled_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L139
+    jz .L165
     mov rax, 1
-    jmp .L140
-.L139:
+    jmp .L166
+.L165:
     xor eax, eax
-.L140:
+.L166:
     cvtsi2sd xmm0, rax
     movq rax, xmm0
     push rax
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L141
+    jmp .L167
+.L164:
+    cmp qword [g_jexc], 0
+    je .L168
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L168:
+.L167:
+    push qword [rbp-8]
+    xor eax, eax
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    push rax
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
 .L138:
-    push qword [rbp-8]
-    xor eax, eax
-    cvtsi2sd xmm0, rax
-    movq rax, xmm0
-    push rax
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L141:
-.L137:
-.L135:
-.L133:
-.L131:
-.L129:
-.L127:
-.L125:
-.L123:
-    jmp .L120
-    jmp .L119
-.L120:
-    push qword [rbp-72]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_tp ; jsig I>I
-    add rsp, 8
-    push qword [rbp-56]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-.L117:
     push qword [rbp-24]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -2090,7 +2435,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L142
+    jz .L169
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-24]
@@ -2104,42 +2449,25 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L143
+    jz .L170
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L143:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-72], rax
-.L144:
-    push qword [rbp-32]
-    call f_jr_unnull ; jsig I>I
-    add rsp, 8
-    mov [rbp-80], rax
-    push qword [rbp-80]
-    call f_jr_lin ; jsig I>I
-    add rsp, 8
+.L170:
     push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L146
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L146:
-    push qword [rbp-80]
     lea rax, [jlso_1a32808a73c016216110]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L147
+    jz .L171
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getMaxForce_0 ; jsig I>I
@@ -2148,16 +2476,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L148
-.L147:
-    push qword [rbp-80]
+    jmp .L172
+.L171:
+    cmp qword [g_jexc], 0
+    je .L173
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L173:
+.L172:
+    push qword [rbp-8]
     lea rax, [jlso_6a5993ac7c7883d8ae00]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L149
+    jz .L174
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getMaxTorque_0 ; jsig I>I
@@ -2166,8 +2507,17 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L150
-.L149:
+    jmp .L175
+.L174:
+    cmp qword [g_jexc], 0
+    je .L176
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L176:
+.L175:
     push qword [rbp-8]
     xor eax, eax
     cvtsi2sd xmm0, rax
@@ -2176,21 +2526,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L150:
-.L148:
-    jmp .L145
-    jmp .L144
-.L145:
-    push qword [rbp-72]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_tp ; jsig I>I
-    add rsp, 8
-    push qword [rbp-56]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-.L142:
+.L169:
     push qword [rbp-24]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -2199,7 +2535,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L151
+    jz .L177
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-24]
@@ -2213,42 +2549,25 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L152
+    jz .L178
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L152:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-72], rax
-.L153:
-    push qword [rbp-32]
-    call f_jr_unnull ; jsig I>I
-    add rsp, 8
-    mov [rbp-80], rax
-    push qword [rbp-80]
-    call f_jr_lin ; jsig I>I
-    add rsp, 8
+.L178:
     push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L155
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L155:
-    push qword [rbp-80]
     lea rax, [jlso_ff73019974f05e2f5773]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L156
+    jz .L179
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getMaxLength_0 ; jsig I>I
@@ -2266,8 +2585,17 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L157
-.L156:
+    jmp .L180
+.L179:
+    cmp qword [g_jexc], 0
+    je .L181
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L181:
+.L180:
     push qword [rbp-8]
     xor eax, eax
     cvtsi2sd xmm0, rax
@@ -2276,20 +2604,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L157:
-    jmp .L154
-    jmp .L153
-.L154:
-    push qword [rbp-72]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_tp ; jsig I>I
-    add rsp, 8
-    push qword [rbp-56]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-.L151:
+.L177:
     push qword [rbp-24]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -2298,7 +2613,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L158
+    jz .L182
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-24]
@@ -2312,42 +2627,25 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L159
+    jz .L183
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L159:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-72], rax
-.L160:
-    push qword [rbp-32]
-    call f_jr_unnull ; jsig I>I
-    add rsp, 8
-    mov [rbp-80], rax
-    push qword [rbp-80]
-    call f_jr_lin ; jsig I>I
-    add rsp, 8
+.L183:
     push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L162
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L162:
-    push qword [rbp-80]
     lea rax, [jlso_d8e3905254a2e196a110]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L163
+    jz .L184
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getReferenceAngle_0 ; jsig I>I
@@ -2361,16 +2659,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L164
-.L163:
-    push qword [rbp-80]
+    jmp .L185
+.L184:
+    cmp qword [g_jexc], 0
+    je .L186
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L186:
+.L185:
+    push qword [rbp-8]
     lea rax, [jlso_2e4902f87d96330c2630]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L165
+    jz .L187
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getFrequency_0 ; jsig I>I
@@ -2379,16 +2690,29 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L166
-.L165:
-    push qword [rbp-80]
+    jmp .L188
+.L187:
+    cmp qword [g_jexc], 0
+    je .L189
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L189:
+.L188:
+    push qword [rbp-8]
     lea rax, [jlso_a60898370a9a3445a994]
     shr rax, 3
     push rax
-    call f_jr_seq ; jsig II>I
+    push qword [rbp-32]
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L167
+    jz .L190
     push qword [rbp-8]
     push qword [rbp-64]
     call f_jm_getDampingRatio_0 ; jsig I>I
@@ -2397,8 +2721,17 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L168
-.L167:
+    jmp .L191
+.L190:
+    cmp qword [g_jexc], 0
+    je .L192
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L192:
+.L191:
     push qword [rbp-8]
     xor eax, eax
     cvtsi2sd xmm0, rax
@@ -2407,22 +2740,7 @@ f_GDPhysicsJointSettings__s_read_5__pOOSDD: ; jsig IIIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L168:
-.L166:
-.L164:
-    jmp .L161
-    jmp .L160
-.L161:
-    push qword [rbp-72]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_tp ; jsig I>I
-    add rsp, 8
-    push qword [rbp-56]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-.L158:
+.L182:
     push qword [rbp-8]
     xor eax, eax
     cvtsi2sd xmm0, rax
@@ -2478,11 +2796,21 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     mov [rbp-40], rax
     push qword [rbp-8]
     push qword [rbp-32]
-    call f_Double__s_isFinite_1__hD ; jsig I>I
+    call f_Double__s_isNaN_1__hD ; jsig I>I
     add rsp, 8
     test rax, rax
-    sete al
-    movzx eax, al
+    jnz .L4
+    push qword [rbp-32]
+    call f_Double__s_isInfinite_1__hD ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L2
+.L4:
+    mov eax, 1
+    jmp .L3
+.L2:
+    xor eax, eax
+.L3:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
@@ -2493,17 +2821,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L2
+    jmp .L5
 .L1:
     cmp qword [g_jexc], 0
-    je .L3
+    je .L6
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L3:
-.L2:
+.L6:
+.L5:
     mov rax, [rbp-32]
     movq xmm0, rax
     cvtsd2ss xmm0, xmm0
@@ -2518,7 +2846,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L4
+    jz .L7
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-16]
@@ -2532,13 +2860,13 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L5
+    jz .L8
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L5:
+.L8:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_05ad6b42b3de676a5ce4]
@@ -2547,7 +2875,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L7
+    jz .L10
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -2560,17 +2888,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jbe .L7
+    jbe .L10
     mov eax, 1
-    jmp .L8
-.L7:
+    jmp .L11
+.L10:
     xor eax, eax
-.L8:
+.L11:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L6
+    jz .L9
     push qword [rbp-64]
     mov rax, [rbp-48]
     mov rcx, [rbp-40]
@@ -2589,24 +2917,24 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L9
+    jz .L12
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L12:
+    jmp .L13
 .L9:
-    jmp .L10
-.L6:
     cmp qword [g_jexc], 0
-    je .L11
+    je .L14
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L12
-.L11:
+    jmp .L15
+.L14:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_4a9687924010d45e3a70]
@@ -2615,7 +2943,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L14
+    jz .L17
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -2628,17 +2956,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L14
+    jb .L17
     mov eax, 1
-    jmp .L15
-.L14:
+    jmp .L18
+.L17:
     xor eax, eax
-.L15:
+.L18:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L13
+    jz .L16
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setFrequency_1__hD ; jsig II>I
@@ -2647,24 +2975,24 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L16
+    jz .L19
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L19:
+    jmp .L20
 .L16:
-    jmp .L17
-.L13:
     cmp qword [g_jexc], 0
-    je .L18
+    je .L21
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L19
-.L18:
+    jmp .L22
+.L21:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_88fddc5d4cc9adedf7c3]
@@ -2673,7 +3001,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L21
+    jz .L24
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -2686,17 +3014,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L21
+    jb .L24
     mov eax, 1
-    jmp .L22
-.L21:
+    jmp .L25
+.L24:
     xor eax, eax
-.L22:
+.L25:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L20
+    jz .L23
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setDampingRatio_1__hD ; jsig II>I
@@ -2705,33 +3033,33 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L23
+    jz .L26
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L26:
+    jmp .L27
 .L23:
-    jmp .L24
-.L20:
     cmp qword [g_jexc], 0
-    je .L25
+    je .L28
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L25:
-.L24:
-.L19:
-.L17:
-.L12:
-.L10:
+.L28:
+.L27:
+.L22:
+.L20:
+.L15:
+.L13:
     push qword [rbp-56]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-    jmp .L26
-.L4:
+    jmp .L29
+.L7:
     push qword [rbp-16]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -2740,7 +3068,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L27
+    jz .L30
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-16]
@@ -2754,13 +3082,13 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L28
+    jz .L31
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L28:
+.L31:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_b3af222f181467d3aae3]
@@ -2769,7 +3097,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L30
+    jz .L33
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -2782,17 +3110,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L30
+    jb .L33
     mov eax, 1
-    jmp .L31
-.L30:
+    jmp .L34
+.L33:
     xor eax, eax
-.L31:
+.L34:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L29
+    jz .L32
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setMaxMotorTorque_1__hD ; jsig II>I
@@ -2801,24 +3129,24 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L32
+    jz .L35
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L35:
+    jmp .L36
 .L32:
-    jmp .L33
-.L29:
     cmp qword [g_jexc], 0
-    je .L34
+    je .L37
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L35
-.L34:
+    jmp .L38
+.L37:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_1be5fcd6d7eabf907d6c]
@@ -2830,7 +3158,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L36
+    jz .L39
     push qword [rbp-64]
     push qword [rbp-32]
     call f_Math__s_toRadians_1 ; jsig I>I
@@ -2846,31 +3174,31 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L37
+    jz .L40
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L37:
-    jmp .L38
-.L36:
-    cmp qword [g_jexc], 0
-    je .L39
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
+.L40:
+    jmp .L41
 .L39:
+    cmp qword [g_jexc], 0
+    je .L42
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L42:
+.L41:
 .L38:
-.L35:
-.L33:
+.L36:
     push qword [rbp-56]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-    jmp .L40
-.L27:
+    jmp .L43
+.L30:
     push qword [rbp-16]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -2879,7 +3207,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L41
+    jz .L44
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-16]
@@ -2893,13 +3221,13 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L42
+    jz .L45
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L42:
+.L45:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_b845b9a513bcafeb58f6]
@@ -2908,7 +3236,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L44
+    jz .L47
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -2921,17 +3249,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L44
+    jb .L47
     mov eax, 1
-    jmp .L45
-.L44:
+    jmp .L48
+.L47:
     xor eax, eax
-.L45:
+.L48:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L43
+    jz .L46
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setMaxMotorForce_1__hD ; jsig II>I
@@ -2940,24 +3268,24 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L46
+    jz .L49
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L49:
+    jmp .L50
 .L46:
-    jmp .L47
-.L43:
     cmp qword [g_jexc], 0
-    je .L48
+    je .L51
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L49
-.L48:
+    jmp .L52
+.L51:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_dcbf3ff464b3aa308e79]
@@ -2969,7 +3297,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L50
+    jz .L53
     push qword [rbp-64]
     mov rax, [rbp-48]
     mov rcx, [rbp-40]
@@ -2988,31 +3316,31 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L51
+    jz .L54
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L51:
-    jmp .L52
-.L50:
-    cmp qword [g_jexc], 0
-    je .L53
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
+.L54:
+    jmp .L55
 .L53:
+    cmp qword [g_jexc], 0
+    je .L56
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L56:
+.L55:
 .L52:
-.L49:
-.L47:
+.L50:
     push qword [rbp-56]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-    jmp .L54
-.L41:
+    jmp .L57
+.L44:
     push qword [rbp-16]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -3021,7 +3349,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L55
+    jz .L58
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-16]
@@ -3035,13 +3363,13 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L56
+    jz .L59
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L56:
+.L59:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_edd98efd11f9ba50b983]
@@ -3050,7 +3378,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L58
+    jz .L61
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -3063,17 +3391,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L58
+    jb .L61
     mov eax, 1
-    jmp .L59
-.L58:
+    jmp .L62
+.L61:
     xor eax, eax
-.L59:
+.L62:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L57
+    jz .L60
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setFrequency_1__hD ; jsig II>I
@@ -3082,24 +3410,24 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L60
+    jz .L63
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L63:
+    jmp .L64
 .L60:
-    jmp .L61
-.L57:
     cmp qword [g_jexc], 0
-    je .L62
+    je .L65
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L63
-.L62:
+    jmp .L66
+.L65:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_1fb7b7dce12b37533487]
@@ -3108,7 +3436,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L65
+    jz .L68
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -3121,17 +3449,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L65
+    jb .L68
     mov eax, 1
-    jmp .L66
-.L65:
+    jmp .L69
+.L68:
     xor eax, eax
-.L66:
+.L69:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L64
+    jz .L67
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setDampingRatio_1__hD ; jsig II>I
@@ -3140,24 +3468,24 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L67
+    jz .L70
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L70:
+    jmp .L71
 .L67:
-    jmp .L68
-.L64:
     cmp qword [g_jexc], 0
-    je .L69
+    je .L72
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L70
-.L69:
+    jmp .L73
+.L72:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_0b053f3af236dbd95c66]
@@ -3166,7 +3494,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L72
+    jz .L75
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -3179,17 +3507,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L72
+    jb .L75
     mov eax, 1
-    jmp .L73
-.L72:
+    jmp .L76
+.L75:
     xor eax, eax
-.L73:
+.L76:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L71
+    jz .L74
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setMaxForce_1__hD ; jsig II>I
@@ -3198,33 +3526,33 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L74
+    jz .L77
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L77:
+    jmp .L78
 .L74:
-    jmp .L75
-.L71:
     cmp qword [g_jexc], 0
-    je .L76
+    je .L79
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L76:
-.L75:
-.L70:
-.L68:
-.L63:
-.L61:
+.L79:
+.L78:
+.L73:
+.L71:
+.L66:
+.L64:
     push qword [rbp-56]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-    jmp .L77
-.L55:
+    jmp .L80
+.L58:
     push qword [rbp-16]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -3233,7 +3561,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L78
+    jz .L81
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-16]
@@ -3247,13 +3575,13 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L79
+    jz .L82
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L79:
+.L82:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_1a80d2d3b4971ee8901c]
@@ -3262,7 +3590,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L81
+    jz .L84
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -3275,17 +3603,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L81
+    jb .L84
     mov eax, 1
-    jmp .L82
-.L81:
+    jmp .L85
+.L84:
     xor eax, eax
-.L82:
+.L85:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L80
+    jz .L83
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setSpringFrequencyHz_1__hD ; jsig II>I
@@ -3294,24 +3622,24 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L83
+    jz .L86
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L86:
+    jmp .L87
 .L83:
-    jmp .L84
-.L80:
     cmp qword [g_jexc], 0
-    je .L85
+    je .L88
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L86
-.L85:
+    jmp .L89
+.L88:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_b03de9d7f56b7e6f829f]
@@ -3320,7 +3648,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L88
+    jz .L91
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -3333,17 +3661,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L88
+    jb .L91
     mov eax, 1
-    jmp .L89
-.L88:
+    jmp .L92
+.L91:
     xor eax, eax
-.L89:
+.L92:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L87
+    jz .L90
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setSpringDampingRatio_1__hD ; jsig II>I
@@ -3352,24 +3680,24 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L90
+    jz .L93
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L93:
+    jmp .L94
 .L90:
-    jmp .L91
-.L87:
     cmp qword [g_jexc], 0
-    je .L92
+    je .L95
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L93
-.L92:
+    jmp .L96
+.L95:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_e421d38e0b85b86c5769]
@@ -3378,7 +3706,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L95
+    jz .L98
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -3391,17 +3719,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L95
+    jb .L98
     mov eax, 1
-    jmp .L96
-.L95:
+    jmp .L99
+.L98:
     xor eax, eax
-.L96:
+.L99:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L94
+    jz .L97
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setMaxMotorTorque_1__hD ; jsig II>I
@@ -3410,24 +3738,24 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L97
+    jz .L100
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L100:
+    jmp .L101
 .L97:
-    jmp .L98
-.L94:
     cmp qword [g_jexc], 0
-    je .L99
+    je .L102
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L100
-.L99:
+    jmp .L103
+.L102:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_7172451f6ea3663cd5f9]
@@ -3439,7 +3767,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L101
+    jz .L104
     push qword [rbp-64]
     push qword [rbp-32]
     call f_Math__s_toRadians_1 ; jsig I>I
@@ -3455,35 +3783,35 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L102
+    jz .L105
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L102:
-    jmp .L103
-.L101:
-    cmp qword [g_jexc], 0
-    je .L104
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
+.L105:
+    jmp .L106
 .L104:
+    cmp qword [g_jexc], 0
+    je .L107
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L107:
+.L106:
 .L103:
-.L100:
-.L98:
-.L93:
-.L91:
-.L86:
-.L84:
+.L101:
+.L96:
+.L94:
+.L89:
+.L87:
     push qword [rbp-56]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-    jmp .L105
-.L78:
+    jmp .L108
+.L81:
     push qword [rbp-16]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -3492,7 +3820,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L106
+    jz .L109
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-16]
@@ -3506,13 +3834,13 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L107
+    jz .L110
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L107:
+.L110:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_2e4902f87d96330c2630]
@@ -3521,7 +3849,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L109
+    jz .L112
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -3534,17 +3862,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L109
+    jb .L112
     mov eax, 1
-    jmp .L110
-.L109:
+    jmp .L113
+.L112:
     xor eax, eax
-.L110:
+.L113:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L108
+    jz .L111
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setFrequency_1__hD ; jsig II>I
@@ -3553,24 +3881,24 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L111
+    jz .L114
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L114:
+    jmp .L115
 .L111:
-    jmp .L112
-.L108:
     cmp qword [g_jexc], 0
-    je .L113
+    je .L116
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L114
-.L113:
+    jmp .L117
+.L116:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_a60898370a9a3445a994]
@@ -3579,7 +3907,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L116
+    jz .L119
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -3592,17 +3920,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L116
+    jb .L119
     mov eax, 1
-    jmp .L117
-.L116:
+    jmp .L120
+.L119:
     xor eax, eax
-.L117:
+.L120:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L115
+    jz .L118
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setDampingRatio_1__hD ; jsig II>I
@@ -3611,31 +3939,31 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L118
+    jz .L121
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L121:
+    jmp .L122
 .L118:
-    jmp .L119
-.L115:
     cmp qword [g_jexc], 0
-    je .L120
+    je .L123
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L120:
-.L119:
-.L114:
-.L112:
+.L123:
+.L122:
+.L117:
+.L115:
     push qword [rbp-56]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-    jmp .L121
-.L106:
+    jmp .L124
+.L109:
     push qword [rbp-16]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -3644,7 +3972,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L122
+    jz .L125
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-16]
@@ -3658,13 +3986,13 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L123
+    jz .L126
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L123:
+.L126:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_6a5993ac7c7883d8ae00]
@@ -3673,7 +4001,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L125
+    jz .L128
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -3686,17 +4014,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L125
+    jb .L128
     mov eax, 1
-    jmp .L126
-.L125:
+    jmp .L129
+.L128:
     xor eax, eax
-.L126:
+.L129:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L124
+    jz .L127
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setMaxTorque_1__hD ; jsig II>I
@@ -3705,24 +4033,24 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L127
+    jz .L130
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L130:
+    jmp .L131
 .L127:
-    jmp .L128
-.L124:
     cmp qword [g_jexc], 0
-    je .L129
+    je .L132
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L130
-.L129:
+    jmp .L133
+.L132:
     push qword [rbp-8]
     push qword [rbp-24]
     lea rax, [jlso_1a32808a73c016216110]
@@ -3731,7 +4059,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L132
+    jz .L135
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -3744,17 +4072,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jb .L132
+    jb .L135
     mov eax, 1
-    jmp .L133
-.L132:
+    jmp .L136
+.L135:
     xor eax, eax
-.L133:
+.L136:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L131
+    jz .L134
     push qword [rbp-64]
     push qword [rbp-48]
     call f_jm_setMaxForce_1__hD ; jsig II>I
@@ -3763,31 +4091,31 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L134
+    jz .L137
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L137:
+    jmp .L138
 .L134:
-    jmp .L135
-.L131:
     cmp qword [g_jexc], 0
-    je .L136
+    je .L139
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L136:
-.L135:
-.L130:
-.L128:
+.L139:
+.L138:
+.L133:
+.L131:
     push qword [rbp-56]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-    jmp .L137
-.L122:
+    jmp .L140
+.L125:
     push qword [rbp-8]
     push qword [rbp-16]
     call f_jclass ; jsig I>I
@@ -3797,7 +4125,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L139
+    jz .L142
     push qword [rbp-24]
     lea rax, [jlso_e51488d3d5b09df427c1]
     shr rax, 3
@@ -3805,17 +4133,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L139
+    jz .L142
     mov eax, 1
-    jmp .L140
-.L139:
+    jmp .L143
+.L142:
     xor eax, eax
-.L140:
+.L143:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L138
+    jz .L141
     push qword [rbp-16]
     call f_jcast_GearJoint ; jsig I>I
     add rsp, 8
@@ -3827,24 +4155,24 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L141
+    jz .L144
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L144:
+    jmp .L145
 .L141:
-    jmp .L142
-.L138:
     cmp qword [g_jexc], 0
-    je .L143
+    je .L146
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L144
-.L143:
+    jmp .L147
+.L146:
     push qword [rbp-8]
     push qword [rbp-16]
     call f_jclass ; jsig I>I
@@ -3854,7 +4182,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L146
+    jz .L149
     push qword [rbp-24]
     lea rax, [jlso_ff73019974f05e2f5773]
     shr rax, 3
@@ -3862,7 +4190,7 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L146
+    jz .L149
     xor eax, eax
     cvtsi2sd xmm0, rax
     movq rax, xmm0
@@ -3875,17 +4203,17 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     movq xmm0, rax
     movq xmm1, rcx
     ucomisd xmm0, xmm1
-    jbe .L146
+    jbe .L149
     mov eax, 1
-    jmp .L147
-.L146:
+    jmp .L150
+.L149:
     xor eax, eax
-.L147:
+.L150:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L145
+    jz .L148
     push qword [rbp-16]
     call f_jcast_RopeJoint ; jsig I>I
     add rsp, 8
@@ -3907,33 +4235,33 @@ f_GDPhysicsJointSettings__s_update_4__pOSDD: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L148
+    jz .L151
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
+.L151:
+    jmp .L152
 .L148:
-    jmp .L149
-.L145:
     cmp qword [g_jexc], 0
-    je .L150
+    je .L153
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L150:
-.L149:
-.L144:
-.L142:
-.L137:
-.L121:
-.L105:
-.L77:
-.L54:
-.L40:
-.L26:
+.L153:
+.L152:
+.L147:
+.L145:
+.L140:
+.L124:
+.L108:
+.L80:
+.L57:
+.L43:
+.L29:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I

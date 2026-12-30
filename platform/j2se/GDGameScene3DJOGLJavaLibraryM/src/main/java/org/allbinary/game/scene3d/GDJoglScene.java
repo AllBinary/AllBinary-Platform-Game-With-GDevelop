@@ -19,13 +19,6 @@ import org.json.me.JSONObject;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.ServiceLoader;
-import java.util.Properties;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.locks.LockSupport;
 import javax.imageio.ImageIO;
@@ -43,7 +36,7 @@ import org.eclipse.swt.widgets.Event;
 import org.eclipse.swt.widgets.Shell;
 
 /** J2SE renderer and input services for generated native Scene3D layouts. */
-public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implements GLEventListener, GDSceneCar3D.World {
+public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implements GLEventListener, GDSceneCar3D.World, GDSceneMeshQuery<GDJoglScene.Piece> {
     @Override public ArrayList<Piece> bodies() { return this.pieces; }
     @Override public void contact() { this.contacts++; }
     @Override public void vehicleMotion(final double speed,final double steering) {
@@ -373,12 +366,35 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
         return items;
     }
     protected GDSceneGridPath navigator(final String name) { return this.navigator(this.first(name)); }
+    private static final class JoglGridCallbacks implements GDSceneHeightQuery, GDSceneTerrainAvailable, Runnable {
+        private final GDJoglScene scene;
+
+        JoglGridCallbacks(final GDJoglScene scene) {
+            this.scene = scene;
+        }
+
+        public double applyAsDouble(final double x, final double y) {
+            return this.scene.terrainZ(x, y);
+        }
+
+        public boolean getAsBoolean() {
+            return !this.scene.terrains.isEmpty();
+        }
+
+        public void run() {
+            this.scene.paths++;
+        }
+    }
+
     protected GDSceneGridPath navigator(final Piece actor) {
-        return this.navigation.computeIfAbsent(actor, key -> {
-            final GDSceneGridPath path = new GDSceneGridPath(this.pieces,key,this::terrainZ,() -> !this.terrains.isEmpty(),() -> this.paths++);
+        GDSceneGridPath path = this.navigation.get(actor);
+        if (path == null) {
+            final JoglGridCallbacks callbacks = new JoglGridCallbacks(this);
+            path = new GDSceneGridPath(this.pieces, actor, callbacks, callbacks, callbacks);
             path.provider(this.navigationProvider);
-            return path;
-        });
+            this.navigation.put(actor, path);
+        }
+        return path;
     }
     protected boolean inRange(final String name,final String other,final double radius,final boolean beforeNearest) {
         if (this.count(other)==0) { return false; }
@@ -766,9 +782,15 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
     }
 
     protected final ArrayList<GDChoiceDialog> dialogs=new ArrayList<>();
-    final GDSceneSphereMotion<Piece> spheres=new GDSceneSphereMotion<>(this.pieces,this.selection,
-            piece -> this.meshes.get(piece.asset).collisionFaces(piece.width,piece.height,piece.depth,piece.modelRotationZ,piece.modelRotationX),
-            piece -> this.meshes.get(piece.asset).collisionTriangles(piece.width,piece.height,piece.depth,piece.modelRotationZ,piece.modelRotationX));
+    final GDSceneSphereMotion<Piece> spheres=new GDSceneSphereMotion<Piece>(this.pieces,this.selection,this);
+
+    public ArrayList<double[]> meshBounds(final Piece piece) {
+        return this.meshes.get(piece.asset).collisionFaces(piece.width,piece.height,piece.depth,piece.modelRotationZ,piece.modelRotationX);
+    }
+
+    public ArrayList<double[]> meshTriangles(final Piece piece) {
+        return this.meshes.get(piece.asset).collisionTriangles(piece.width,piece.height,piece.depth,piece.modelRotationZ,piece.modelRotationX);
+    }
 
 
     public boolean visibleLayer(final String name) { return !this.hiddenLayers.contains(name); }
@@ -1675,7 +1697,7 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
     protected GDJoglScene nextScene(final int index) throws Exception { throw new IllegalArgumentException("Unknown scene "+index); }
 
     private void prepareScene() {
-        this.bindStorage(this.title,LocalSaves::get,LocalSaves::put);
+        this.bindStorage(this.title,new GDSceneFileStorage());
         if (this.overlays.enabled) {
             for (final Piece type : this.templates.values()) { this.templateDefaults.put(type,new HashMap<>(type.variables)); }
         }
@@ -1737,38 +1759,6 @@ public class GDJoglScene extends GDSceneDisplayState<GDJoglScene.Piece> implemen
                 }
             }
         } finally { display.dispose(); }
-    }
-
-    /** File and group names from project events are property keys, never filesystem paths. */
-    private static final class LocalSaves {
-        private static final Path FILE=Paths.get(System.getProperty("user.home"),".allbinary","scene3d.properties");
-
-        private static Properties read() {
-            final Properties data=new Properties();
-            if (!Files.exists(LocalSaves.FILE)) { return data; }
-            try (final InputStream stream=Files.newInputStream(LocalSaves.FILE)) {
-                data.load(stream);
-                return data;
-            } catch (final IOException error) { throw new IllegalStateException("Read scene storage",error); }
-        }
-
-        static synchronized String get(final String key) {
-            return LocalSaves.read().getProperty(key,"");
-        }
-
-        static synchronized void put(final String key,final String value) {
-            final Properties data=LocalSaves.read();
-            if (value.equals(data.getProperty(key))) { return; }
-            data.setProperty(key,value);
-            try {
-                final Path folder=Files.createDirectories(LocalSaves.FILE.getParent());
-                final Path staging=Files.createTempFile(folder,"scene3d-", ".tmp");
-                try {
-                    try (final OutputStream stream=Files.newOutputStream(staging)) { data.store(stream,"AllBinary Scene3D"); }
-                    Files.move(staging,LocalSaves.FILE,StandardCopyOption.REPLACE_EXISTING);
-                } finally { Files.deleteIfExists(staging); }
-            } catch (final IOException error) { throw new IllegalStateException("Write scene storage",error); }
-        }
     }
 
     @Override public void init(final GLAutoDrawable drawable) {

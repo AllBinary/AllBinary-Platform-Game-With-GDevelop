@@ -3,6 +3,7 @@
 
 ; jclass GDObjectSpawner extends Object
 ; jfield GDObjectSpawner children maximum offsetX offsetY last full unlimited capacity period spawned
+; jreflect GDObjectSpawner children:18:ArrayList maximum:2:int offsetX:2:int offsetY:2:int last:2:long full:2:boolean unlimited:2:boolean capacity:0:int period:0:double spawned:0:boolean
 ; jprim GDObjectSpawner maximum offsetX offsetY last full unlimited capacity period spawned
 ; jfref GDObjectSpawner children:ArrayList
 section .data

@@ -3,6 +3,7 @@
 
 ; jclass GDInstructionState extends Object
 ; jfield GDInstructionState dialogue layerManager variables quests layerTimeScale cameraZooms dungeonLayers cameraAngles cameraX cameraY originalColors effects storage down pressed released releasedControllers voiceRecognition controllerPresses controllerReleases heldButtons controllerDown sceneStarted fades responses heldEvents opened resumed touchStarted attracted curves swipe objectSwipe touchStarts touchEnds layerListMap touchPoints structureStrings clickedObject pressedPoints clickStarts clickEnds layersVisible disabledBehaviors bombCandidates stacks flipNames spritePoints reflections pressedButton pressNumber randomIndex selectorStart switches previousSwitches selectedTool shadows panelControls eventForces joystickPads stickAngles touchSticks idlePoint dialogs titleClicks orbits sceneFractions eventNumbers groupCamera drags dropped dragOrigins dragReturns cancelledDrags spawners linkMotion sliderValues sliderMaximum viewControls controlPointers sampledX sampledY sampledColor sampled strokeLayers strokeBackground displayImageUnavailable noise fieldPaths noiseFrequencies noiseOctaves noisePersistence noiseLacunarity rayX rayY rayZ rayDX rayDY rayDZ intersectionX intersectionY hasViewRay cameraPitch cameraYaw relativePointer timeScale dialogueDelta orientationListening orientationAvailable orientationFromDevice alpha beta gamma saves flock vibration sceneMillis objectTimers tweens cursorSampleFrame lastCursorMotion cursorX cursorY movedCursor deferred timerStarts pausedTimers sceneRemainder layerRemainders layerDeltas frameTimes framesPerSecond frameIndex generation lights topDown roomCamera unitSelection sliderNumbers paths navigation flashes platforms hedgehog worlds jointConnectors externalX externalY worldImages followedViews followLimits lastPressedCode keySeen polledLetters controllerNames controllerButtons lastButtonIds stickPositions pollsSpace pollsControl releasedGroups linkedPresses nearestByNode instanceRandom instancePicks oscillations attachments depthOffsets creationDepths initialDepthPending initialDepthChecked
+; jreflect GDInstructionState dialogue:16:GDDialogueTree layerManager:1:AllBinaryGameLayerManager variables:16:GDInstructionVariables quests:17:GDQuestUI layerTimeScale:16:HashMap cameraZooms:18:HashMap dungeonLayers:16:HashSet cameraAngles:16:HashMap cameraX:16:HashMap cameraY:16:HashMap originalColors:16:WeakHashMap effects:16:WeakHashMap storage:18:HashMap down:18:HashSet pressed:18:HashSet released:18:HashSet releasedControllers:18:HashSet voiceRecognition:0:GDVoiceRecognition controllerPresses:18:HashMap controllerReleases:18:HashMap heldButtons:18:HashMap controllerDown:18:HashMap sceneStarted:0:boolean fades:18:ArrayList responses:18:ConcurrentLinkedQueue heldEvents:18:HashSet opened:2:boolean resumed:1:boolean touchStarted:1:boolean attracted:16:WeakHashMap curves:17:GDCurvePath swipe:16:Swipe objectSwipe:16:Swipe touchStarts:18:ArrayList touchEnds:18:HashSet layerListMap:17:HashMap touchPoints:18:HashMap structureStrings:17:HashMap clickedObject:0:String pressedPoints:18:HashMap clickStarts:18:ArrayList clickEnds:18:ArrayList layersVisible:18:HashMap disabledBehaviors:18:WeakHashMap bombCandidates:16:ArrayList stacks:18:WeakHashMap flipNames:18:WeakHashMap spritePoints:18:HashMap reflections:16:WeakHashMap pressedButton:2:int pressNumber:2:long randomIndex:2:int selectorStart:2:long switches:18:WeakHashMap previousSwitches:18:WeakHashMap selectedTool:0:String shadows:16:HashMap panelControls:17:GDPanelControls eventForces:17:GDEventForces joystickPads:18:HashMap stickAngles:18:HashMap touchSticks:18:HashMap idlePoint:18:GPoint dialogs:17:Values titleClicks:16:HashMap orbits:16:WeakHashMap sceneFractions:16:HashMap eventNumbers:16:HashMap groupCamera:2:boolean drags:18:HashMap dropped:18:HashSet dragOrigins:18:WeakHashMap dragReturns:18:HashMap cancelledDrags:18:HashSet spawners:18:WeakHashMap linkMotion:16:WeakHashMap sliderValues:16:WeakHashMap sliderMaximum:16:WeakHashMap viewControls:18:ArrayList controlPointers:18:HashMap sampledX:2:int sampledY:2:int sampledColor:2:int sampled:2:boolean strokeLayers:18:ArrayList strokeBackground:2:int displayImageUnavailable:2:boolean noise:16:GDNoise2D fieldPaths:16:WeakHashMap noiseFrequencies:16:HashMap noiseOctaves:16:HashMap noisePersistence:16:HashMap noiseLacunarity:16:HashMap rayX:0:double rayY:0:double rayZ:0:double rayDX:0:double rayDY:0:double rayDZ:0:double intersectionX:0:double intersectionY:0:double hasViewRay:0:boolean cameraPitch:0:double cameraYaw:0:double relativePointer:16:GDRelativePointer timeScale:1:double dialogueDelta:0:double orientationListening:66:boolean orientationAvailable:66:boolean orientationFromDevice:66:boolean alpha:66:double beta:66:double gamma:66:double saves:16:GDSceneSave flock:17:GDFlock vibration:17:GDDeviceVibration sceneMillis:66:long objectTimers:18:WeakHashMap tweens:16:GDPositionTweens cursorSampleFrame:2:long lastCursorMotion:2:long cursorX:2:int cursorY:2:int movedCursor:2:boolean deferred:18:ArrayList timerStarts:18:HashMap pausedTimers:18:HashMap sceneRemainder:2:double layerRemainders:18:HashMap layerDeltas:18:HashMap frameTimes:18:ArrayDeque framesPerSecond:2:double frameIndex:2:long generation:2:int lights:17:GDLightMap topDown:17:GDTopDownMotion roomCamera:16:GDRoomCamera unitSelection:16:GDRtsSelection sliderNumbers:16:HashMap paths:17:GDPathMotion navigation:17:GDPathMotion flashes:18:WeakHashMap platforms:17:GDPlatformMotion hedgehog:17:GDHedgehogMotion worlds:18:ArrayList jointConnectors:18:WeakHashMap externalX:2:int externalY:2:int worldImages:18:HashMap followedViews:18:HashMap followLimits:18:HashMap lastPressedCode:2:int keySeen:2:boolean polledLetters:2:int controllerNames:18:HashMap controllerButtons:18:HashMap lastButtonIds:18:HashMap stickPositions:18:HashMap pollsSpace:2:boolean pollsControl:2:boolean releasedGroups:16:HashMap linkedPresses:18:ArrayDeque nearestByNode:16:HashMap instanceRandom:16:Random instancePicks:18:HashMap oscillations:18:WeakHashMap attachments:18:WeakHashMap depthOffsets:18:HashMap creationDepths:18:HashMap initialDepthPending:2:boolean initialDepthChecked:2:boolean
 ; jprim GDInstructionState sceneStarted opened resumed touchStarted pressedButton pressNumber randomIndex selectorStart groupCamera sampledX sampledY sampledColor sampled strokeBackground displayImageUnavailable rayX rayY rayZ rayDX rayDY rayDZ intersectionX intersectionY hasViewRay cameraPitch cameraYaw timeScale dialogueDelta orientationListening orientationAvailable orientationFromDevice alpha beta gamma sceneMillis cursorSampleFrame lastCursorMotion cursorX cursorY movedCursor sceneRemainder framesPerSecond frameIndex generation externalX externalY lastPressedCode keySeen polledLetters pollsSpace pollsControl initialDepthPending initialDepthChecked
 ; jfref GDInstructionState dialogue:GDDialogueTree layerManager:AllBinaryGameLayerManager variables:GDInstructionVariables quests:GDQuestUI layerTimeScale:HashMap cameraZooms:HashMap dungeonLayers:HashSet cameraAngles:HashMap cameraX:HashMap cameraY:HashMap originalColors:WeakHashMap effects:WeakHashMap storage:HashMap down:HashSet pressed:HashSet released:HashSet releasedControllers:HashSet voiceRecognition:GDVoiceRecognition controllerPresses:HashMap controllerReleases:HashMap heldButtons:HashMap controllerDown:HashMap fades:ArrayList responses:ConcurrentLinkedQueue heldEvents:HashSet attracted:WeakHashMap curves:GDCurvePath swipe:Swipe objectSwipe:Swipe touchStarts:ArrayList touchEnds:HashSet layerListMap:HashMap touchPoints:HashMap structureStrings:HashMap clickedObject:String pressedPoints:HashMap clickStarts:ArrayList clickEnds:ArrayList layersVisible:HashMap disabledBehaviors:WeakHashMap bombCandidates:ArrayList stacks:WeakHashMap flipNames:WeakHashMap spritePoints:HashMap reflections:WeakHashMap switches:WeakHashMap previousSwitches:WeakHashMap selectedTool:String shadows:HashMap panelControls:GDPanelControls eventForces:GDEventForces joystickPads:HashMap stickAngles:HashMap touchSticks:HashMap idlePoint:GPoint dialogs:Values titleClicks:HashMap orbits:WeakHashMap sceneFractions:HashMap eventNumbers:HashMap drags:HashMap dropped:HashSet dragOrigins:WeakHashMap dragReturns:HashMap cancelledDrags:HashSet spawners:WeakHashMap linkMotion:WeakHashMap sliderValues:WeakHashMap sliderMaximum:WeakHashMap viewControls:ArrayList controlPointers:HashMap strokeLayers:ArrayList noise:GDNoise2D fieldPaths:WeakHashMap noiseFrequencies:HashMap noiseOctaves:HashMap noisePersistence:HashMap noiseLacunarity:HashMap relativePointer:GDRelativePointer saves:GDSceneSave flock:GDFlock vibration:GDDeviceVibration objectTimers:WeakHashMap tweens:GDPositionTweens deferred:ArrayList timerStarts:HashMap pausedTimers:HashMap layerRemainders:HashMap layerDeltas:HashMap frameTimes:ArrayDeque lights:GDLightMap topDown:GDTopDownMotion roomCamera:GDRoomCamera unitSelection:GDRtsSelection sliderNumbers:HashMap paths:GDPathMotion navigation:GDPathMotion flashes:WeakHashMap platforms:GDPlatformMotion hedgehog:GDHedgehogMotion worlds:ArrayList jointConnectors:WeakHashMap worldImages:HashMap followedViews:HashMap followLimits:HashMap controllerNames:HashMap controllerButtons:HashMap lastButtonIds:HashMap stickPositions:HashMap releasedGroups:HashMap linkedPresses:ArrayDeque nearestByNode:HashMap instanceRandom:Random instancePicks:HashMap oscillations:WeakHashMap attachments:WeakHashMap depthOffsets:HashMap creationDepths:HashMap
 section .data
@@ -37353,6 +37354,7 @@ f_GDInstructionState__m_request_7__pSSSSSSA__xString_String_String_String_String
 
 ; jclass Swipe extends Object
 ; jfield Swipe enabled active pointer start end endFrame x y lastX lastY layer
+; jreflect Swipe enabled:0:boolean active:0:boolean pointer:0:int start:0:long end:0:long endFrame:0:long x:0:int y:0:int lastX:0:int lastY:0:int layer:0:String
 ; jprim Swipe enabled active pointer start end endFrame x y lastX lastY
 ; jfref Swipe layer:String
 ; jouter Swipe GDInstructionState
@@ -38877,6 +38879,7 @@ f_Swipe__m_direction_1__pS: ; jsig II>I
 
 ; jclass Orbit extends Object
 ; jfield Orbit quantity speed radiusX radiusY spin angle depth fillGap offsets
+; jreflect Orbit quantity:0:double speed:0:double radiusX:0:double radiusY:0:double spin:0:double angle:0:double depth:0:int fillGap:0:boolean offsets:16:WeakHashMap
 ; jprim Orbit quantity speed radiusX radiusY spin angle depth fillGap
 ; jfref Orbit offsets:WeakHashMap
 ; jouter Orbit GDInstructionState
@@ -40021,6 +40024,7 @@ f_Orbit__m_animate_4__pOOOD__xGDInstructionState_GDGameLayer_GDExtensionObjectLi
 
 ; jclass GDInstructionState_Drag extends Object
 ; jfield GDInstructionState_Drag layer behavior offsetX offsetY
+; jreflect GDInstructionState_Drag layer:16:GDGameLayer behavior:16:String offsetX:16:int offsetY:16:int
 ; jprim GDInstructionState_Drag offsetX offsetY
 ; jfref GDInstructionState_Drag layer:GDGameLayer behavior:String
 ; jouter GDInstructionState_Drag GDInstructionState
@@ -40248,6 +40252,7 @@ f_GDInstructionState_Drag__new_4: ; jsig IIII>I
 
 ; jclass GDInstructionState_DragOrigin extends Object
 ; jfield GDInstructionState_DragOrigin anyType behavior x y
+; jreflect GDInstructionState_DragOrigin anyType:16:GDObject behavior:16:String x:16:int y:16:int
 ; jprim GDInstructionState_DragOrigin x y
 ; jfref GDInstructionState_DragOrigin anyType:GDObject behavior:String
 ; jouter GDInstructionState_DragOrigin GDInstructionState
@@ -40641,6 +40646,7 @@ f_OrientationSource__m_update_2__pOZ__xGDInstructionState_boolean: ; jsig III>I
 
 ; jclass GDInstructionState_ObjectTimer extends Object
 ; jfield GDInstructionState_ObjectTimer start pausedAt
+; jreflect GDInstructionState_ObjectTimer start:0:long pausedAt:0:long
 ; jprim GDInstructionState_ObjectTimer start pausedAt
 ; jouter GDInstructionState_ObjectTimer GDInstructionState
 section .data
@@ -40863,6 +40869,7 @@ f_GDInstructionState_ObjectTimer__m_elapsed_1__pL: ; jsig II>I
 
 ; jclass GDInstructionState_DeferredCall extends Object
 ; jfield GDInstructionState_DeferredCall due action
+; jreflect GDInstructionState_DeferredCall due:16:long action:16:Runnable
 ; jprim GDInstructionState_DeferredCall due
 ; jfref GDInstructionState_DeferredCall action:Runnable
 ; jouter GDInstructionState_DeferredCall GDInstructionState
@@ -41036,6 +41043,7 @@ f_GDInstructionState_DeferredCall__new_2: ; jsig II>I
 
 ; jclass GDInstructionState_LinkedPress extends Object
 ; jfield GDInstructionState_LinkedPress slots sourceSlot targetSlot previousSource previousTarget previousPicks
+; jreflect GDInstructionState_LinkedPress slots:18:GDGameLayer[] sourceSlot:18:int targetSlot:18:int previousSource:18:GDGameLayer previousTarget:18:GDGameLayer previousPicks:18:HashMap
 ; jprim GDInstructionState_LinkedPress sourceSlot targetSlot
 ; jfref GDInstructionState_LinkedPress slots:GDGameLayer[] previousSource:GDGameLayer previousTarget:GDGameLayer previousPicks:HashMap
 ; jouter GDInstructionState_LinkedPress GDInstructionState
@@ -41275,6 +41283,7 @@ f_GDInstructionState_LinkedPress__new_4: ; jsig IIII>I
 
 ; jclass GDInstructionState_Attachment extends Object
 ; jfield GDInstructionState_Attachment base dx dy start offset baseX baseY lastX lastY
+; jreflect GDInstructionState_Attachment base:16:GDGameLayer dx:16:int dy:16:int start:16:int offset:16:int baseX:16:float baseY:16:float lastX:0:float lastY:0:float
 ; jprim GDInstructionState_Attachment dx dy start offset baseX baseY lastX lastY
 ; jfref GDInstructionState_Attachment base:GDGameLayer
 ; jouter GDInstructionState_Attachment GDInstructionState
@@ -42210,6 +42219,7 @@ f_GDInstructionState_Attachment__m_apply_1__pO__xGDGameLayer: ; jsig II>I
 
 ; jclass GDInstructionState_Fade extends Object
 ; jfield GDInstructionState_Fade channels index channel initial target start duration
+; jreflect GDInstructionState_Fade channels:18:HashMap index:18:int channel:18:Channel initial:18:int target:18:int start:18:long duration:18:long
 ; jprim GDInstructionState_Fade index initial target start duration
 ; jfref GDInstructionState_Fade channels:HashMap channel:Channel
 ; jouter GDInstructionState_Fade GDInstructionState
@@ -42678,6 +42688,7 @@ f_GDInstructionState_Fade__m_step_1__pL: ; jsig II>I
 
 ; jclass GDInstructionState_Response extends Object
 ; jfield GDInstructionState_Response generation destination body continuation
+; jreflect GDInstructionState_Response generation:16:int destination:16:String body:16:String continuation:16:GDNode[]
 ; jprim GDInstructionState_Response generation
 ; jfref GDInstructionState_Response destination:String body:String continuation:GDNode[]
 ; jouter GDInstructionState_Response GDInstructionState

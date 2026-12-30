@@ -27,6 +27,7 @@
 
 ; jclass GD0SpecialAnimationTouchImageResources extends SpecialAnimation
 ; jfield GD0SpecialAnimationTouchImageResources imageCopyUtil imageScaleUtil imageCache gdResources animationInterfaceFactoryInterfaceFactory
+; jreflect GD0SpecialAnimationTouchImageResources imageCopyUtil:18:ImageCopyUtil imageScaleUtil:18:ImageScaleUtil imageCache:18:ImageCache gdResources:18:GDResources animationInterfaceFactoryInterfaceFactory:18:GD0SpecialAnimationResources
 ; jfref GD0SpecialAnimationTouchImageResources imageCopyUtil:ImageCopyUtil imageScaleUtil:ImageScaleUtil imageCache:ImageCache gdResources:GDResources animationInterfaceFactoryInterfaceFactory:GD0SpecialAnimationResources
 section .data
 g_GD0SpecialAnimationTouchImageResources__sinit: dq 0
@@ -457,7 +458,11 @@ f_GD0SpecialAnimationTouchImageResources__init_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -469,11 +474,7 @@ f_GD0SpecialAnimationTouchImageResources__new_0: ; jsig &gt;I
     mov rbp, rsp
     sub rsp, 16
     call f_GD0SpecialAnimationTouchImageResources__clinit ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    cmp qword [g_jexc], 0
+    cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
     jmp .ret
@@ -728,6 +729,7 @@ f_GD0SpecialAnimationTouchImageResources__m_validateSprites_3__pSAA__xString_Str
 
 ; jclass GD1SpecialAnimationTouchImageResources extends SpecialAnimation
 ; jfield GD1SpecialAnimationTouchImageResources imageCopyUtil imageScaleUtil imageCache gdResources animationInterfaceFactoryInterfaceFactory
+; jreflect GD1SpecialAnimationTouchImageResources imageCopyUtil:18:ImageCopyUtil imageScaleUtil:18:ImageScaleUtil imageCache:18:ImageCache gdResources:18:GDResources animationInterfaceFactoryInterfaceFactory:18:GD1SpecialAnimationResources
 ; jfref GD1SpecialAnimationTouchImageResources imageCopyUtil:ImageCopyUtil imageScaleUtil:ImageScaleUtil imageCache:ImageCache gdResources:GDResources animationInterfaceFactoryInterfaceFactory:GD1SpecialAnimationResources
 section .data
 g_GD1SpecialAnimationTouchImageResources__sinit: dq 0
@@ -1158,7 +1160,11 @@ f_GD1SpecialAnimationTouchImageResources__init_0: ; jsig I&gt;I
     mov rax, 4607182418800017408 ; 1.0
     push rax
     mov rax, 4607182418800017408 ; 1.0
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    push rax
     call f_jm_getGameScale_3__hDDD__xfloat_float_float ; jsig IIII&gt;I
     add rsp, 32
     mov [rbp-48], rax
@@ -1168,11 +1174,7 @@ f_GD1SpecialAnimationTouchImageResources__init_0: ; jsig I&gt;I
     test rax, rax
     jz .L7
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret

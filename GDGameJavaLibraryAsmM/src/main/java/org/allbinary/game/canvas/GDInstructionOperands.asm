@@ -3,6 +3,7 @@
 
 ; jclass GDInstructionOperands extends Object
 ; jfield GDInstructionOperands scene game state variables util arguments selection other context selected nearestNode instanceFilters pointerSource pointerSelection countLayers positionFilters pointOffsetX pointOffsetY
+; jreflect GDInstructionOperands scene:16:GDSceneGlobals game:16:GDGlobals state:16:GDInstructionState variables:16:GDInstructionVariables util:16:GDUtil arguments:16:HashMap selection:16:ArrayList other:18:ArrayList context:0:GDGameLayer[] selected:0:int nearestNode:0:int instanceFilters:0:int[] pointerSource:0:boolean pointerSelection:0:String countLayers:18:ArrayList positionFilters:18:ArrayList pointOffsetX:0:int pointOffsetY:0:int
 ; jprim GDInstructionOperands selected nearestNode pointerSource pointOffsetX pointOffsetY
 ; jfref GDInstructionOperands scene:GDSceneGlobals game:GDGlobals state:GDInstructionState variables:GDInstructionVariables util:GDUtil arguments:HashMap selection:ArrayList other:ArrayList context:GDGameLayer[] instanceFilters:int[] pointerSelection:String countLayers:ArrayList positionFilters:ArrayList
 section .data
@@ -28159,6 +28160,7 @@ f_GDInstructionOperands__m_number_1__pS: ; jsig II>I
 
 ; jclass GDInstructionOperands_PositionFilter extends Object
 ; jfield GDInstructionOperands_PositionFilter target horizontal op threshold inverted
+; jreflect GDInstructionOperands_PositionFilter target:16:String horizontal:16:boolean op:16:String threshold:16:String inverted:16:boolean
 ; jprim GDInstructionOperands_PositionFilter horizontal inverted
 ; jfref GDInstructionOperands_PositionFilter target:String op:String threshold:String
 ; jouter GDInstructionOperands_PositionFilter GDInstructionOperands

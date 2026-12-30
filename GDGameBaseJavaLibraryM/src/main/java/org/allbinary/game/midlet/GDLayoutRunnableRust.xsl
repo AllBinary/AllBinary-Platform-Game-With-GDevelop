@@ -61,8 +61,8 @@ macro_rules! jcall {
 pub struct GDGamePhase1CanvasRunnable {
     pub logUtil: Option&lt;Rc&lt;RefCell&lt;LogUtil&gt;&gt;&gt;,
     pub commonStrings: Option&lt;Rc&lt;RefCell&lt;CommonStrings&gt;&gt;&gt;,
-    pub demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;GDGameMIDlet&gt;&gt;&gt;,
-    pub hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;, Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;,
+    pub demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::GDGameMIDlet::GDGameMIDletDyn&gt;&gt;&gt;,
+    pub hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt;,
     pub startGameMidletEvent: Option&lt;Rc&lt;RefCell&lt;DemoGameMidletEvent&gt;&gt;&gt;,
 }
 
@@ -77,24 +77,25 @@ impl GDGamePhase1CanvasRunnable {
     }
     
 
-    pub fn new_struct(mut demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;DemoGameMidlet&gt;&gt;&gt;, mut hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;, Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;) -&gt; Self {
-        let mut this = Self {
-            logUtil: None,
-            commonStrings: None,
-            demoGameMidlet: None,
-            hashtable: None,
-            startGameMidletEvent: None,
-        };
-        this.logUtil = LogUtil::getInstance();
-        this.commonStrings = CommonStrings::getInstance();
-        this.demoGameMidlet = (demoGameMidlet).clone();
-        this.hashtable = hashtable.clone();
-        this
+    pub fn new_struct(mut demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn&gt;&gt;&gt;, mut hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt;) -&gt; Self {
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(demoGameMidlet, hashtable);
+        java_value
     }
 
-    pub fn new(mut demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;DemoGameMidlet&gt;&gt;&gt;, mut hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;, Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(demoGameMidlet.clone(), hashtable.clone()))));
-            jcall!(this).startGameMidletEvent = { let java_value = (DemoGameMidletEvent::new((|java_value: Option&lt;Rc&lt;RefCell&lt;_&gt;&gt;&gt;| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box&lt;dyn std::any::Any&gt;))))(this.clone()), ({ let java_field = jcall!(DemoGameMidletStateFactory::DemoGameMidletStateFactory::getInstance()).START_GAME.clone(); java_field }).clone())).clone(); java_value };
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&amp;mut self, mut demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn&gt;&gt;&gt;, mut hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt;) {
+        let this: &amp;mut Self = self;
+        this.logUtil = LogUtil::getInstance();
+        this.commonStrings = CommonStrings::getInstance();
+        this.demoGameMidlet = (demoGameMidlet).clone().map(|reference| crate::java::lang::JavaSelf::java_self::&lt;dyn crate::org::allbinary::game::GDGameMIDlet::GDGameMIDletDyn&gt;(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
+        this.hashtable = hashtable.clone();
+        this.startGameMidletEvent = { let java_value = (DemoGameMidletEvent::new(crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::midlet::GDGamePhase1CanvasRunnable::GDGamePhase1CanvasRunnable&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))), { let java_argument = ({ let java_field = jcall!(DemoGameMidletStateFactory::DemoGameMidletStateFactory::getInstance()).START_GAME.clone(); java_field }).clone(); java_argument })).clone(); java_value };
+    }
+
+    pub fn new(mut demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn&gt;&gt;&gt;, mut hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(demoGameMidlet, hashtable);
         this
     }
     
@@ -102,20 +103,41 @@ impl GDGamePhase1CanvasRunnable {
     pub fn run(&amp;mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START_RUNNABLE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
-            { let java_receiver = self.demoGameMidlet.clone(); let java_arguments = (({ let java_field = jcall!(MyCommandsFactory::getInstance()).SET_DISPLAYABLE.clone(); java_field }).clone(), ProgressCanvasFactory::getInstance(),); jcall!(java_receiver).commandAction(java_arguments.0, java_arguments.1); };
+            { let java_arguments = ({ let java_argument = ({ let java_field = jcall!(MyCommandsFactory::getInstance()).SET_DISPLAYABLE.clone(); java_field }).clone(); java_argument }, { let java_argument = ProgressCanvasFactory::getInstance().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;&gt;); java_argument },); crate::javax::microedition::lcdui::CommandListener::CommandListener::commandAction(jcall!(self.demoGameMidlet), java_arguments.0, java_arguments.1) };
             jcall!(self.demoGameMidlet).stopGameCanvasRunnableInterface();
             { let java_receiver = self.demoGameMidlet.clone(); let java_arguments = (jcall!(self.demoGameMidlet).createGDGamePhase1CanvasRunnableInterface(),); jcall!(java_receiver).setGameCanvasRunnableInterface(java_arguments.0); };
-            jcall!(jcall!(self.demoGameMidlet).getGameCanvasRunnableInterface()).setLoadStateHashtable(self.hashtable.clone());
+            jcall!({ let receiver = jcall!(self.demoGameMidlet).getGameCanvasRunnableInterface(); receiver }).setLoadStateHashtable(self.hashtable.clone());
             jcall!(self.demoGameMidlet).startGameCanvasRunnableInterface();
-            jcall!(DemoGameMidletEventHandler::DemoGameMidletEventHandler::getInstance()).fireEvent(self.startGameMidletEvent.clone());
+            { let java_arguments = (self.startGameMidletEvent.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn&gt;&gt;),); crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface::fireEvent(jcall!(DemoGameMidletEventHandler::DemoGameMidletEventHandler::getInstance()), java_arguments.0) };
             jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).END_RUNNABLE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
         })) {
             Ok(_) =&gt; {}
             Err(e) =&gt; {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
 
-            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone(), e.clone());
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDGamePhase1CanvasRunnable ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            demoGameMidlet: None,
+            hashtable: None,
+            startGameMidletEvent: None,
         }
     }
 }
@@ -164,8 +186,8 @@ macro_rules! jcall {
 pub struct GDGameTitleCanvasRunnable {
     pub logUtil: Option&lt;Rc&lt;RefCell&lt;LogUtil&gt;&gt;&gt;,
     pub commonStrings: Option&lt;Rc&lt;RefCell&lt;CommonStrings&gt;&gt;&gt;,
-    pub demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;GDGameMIDlet&gt;&gt;&gt;,
-    pub hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;, Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;,
+    pub demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::GDGameMIDlet::GDGameMIDletDyn&gt;&gt;&gt;,
+    pub hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt;,
     pub startGameMidletEvent: Option&lt;Rc&lt;RefCell&lt;DemoGameMidletEvent&gt;&gt;&gt;,
 }
 
@@ -180,24 +202,25 @@ impl GDGameTitleCanvasRunnable {
     }
     
 
-    pub fn new_struct(mut demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;DemoGameMidlet&gt;&gt;&gt;, mut hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;, Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;) -&gt; Self {
-        let mut this = Self {
-            logUtil: None,
-            commonStrings: None,
-            demoGameMidlet: None,
-            hashtable: None,
-            startGameMidletEvent: None,
-        };
-        this.logUtil = LogUtil::getInstance();
-        this.commonStrings = CommonStrings::getInstance();
-        this.demoGameMidlet = (demoGameMidlet).clone();
-        this.hashtable = hashtable.clone();
-        this
+    pub fn new_struct(mut demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn&gt;&gt;&gt;, mut hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt;) -&gt; Self {
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(demoGameMidlet, hashtable);
+        java_value
     }
 
-    pub fn new(mut demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;DemoGameMidlet&gt;&gt;&gt;, mut hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;, Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(demoGameMidlet.clone(), hashtable.clone()))));
-            jcall!(this).startGameMidletEvent = { let java_value = (DemoGameMidletEvent::new((|java_value: Option&lt;Rc&lt;RefCell&lt;_&gt;&gt;&gt;| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box&lt;dyn std::any::Any&gt;))))(this.clone()), ({ let java_field = jcall!(DemoGameMidletStateFactory::DemoGameMidletStateFactory::getInstance()).START_GAME.clone(); java_field }).clone())).clone(); java_value };
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&amp;mut self, mut demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn&gt;&gt;&gt;, mut hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt;) {
+        let this: &amp;mut Self = self;
+        this.logUtil = LogUtil::getInstance();
+        this.commonStrings = CommonStrings::getInstance();
+        this.demoGameMidlet = (demoGameMidlet).clone().map(|reference| crate::java::lang::JavaSelf::java_self::&lt;dyn crate::org::allbinary::game::GDGameMIDlet::GDGameMIDletDyn&gt;(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
+        this.hashtable = hashtable.clone();
+        this.startGameMidletEvent = { let java_value = (DemoGameMidletEvent::new(crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::midlet::GDGameTitleCanvasRunnable::GDGameTitleCanvasRunnable&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))), { let java_argument = ({ let java_field = jcall!(DemoGameMidletStateFactory::DemoGameMidletStateFactory::getInstance()).START_GAME.clone(); java_field }).clone(); java_argument })).clone(); java_value };
+    }
+
+    pub fn new(mut demoGameMidlet: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn&gt;&gt;&gt;, mut hashtable: Option&lt;Rc&lt;RefCell&lt;ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(demoGameMidlet, hashtable);
         this
     }
     
@@ -205,20 +228,41 @@ impl GDGameTitleCanvasRunnable {
     pub fn run(&amp;mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START_RUNNABLE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
-            { let java_receiver = self.demoGameMidlet.clone(); let java_arguments = (({ let java_field = jcall!(MyCommandsFactory::getInstance()).SET_DISPLAYABLE.clone(); java_field }).clone(), ProgressCanvasFactory::getInstance(),); jcall!(java_receiver).commandAction(java_arguments.0, java_arguments.1); };
+            { let java_arguments = ({ let java_argument = ({ let java_field = jcall!(MyCommandsFactory::getInstance()).SET_DISPLAYABLE.clone(); java_field }).clone(); java_argument }, { let java_argument = ProgressCanvasFactory::getInstance().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;&gt;); java_argument },); crate::javax::microedition::lcdui::CommandListener::CommandListener::commandAction(jcall!(self.demoGameMidlet), java_arguments.0, java_arguments.1) };
             jcall!(self.demoGameMidlet).stopGameCanvasRunnableInterface();
             { let java_receiver = self.demoGameMidlet.clone(); let java_arguments = (jcall!(self.demoGameMidlet).createGDGameTitleCanvasRunnableInterface(),); jcall!(java_receiver).setGameCanvasRunnableInterface(java_arguments.0); };
-            jcall!(jcall!(self.demoGameMidlet).getGameCanvasRunnableInterface()).setLoadStateHashtable(self.hashtable.clone());
+            jcall!({ let receiver = jcall!(self.demoGameMidlet).getGameCanvasRunnableInterface(); receiver }).setLoadStateHashtable(self.hashtable.clone());
             jcall!(self.demoGameMidlet).startGameCanvasRunnableInterface();
-            jcall!(DemoGameMidletEventHandler::DemoGameMidletEventHandler::getInstance()).fireEvent(self.startGameMidletEvent.clone());
+            { let java_arguments = (self.startGameMidletEvent.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn&gt;&gt;),); crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface::fireEvent(jcall!(DemoGameMidletEventHandler::DemoGameMidletEventHandler::getInstance()), java_arguments.0) };
             jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).END_RUNNABLE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
         })) {
             Ok(_) =&gt; {}
             Err(e) =&gt; {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
 
-            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone(), e.clone());
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDGameTitleCanvasRunnable ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            demoGameMidlet: None,
+            hashtable: None,
+            startGameMidletEvent: None,
         }
     }
 }

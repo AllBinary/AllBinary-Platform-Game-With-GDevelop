@@ -3,6 +3,7 @@
 
 ; jclass GDNativeDirectories extends GDDirectories
 ; jfield GDNativeDirectories desktop documents
+; jreflect GDNativeDirectories desktop:18:File documents:18:File
 ; jfref GDNativeDirectories desktop:File documents:File
 section .data
 g_GDNativeDirectories__sinit: dq 0

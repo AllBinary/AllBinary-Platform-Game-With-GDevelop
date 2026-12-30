@@ -3,6 +3,7 @@
 
 ; jclass GDAbilityBar extends Object
 ; jfield GDAbilityBar slots icons startX startY stepX stepY size width height stride pixels useKeys time
+; jreflect GDAbilityBar slots:18:ArrayList icons:18:ArrayList startX:2:int startY:2:int stepX:2:int stepY:2:int size:2:int width:2:int height:2:int stride:2:int pixels:2:int[] useKeys:2:boolean time:2:long
 ; jprim GDAbilityBar startX startY stepX stepY size width height stride useKeys time
 ; jfref GDAbilityBar slots:ArrayList icons:ArrayList pixels:int[]
 section .data
@@ -3081,6 +3082,7 @@ f_GDAbilityBar__m_paint_3__pOII__xGraphics_int_int: ; jsig IIII>I
 
 ; jclass GDAbilityBar_Slot extends Object
 ; jfield GDAbilityBar_Slot id name key icon interval deadline maximum charges locked highlighted triggered held
+; jreflect GDAbilityBar_Slot id:0:String name:0:String key:0:String icon:0:int interval:0:long deadline:0:long maximum:0:int charges:0:int locked:0:boolean highlighted:0:boolean triggered:0:boolean held:0:boolean
 ; jprim GDAbilityBar_Slot icon interval deadline maximum charges locked highlighted triggered held
 ; jfref GDAbilityBar_Slot id:String name:String key:String
 ; jouter GDAbilityBar_Slot GDAbilityBar

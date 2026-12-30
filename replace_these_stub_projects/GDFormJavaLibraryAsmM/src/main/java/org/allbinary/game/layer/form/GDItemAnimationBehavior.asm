@@ -3,6 +3,7 @@
 
 ; jclass GDItemAnimationBehavior extends GDAnimationBehaviorBase
 ; jfield GDItemAnimationBehavior gameKeyFactory hasFocus
+; jreflect GDItemAnimationBehavior gameKeyFactory:20:GameKeyFactory hasFocus:4:boolean
 ; jprim GDItemAnimationBehavior hasFocus
 ; jfref GDItemAnimationBehavior gameKeyFactory:GameKeyFactory
 section .data

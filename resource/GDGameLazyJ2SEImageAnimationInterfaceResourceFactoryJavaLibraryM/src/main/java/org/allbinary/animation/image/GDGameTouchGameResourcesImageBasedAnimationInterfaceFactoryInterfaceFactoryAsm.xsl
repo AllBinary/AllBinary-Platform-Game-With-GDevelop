@@ -27,6 +27,7 @@
 
 ; jclass GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory extends BaseResourceAnimationInterfaceFactoryInterfaceFactory
 ; jfield GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory pointFactory specialAnimationResources scale halfScale scaleTouchButtons animationScale
+; jreflect GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory pointFactory:18:PointFactory specialAnimationResources:18:GD0SpecialAnimationResources scale:18:float halfScale:18:float scaleTouchButtons:18:float animationScale:18:int
 ; jprim GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory scale halfScale scaleTouchButtons animationScale
 ; jfref GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory pointFactory:PointFactory specialAnimationResources:GD0SpecialAnimationResources
 section .data
@@ -436,18 +437,18 @@ f_GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__
     push rax
     push qword [rbp+32]
     call f_GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__uget_commonStrings ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    add rsp, 8
     push rax
     call f_jgetf_EXCEPTION ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
     push qword [rbp+32]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    call f_GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__uget_commonStrings ; jsig I&gt;I
+    call f_GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
@@ -716,6 +717,7 @@ f_GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__
 
 ; jclass GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory extends BaseResourceAnimationInterfaceFactoryInterfaceFactory
 ; jfield GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory pointFactory specialAnimationResources scale halfScale scaleTouchButtons animationScale
+; jreflect GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory pointFactory:18:PointFactory specialAnimationResources:18:GD1SpecialAnimationResources scale:18:float halfScale:18:float scaleTouchButtons:18:float animationScale:18:int
 ; jprim GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory scale halfScale scaleTouchButtons animationScale
 ; jfref GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory pointFactory:PointFactory specialAnimationResources:GD1SpecialAnimationResources
 section .data
@@ -1124,17 +1126,17 @@ f_GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__
     add rsp, 8
     push qword [rbp+32]
     call f_GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__uget_logUtil ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+32]
     call f_GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    call f_jgetf_EXCEPTION ; jsig I&gt;I
+    call f_jgetf_EXCEPTION ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]

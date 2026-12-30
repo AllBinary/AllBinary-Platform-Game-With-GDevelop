@@ -6,7 +6,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 use crate::java::util::Arrays::Arrays;
-// use crate::javax::microedition::lcdui::Graphics::Graphics;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
 use super::GDWorldImage::GDWorldImage;
 
 // Borrows the object of a Java reference
@@ -120,7 +120,7 @@ impl GDMarchingField {
     
 
     pub fn setCellSize(&mut self, mut width: f64, mut height: f64) {
-        if match &(GDMarchingField_EMPTY.with(Clone::clone)) { Some(reference) => std::ptr::addr_eq(&*self as *const Self, reference.as_ptr()), None => false } || width < 1.0 || height < 1.0 || (width.clone()).is_nan() || (height.clone()).is_nan() {
+        if ({ let java_value = match &(GDMarchingField_EMPTY.with(Clone::clone)) { Some(reference) => std::ptr::addr_eq(&*self as *const Self, reference.as_ptr()), None => false } || width < 1.0 || height < 1.0 || (width.clone()).is_nan(); java_value }) || (height.clone()).is_nan() {
             return;
         }
         if width != self.cellWidth || height != self.cellHeight {
@@ -144,7 +144,7 @@ impl GDMarchingField {
         if !self.interpolated {
             return self.values[(row) as usize][(column) as usize].clone();
         }
-        if row + 1 >= self.rows() || column + 1 >= self.columns() {
+        if ({ let java_value = row + 1 >= self.rows(); java_value }) || column + 1 >= self.columns() {
             return 0.0;
         }
         let mut gridX: f64 = x / self.cellWidth;
@@ -205,7 +205,7 @@ impl GDMarchingField {
     
 
     pub fn visit(&mut self, mut x: i32, mut y: i32, mut threshold: f64, mut fillValue: f64, mut erase: bool, mut count: i32) -> i32 {
-        if x < 0 || x >= self.columns() || y < 0 || y >= self.rows() {
+        if ({ let java_value = x < 0 || x >= self.columns() || y < 0; java_value }) || y >= self.rows() {
             return count.clone();
         }
         let mut old: f64 = self.values[(y) as usize][(x) as usize].clone();
@@ -229,7 +229,7 @@ impl GDMarchingField {
         }
         let mut radius: f64 = thickness / self.cellWidth;
         let mut fillValue: f64 = (if erase { ((0) as f64) } else { (limit).max(radius * radius * 1024.0 * 1024.0) });
-        let mut count: i32 = { let java_arguments = (((((originX / self.cellWidth) as f64).round() as i64) as i32), ((((originY / self.cellHeight) as f64).round() as i64) as i32), limit.clone(), fillValue.clone(), erase.clone(), 0,); self.visit(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
+        let mut count: i32 = { let java_arguments = ({ let java_argument = ((((originX / self.cellWidth) as f64).round() as i64) as i32); java_argument }, ((((originY / self.cellHeight) as f64).round() as i64) as i32), limit.clone(), fillValue.clone(), erase.clone(), 0,); self.visit(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
         if count == 0 {
             return;
         }
@@ -277,7 +277,7 @@ impl GDMarchingField {
     
 
     pub fn setGridValue(&mut self, mut column: i32, mut row: i32, mut value: f64) {
-        if match &(GDMarchingField_EMPTY.with(Clone::clone)) { Some(reference) => std::ptr::addr_eq(&*self as *const Self, reference.as_ptr()), None => false } || column < 0 || row < 0 || column >= self.columns() || row >= self.rows() {
+        if ({ let java_value = match &(GDMarchingField_EMPTY.with(Clone::clone)) { Some(reference) => std::ptr::addr_eq(&*self as *const Self, reference.as_ptr()), None => false } || column < 0 || row < 0 || column >= self.columns(); java_value }) || row >= self.rows() {
             return;
         }
         if self.values[(row) as usize][(column) as usize] != value {
@@ -364,7 +364,7 @@ impl GDMarchingField {
         if pointX < 0.0 || pointY < 0.0 || pointX > ((self.width) as f64) || pointY > ((self.height) as f64) {
             return 0.0;
         }
-        if self.rows() < 3 || self.columns() < 3 {
+        if ({ let java_value = self.rows() < 3; java_value }) || self.columns() < 3 {
             return (((if component == 2 { 1 } else { 0 })) as f64);
         }
         let mut gridX: f64 = (1).max((self.columns() - 2).min(pointX / self.cellWidth));
@@ -622,17 +622,41 @@ impl GDMarchingField {
     }
     
 
-    pub fn paintFill(&mut self, mut graphics: Option<Rc<RefCell<Graphics>>>) {
+    pub fn paintFill(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         if self.lastRow > self.firstRow {
             jcall!(graphics).drawRGB(self.pixels.clone(), self.firstRow * self.width, self.width.clone(), 0, self.firstRow.clone(), self.width.clone(), self.lastRow - self.firstRow, true);
         }
     }
     
 
-    pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<Graphics>>>, mut image: Option<Rc<RefCell<GDWorldImage>>>, mut x: i32, mut y: i32) {
+    pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut image: Option<Rc<RefCell<GDWorldImage>>>, mut x: i32, mut y: i32) {
         let mut spans: Vec<i32> = self.runs.clone();
         for i in (0..(spans.len() as i32)).step_by((4) as usize) {
             jcall!(image).region(graphics.clone(), x.clone(), y.clone(), spans[(i) as usize].clone(), spans[(i + 1) as usize].clone(), spans[(i + 2) as usize].clone(), spans[(i + 3) as usize].clone());
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            cellWidth: 0.0,
+            cellHeight: 0.0,
+            threshold: 0.0,
+            outside: false,
+            interpolated: false,
+            territoryBorder: 0.0,
+            values: Vec::new(),
+            width: 0,
+            height: 0,
+            runs: Vec::new(),
+            bounds: Vec::new(),
+            dirty: false,
+            hitboxesDirty: false,
+            pixels: Vec::new(),
+            fill: 0,
+            firstRow: 0,
+            lastRow: 0,
+            floodQueue: Vec::new(),
         }
     }
 }

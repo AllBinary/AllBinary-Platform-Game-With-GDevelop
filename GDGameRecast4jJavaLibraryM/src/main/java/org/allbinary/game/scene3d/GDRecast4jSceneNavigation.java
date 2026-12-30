@@ -5,13 +5,25 @@ import java.util.Arrays;
 
 /** A scene owns one reusable, single-tile Recast mesh. A changed layout invalidates the bake. */
 public final class GDRecast4jSceneNavigation extends GDSceneGridPath.Navigation {
+    private static float[] copyVertices(final float[] source, final int length) {
+        final float[] result = new float[length];
+        System.arraycopy(source, 0, result, 0, Math.min(source.length, length));
+        return result;
+    }
+
+    private static int[] copyIndices(final int[] source, final int length) {
+        final int[] result = new int[length];
+        System.arraycopy(source, 0, result, 0, Math.min(source.length, length));
+        return result;
+    }
+
     private static final int[] SIDES = {
         0, 2, 3, 0, 3, 1, 0, 4, 6, 0, 6, 2, 1, 3, 7, 1, 7, 5,
         2, 6, 7, 2, 7, 3, 0, 1, 5, 0, 5, 4
     };
 
-    private ArrayList<? extends GDSceneTerrainData> terrains = new ArrayList<>();
-    private final ArrayList<GDRecast4jNavigation> navigation = new ArrayList<>(1);
+    private ArrayList<? extends GDSceneTerrainData> terrains = new ArrayList<GDSceneTerrainData>();
+    private final ArrayList<GDRecast4jNavigation> navigation = new ArrayList<GDRecast4jNavigation>(1);
     private final Geometry geometry = new Geometry();
     private float[] vertices = new float[0];
     private int[] indices = new int[0];
@@ -46,7 +58,7 @@ public final class GDRecast4jSceneNavigation extends GDSceneGridPath.Navigation 
 
         void vertex(final double x, final double y, final double z) {
             if (this.coordinates == this.vertices.length) {
-                this.vertices = Arrays.copyOf(this.vertices, this.vertices.length * 2);
+                this.vertices = GDRecast4jSceneNavigation.copyVertices(this.vertices, this.vertices.length * 2);
             }
             this.vertices[this.coordinates++] = (float) x;
             this.vertices[this.coordinates++] = (float) y;
@@ -55,7 +67,7 @@ public final class GDRecast4jSceneNavigation extends GDSceneGridPath.Navigation 
 
         void face(final int a, final int b, final int c) {
             if (this.count == this.indices.length) {
-                this.indices = Arrays.copyOf(this.indices, this.indices.length * 2);
+                this.indices = GDRecast4jSceneNavigation.copyIndices(this.indices, this.indices.length * 2);
             }
             this.indices[this.count++] = a;
             this.indices[this.count++] = b;
@@ -70,7 +82,7 @@ public final class GDRecast4jSceneNavigation extends GDSceneGridPath.Navigation 
                 final float x = terrain.vertices.get(3 * i);
                 final float y = -terrain.vertices.get(3 * i + 1);
                 this.vertex(x, y, terrain.vertices.get(3 * i + 2));
-                this.active[i] = Double.isFinite(terrain.ground(x, y));
+                this.active[i] = GDSceneGridPath.isFinite(terrain.ground(x, y));
             }
             for (int i = 0; i < terrain.triangles.limit(); i += 3) {
                 final int a = terrain.triangles.get(i);
@@ -141,8 +153,8 @@ public final class GDRecast4jSceneNavigation extends GDSceneGridPath.Navigation 
         final float[] config = {(float) step, (float) cellHeight, (float) height,
                 (float) radius, (float) climb, (float) slope};
         if (!Arrays.equals(this.settings, config) || !geometry.matches(this.vertices, this.indices)) {
-            this.vertices = Arrays.copyOf(geometry.vertices, geometry.coordinates);
-            this.indices = Arrays.copyOf(geometry.indices, geometry.count);
+            this.vertices = GDRecast4jSceneNavigation.copyVertices(geometry.vertices, geometry.coordinates);
+            this.indices = GDRecast4jSceneNavigation.copyIndices(geometry.indices, geometry.count);
             this.settings = config;
             this.navigation.clear();
             this.builds++;
@@ -155,7 +167,7 @@ public final class GDRecast4jSceneNavigation extends GDSceneGridPath.Navigation 
             }
         }
         if (this.navigation.isEmpty()) { return new float[0]; }
-        return this.navigation.get(0).findPath((float) actor.centerX(), (float) actor.centerY(), (float) actor.z,
+        return this.navigation.get(0).findPath3DWithSnap((float) actor.centerX(), (float) actor.centerY(), (float) actor.z,
                 (float) x, (float) y, (float) z, 100f);
     }
 }

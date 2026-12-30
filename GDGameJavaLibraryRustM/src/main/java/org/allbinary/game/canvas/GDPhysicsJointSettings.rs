@@ -53,7 +53,7 @@ impl GDPhysicsJointSettings {
     }
     
 
-    pub fn id(mut joints: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>, mut joint: Option<Rc<RefCell<Joint>>>) -> i32 {
+    pub fn id(mut joints: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>, mut joint: Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::joints::Joint::JointDyn>>>) -> i32 {
         {
             let java_iterable = (jcall!(joints).keySet()).clone();
             let java_iterator = jcall!(java_iterable).iterator();
@@ -68,260 +68,220 @@ impl GDPhysicsJointSettings {
     }
     
 
-    pub fn read(mut joints: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>, mut joint: Option<Rc<RefCell<Joint>>>, mut property: String, mut scale: f32, mut inverseDt: f32) -> f64 {
-        if (joint).is_some() /* instanceof DistanceJoint */ {
-            let mut current: Option<Rc<RefCell<DistanceJoint>>> = (joint).clone() /* as DistanceJoint */;
-            match property {
-                switch_value if switch_value == String::from("DistanceJointDampingRatio") => {
-                    return jcall!(current).getDampingRatio();
-                }
-                switch_value if switch_value == String::from("DistanceJointFrequency") => {
-                    return jcall!(current).getFrequency();
-                }
-                switch_value if switch_value == String::from("DistanceJointLength") => {
-                    return jcall!(current).getLength() * scale;
-                }
-                _ => {
-                    return 0.0;
-                }
+    pub fn read(mut joints: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>, mut joint: Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::joints::Joint::JointDyn>>>, mut property: String, mut scale: f32, mut inverseDt: f32) -> f64 {
+        if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::DistanceJoint::DistanceJoint, _>(&(joint)).is_some() {
+            let mut current: Option<Rc<RefCell<DistanceJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DistanceJoint>() }, "ClassCastException: not a DistanceJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DistanceJoint>) } });
+            if (String::from("DistanceJointDampingRatio") == property.clone()) {
+                return ((jcall!(current).getDampingRatio()) as f64);
             }
+            if (String::from("DistanceJointFrequency") == property.clone()) {
+                return ((jcall!(current).getFrequency()) as f64);
+            }
+            if (String::from("DistanceJointLength") == property.clone()) {
+                return ((jcall!(current).getLength() * scale) as f64);
+            }
+            return 0.0;
         }
-        if (joint).is_some() /* instanceof RevoluteJoint */ {
-            let mut current: Option<Rc<RefCell<RevoluteJoint>>> = (joint).clone() /* as RevoluteJoint */;
-            match property {
-                switch_value if switch_value == String::from("RevoluteJointReferenceAngle") => {
-                    return (({ let java_argument = jcall!(current).getReferenceAngle(); java_argument }) as f64).to_degrees();
-                }
-                switch_value if switch_value == String::from("RevoluteJointAngle") => {
-                    return (({ let java_argument = jcall!(current).getJointAngle(); java_argument }) as f64).to_degrees();
-                }
-                switch_value if switch_value == String::from("RevoluteJointSpeed") => {
-                    return (({ let java_argument = jcall!(current).getJointSpeed(); java_argument }) as f64).to_degrees();
-                }
-                switch_value if switch_value == String::from("RevoluteJointMinAngle") => {
-                    return (({ let java_argument = jcall!(current).getLowerLimit(); java_argument }) as f64).to_degrees();
-                }
-                switch_value if switch_value == String::from("RevoluteJointMaxAngle") => {
-                    return (({ let java_argument = jcall!(current).getUpperLimit(); java_argument }) as f64).to_degrees();
-                }
-                switch_value if switch_value == String::from("RevoluteJointMaxMotorTorque") => {
-                    return jcall!(current).getMaxMotorTorque();
-                }
-                switch_value if switch_value == String::from("RevoluteJointMotorTorque") => {
-                    return jcall!(current).getMotorTorque(inverseDt.clone());
-                }
-                switch_value if switch_value == String::from("RevoluteJointMotorSpeed") => {
-                    return (({ let java_argument = jcall!(current).getMotorSpeed(); java_argument }) as f64).to_degrees();
-                }
-                switch_value if switch_value == String::from("RevoluteJointMotorEnabled") => {
-                    return (((if jcall!(current).isMotorEnabled() { 1 } else { 0 })) as f64);
-                }
-                switch_value if switch_value == String::from("RevoluteJointLimitsEnabled") => {
-                    return (((if jcall!(current).isLimitEnabled() { 1 } else { 0 })) as f64);
-                }
-                _ => {
-                    return 0.0;
-                }
+        if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::RevoluteJoint::RevoluteJoint, _>(&(joint)).is_some() {
+            let mut current: Option<Rc<RefCell<RevoluteJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RevoluteJoint>() }, "ClassCastException: not a RevoluteJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RevoluteJoint>) } });
+            if (String::from("RevoluteJointReferenceAngle") == property.clone()) {
+                return (({ let java_argument = jcall!(current).getReferenceAngle(); java_argument }) as f64).to_degrees();
             }
+            if (String::from("RevoluteJointAngle") == property.clone()) {
+                return (({ let java_argument = jcall!(current).getJointAngle(); java_argument }) as f64).to_degrees();
+            }
+            if (String::from("RevoluteJointSpeed") == property.clone()) {
+                return (({ let java_argument = jcall!(current).getJointSpeed(); java_argument }) as f64).to_degrees();
+            }
+            if (String::from("RevoluteJointMinAngle") == property.clone()) {
+                return (({ let java_argument = jcall!(current).getLowerLimit(); java_argument }) as f64).to_degrees();
+            }
+            if (String::from("RevoluteJointMaxAngle") == property.clone()) {
+                return (({ let java_argument = jcall!(current).getUpperLimit(); java_argument }) as f64).to_degrees();
+            }
+            if (String::from("RevoluteJointMaxMotorTorque") == property.clone()) {
+                return ((jcall!(current).getMaxMotorTorque()) as f64);
+            }
+            if (String::from("RevoluteJointMotorTorque") == property.clone()) {
+                return ((jcall!(current).getMotorTorque(inverseDt.clone())) as f64);
+            }
+            if (String::from("RevoluteJointMotorSpeed") == property.clone()) {
+                return (({ let java_argument = jcall!(current).getMotorSpeed(); java_argument }) as f64).to_degrees();
+            }
+            if (String::from("RevoluteJointMotorEnabled") == property.clone()) {
+                return (((if jcall!(current).isMotorEnabled() { 1 } else { 0 })) as f64);
+            }
+            if (String::from("RevoluteJointLimitsEnabled") == property.clone()) {
+                return (((if jcall!(current).isLimitEnabled() { 1 } else { 0 })) as f64);
+            }
+            return 0.0;
         }
-        if (joint).is_some() /* instanceof PrismaticJoint */ {
-            let mut current: Option<Rc<RefCell<PrismaticJoint>>> = (joint).clone() /* as PrismaticJoint */;
-            match property {
-                switch_value if switch_value == String::from("PrismaticJointAxisAngle") => {
-                    return GDPhysicsJointSettings::axisAngle({ let java_argument = jcall!(current).getLocalAxisA(); java_argument });
-                }
-                switch_value if switch_value == String::from("PrismaticJointSpeed") => {
-                    return jcall!(current).getJointSpeed() * scale;
-                }
-                switch_value if switch_value == String::from("PrismaticJointTranslation") => {
-                    return jcall!(current).getJointTranslation() * scale;
-                }
-                switch_value if switch_value == String::from("PrismaticJointReferenceAngle") => {
-                    return (({ let java_argument = jcall!(current).getReferenceAngle(); java_argument }) as f64).to_degrees();
-                }
-                switch_value if switch_value == String::from("PrismaticJointMinTranslation") => {
-                    return jcall!(current).getLowerLimit() * scale;
-                }
-                switch_value if switch_value == String::from("PrismaticJointMaxTranslation") => {
-                    return jcall!(current).getUpperLimit() * scale;
-                }
-                switch_value if switch_value == String::from("PrismaticJointMotorForce") => {
-                    return jcall!(current).getMotorForce(inverseDt.clone());
-                }
-                switch_value if switch_value == String::from("PrismaticJointMotorSpeed") => {
-                    return jcall!(current).getMotorSpeed() * scale;
-                }
-                switch_value if switch_value == String::from("PrismaticJointMaxMotorForce") => {
-                    return jcall!(current).getMaxMotorForce();
-                }
-                switch_value if switch_value == String::from("PrismaticJointMotorEnabled") => {
-                    return (((if jcall!(current).isMotorEnabled() { 1 } else { 0 })) as f64);
-                }
-                switch_value if switch_value == String::from("PrismaticJointLimitsEnabled") => {
-                    return (((if jcall!(current).isLimitEnabled() { 1 } else { 0 })) as f64);
-                }
-                _ => {
-                    return 0.0;
-                }
+        if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::PrismaticJoint::PrismaticJoint, _>(&(joint)).is_some() {
+            let mut current: Option<Rc<RefCell<PrismaticJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<PrismaticJoint>() }, "ClassCastException: not a PrismaticJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<PrismaticJoint>) } });
+            if (String::from("PrismaticJointAxisAngle") == property.clone()) {
+                return GDPhysicsJointSettings::axisAngle({ let java_argument = jcall!(current).getLocalAxisA(); java_argument });
             }
+            if (String::from("PrismaticJointSpeed") == property.clone()) {
+                return ((jcall!(current).getJointSpeed() * scale) as f64);
+            }
+            if (String::from("PrismaticJointTranslation") == property.clone()) {
+                return ((jcall!(current).getJointTranslation() * scale) as f64);
+            }
+            if (String::from("PrismaticJointReferenceAngle") == property.clone()) {
+                return (({ let java_argument = jcall!(current).getReferenceAngle(); java_argument }) as f64).to_degrees();
+            }
+            if (String::from("PrismaticJointMinTranslation") == property.clone()) {
+                return ((jcall!(current).getLowerLimit() * scale) as f64);
+            }
+            if (String::from("PrismaticJointMaxTranslation") == property.clone()) {
+                return ((jcall!(current).getUpperLimit() * scale) as f64);
+            }
+            if (String::from("PrismaticJointMotorForce") == property.clone()) {
+                return ((jcall!(current).getMotorForce(inverseDt.clone())) as f64);
+            }
+            if (String::from("PrismaticJointMotorSpeed") == property.clone()) {
+                return ((jcall!(current).getMotorSpeed() * scale) as f64);
+            }
+            if (String::from("PrismaticJointMaxMotorForce") == property.clone()) {
+                return ((jcall!(current).getMaxMotorForce()) as f64);
+            }
+            if (String::from("PrismaticJointMotorEnabled") == property.clone()) {
+                return (((if jcall!(current).isMotorEnabled() { 1 } else { 0 })) as f64);
+            }
+            if (String::from("PrismaticJointLimitsEnabled") == property.clone()) {
+                return (((if jcall!(current).isLimitEnabled() { 1 } else { 0 })) as f64);
+            }
+            return 0.0;
         }
-        if (joint).is_some() /* instanceof PulleyJoint */ {
-            let mut current: Option<Rc<RefCell<PulleyJoint>>> = (joint).clone() /* as PulleyJoint */;
-            match property {
-                switch_value if switch_value == String::from("PulleyJointFirstLength") => {
-                    return jcall!(current).getLengthA() * scale;
-                }
-                switch_value if switch_value == String::from("PulleyJointSecondLength") => {
-                    return jcall!(current).getLengthB() * scale;
-                }
-                switch_value if switch_value == String::from("PulleyJointFirstGroundAnchorX") => {
-                    return ({ let java_field = jcall!(jcall!(current).getGroundAnchorA()).x.clone(); java_field }) * scale;
-                }
-                switch_value if switch_value == String::from("PulleyJointFirstGroundAnchorY") => {
-                    return ({ let java_field = jcall!(jcall!(current).getGroundAnchorA()).y.clone(); java_field }) * scale;
-                }
-                switch_value if switch_value == String::from("PulleyJointSecondGroundAnchorX") => {
-                    return ({ let java_field = jcall!(jcall!(current).getGroundAnchorB()).x.clone(); java_field }) * scale;
-                }
-                switch_value if switch_value == String::from("PulleyJointSecondGroundAnchorY") => {
-                    return ({ let java_field = jcall!(jcall!(current).getGroundAnchorB()).y.clone(); java_field }) * scale;
-                }
-                switch_value if switch_value == String::from("PulleyJointRatio") => {
-                    return jcall!(current).getRatio();
-                }
-                _ => {
-                    return 0.0;
-                }
+        if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::PulleyJoint::PulleyJoint, _>(&(joint)).is_some() {
+            let mut current: Option<Rc<RefCell<PulleyJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<PulleyJoint>() }, "ClassCastException: not a PulleyJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<PulleyJoint>) } });
+            if (String::from("PulleyJointFirstLength") == property.clone()) {
+                return ((jcall!(current).getLengthA() * scale) as f64);
             }
+            if (String::from("PulleyJointSecondLength") == property.clone()) {
+                return ((jcall!(current).getLengthB() * scale) as f64);
+            }
+            if (String::from("PulleyJointFirstGroundAnchorX") == property.clone()) {
+                return ((({ let java_field = jcall!(jcall!(current).getGroundAnchorA()).x.clone(); java_field }) * scale) as f64);
+            }
+            if (String::from("PulleyJointFirstGroundAnchorY") == property.clone()) {
+                return ((({ let java_field = jcall!(jcall!(current).getGroundAnchorA()).y.clone(); java_field }) * scale) as f64);
+            }
+            if (String::from("PulleyJointSecondGroundAnchorX") == property.clone()) {
+                return ((({ let java_field = jcall!(jcall!(current).getGroundAnchorB()).x.clone(); java_field }) * scale) as f64);
+            }
+            if (String::from("PulleyJointSecondGroundAnchorY") == property.clone()) {
+                return ((({ let java_field = jcall!(jcall!(current).getGroundAnchorB()).y.clone(); java_field }) * scale) as f64);
+            }
+            if (String::from("PulleyJointRatio") == property.clone()) {
+                return ((jcall!(current).getRatio()) as f64);
+            }
+            return 0.0;
         }
-        if (joint).is_some() /* instanceof GearJoint */ {
-            let mut current: Option<Rc<RefCell<GearJoint>>> = (joint).clone() /* as GearJoint */;
-            match property {
-                switch_value if switch_value == String::from("GearJointRatio") => {
-                    return jcall!(current).getRatio();
-                }
-                switch_value if switch_value == String::from("GearJointFirstJoint") => {
-                    return ((GDPhysicsJointSettings::id(joints.clone(), { let java_argument = jcall!(current).getJoint1(); java_argument })) as f64);
-                }
-                switch_value if switch_value == String::from("GearJointSecondJoint") => {
-                    return ((GDPhysicsJointSettings::id(joints.clone(), { let java_argument = jcall!(current).getJoint2(); java_argument })) as f64);
-                }
-                _ => {
-                    return 0.0;
-                }
+        if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::GearJoint::GearJoint, _>(&(joint)).is_some() {
+            let mut current: Option<Rc<RefCell<GearJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GearJoint>() }, "ClassCastException: not a GearJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GearJoint>) } });
+            if (String::from("GearJointRatio") == property.clone()) {
+                return ((jcall!(current).getRatio()) as f64);
             }
+            if (String::from("GearJointFirstJoint") == property.clone()) {
+                return ((GDPhysicsJointSettings::id(joints.clone(), { let java_argument = jcall!(current).getJoint1(); java_argument })) as f64);
+            }
+            if (String::from("GearJointSecondJoint") == property.clone()) {
+                return ((GDPhysicsJointSettings::id(joints.clone(), { let java_argument = jcall!(current).getJoint2(); java_argument })) as f64);
+            }
+            return 0.0;
         }
-        if (joint).is_some() /* instanceof MouseJoint */ {
-            let mut current: Option<Rc<RefCell<MouseJoint>>> = (joint).clone() /* as MouseJoint */;
-            match property {
-                switch_value if switch_value == String::from("MouseJointTargetX") => {
-                    return ({ let java_field = jcall!(jcall!(current).getTarget()).x.clone(); java_field }) * scale;
-                }
-                switch_value if switch_value == String::from("MouseJointTargetY") => {
-                    return ({ let java_field = jcall!(jcall!(current).getTarget()).y.clone(); java_field }) * scale;
-                }
-                switch_value if switch_value == String::from("MouseJointMaxForce") => {
-                    return jcall!(current).getMaxForce();
-                }
-                switch_value if switch_value == String::from("MouseJointFrequency") => {
-                    return jcall!(current).getFrequency();
-                }
-                switch_value if switch_value == String::from("MouseJointDampingRatio") => {
-                    return jcall!(current).getDampingRatio();
-                }
-                _ => {
-                    return 0.0;
-                }
+        if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::MouseJoint::MouseJoint, _>(&(joint)).is_some() {
+            let mut current: Option<Rc<RefCell<MouseJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<MouseJoint>() }, "ClassCastException: not a MouseJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<MouseJoint>) } });
+            if (String::from("MouseJointTargetX") == property.clone()) {
+                return ((({ let java_field = jcall!(jcall!(current).getTarget()).x.clone(); java_field }) * scale) as f64);
             }
+            if (String::from("MouseJointTargetY") == property.clone()) {
+                return ((({ let java_field = jcall!(jcall!(current).getTarget()).y.clone(); java_field }) * scale) as f64);
+            }
+            if (String::from("MouseJointMaxForce") == property.clone()) {
+                return ((jcall!(current).getMaxForce()) as f64);
+            }
+            if (String::from("MouseJointFrequency") == property.clone()) {
+                return ((jcall!(current).getFrequency()) as f64);
+            }
+            if (String::from("MouseJointDampingRatio") == property.clone()) {
+                return ((jcall!(current).getDampingRatio()) as f64);
+            }
+            return 0.0;
         }
-        if (joint).is_some() /* instanceof WheelJoint */ {
-            let mut current: Option<Rc<RefCell<WheelJoint>>> = (joint).clone() /* as WheelJoint */;
-            match property {
-                switch_value if switch_value == String::from("WheelJointAxisAngle") => {
-                    return GDPhysicsJointSettings::axisAngle({ let java_argument = jcall!(current).getLocalAxisA(); java_argument });
-                }
-                switch_value if switch_value == String::from("WheelJointTranslation") => {
-                    return jcall!(current).getJointTranslation() * scale;
-                }
-                switch_value if switch_value == String::from("WheelJointSpeed") => {
-                    return (({ let java_argument = jcall!(current).getJointSpeed(); java_argument }) as f64).to_degrees();
-                }
-                switch_value if switch_value == String::from("WheelJointMaxMotorTorque") => {
-                    return jcall!(current).getMaxMotorTorque();
-                }
-                switch_value if switch_value == String::from("WheelJointMotorTorque") => {
-                    return jcall!(current).getMotorTorque(inverseDt.clone());
-                }
-                switch_value if switch_value == String::from("WheelJointMotorSpeed") => {
-                    return (({ let java_argument = jcall!(current).getMotorSpeed(); java_argument }) as f64).to_degrees();
-                }
-                switch_value if switch_value == String::from("WheelJointFrequency") => {
-                    return jcall!(current).getSpringFrequencyHz();
-                }
-                switch_value if switch_value == String::from("WheelJointDampingRatio") => {
-                    return jcall!(current).getSpringDampingRatio();
-                }
-                switch_value if switch_value == String::from("WheelJointMotorEnabled") => {
-                    return (((if jcall!(current).isMotorEnabled() { 1 } else { 0 })) as f64);
-                }
-                _ => {
-                    return 0.0;
-                }
+        if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::WheelJoint::WheelJoint, _>(&(joint)).is_some() {
+            let mut current: Option<Rc<RefCell<WheelJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<WheelJoint>() }, "ClassCastException: not a WheelJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<WheelJoint>) } });
+            if (String::from("WheelJointAxisAngle") == property.clone()) {
+                return GDPhysicsJointSettings::axisAngle({ let java_argument = jcall!(current).getLocalAxisA(); java_argument });
             }
+            if (String::from("WheelJointTranslation") == property.clone()) {
+                return ((jcall!(current).getJointTranslation() * scale) as f64);
+            }
+            if (String::from("WheelJointSpeed") == property.clone()) {
+                return (({ let java_argument = jcall!(current).getJointSpeed(); java_argument }) as f64).to_degrees();
+            }
+            if (String::from("WheelJointMaxMotorTorque") == property.clone()) {
+                return ((jcall!(current).getMaxMotorTorque()) as f64);
+            }
+            if (String::from("WheelJointMotorTorque") == property.clone()) {
+                return ((jcall!(current).getMotorTorque(inverseDt.clone())) as f64);
+            }
+            if (String::from("WheelJointMotorSpeed") == property.clone()) {
+                return (({ let java_argument = jcall!(current).getMotorSpeed(); java_argument }) as f64).to_degrees();
+            }
+            if (String::from("WheelJointFrequency") == property.clone()) {
+                return ((jcall!(current).getSpringFrequencyHz()) as f64);
+            }
+            if (String::from("WheelJointDampingRatio") == property.clone()) {
+                return ((jcall!(current).getSpringDampingRatio()) as f64);
+            }
+            if (String::from("WheelJointMotorEnabled") == property.clone()) {
+                return (((if jcall!(current).isMotorEnabled() { 1 } else { 0 })) as f64);
+            }
+            return 0.0;
         }
-        if (joint).is_some() /* instanceof FrictionJoint */ {
-            let mut current: Option<Rc<RefCell<FrictionJoint>>> = (joint).clone() /* as FrictionJoint */;
-            match property {
-                switch_value if switch_value == String::from("FrictionJointMaxForce") => {
-                    return jcall!(current).getMaxForce();
-                }
-                switch_value if switch_value == String::from("FrictionJointMaxTorque") => {
-                    return jcall!(current).getMaxTorque();
-                }
-                _ => {
-                    return 0.0;
-                }
+        if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::FrictionJoint::FrictionJoint, _>(&(joint)).is_some() {
+            let mut current: Option<Rc<RefCell<FrictionJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<FrictionJoint>() }, "ClassCastException: not a FrictionJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<FrictionJoint>) } });
+            if (String::from("FrictionJointMaxForce") == property.clone()) {
+                return ((jcall!(current).getMaxForce()) as f64);
             }
+            if (String::from("FrictionJointMaxTorque") == property.clone()) {
+                return ((jcall!(current).getMaxTorque()) as f64);
+            }
+            return 0.0;
         }
-        if (joint).is_some() /* instanceof RopeJoint */ {
-            let mut current: Option<Rc<RefCell<RopeJoint>>> = (joint).clone() /* as RopeJoint */;
-            match property {
-                switch_value if switch_value == String::from("RopeJointMaxLength") => {
-                    return jcall!(current).getMaxLength() * scale;
-                }
-                _ => {
-                    return 0.0;
-                }
+        if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::RopeJoint::RopeJoint, _>(&(joint)).is_some() {
+            let mut current: Option<Rc<RefCell<RopeJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RopeJoint>() }, "ClassCastException: not a RopeJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RopeJoint>) } });
+            if (String::from("RopeJointMaxLength") == property.clone()) {
+                return ((jcall!(current).getMaxLength() * scale) as f64);
             }
+            return 0.0;
         }
-        if (joint).is_some() /* instanceof WeldJoint */ {
-            let mut current: Option<Rc<RefCell<WeldJoint>>> = (joint).clone() /* as WeldJoint */;
-            match property {
-                switch_value if switch_value == String::from("WeldJointReferenceAngle") => {
-                    return (({ let java_argument = jcall!(current).getReferenceAngle(); java_argument }) as f64).to_degrees();
-                }
-                switch_value if switch_value == String::from("WeldJointFrequency") => {
-                    return jcall!(current).getFrequency();
-                }
-                switch_value if switch_value == String::from("WeldJointDampingRatio") => {
-                    return jcall!(current).getDampingRatio();
-                }
-                _ => {
-                    return 0.0;
-                }
+        if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::WeldJoint::WeldJoint, _>(&(joint)).is_some() {
+            let mut current: Option<Rc<RefCell<WeldJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<WeldJoint>() }, "ClassCastException: not a WeldJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<WeldJoint>) } });
+            if (String::from("WeldJointReferenceAngle") == property.clone()) {
+                return (({ let java_argument = jcall!(current).getReferenceAngle(); java_argument }) as f64).to_degrees();
             }
+            if (String::from("WeldJointFrequency") == property.clone()) {
+                return ((jcall!(current).getFrequency()) as f64);
+            }
+            if (String::from("WeldJointDampingRatio") == property.clone()) {
+                return ((jcall!(current).getDampingRatio()) as f64);
+            }
+            return 0.0;
         }
         return 0.0;
     }
     
 
-    pub fn update(mut joint: Option<Rc<RefCell<Joint>>>, mut property: String, mut value: f64, mut scale: f32) {
-        if !Double::Double::isFinite(value.clone()) {
+    pub fn update(mut joint: Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::joints::Joint::JointDyn>>>, mut property: String, mut value: f64, mut scale: f32) {
+        if (value.clone()).is_nan() || (value.clone()).is_infinite() {
             return;
         }
         let mut v: f32 = ((value) as f32);
-        if (joint).is_some() /* instanceof DistanceJoint */ {
-            let mut target: Option<Rc<RefCell<DistanceJoint>>> = (joint).clone() /* as DistanceJoint */;
+        if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::DistanceJoint::DistanceJoint, _>(&(joint)).is_some() {
+            let mut target: Option<Rc<RefCell<DistanceJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DistanceJoint>() }, "ClassCastException: not a DistanceJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DistanceJoint>) } });
             if (property == String::from("DistanceJointLength")) && v > 0.0_f32 {
                 jcall!(target).setLength(v / scale);
             } else if (property == String::from("DistanceJointFrequency")) && v >= 0.0_f32 {
@@ -329,22 +289,22 @@ impl GDPhysicsJointSettings {
             } else if (property == String::from("DistanceJointDampingRatio")) && v >= 0.0_f32 {
                 jcall!(target).setDampingRatio(v.clone());
             }
-        } else if (joint).is_some() /* instanceof RevoluteJoint */ {
-            let mut target: Option<Rc<RefCell<RevoluteJoint>>> = (joint).clone() /* as RevoluteJoint */;
+        } else if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::RevoluteJoint::RevoluteJoint, _>(&(joint)).is_some() {
+            let mut target: Option<Rc<RefCell<RevoluteJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RevoluteJoint>() }, "ClassCastException: not a RevoluteJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RevoluteJoint>) } });
             if (property == String::from("RevoluteJointMaxMotorTorque")) && v >= 0.0_f32 {
                 jcall!(target).setMaxMotorTorque(v.clone());
             } else if (property == String::from("RevoluteJointMotorSpeed")) {
                 { let java_receiver = target.clone(); let java_arguments = (((((value.clone()) as f64).to_radians()) as f32),); jcall!(java_receiver).setMotorSpeed(java_arguments.0); };
             }
-        } else if (joint).is_some() /* instanceof PrismaticJoint */ {
-            let mut target: Option<Rc<RefCell<PrismaticJoint>>> = (joint).clone() /* as PrismaticJoint */;
+        } else if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::PrismaticJoint::PrismaticJoint, _>(&(joint)).is_some() {
+            let mut target: Option<Rc<RefCell<PrismaticJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<PrismaticJoint>() }, "ClassCastException: not a PrismaticJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<PrismaticJoint>) } });
             if (property == String::from("PrismaticJointMaxMotorForce")) && v >= 0.0_f32 {
                 jcall!(target).setMaxMotorForce(v.clone());
             } else if (property == String::from("PrismaticJointMotorSpeed")) {
                 jcall!(target).setMotorSpeed(v / scale);
             }
-        } else if (joint).is_some() /* instanceof MouseJoint */ {
-            let mut target: Option<Rc<RefCell<MouseJoint>>> = (joint).clone() /* as MouseJoint */;
+        } else if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::MouseJoint::MouseJoint, _>(&(joint)).is_some() {
+            let mut target: Option<Rc<RefCell<MouseJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<MouseJoint>() }, "ClassCastException: not a MouseJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<MouseJoint>) } });
             if (property == String::from("MouseJointFrequency")) && v >= 0.0_f32 {
                 jcall!(target).setFrequency(v.clone());
             } else if (property == String::from("MouseJointDampingRatio")) && v >= 0.0_f32 {
@@ -352,8 +312,8 @@ impl GDPhysicsJointSettings {
             } else if (property == String::from("MouseJointMaxForce")) && v >= 0.0_f32 {
                 jcall!(target).setMaxForce(v.clone());
             }
-        } else if (joint).is_some() /* instanceof WheelJoint */ {
-            let mut target: Option<Rc<RefCell<WheelJoint>>> = (joint).clone() /* as WheelJoint */;
+        } else if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::WheelJoint::WheelJoint, _>(&(joint)).is_some() {
+            let mut target: Option<Rc<RefCell<WheelJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<WheelJoint>() }, "ClassCastException: not a WheelJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<WheelJoint>) } });
             if (property == String::from("WheelJointFrequency")) && v >= 0.0_f32 {
                 jcall!(target).setSpringFrequencyHz(v.clone());
             } else if (property == String::from("WheelJointDampingRatio")) && v >= 0.0_f32 {
@@ -363,24 +323,24 @@ impl GDPhysicsJointSettings {
             } else if (property == String::from("WheelJointMotorSpeed")) {
                 { let java_receiver = target.clone(); let java_arguments = (((((value.clone()) as f64).to_radians()) as f32),); jcall!(java_receiver).setMotorSpeed(java_arguments.0); };
             }
-        } else if (joint).is_some() /* instanceof WeldJoint */ {
-            let mut target: Option<Rc<RefCell<WeldJoint>>> = (joint).clone() /* as WeldJoint */;
+        } else if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::WeldJoint::WeldJoint, _>(&(joint)).is_some() {
+            let mut target: Option<Rc<RefCell<WeldJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<WeldJoint>() }, "ClassCastException: not a WeldJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<WeldJoint>) } });
             if (property == String::from("WeldJointFrequency")) && v >= 0.0_f32 {
                 jcall!(target).setFrequency(v.clone());
             } else if (property == String::from("WeldJointDampingRatio")) && v >= 0.0_f32 {
                 jcall!(target).setDampingRatio(v.clone());
             }
-        } else if (joint).is_some() /* instanceof FrictionJoint */ {
-            let mut target: Option<Rc<RefCell<FrictionJoint>>> = (joint).clone() /* as FrictionJoint */;
+        } else if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::FrictionJoint::FrictionJoint, _>(&(joint)).is_some() {
+            let mut target: Option<Rc<RefCell<FrictionJoint>>> = (joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<FrictionJoint>() }, "ClassCastException: not a FrictionJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<FrictionJoint>) } });
             if (property == String::from("FrictionJointMaxTorque")) && v >= 0.0_f32 {
                 jcall!(target).setMaxTorque(v.clone());
             } else if (property == String::from("FrictionJointMaxForce")) && v >= 0.0_f32 {
                 jcall!(target).setMaxForce(v.clone());
             }
-        } else if (joint).is_some() /* instanceof GearJoint */ && (property == String::from("GearJointRatio")) {
-            jcall!(((joint).clone() /* as GearJoint */)).setRatio(v.clone());
-        } else if (joint).is_some() /* instanceof RopeJoint */ && (property == String::from("RopeJointMaxLength")) && v > 0.0_f32 {
-            jcall!(((joint).clone() /* as RopeJoint */)).setMaxLength(v / scale);
+        } else if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::GearJoint::GearJoint, _>(&(joint)).is_some() && (property == String::from("GearJointRatio")) {
+            jcall!(((joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GearJoint>() }, "ClassCastException: not a GearJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GearJoint>) } }))).setRatio(v.clone());
+        } else if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::jbox2d::dynamics::joints::RopeJoint::RopeJoint, _>(&(joint)).is_some() && (property == String::from("RopeJointMaxLength")) && v > 0.0_f32 {
+            jcall!(((joint).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RopeJoint>() }, "ClassCastException: not a RopeJoint"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RopeJoint>) } }))).setMaxLength(v / scale);
         }
     }
 

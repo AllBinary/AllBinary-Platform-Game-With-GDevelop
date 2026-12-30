@@ -20,7 +20,7 @@ import javax.microedition.khronos.opengles.GL10;
 import org.json.JSONArray;
 
 /** Fixed-function GLES renderer for the generated scene callbacks. */
-public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implements GLSurfaceView.Renderer, GDSceneCar3D.World {
+public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implements GLSurfaceView.Renderer, GDSceneCar3D.World, GDSceneMeshQuery<GDGlesScene.GlesActor> {
     final GDGlesVegetation vegetation=new GDGlesVegetation(this);
     final ArrayList<GDGlesWater.Factory> water=new ArrayList<>();
     private final ArrayList<GDGlesWater> waves=new ArrayList<>();
@@ -336,9 +336,15 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     }
     private int screenWidth;
     private int screenHeight;
-    final GDSceneSphereMotion<GlesActor> spheres=new GDSceneSphereMotion<>(this.pieces,this.selection,
-            actor -> this.meshes.get(actor.textureKey).collisionFaces(actor),
-            actor -> this.meshes.get(actor.textureKey).collisionTriangles(actor));
+    final GDSceneSphereMotion<GlesActor> spheres=new GDSceneSphereMotion<GlesActor>(this.pieces,this.selection,this);
+
+    public ArrayList<double[]> meshBounds(final GlesActor actor) {
+        return this.meshes.get(actor.textureKey).collisionFaces(actor);
+    }
+
+    public ArrayList<double[]> meshTriangles(final GlesActor actor) {
+        return this.meshes.get(actor.textureKey).collisionTriangles(actor);
+    }
     final GDGlesTweens tweens=new GDGlesTweens(this);
     final GDGlesWidgets widgets=new GDGlesWidgets(this);
     final GDGlesWidgets overlays=this.widgets;
@@ -1117,14 +1123,38 @@ public class GDGlesScene extends GDSceneEventState<GDGlesScene.GlesActor> implem
     }
 
     GDSceneGridPath navigator(final String name) { return this.navigator(this.first(name)); }
+    private static final class GlesGridCallbacks implements GDSceneHeightQuery, GDSceneTerrainAvailable, Runnable {
+        private final GDGlesScene scene;
+        private final GlesActor actor;
+
+        GlesGridCallbacks(final GDGlesScene scene, final GlesActor actor) {
+            this.scene = scene;
+            this.actor = actor;
+        }
+
+        public double applyAsDouble(final double x, final double y) {
+            return this.scene.terrainZ(x, y);
+        }
+
+        public boolean getAsBoolean() {
+            return !this.scene.surfaces.isEmpty();
+        }
+
+        public void run() {
+            Log.i(GDGlesScene.TAG, "Path " + this.actor.name + " from " + this.actor.x + "," + this.actor.y
+                    + " at pointer " + this.scene.cursorX + "," + this.scene.cursorY);
+        }
+    }
+
     GDSceneGridPath navigator(final GlesActor actor) {
-        return this.navigation.computeIfAbsent(actor, item -> {
-            final GDSceneGridPath path = new GDSceneGridPath(this.pieces, item,
-                    this::terrainZ, () -> !this.surfaces.isEmpty(),
-                    () -> Log.i(GDGlesScene.TAG,"Path "+item.name+" from "+item.x+","+item.y+" at pointer "+this.cursorX+","+this.cursorY));
+        GDSceneGridPath path = this.navigation.get(actor);
+        if (path == null) {
+            final GlesGridCallbacks callbacks = new GlesGridCallbacks(this, actor);
+            path = new GDSceneGridPath(this.pieces, actor, callbacks, callbacks, callbacks);
             path.provider(this.navigationProvider);
-            return path;
-        });
+            this.navigation.put(actor, path);
+        }
+        return path;
     }
 
     void fadeText(final String name,final double duration) {

@@ -27,10 +27,10 @@
 <xsl:when test="$index=0 and $GD_CREATE_INSTANCE_INDEX=7"><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/></xsl:when>
 <xsl:when test="$index=0 and $GD_CREATE_INSTANCE_INDEX=8"><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/></xsl:when>
 <xsl:when test="$index=1 and $GD_CREATE_INSTANCE_INDEX=0"><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/></xsl:when>
-<xsl:when test="$index=1 and $GD_CREATE_INSTANCE_INDEX=1"><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/></xsl:when>
-<xsl:when test="$index=1 and $GD_CREATE_INSTANCE_INDEX=2"><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/></xsl:when>
-<xsl:when test="$index=1 and $GD_CREATE_INSTANCE_INDEX=3"><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/></xsl:when>
-<xsl:when test="$index=1 and $GD_CREATE_INSTANCE_INDEX=4"><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/></xsl:when>
+<xsl:when test="$index=1 and $GD_CREATE_INSTANCE_INDEX=1"><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/></xsl:when>
+<xsl:when test="$index=1 and $GD_CREATE_INSTANCE_INDEX=2"><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/></xsl:when>
+<xsl:when test="$index=1 and $GD_CREATE_INSTANCE_INDEX=3"><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/></xsl:when>
+<xsl:when test="$index=1 and $GD_CREATE_INSTANCE_INDEX=4"><xsl:call-template name="fragment28"/><xsl:call-template name="fragment29"/><xsl:call-template name="fragment30"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDCreateInstanceGDNode</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -40,6 +40,7 @@
 
 ; jclass GD0Game0CreateInstance extends Object
 ; jfield GD0Game0CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD0Game0CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory
 ; jfref GD0Game0CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory
 section .data
 g_GD0Game0CreateInstance__sinit: dq 0
@@ -504,7 +505,11 @@ f_GD0Game0CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L4
@@ -517,11 +522,7 @@ f_GD0Game0CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     push qword [rbp-88]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -962,6 +963,7 @@ f_GD0Game0CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
 
 ; jclass GD0Game1CreateInstance extends Object
 ; jfield GD0Game1CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD0Game1CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory
 ; jfref GD0Game1CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory
 section .data
 g_GD0Game1CreateInstance__sinit: dq 0
@@ -1426,7 +1428,11 @@ f_GD0Game1CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L4
@@ -1439,11 +1445,7 @@ f_GD0Game1CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     push qword [rbp-88]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -1860,6 +1862,7 @@ f_GD0Game1CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
 
 ; jclass GD0Game2CreateInstance extends Object
 ; jfield GD0Game2CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD0Game2CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory
 ; jfref GD0Game2CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory
 section .data
 g_GD0Game2CreateInstance__sinit: dq 0
@@ -2324,7 +2327,11 @@ f_GD0Game2CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L4
@@ -2337,11 +2344,7 @@ f_GD0Game2CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     push qword [rbp-88]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -2758,6 +2761,7 @@ f_GD0Game2CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
 
 ; jclass GD0Game3CreateInstance extends Object
 ; jfield GD0Game3CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD0Game3CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory
 ; jfref GD0Game3CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory
 section .data
 g_GD0Game3CreateInstance__sinit: dq 0
@@ -3222,7 +3226,11 @@ f_GD0Game3CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L4
@@ -3235,11 +3243,7 @@ f_GD0Game3CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     push qword [rbp-88]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -3656,6 +3660,7 @@ f_GD0Game3CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
 
 ; jclass GD0Game4CreateInstance extends Object
 ; jfield GD0Game4CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD0Game4CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory
 ; jfref GD0Game4CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory
 section .data
 g_GD0Game4CreateInstance__sinit: dq 0
@@ -4120,7 +4125,11 @@ f_GD0Game4CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L4
@@ -4133,11 +4142,7 @@ f_GD0Game4CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     push qword [rbp-88]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -4578,6 +4583,7 @@ f_GD0Game4CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
 
 ; jclass GD0Game5CreateInstance extends Object
 ; jfield GD0Game5CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD0Game5CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory
 ; jfref GD0Game5CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory
 section .data
 g_GD0Game5CreateInstance__sinit: dq 0
@@ -5042,7 +5048,11 @@ f_GD0Game5CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L4
@@ -5055,11 +5065,7 @@ f_GD0Game5CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     push qword [rbp-88]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -5476,6 +5482,7 @@ f_GD0Game5CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
 
 ; jclass GD0Game6CreateInstance extends Object
 ; jfield GD0Game6CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD0Game6CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory
 ; jfref GD0Game6CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory
 section .data
 g_GD0Game6CreateInstance__sinit: dq 0
@@ -5940,7 +5947,11 @@ f_GD0Game6CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L4
@@ -5953,11 +5964,7 @@ f_GD0Game6CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     push qword [rbp-88]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -6398,6 +6405,7 @@ f_GD0Game6CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
 
 ; jclass GD0Game7CreateInstance extends Object
 ; jfield GD0Game7CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD0Game7CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory
 ; jfref GD0Game7CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory
 section .data
 g_GD0Game7CreateInstance__sinit: dq 0
@@ -6862,7 +6870,11 @@ f_GD0Game7CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L4
@@ -6875,11 +6887,7 @@ f_GD0Game7CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     push qword [rbp-88]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -7320,6 +7328,7 @@ f_GD0Game7CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
 
 ; jclass GD0Game8CreateInstance extends Object
 ; jfield GD0Game8CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD0Game8CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory
 ; jfref GD0Game8CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory
 section .data
 g_GD0Game8CreateInstance__sinit: dq 0
@@ -7784,7 +7793,11 @@ f_GD0Game8CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L4
@@ -7797,11 +7810,7 @@ f_GD0Game8CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     push qword [rbp-88]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -8218,6 +8227,7 @@ f_GD0Game8CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
 
 ; jclass GD1Game0CreateInstance extends Object
 ; jfield GD1Game0CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD1Game0CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory
 ; jfref GD1Game0CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory
 section .data
 g_GD1Game0CreateInstance__sinit: dq 0
@@ -8681,7 +8691,11 @@ f_GD1Game0CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     mov rax, 4607182418800017408 ; 1.0
     push rax
     call f_jm_getGameScale_3__hDDD__xfloat_float_float ; jsig IIII&gt;I
-    add rsp, 32
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>    add rsp, 32
     mov [rbp-64], rax
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -8694,11 +8708,7 @@ f_GD1Game0CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     mov [rbp-72], rax
     call f_ABToGBUtil__s_getInstance_0 ; jsig &gt;I
     mov [rbp-80], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment19">
-<xsl:text>    push qword [rbp-80]
+    push qword [rbp-80]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -9132,6 +9142,7 @@ f_GD1Game0CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
 
 ; jclass GD1Game1CreateInstance extends Object
 ; jfield GD1Game1CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD1Game1CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory
 ; jfref GD1Game1CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory
 section .data
 g_GD1Game1CreateInstance__sinit: dq 0
@@ -9595,7 +9606,11 @@ f_GD1Game1CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     mov rax, 4607182418800017408 ; 1.0
     push rax
     call f_jm_getGameScale_3__hDDD__xfloat_float_float ; jsig IIII&gt;I
-    add rsp, 32
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>    add rsp, 32
     mov [rbp-64], rax
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -9608,11 +9623,7 @@ f_GD1Game1CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     mov [rbp-72], rax
     call f_ABToGBUtil__s_getInstance_0 ; jsig &gt;I
     mov [rbp-80], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment21">
-<xsl:text>    push qword [rbp-80]
+    push qword [rbp-80]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -10046,7 +10057,11 @@ f_GD1Game1CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L27:
     push qword [rbp-8]
@@ -10063,13 +10078,14 @@ f_GD1Game1CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment22">
+<xsl:template name="fragment23">
 <xsl:text>;layoutIndex=1
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.canvas
 
 ; jclass GD1Game2CreateInstance extends Object
 ; jfield GD1Game2CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD1Game2CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory
 ; jfref GD1Game2CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory
 section .data
 g_GD1Game2CreateInstance__sinit: dq 0
@@ -10533,7 +10549,11 @@ f_GD1Game2CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     mov rax, 4607182418800017408 ; 1.0
     push rax
     call f_jm_getGameScale_3__hDDD__xfloat_float_float ; jsig IIII&gt;I
-    add rsp, 32
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>    add rsp, 32
     mov [rbp-64], rax
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -10546,11 +10566,7 @@ f_GD1Game2CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     mov [rbp-72], rax
     call f_ABToGBUtil__s_getInstance_0 ; jsig &gt;I
     mov [rbp-80], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment23">
-<xsl:text>    push qword [rbp-80]
+    push qword [rbp-80]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -10977,13 +10993,14 @@ f_GD1Game2CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment24">
+<xsl:template name="fragment25">
 <xsl:text>;layoutIndex=1
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.canvas
 
 ; jclass GD1Game3CreateInstance extends Object
 ; jfield GD1Game3CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD1Game3CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory
 ; jfref GD1Game3CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory
 section .data
 g_GD1Game3CreateInstance__sinit: dq 0
@@ -11447,7 +11464,11 @@ f_GD1Game3CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     mov rax, 4607182418800017408 ; 1.0
     push rax
     call f_jm_getGameScale_3__hDDD__xfloat_float_float ; jsig IIII&gt;I
-    add rsp, 32
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment26">
+<xsl:text>    add rsp, 32
     mov [rbp-64], rax
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -11460,11 +11481,7 @@ f_GD1Game3CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     mov [rbp-72], rax
     call f_ABToGBUtil__s_getInstance_0 ; jsig &gt;I
     mov [rbp-80], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment25">
-<xsl:text>    push qword [rbp-80]
+    push qword [rbp-80]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -11898,7 +11915,11 @@ f_GD1Game3CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment27">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L27:
     push qword [rbp-8]
@@ -11915,13 +11936,14 @@ f_GD1Game3CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment26">
+<xsl:template name="fragment28">
 <xsl:text>;layoutIndex=1
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.canvas
 
 ; jclass GD1Game4CreateInstance extends Object
 ; jfield GD1Game4CreateInstance logUtil commonStrings stringUtil nullUtil arrayUtil gdUtil gameGlobals globals gdObjectsFactory
+; jreflect GD1Game4CreateInstance logUtil:20:LogUtil commonStrings:18:CommonStrings stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory
 ; jfref GD1Game4CreateInstance logUtil:LogUtil commonStrings:CommonStrings stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory
 section .data
 g_GD1Game4CreateInstance__sinit: dq 0
@@ -12385,7 +12407,11 @@ f_GD1Game4CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     mov rax, 4607182418800017408 ; 1.0
     push rax
     call f_jm_getGameScale_3__hDDD__xfloat_float_float ; jsig IIII&gt;I
-    add rsp, 32
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment29">
+<xsl:text>    add rsp, 32
     mov [rbp-64], rax
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -12398,11 +12424,7 @@ f_GD1Game4CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     mov [rbp-72], rax
     call f_ABToGBUtil__s_getInstance_0 ; jsig &gt;I
     mov [rbp-80], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment27">
-<xsl:text>    push qword [rbp-80]
+    push qword [rbp-80]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -12835,7 +12857,11 @@ f_GD1Game4CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     je .L27
     push qword [rbp-8]
     push 0
-    call f_jr_fretp ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment30">
+<xsl:text>    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L27:

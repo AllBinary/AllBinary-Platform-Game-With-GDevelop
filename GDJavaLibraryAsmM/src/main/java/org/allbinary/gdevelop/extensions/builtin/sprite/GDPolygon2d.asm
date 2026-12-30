@@ -7,6 +7,7 @@
 
 ; jclass GDPolygon2d extends Object
 ; jfield GDPolygon2d pointList
+; jreflect GDPolygon2d pointList:17:BasicArrayList
 ; jfref GDPolygon2d pointList:BasicArrayList
 section .data
 g_GDPolygon2d__sinit: dq 0

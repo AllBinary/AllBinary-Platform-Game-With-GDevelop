@@ -16,8 +16,8 @@
 <xsl:param name="GD_DURATION"/>
 <xsl:param name="GD_FILE_NAME"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/></xsl:when>
-<xsl:when test="$index=1"><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/></xsl:when>
+<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/></xsl:when>
+<xsl:when test="$index=1"><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDLayoutImageResources</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -27,6 +27,7 @@
 
 ; jclass GD0SpecialAnimationImageResources extends SpecialAnimation
 ; jfield GD0SpecialAnimationImageResources imageCopyUtil imageScaleUtil imageCache gdResources platformAssetManager animationInterfaceFactoryInterfaceFactory EnemyImageArrayList Invader1Rectangle Invader1ImageArray Invader1ResourceArray Invader2Rectangle Invader2ImageArray Invader2ResourceArray Invader3Rectangle Invader3ImageArray Invader3ResourceArray ShipRectangle ShipImageArray ShipResourceArray BackgroundRectangle BackgroundImageArray BackgroundResourceArray BulletRectangle BulletImageArray BulletResourceArray LeftRectangle LeftImageArray LeftResourceArray RightRectangle RightImageArray RightResourceArray FireRectangle FireImageArray FireResourceArray ScoreTEXTRectangle ScoreNUMRectangle UFORectangle UFOImageArray UFOResourceArray BombRectangle BombImageArray BombResourceArray CountRectangle BombTextNUMRectangle BaseRectangle BaseImageArray BaseResourceArray
+; jreflect GD0SpecialAnimationImageResources imageCopyUtil:18:ImageCopyUtil imageScaleUtil:18:ImageScaleUtil imageCache:18:ImageCache gdResources:18:GDResources platformAssetManager:18:PlatformAssetManager animationInterfaceFactoryInterfaceFactory:18:GD0SpecialAnimationResources EnemyImageArrayList:1:BasicArrayList Invader1Rectangle:1:Rectangle Invader1ImageArray:2:Image[] Invader1ResourceArray:17:String[] Invader2Rectangle:1:Rectangle Invader2ImageArray:2:Image[] Invader2ResourceArray:17:String[] Invader3Rectangle:1:Rectangle Invader3ImageArray:2:Image[] Invader3ResourceArray:17:String[] ShipRectangle:1:Rectangle ShipImageArray:2:Image[] ShipResourceArray:17:String[] BackgroundRectangle:1:Rectangle BackgroundImageArray:2:Image[] BackgroundResourceArray:17:String[] BulletRectangle:1:Rectangle BulletImageArray:2:Image[] BulletResourceArray:17:String[] LeftRectangle:1:Rectangle LeftImageArray:2:Image[] LeftResourceArray:17:String[] RightRectangle:1:Rectangle RightImageArray:2:Image[] RightResourceArray:17:String[] FireRectangle:1:Rectangle FireImageArray:2:Image[] FireResourceArray:17:String[] ScoreTEXTRectangle:1:Rectangle ScoreNUMRectangle:1:Rectangle UFORectangle:1:Rectangle UFOImageArray:2:Image[] UFOResourceArray:17:String[] BombRectangle:1:Rectangle BombImageArray:2:Image[] BombResourceArray:17:String[] CountRectangle:1:Rectangle BombTextNUMRectangle:1:Rectangle BaseRectangle:1:Rectangle BaseImageArray:2:Image[] BaseResourceArray:17:String[]
 ; jfref GD0SpecialAnimationImageResources imageCopyUtil:ImageCopyUtil imageScaleUtil:ImageScaleUtil imageCache:ImageCache gdResources:GDResources platformAssetManager:PlatformAssetManager animationInterfaceFactoryInterfaceFactory:GD0SpecialAnimationResources EnemyImageArrayList:BasicArrayList Invader1Rectangle:Rectangle Invader1ImageArray:Image[] Invader1ResourceArray:String[] Invader2Rectangle:Rectangle Invader2ImageArray:Image[] Invader2ResourceArray:String[] Invader3Rectangle:Rectangle Invader3ImageArray:Image[] Invader3ResourceArray:String[] ShipRectangle:Rectangle ShipImageArray:Image[] ShipResourceArray:String[] BackgroundRectangle:Rectangle BackgroundImageArray:Image[] BackgroundResourceArray:String[] BulletRectangle:Rectangle BulletImageArray:Image[] BulletResourceArray:String[] LeftRectangle:Rectangle LeftImageArray:Image[] LeftResourceArray:String[] RightRectangle:Rectangle RightImageArray:Image[] RightResourceArray:String[] FireRectangle:Rectangle FireImageArray:Image[] FireResourceArray:String[] ScoreTEXTRectangle:Rectangle ScoreNUMRectangle:Rectangle UFORectangle:Rectangle UFOImageArray:Image[] UFOResourceArray:String[] BombRectangle:Rectangle BombImageArray:Image[] BombResourceArray:String[] CountRectangle:Rectangle BombTextNUMRectangle:Rectangle BaseRectangle:Rectangle BaseImageArray:Image[] BaseResourceArray:String[]
 section .data
 g_GD0SpecialAnimationImageResources__sinit: dq 0
@@ -333,7 +334,11 @@ f_GD0SpecialAnimationImageResources__s_getInstance_0: ; jsig &gt;I
     mov rbp, rsp
     sub rsp, 8
     call f_GD0SpecialAnimationImageResources__clinit ; jsig &gt;I
-    cmp qword [g_jexc], 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
     jmp .ret
@@ -399,11 +404,7 @@ f_GD0SpecialAnimationImageResources__m_getEnemyHeight_1__pI: ; jsig II&gt;I
     mov rbp, rsp
     sub rsp, 16
     cmp qword [g_jexc], 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    je .L0
+    je .L0
     xor eax, eax
     jmp .ret
 .L0:
@@ -835,7 +836,11 @@ f_GD0SpecialAnimationImageResources__m_BulletHeight_1__pI: ; jsig II&gt;I
     pop rbp
     ret
 f_GD0SpecialAnimationImageResources__m_LeftWidth_1__pI: ; jsig II&gt;I
-    push rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>    push rbp
     mov rbp, rsp
     sub rsp, 16
     cmp qword [g_jexc], 0
@@ -903,11 +908,7 @@ f_GD0SpecialAnimationImageResources__m_LeftHeight_1__pI: ; jsig II&gt;I
 f_GD0SpecialAnimationImageResources__m_RightWidth_1__pI: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>    sub rsp, 16
+    sub rsp, 16
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -1337,7 +1338,11 @@ f_GD0SpecialAnimationImageResources__init_0: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L5
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    jz .L5
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -1398,11 +1403,7 @@ f_GD0SpecialAnimationImageResources__init_0: ; jsig I&gt;I
     jmp .ret
 .L7:
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    call f_GD0SpecialAnimationImageResources__uget_imageCache ; jsig I&gt;I
+    call f_GD0SpecialAnimationImageResources__uget_imageCache ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]
@@ -1780,7 +1781,11 @@ f_GD0SpecialAnimationImageResources__init_0: ; jsig I&gt;I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L20
     push qword [rbp-8]
@@ -1843,11 +1848,7 @@ f_GD0SpecialAnimationImageResources__init_0: ; jsig I&gt;I
     call f_GD0SpecialAnimationImageResources__uget_gdResources ; jsig I&gt;I
     add rsp, 8
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>    call f_jgetf_PLAYER_18_25_SPACE_SHIPS_46__of_org_dallbinary_dgame_dgd_dresource_dGDResources ; jsig I&gt;I
+    call f_jgetf_PLAYER_18_25_SPACE_SHIPS_46__of_org_dallbinary_dgame_dgd_dresource_dGDResources ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jr_elementSet ; jsig III&gt;I
@@ -2232,7 +2233,11 @@ f_GD0SpecialAnimationImageResources__init_0: ; jsig I&gt;I
 .L34:
     push qword [rbp-24]
     push qword [rbp+16]
-    call f_GD0SpecialAnimationImageResources__uget_animationInterfaceFactoryInterfaceFactory ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>    call f_GD0SpecialAnimationImageResources__uget_animationInterfaceFactoryInterfaceFactory ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_BULLET_IMAGE_ARRAY_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationResources ; jsig I&gt;I
@@ -2286,11 +2291,7 @@ f_GD0SpecialAnimationImageResources__init_0: ; jsig I&gt;I
     add rsp, 24
     push rax
     call f_GD0SpecialAnimationImageResources__uset_BulletRectangle ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -2678,7 +2679,11 @@ f_GD0SpecialAnimationImageResources__init_0: ; jsig I&gt;I
     push qword [rbp-136]
     push 0
     mov rax, [rbp-128]
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>    push rax
     call f_jr_elementSet ; jsig III&gt;I
     add rsp, 24
     mov rax, [rbp-136]
@@ -2735,11 +2740,7 @@ f_GD0SpecialAnimationImageResources__init_0: ; jsig I&gt;I
     add rsp, 16
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD0SpecialAnimationImageResources__uget_FireImageArray ; jsig I&gt;I
@@ -3130,7 +3131,11 @@ f_GD0SpecialAnimationImageResources__init_0: ; jsig I&gt;I
     push 0
     push 0
     call f_Rectangle__new_3 ; jsig III&gt;I
-    add rsp, 24
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>    add rsp, 24
     push rax
     call f_GD0SpecialAnimationImageResources__uset_CountRectangle ; jsig II&gt;I
     add rsp, 16
@@ -3190,11 +3195,7 @@ f_GD0SpecialAnimationImageResources__init_0: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L66
     push qword [rbp-8]
@@ -3610,7 +3611,11 @@ f_GD0SpecialAnimationImageResources__m_validateSprites_3__pSAA__xString_StringA_
     call f_jgetf_PROCESS ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_Exception__new_0 ; jsig &gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>    call f_Exception__new_0 ; jsig &gt;I
     push rax
     call f_jm_put_4__hSOUO ; jsig IIIII&gt;I
     add rsp, 40
@@ -3652,13 +3657,14 @@ f_GD0SpecialAnimationImageResources__m_validateSprites_3__pSAA__xString_StringA_
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment8">
+<xsl:template name="fragment9">
 <xsl:text>;objectsGroupsAsString=,
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.canvas
 
 ; jclass GD1SpecialAnimationImageResources extends SpecialAnimation
 ; jfield GD1SpecialAnimationImageResources imageCopyUtil imageScaleUtil imageCache gdResources platformAssetManager animationInterfaceFactoryInterfaceFactory BackgroundRectangle BackgroundImageArray BackgroundResourceArray TitleRectangle Instruction1Rectangle Instruction2Rectangle Instruction1bRectangle
+; jreflect GD1SpecialAnimationImageResources imageCopyUtil:18:ImageCopyUtil imageScaleUtil:18:ImageScaleUtil imageCache:18:ImageCache gdResources:18:GDResources platformAssetManager:18:PlatformAssetManager animationInterfaceFactoryInterfaceFactory:18:GD1SpecialAnimationResources BackgroundRectangle:1:Rectangle BackgroundImageArray:2:Image[] BackgroundResourceArray:17:String[] TitleRectangle:1:Rectangle Instruction1Rectangle:1:Rectangle Instruction2Rectangle:1:Rectangle Instruction1bRectangle:1:Rectangle
 ; jfref GD1SpecialAnimationImageResources imageCopyUtil:ImageCopyUtil imageScaleUtil:ImageScaleUtil imageCache:ImageCache gdResources:GDResources platformAssetManager:PlatformAssetManager animationInterfaceFactoryInterfaceFactory:GD1SpecialAnimationResources BackgroundRectangle:Rectangle BackgroundImageArray:Image[] BackgroundResourceArray:String[] TitleRectangle:Rectangle Instruction1Rectangle:Rectangle Instruction2Rectangle:Rectangle Instruction1bRectangle:Rectangle
 section .data
 g_GD1SpecialAnimationImageResources__sinit: dq 0
@@ -4074,7 +4080,11 @@ f_GD1SpecialAnimationImageResources__init_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L2:
     push qword [rbp+16]
@@ -4093,11 +4103,7 @@ f_GD1SpecialAnimationImageResources__init_0: ; jsig I&gt;I
     call f_GD1SpecialAnimationImageResources__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>    call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
+    call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_putF_3__hUOU ; jsig IIII&gt;I
@@ -4551,7 +4557,11 @@ f_GD1SpecialAnimationImageResources__m_validateSprites_3__pSAA__xString_StringA_
     add rax, 1
     movsxd rax, eax
     mov [rbp-72], rax
-.L5:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>.L5:
     mov qword [rbp-80], 0
     mov rax, [rbp-72]
     cmp rax, [rbp-48]
@@ -4577,11 +4587,7 @@ f_GD1SpecialAnimationImageResources__m_validateSprites_3__pSAA__xString_StringA_
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L7:
     push qword [rbp-8]
     push qword [rbp-56]

@@ -3,6 +3,7 @@
 
 ; jclass GDDeviceVibration extends Object
 ; jfield GDDeviceVibration pattern index remaining pulseCount lastPulse
+; jreflect GDDeviceVibration pattern:2:int[] index:2:int remaining:2:int pulseCount:2:int lastPulse:2:int
 ; jprim GDDeviceVibration index remaining pulseCount lastPulse
 ; jfref GDDeviceVibration pattern:int[]
 section .data

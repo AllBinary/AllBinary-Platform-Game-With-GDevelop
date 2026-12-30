@@ -7,6 +7,7 @@
 
 ; jclass GDDirection extends Object
 ; jfield GDDirection logUtil looping timeBetweenFrames spriteList
+; jreflect GDDirection logUtil:20:LogUtil looping:17:boolean timeBetweenFrames:17:int spriteList:17:BasicArrayList
 ; jprim GDDirection looping timeBetweenFrames
 ; jfref GDDirection logUtil:LogUtil spriteList:BasicArrayList
 section .data

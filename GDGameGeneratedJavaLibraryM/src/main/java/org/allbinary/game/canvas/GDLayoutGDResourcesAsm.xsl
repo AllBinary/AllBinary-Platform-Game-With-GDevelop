@@ -16,8 +16,8 @@
 <xsl:param name="GD_DURATION"/>
 <xsl:param name="GD_FILE_NAME"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/></xsl:when>
-<xsl:when test="$index=1"><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/></xsl:when>
+<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/></xsl:when>
+<xsl:when test="$index=1"><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDLayoutGDResources</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -27,8 +27,13 @@
 
 ; jclass GD0SpecialAnimationGDResources extends SpecialAnimation
 ; jfield GD0SpecialAnimationGDResources pointFactory basicColorUtil smallBasicColorCacheFactory globals specialAnimationResources animationInterfaceFactoryInterfaceFactory EnemyGDGameLayerFactoryList Invader1AnimationInterfaceFactoryInterfaceArray Invader1ProceduralAnimationInterfaceFactoryInterfaceArray Invader1LayerInfo Invader1RectangleArrayOfArrays Invader2AnimationInterfaceFactoryInterfaceArray Invader2ProceduralAnimationInterfaceFactoryInterfaceArray Invader2LayerInfo Invader2RectangleArrayOfArrays Invader3AnimationInterfaceFactoryInterfaceArray Invader3ProceduralAnimationInterfaceFactoryInterfaceArray Invader3LayerInfo Invader3RectangleArrayOfArrays ShipAnimationInterfaceFactoryInterfaceArray ShipProceduralAnimationInterfaceFactoryInterfaceArray ShipLayerInfo ShipRectangleArrayOfArrays BackgroundAnimationInterfaceFactoryInterfaceArray BackgroundProceduralAnimationInterfaceFactoryInterfaceArray BackgroundLayerInfo BackgroundRectangleArrayOfArrays BulletAnimationInterfaceFactoryInterfaceArray BulletProceduralAnimationInterfaceFactoryInterfaceArray BulletLayerInfo BulletRectangleArrayOfArrays LeftAnimationInterfaceFactoryInterfaceArray LeftProceduralAnimationInterfaceFactoryInterfaceArray LeftLayerInfo LeftRectangleArrayOfArrays RightAnimationInterfaceFactoryInterfaceArray RightProceduralAnimationInterfaceFactoryInterfaceArray RightLayerInfo RightRectangleArrayOfArrays FireAnimationInterfaceFactoryInterfaceArray FireProceduralAnimationInterfaceFactoryInterfaceArray FireLayerInfo FireRectangleArrayOfArrays ScoreTEXTAnimationInterfaceFactoryInterfaceArray ScoreTEXTProceduralAnimationInterfaceFactoryInterfaceArray ScoreTEXTLayerInfo ScoreTEXTRectangleArrayOfArrays ScoreNUMAnimationInterfaceFactoryInterfaceArray ScoreNUMProceduralAnimationInterfaceFactoryInterfaceArray ScoreNUMLayerInfo ScoreNUMRectangleArrayOfArrays UFOAnimationInterfaceFactoryInterfaceArray UFOProceduralAnimationInterfaceFactoryInterfaceArray UFOLayerInfo UFORectangleArrayOfArrays BombAnimationInterfaceFactoryInterfaceArray BombProceduralAnimationInterfaceFactoryInterfaceArray BombLayerInfo BombRectangleArrayOfArrays CountAnimationInterfaceFactoryInterfaceArray CountProceduralAnimationInterfaceFactoryInterfaceArray CountLayerInfo CountRectangleArrayOfArrays BombTextNUMAnimationInterfaceFactoryInterfaceArray BombTextNUMProceduralAnimationInterfaceFactoryInterfaceArray BombTextNUMLayerInfo BombTextNUMRectangleArrayOfArrays BaseAnimationInterfaceFactoryInterfaceArray BaseProceduralAnimationInterfaceFactoryInterfaceArray BaseLayerInfo BaseRectangleArrayOfArrays Invader1GDGameLayerFactory Invader2GDGameLayerFactory Invader3GDGameLayerFactory ShipGDGameLayerFactory BackgroundGDGameLayerFactory BulletGDGameLayerFactory LeftGDGameLayerFactory RightGDGameLayerFactory FireGDGameLayerFactory ScoreTEXTGDGameLayerFactory ScoreNUMGDGameLayerFactory UFOGDGameLayerFactory BombGDGameLayerFactory CountGDGameLayerFactory BombTextNUMGDGameLayerFactory BaseGDGameLayerFactory
+; jreflect GD0SpecialAnimationGDResources pointFactory:18:PointFactory basicColorUtil:18:BasicColorUtil smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory globals:18:GD0SpecialAnimationGlobals specialAnimationResources:18:GD0SpecialAnimationResources animationInterfaceFactoryInterfaceFactory:18:GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory EnemyGDGameLayerFactoryList:17:BasicArrayList Invader1AnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] Invader1ProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] Invader1LayerInfo:17:Rectangle Invader1RectangleArrayOfArrays:17:Rectangle[][] Invader2AnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] Invader2ProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] Invader2LayerInfo:17:Rectangle Invader2RectangleArrayOfArrays:17:Rectangle[][] Invader3AnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] Invader3ProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] Invader3LayerInfo:17:Rectangle Invader3RectangleArrayOfArrays:17:Rectangle[][] ShipAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] ShipProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] ShipLayerInfo:17:Rectangle ShipRectangleArrayOfArrays:17:Rectangle[][] BackgroundAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] BackgroundProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] BackgroundLayerInfo:17:Rectangle BackgroundRectangleArrayOfArrays:17:Rectangle[][] BulletAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] BulletProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] BulletLayerInfo:17:Rectangle BulletRectangleArrayOfArrays:17:Rectangle[][] LeftAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] LeftProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] LeftLayerInfo:17:Rectangle LeftRectangleArrayOfArrays:17:Rectangle[][] RightAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] RightProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] RightLayerInfo:17:Rectangle RightRectangleArrayOfArrays:17:Rectangle[][] FireAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] FireProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] FireLayerInfo:17:Rectangle FireRectangleArrayOfArrays:17:Rectangle[][] ScoreTEXTAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] ScoreTEXTProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] ScoreTEXTLayerInfo:17:Rectangle ScoreTEXTRectangleArrayOfArrays:17:Rectangle[][] ScoreNUMAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] ScoreNUMProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] ScoreNUMLayerInfo:17:Rectangle ScoreNUMRectangleArrayOfArrays:17:Rectangle[][] UFOAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] UFOProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] UFOLayerInfo:17:Rectangle UFORectangleArrayOfArrays:17:Rectangle[][] BombAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] BombProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] BombLayerInfo:17:Rectangle BombRectangleArrayOfArrays:17:Rectangle[][] CountAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] CountProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] CountLayerInfo:17:Rectangle CountRectangleArrayOfArrays:17:Rectangle[][] BombTextNUMAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] BombTextNUMProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] BombTextNUMLayerInfo:17:Rectangle BombTextNUMRectangleArrayOfArrays:17:Rectangle[][] BaseAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] BaseProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] BaseLayerInfo:17:Rectangle BaseRectangleArrayOfArrays:17:Rectangle[][] Invader1GDGameLayerFactory:1:GDGameLayerFactory Invader2GDGameLayerFactory:1:GDGameLayerFactory Invader3GDGameLayerFactory:1:GDGameLayerFactory ShipGDGameLayerFactory:1:GDGameLayerFactory BackgroundGDGameLayerFactory:1:GDGameLayerFactory BulletGDGameLayerFactory:1:GDGameLayerFactory LeftGDGameLayerFactory:1:GDGameLayerFactory RightGDGameLayerFactory:1:GDGameLayerFactory FireGDGameLayerFactory:1:GDGameLayerFactory ScoreTEXTGDGameLayerFactory:1:GDGameLayerFactory ScoreNUMGDGameLayerFactory:1:GDGameLayerFactory UFOGDGameLayerFactory:1:GDGameLayerFactory BombGDGameLayerFactory:1:GDGameLayerFactory CountGDGameLayerFactory:1:GDGameLayerFactory BombTextNUMGDGameLayerFactory:1:GDGameLayerFactory BaseGDGameLayerFactory:1:GDGameLayerFactory
 ; jfref GD0SpecialAnimationGDResources pointFactory:PointFactory basicColorUtil:BasicColorUtil smallBasicColorCacheFactory:SmallBasicColorCacheFactory globals:GD0SpecialAnimationGlobals specialAnimationResources:GD0SpecialAnimationResources animationInterfaceFactoryInterfaceFactory:GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory EnemyGDGameLayerFactoryList:BasicArrayList Invader1AnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] Invader1ProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] Invader1LayerInfo:Rectangle Invader1RectangleArrayOfArrays:Rectangle[][] Invader2AnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] Invader2ProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] Invader2LayerInfo:Rectangle Invader2RectangleArrayOfArrays:Rectangle[][] Invader3AnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] Invader3ProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] Invader3LayerInfo:Rectangle Invader3RectangleArrayOfArrays:Rectangle[][] ShipAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] ShipProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] ShipLayerInfo:Rectangle ShipRectangleArrayOfArrays:Rectangle[][] BackgroundAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] BackgroundProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] BackgroundLayerInfo:Rectangle BackgroundRectangleArrayOfArrays:Rectangle[][] BulletAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] BulletProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] BulletLayerInfo:Rectangle BulletRectangleArrayOfArrays:Rectangle[][] LeftAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] LeftProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] LeftLayerInfo:Rectangle LeftRectangleArrayOfArrays:Rectangle[][] RightAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] RightProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] RightLayerInfo:Rectangle RightRectangleArrayOfArrays:Rectangle[][] FireAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] FireProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] FireLayerInfo:Rectangle FireRectangleArrayOfArrays:Rectangle[][] ScoreTEXTAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] ScoreTEXTProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] ScoreTEXTLayerInfo:Rectangle ScoreTEXTRectangleArrayOfArrays:Rectangle[][] ScoreNUMAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] ScoreNUMProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] ScoreNUMLayerInfo:Rectangle ScoreNUMRectangleArrayOfArrays:Rectangle[][] UFOAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] UFOProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] UFOLayerInfo:Rectangle UFORectangleArrayOfArrays:Rectangle[][] BombAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] BombProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] BombLayerInfo:Rectangle BombRectangleArrayOfArrays:Rectangle[][] CountAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] CountProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] CountLayerInfo:Rectangle CountRectangleArrayOfArrays:Rectangle[][] BombTextNUMAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] BombTextNUMProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] BombTextNUMLayerInfo:Rectangle BombTextNUMRectangleArrayOfArrays:Rectangle[][] BaseAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] BaseProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] BaseLayerInfo:Rectangle BaseRectangleArrayOfArrays:Rectangle[][] Invader1GDGameLayerFactory:GDGameLayerFactory Invader2GDGameLayerFactory:GDGameLayerFactory Invader3GDGameLayerFactory:GDGameLayerFactory ShipGDGameLayerFactory:GDGameLayerFactory BackgroundGDGameLayerFactory:GDGameLayerFactory BulletGDGameLayerFactory:GDGameLayerFactory LeftGDGameLayerFactory:GDGameLayerFactory RightGDGameLayerFactory:GDGameLayerFactory FireGDGameLayerFactory:GDGameLayerFactory ScoreTEXTGDGameLayerFactory:GDGameLayerFactory ScoreNUMGDGameLayerFactory:GDGameLayerFactory UFOGDGameLayerFactory:GDGameLayerFactory BombGDGameLayerFactory:GDGameLayerFactory CountGDGameLayerFactory:GDGameLayerFactory BombTextNUMGDGameLayerFactory:GDGameLayerFactory BaseGDGameLayerFactory:GDGameLayerFactory
-section .data
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>section .data
 g_GD0SpecialAnimationGDResources__sinit: dq 0
 g_GD0SpecialAnimationGDResources__sv_instance: dq 0
 section .text
@@ -148,11 +153,7 @@ f_GD0SpecialAnimationGDResources__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L1
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -466,7 +467,11 @@ f_GD0SpecialAnimationGDResources__initFields: ; jsig I&gt;I
     push rax
     call f_GD0SpecialAnimationGDResources__uset_CountGDGameLayerFactory ; jsig II&gt;I
     add rsp, 16
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -586,11 +591,7 @@ f_GD0SpecialAnimationGDResources__s_getInstanceOrCreate_0: ; jsig &gt;I
     xor eax, eax
 .ret:
     mov rsp, rbp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>    pop rbp
+    pop rbp
     ret
 f_GD0SpecialAnimationGDResources__s_getInstance_0: ; jsig &gt;I
     push rbp
@@ -902,7 +903,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
 .L11:
     call f_BasicArrayListD__new_0 ; jsig &gt;I
     mov [rbp-72], rax
-    push qword [rbp-72]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    push qword [rbp-72]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -987,11 +992,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L13
     push qword [rbp-8]
@@ -1268,7 +1269,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_getBasicAnimationInterfaceFactoryInstance_1__hS ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>    add rsp, 16
     push rax
     call f_jcast_AnimationInterfaceFactoryInterfaceComposite ; jsig I&gt;I
     add rsp, 8
@@ -1367,11 +1372,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GD0SpecialAnimationGDResources__uget_specialAnimationResources ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_INVADER3_RECTANGLE_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationResources ; jsig I&gt;I
     add rsp, 8
@@ -1651,7 +1652,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp+16]
     push qword [rbp+16]
     call f_GD0SpecialAnimationGDResources__uget_animationInterfaceFactoryInterfaceFactory ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD0SpecialAnimationGDResources__uget_specialAnimationResources ; jsig I&gt;I
@@ -1740,11 +1745,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>    call f_GD0SpecialAnimationGDResources__uget_ShipRectangleArrayOfArrays ; jsig I&gt;I
+    call f_GD0SpecialAnimationGDResources__uget_ShipRectangleArrayOfArrays ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_GDRotationBehaviorFactory__s_getInstance_0 ; jsig &gt;I
@@ -2019,7 +2020,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_BULLET_ANIMATION_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationResources ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>    add rsp, 8
     push rax
     call f_jm_getBasicAnimationInterfaceFactoryInstance_1__hS ; jsig II&gt;I
     add rsp, 16
@@ -2117,11 +2122,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp+16]
     push qword [rbp+16]
     call f_GD0SpecialAnimationGDResources__uget_animationInterfaceFactoryInterfaceFactory ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD0SpecialAnimationGDResources__uget_specialAnimationResources ; jsig I&gt;I
@@ -2401,7 +2402,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_LEFT_ANIMATION_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationResources ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>    add rsp, 8
     push rax
     call f_jm_getRectangleArrayOfArrays_1__hS ; jsig II&gt;I
     add rsp, 16
@@ -2489,11 +2494,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     call f_GDRotationBehaviorFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GDCustomGameLayerFactory__new_10 ; jsig IIIIIIIIII&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>    add rsp, 80
+    add rsp, 80
     push rax
     call f_GD0SpecialAnimationGDResources__uset_LeftGDGameLayerFactory ; jsig II&gt;I
     add rsp, 16
@@ -2775,7 +2776,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L70
     push qword [rbp-8]
@@ -2868,11 +2873,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push rax
     call f_jgetf_FIRE_RECTANGLE_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationResources ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>    push rax
+    push rax
     call f_jm_getRectangle_1__hS ; jsig II&gt;I
     add rsp, 16
     push rax
@@ -3153,7 +3154,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L83
     push qword [rbp-8]
@@ -3271,11 +3276,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GD0SpecialAnimationGDResources__uget_ScoreTEXTLayerInfo ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>    push rax
+    push rax
     push qword [rbp-296]
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
@@ -3566,7 +3567,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L98
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    jz .L98
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -3684,11 +3689,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     call f_jm_setWidth_1__hI ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L103
@@ -3976,7 +3977,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_UFOGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD0SpecialAnimationGDResources__uget_globals ; jsig I&gt;I
@@ -4058,11 +4063,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L114
@@ -4347,7 +4348,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_COUNT_PROCEDURAL_ANIMATION_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationResources ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>    add rsp, 8
     push rax
     call f_jm_getBasicAnimationInterfaceFactoryInstance_1__hS ; jsig II&gt;I
     add rsp, 16
@@ -4436,11 +4441,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     call f_GD0SpecialAnimationGDResources__uset_CountRectangleArrayOfArrays ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L127
@@ -4757,7 +4758,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L138
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    jz .L138
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -4848,11 +4853,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L142
     push qword [rbp-8]
@@ -5166,7 +5167,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push rax
     call f_jcast_JArray ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>    push rax
     call f_GD0SpecialAnimationGDResources__uset_BaseProceduralAnimationInterfaceFactoryInterfaceArray ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -5258,11 +5263,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GD0SpecialAnimationGDResources__uget_globals ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment14">
-<xsl:text>    push rax
+    push rax
     call f_jgetf_BaseGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -5471,6 +5472,7 @@ f_GD0SpecialAnimationGDResources__new_0: ; jsig &gt;I
 
 ; jclass GD0SpecialAnimationGDResources_1 extends GDCustomGameLayerFactory
 ; jfield GD0SpecialAnimationGDResources_1 jouter c_ScoreTEXTCustomTextAnimationFactory c_scale pointFactory
+; jreflect GD0SpecialAnimationGDResources_1 pointFactory:18:PointFactory
 ; jfref GD0SpecialAnimationGDResources_1 jouter:GD0SpecialAnimationGDResources pointFactory:PointFactory
 ; jprim GD0SpecialAnimationGDResources_1 c_scale
 ; jfref GD0SpecialAnimationGDResources_1 c_ScoreTEXTCustomTextAnimationFactory:CustomTextAnimationFactory
@@ -5572,7 +5574,11 @@ f_GD0SpecialAnimationGDResources_1__new_13: ; jsig IIIIIIIIIIIII&gt;I
     add rsp, 16
     jmp .ret
 .L1:
-    push qword [rbp-16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>    push qword [rbp-16]
     call f_GD0SpecialAnimationGDResources_1__initFields ; jsig I&gt;I
     add rsp, 8
     cmp qword [g_jexc], 0
@@ -5687,11 +5693,7 @@ f_GD0SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L3:
     push qword [rbp+40]
@@ -5747,6 +5749,7 @@ f_GD0SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
 
 ; jclass GD0SpecialAnimationGDResources_2 extends GDCustomGameLayerFactory
 ; jfield GD0SpecialAnimationGDResources_2 jouter c_ScoreNUMCustomTextAnimationFactory c_scale pointFactory
+; jreflect GD0SpecialAnimationGDResources_2 pointFactory:18:PointFactory
 ; jfref GD0SpecialAnimationGDResources_2 jouter:GD0SpecialAnimationGDResources pointFactory:PointFactory
 ; jprim GD0SpecialAnimationGDResources_2 c_scale
 ; jfref GD0SpecialAnimationGDResources_2 c_ScoreNUMCustomTextAnimationFactory:CustomTextAnimationFactory
@@ -6019,8 +6022,13 @@ f_GD0SpecialAnimationGDResources_2__m_init_3__pODD__xGDObject_float_float: ; jsi
 
 ; jclass GD0SpecialAnimationGDResources_3 extends GDCustomGameLayerFactory
 ; jfield GD0SpecialAnimationGDResources_3 jouter c_CountCustomTextAnimationFactory c_scale pointFactory
+; jreflect GD0SpecialAnimationGDResources_3 pointFactory:18:PointFactory
 ; jfref GD0SpecialAnimationGDResources_3 jouter:GD0SpecialAnimationGDResources pointFactory:PointFactory
-; jprim GD0SpecialAnimationGDResources_3 c_scale
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>; jprim GD0SpecialAnimationGDResources_3 c_scale
 ; jfref GD0SpecialAnimationGDResources_3 c_CountCustomTextAnimationFactory:CustomTextAnimationFactory
 ; jouter GD0SpecialAnimationGDResources_3 GD0SpecialAnimationGDResources
 f_GD0SpecialAnimationGDResources_3__clinit: ; jsig &gt;I
@@ -6129,11 +6137,7 @@ f_GD0SpecialAnimationGDResources_3__new_13: ; jsig IIIIIIIIIIIII&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L2:
     push qword [rbp-8]
     push qword [rbp-16]
@@ -6295,6 +6299,7 @@ f_GD0SpecialAnimationGDResources_3__m_init_3__pODD__xGDObject_float_float: ; jsi
 
 ; jclass GD0SpecialAnimationGDResources_4 extends GDCustomGameLayerFactory
 ; jfield GD0SpecialAnimationGDResources_4 jouter c_BombTextNUMCustomTextAnimationFactory c_scale pointFactory
+; jreflect GD0SpecialAnimationGDResources_4 pointFactory:18:PointFactory
 ; jfref GD0SpecialAnimationGDResources_4 jouter:GD0SpecialAnimationGDResources pointFactory:PointFactory
 ; jprim GD0SpecialAnimationGDResources_4 c_scale
 ; jfref GD0SpecialAnimationGDResources_4 c_BombTextNUMCustomTextAnimationFactory:CustomTextAnimationFactory
@@ -6465,7 +6470,11 @@ f_GD0SpecialAnimationGDResources_4__m_init_3__pODD__xGDObject_float_float: ; jsi
     add rsp, 8
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+40]
     call f_GD0SpecialAnimationGDResources_4__uget_c_scale ; jsig I&gt;I
@@ -6568,13 +6577,14 @@ f_GD0SpecialAnimationGDResources_4__m_init_3__pODD__xGDObject_float_float: ; jsi
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment17">
+<xsl:template name="fragment18">
 <xsl:text>;objectsGroupsAsString=,
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.canvas
 
 ; jclass GD1SpecialAnimationGDResources extends SpecialAnimation
 ; jfield GD1SpecialAnimationGDResources pointFactory basicColorUtil smallBasicColorCacheFactory globals specialAnimationResources animationInterfaceFactoryInterfaceFactory BackgroundAnimationInterfaceFactoryInterfaceArray BackgroundProceduralAnimationInterfaceFactoryInterfaceArray BackgroundLayerInfo BackgroundRectangleArrayOfArrays TitleAnimationInterfaceFactoryInterfaceArray TitleProceduralAnimationInterfaceFactoryInterfaceArray TitleLayerInfo TitleRectangleArrayOfArrays Instruction1AnimationInterfaceFactoryInterfaceArray Instruction1ProceduralAnimationInterfaceFactoryInterfaceArray Instruction1LayerInfo Instruction1RectangleArrayOfArrays Instruction2AnimationInterfaceFactoryInterfaceArray Instruction2ProceduralAnimationInterfaceFactoryInterfaceArray Instruction2LayerInfo Instruction2RectangleArrayOfArrays Instruction1bAnimationInterfaceFactoryInterfaceArray Instruction1bProceduralAnimationInterfaceFactoryInterfaceArray Instruction1bLayerInfo Instruction1bRectangleArrayOfArrays BackgroundGDGameLayerFactory TitleGDGameLayerFactory Instruction1GDGameLayerFactory Instruction2GDGameLayerFactory Instruction1bGDGameLayerFactory
+; jreflect GD1SpecialAnimationGDResources pointFactory:18:PointFactory basicColorUtil:18:BasicColorUtil smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory globals:18:GD1SpecialAnimationGlobals specialAnimationResources:18:GD1SpecialAnimationResources animationInterfaceFactoryInterfaceFactory:18:GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory BackgroundAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] BackgroundProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] BackgroundLayerInfo:17:Rectangle BackgroundRectangleArrayOfArrays:17:Rectangle[][] TitleAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] TitleProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] TitleLayerInfo:17:Rectangle TitleRectangleArrayOfArrays:17:Rectangle[][] Instruction1AnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] Instruction1ProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] Instruction1LayerInfo:17:Rectangle Instruction1RectangleArrayOfArrays:17:Rectangle[][] Instruction2AnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] Instruction2ProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] Instruction2LayerInfo:17:Rectangle Instruction2RectangleArrayOfArrays:17:Rectangle[][] Instruction1bAnimationInterfaceFactoryInterfaceArray:17:AnimationInterfaceFactoryInterface[] Instruction1bProceduralAnimationInterfaceFactoryInterfaceArray:17:BasicAnimationInterfaceFactoryInterface[] Instruction1bLayerInfo:17:Rectangle Instruction1bRectangleArrayOfArrays:17:Rectangle[][] BackgroundGDGameLayerFactory:1:GDGameLayerFactory TitleGDGameLayerFactory:1:GDGameLayerFactory Instruction1GDGameLayerFactory:1:GDGameLayerFactory Instruction2GDGameLayerFactory:1:GDGameLayerFactory Instruction1bGDGameLayerFactory:1:GDGameLayerFactory
 ; jfref GD1SpecialAnimationGDResources pointFactory:PointFactory basicColorUtil:BasicColorUtil smallBasicColorCacheFactory:SmallBasicColorCacheFactory globals:GD1SpecialAnimationGlobals specialAnimationResources:GD1SpecialAnimationResources animationInterfaceFactoryInterfaceFactory:GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory BackgroundAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] BackgroundProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] BackgroundLayerInfo:Rectangle BackgroundRectangleArrayOfArrays:Rectangle[][] TitleAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] TitleProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] TitleLayerInfo:Rectangle TitleRectangleArrayOfArrays:Rectangle[][] Instruction1AnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] Instruction1ProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] Instruction1LayerInfo:Rectangle Instruction1RectangleArrayOfArrays:Rectangle[][] Instruction2AnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] Instruction2ProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] Instruction2LayerInfo:Rectangle Instruction2RectangleArrayOfArrays:Rectangle[][] Instruction1bAnimationInterfaceFactoryInterfaceArray:AnimationInterfaceFactoryInterface[] Instruction1bProceduralAnimationInterfaceFactoryInterfaceArray:BasicAnimationInterfaceFactoryInterface[] Instruction1bLayerInfo:Rectangle Instruction1bRectangleArrayOfArrays:Rectangle[][] BackgroundGDGameLayerFactory:GDGameLayerFactory TitleGDGameLayerFactory:GDGameLayerFactory Instruction1GDGameLayerFactory:GDGameLayerFactory Instruction2GDGameLayerFactory:GDGameLayerFactory Instruction1bGDGameLayerFactory:GDGameLayerFactory
 section .data
 g_GD1SpecialAnimationGDResources__sinit: dq 0
@@ -6814,7 +6824,11 @@ f_GD1SpecialAnimationGDResources__initFields: ; jsig I&gt;I
     jmp .ret
 .L8:
     push qword [rbp+16]
-    call f_NullGDGameLayerFactory__sget_NULL_GD_GAME_LAYER_FACTORY ; jsig &gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>    call f_NullGDGameLayerFactory__sget_NULL_GD_GAME_LAYER_FACTORY ; jsig &gt;I
     push rax
     call f_GD1SpecialAnimationGDResources__uset_Instruction1GDGameLayerFactory ; jsig II&gt;I
     add rsp, 16
@@ -6894,11 +6908,7 @@ f_GD1SpecialAnimationGDResources__s_getInstanceOrCreate_0: ; jsig &gt;I
     pop rax
     cmp rax, rcx
     sete al
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment18">
-<xsl:text>    movzx eax, al
+    movzx eax, al
     push rax
     call f_jr_cond ; jsig II&gt;I
     add rsp, 16
@@ -7243,7 +7253,11 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L11
     push qword [rbp-8]
@@ -7312,11 +7326,7 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment19">
-<xsl:text>    call f_GD1SpecialAnimationGDResources__uget_BackgroundLayerInfo ; jsig I&gt;I
+    call f_GD1SpecialAnimationGDResources__uget_BackgroundLayerInfo ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]
@@ -7661,7 +7671,11 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     jmp .ret
 .L26:
     push qword [rbp+16]
-    push qword [rbp+16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>    push qword [rbp+16]
     push qword [rbp-104]
     push qword [rbp-16]
     call f_NullAnimationFactory__s_getFactoryInstance_0 ; jsig &gt;I
@@ -7720,11 +7734,7 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 104
     push rax
     call f_GD1SpecialAnimationGDResources__uset_TitleGDGameLayerFactory ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment20">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -8066,7 +8076,11 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_Instruction1GDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD1SpecialAnimationGDResources__uget_globals ; jsig I&gt;I
@@ -8129,11 +8143,7 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
 .L41:
     push qword [rbp+16]
     call f_GD1SpecialAnimationGDResources__uget_animationInterfaceFactoryInterfaceFactory ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment21">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD1SpecialAnimationGDResources__uget_specialAnimationResources ; jsig I&gt;I
@@ -8471,7 +8481,11 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push 1
-    call f_jr_newArrayR ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>    call f_jr_newArrayR ; jsig I&gt;I
     add rsp, 8
     mov [rbp-176], rax
     push qword [rbp-176]
@@ -8533,11 +8547,7 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     call f_jgetf_INSTRUCTION1B_ANIMATION_NAME__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationResources ; jsig I&gt;I
     add rsp, 8
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment22">
-<xsl:text>    call f_jm_getBasicAnimationInterfaceFactoryInstance_1__hS ; jsig II&gt;I
+    call f_jm_getBasicAnimationInterfaceFactoryInstance_1__hS ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_AnimationInterfaceFactoryInterfaceComposite ; jsig I&gt;I
@@ -8876,7 +8886,11 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_Instruction1bGroupInterface__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>    add rsp, 8
     push rax
     call f_jr_elementSet ; jsig III&gt;I
     add rsp, 24
@@ -8946,11 +8960,7 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment23">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L70:
     push qword [rbp-8]
@@ -9004,6 +9014,7 @@ f_GD1SpecialAnimationGDResources__new_0: ; jsig &gt;I
 
 ; jclass GD1SpecialAnimationGDResources_1 extends GDCustomGameLayerFactory
 ; jfield GD1SpecialAnimationGDResources_1 jouter c_TitleCustomTextAnimationFactory c_scale pointFactory
+; jreflect GD1SpecialAnimationGDResources_1 pointFactory:18:PointFactory
 ; jfref GD1SpecialAnimationGDResources_1 jouter:GD1SpecialAnimationGDResources pointFactory:PointFactory
 ; jprim GD1SpecialAnimationGDResources_1 c_scale
 ; jfref GD1SpecialAnimationGDResources_1 c_TitleCustomTextAnimationFactory:CustomTextAnimationFactory
@@ -9276,6 +9287,7 @@ f_GD1SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
 
 ; jclass GD1SpecialAnimationGDResources_2 extends GDCustomGameLayerFactory
 ; jfield GD1SpecialAnimationGDResources_2 jouter c_Instruction1CustomTextAnimationFactory c_scale pointFactory
+; jreflect GD1SpecialAnimationGDResources_2 pointFactory:18:PointFactory
 ; jfref GD1SpecialAnimationGDResources_2 jouter:GD1SpecialAnimationGDResources pointFactory:PointFactory
 ; jprim GD1SpecialAnimationGDResources_2 c_scale
 ; jfref GD1SpecialAnimationGDResources_2 c_Instruction1CustomTextAnimationFactory:CustomTextAnimationFactory
@@ -9305,7 +9317,11 @@ f_GD1SpecialAnimationGDResources_2__initFields: ; jsig I&gt;I
     call f_PointFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD1SpecialAnimationGDResources_2__uset_pointFactory ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment25">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -9393,11 +9409,7 @@ f_GD1SpecialAnimationGDResources_2__new_13: ; jsig IIIIIIIIIIIII&gt;I
     call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment24">
-<xsl:text>    xor eax, eax
+    xor eax, eax
 .ret:
     mov rsp, rbp
     pop rbp
@@ -9552,6 +9564,7 @@ f_GD1SpecialAnimationGDResources_2__m_init_3__pODD__xGDObject_float_float: ; jsi
 
 ; jclass GD1SpecialAnimationGDResources_3 extends GDCustomGameLayerFactory
 ; jfield GD1SpecialAnimationGDResources_3 jouter c_Instruction2CustomTextAnimationFactory c_scale pointFactory
+; jreflect GD1SpecialAnimationGDResources_3 pointFactory:18:PointFactory
 ; jfref GD1SpecialAnimationGDResources_3 jouter:GD1SpecialAnimationGDResources pointFactory:PointFactory
 ; jprim GD1SpecialAnimationGDResources_3 c_scale
 ; jfref GD1SpecialAnimationGDResources_3 c_Instruction2CustomTextAnimationFactory:CustomTextAnimationFactory
@@ -9757,7 +9770,11 @@ f_GD1SpecialAnimationGDResources_3__m_init_3__pODD__xGDObject_float_float: ; jsi
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
     movsxd rax, eax
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment26">
+<xsl:text>    push rax
     call f_jsetf_height__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -9824,6 +9841,7 @@ f_GD1SpecialAnimationGDResources_3__m_init_3__pODD__xGDObject_float_float: ; jsi
 
 ; jclass GD1SpecialAnimationGDResources_4 extends GDCustomGameLayerFactory
 ; jfield GD1SpecialAnimationGDResources_4 jouter c_Instruction1bCustomTextAnimationFactory c_scale pointFactory
+; jreflect GD1SpecialAnimationGDResources_4 pointFactory:18:PointFactory
 ; jfref GD1SpecialAnimationGDResources_4 jouter:GD1SpecialAnimationGDResources pointFactory:PointFactory
 ; jprim GD1SpecialAnimationGDResources_4 c_scale
 ; jfref GD1SpecialAnimationGDResources_4 c_Instruction1bCustomTextAnimationFactory:CustomTextAnimationFactory
@@ -9839,11 +9857,7 @@ f_GD1SpecialAnimationGDResources_4__clinit: ; jsig &gt;I
     pop rbp
     ret
 f_GD1SpecialAnimationGDResources_4__initFields: ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment25">
-<xsl:text>    push rbp
+    push rbp
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_jexc], 0

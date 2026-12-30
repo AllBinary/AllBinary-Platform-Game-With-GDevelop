@@ -15,6 +15,7 @@
 
 ; jclass GDRotationBehavior extends GDAnimationBehaviorBase
 ; jfield GDRotationBehavior frameUtil rotationAnimationInterfaceArrayP
+; jreflect GDRotationBehavior frameUtil:20:FrameUtil rotationAnimationInterfaceArrayP:1:RotationAnimation[]
 ; jfref GDRotationBehavior frameUtil:FrameUtil rotationAnimationInterfaceArrayP:RotationAnimation[]
 section .data
 g_GDRotationBehavior__sinit: dq 0

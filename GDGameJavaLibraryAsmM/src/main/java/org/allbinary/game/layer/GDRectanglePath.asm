@@ -3,6 +3,7 @@
 
 ; jclass GDRectanglePath extends Object
 ; jfield GDRectanglePath left right top bottom horizontal vertical progress easing previousX previousY clockwise
+; jreflect GDRectanglePath left:2:double right:2:double top:2:double bottom:2:double horizontal:2:double vertical:2:double progress:2:double easing:2:String previousX:2:int previousY:2:int clockwise:2:boolean
 ; jprim GDRectanglePath left right top bottom horizontal vertical progress previousX previousY clockwise
 ; jfref GDRectanglePath easing:String
 section .data

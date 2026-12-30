@@ -3,6 +3,7 @@
 
 ; jclass GDVoiceRecognition extends Object
 ; jfield GDVoiceRecognition status error result success failed
+; jreflect GDVoiceRecognition status:2:String error:2:String result:2:String success:2:boolean failed:2:boolean
 ; jprim GDVoiceRecognition success failed
 ; jfref GDVoiceRecognition status:String error:String result:String
 section .data

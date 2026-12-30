@@ -15,6 +15,7 @@
 
 ; jclass GDRGameInputProcessor extends GameInputProcessor
 ; jfield GDRGameInputProcessor releasedGameInputProcessor
+; jreflect GDRGameInputProcessor releasedGameInputProcessor:1:GameInputProcessor
 ; jfref GDRGameInputProcessor releasedGameInputProcessor:GameInputProcessor
 section .data
 g_GDRGameInputProcessor__sinit: dq 0

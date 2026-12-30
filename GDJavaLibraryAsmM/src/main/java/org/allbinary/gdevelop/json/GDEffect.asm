@@ -7,6 +7,7 @@
 
 ; jclass GDEffect extends Object
 ; jfield GDEffect name effectType doubleParameterMap stringParameterMap booleanParameterMap
+; jreflect GDEffect name:17:String effectType:17:String doubleParameterMap:17:ABHashMap stringParameterMap:17:ABHashMap booleanParameterMap:17:ABHashMap
 ; jfref GDEffect name:String effectType:String doubleParameterMap:ABHashMap stringParameterMap:ABHashMap booleanParameterMap:ABHashMap
 section .data
 g_GDEffect__sinit: dq 0

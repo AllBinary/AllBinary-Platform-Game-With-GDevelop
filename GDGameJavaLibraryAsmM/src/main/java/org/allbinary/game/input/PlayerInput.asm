@@ -15,6 +15,7 @@
 
 ; jclass PlayerInput extends PlayerGameInput implements DownKeyEventListenerInterface UpKeyEventListenerInterface
 ; jfield PlayerInput keyEventList removalKeyEventList
+; jreflect PlayerInput keyEventList:18:BasicArrayList removalKeyEventList:18:BasicArrayList
 ; jfref PlayerInput keyEventList:BasicArrayList removalKeyEventList:BasicArrayList
 section .data
 g_PlayerInput__sinit: dq 0

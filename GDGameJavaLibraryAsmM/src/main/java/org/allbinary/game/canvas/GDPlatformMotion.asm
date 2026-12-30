@@ -3,6 +3,7 @@
 
 ; jclass GDPlatformMotion extends Object
 ; jfield GDPlatformMotion bodies bounds surfaces ladders
+; jreflect GDPlatformMotion bodies:18:WeakHashMap bounds:18:IdentityHashMap surfaces:18:ArrayList ladders:18:ArrayList
 ; jfref GDPlatformMotion bodies:WeakHashMap bounds:IdentityHashMap surfaces:ArrayList ladders:ArrayList
 section .data
 g_GDPlatformMotion__sinit: dq 0
@@ -9314,6 +9315,7 @@ f_GDPlatformMotion__m_step_8__pOLDDDDDD__xGDGameLayer_long_double_double_double_
 
 ; jclass GDPlatformMotion_Body extends Object
 ; jfield GDPlatformMotion_Body controls vx vy remainderX remainderY grounded footOrigin graceMillis remainingMillis initialStep paused canJump jump jumpHeld touchJumpHeld jumpSpeed customJumpSpeed evaluator customSustain gravity maxFall customGravity customMaxFall flightTime flightSpeed flightSustain sustainLeft sustainDuration diving requestDive dashHeld dashing dashReady facing dashTime dashInitial dashAcceleration dashMax dashGravity minDuration maxDuration diveSpeed diveGravity diveLimit move speedLimit maxSpeed ignoreControls jumpThrough climbing grabLadder climb
+; jreflect GDPlatformMotion_Body controls:2:String[] vx:0:double vy:0:double remainderX:0:double remainderY:0:double grounded:0:boolean footOrigin:0:boolean graceMillis:0:long remainingMillis:0:long initialStep:0:boolean paused:0:boolean canJump:0:boolean jump:0:boolean jumpHeld:0:boolean touchJumpHeld:0:boolean jumpSpeed:0:double customJumpSpeed:0:boolean evaluator:0:boolean customSustain:0:boolean gravity:0:double maxFall:0:double customGravity:0:boolean customMaxFall:0:boolean flightTime:0:double flightSpeed:0:double flightSustain:0:double sustainLeft:0:double sustainDuration:0:double diving:0:boolean requestDive:0:boolean dashHeld:0:boolean dashing:0:boolean dashReady:0:boolean facing:0:int dashTime:0:double dashInitial:0:double dashAcceleration:0:double dashMax:0:double dashGravity:0:double minDuration:0:double maxDuration:0:double diveSpeed:0:double diveGravity:0:double diveLimit:0:double move:0:int speedLimit:0:double maxSpeed:0:double ignoreControls:0:boolean jumpThrough:0:boolean climbing:0:boolean grabLadder:0:boolean climb:0:int
 ; jprim GDPlatformMotion_Body vx vy remainderX remainderY grounded footOrigin graceMillis remainingMillis initialStep paused canJump jump jumpHeld touchJumpHeld jumpSpeed customJumpSpeed evaluator customSustain gravity maxFall customGravity customMaxFall flightTime flightSpeed flightSustain sustainLeft sustainDuration diving requestDive dashHeld dashing dashReady facing dashTime dashInitial dashAcceleration dashMax dashGravity minDuration maxDuration diveSpeed diveGravity diveLimit move speedLimit maxSpeed ignoreControls jumpThrough climbing grabLadder climb
 ; jfref GDPlatformMotion_Body controls:String[]
 ; jouter GDPlatformMotion_Body GDPlatformMotion

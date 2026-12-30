@@ -3,6 +3,7 @@
 
 ; jclass GDTitleMenu extends Object
 ; jfield GDTitleMenu horizontal keyboard names disabled bounds selected clicked lastFrame focused initialized initialVisibility
+; jreflect GDTitleMenu horizontal:18:boolean keyboard:18:boolean names:18:String[] disabled:18:boolean[] bounds:18:int[] selected:2:int clicked:2:String lastFrame:2:long focused:2:boolean initialized:2:boolean initialVisibility:2:boolean
 ; jprim GDTitleMenu horizontal keyboard selected lastFrame focused initialized initialVisibility
 ; jfref GDTitleMenu names:String[] disabled:boolean[] bounds:int[] clicked:String
 section .data

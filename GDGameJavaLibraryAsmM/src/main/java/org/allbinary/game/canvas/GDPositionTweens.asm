@@ -3,6 +3,7 @@
 
 ; jclass GDPositionTweens extends Object
 ; jfield GDPositionTweens lockObject active sceneTransitions cameraTransitions completed
+; jreflect GDPositionTweens lockObject:18:Any active:18:ArrayList sceneTransitions:18:ArrayList cameraTransitions:18:ArrayList completed:18:WeakHashMap
 ; jfref GDPositionTweens lockObject:Any active:ArrayList sceneTransitions:ArrayList cameraTransitions:ArrayList completed:WeakHashMap
 section .data
 g_GDPositionTweens__sinit: dq 0
@@ -4287,6 +4288,7 @@ f_GDPositionTweens__m_update_1__pL: ; jsig II>I
 
 ; jclass GDPositionTweens_CameraTransition extends Object
 ; jfield GDPositionTweens_CameraTransition state name layer easing fromX fromY toX toY start duration
+; jreflect GDPositionTweens_CameraTransition state:16:GDInstructionState name:16:String layer:16:String easing:16:String fromX:16:int fromY:16:int toX:16:double toY:16:double start:16:long duration:16:long
 ; jprim GDPositionTweens_CameraTransition fromX fromY toX toY start duration
 ; jfref GDPositionTweens_CameraTransition state:GDInstructionState name:String layer:String easing:String
 ; jouter GDPositionTweens_CameraTransition GDPositionTweens
@@ -4768,6 +4770,7 @@ f_GDPositionTweens_CameraTransition__m_update_1__pL: ; jsig II>I
 
 ; jclass GDPositionTweens_SceneTransition extends Object
 ; jfield GDPositionTweens_SceneTransition scene variables name path easing initial target start duration
+; jreflect GDPositionTweens_SceneTransition scene:18:GDSceneGlobals variables:18:GDInstructionVariables name:18:String path:18:String easing:18:String initial:18:double target:18:double start:18:long duration:18:long
 ; jprim GDPositionTweens_SceneTransition initial target start duration
 ; jfref GDPositionTweens_SceneTransition scene:GDSceneGlobals variables:GDInstructionVariables name:String path:String easing:String
 ; jouter GDPositionTweens_SceneTransition GDPositionTweens
@@ -5220,6 +5223,7 @@ f_GDPositionTweens_SceneTransition__m_update_1__pL: ; jsig II>I
 
 ; jclass GDPositionTweens_Transition extends Object
 ; jfield GDPositionTweens_Transition layer owner name horizontal distance angular resizing scaling initialScaleX initialScaleY initialSize alpha initialOpacity initialAngle easing start duration destroy advanced otherDistance otherAdvanced
+; jreflect GDPositionTweens_Transition layer:16:GDGameLayer owner:16:GDObject name:16:String horizontal:16:boolean distance:0:double angular:0:boolean resizing:0:boolean scaling:0:boolean initialScaleX:0:float initialScaleY:0:float initialSize:0:int alpha:0:boolean initialOpacity:0:float initialAngle:0:int easing:16:String start:16:long duration:16:long destroy:16:boolean advanced:0:int otherDistance:0:double otherAdvanced:0:int
 ; jprim GDPositionTweens_Transition horizontal distance angular resizing scaling initialScaleX initialScaleY initialSize alpha initialOpacity initialAngle start duration destroy advanced otherDistance otherAdvanced
 ; jfref GDPositionTweens_Transition layer:GDGameLayer owner:GDObject name:String easing:String
 ; jouter GDPositionTweens_Transition GDPositionTweens
@@ -6246,6 +6250,7 @@ f_GDPositionTweens_Transition__m_apply_1__pD: ; jsig II>I
 
 ; jclass GDPositionTweens_VariableTransition extends GDPositionTweens_Transition
 ; jfield GDPositionTweens_VariableTransition variables path initial target
+; jreflect GDPositionTweens_VariableTransition variables:18:GDInstructionVariables path:18:String initial:18:double target:18:double
 ; jprim GDPositionTweens_VariableTransition initial target
 ; jfref GDPositionTweens_VariableTransition variables:GDInstructionVariables path:String
 ; jouter GDPositionTweens_VariableTransition GDPositionTweens

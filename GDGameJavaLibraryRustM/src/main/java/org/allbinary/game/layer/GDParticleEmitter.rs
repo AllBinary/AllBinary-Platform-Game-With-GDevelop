@@ -7,8 +7,8 @@ use std::rc::Rc;
 use super::*;
 use crate::java::util::Arrays::Arrays;
 // use crate::java::util::Random::Random;
-// use crate::javax::microedition::lcdui::Graphics::Graphics;
-// use crate::javax::microedition::lcdui::Image::Image;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
+use crate::javax::microedition::lcdui::Image::Image;
 
 // java.util.Random's seeded 48-bit linear congruential generator.
 pub struct Random { seed: u64 }
@@ -142,9 +142,9 @@ impl GDParticleEmitter {
         this.initialSize = initialSize * 0.01;
         this.sizeChange = (finalSize - initialSize) * 0.01;
         if !line && !resource.is_empty() {
-            let mut image: Option<Rc<RefCell<Image>>> = GDWorldImage::GDWorldImage::load(resource.clone());
-            this.textureWidth = { let java_value = (jcall!(image).getWidth()).clone(); java_value };
-            this.textureHeight = { let java_value = (jcall!(image).getHeight()).clone(); java_value };
+            let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = GDWorldImage::GDWorldImage::load(resource.clone());
+            this.textureWidth = { let java_value = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getWidth(jcall!(image)) }).clone(); java_value };
+            this.textureHeight = { let java_value = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getHeight(jcall!(image)) }).clone(); java_value };
             this.texture = vec![0; (this.textureWidth * this.textureHeight) as usize];
             jcall!(image).getRGB(this.texture.clone(), 0, this.textureWidth.clone(), 0, 0, this.textureWidth.clone(), this.textureHeight.clone());
         }
@@ -170,7 +170,7 @@ impl GDParticleEmitter {
     
 
     pub fn emit(&mut self) {
-        if self.particles[(self.count) as usize].is_none() {
+        if crate::java::lang::JavaSelf::java_is_null(&(self.particles[(self.count) as usize])) {
             { let java_index = (self.count) as usize; self.particles[java_index] = Particle::new(); };
         }
         let mut particle: Option<Rc<RefCell<Particle>>> = self.particles[({ let value = self.count; self.count += 1; value }) as usize].clone();
@@ -240,7 +240,7 @@ impl GDParticleEmitter {
     }
     
 
-    pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<Graphics>>>, mut x: i32, mut y: i32) {
+    pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
         if self.count == 0 {
             return;
         }
@@ -258,8 +258,8 @@ impl GDParticleEmitter {
         }
         left = { let java_value = ((left).max(jcall!(graphics).getClipX() - x)).clone(); java_value };
         top = { let java_value = ((top).max(jcall!(graphics).getClipY() - y)).clone(); java_value };
-        right = { let java_value = ((right).min(jcall!(graphics).getClipX() + jcall!(graphics).getClipWidth() - x)).clone(); java_value };
-        bottom = { let java_value = ((bottom).min(jcall!(graphics).getClipY() + jcall!(graphics).getClipHeight() - y)).clone(); java_value };
+        right = { let java_value = ((right).min(({ let java_value = jcall!(graphics).getClipX(); java_value }) + jcall!(graphics).getClipWidth() - x)).clone(); java_value };
+        bottom = { let java_value = ((bottom).min(({ let java_value = jcall!(graphics).getClipY(); java_value }) + jcall!(graphics).getClipHeight() - y)).clone(); java_value };
         let mut stride: i32 = right - left;
         let mut rows: i32 = bottom - top;
         if stride <= 0 || rows <= 0 {
@@ -339,6 +339,43 @@ impl GDParticleEmitter {
             }
         }
         jcall!(graphics).drawRGB(self.pixels.clone(), 0, stride.clone(), x + left, y + top, stride.clone(), rows.clone(), true);
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            particles: Vec::new(),
+            random: None,
+            count: 0,
+            remaining: 0,
+            credit: 0.0,
+            flow: 0.0,
+            autoDestroy: false,
+            radius: 0.0,
+            angle: 0.0,
+            arc: 0.0,
+            force: 0.0,
+            forceRange: 0.0,
+            lifetime: 0.0,
+            lifeRange: 0.0,
+            gravityX: 0.0,
+            gravityY: 0.0,
+            start: Vec::new(),
+            end: Vec::new(),
+            additive: false,
+            line: false,
+            width: 0.0,
+            height: 0.0,
+            initialSize: 0.0,
+            sizeChange: 0.0,
+            texture: Vec::new(),
+            textureWidth: 0,
+            textureHeight: 0,
+            pixels: Vec::new(),
+            disk: false,
+            minSpin: 0.0,
+            spinRange: 0.0,
+        }
     }
 }
 

@@ -7,6 +7,7 @@
 
 ; jclass GDExpression extends Object
 ; jfield GDExpression plainString
+; jreflect GDExpression plainString:17:String
 ; jfref GDExpression plainString:String
 section .data
 g_GDExpression__sinit: dq 0

@@ -15,6 +15,7 @@
 
 ; jclass GDSingleAnimationBehavior extends GDAnimationBehaviorBase
 ; jfield GDSingleAnimationBehavior elapsedTime
+; jreflect GDSingleAnimationBehavior elapsedTime:2:long
 ; jprim GDSingleAnimationBehavior elapsedTime
 section .data
 g_GDSingleAnimationBehavior__sinit: dq 0

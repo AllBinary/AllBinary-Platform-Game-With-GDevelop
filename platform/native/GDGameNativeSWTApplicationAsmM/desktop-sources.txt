@@ -79,7 +79,7 @@ workingasm/j2me/media/sound/BasicPlayerJavaLibraryAsmM/src/main/java
 workingasm/j2me/lib/TrigBaseLibraryAsmM/src/main/java
 workingasm/j2me/statistics/ApplicationStatisticsJavaLibraryAsmM/src/main/java
 workingasm/j2me/media/graphics/geography/map/GraphBaseJavaLibraryAsmM/src/main/java
-workingasm/j2me/media/graphics/ImageCacheJ2MEJavaLibraryAsmM/src/main/java
+workingasm/j2me/media/graphics/ImageCacheLazyJ2MEJavaLibraryAsmM/src/main/java
 workingasm/j2me/DebugJavaLibraryAsmM/src/main/java
 workingasm/j2me/media/graphics/ImageCacheBaseJ2MEJavaLibraryAsmM/src/main/java
 workingasm/allbinary_src/hardware/NoSystemJavaLibraryAsmM/src/main/java
@@ -271,7 +271,6 @@ workasm/j2me/media/graphics/effects/snow/SnowJavaLibraryAsmM/src/main/java
 workasm/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryAsmM/src/main/java
 workingasm/j2me/input/platform/pc/GameInputSwtJavaLibraryAsmM/src/main/java
 workingasm/j2me/media/sound/MusicJ2MEJavaLibraryAsmM/src/main/java
-workingasm/j2me/media/graphics/ImageCacheLazyJ2MEJavaLibraryAsmM/src/main/java
 workingasm/j2me/media/graphics/animation/image/AllBinaryJ2SEImageAnimationRotationJavaLibraryAsmM/src/main/java
 workingasm/replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryAsmM/src/main/java
 workingasm/j2me/games/strategy/rts/RTSGameJavaLibraryAsmM/src/main/java
@@ -283,9 +282,15 @@ workingasm/j2me/games/strategy/rts/AdvancedRTSGameSoundsJavaLibraryAsmM/src/main
 workingasm/j2me/games/strategy/rts/RTSGameSoundsJavaLibraryAsmM/src/main/java
 workingasm/j2me/media/graphics/geography/GeographicPathFindingLibraryAsmM/src/main/java
 workingasm/j2me/media/graphics/geography/PathFindingNodeCostJavaLibraryAsmM/src/main/java
-working_thirdpartyasm/physics/jbox2d/jbox2d-library/src/main/java
+workingasm/j2me/media/graphics/geography/map/BasicTopViewGeographicMapJavaLibraryAsmM/src/main/java
+working_thirdpartyasm/physics/jbox2d/jbox2d-library/src/main/java/org/jbox2d/callbacks
+working_thirdpartyasm/physics/jbox2d/jbox2d-library/src/main/java/org/jbox2d/collision
+working_thirdpartyasm/physics/jbox2d/jbox2d-library/src/main/java/org/jbox2d/common
+working_thirdpartyasm/physics/jbox2d/jbox2d-library/src/main/java/org/jbox2d/dynamics
+working_thirdpartyasm/physics/jbox2d/jbox2d-library/src/main/java/org/jbox2d/pooling
 workingasm/j2me/media/graphics/geography/GeographicPathFinderPriorityQueueJavaLibraryAsmM/src/main/java
 workingasm/j2me/games/MapSelectionGameJavaLibraryAsmM/src/main/java
+workingasm/j2me/games/PreGameSelectionJavaLibraryAsmM/src/main/java
 AllBinary-Platform-Integrationasm/embedded/j2me/microemulator/custom/MicroEmulatorCustomGameJavaLibraryAsmM/src/main/java/javax/microedition/lcdui/game/SimpleTiledLayer.asm
-AllBinary-Platform-Integrationasm/graphics/layer/TiledJSONJavaLibraryAsmM/src/main/java/org/mapeditor/core/MapeditorAnimation.asm
-AllBinary-Platform-Integrationasm/data/json/json-20230227Asm/src/main/java
+AllBinary-Platform-Integrationasm/graphics/layer/TiledJSONJavaLibraryAsmM/src/main/java/org/mapeditor/core
+AllBinary-Platform-Integrationasm/data/json/j2me-jsonAsm/src

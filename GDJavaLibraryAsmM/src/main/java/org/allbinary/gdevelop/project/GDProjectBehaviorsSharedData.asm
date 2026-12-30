@@ -7,6 +7,7 @@
 
 ; jclass GDProjectBehaviorsSharedData extends Object
 ; jfield GDProjectBehaviorsSharedData type
+; jreflect GDProjectBehaviorsSharedData type:17:String
 ; jfref GDProjectBehaviorsSharedData type:String
 section .data
 g_GDProjectBehaviorsSharedData__sinit: dq 0

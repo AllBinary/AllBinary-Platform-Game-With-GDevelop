@@ -1,7 +1,8 @@
 package org.allbinary.gdevelop.loader;
 
 import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.charset.StandardCharsets;
 import junit.framework.TestCase;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -29,7 +30,7 @@ public final class GDContinuousBarTest extends TestCase {
                 .put("layouts", new JSONArray().put(new JSONObject()).put(new JSONObject()
                         .put("objects", new JSONArray().put(bar)).put("instances", new JSONArray().put(instance))));
         final String project = System.getProperty("gd.test.wave", "");
-        final JSONObject game = project.isEmpty() ? fixture : new JSONObject(Files.readString(Path.of(project)));
+        final JSONObject game = project.isEmpty() ? fixture : new JSONObject(new String(Files.readAllBytes(Paths.get(project)), StandardCharsets.UTF_8));
         final JSONArray layouts = game.getJSONArray("layouts");
         final JSONObject scene = layouts.getJSONObject(1);
         final JSONObject meter = GDContinuousBarTest.find(scene.getJSONArray("objects"), "RedFlatBar");

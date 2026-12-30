@@ -3,6 +3,7 @@
 
 ; jclass GDWorldImage extends Object
 ; jfield GDWorldImage source width height original suppliedFrame rotated lastWidth lastHeight lastAngle panelPixels panelWidth panelHeight panelBorders tiledPanel lastAlpha translucent repeated lastTint
+; jreflect GDWorldImage source:18:Image width:18:int height:18:int original:2:int[] suppliedFrame:2:boolean rotated:2:int[] lastWidth:2:int lastHeight:2:int lastAngle:2:int panelPixels:2:int[] panelWidth:2:int panelHeight:2:int panelBorders:2:int[] tiledPanel:2:boolean lastAlpha:2:int translucent:2:Image[] repeated:2:Image[] lastTint:2:int
 ; jprim GDWorldImage width height suppliedFrame lastWidth lastHeight lastAngle panelWidth panelHeight tiledPanel lastAlpha lastTint
 ; jfref GDWorldImage source:Image original:int[] rotated:int[] panelPixels:int[] panelBorders:int[] translucent:Image[] repeated:Image[]
 section .data

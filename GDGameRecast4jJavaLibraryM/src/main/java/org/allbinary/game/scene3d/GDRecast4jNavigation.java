@@ -46,11 +46,11 @@ public final class GDRecast4jNavigation {
     public static GDRecast4jNavigation fromGrid(final String cells, final int columns, final int rows,
                                                final float tileSize) {
         if (columns <= 0 || rows <= 0 || (long) columns * rows != cells.length()
-                || !Float.isFinite(tileSize) || tileSize <= 0) {
+                || !GDSceneGridPath.isFinite(tileSize) || tileSize <= 0) {
             throw new IllegalArgumentException("Invalid grid dimensions");
         }
-        final ArrayList<Float> vertices = new ArrayList<>();
-        final ArrayList<Integer> triangles = new ArrayList<>();
+        final ArrayList<Float> vertices = new ArrayList<Float>();
+        final ArrayList<Integer> triangles = new ArrayList<Integer>();
         for (int row = 0; row < rows; row++) {
             int column = 0;
             while (column < columns) {
@@ -75,7 +75,7 @@ public final class GDRecast4jNavigation {
         for (int i = 0; i < points.length; i++) { points[i] = vertices.get(i); }
         for (int i = 0; i < indices.length; i++) { indices[i] = triangles.get(i); }
         // Four samples keep a two-voxel passage through a single open tile after ledge filtering.
-        return GDRecast4jNavigation.fromTriangles(points, indices, tileSize / 4, tileSize / 16,
+        return GDRecast4jNavigation.fromTrianglesWithPolygonLimit(points, indices, tileSize / 4, tileSize / 16,
                 tileSize, 0, tileSize / 4, 45, GDRecast4jNavigation.GRID_POLYGON_VERTICES);
     }
 
@@ -93,23 +93,23 @@ public final class GDRecast4jNavigation {
                                                      final float cellSize, final float cellHeight,
                                                      final float agentHeight, final float radius,
                                                      final float maxClimb, final float maxSlope) {
-        return GDRecast4jNavigation.fromTriangles(vertices, triangles, cellSize, cellHeight,
+        return GDRecast4jNavigation.fromTrianglesWithPolygonLimit(vertices, triangles, cellSize, cellHeight,
                 agentHeight, radius, maxClimb, maxSlope, GDRecast4jNavigation.POLYGON_VERTICES);
     }
 
-    private static GDRecast4jNavigation fromTriangles(final float[] vertices, final int[] triangles,
+    private static GDRecast4jNavigation fromTrianglesWithPolygonLimit(final float[] vertices, final int[] triangles,
             final float cellSize, final float cellHeight, final float agentHeight, final float radius,
             final float maxClimb, final float maxSlope, final int polygonVertices) {
         if (vertices.length < 9 || vertices.length % 3 != 0 || triangles.length < 3 || triangles.length % 3 != 0) {
             throw new IllegalArgumentException("Expected indexed triangles");
         }
         if (!(cellSize > 0 && cellHeight > 0 && agentHeight > 0 && radius >= 0 && maxClimb >= 0
-                && maxSlope >= 0 && maxSlope < 90) || !Float.isFinite(cellSize + cellHeight + agentHeight + radius + maxClimb)) {
+                && maxSlope >= 0 && maxSlope < 90) || !GDSceneGridPath.isFinite(cellSize + cellHeight + agentHeight + radius + maxClimb)) {
             throw new IllegalArgumentException("Invalid navigation dimensions");
         }
         final float[] recast = new float[vertices.length];
         for (int i = 0; i < vertices.length; i += 3) {
-            if (!Float.isFinite(vertices[i]) || !Float.isFinite(vertices[i + 1]) || !Float.isFinite(vertices[i + 2])) {
+            if (!GDSceneGridPath.isFinite(vertices[i]) || !GDSceneGridPath.isFinite(vertices[i + 1]) || !GDSceneGridPath.isFinite(vertices[i + 2])) {
                 throw new IllegalArgumentException("Non-finite coordinate");
             }
             // A proper rotation from GD's Z-up to Recast's Y-up preserves face winding.
@@ -164,16 +164,16 @@ public final class GDRecast4jNavigation {
     }
 
     public float[] findPath(final float startX, final float startY, final float goalX, final float goalY) {
-        return this.findPath(startX, startY, this.floor, goalX, goalY, this.floor);
+        return this.findPath3D(startX, startY, this.floor, goalX, goalY, this.floor);
     }
 
     /** Return packed XYZ waypoints including the endpoints. Never send an actor along a partial route. */
-    public float[] findPath(final float startX, final float startY, final float startZ,
+    public float[] findPath3D(final float startX, final float startY, final float startZ,
                             final float goalX, final float goalY, final float goalZ) {
-        return this.findPath(startX, startY, startZ, goalX, goalY, goalZ, 0);
+        return this.findPath3DWithSnap(startX, startY, startZ, goalX, goalY, goalZ, 0);
     }
 
-    float[] findPath(final float startX, final float startY, final float startZ,
+    float[] findPath3DWithSnap(final float startX, final float startY, final float startZ,
                      final float goalX, final float goalY, final float goalZ, final float snap) {
         final float[] search = snap > 0 ? new float[]{snap, snap, snap} : this.extent;
         final Result<FindNearestPolyResult> start = this.query.findNearestPoly(

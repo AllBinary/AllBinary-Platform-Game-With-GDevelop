@@ -3,6 +3,7 @@
 
 ; jclass GDRelativePointer extends Object
 ; jfield GDRelativePointer active contact releaseWithContact contactId x y sampled dx dy touchSpeed
+; jreflect GDRelativePointer active:2:boolean contact:2:boolean releaseWithContact:2:boolean contactId:2:int x:2:int y:2:int sampled:2:boolean dx:0:double dy:0:double touchSpeed:0:double
 ; jprim GDRelativePointer active contact releaseWithContact contactId x y sampled dx dy touchSpeed
 section .data
 g_GDRelativePointer__sinit: dq 0

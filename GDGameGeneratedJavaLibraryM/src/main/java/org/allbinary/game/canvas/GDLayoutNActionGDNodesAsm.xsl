@@ -45,10 +45,10 @@
 <xsl:variable name="node20310" select="number(substring(generate-id($events[64]),2)) - 65536"/>
 <xsl:variable name="node21053" select="number(substring(generate-id($conditions[51]),2)) - 65536"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="$index=0 and $partition=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/><xsl:call-template name="fragment28"/><xsl:call-template name="fragment29"/><xsl:call-template name="fragment30"/><xsl:call-template name="fragment31"/><xsl:call-template name="fragment32"/><xsl:call-template name="fragment33"/><xsl:call-template name="fragment34"/><xsl:call-template name="fragment35"/><xsl:call-template name="fragment36"/><xsl:call-template name="fragment37"/><xsl:call-template name="fragment38"/><xsl:call-template name="fragment39"/><xsl:call-template name="fragment40"/><xsl:call-template name="fragment41"/><xsl:call-template name="fragment42"/><xsl:call-template name="fragment43"/><xsl:call-template name="fragment44"/><xsl:call-template name="fragment45"/><xsl:call-template name="fragment46"/><xsl:call-template name="fragment47"/><xsl:call-template name="fragment48"/><xsl:call-template name="fragment49"/><xsl:call-template name="fragment50"/><xsl:call-template name="fragment51"/><xsl:call-template name="fragment52"/><xsl:call-template name="fragment53"/><xsl:call-template name="fragment54"/><xsl:call-template name="fragment55"/><xsl:call-template name="fragment56"/><xsl:call-template name="fragment57"/><xsl:call-template name="fragment58"/><xsl:call-template name="fragment59"/><xsl:call-template name="fragment60"/><xsl:call-template name="fragment61"/><xsl:call-template name="fragment62"/><xsl:call-template name="fragment63"/><xsl:call-template name="fragment64"/><xsl:call-template name="fragment65"/><xsl:call-template name="fragment66"/><xsl:call-template name="fragment67"/><xsl:call-template name="fragment68"/><xsl:call-template name="fragment69"/><xsl:call-template name="fragment70"/><xsl:call-template name="fragment71"/><xsl:call-template name="fragment72"/><xsl:call-template name="fragment73"/><xsl:call-template name="fragment74"/><xsl:call-template name="fragment75"/><xsl:call-template name="fragment76"/><xsl:call-template name="fragment77"/><xsl:call-template name="fragment78"/><xsl:call-template name="fragment79"/><xsl:call-template name="fragment80"/><xsl:call-template name="fragment81"/><xsl:call-template name="fragment82"/><xsl:call-template name="fragment83"/><xsl:call-template name="fragment84"/><xsl:call-template name="fragment85"/><xsl:call-template name="fragment86"/><xsl:call-template name="fragment87"/><xsl:call-template name="fragment88"/><xsl:call-template name="fragment89"/><xsl:call-template name="fragment90"/><xsl:call-template name="fragment91"/><xsl:call-template name="fragment92"/><xsl:call-template name="fragment93"/><xsl:call-template name="fragment94"/><xsl:call-template name="fragment95"/><xsl:call-template name="fragment96"/><xsl:call-template name="fragment97"/><xsl:call-template name="fragment98"/><xsl:call-template name="fragment99"/><xsl:call-template name="fragment100"/><xsl:call-template name="fragment101"/><xsl:call-template name="fragment102"/><xsl:call-template name="fragment103"/><xsl:call-template name="fragment104"/><xsl:call-template name="fragment105"/><xsl:call-template name="fragment106"/><xsl:call-template name="fragment107"/><xsl:call-template name="fragment108"/><xsl:call-template name="fragment109"/><xsl:call-template name="fragment110"/><xsl:call-template name="fragment111"/><xsl:call-template name="fragment112"/><xsl:call-template name="fragment113"/><xsl:call-template name="fragment114"/><xsl:call-template name="fragment115"/><xsl:call-template name="fragment116"/><xsl:call-template name="fragment117"/><xsl:call-template name="fragment118"/><xsl:call-template name="fragment119"/><xsl:call-template name="fragment120"/><xsl:call-template name="fragment121"/><xsl:call-template name="fragment122"/><xsl:call-template name="fragment123"/><xsl:call-template name="fragment124"/><xsl:call-template name="fragment125"/><xsl:call-template name="fragment126"/><xsl:call-template name="fragment127"/><xsl:call-template name="fragment128"/><xsl:call-template name="fragment129"/><xsl:call-template name="fragment130"/><xsl:call-template name="fragment131"/><xsl:call-template name="fragment132"/><xsl:call-template name="fragment133"/><xsl:call-template name="fragment134"/><xsl:call-template name="fragment135"/><xsl:call-template name="fragment136"/><xsl:call-template name="fragment137"/><xsl:call-template name="fragment138"/><xsl:call-template name="fragment139"/><xsl:call-template name="fragment140"/><xsl:call-template name="fragment141"/><xsl:call-template name="fragment142"/><xsl:call-template name="fragment143"/><xsl:call-template name="fragment144"/><xsl:call-template name="fragment145"/><xsl:call-template name="fragment146"/><xsl:call-template name="fragment147"/><xsl:call-template name="fragment148"/><xsl:call-template name="fragment149"/><xsl:call-template name="fragment150"/><xsl:call-template name="fragment151"/><xsl:call-template name="fragment152"/><xsl:call-template name="fragment153"/><xsl:call-template name="fragment154"/><xsl:call-template name="fragment155"/><xsl:call-template name="fragment156"/><xsl:call-template name="fragment157"/></xsl:when>
-<xsl:when test="$index=0 and $partition=1"><xsl:call-template name="fragment158"/><xsl:call-template name="fragment159"/><xsl:call-template name="fragment160"/><xsl:call-template name="fragment161"/><xsl:call-template name="fragment162"/><xsl:call-template name="fragment163"/><xsl:call-template name="fragment164"/><xsl:call-template name="fragment165"/><xsl:call-template name="fragment166"/><xsl:call-template name="fragment167"/><xsl:call-template name="fragment168"/><xsl:call-template name="fragment169"/><xsl:call-template name="fragment170"/><xsl:call-template name="fragment171"/><xsl:call-template name="fragment172"/><xsl:call-template name="fragment173"/><xsl:call-template name="fragment174"/><xsl:call-template name="fragment175"/><xsl:call-template name="fragment176"/><xsl:call-template name="fragment177"/><xsl:call-template name="fragment178"/><xsl:call-template name="fragment179"/><xsl:call-template name="fragment180"/><xsl:call-template name="fragment181"/><xsl:call-template name="fragment182"/><xsl:call-template name="fragment183"/><xsl:call-template name="fragment184"/><xsl:call-template name="fragment185"/><xsl:call-template name="fragment186"/><xsl:call-template name="fragment187"/><xsl:call-template name="fragment188"/><xsl:call-template name="fragment189"/><xsl:call-template name="fragment190"/><xsl:call-template name="fragment191"/><xsl:call-template name="fragment192"/><xsl:call-template name="fragment193"/><xsl:call-template name="fragment194"/><xsl:call-template name="fragment195"/><xsl:call-template name="fragment196"/><xsl:call-template name="fragment197"/><xsl:call-template name="fragment198"/><xsl:call-template name="fragment199"/><xsl:call-template name="fragment200"/><xsl:call-template name="fragment201"/><xsl:call-template name="fragment202"/><xsl:call-template name="fragment203"/><xsl:call-template name="fragment204"/><xsl:call-template name="fragment205"/><xsl:call-template name="fragment206"/><xsl:call-template name="fragment207"/><xsl:call-template name="fragment208"/><xsl:call-template name="fragment209"/><xsl:call-template name="fragment210"/><xsl:call-template name="fragment211"/><xsl:call-template name="fragment212"/><xsl:call-template name="fragment213"/><xsl:call-template name="fragment214"/><xsl:call-template name="fragment215"/><xsl:call-template name="fragment216"/><xsl:call-template name="fragment217"/><xsl:call-template name="fragment218"/><xsl:call-template name="fragment219"/><xsl:call-template name="fragment220"/><xsl:call-template name="fragment221"/><xsl:call-template name="fragment222"/><xsl:call-template name="fragment223"/><xsl:call-template name="fragment224"/><xsl:call-template name="fragment225"/><xsl:call-template name="fragment226"/><xsl:call-template name="fragment227"/><xsl:call-template name="fragment228"/><xsl:call-template name="fragment229"/><xsl:call-template name="fragment230"/><xsl:call-template name="fragment231"/><xsl:call-template name="fragment232"/><xsl:call-template name="fragment233"/><xsl:call-template name="fragment234"/><xsl:call-template name="fragment235"/><xsl:call-template name="fragment236"/><xsl:call-template name="fragment237"/><xsl:call-template name="fragment238"/><xsl:call-template name="fragment239"/><xsl:call-template name="fragment240"/><xsl:call-template name="fragment241"/><xsl:call-template name="fragment242"/><xsl:call-template name="fragment243"/><xsl:call-template name="fragment244"/><xsl:call-template name="fragment245"/><xsl:call-template name="fragment246"/><xsl:call-template name="fragment247"/><xsl:call-template name="fragment248"/><xsl:call-template name="fragment249"/><xsl:call-template name="fragment250"/><xsl:call-template name="fragment251"/><xsl:call-template name="fragment252"/><xsl:call-template name="fragment253"/><xsl:call-template name="fragment254"/><xsl:call-template name="fragment255"/><xsl:call-template name="fragment256"/><xsl:call-template name="fragment257"/><xsl:call-template name="fragment258"/><xsl:call-template name="fragment259"/><xsl:call-template name="fragment260"/><xsl:call-template name="fragment261"/><xsl:call-template name="fragment262"/><xsl:call-template name="fragment263"/><xsl:call-template name="fragment264"/><xsl:call-template name="fragment265"/><xsl:call-template name="fragment266"/><xsl:call-template name="fragment267"/><xsl:call-template name="fragment268"/><xsl:call-template name="fragment269"/><xsl:call-template name="fragment270"/><xsl:call-template name="fragment271"/><xsl:call-template name="fragment272"/><xsl:call-template name="fragment273"/><xsl:call-template name="fragment274"/><xsl:call-template name="fragment275"/><xsl:call-template name="fragment276"/><xsl:call-template name="fragment277"/><xsl:call-template name="fragment278"/><xsl:call-template name="fragment279"/><xsl:call-template name="fragment280"/><xsl:call-template name="fragment281"/><xsl:call-template name="fragment282"/><xsl:call-template name="fragment283"/><xsl:call-template name="fragment284"/><xsl:call-template name="fragment285"/><xsl:call-template name="fragment286"/><xsl:call-template name="fragment287"/><xsl:call-template name="fragment288"/><xsl:call-template name="fragment289"/><xsl:call-template name="fragment290"/><xsl:call-template name="fragment291"/><xsl:call-template name="fragment292"/><xsl:call-template name="fragment293"/><xsl:call-template name="fragment294"/><xsl:call-template name="fragment295"/><xsl:call-template name="fragment296"/><xsl:call-template name="fragment297"/><xsl:call-template name="fragment298"/><xsl:call-template name="fragment299"/><xsl:call-template name="fragment300"/><xsl:call-template name="fragment301"/><xsl:call-template name="fragment302"/><xsl:call-template name="fragment303"/><xsl:call-template name="fragment304"/><xsl:call-template name="fragment305"/><xsl:call-template name="fragment306"/><xsl:call-template name="fragment307"/><xsl:call-template name="fragment308"/><xsl:call-template name="fragment309"/><xsl:call-template name="fragment310"/><xsl:call-template name="fragment311"/><xsl:call-template name="fragment312"/><xsl:call-template name="fragment313"/><xsl:call-template name="fragment314"/><xsl:call-template name="fragment315"/><xsl:call-template name="fragment316"/><xsl:call-template name="fragment317"/><xsl:call-template name="fragment318"/><xsl:call-template name="fragment319"/><xsl:call-template name="fragment320"/><xsl:call-template name="fragment321"/><xsl:call-template name="fragment322"/><xsl:call-template name="fragment323"/><xsl:call-template name="fragment324"/><xsl:call-template name="fragment325"/><xsl:call-template name="fragment326"/><xsl:call-template name="fragment327"/><xsl:call-template name="fragment328"/><xsl:call-template name="fragment329"/><xsl:call-template name="fragment330"/><xsl:call-template name="fragment331"/><xsl:call-template name="fragment332"/></xsl:when>
-<xsl:when test="$index=1 and $partition=0"><xsl:call-template name="fragment333"/><xsl:call-template name="fragment334"/><xsl:call-template name="fragment335"/><xsl:call-template name="fragment336"/><xsl:call-template name="fragment337"/><xsl:call-template name="fragment338"/><xsl:call-template name="fragment339"/><xsl:call-template name="fragment340"/><xsl:call-template name="fragment341"/><xsl:call-template name="fragment342"/><xsl:call-template name="fragment343"/><xsl:call-template name="fragment344"/></xsl:when>
-<xsl:when test="$index=1 and $partition=1"><xsl:call-template name="fragment345"/><xsl:call-template name="fragment346"/><xsl:call-template name="fragment347"/><xsl:call-template name="fragment348"/><xsl:call-template name="fragment349"/><xsl:call-template name="fragment350"/><xsl:call-template name="fragment351"/><xsl:call-template name="fragment352"/><xsl:call-template name="fragment353"/></xsl:when>
+<xsl:when test="$index=0 and $partition=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/><xsl:call-template name="fragment28"/><xsl:call-template name="fragment29"/><xsl:call-template name="fragment30"/><xsl:call-template name="fragment31"/><xsl:call-template name="fragment32"/><xsl:call-template name="fragment33"/><xsl:call-template name="fragment34"/><xsl:call-template name="fragment35"/><xsl:call-template name="fragment36"/><xsl:call-template name="fragment37"/><xsl:call-template name="fragment38"/><xsl:call-template name="fragment39"/><xsl:call-template name="fragment40"/><xsl:call-template name="fragment41"/><xsl:call-template name="fragment42"/><xsl:call-template name="fragment43"/><xsl:call-template name="fragment44"/><xsl:call-template name="fragment45"/><xsl:call-template name="fragment46"/><xsl:call-template name="fragment47"/><xsl:call-template name="fragment48"/><xsl:call-template name="fragment49"/><xsl:call-template name="fragment50"/><xsl:call-template name="fragment51"/><xsl:call-template name="fragment52"/><xsl:call-template name="fragment53"/><xsl:call-template name="fragment54"/><xsl:call-template name="fragment55"/><xsl:call-template name="fragment56"/><xsl:call-template name="fragment57"/><xsl:call-template name="fragment58"/><xsl:call-template name="fragment59"/><xsl:call-template name="fragment60"/><xsl:call-template name="fragment61"/><xsl:call-template name="fragment62"/><xsl:call-template name="fragment63"/><xsl:call-template name="fragment64"/><xsl:call-template name="fragment65"/><xsl:call-template name="fragment66"/><xsl:call-template name="fragment67"/><xsl:call-template name="fragment68"/><xsl:call-template name="fragment69"/><xsl:call-template name="fragment70"/><xsl:call-template name="fragment71"/><xsl:call-template name="fragment72"/><xsl:call-template name="fragment73"/><xsl:call-template name="fragment74"/><xsl:call-template name="fragment75"/><xsl:call-template name="fragment76"/><xsl:call-template name="fragment77"/><xsl:call-template name="fragment78"/><xsl:call-template name="fragment79"/><xsl:call-template name="fragment80"/><xsl:call-template name="fragment81"/><xsl:call-template name="fragment82"/><xsl:call-template name="fragment83"/><xsl:call-template name="fragment84"/><xsl:call-template name="fragment85"/><xsl:call-template name="fragment86"/><xsl:call-template name="fragment87"/><xsl:call-template name="fragment88"/><xsl:call-template name="fragment89"/><xsl:call-template name="fragment90"/><xsl:call-template name="fragment91"/><xsl:call-template name="fragment92"/><xsl:call-template name="fragment93"/><xsl:call-template name="fragment94"/><xsl:call-template name="fragment95"/><xsl:call-template name="fragment96"/><xsl:call-template name="fragment97"/><xsl:call-template name="fragment98"/><xsl:call-template name="fragment99"/><xsl:call-template name="fragment100"/><xsl:call-template name="fragment101"/><xsl:call-template name="fragment102"/><xsl:call-template name="fragment103"/><xsl:call-template name="fragment104"/><xsl:call-template name="fragment105"/><xsl:call-template name="fragment106"/><xsl:call-template name="fragment107"/><xsl:call-template name="fragment108"/><xsl:call-template name="fragment109"/><xsl:call-template name="fragment110"/><xsl:call-template name="fragment111"/><xsl:call-template name="fragment112"/><xsl:call-template name="fragment113"/><xsl:call-template name="fragment114"/><xsl:call-template name="fragment115"/><xsl:call-template name="fragment116"/><xsl:call-template name="fragment117"/><xsl:call-template name="fragment118"/><xsl:call-template name="fragment119"/><xsl:call-template name="fragment120"/><xsl:call-template name="fragment121"/><xsl:call-template name="fragment122"/><xsl:call-template name="fragment123"/><xsl:call-template name="fragment124"/><xsl:call-template name="fragment125"/><xsl:call-template name="fragment126"/><xsl:call-template name="fragment127"/><xsl:call-template name="fragment128"/><xsl:call-template name="fragment129"/><xsl:call-template name="fragment130"/><xsl:call-template name="fragment131"/><xsl:call-template name="fragment132"/><xsl:call-template name="fragment133"/><xsl:call-template name="fragment134"/><xsl:call-template name="fragment135"/><xsl:call-template name="fragment136"/><xsl:call-template name="fragment137"/><xsl:call-template name="fragment138"/><xsl:call-template name="fragment139"/><xsl:call-template name="fragment140"/><xsl:call-template name="fragment141"/><xsl:call-template name="fragment142"/><xsl:call-template name="fragment143"/><xsl:call-template name="fragment144"/><xsl:call-template name="fragment145"/><xsl:call-template name="fragment146"/><xsl:call-template name="fragment147"/><xsl:call-template name="fragment148"/><xsl:call-template name="fragment149"/><xsl:call-template name="fragment150"/><xsl:call-template name="fragment151"/><xsl:call-template name="fragment152"/><xsl:call-template name="fragment153"/><xsl:call-template name="fragment154"/><xsl:call-template name="fragment155"/><xsl:call-template name="fragment156"/><xsl:call-template name="fragment157"/><xsl:call-template name="fragment158"/><xsl:call-template name="fragment159"/><xsl:call-template name="fragment160"/><xsl:call-template name="fragment161"/><xsl:call-template name="fragment162"/></xsl:when>
+<xsl:when test="$index=0 and $partition=1"><xsl:call-template name="fragment163"/><xsl:call-template name="fragment164"/><xsl:call-template name="fragment165"/><xsl:call-template name="fragment166"/><xsl:call-template name="fragment167"/><xsl:call-template name="fragment168"/><xsl:call-template name="fragment169"/><xsl:call-template name="fragment170"/><xsl:call-template name="fragment171"/><xsl:call-template name="fragment172"/><xsl:call-template name="fragment173"/><xsl:call-template name="fragment174"/><xsl:call-template name="fragment175"/><xsl:call-template name="fragment176"/><xsl:call-template name="fragment177"/><xsl:call-template name="fragment178"/><xsl:call-template name="fragment179"/><xsl:call-template name="fragment180"/><xsl:call-template name="fragment181"/><xsl:call-template name="fragment182"/><xsl:call-template name="fragment183"/><xsl:call-template name="fragment184"/><xsl:call-template name="fragment185"/><xsl:call-template name="fragment186"/><xsl:call-template name="fragment187"/><xsl:call-template name="fragment188"/><xsl:call-template name="fragment189"/><xsl:call-template name="fragment190"/><xsl:call-template name="fragment191"/><xsl:call-template name="fragment192"/><xsl:call-template name="fragment193"/><xsl:call-template name="fragment194"/><xsl:call-template name="fragment195"/><xsl:call-template name="fragment196"/><xsl:call-template name="fragment197"/><xsl:call-template name="fragment198"/><xsl:call-template name="fragment199"/><xsl:call-template name="fragment200"/><xsl:call-template name="fragment201"/><xsl:call-template name="fragment202"/><xsl:call-template name="fragment203"/><xsl:call-template name="fragment204"/><xsl:call-template name="fragment205"/><xsl:call-template name="fragment206"/><xsl:call-template name="fragment207"/><xsl:call-template name="fragment208"/><xsl:call-template name="fragment209"/><xsl:call-template name="fragment210"/><xsl:call-template name="fragment211"/><xsl:call-template name="fragment212"/><xsl:call-template name="fragment213"/><xsl:call-template name="fragment214"/><xsl:call-template name="fragment215"/><xsl:call-template name="fragment216"/><xsl:call-template name="fragment217"/><xsl:call-template name="fragment218"/><xsl:call-template name="fragment219"/><xsl:call-template name="fragment220"/><xsl:call-template name="fragment221"/><xsl:call-template name="fragment222"/><xsl:call-template name="fragment223"/><xsl:call-template name="fragment224"/><xsl:call-template name="fragment225"/><xsl:call-template name="fragment226"/><xsl:call-template name="fragment227"/><xsl:call-template name="fragment228"/><xsl:call-template name="fragment229"/><xsl:call-template name="fragment230"/><xsl:call-template name="fragment231"/><xsl:call-template name="fragment232"/><xsl:call-template name="fragment233"/><xsl:call-template name="fragment234"/><xsl:call-template name="fragment235"/><xsl:call-template name="fragment236"/><xsl:call-template name="fragment237"/><xsl:call-template name="fragment238"/><xsl:call-template name="fragment239"/><xsl:call-template name="fragment240"/><xsl:call-template name="fragment241"/><xsl:call-template name="fragment242"/><xsl:call-template name="fragment243"/><xsl:call-template name="fragment244"/><xsl:call-template name="fragment245"/><xsl:call-template name="fragment246"/><xsl:call-template name="fragment247"/><xsl:call-template name="fragment248"/><xsl:call-template name="fragment249"/><xsl:call-template name="fragment250"/><xsl:call-template name="fragment251"/><xsl:call-template name="fragment252"/><xsl:call-template name="fragment253"/><xsl:call-template name="fragment254"/><xsl:call-template name="fragment255"/><xsl:call-template name="fragment256"/><xsl:call-template name="fragment257"/><xsl:call-template name="fragment258"/><xsl:call-template name="fragment259"/><xsl:call-template name="fragment260"/><xsl:call-template name="fragment261"/><xsl:call-template name="fragment262"/><xsl:call-template name="fragment263"/><xsl:call-template name="fragment264"/><xsl:call-template name="fragment265"/><xsl:call-template name="fragment266"/><xsl:call-template name="fragment267"/><xsl:call-template name="fragment268"/><xsl:call-template name="fragment269"/><xsl:call-template name="fragment270"/><xsl:call-template name="fragment271"/><xsl:call-template name="fragment272"/><xsl:call-template name="fragment273"/><xsl:call-template name="fragment274"/><xsl:call-template name="fragment275"/><xsl:call-template name="fragment276"/><xsl:call-template name="fragment277"/><xsl:call-template name="fragment278"/><xsl:call-template name="fragment279"/><xsl:call-template name="fragment280"/><xsl:call-template name="fragment281"/><xsl:call-template name="fragment282"/><xsl:call-template name="fragment283"/><xsl:call-template name="fragment284"/><xsl:call-template name="fragment285"/><xsl:call-template name="fragment286"/><xsl:call-template name="fragment287"/><xsl:call-template name="fragment288"/><xsl:call-template name="fragment289"/><xsl:call-template name="fragment290"/><xsl:call-template name="fragment291"/><xsl:call-template name="fragment292"/><xsl:call-template name="fragment293"/><xsl:call-template name="fragment294"/><xsl:call-template name="fragment295"/><xsl:call-template name="fragment296"/><xsl:call-template name="fragment297"/><xsl:call-template name="fragment298"/><xsl:call-template name="fragment299"/><xsl:call-template name="fragment300"/><xsl:call-template name="fragment301"/><xsl:call-template name="fragment302"/><xsl:call-template name="fragment303"/><xsl:call-template name="fragment304"/><xsl:call-template name="fragment305"/><xsl:call-template name="fragment306"/><xsl:call-template name="fragment307"/><xsl:call-template name="fragment308"/><xsl:call-template name="fragment309"/><xsl:call-template name="fragment310"/><xsl:call-template name="fragment311"/><xsl:call-template name="fragment312"/><xsl:call-template name="fragment313"/><xsl:call-template name="fragment314"/><xsl:call-template name="fragment315"/><xsl:call-template name="fragment316"/><xsl:call-template name="fragment317"/><xsl:call-template name="fragment318"/><xsl:call-template name="fragment319"/><xsl:call-template name="fragment320"/><xsl:call-template name="fragment321"/><xsl:call-template name="fragment322"/><xsl:call-template name="fragment323"/><xsl:call-template name="fragment324"/><xsl:call-template name="fragment325"/><xsl:call-template name="fragment326"/><xsl:call-template name="fragment327"/><xsl:call-template name="fragment328"/><xsl:call-template name="fragment329"/><xsl:call-template name="fragment330"/><xsl:call-template name="fragment331"/><xsl:call-template name="fragment332"/><xsl:call-template name="fragment333"/><xsl:call-template name="fragment334"/><xsl:call-template name="fragment335"/><xsl:call-template name="fragment336"/><xsl:call-template name="fragment337"/><xsl:call-template name="fragment338"/><xsl:call-template name="fragment339"/><xsl:call-template name="fragment340"/><xsl:call-template name="fragment341"/><xsl:call-template name="fragment342"/><xsl:call-template name="fragment343"/></xsl:when>
+<xsl:when test="$index=1 and $partition=0"><xsl:call-template name="fragment344"/><xsl:call-template name="fragment345"/><xsl:call-template name="fragment346"/><xsl:call-template name="fragment347"/><xsl:call-template name="fragment348"/><xsl:call-template name="fragment349"/><xsl:call-template name="fragment350"/><xsl:call-template name="fragment351"/><xsl:call-template name="fragment352"/><xsl:call-template name="fragment353"/><xsl:call-template name="fragment354"/><xsl:call-template name="fragment355"/><xsl:call-template name="fragment356"/></xsl:when>
+<xsl:when test="$index=1 and $partition=1"><xsl:call-template name="fragment357"/><xsl:call-template name="fragment358"/><xsl:call-template name="fragment359"/><xsl:call-template name="fragment360"/><xsl:call-template name="fragment361"/><xsl:call-template name="fragment362"/><xsl:call-template name="fragment363"/><xsl:call-template name="fragment364"/><xsl:call-template name="fragment365"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDLayoutNActionGDNodes</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -58,6 +58,7 @@
 
 ; jclass GD0Action0GDNodes extends Object
 ; jfield GD0Action0GDNodes nullUtil arrayUtil pointFactory stringUtil EMPTY_STRING basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameTickDisplayInfoSingleton smallIntegerSingletonFactory gameGlobalsFactory gdStrings gdBehaviorUtil gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources abeClientInformation scale halfScale scaleTouchButtons NODE_</xsl:text><xsl:value-of select="$node17130"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17144"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17194"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17212"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17230"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17284"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17302"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17320"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17421"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17484"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17511"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17574"/><xsl:text> NODE_17634 NODE_17864 NODE_17933 NODE_18132 NODE_18150 NODE_18264 NODE_18282 NODE_18324 NODE_18350 NODE_18362 NODE_18402 NODE_18420 NODE_18574 NODE_18592 NODE_18660 NODE_18682 NODE_18734 NODE_18752 NODE_</xsl:text><xsl:value-of select="$node18820"/><xsl:text> NODE_18842 NODE_18860 NODE_18993 NODE_19011 NODE_19052 NODE_19113 NODE_19190 NODE_19592 NODE_19620 NODE_19634 NODE_19833 NODE_20010 NODE_20072 NODE_20094 NODE_20182 NODE_</xsl:text><xsl:value-of select="$node20214"/><xsl:text> NODE_20232 NODE_20282 NODE_</xsl:text><xsl:value-of select="$node20310"/><xsl:text> NODE_20392 NODE_20580 NODE_20641 NODE_20673 NODE_20810 NODE_20901 NODE_</xsl:text><xsl:value-of select="$node21053"/><xsl:text> NODE_21100 NODE_21224 NODE_21272 NODE_21290
+; jreflect GD0Action0GDNodes nullUtil:18:NullUtil arrayUtil:18:ArrayUtil pointFactory:18:PointFactory stringUtil:18:StringUtil EMPTY_STRING:18:String basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources abeClientInformation:18:AbeClientInformationInterface scale:18:float halfScale:18:float scaleTouchButtons:18:float NODE_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17144"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17421"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17484"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17511"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17574"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode NODE_17634:17:GD17634GDNode NODE_17864:17:GD17864GDNode NODE_17933:17:GD17933GDNode NODE_18132:17:GD18132GDNode NODE_18150:17:GD18150GDNode NODE_18264:17:GD18264GDNode NODE_18282:17:GD18282GDNode NODE_18324:17:GD18324GDNode NODE_18350:17:GD18350GDNode NODE_18362:17:GD18362GDNode NODE_18402:17:GD18402GDNode NODE_18420:17:GD18420GDNode NODE_18574:17:GD18574GDNode NODE_18592:17:GD18592GDNode NODE_18660:17:GD18660GDNode NODE_18682:17:GD18682GDNode NODE_18734:17:GD18734GDNode NODE_18752:17:GD18752GDNode NODE_</xsl:text><xsl:value-of select="$node18820"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode NODE_18842:17:GD18842GDNode NODE_18860:17:GD18860GDNode NODE_18993:17:GD18993GDNode NODE_19011:17:GD19011GDNode NODE_19052:17:GD19052GDNode NODE_19113:17:GD19113GDNode NODE_19190:17:GD19190GDNode NODE_19592:17:GD19592GDNode NODE_19620:17:GD19620GDNode NODE_19634:17:GD19634GDNode NODE_19833:17:GD19833GDNode NODE_20010:17:GD20010GDNode NODE_20072:17:GD20072GDNode NODE_20094:17:GD20094GDNode NODE_20182:17:GD20182GDNode NODE_</xsl:text><xsl:value-of select="$node20214"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode NODE_20232:17:GD20232GDNode NODE_20282:17:GD20282GDNode NODE_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode NODE_20392:17:GD20392GDNode NODE_20580:17:GD20580GDNode NODE_20641:17:GD20641GDNode NODE_20673:17:GD20673GDNode NODE_20810:17:GD20810GDNode NODE_20901:17:GD20901GDNode NODE_</xsl:text><xsl:value-of select="$node21053"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode NODE_21100:17:GD21100GDNode NODE_21224:17:GD21224GDNode NODE_21272:17:GD21272GDNode NODE_21290:17:GD21290GDNode
 ; jprim GD0Action0GDNodes scale halfScale scaleTouchButtons
 ; jfref GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil pointFactory:PointFactory stringUtil:StringUtil EMPTY_STRING:String basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources abeClientInformation:AbeClientInformationInterface NODE_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17144"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17421"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17484"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17511"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17574"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode NODE_17634:GD17634GDNode NODE_17864:GD17864GDNode NODE_17933:GD17933GDNode NODE_18132:GD18132GDNode NODE_18150:GD18150GDNode NODE_18264:GD18264GDNode NODE_18282:GD18282GDNode NODE_18324:GD18324GDNode NODE_18350:GD18350GDNode NODE_18362:GD18362GDNode NODE_18402:GD18402GDNode NODE_18420:GD18420GDNode NODE_18574:GD18574GDNode NODE_18592:GD18592GDNode NODE_18660:GD18660GDNode NODE_18682:GD18682GDNode NODE_18734:GD18734GDNode NODE_18752:GD18752GDNode NODE_</xsl:text><xsl:value-of select="$node18820"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode NODE_18842:GD18842GDNode NODE_18860:GD18860GDNode NODE_18993:GD18993GDNode NODE_19011:GD19011GDNode NODE_19052:GD19052GDNode NODE_19113:GD19113GDNode NODE_19190:GD19190GDNode NODE_19592:GD19592GDNode NODE_19620:GD19620GDNode NODE_19634:GD19634GDNode NODE_19833:GD19833GDNode NODE_20010:GD20010GDNode NODE_20072:GD20072GDNode NODE_20094:GD20094GDNode NODE_20182:GD20182GDNode NODE_</xsl:text><xsl:value-of select="$node20214"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode NODE_20232:GD20232GDNode NODE_20282:GD20282GDNode NODE_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode NODE_20392:GD20392GDNode NODE_20580:GD20580GDNode NODE_20641:GD20641GDNode NODE_20673:GD20673GDNode NODE_20810:GD20810GDNode NODE_20901:GD20901GDNode NODE_</xsl:text><xsl:value-of select="$node21053"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode NODE_21100:GD21100GDNode NODE_21224:GD21224GDNode NODE_21272:GD21272GDNode NODE_21290:GD21290GDNode
 section .data
@@ -77,7 +78,11 @@ f_GD0Action0GDNodes__sget_instance: ; jsig &gt;I
     mov rsp, rbp
     pop rbp
     ret
-f_GD0Action0GDNodes__sset_instance: ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>f_GD0Action0GDNodes__sset_instance: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     call f_GD0Action0GDNodes__clinit ; jsig &gt;I
@@ -275,11 +280,7 @@ f_GD0Action0GDNodes__initFields: ; jsig I&gt;I
     push rax
     call f_GD0Action0GDNodes__uset_virtualKeyboardEventHandler ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -553,7 +554,11 @@ f_GD0Action0GDNodes__initFields: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_GD0Action0GDNodes__uset_abeClientInformation ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -726,11 +731,7 @@ f_GD0Action0GDNodes__initFields: ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L32
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -996,7 +997,11 @@ f_GD0Action0GDNodes__initFields: ; jsig I&gt;I
     call f_GD0Action0GDNodes__uset_NODE_18324 ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L47
@@ -1189,11 +1194,7 @@ f_GD0Action0GDNodes__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     push qword [rbp+16]
     call f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__new_1 ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_GD0Action0GDNodes__uset_NODE_</xsl:text><xsl:value-of select="$node18820"/><xsl:text> ; jsig II&gt;I
     add rsp, 16
@@ -1484,7 +1485,11 @@ f_GD0Action0GDNodes__initFields: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_GD0Action0GDNodes__uset_NODE_</xsl:text><xsl:value-of select="$node20214"/><xsl:text> ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -1669,11 +1674,7 @@ f_GD0Action0GDNodes__initFields: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>    jz .L84
+    jz .L84
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -1910,9 +1911,14 @@ f_GD0Action0GDNodes__s_getInstance_0: ; jsig &gt;I
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>:String
-; jouter GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode GD0Action0GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>; jouter GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode GD0Action0GDNodes
 section .data
 g_GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode__sinit: dq 0
 section .text
@@ -2078,11 +2084,7 @@ f_GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode__initFields: 
     jz .L7
     push qword [rbp-8]
     push 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>    call f_jr_fretp ; jsig II&gt;I
+    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L7:
@@ -2320,7 +2322,11 @@ f_GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode__initFields: 
     add rsp, 8
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode__uset_scale ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -2497,11 +2503,7 @@ f_GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode__m_process_0:
     call f_jm_setStartTime_1__hL ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L2
@@ -2786,7 +2788,11 @@ f_GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode__m_processGDG
     jmp .ret
     xor eax, eax
 .ret:
-    mov rsp, rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>    mov rsp, rbp
     pop rbp
     ret
 f_GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
@@ -2834,6 +2840,7 @@ f_GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17144"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17144"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17144"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode GD0Action0GDNodes
@@ -2905,11 +2912,7 @@ f_GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode__initFields: 
     test rax, rax
     jz .L1
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -3115,7 +3118,11 @@ f_GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode__initFields: 
     call f_GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode__uset_gameGlobals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L14
@@ -3324,11 +3331,7 @@ f_GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode__init_1: ; js
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L2:
     push qword [rbp-8]
@@ -3563,7 +3566,11 @@ f_GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode__m_processGD_
     jmp .ret
     jmp .L3
     jmp .L2
-.L3:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>.L3:
     push qword [rbp-24]
     call f_jr_lto ; jsig I&gt;I
     add rsp, 8
@@ -3758,13 +3765,10 @@ f_GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>:String
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>; jouter GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode GD0Action0GDNodes
+; jouter GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode GD0Action0GDNodes
 section .data
 g_GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode__sinit: dq 0
 section .text
@@ -3907,7 +3911,11 @@ f_GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode__initFields: 
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode__uset_virtualKeyboardEventHandler ; jsig II&gt;I
     add rsp, 16
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -4168,11 +4176,7 @@ f_GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode__initFields: 
     add rsp, 8
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode__uset_scale ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -4334,7 +4338,11 @@ f_GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode__m_process_0:
 .L2:
     push qword [rbp+16]
     call f_GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode__uget_globals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>    add rsp, 8
     push rax
     push 1
     call f_jsetf_invader1Count__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig II&gt;I
@@ -4625,11 +4633,7 @@ f_GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode__m_processGDG
     mov [rbp-24], rax
     mov rax, [rbp+24]
     mov [rbp-32], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>    mov rax, [rbp+16]
+    mov rax, [rbp+16]
     mov [rbp-40], rax
     push qword [rbp-16]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
@@ -4721,9 +4725,14 @@ f_GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>:String
-; jouter GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode GD0Action0GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>; jouter GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode GD0Action0GDNodes
 section .data
 g_GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode__sinit: dq 0
 section .text
@@ -4997,11 +5006,7 @@ f_GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode__initFields: 
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode__uset_gameGlobals ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -5131,7 +5136,11 @@ f_GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode__initFields: 
     add rsp, 8
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode__uset_scale ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -5437,11 +5446,7 @@ f_GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode__m_processMot
 f_GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>    sub rsp, 32
+    sub rsp, 32
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -5588,7 +5593,11 @@ f_GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode__m_processGDG
     mov [rbp-24], rax
     mov rax, [rbp+24]
     mov [rbp-32], rax
-    mov rax, [rbp+16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>    mov rax, [rbp+16]
     mov [rbp-40], rax
     push qword [rbp-16]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
@@ -5680,6 +5689,7 @@ f_GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode GD0Action0GDNodes
@@ -5824,11 +5834,7 @@ f_GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode__initFields: 
     call f_VirtualKeyboardEventHandler__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode__uset_virtualKeyboardEventHandler ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment14">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -5925,7 +5931,11 @@ f_GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode__initFields: 
     push rax
     call f_jcast_AbeClientInformationInterface ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>    push rax
     call f_GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode__uset_abeClientInformation ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -6252,11 +6262,7 @@ f_GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode__m_process_0:
 .L2:
     push qword [rbp+16]
     call f_GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode__uget_globals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push 1
     call f_jsetf_invader3Count__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig II&gt;I
@@ -6356,7 +6362,11 @@ f_GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode__m_process_0:
     ret
 f_GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput: ; jsig III&gt;I
     push rbp
-    mov rbp, rsp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>    mov rbp, rsp
     sub rsp, 24
     cmp qword [g_jexc], 0
     je .L0
@@ -6639,6 +6649,7 @@ f_GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode GD0Action0GDNodes
@@ -6652,11 +6663,7 @@ f_GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode__clinit: ; js
     cmp qword [g_GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>    je .L0
+    je .L0
 .L1:
     xor eax, eax
     jmp .ret
@@ -6714,7 +6721,11 @@ f_GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode__initFields: 
     test rax, rax
     jz .L1
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -7066,11 +7077,7 @@ f_GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode__initFields: 
     shr rax, 3
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode__uset_ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17284"/><xsl:text> ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -7133,7 +7140,11 @@ f_GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode__init_1: ; js
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L2:
     push qword [rbp-8]
@@ -7527,11 +7538,7 @@ f_GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode__m_processGDG
     jmp .ret
 .L1:
     push qword [rbp+40]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment18">
-<xsl:text>    push qword [rbp-48]
+    push qword [rbp-48]
     push qword [rbp-32]
     push qword [rbp-40]
     call f_jm_processGDObject_3__hOII__xGDObject_int_int ; jsig IIII&gt;I
@@ -7601,7 +7608,12 @@ f_GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode__m_processGDO
     ret
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode extends GDNode
-; jfield GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>; jfield GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode GD0Action0GDNodes
@@ -7897,11 +7909,7 @@ f_GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode__initFields: 
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment19">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L15
     push qword [rbp-8]
     push 0
@@ -7923,7 +7931,11 @@ f_GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode__initFields: 
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>    jmp .ret
 .L16:
     push qword [rbp+16]
     call f_GDGlobalsGDObjectsFactory__s_getInstance_0 ; jsig &gt;I
@@ -8341,11 +8353,7 @@ f_GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode__m_processGD_
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment20">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L1:
     call f_jr_lmark ; jsig &gt;I
     mov [rbp-24], rax
@@ -8369,7 +8377,11 @@ f_GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode__m_processGD_
 .L3:
     push qword [rbp-24]
     call f_jr_lto ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>    add rsp, 8
     cmp qword [g_jexc], 0
     je .L5
     push jcid_Exception
@@ -8561,6 +8573,7 @@ f_GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode GD0Action0GDNodes
@@ -8710,7 +8723,11 @@ f_GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode__initFields: 
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L6
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>    jz .L6
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -8724,11 +8741,7 @@ f_GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode__initFields: 
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment21">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L7
     push qword [rbp-8]
@@ -9137,7 +9150,11 @@ f_GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode__m_process_0:
     push rax
     push 4
     call f_jsetf_BOMB_MAX__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -9156,11 +9173,7 @@ f_GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode__m_process_0:
     push jcid_Exception
     call f_jr_catch ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment22">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L5
     call f_jr_excTake ; jsig &gt;I
     mov [rbp-24], rax
@@ -9520,9 +9533,14 @@ f_GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17421"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17421"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17421"/><xsl:text>:String
-; jouter GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode GD0Action0GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>; jouter GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode GD0Action0GDNodes
 section .data
 g_GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode__sinit: dq 0
 section .text
@@ -9556,11 +9574,7 @@ f_GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode__clinit: ; js
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment23">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L3:
     push qword [rbp-8]
     push 0
@@ -9930,7 +9944,11 @@ f_GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode__initFields: 
     add rsp, 8
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode__uset_scale ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment25">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -9970,11 +9988,7 @@ f_GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode__initFields: 
     pop rbp
     ret
 f_GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode__init_1: ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment24">
-<xsl:text>    push rbp
+    push rbp
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_jexc], 0
@@ -10406,7 +10420,11 @@ f_GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode__m_processGD_
     jmp .L2
 .L4:
     push qword [rbp-56]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment26">
+<xsl:text>    push 0
     call f_jm_setX_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -10452,11 +10470,7 @@ f_GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode__m_processGD_
     add rsp, 8
     push qword [rbp+24]
     call f_GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode__uget_logUtil ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment25">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+24]
     call f_GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode__uget_commonStrings ; jsig I&gt;I
@@ -10630,6 +10644,7 @@ f_GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17484"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17484"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17484"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode GD0Action0GDNodes
@@ -10756,7 +10771,11 @@ f_GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode__initFields: 
 .L4:
     push qword [rbp+16]
     call f_BasicColorUtil__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment27">
+<xsl:text>    push rax
     call f_GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode__uset_basicColorUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -10825,11 +10844,7 @@ f_GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode__initFields: 
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment26">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L9
     push qword [rbp-8]
@@ -11176,7 +11191,11 @@ f_GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode__m_process_0:
     push rbp
     mov rbp, rsp
     sub rsp, 104
-    cmp qword [g_jexc], 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment28">
+<xsl:text>    cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
     jmp .ret
@@ -11260,11 +11279,7 @@ f_GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode__m_process_0:
     mov [rbp-96], rax
 .L8:
     mov qword [rbp-104], 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment27">
-<xsl:text>    mov rax, [rbp-96]
+    mov rax, [rbp-96]
     cmp rax, [rbp-56]
     jl .L9
     jmp .L7
@@ -11654,7 +11669,11 @@ f_GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode__m_processGD_
 .ret:
     mov rsp, rbp
     pop rbp
-    ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment29">
+<xsl:text>    ret
 f_GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII&gt;I
     push rbp
     mov rbp, rsp
@@ -11739,11 +11758,7 @@ f_GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode__m_processGDO
     mov rax, [rbp+16]
     mov [rbp-32], rax
     push qword [rbp-16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment28">
-<xsl:text>    push qword [rbp-32]
+    push qword [rbp-32]
     call f_jm_setY_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -11770,6 +11785,7 @@ f_GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17511"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17511"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17511"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode GD0Action0GDNodes
@@ -11989,7 +12005,11 @@ f_GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode__initFields: 
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-.L10:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment30">
+<xsl:text>.L10:
     push qword [rbp+16]
     call f_GDBehaviorUtil__s_getInstance_0 ; jsig &gt;I
     push rax
@@ -12096,11 +12116,7 @@ f_GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode__initFields: 
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment29">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L17
     push qword [rbp-8]
@@ -12429,7 +12445,11 @@ f_GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode__m_process_0:
     lea rax, [rbp-80]
     push rax
     push qword [rbp-64]
-    call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment31">
+<xsl:text>    call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jcast_Fire ; jsig I&gt;I
@@ -12548,11 +12568,7 @@ f_GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode__m_process_0:
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment30">
-<xsl:text>.L15:
+.L15:
     push qword [rbp-24]
     call f_jr_lto ; jsig I&gt;I
     add rsp, 8
@@ -12906,6 +12922,11 @@ f_GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17574"/><xsl:text>
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment32">
+<xsl:text>; jreflect GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17574"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17574"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode GD0Action0GDNodes
@@ -12955,11 +12976,7 @@ f_GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode__clinit: ; js
     pop rbp
     ret
 ; jstr 3678bcb556038009a592 153 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 51 49 49 48 32 45 32 49 55 53 55 52 32 116 121 112 101 61 83 101 116 89 32 112 97 114 97 109 101 116 101 114 115 61 83 104 105 112 44 61 44 116 104 105 115 46 103 100 85 116 105 108 46 83 99 101 110 101 87 105 110 100 111 119 72 101 105 103 104 116 40 41 32 45 32 83 104 105 112 46 72 101 105 103 104 116 40 110 117 108 108 41 32 45 32 40 116 104 105 115 46 103 100 85 116 105 108 46 83 99 101 110 101 87 105 110 100 111 119 72 101 105 103 104 116 40 41 32 47 32 49 48 41 44
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment31">
-<xsl:text>f_GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode__initFields: ; jsig I&gt;I
+f_GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -13233,7 +13250,11 @@ f_GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode__clinit: ; js
     call f_GDGlobalsGDObjectsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode__uset_gdGlobalsObjectsFactory ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment33">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -13372,11 +13393,7 @@ f_GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode__init_1: ; js
     add rsp, 16
     push qword [rbp+24]
     push </xsl:text><xsl:value-of select="$node17574"/><xsl:text>
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment32">
-<xsl:text>    call f_GDNode__init_1 ; jsig II&gt;I
+    call f_GDNode__init_1 ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -13685,7 +13702,11 @@ f_GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode__m_process_0:
     push qword [rbp+16]
     push qword [rbp+16]
     call f_GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode__uget_commonStrings ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment34">
+<xsl:text>    add rsp, 8
     push rax
     call f_jgetf_PROCESS ; jsig I&gt;I
     add rsp, 8
@@ -13843,11 +13864,7 @@ f_GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode__m_processGD_
     add rsp, 8
     push rax
     call f_jm_SceneWindowHeight_0 ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment33">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push 10
     call f_jidiv ; jsig II&gt;I
@@ -14076,6 +14093,7 @@ f_GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD17634GDNode extends GDNode
 ; jfield GD17634GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_17634
+; jreflect GD17634GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_17634:18:String
 ; jprim GD17634GDNode scale
 ; jfref GD17634GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_17634:String
 ; jouter GD17634GDNode GD0Action0GDNodes
@@ -14087,7 +14105,11 @@ f_GD17634GDNode__clinit: ; jsig &gt;I
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_GD17634GDNode__sinit], 0
-    jne .L1
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment35">
+<xsl:text>    jne .L1
     cmp qword [g_jexc], 0
     je .L0
 .L1:
@@ -14266,11 +14288,7 @@ f_GD17634GDNode__initFields: ; jsig I&gt;I
 .L8:
     push qword [rbp+16]
     call f_GameGlobalsFactory__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment34">
-<xsl:text>    push rax
+    push rax
     call f_GD17634GDNode__uset_gameGlobalsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -14555,7 +14573,11 @@ f_GD17634GDNode__init_1: ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L1:
-    push qword [rbp+24]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment36">
+<xsl:text>    push qword [rbp+24]
     call f_GD17634GDNode__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -14762,11 +14784,7 @@ f_GD17634GDNode__m_process_0: ; jsig I&gt;I
 .L5:
     push qword [rbp-16]
     call f_jgetf_layoutGDNodeList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationExternalLayoutGDNodes ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment35">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp-56]
     call f_jm_get_1__hI ; jsig II&gt;I
@@ -14857,6 +14875,7 @@ f_GD17634GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
 
 ; jclass GD17864GDNode extends GDNode
 ; jfield GD17864GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_17864
+; jreflect GD17864GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_17864:18:String
 ; jprim GD17864GDNode scale
 ; jfref GD17864GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_17864:String
 ; jouter GD17864GDNode GD0Action0GDNodes
@@ -14953,7 +14972,11 @@ f_GD17864GDNode__initFields: ; jsig I&gt;I
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD17864GDNode__uset_stringUtil ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment37">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -15178,11 +15201,7 @@ f_GD17864GDNode__initFields: ; jsig I&gt;I
 .L16:
     push qword [rbp+16]
     call f_GDGlobalsGDObjectsFactory__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment36">
-<xsl:text>    push rax
+    push rax
     call f_GD17864GDNode__uset_gdGlobalsObjectsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -15440,7 +15459,11 @@ f_GD17864GDNode__m_process_0: ; jsig I&gt;I
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment38">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L4
@@ -15688,11 +15711,7 @@ f_GD17864GDNode__m_process_0: ; jsig I&gt;I
 f_GD17864GDNode__m_processIndex_1__pI: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment37">
-<xsl:text>    sub rsp, 72
+    sub rsp, 72
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -15947,7 +15966,11 @@ f_GD17864GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     mov [rbp-16], rax
     mov rax, [rbp+16]
     mov [rbp-24], rax
-    push qword [rbp+32]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment39">
+<xsl:text>    push qword [rbp+32]
     push qword [rbp-16]
     call f_GDNode__m_processMotionStats_1__hO__xMotionGestureEvent ; jsig II&gt;I
     add rsp, 16
@@ -16184,11 +16207,7 @@ f_GD17864GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     cmp qword [g_jexc], 0
     je .L12
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment38">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -16314,6 +16333,7 @@ f_GD17864GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD17933GDNode extends GDNode
 ; jfield GD17933GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_17933
+; jreflect GD17933GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_17933:18:String
 ; jprim GD17933GDNode scale
 ; jfref GD17933GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_17933:String
 ; jouter GD17933GDNode GD0Action0GDNodes
@@ -16363,7 +16383,11 @@ f_GD17933GDNode__clinit: ; jsig &gt;I
     pop rbp
     ret
 ; jstr 8dce76b16fec3e492a3b 63 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 51 52 54 57 32 45 32 49 55 57 51 51 32 116 121 112 101 61 83 101 116 88 32 112 97 114 97 109 101 116 101 114 115 61 66 97 115 101 44 43 44 55 53 44
-f_GD17933GDNode__initFields: ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment40">
+<xsl:text>f_GD17933GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -16621,11 +16645,7 @@ f_GD17933GDNode__initFields: ; jsig I&gt;I
     call f_GDGlobalsGDResources__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD17933GDNode__uset_globalResources ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment39">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -16848,7 +16868,11 @@ f_GD17933GDNode__new_1: ; jsig I&gt;I
 .L1:
     push qword [rbp-8]
     push qword [rbp-16]
-    call f_jr_fret ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment41">
+<xsl:text>    call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
@@ -17128,11 +17152,7 @@ f_GD17933GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment40">
-<xsl:text>    jz .L1
+    jz .L1
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -17361,7 +17381,11 @@ f_GD17933GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     push qword [rbp+40]
     push qword [rbp-48]
     push qword [rbp-32]
-    push qword [rbp-40]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment42">
+<xsl:text>    push qword [rbp-40]
     call f_jm_processGDObject_3__hOII__xGDObject_int_int ; jsig IIII&gt;I
     add rsp, 32
     push qword [rbp-8]
@@ -17430,6 +17454,7 @@ f_GD17933GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18132GDNode extends GDNode
 ; jfield GD18132GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18132 __W
+; jreflect GD18132GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18132:18:String __W:18:String
 ; jprim GD18132GDNode scale
 ; jfref GD18132GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18132:String __W:String
 ; jouter GD18132GDNode GD0Action0GDNodes
@@ -17577,11 +17602,7 @@ f_GD18132GDNode__initFields: ; jsig I&gt;I
     call f_GD18132GDNode__uset_virtualKeyboardEventHandler ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment41">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L6
@@ -17751,7 +17772,11 @@ f_GD18132GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment43">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L16:
     push qword [rbp+16]
@@ -18068,11 +18093,7 @@ f_GD18132GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment42">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L1
     push qword [rbp-8]
     push 0
@@ -18256,7 +18277,11 @@ f_GD18132GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     push qword [rbp-32]
     push qword [rbp-40]
     call f_jm_processGDObject_3__hOII__xGDObject_int_int ; jsig IIII&gt;I
-    add rsp, 32
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment44">
+<xsl:text>    add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -18323,6 +18348,7 @@ f_GD18132GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18150GDNode extends GDNode
 ; jfield GD18150GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18150 __D
+; jreflect GD18150GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18150:18:String __D:18:String
 ; jprim GD18150GDNode scale
 ; jfref GD18150GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18150:String __D:String
 ; jouter GD18150GDNode GD0Action0GDNodes
@@ -18510,11 +18536,7 @@ f_GD18150GDNode__initFields: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment43">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L8:
     push qword [rbp+16]
     call f_GameGlobalsFactory__s_getInstance_0 ; jsig &gt;I
@@ -18649,7 +18671,11 @@ f_GD18150GDNode__initFields: ; jsig I&gt;I
 .L16:
     push qword [rbp+16]
     call f_GDGlobalsGDObjectsFactory__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment45">
+<xsl:text>    push rax
     call f_GD18150GDNode__uset_gdGlobalsObjectsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -19007,11 +19033,7 @@ f_GD18150GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     shr rax, 3
     push rax
     call f_jsetf_player_turnright_key__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment44">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -19153,7 +19175,11 @@ f_GD18150GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment46">
+<xsl:text>    test rax, rax
     jz .L2
     push qword [rbp-8]
     push 0
@@ -19216,6 +19242,7 @@ f_GD18150GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18264GDNode extends GDNode
 ; jfield GD18264GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18264
+; jreflect GD18264GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18264:18:String
 ; jprim GD18264GDNode scale
 ; jfref GD18264GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18264:String
 ; jouter GD18264GDNode GD0Action0GDNodes
@@ -19442,11 +19469,7 @@ f_GD18264GDNode__initFields: ; jsig I&gt;I
     call f_GD18264GDNode__uset_gdBehaviorUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment45">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L11
@@ -19541,7 +19564,11 @@ f_GD18264GDNode__initFields: ; jsig I&gt;I
 .L16:
     push qword [rbp+16]
     call f_GDGlobalsGDObjectsFactory__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment47">
+<xsl:text>    push rax
     call f_GD18264GDNode__uset_gdGlobalsObjectsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -19937,11 +19964,7 @@ f_GD18264GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_tp ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment46">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push qword [rbp+24]
     call f_GD18264GDNode__uget_logUtil ; jsig I&gt;I
     add rsp, 8
@@ -20042,7 +20065,11 @@ f_GD18264GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     jz .L1
     push qword [rbp-8]
     push 0
-    call f_jr_fretp ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment48">
+<xsl:text>    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L1:
@@ -20118,6 +20145,7 @@ f_GD18264GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18282GDNode extends GDNode
 ; jfield GD18282GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18282
+; jreflect GD18282GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18282:18:String
 ; jprim GD18282GDNode scale
 ; jfref GD18282GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18282:String
 ; jouter GD18282GDNode GD0Action0GDNodes
@@ -20368,11 +20396,7 @@ f_GD18282GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L12
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment47">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -20431,7 +20455,11 @@ f_GD18282GDNode__initFields: ; jsig I&gt;I
     call f_GD18282GDNode__uset_globalResources ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment49">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L16
@@ -20872,11 +20900,7 @@ f_GD18282GDNode__m_process_0: ; jsig I&gt;I
     call f_GD18282GDNode__uget_ACTION_AS_STRING_18282 ; jsig I&gt;I
     add rsp, 8
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment48">
-<xsl:text>    call f_jr_concat ; jsig II&gt;I
+    call f_jr_concat ; jsig II&gt;I
     add rsp, 16
     push rax
     push qword [rbp+16]
@@ -20941,7 +20965,11 @@ f_GD18282GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     push qword [rbp+32]
     push qword [rbp-16]
     call f_GDNode__m_processMotionStats_1__hO__xMotionGestureEvent ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment50">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -21307,6 +21335,7 @@ f_GD18282GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18324GDNode extends GDNode
 ; jfield GD18324GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18324
+; jreflect GD18324GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18324:18:String
 ; jprim GD18324GDNode scale
 ; jfref GD18324GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18324:String
 ; jouter GD18324GDNode GD0Action0GDNodes
@@ -21342,11 +21371,7 @@ f_GD18324GDNode__clinit: ; jsig &gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment49">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L3:
     push qword [rbp-8]
@@ -21364,7 +21389,11 @@ f_GD18324GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_jexc], 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment51">
+<xsl:text>    cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
     jmp .ret
@@ -21821,11 +21850,7 @@ f_GD18324GDNode__new_1: ; jsig I&gt;I
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment50">
-<xsl:text>    mov [rbp-8], rax
+    mov [rbp-8], rax
     push jcid_GD18324GDNode
     push jsize_GD18324GDNode
     call f_jnew ; jsig II&gt;I
@@ -21851,7 +21876,11 @@ f_GD18324GDNode__new_1: ; jsig I&gt;I
     xor eax, eax
 .ret:
     mov rsp, rbp
-    pop rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment52">
+<xsl:text>    pop rbp
     ret
 f_GD18324GDNode__m_process_0: ; jsig I&gt;I
     push rbp
@@ -22175,6 +22204,7 @@ f_GD18324GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18350GDNode extends GDNode
 ; jfield GD18350GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18350
+; jreflect GD18350GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18350:18:String
 ; jprim GD18350GDNode scale
 ; jfref GD18350GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18350:String
 ; jouter GD18350GDNode GD0Action0GDNodes
@@ -22269,7 +22299,11 @@ f_GD18350GDNode__initFields: ; jsig I&gt;I
 .L2:
     push qword [rbp+16]
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment53">
+<xsl:text>    push rax
     call f_GD18350GDNode__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -22284,11 +22318,7 @@ f_GD18350GDNode__initFields: ; jsig I&gt;I
     jmp .ret
 .L3:
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment51">
-<xsl:text>    call f_TsUtil__s_getInstance_0 ; jsig &gt;I
+    call f_TsUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD18350GDNode__uset_tsUtil ; jsig II&gt;I
     add rsp, 16
@@ -22754,7 +22784,11 @@ f_GD18350GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment54">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L2
     push qword [rbp-8]
@@ -22770,11 +22804,7 @@ f_GD18350GDNode__m_process_0: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment52">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L3
     push qword [rbp-8]
     push 0
@@ -23282,7 +23312,11 @@ f_GD18350GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
 .ret:
     mov rsp, rbp
     pop rbp
-    ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment55">
+<xsl:text>    ret
 f_GD18350GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     push rbp
     mov rbp, rsp
@@ -23297,11 +23331,7 @@ f_GD18350GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     mov rax, [rbp+32]
     mov [rbp-16], rax
     mov rax, [rbp+24]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment53">
-<xsl:text>    mov [rbp-24], rax
+    mov [rbp-24], rax
     mov rax, [rbp+16]
     mov [rbp-32], rax
     call f_RuntimeException__new_0 ; jsig &gt;I
@@ -23332,6 +23362,7 @@ f_GD18350GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18362GDNode extends GDNode
 ; jfield GD18362GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18362
+; jreflect GD18362GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18362:18:String
 ; jprim GD18362GDNode scale
 ; jfref GD18362GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18362:String
 ; jouter GD18362GDNode GD0Action0GDNodes
@@ -23674,7 +23705,11 @@ f_GD18362GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment56">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L18
     push qword [rbp-8]
@@ -23724,11 +23759,7 @@ f_GD18362GDNode__initFields: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment54">
-<xsl:text>    jz .L21
+    jz .L21
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -24193,7 +24224,11 @@ f_GD18362GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp-40]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment57">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -24254,11 +24289,7 @@ f_GD18362GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
 .L9:
     push qword [rbp-48]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment55">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jcast_Fire ; jsig I&gt;I
     add rsp, 8
@@ -24485,6 +24516,7 @@ f_GD18362GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18402GDNode extends GDNode
 ; jfield GD18402GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18402
+; jreflect GD18402GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18402:18:String
 ; jprim GD18402GDNode scale
 ; jfref GD18402GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18402:String
 ; jouter GD18402GDNode GD0Action0GDNodes
@@ -24606,7 +24638,11 @@ f_GD18402GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment58">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L4:
     push qword [rbp+16]
@@ -24691,11 +24727,7 @@ f_GD18402GDNode__initFields: ; jsig I&gt;I
 .L9:
     push qword [rbp+16]
     call f_GDStrings__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment56">
-<xsl:text>    push rax
+    push rax
     call f_GD18402GDNode__uset_gdStrings ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -25093,7 +25125,11 @@ f_GD18402GDNode__m_process_0: ; jsig I&gt;I
     xor eax, eax
     mov [rbp-64], rax
     push qword [rbp-64]
-    call f_jr_lin ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment59">
+<xsl:text>    call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     mov [rbp-72], rax
     xor eax, eax
@@ -25184,11 +25220,7 @@ f_GD18402GDNode__m_process_0: ; jsig I&gt;I
     imul rax, rcx
     movsxd rax, eax
     mov rcx, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment57">
-<xsl:text>    pop rax
+    pop rax
     add rax, rcx
     movsxd rax, eax
     push rax
@@ -25601,7 +25633,11 @@ f_GD18402GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     pop rbp
     ret
 f_GD18402GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
-    push rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment60">
+<xsl:text>    push rbp
     mov rbp, rsp
     sub rsp, 32
     cmp qword [g_jexc], 0
@@ -25645,13 +25681,10 @@ f_GD18402GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18420GDNode extends GDNode
 ; jfield GD18420GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18420
+; jreflect GD18420GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18420:18:String
 ; jprim GD18420GDNode scale
 ; jfref GD18420GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18420:String
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment58">
-<xsl:text>; jouter GD18420GDNode GD0Action0GDNodes
+; jouter GD18420GDNode GD0Action0GDNodes
 section .data
 g_GD18420GDNode__sinit: dq 0
 section .text
@@ -25986,7 +26019,11 @@ f_GD18420GDNode__initFields: ; jsig I&gt;I
 .L17:
     push qword [rbp+16]
     call f_GD0SpecialAnimationGlobals__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment61">
+<xsl:text>    push rax
     call f_GD18420GDNode__uset_globals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -26113,11 +26150,7 @@ f_GD18420GDNode__init_1: ; jsig II&gt;I
     push 18420
     call f_GDNode__init_1 ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment59">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -26496,7 +26529,11 @@ f_GD18420GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     add rsp, 8
     push rax
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment62">
+<xsl:text>    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -26631,11 +26668,7 @@ f_GD18420GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push rax
     push qword [rbp+24]
     call f_GD18420GDNode__uget_commonStrings ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment60">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_EXCEPTION_LABEL ; jsig I&gt;I
     add rsp, 8
@@ -26805,6 +26838,7 @@ f_GD18420GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18574GDNode extends GDNode
 ; jfield GD18574GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18574
+; jreflect GD18574GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18574:18:String
 ; jprim GD18574GDNode scale
 ; jfref GD18574GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18574:String
 ; jouter GD18574GDNode GD0Action0GDNodes
@@ -26903,7 +26937,11 @@ f_GD18574GDNode__initFields: ; jsig I&gt;I
     call f_GD18574GDNode__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment63">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L3
@@ -27063,11 +27101,7 @@ f_GD18574GDNode__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GDUtil__s_getInstance_0 ; jsig &gt;I
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment61">
-<xsl:text>    call f_GD18574GDNode__uset_gdUtil ; jsig II&gt;I
+    call f_GD18574GDNode__uset_gdUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -27387,7 +27421,11 @@ f_GD18574GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_Invader2GDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment64">
+<xsl:text>    add rsp, 8
     mov [rbp-48], rax
     push qword [rbp-48]
     call f_jr_lin ; jsig I&gt;I
@@ -27566,11 +27604,7 @@ f_GD18574GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment62">
-<xsl:text>    call f_GD18574GDNode__uget_ACTION_AS_STRING_18574 ; jsig I&gt;I
+    call f_GD18574GDNode__uget_ACTION_AS_STRING_18574 ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jr_concat ; jsig II&gt;I
@@ -27901,7 +27935,11 @@ f_GD18574GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     test rax, rax
     jz .L2
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment65">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -27961,6 +27999,7 @@ f_GD18574GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18592GDNode extends GDNode
 ; jfield GD18592GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18592
+; jreflect GD18592GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18592:18:String
 ; jprim GD18592GDNode scale
 ; jfref GD18592GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18592:String
 ; jouter GD18592GDNode GD0Action0GDNodes
@@ -28020,11 +28059,7 @@ f_GD18592GDNode__initFields: ; jsig I&gt;I
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment63">
-<xsl:text>    mov [rbp-8], rax
+    mov [rbp-8], rax
     push qword [rbp+16]
     call f_NullUtil__s_getInstance_0 ; jsig &gt;I
     push rax
@@ -28291,7 +28326,11 @@ f_GD18592GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment66">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L17
     push qword [rbp-8]
@@ -28506,11 +28545,7 @@ f_GD18592GDNode__new_1: ; jsig I&gt;I
 f_GD18592GDNode__m_process_0: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment64">
-<xsl:text>    sub rsp, 24
+    sub rsp, 24
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -28799,7 +28834,11 @@ f_GD18592GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push qword [rbp+24]
     call f_GD18592GDNode__uget_logUtil ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment67">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+24]
     call f_GD18592GDNode__uget_commonStrings ; jsig I&gt;I
@@ -28973,13 +29012,10 @@ f_GD18592GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18660GDNode extends GDNode
 ; jfield GD18660GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18660 createdGameLayer
+; jreflect GD18660GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18660:18:String createdGameLayer:2:CollidableDestroyableDamageableLayer
 ; jprim GD18660GDNode scale
 ; jfref GD18660GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18660:String createdGameLayer:CollidableDestroyableDamageableLayer
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment65">
-<xsl:text>; jouter GD18660GDNode GD0Action0GDNodes
+; jouter GD18660GDNode GD0Action0GDNodes
 section .data
 g_GD18660GDNode__sinit: dq 0
 section .text
@@ -29189,7 +29225,11 @@ f_GD18660GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment68">
+<xsl:text>    test rax, rax
     jz .L10
     push qword [rbp-8]
     push 0
@@ -29440,11 +29480,7 @@ f_GD18660GDNode__initFields: ; jsig I&gt;I
     ret
 f_GD18660GDNode__init_1: ; jsig II&gt;I
     push rbp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment66">
-<xsl:text>    mov rbp, rsp
+    mov rbp, rsp
     sub rsp, 8
     cmp qword [g_jexc], 0
     je .L0
@@ -29672,7 +29708,11 @@ f_GD18660GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_BOMB_OBJECT_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment69">
+<xsl:text>    add rsp, 8
     push rax
     call f_jm_get_3__hIIS__xint_int_String ; jsig IIII&gt;I
     add rsp, 32
@@ -29930,11 +29970,7 @@ f_GD18660GDNode__m_processCreate_0: ; jsig I&gt;I
     test rax, rax
     jz .L6
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment67">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -30163,7 +30199,11 @@ f_GD18660GDNode__m_processCreateWithGDObject_1__pO__xGDObject: ; jsig II&gt;I
     push rax
     push qword [rbp+24]
     call f_GD18660GDNode__uget_gameGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment70">
+<xsl:text>    add rsp, 8
     push rax
     call f_jgetf_creationIndex__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
     add rsp, 8
@@ -30414,11 +30454,7 @@ f_GD18660GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment68">
-<xsl:text>    mov rax, [rbp+24]
+    mov rax, [rbp+24]
     mov [rbp-16], rax
     mov rax, [rbp+16]
     mov [rbp-24], rax
@@ -30645,7 +30681,11 @@ f_GD18660GDNode__m_processCreateGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     pop rbp
     ret
 f_GD18660GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
-    push rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment71">
+<xsl:text>    push rbp
     mov rbp, rsp
     sub rsp, 80
     cmp qword [g_jexc], 0
@@ -30897,11 +30937,7 @@ f_GD18660GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
 .L10:
     cmp qword [g_jexc], 0
     je .L12
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment69">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -31139,7 +31175,11 @@ f_GD18660GDNode__m_processEnd_0: ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment72">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L6
     push qword [rbp-8]
@@ -31192,6 +31232,7 @@ f_GD18660GDNode__m_processEnd_0: ; jsig I&gt;I
 
 ; jclass GD18682GDNode extends GDNode
 ; jfield GD18682GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18682
+; jreflect GD18682GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18682:18:String
 ; jprim GD18682GDNode scale
 ; jfref GD18682GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18682:String
 ; jouter GD18682GDNode GD0Action0GDNodes
@@ -31350,11 +31391,7 @@ f_GD18682GDNode__initFields: ; jsig I&gt;I
 .L6:
     push qword [rbp+16]
     call f_SmallBasicColorCacheFactory__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment70">
-<xsl:text>    push rax
+    push rax
     call f_GD18682GDNode__uset_smallBasicColorCacheFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -31535,7 +31572,11 @@ f_GD18682GDNode__initFields: ; jsig I&gt;I
     call f_GD0SpecialAnimationGlobals__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD18682GDNode__uset_globals ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment73">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -31836,11 +31877,7 @@ f_GD18682GDNode__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp-24]
     call f_jm_put_4__hSOUO ; jsig IIIII&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment71">
-<xsl:text>    add rsp, 40
+    add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -32037,7 +32074,11 @@ f_GD18682GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp+24]
     call f_GD18682GDNode__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment74">
+<xsl:text>    push rax
     call f_jgetf_EXCEPTION_LABEL ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -32206,6 +32247,7 @@ f_GD18682GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18734GDNode extends GDNode
 ; jfield GD18734GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18734
+; jreflect GD18734GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18734:18:String
 ; jprim GD18734GDNode scale
 ; jfref GD18734GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18734:String
 ; jouter GD18734GDNode GD0Action0GDNodes
@@ -32283,11 +32325,7 @@ f_GD18734GDNode__initFields: ; jsig I&gt;I
     jmp .ret
 .L1:
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment72">
-<xsl:text>    call f_ArrayUtil__s_getInstance_0 ; jsig &gt;I
+    call f_ArrayUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD18734GDNode__uset_arrayUtil ; jsig II&gt;I
     add rsp, 16
@@ -32433,7 +32471,11 @@ f_GD18734GDNode__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GDBehaviorUtil__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_GD18734GDNode__uset_gdBehaviorUtil ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment75">
+<xsl:text>    call f_GD18734GDNode__uset_gdBehaviorUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -32770,11 +32812,7 @@ f_GD18734GDNode__m_process_0: ; jsig I&gt;I
     call f_GD18734GDNode__uget_gameGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment73">
-<xsl:text>    call f_jgetf_tempGameLayerArray__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
+    call f_jgetf_tempGameLayerArray__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
     add rsp, 8
     mov [rbp-40], rax
     push qword [rbp-40]
@@ -32934,7 +32972,11 @@ f_GD18734GDNode__m_process_0: ; jsig I&gt;I
 .L7:
     push qword [rbp-32]
     call f_jr_lto ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment76">
+<xsl:text>    add rsp, 8
     jmp .L2
     jmp .L1
 .L2:
@@ -33278,11 +33320,7 @@ f_GD18734GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     mov [rbp-48], rax
     push qword [rbp-48]
     call f_jr_lin ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment74">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -33366,9 +33404,14 @@ f_GD18734GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18752GDNode extends GDNode
 ; jfield GD18752GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18752
+; jreflect GD18752GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18752:18:String
 ; jprim GD18752GDNode scale
 ; jfref GD18752GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18752:String
-; jouter GD18752GDNode GD0Action0GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment77">
+<xsl:text>; jouter GD18752GDNode GD0Action0GDNodes
 section .data
 g_GD18752GDNode__sinit: dq 0
 section .text
@@ -33707,11 +33750,7 @@ f_GD18752GDNode__initFields: ; jsig I&gt;I
     call f_GD18752GDNode__uset_globals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment75">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L18
@@ -33838,7 +33877,11 @@ f_GD18752GDNode__init_1: ; jsig II&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L1
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment78">
+<xsl:text>    jz .L1
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -34214,11 +34257,7 @@ f_GD18752GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push rax
     push qword [rbp+24]
     call f_GD18752GDNode__uget_ACTION_AS_STRING_18752 ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment76">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jr_concat ; jsig II&gt;I
     add rsp, 16
@@ -34351,7 +34390,11 @@ f_GD18752GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     mov rax, [rbp+16]
     mov [rbp-32], rax
     call f_RuntimeException__new_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment79">
+<xsl:text>    push rax
     call f_jthrow ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -34378,6 +34421,7 @@ f_GD18752GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18820"/><xsl:text> createdGameLayer
+; jreflect GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18820"/><xsl:text>:18:String createdGameLayer:2:CollidableDestroyableDamageableLayer
 ; jprim GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18820"/><xsl:text>:String createdGameLayer:CollidableDestroyableDamageableLayer
 ; jouter GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode GD0Action0GDNodes
@@ -34600,11 +34644,7 @@ f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__initFields: 
 .L10:
     push qword [rbp+16]
     call f_GDBehaviorUtil__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment77">
-<xsl:text>    push rax
+    push rax
     call f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__uset_gdBehaviorUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -34671,7 +34711,11 @@ f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__initFields: 
 .L14:
     push qword [rbp+16]
     call f_GDExtensionGDNodes__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment80">
+<xsl:text>    push rax
     call f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__uset_gdExtensionGDNodes ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -35029,11 +35073,7 @@ f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__m_process_0:
     add rsp, 8
     push rax
     call f_jgetf_BombGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment78">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     mov [rbp-56], rax
     push qword [rbp-56]
     call f_jr_lin ; jsig I&gt;I
@@ -35096,7 +35136,11 @@ f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__m_process_0:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment81">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L6:
     push qword [rbp-64]
@@ -35480,11 +35524,7 @@ f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__m_processCre
     push qword [rbp+24]
     call f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__uget_gameGlobals ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment79">
-<xsl:text>    push rax
+    push rax
     call f_jgetf_creationIndex__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -35553,7 +35593,11 @@ f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__m_processCre
     add rsp, 8
     push rax
     call f_jgetf_BOMB_OBJECT_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment82">
+<xsl:text>    add rsp, 8
     push rax
     call f_jm_append_1__hS ; jsig II&gt;I
     add rsp, 16
@@ -35926,11 +35970,7 @@ f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__m_processCre
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment80">
-<xsl:text>.L3:
+.L3:
     push qword [rbp+24]
     call f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__uget_gdObjectsFactory ; jsig I&gt;I
     add rsp, 8
@@ -35990,7 +36030,11 @@ f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__m_processCre
     add rsp, 8
     push rax
     push qword [rbp-40]
-    call f_jm_X_0 ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment83">
+<xsl:text>    call f_jm_X_0 ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-40]
@@ -36369,11 +36413,7 @@ f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__m_processGDG
     test rax, rax
     jz .L2
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment81">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -36458,7 +36498,11 @@ f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__m_processEnd
     push qword [rbp-8]
     push qword [rbp+16]
     call f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__uget_createdGameLayer ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment84">
+<xsl:text>    add rsp, 8
     push rax
     call f_CollidableDestroyableDamageableLayer__s_getNullInstance_0 ; jsig &gt;I
     mov rcx, rax
@@ -36597,6 +36641,7 @@ f_GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode__m_processEnd
 
 ; jclass GD18842GDNode extends GDNode
 ; jfield GD18842GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18842
+; jreflect GD18842GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18842:18:String
 ; jprim GD18842GDNode scale
 ; jfref GD18842GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18842:String
 ; jouter GD18842GDNode GD0Action0GDNodes
@@ -36805,11 +36850,7 @@ f_GD18842GDNode__initFields: ; jsig I&gt;I
     call f_GDStrings__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD18842GDNode__uset_gdStrings ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment82">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -36851,7 +36892,11 @@ f_GD18842GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L12
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment85">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -37299,11 +37344,7 @@ f_GD18842GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     add rsp, 8
     test rax, rax
     jz .L1
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment83">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -37352,7 +37393,11 @@ f_GD18842GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
 .L1:
     call f_jr_lmark ; jsig &gt;I
     mov [rbp-24], rax
-.L2:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment86">
+<xsl:text>.L2:
     call f_jr_lmark ; jsig &gt;I
     mov [rbp-32], rax
     push qword [rbp-16]
@@ -37611,6 +37656,7 @@ f_GD18842GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18860GDNode extends GDNode
 ; jfield GD18860GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18860
+; jreflect GD18860GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18860:18:String
 ; jprim GD18860GDNode scale
 ; jfref GD18860GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18860:String
 ; jouter GD18860GDNode GD0Action0GDNodes
@@ -37742,18 +37788,18 @@ f_GD18860GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment84">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L5
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment87">
+<xsl:text>    jmp .ret
 .L5:
     push qword [rbp+16]
     call f_VirtualKeyboardEventHandler__s_getInstance_0 ; jsig &gt;I
@@ -38236,14 +38282,14 @@ f_GD18860GDNode__m_process_0: ; jsig I&gt;I
     push qword [rbp-8]
     push qword [rbp+16]
     call f_GD18860GDNode__uget_gameGlobals ; jsig I&gt;I
+    add rsp, 8
+    push rax
+    call f_jgetf_channelSoundArray__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment85">
+<xsl:template name="fragment88">
 <xsl:text>    add rsp, 8
-    push rax
-    call f_jgetf_channelSoundArray__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
-    add rsp, 8
     push rax
     push 3
     call f_jr_aget ; jsig II&gt;I
@@ -38687,9 +38733,14 @@ f_GD18860GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18993GDNode extends GDNode
 ; jfield GD18993GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18993
+; jreflect GD18993GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18993:18:String
 ; jprim GD18993GDNode scale
 ; jfref GD18993GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18993:String
-; jouter GD18993GDNode GD0Action0GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment89">
+<xsl:text>; jouter GD18993GDNode GD0Action0GDNodes
 section .data
 g_GD18993GDNode__sinit: dq 0
 section .text
@@ -38705,11 +38756,7 @@ f_GD18993GDNode__clinit: ; jsig &gt;I
     xor eax, eax
     jmp .ret
 .L0:
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment86">
-<xsl:text>    mov qword [g_GD18993GDNode__sinit], 1
+    mov qword [g_GD18993GDNode__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -39163,7 +39210,11 @@ f_GD18993GDNode__init_1: ; jsig II&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment90">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp+24]
@@ -39177,11 +39228,7 @@ f_GD18993GDNode__init_1: ; jsig II&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment87">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L2:
     push qword [rbp-8]
@@ -39680,15 +39727,16 @@ f_GD18993GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 .ret:
     mov rsp, rbp
     pop rbp
-    ret
-
-; jclass GD19011GDNode extends GDNode
-; jfield GD19011GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19011
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment88">
-<xsl:text>; jprim GD19011GDNode scale
+<xsl:template name="fragment91">
+<xsl:text>    ret
+
+; jclass GD19011GDNode extends GDNode
+; jfield GD19011GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19011
+; jreflect GD19011GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19011:18:String
+; jprim GD19011GDNode scale
 ; jfref GD19011GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19011:String
 ; jouter GD19011GDNode GD0Action0GDNodes
 section .data
@@ -40063,7 +40111,11 @@ f_GD19011GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment92">
+<xsl:text>    test rax, rax
     jz .L20
     push qword [rbp-8]
     push 0
@@ -40118,11 +40170,7 @@ f_GD19011GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L23
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment89">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -40566,7 +40614,11 @@ f_GD19011GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
 .L8:
     push qword [rbp-24]
     call f_jr_lto ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment93">
+<xsl:text>    add rsp, 8
 .L7:
     cmp qword [g_jexc], 0
     je .L9
@@ -40628,11 +40680,7 @@ f_GD19011GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     push qword [rbp+40]
     push qword [rbp-48]
     push qword [rbp-32]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment90">
-<xsl:text>    push qword [rbp-40]
+    push qword [rbp-40]
     call f_jm_processGDObject_3__hOII__xGDObject_int_int ; jsig IIII&gt;I
     add rsp, 32
     push qword [rbp-8]
@@ -40701,6 +40749,7 @@ f_GD19011GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19052GDNode extends GDNode
 ; jfield GD19052GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19052
+; jreflect GD19052GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19052:18:String
 ; jprim GD19052GDNode scale
 ; jfref GD19052GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19052:String
 ; jouter GD19052GDNode GD0Action0GDNodes
@@ -40967,7 +41016,11 @@ f_GD19052GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L13
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment94">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -41056,11 +41109,7 @@ f_GD19052GDNode__initFields: ; jsig I&gt;I
     call f_GD0GDObjectsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD19052GDNode__uset_gdObjectsFactory ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment91">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -41468,7 +41517,11 @@ f_GD19052GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L4
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment95">
+<xsl:text>    jz .L4
     jmp .L3
 .L4:
     push qword [rbp-40]
@@ -41556,11 +41609,7 @@ f_GD19052GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 16
     push rax
     push qword [rbp+24]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment92">
-<xsl:text>    push qword [rbp+24]
+    push qword [rbp+24]
     call f_GD19052GDNode__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -41714,6 +41763,7 @@ f_GD19052GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19113GDNode extends GDNode
 ; jfield GD19113GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19113
+; jreflect GD19113GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19113:18:String
 ; jprim GD19113GDNode scale
 ; jfref GD19113GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19113:String
 ; jouter GD19113GDNode GD0Action0GDNodes
@@ -41872,7 +41922,11 @@ f_GD19113GDNode__initFields: ; jsig I&gt;I
 .L6:
     push qword [rbp+16]
     call f_SmallBasicColorCacheFactory__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment96">
+<xsl:text>    push rax
     call f_GD19113GDNode__uset_smallBasicColorCacheFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -41996,11 +42050,7 @@ f_GD19113GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L14
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment93">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -42358,7 +42408,11 @@ f_GD19113GDNode__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp-24]
     call f_jm_put_4__hSOUO ; jsig IIIII&gt;I
-    add rsp, 40
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment97">
+<xsl:text>    add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -42496,11 +42550,7 @@ f_GD19113GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment94">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L5
     jmp .L3
@@ -42727,6 +42777,7 @@ f_GD19113GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19190GDNode extends GDNode
 ; jfield GD19190GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19190
+; jreflect GD19190GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19190:18:String
 ; jprim GD19190GDNode scale
 ; jfref GD19190GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19190:String
 ; jouter GD19190GDNode GD0Action0GDNodes
@@ -42776,7 +42827,11 @@ f_GD19190GDNode__clinit: ; jsig &gt;I
     pop rbp
     ret
 ; jstr a97779cc6c4e01efb440 61 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 52 55 50 54 32 45 32 49 57 49 57 48 32 116 121 112 101 61 68 101 108 101 116 101 32 112 97 114 97 109 101 116 101 114 115 61 66 97 115 101 44 44
-f_GD19190GDNode__initFields: ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment98">
+<xsl:text>f_GD19190GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -42936,11 +42991,7 @@ f_GD19190GDNode__initFields: ; jsig I&gt;I
     push rax
     call f_GD19190GDNode__uset_gdStrings ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment95">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -43261,7 +43312,11 @@ f_GD19190GDNode__new_1: ; jsig I&gt;I
 .L1:
     push qword [rbp-8]
     push qword [rbp-16]
-    call f_jr_fret ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment99">
+<xsl:text>    call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
@@ -43438,11 +43493,7 @@ f_GD19190GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     mov rbp, rsp
     sub rsp, 24
     cmp qword [g_jexc], 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment96">
-<xsl:text>    je .L0
+    je .L0
     xor eax, eax
     jmp .ret
 .L0:
@@ -43778,7 +43829,11 @@ f_GD19190GDNode__m_processGD2_1__pA__xGDGameLayerA: ; jsig II&gt;I
 .L7:
     push qword [rbp-32]
     call f_jr_lto ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment100">
+<xsl:text>    add rsp, 8
     jmp .L2
     jmp .L1
 .L2:
@@ -43951,11 +44006,7 @@ f_GD19190GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     call f_RuntimeException__new_0 ; jsig &gt;I
     push rax
     call f_jthrow ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment97">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -43980,6 +44031,7 @@ f_GD19190GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19592GDNode extends GDNode
 ; jfield GD19592GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19592
+; jreflect GD19592GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19592:18:String
 ; jprim GD19592GDNode scale
 ; jfref GD19592GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19592:String
 ; jouter GD19592GDNode GD0Action0GDNodes
@@ -44185,7 +44237,11 @@ f_GD19592GDNode__initFields: ; jsig I&gt;I
     jmp .ret
 .L9:
     push qword [rbp+16]
-    call f_GDStrings__s_getInstance_0 ; jsig &gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment101">
+<xsl:text>    call f_GDStrings__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD19592GDNode__uset_gdStrings ; jsig II&gt;I
     add rsp, 16
@@ -44380,11 +44436,7 @@ f_GD19592GDNode__initFields: ; jsig I&gt;I
     jmp .ret
 .L21:
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment98">
-<xsl:text>    call f_GD0LayoutUtil__s_getInstance_0 ; jsig &gt;I
+    call f_GD0LayoutUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_jgetf_scale__of_org_dallbinary_dgame_dcanvas_dGD0LayoutUtil ; jsig I&gt;I
     add rsp, 8
@@ -44691,7 +44743,11 @@ f_GD19592GDNode__m_processIndex_1__pI: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jgetf_LeftGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment102">
+<xsl:text>    add rsp, 8
     mov [rbp-24], rax
     push qword [rbp-24]
     call f_jr_lin ; jsig I&gt;I
@@ -44908,11 +44964,7 @@ f_GD19592GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     mov [rbp-64], rax
     push qword [rbp-64]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment99">
-<xsl:text>    call f_jr_lin ; jsig I&gt;I
+    call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     mov [rbp-72], rax
     push qword [rbp-8]
@@ -45133,9 +45185,14 @@ f_GD19592GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19620GDNode extends GDNode
 ; jfield GD19620GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19620
+; jreflect GD19620GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19620:18:String
 ; jprim GD19620GDNode scale
 ; jfref GD19620GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19620:String
-; jouter GD19620GDNode GD0Action0GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment103">
+<xsl:text>; jouter GD19620GDNode GD0Action0GDNodes
 section .data
 g_GD19620GDNode__sinit: dq 0
 section .text
@@ -45355,11 +45412,7 @@ f_GD19620GDNode__initFields: ; jsig I&gt;I
 .L10:
     push qword [rbp+16]
     call f_GDBehaviorUtil__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment100">
-<xsl:text>    push rax
+    push rax
     call f_GD19620GDNode__uset_gdBehaviorUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -45613,7 +45666,11 @@ f_GD19620GDNode__init_1: ; jsig II&gt;I
     jmp .ret
 .L1:
     push qword [rbp+24]
-    call f_GD19620GDNode__initFields ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment104">
+<xsl:text>    call f_GD19620GDNode__initFields ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -45863,11 +45920,7 @@ f_GD19620GDNode__m_processIndex_1__pI: ; jsig II&gt;I
     push qword [rbp-24]
     push qword [rbp-16]
     call f_jm_get_1__hI ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment101">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
     add rsp, 8
@@ -46139,7 +46192,11 @@ f_GD19620GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     call f_jgetf_PROCESS ; jsig I&gt;I
     add rsp, 8
     push rax
-    push qword [rbp-32]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment105">
+<xsl:text>    push qword [rbp-32]
     call f_jm_put_4__hSOUO ; jsig IIIII&gt;I
     add rsp, 40
     push qword [rbp-8]
@@ -46286,6 +46343,7 @@ f_GD19620GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19634GDNode extends GDNode
 ; jfield GD19634GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19634
+; jreflect GD19634GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19634:18:String
 ; jprim GD19634GDNode scale
 ; jfref GD19634GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19634:String
 ; jouter GD19634GDNode GD0Action0GDNodes
@@ -46335,11 +46393,7 @@ f_GD19634GDNode__clinit: ; jsig &gt;I
     pop rbp
     ret
 ; jstr 2ea697a9bd7197a11f48 122 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 53 49 55 48 32 45 32 49 57 54 51 52 32 116 121 112 101 61 83 101 116 78 117 109 98 101 114 86 97 114 105 97 98 108 101 32 112 97 114 97 109 101 116 101 114 115 61 99 111 110 116 114 111 108 115 84 105 109 101 111 117 116 84 105 109 101 44 61 44 103 97 109 101 84 105 99 107 84 105 109 101 68 101 108 97 121 72 101 108 112 101 114 46 115 116 97 114 116 84 105 109 101 44
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment102">
-<xsl:text>f_GD19634GDNode__initFields: ; jsig I&gt;I
+f_GD19634GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -46533,7 +46587,11 @@ f_GD19634GDNode__clinit: ; jsig &gt;I
     add rsp, 8
     push rax
     call f_GD19634GDNode__uset_abeClientInformation ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment106">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -46820,11 +46878,7 @@ f_GD19634GDNode__new_1: ; jsig I&gt;I
 .L1:
     push qword [rbp-8]
     push qword [rbp-16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment103">
-<xsl:text>    call f_jr_fret ; jsig II&gt;I
+    call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
@@ -47028,7 +47082,11 @@ f_GD19634GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push rax
     push qword [rbp+24]
     call f_GD19634GDNode__uget_ACTION_AS_STRING_19634 ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment107">
+<xsl:text>    add rsp, 8
     push rax
     call f_jr_concat ; jsig II&gt;I
     add rsp, 16
@@ -47188,6 +47246,7 @@ f_GD19634GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19833GDNode extends GDNode
 ; jfield GD19833GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19833 createdGameLayer
+; jreflect GD19833GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19833:18:String createdGameLayer:2:CollidableDestroyableDamageableLayer
 ; jprim GD19833GDNode scale
 ; jfref GD19833GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19833:String createdGameLayer:CollidableDestroyableDamageableLayer
 ; jouter GD19833GDNode GD0Action0GDNodes
@@ -47261,11 +47320,7 @@ f_GD19833GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment104">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp+16]
@@ -47421,7 +47476,11 @@ f_GD19833GDNode__initFields: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L11
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment108">
+<xsl:text>    jz .L11
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -47747,11 +47806,7 @@ f_GD19833GDNode__new_1: ; jsig I&gt;I
     pop rbp
     ret
 f_GD19833GDNode__m_process_0: ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment105">
-<xsl:text>    push rbp
+    push rbp
     mov rbp, rsp
     sub rsp, 72
     cmp qword [g_jexc], 0
@@ -47916,7 +47971,11 @@ f_GD19833GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_BulletGDObjectFactory__of_org_dallbinary_dgame_dcanvas_dGD0GDObjectsFactory ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment109">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD19833GDNode__uget_imageResources ; jsig I&gt;I
@@ -48234,11 +48293,7 @@ f_GD19833GDNode__m_processCreate_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_BULLET_OBJECT_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment106">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jm_get_3__hIIS__xint_int_String ; jsig IIII&gt;I
     add rsp, 32
@@ -48404,7 +48459,11 @@ f_GD19833GDNode__m_processCreateWithGDObject_1__pO__xGDObject: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jgetf_creationIndex__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment110">
+<xsl:text>    add rsp, 8
     push rax
     push 9
     call f_jr_aget ; jsig II&gt;I
@@ -48715,11 +48774,7 @@ f_GD19833GDNode__m_processCreateWithGDObject_1__pO__xGDObject: ; jsig II&gt;I
     push qword [rbp+24]
     push qword [rbp-32]
     call f_GD19833GDNode__uset_createdGameLayer ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment107">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -48889,7 +48944,11 @@ f_GD19833GDNode__m_processCreateGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     mov [rbp-64], rax
     push qword [rbp-64]
     call f_jr_lin ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment111">
+<xsl:text>    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -49201,11 +49260,7 @@ f_GD19833GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment108">
-<xsl:text>    jz .L12
+    jz .L12
     jmp .L3
 .L12:
     push qword [rbp-88]
@@ -49374,7 +49429,11 @@ f_GD19833GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
     add rsp, 8
     mov [rbp-48], rax
-    push qword [rbp-48]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment112">
+<xsl:text>    push qword [rbp-48]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -49624,6 +49683,7 @@ f_GD19833GDNode__m_processEnd_0: ; jsig I&gt;I
 
 ; jclass GD20010GDNode extends GDNode
 ; jfield GD20010GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20010
+; jreflect GD20010GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20010:18:String
 ; jprim GD20010GDNode scale
 ; jfref GD20010GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20010:String
 ; jouter GD20010GDNode GD0Action0GDNodes
@@ -49671,11 +49731,7 @@ f_GD20010GDNode__clinit: ; jsig &gt;I
 .ret:
     mov rsp, rbp
     pop rbp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment109">
-<xsl:text>    ret
+    ret
 ; jstr 3f65f4e5feda56530c15 93 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 53 53 52 54 32 45 32 50 48 48 49 48 32 116 121 112 101 61 77 101 116 116 114 101 88 32 112 97 114 97 109 101 116 101 114 115 61 83 104 105 112 44 43 44 49 56 48 32 42 32 116 104 105 115 46 103 100 85 116 105 108 46 84 105 109 101 68 101 108 116 97 40 41 44
 f_GD20010GDNode__initFields: ; jsig I&gt;I
     push rbp
@@ -49786,7 +49842,11 @@ f_GD20010GDNode__initFields: ; jsig I&gt;I
 .L6:
     push qword [rbp+16]
     call f_SmallBasicColorCacheFactory__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment113">
+<xsl:text>    push rax
     call f_GD20010GDNode__uset_smallBasicColorCacheFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -50142,11 +50202,7 @@ f_GD20010GDNode__new_1: ; jsig I&gt;I
     push jcid_GD20010GDNode
     push jsize_GD20010GDNode
     call f_jnew ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment110">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     mov [rbp-16], rax
     push qword [rbp-16]
     push qword [rbp+16]
@@ -50280,7 +50336,11 @@ f_GD20010GDNode__m_process_0: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L10
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment114">
+<xsl:text>    jz .L10
     jmp .L2
 .L10:
     push qword [rbp-88]
@@ -50662,11 +50722,7 @@ f_GD20010GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_tp ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment111">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push qword [rbp+24]
     call f_GD20010GDNode__uget_logUtil ; jsig I&gt;I
     add rsp, 8
@@ -50798,7 +50854,11 @@ f_GD20010GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     mov rsp, rbp
     pop rbp
     ret
-f_GD20010GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment115">
+<xsl:text>f_GD20010GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 32
@@ -50843,6 +50903,7 @@ f_GD20010GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20072GDNode extends GDNode
 ; jfield GD20072GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20072 createdGameLayer
+; jreflect GD20072GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20072:18:String createdGameLayer:2:CollidableDestroyableDamageableLayer
 ; jprim GD20072GDNode scale
 ; jfref GD20072GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20072:String createdGameLayer:CollidableDestroyableDamageableLayer
 ; jouter GD20072GDNode GD0Action0GDNodes
@@ -51089,11 +51150,7 @@ f_GD20072GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment112">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L12
     push qword [rbp-8]
@@ -51177,7 +51234,11 @@ f_GD20072GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L17
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment116">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -51583,11 +51644,7 @@ f_GD20072GDNode__m_process_0: ; jsig I&gt;I
     push rax
     push 0
     call f_jm_BulletHeight_1__hI__xint ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment113">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push rax
     push qword [rbp+16]
     call f_GD20072GDNode__uget_globals ; jsig I&gt;I
@@ -51669,7 +51726,11 @@ f_GD20072GDNode__m_process_0: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L12
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment117">
+<xsl:text>    jz .L12
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -52074,11 +52135,7 @@ f_GD20072GDNode__m_processCreateWithGDObject_1__pO__xGDObject: ; jsig II&gt;I
     jz .L4
     push qword [rbp+24]
     call f_GD20072GDNode__uget_gameGlobals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment114">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_creationIndex__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
     add rsp, 8
@@ -52155,7 +52212,11 @@ f_GD20072GDNode__m_processCreateWithGDObject_1__pO__xGDObject: ; jsig II&gt;I
     push rax
     call f_jm_toString_0 ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment118">
+<xsl:text>    push rax
     push qword [rbp-16]
     push qword [rbp+24]
     call f_GD20072GDNode__uget_scale ; jsig I&gt;I
@@ -52557,11 +52618,7 @@ f_GD20072GDNode__m_processCreateGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jgetf_BulletGDObjectFactory__of_org_dallbinary_dgame_dcanvas_dGD0GDObjectsFactory ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment115">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+24]
     call f_GD20072GDNode__uget_imageResources ; jsig I&gt;I
@@ -52639,7 +52696,11 @@ f_GD20072GDNode__m_processCreateGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push rax
     push 6
     call f_jm_set_4__hSIII__xString_int_int_int ; jsig IIIII&gt;I
-    add rsp, 40
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment119">
+<xsl:text>    add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -53044,11 +53105,7 @@ f_GD20072GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     push qword [rbp-32]
     push qword [rbp-40]
     call f_jm_processGDObject_3__hOII__xGDObject_int_int ; jsig IIII&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment116">
-<xsl:text>    add rsp, 32
+    add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -53141,7 +53198,11 @@ f_GD20072GDNode__m_processEnd_0: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GD20072GDNode__uget_createdGameLayer ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment120">
+<xsl:text>    push rax
     call f_CollidableDestroyableDamageableLayer__s_getNullInstance_0 ; jsig &gt;I
     mov rcx, rax
     pop rax
@@ -53279,6 +53340,7 @@ f_GD20072GDNode__m_processEnd_0: ; jsig I&gt;I
 
 ; jclass GD20094GDNode extends GDNode
 ; jfield GD20094GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20094
+; jreflect GD20094GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20094:18:String
 ; jprim GD20094GDNode scale
 ; jfref GD20094GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20094:String
 ; jouter GD20094GDNode GD0Action0GDNodes
@@ -53489,11 +53551,7 @@ f_GD20094GDNode__initFields: ; jsig I&gt;I
     call f_GD20094GDNode__uset_gdStrings ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment117">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L10
@@ -53535,7 +53593,11 @@ f_GD20094GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment121">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L12:
     push qword [rbp+16]
@@ -53991,11 +54053,7 @@ f_GD20094GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment118">
-<xsl:text>    call f_GD20094GDNode__uget_ACTION_AS_STRING_20094 ; jsig I&gt;I
+    call f_GD20094GDNode__uget_ACTION_AS_STRING_20094 ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+16]
@@ -54043,7 +54101,11 @@ f_GD20094GDNode__m_process_0: ; jsig I&gt;I
     pop rbp
     ret
 f_GD20094GDNode__m_processIndex_1__pI: ; jsig II&gt;I
-    push rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment122">
+<xsl:text>    push rbp
     mov rbp, rsp
     sub rsp, 16
     cmp qword [g_jexc], 0
@@ -54355,6 +54417,7 @@ f_GD20094GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20182GDNode extends GDNode
 ; jfield GD20182GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20182
+; jreflect GD20182GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20182:18:String
 ; jprim GD20182GDNode scale
 ; jfref GD20182GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20182:String
 ; jouter GD20182GDNode GD0Action0GDNodes
@@ -54451,18 +54514,18 @@ f_GD20182GDNode__initFields: ; jsig I&gt;I
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD20182GDNode__uset_stringUtil ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment119">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L3
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment123">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -54939,18 +55002,18 @@ f_GD20182GDNode__m_process_0: ; jsig I&gt;I
     mov [rbp-48], rax
 .L2:
     push qword [rbp-40]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment120">
-<xsl:text>    call f_jr_lto ; jsig I&gt;I
+    call f_jr_lto ; jsig I&gt;I
     add rsp, 8
     cmp qword [rbp-48], 0
     jnz .L4
     mov rax, [rbp-32]
     add rax, 1
     movsxd rax, eax
-    mov [rbp-32], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment124">
+<xsl:text>    mov [rbp-32], rax
 .L4:
     mov qword [rbp-48], 0
     mov rax, [rbp-32]
@@ -55449,11 +55512,7 @@ f_GD20182GDNode__m_processGD2_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment121">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L6
     jmp .L2
@@ -55461,7 +55520,11 @@ f_GD20182GDNode__m_processGD2_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp-64]
     push 1
     call f_jm_setDestroyed_1__hZ__xboolean ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment125">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -55669,6 +55732,7 @@ f_GD20182GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20214"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20214"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20214"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode GD0Action0GDNodes
@@ -55806,7 +55870,11 @@ f_GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode__initFields: 
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment126">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L5:
     push qword [rbp+16]
@@ -55833,11 +55901,7 @@ f_GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode__initFields: 
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment122">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L7
     push qword [rbp-8]
     push 0
@@ -56229,7 +56293,11 @@ f_GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode__m_process_0:
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L1
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment127">
+<xsl:text>    jz .L1
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -56263,11 +56331,7 @@ f_GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode__m_process_0:
     add rsp, 16
     mov [rbp-24], rax
     push qword [rbp-24]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment123">
-<xsl:text>    call f_jr_lin ; jsig I&gt;I
+    call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     mov [rbp-32], rax
     push qword [rbp-8]
@@ -56659,7 +56723,11 @@ f_GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode__m_processGD_
     push rax
     push qword [rbp-32]
     call f_jm_put_4__hSOUO ; jsig IIIII&gt;I
-    add rsp, 40
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment128">
+<xsl:text>    add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -56697,11 +56765,7 @@ f_GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode__m_processGDG
     push rbp
     mov rbp, rsp
     sub rsp, 48
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment124">
-<xsl:text>    cmp qword [g_jexc], 0
+    cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
     jmp .ret
@@ -56808,6 +56872,7 @@ f_GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD20232GDNode extends GDNode
 ; jfield GD20232GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20232
+; jreflect GD20232GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20232:18:String
 ; jprim GD20232GDNode scale
 ; jfref GD20232GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20232:String
 ; jouter GD20232GDNode GD0Action0GDNodes
@@ -57051,7 +57116,11 @@ f_GD20232GDNode__initFields: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_GD20232GDNode__uset_abeClientInformation ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment129">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -57124,11 +57193,7 @@ f_GD20232GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment125">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L16:
     push qword [rbp+16]
@@ -57556,7 +57621,11 @@ f_GD20232GDNode__m_process_0: ; jsig I&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-.L14:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment130">
+<xsl:text>.L14:
     push qword [rbp-8]
     push 1
     call f_jr_fretp ; jsig II&gt;I
@@ -57637,11 +57706,7 @@ f_GD20232GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     pop rbp
     ret
 f_GD20232GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment126">
-<xsl:text>    push rbp
+    push rbp
     mov rbp, rsp
     sub rsp, 32
     cmp qword [g_jexc], 0
@@ -57884,6 +57949,7 @@ f_GD20232GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20282GDNode extends GDNode
 ; jfield GD20282GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20282
+; jreflect GD20282GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20282:18:String
 ; jprim GD20282GDNode scale
 ; jfref GD20282GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20282:String
 ; jouter GD20282GDNode GD0Action0GDNodes
@@ -57978,7 +58044,11 @@ f_GD20282GDNode__initFields: ; jsig I&gt;I
 .L2:
     push qword [rbp+16]
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment131">
+<xsl:text>    push rax
     call f_GD20282GDNode__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -58085,11 +58155,7 @@ f_GD20282GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment127">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L9:
     push qword [rbp+16]
@@ -58464,7 +58530,11 @@ f_GD20282GDNode__m_process_0: ; jsig I&gt;I
     mov [rbp-24], rax
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment132">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L2
     push qword [rbp-8]
@@ -58588,11 +58658,7 @@ f_GD20282GDNode__m_process_0: ; jsig I&gt;I
     xor eax, eax
 .ret:
     mov rsp, rbp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment128">
-<xsl:text>    pop rbp
+    pop rbp
     ret
 f_GD20282GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput: ; jsig III&gt;I
     push rbp
@@ -58979,7 +59045,11 @@ f_GD20282GDNode__m_processGD2_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp+24]
     push qword [rbp+24]
     call f_GD20282GDNode__uget_commonStrings ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment133">
+<xsl:text>    add rsp, 8
     push rax
     call f_jgetf_PROCESS ; jsig I&gt;I
     add rsp, 8
@@ -59100,11 +59170,7 @@ f_GD20282GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     mov rax, [rbp+32]
     mov [rbp-16], rax
     mov rax, [rbp+24]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment129">
-<xsl:text>    mov [rbp-24], rax
+    mov [rbp-24], rax
     mov rax, [rbp+16]
     mov [rbp-32], rax
     call f_RuntimeException__new_0 ; jsig &gt;I
@@ -59135,6 +59201,7 @@ f_GD20282GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode GD0Action0GDNodes
@@ -59333,7 +59400,11 @@ f_GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode__initFields: 
     add rsp, 8
     test rax, rax
     jz .L9
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment134">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -59463,11 +59534,7 @@ f_GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode__initFields: 
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment130">
-<xsl:text>    jz .L17
+    jz .L17
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -59758,7 +59825,11 @@ f_GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode__m_process_0:
     push rax
     call f_jgetf_EXCEPTION_LABEL ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment135">
+<xsl:text>    push rax
     call f_jr_strOf ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -59909,11 +59980,7 @@ f_GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode__m_processGD_
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
     add rsp, 8
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment131">
-<xsl:text>    call f_jcast_GD0GDObjectsFactory_Bullet ; jsig I&gt;I
+    call f_jcast_GD0GDObjectsFactory_Bullet ; jsig I&gt;I
     add rsp, 8
     mov [rbp-56], rax
     push qword [rbp-56]
@@ -60181,7 +60248,12 @@ f_GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD20392GDNode extends GDNode
 ; jfield GD20392GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20392
-; jprim GD20392GDNode scale
+; jreflect GD20392GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20392:18:String
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment136">
+<xsl:text>; jprim GD20392GDNode scale
 ; jfref GD20392GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20392:String
 ; jouter GD20392GDNode GD0Action0GDNodes
 section .data
@@ -60334,11 +60406,7 @@ f_GD20392GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment132">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L6:
     push qword [rbp+16]
@@ -60617,7 +60685,11 @@ f_GD20392GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment137">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L23:
     push qword [rbp-8]
@@ -60828,11 +60900,7 @@ f_GD20392GDNode__m_process_0: ; jsig I&gt;I
     push 19
     push qword [rbp-32]
     call f_jr_aset ; jsig III&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment133">
-<xsl:text>    add rsp, 24
+    add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -61144,7 +61212,11 @@ f_GD20392GDNode__m_processGD2_1__pA__xGDGameLayerA: ; jsig II&gt;I
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
-    mov [rbp-8], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment138">
+<xsl:text>    mov [rbp-8], rax
     mov rax, [rbp+16]
     mov [rbp-16], rax
     call f_jr_lmark ; jsig &gt;I
@@ -61342,11 +61414,7 @@ f_GD20392GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     mov [rbp-40], rax
     push qword [rbp-16]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment134">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     mov [rbp-48], rax
     push qword [rbp-48]
     call f_jr_lin ; jsig I&gt;I
@@ -61434,6 +61502,7 @@ f_GD20392GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20580GDNode extends GDNode
 ; jfield GD20580GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20580
+; jreflect GD20580GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20580:18:String
 ; jprim GD20580GDNode scale
 ; jfref GD20580GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20580:String
 ; jouter GD20580GDNode GD0Action0GDNodes
@@ -61557,7 +61626,11 @@ f_GD20580GDNode__initFields: ; jsig I&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-.L4:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment139">
+<xsl:text>.L4:
     push qword [rbp+16]
     call f_BasicColorUtil__s_getInstance_0 ; jsig &gt;I
     push rax
@@ -61775,11 +61848,7 @@ f_GD20580GDNode__initFields: ; jsig I&gt;I
     call f_GD20580GDNode__uset_globals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment135">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L18
@@ -62043,7 +62112,11 @@ f_GD20580GDNode__m_process_0: ; jsig I&gt;I
     mov [rbp-24], rax
     push qword [rbp-24]
     call f_jr_lin ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment140">
+<xsl:text>    add rsp, 8
     push qword [rbp-8]
     call f_jr_tp ; jsig I&gt;I
     add rsp, 8
@@ -62276,11 +62349,7 @@ f_GD20580GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jgetf_EXCEPTION_LABEL ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment136">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jr_strOf ; jsig I&gt;I
     add rsp, 8
@@ -62447,6 +62516,7 @@ f_GD20580GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20641GDNode extends GDNode
 ; jfield GD20641GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20641
+; jreflect GD20641GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20641:18:String
 ; jprim GD20641GDNode scale
 ; jfref GD20641GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20641:String
 ; jouter GD20641GDNode GD0Action0GDNodes
@@ -62458,7 +62528,11 @@ f_GD20641GDNode__clinit: ; jsig &gt;I
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_GD20641GDNode__sinit], 0
-    jne .L1
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment141">
+<xsl:text>    jne .L1
     cmp qword [g_jexc], 0
     je .L0
 .L1:
@@ -62719,11 +62793,7 @@ f_GD20641GDNode__initFields: ; jsig I&gt;I
     jmp .ret
 .L13:
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment137">
-<xsl:text>    call f_GDGameGlobals__s_getInstance_0 ; jsig &gt;I
+    call f_GDGameGlobals__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD20641GDNode__uset_gameGlobals ; jsig II&gt;I
     add rsp, 16
@@ -62937,7 +63007,11 @@ f_GD20641GDNode__init_1: ; jsig II&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment142">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L2:
     push qword [rbp-8]
@@ -63226,11 +63300,7 @@ f_GD20641GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
 .L1:
     call f_jr_lmark ; jsig &gt;I
     mov [rbp-24], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment138">
-<xsl:text>.L2:
+.L2:
     call f_jr_lmark ; jsig &gt;I
     mov [rbp-32], rax
     push qword [rbp-16]
@@ -63459,7 +63529,11 @@ f_GD20641GDNode__m_processGD2_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp-64]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-    mov [rbp-72], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment143">
+<xsl:text>    mov [rbp-72], rax
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -63696,13 +63770,10 @@ f_GD20641GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20673GDNode extends GDNode
 ; jfield GD20673GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20673
+; jreflect GD20673GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20673:18:String
 ; jprim GD20673GDNode scale
 ; jfref GD20673GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20673:String
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment139">
-<xsl:text>; jouter GD20673GDNode GD0Action0GDNodes
+; jouter GD20673GDNode GD0Action0GDNodes
 section .data
 g_GD20673GDNode__sinit: dq 0
 section .text
@@ -63861,7 +63932,11 @@ f_GD20673GDNode__initFields: ; jsig I&gt;I
     push rax
     call f_GD20673GDNode__uset_smallBasicColorCacheFactory ; jsig II&gt;I
     add rsp, 16
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment144">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -64166,11 +64241,7 @@ f_GD20673GDNode__init_1: ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment140">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L1
     push qword [rbp-8]
@@ -64352,7 +64423,11 @@ f_GD20673GDNode__m_process_0: ; jsig I&gt;I
     call f_jgetf_channelSoundArray__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    push 2
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment145">
+<xsl:text>    push 2
     call f_jr_aget ; jsig II&gt;I
     add rsp, 16
     push rax
@@ -64688,11 +64763,7 @@ f_GD20673GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     mov [rbp-48], rax
     push qword [rbp-48]
     call f_jr_lin ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment141">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -64776,6 +64847,7 @@ f_GD20673GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20810GDNode extends GDNode
 ; jfield GD20810GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20810
+; jreflect GD20810GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20810:18:String
 ; jprim GD20810GDNode scale
 ; jfref GD20810GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20810:String
 ; jouter GD20810GDNode GD0Action0GDNodes
@@ -64784,7 +64856,11 @@ g_GD20810GDNode__sinit: dq 0
 section .text
 f_GD20810GDNode__clinit: ; jsig &gt;I
     push rbp
-    mov rbp, rsp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment146">
+<xsl:text>    mov rbp, rsp
     sub rsp, 8
     cmp qword [g_GD20810GDNode__sinit], 0
     jne .L1
@@ -65099,11 +65175,7 @@ f_GD20810GDNode__initFields: ; jsig I&gt;I
     call f_GDGlobalsGDObjectsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD20810GDNode__uset_gdGlobalsObjectsFactory ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment142">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -65236,7 +65308,11 @@ f_GD20810GDNode__init_1: ; jsig II&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    push qword [rbp+24]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment147">
+<xsl:text>    push qword [rbp+24]
     push qword [rbp+16]
     call f_GD20810GDNode__uset_jouter ; jsig II&gt;I
     add rsp, 16
@@ -65600,11 +65676,7 @@ f_GD20810GDNode__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp-32]
     call f_jm_put_4__hSOUO ; jsig IIIII&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment143">
-<xsl:text>    add rsp, 40
+    add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -65745,7 +65817,11 @@ f_GD20810GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     movq rax, xmm0
     push rax
     push qword [rbp+24]
-    call f_GD20810GDNode__uget_gdUtil ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment148">
+<xsl:text>    call f_GD20810GDNode__uget_gdUtil ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jm_TimeDelta_0 ; jsig I&gt;I
@@ -66026,6 +66102,7 @@ f_GD20810GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20901GDNode extends GDNode
 ; jfield GD20901GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20901
+; jreflect GD20901GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20901:18:String
 ; jprim GD20901GDNode scale
 ; jfref GD20901GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20901:String
 ; jouter GD20901GDNode GD0Action0GDNodes
@@ -66061,11 +66138,7 @@ f_GD20901GDNode__clinit: ; jsig &gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment144">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L3:
     push qword [rbp-8]
@@ -66155,7 +66228,11 @@ f_GD20901GDNode__initFields: ; jsig I&gt;I
     jmp .ret
 .L4:
     push qword [rbp+16]
-    call f_BasicColorUtil__s_getInstance_0 ; jsig &gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment149">
+<xsl:text>    call f_BasicColorUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD20901GDNode__uset_basicColorUtil ; jsig II&gt;I
     add rsp, 16
@@ -66541,11 +66618,7 @@ f_GD20901GDNode__new_1: ; jsig I&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment145">
-<xsl:text>    push jcid_GD20901GDNode
+    push jcid_GD20901GDNode
     push jsize_GD20901GDNode
     call f_jnew ; jsig II&gt;I
     add rsp, 16
@@ -66647,7 +66720,11 @@ f_GD20901GDNode__m_process_0: ; jsig I&gt;I
     lea rax, [rbp-32]
     push rax
     push qword [rbp-16]
-    push qword [rbp-48]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment150">
+<xsl:text>    push qword [rbp-48]
     call f_jm_get_1__hI ; jsig II&gt;I
     add rsp, 16
     push rax
@@ -67056,11 +67133,7 @@ f_GD20901GDNode__m_processGD2_1__pA__xGDGameLayerA: ; jsig II&gt;I
     mov [rbp-88], rax
     push qword [rbp-88]
     call f_jr_lin ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment146">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -67156,7 +67229,11 @@ f_GD20901GDNode__m_processGD2_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment151">
+<xsl:text>    jmp .ret
 .L10:
     push qword [rbp-8]
     push 1
@@ -67279,6 +67356,7 @@ f_GD20901GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node21053"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node21053"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node21053"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode GD0Action0GDNodes
@@ -67455,11 +67533,7 @@ f_GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode__initFields: 
     call f_GameTickTimeDelayHelperFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode__uset_gameTickTimeDelayHelper ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment147">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -67503,7 +67577,11 @@ f_GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode__initFields: 
     add rsp, 16
     jmp .ret
 .L10:
-    push qword [rbp+16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment152">
+<xsl:text>    push qword [rbp+16]
     call f_GDBehaviorUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode__uset_gdBehaviorUtil ; jsig II&gt;I
@@ -67880,11 +67958,7 @@ f_GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode__m_process_0:
     sub rax, 50
     movsxd rax, eax
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment148">
-<xsl:text>    call f_jsetf_difficultyNominator__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig II&gt;I
+    call f_jsetf_difficultyNominator__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -67927,7 +68001,11 @@ f_GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode__m_processMot
     call f_GDNode__m_processMotionStats_1__hO__xMotionGestureEvent ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment153">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L1
@@ -68185,6 +68263,7 @@ f_GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD21100GDNode extends GDNode
 ; jfield GD21100GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_21100
+; jreflect GD21100GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_21100:18:String
 ; jprim GD21100GDNode scale
 ; jfref GD21100GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_21100:String
 ; jouter GD21100GDNode GD0Action0GDNodes
@@ -68282,11 +68361,7 @@ f_GD21100GDNode__initFields: ; jsig I&gt;I
     push rax
     call f_GD21100GDNode__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment149">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -68295,7 +68370,11 @@ f_GD21100GDNode__initFields: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment154">
+<xsl:text>    jmp .ret
 .L3:
     push qword [rbp+16]
     call f_TsUtil__s_getInstance_0 ; jsig &gt;I
@@ -68770,11 +68849,7 @@ f_GD21100GDNode__m_process_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment150">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L2:
     xor eax, eax
@@ -68783,7 +68858,11 @@ f_GD21100GDNode__m_process_0: ; jsig I&gt;I
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     mov [rbp-32], rax
-    xor eax, eax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment155">
+<xsl:text>    xor eax, eax
     mov [rbp-40], rax
     mov rax, 1
     mov [rbp-48], rax
@@ -69219,16 +69298,17 @@ f_GD21100GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD21224GDNode extends GDNode
 ; jfield GD21224GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_21224
+; jreflect GD21224GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_21224:18:String
 ; jprim GD21224GDNode scale
 ; jfref GD21224GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_21224:String
-; jouter GD21224GDNode GD0Action0GDNodes
-section .data
-g_GD21224GDNode__sinit: dq 0
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment151">
-<xsl:text>section .text
+<xsl:template name="fragment156">
+<xsl:text>; jouter GD21224GDNode GD0Action0GDNodes
+section .data
+g_GD21224GDNode__sinit: dq 0
+section .text
 f_GD21224GDNode__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
@@ -69699,13 +69779,13 @@ f_GD21224GDNode__init_1: ; jsig II&gt;I
     jmp .ret
 .L1:
     push qword [rbp+24]
-    call f_GD21224GDNode__initFields ; jsig I&gt;I
-    add rsp, 8
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment152">
-<xsl:text>    push qword [rbp-8]
+<xsl:template name="fragment157">
+<xsl:text>    call f_GD21224GDNode__initFields ; jsig I&gt;I
+    add rsp, 8
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -70203,13 +70283,13 @@ f_GD21224GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp-8]
     call f_jr_tp ; jsig I&gt;I
     add rsp, 8
-    push qword [rbp+24]
-    call f_GD21224GDNode__uget_logUtil ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment153">
-<xsl:text>    add rsp, 8
+<xsl:template name="fragment158">
+<xsl:text>    push qword [rbp+24]
+    call f_GD21224GDNode__uget_logUtil ; jsig I&gt;I
+    add rsp, 8
     push rax
     push qword [rbp+24]
     call f_GD21224GDNode__uget_commonStrings ; jsig I&gt;I
@@ -70383,6 +70463,7 @@ f_GD21224GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD21272GDNode extends GDNode
 ; jfield GD21272GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_21272
+; jreflect GD21272GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_21272:18:String
 ; jprim GD21272GDNode scale
 ; jfref GD21272GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_21272:String
 ; jouter GD21272GDNode GD0Action0GDNodes
@@ -70595,7 +70676,11 @@ f_GD21272GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment159">
+<xsl:text>    test rax, rax
     jz .L10
     push qword [rbp-8]
     push 0
@@ -70635,11 +70720,7 @@ f_GD21272GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment154">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L12:
     push qword [rbp+16]
@@ -71091,7 +71172,11 @@ f_GD21272GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     jz .L1
     push qword [rbp-8]
     push 0
-    call f_jr_fretp ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment160">
+<xsl:text>    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L1:
@@ -71138,11 +71223,7 @@ f_GD21272GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
 .L1:
     push qword [rbp+24]
     call f_GD21272GDNode__uget_globals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment155">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_CountGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
@@ -71381,6 +71462,7 @@ f_GD21272GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD21290GDNode extends GDNode
 ; jfield GD21290GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_21290
+; jreflect GD21290GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_21290:18:String
 ; jprim GD21290GDNode scale
 ; jfref GD21290GDNode jouter:GD0Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_21290:String
 ; jouter GD21290GDNode GD0Action0GDNodes
@@ -71494,7 +71576,11 @@ f_GD21290GDNode__initFields: ; jsig I&gt;I
     push rax
     call f_GD21290GDNode__uset_tsUtil ; jsig II&gt;I
     add rsp, 16
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment161">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -71573,11 +71659,7 @@ f_GD21290GDNode__initFields: ; jsig I&gt;I
     call f_GameGlobalsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD21290GDNode__uset_gameGlobalsFactory ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment156">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -71985,7 +72067,11 @@ f_GD21290GDNode__m_process_0: ; jsig I&gt;I
     mov rax, [rbp-40]
     add rax, 1
     movsxd rax, eax
-    mov [rbp-40], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment162">
+<xsl:text>    mov [rbp-40], rax
 .L5:
     mov qword [rbp-48], 0
     mov rax, [rbp-40]
@@ -72069,11 +72155,7 @@ f_GD21290GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     sub rsp, 24
     cmp qword [g_jexc], 0
     je .L0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment157">
-<xsl:text>    xor eax, eax
+    xor eax, eax
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
@@ -72380,13 +72462,14 @@ f_GD21290GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment158">
+<xsl:template name="fragment163">
 <xsl:text>;objectsGroupsAsString=,Enemy,
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.canvas.node.action
 
 ; jclass GD0Action1GDNodes extends Object
 ; jfield GD0Action1GDNodes nullUtil arrayUtil pointFactory stringUtil EMPTY_STRING basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameTickDisplayInfoSingleton smallIntegerSingletonFactory gameGlobalsFactory gdStrings gdBehaviorUtil gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources abeClientInformation scale halfScale scaleTouchButtons NODE_</xsl:text><xsl:value-of select="$node17158"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17176"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17248"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17266"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17338"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17439"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17466"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17529"/><xsl:text> NODE_</xsl:text><xsl:value-of select="$node17556"/><xsl:text> NODE_17699 NODE_17727 NODE_17748 NODE_17778 NODE_</xsl:text><xsl:value-of select="$node17836"/><xsl:text> NODE_17885 NODE_17915 NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text> NODE_18027 NODE_18045 NODE_18067 NODE_18085 NODE_18107 NODE_18168 NODE_18338 NODE_18438 NODE_18506 NODE_18528 NODE_</xsl:text><xsl:value-of select="$node18556"/><xsl:text> NODE_18716 NODE_18895 NODE_18909 NODE_19095 NODE_19259 NODE_19277 NODE_19319 NODE_19337 NODE_19379 NODE_19397 NODE_19439 NODE_19457 NODE_19499 NODE_19517 NODE_19578 NODE_19606 NODE_19699 NODE_</xsl:text><xsl:value-of select="$node19766"/><xsl:text> NODE_19855 NODE_19948 NODE_20168 NODE_20196 NODE_20296 NODE_20328 NODE_20378 NODE_20406 NODE_20437 NODE_20478 NODE_20525 NODE_20566 NODE_20627 NODE_20655 NODE_20767 NODE_20789 NODE_20847 NODE_20915 NODE_20929 NODE_20947 NODE_20965 NODE_21037
+; jreflect GD0Action1GDNodes nullUtil:18:NullUtil arrayUtil:18:ArrayUtil pointFactory:18:PointFactory stringUtil:18:StringUtil EMPTY_STRING:18:String basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources abeClientInformation:18:AbeClientInformationInterface scale:18:float halfScale:18:float scaleTouchButtons:18:float NODE_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17439"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17466"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17529"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17556"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode NODE_17699:17:GD17699GDNode NODE_17727:17:GD17727GDNode NODE_17748:17:GD17748GDNode NODE_17778:17:GD17778GDNode NODE_</xsl:text><xsl:value-of select="$node17836"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode NODE_17885:17:GD17885GDNode NODE_17915:17:GD17915GDNode NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode NODE_18027:17:GD18027GDNode NODE_18045:17:GD18045GDNode NODE_18067:17:GD18067GDNode NODE_18085:17:GD18085GDNode NODE_18107:17:GD18107GDNode NODE_18168:17:GD18168GDNode NODE_18338:17:GD18338GDNode NODE_18438:17:GD18438GDNode NODE_18506:17:GD18506GDNode NODE_18528:17:GD18528GDNode NODE_</xsl:text><xsl:value-of select="$node18556"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode NODE_18716:17:GD18716GDNode NODE_18895:17:GD18895GDNode NODE_18909:17:GD18909GDNode NODE_19095:17:GD19095GDNode NODE_19259:17:GD19259GDNode NODE_19277:17:GD19277GDNode NODE_19319:17:GD19319GDNode NODE_19337:17:GD19337GDNode NODE_19379:17:GD19379GDNode NODE_19397:17:GD19397GDNode NODE_19439:17:GD19439GDNode NODE_19457:17:GD19457GDNode NODE_19499:17:GD19499GDNode NODE_19517:17:GD19517GDNode NODE_19578:17:GD19578GDNode NODE_19606:17:GD19606GDNode NODE_19699:17:GD19699GDNode NODE_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>:17:GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode NODE_19855:17:GD19855GDNode NODE_19948:17:GD19948GDNode NODE_20168:17:GD20168GDNode NODE_20196:17:GD20196GDNode NODE_20296:17:GD20296GDNode NODE_20328:17:GD20328GDNode NODE_20378:17:GD20378GDNode NODE_20406:17:GD20406GDNode NODE_20437:17:GD20437GDNode NODE_20478:17:GD20478GDNode NODE_20525:17:GD20525GDNode NODE_20566:17:GD20566GDNode NODE_20627:17:GD20627GDNode NODE_20655:17:GD20655GDNode NODE_20767:17:GD20767GDNode NODE_20789:17:GD20789GDNode NODE_20847:17:GD20847GDNode NODE_20915:17:GD20915GDNode NODE_20929:17:GD20929GDNode NODE_20947:17:GD20947GDNode NODE_20965:17:GD20965GDNode NODE_21037:17:GD21037GDNode
 ; jprim GD0Action1GDNodes scale halfScale scaleTouchButtons
 ; jfref GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil pointFactory:PointFactory stringUtil:StringUtil EMPTY_STRING:String basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources abeClientInformation:AbeClientInformationInterface NODE_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17439"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17466"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17529"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode NODE_</xsl:text><xsl:value-of select="$node17556"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode NODE_17699:GD17699GDNode NODE_17727:GD17727GDNode NODE_17748:GD17748GDNode NODE_17778:GD17778GDNode NODE_</xsl:text><xsl:value-of select="$node17836"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode NODE_17885:GD17885GDNode NODE_17915:GD17915GDNode NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode NODE_18027:GD18027GDNode NODE_18045:GD18045GDNode NODE_18067:GD18067GDNode NODE_18085:GD18085GDNode NODE_18107:GD18107GDNode NODE_18168:GD18168GDNode NODE_18338:GD18338GDNode NODE_18438:GD18438GDNode NODE_18506:GD18506GDNode NODE_18528:GD18528GDNode NODE_</xsl:text><xsl:value-of select="$node18556"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode NODE_18716:GD18716GDNode NODE_18895:GD18895GDNode NODE_18909:GD18909GDNode NODE_19095:GD19095GDNode NODE_19259:GD19259GDNode NODE_19277:GD19277GDNode NODE_19319:GD19319GDNode NODE_19337:GD19337GDNode NODE_19379:GD19379GDNode NODE_19397:GD19397GDNode NODE_19439:GD19439GDNode NODE_19457:GD19457GDNode NODE_19499:GD19499GDNode NODE_19517:GD19517GDNode NODE_19578:GD19578GDNode NODE_19606:GD19606GDNode NODE_19699:GD19699GDNode NODE_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>:GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode NODE_19855:GD19855GDNode NODE_19948:GD19948GDNode NODE_20168:GD20168GDNode NODE_20196:GD20196GDNode NODE_20296:GD20296GDNode NODE_20328:GD20328GDNode NODE_20378:GD20378GDNode NODE_20406:GD20406GDNode NODE_20437:GD20437GDNode NODE_20478:GD20478GDNode NODE_20525:GD20525GDNode NODE_20566:GD20566GDNode NODE_20627:GD20627GDNode NODE_20655:GD20655GDNode NODE_20767:GD20767GDNode NODE_20789:GD20789GDNode NODE_20847:GD20847GDNode NODE_20915:GD20915GDNode NODE_20929:GD20929GDNode NODE_20947:GD20947GDNode NODE_20965:GD20965GDNode NODE_21037:GD21037GDNode
 section .data
@@ -72419,7 +72502,11 @@ f_GD0Action1GDNodes__sset_instance: ; jsig I&gt;I
     add rsp, 16
 .L0:
     mov rax, [rbp+16]
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment164">
+<xsl:text>    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
@@ -72615,11 +72702,7 @@ f_GD0Action1GDNodes__initFields: ; jsig I&gt;I
     add rsp, 16
     jmp .ret
 .L7:
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment159">
-<xsl:text>    push qword [rbp+16]
+    push qword [rbp+16]
     call f_SmallBasicColorCacheFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD0Action1GDNodes__uset_smallBasicColorCacheFactory ; jsig II&gt;I
@@ -72896,7 +72979,11 @@ f_GD0Action1GDNodes__initFields: ; jsig I&gt;I
 .L24:
     push qword [rbp+16]
     call f_GD0LayoutUtil__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment165">
+<xsl:text>    push rax
     call f_jgetf_scale__of_org_dallbinary_dgame_dcanvas_dGD0LayoutUtil ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -73064,11 +73151,7 @@ f_GD0Action1GDNodes__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     push qword [rbp+16]
     call f_GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode__new_1 ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment160">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_GD0Action1GDNodes__uset_NODE_</xsl:text><xsl:value-of select="$node17439"/><xsl:text> ; jsig II&gt;I
     add rsp, 16
@@ -73343,7 +73426,11 @@ f_GD0Action1GDNodes__initFields: ; jsig I&gt;I
     call f_GD0Action1GDNodes__uset_NODE_18085 ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment166">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L48
@@ -73531,11 +73618,7 @@ f_GD0Action1GDNodes__initFields: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment161">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L58:
     push qword [rbp+16]
     push qword [rbp+16]
@@ -73831,7 +73914,11 @@ f_GD0Action1GDNodes__initFields: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_GD0Action1GDNodes__uset_NODE_19948 ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment167">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -74025,11 +74112,7 @@ f_GD0Action1GDNodes__initFields: ; jsig I&gt;I
 .L85:
     push qword [rbp+16]
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment162">
-<xsl:text>    call f_GD20627GDNode__new_1 ; jsig I&gt;I
+    call f_GD20627GDNode__new_1 ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_GD0Action1GDNodes__uset_NODE_20627 ; jsig II&gt;I
@@ -74341,7 +74424,11 @@ f_GD0Action1GDNodes__s_getInstance_0: ; jsig &gt;I
 .L1:
     cmp qword [g_jexc], 0
     je .L4
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment168">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -74365,6 +74452,7 @@ f_GD0Action1GDNodes__s_getInstance_0: ; jsig &gt;I
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode GD0Action1GDNodes
@@ -74446,11 +74534,7 @@ f_GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode__initFields: 
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode__uset_arrayUtil ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment163">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -74666,7 +74750,11 @@ f_GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode__initFields: 
     add rsp, 8
     test rax, rax
     jz .L15
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment169">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -74869,11 +74957,7 @@ f_GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode__init_1: ; js
     pop rbp
     ret
 f_GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode__new_1: ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment164">
-<xsl:text>    push rbp
+    push rbp
     mov rbp, rsp
     sub rsp, 16
     call f_GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode__clinit ; jsig &gt;I
@@ -75111,7 +75195,11 @@ f_GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode__m_processGD_
     jmp .ret
 .L1:
     call f_jr_lmark ; jsig &gt;I
-    mov [rbp-24], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment170">
+<xsl:text>    mov [rbp-24], rax
 .L2:
     push qword [rbp+24]
     call f_GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode__uget_globals ; jsig I&gt;I
@@ -75320,11 +75408,8 @@ f_GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment165">
-<xsl:text>; jprim GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode scale
+; jreflect GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>:18:String
+; jprim GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode GD0Action1GDNodes
 section .data
@@ -75458,7 +75543,11 @@ f_GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode__initFields: 
     add rsp, 8
     test rax, rax
     jz .L5
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment171">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -75695,11 +75784,7 @@ f_GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode__initFields: 
     call f_GD0SpecialAnimationImageResources__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode__uset_imageResources ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment166">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -75881,7 +75966,11 @@ f_GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode__m_process_0:
     call f_GDNode__m_processStats_0 ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment172">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L1
@@ -76140,11 +76229,7 @@ f_GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode__m_processGD_
     add rsp, 8
     test rax, rax
     jz .L6
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment167">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -76279,9 +76364,14 @@ f_GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>:String
-; jouter GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode GD0Action1GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment173">
+<xsl:text>; jouter GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode GD0Action1GDNodes
 section .data
 g_GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode__sinit: dq 0
 section .text
@@ -76522,11 +76612,7 @@ f_GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode__initFields: 
     add rsp, 8
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode__uset_abeClientInformation ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment168">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -76689,7 +76775,11 @@ f_GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode__initFields: 
     add rsp, 8
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode__uset_scale ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment174">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -76959,11 +77049,7 @@ f_GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode__m_processMot
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment169">
-<xsl:text>    mov [rbp-8], rax
+    mov [rbp-8], rax
     mov rax, [rbp+24]
     mov [rbp-16], rax
     mov rax, [rbp+16]
@@ -77146,7 +77232,11 @@ f_GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode__m_processGDG
     mov [rbp-32], rax
     push qword [rbp-16]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment175">
+<xsl:text>    add rsp, 8
     mov [rbp-40], rax
     push qword [rbp-40]
     call f_jr_lin ; jsig I&gt;I
@@ -77234,6 +77324,7 @@ f_GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode GD0Action1GDNodes
@@ -77350,11 +77441,7 @@ f_GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode__initFields: 
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment170">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L4
     push qword [rbp-8]
     push 0
@@ -77482,7 +77569,11 @@ f_GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode__initFields: 
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode__uset_abeClientInformation ; jsig II&gt;I
     add rsp, 16
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment176">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -77770,11 +77861,7 @@ f_GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode__new_1: ; jsi
     push qword [rbp-16]
     call f_jr_fret ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment171">
-<xsl:text>    jmp .ret
+    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
@@ -77919,7 +78006,11 @@ f_GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode__m_processMot
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-    mov rax, [rbp+24]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment177">
+<xsl:text>    mov rax, [rbp+24]
     mov [rbp-16], rax
     mov rax, [rbp+16]
     mov [rbp-24], rax
@@ -78189,13 +78280,10 @@ f_GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>:String
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment172">
-<xsl:text>; jouter GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode GD0Action1GDNodes
+; jouter GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode GD0Action1GDNodes
 section .data
 g_GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode__sinit: dq 0
 section .text
@@ -78273,7 +78361,11 @@ f_GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode__initFields: 
     call f_ArrayUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode__uset_arrayUtil ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment178">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -78599,11 +78691,7 @@ f_GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode__initFields: 
     add rsp, 8
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode__uset_scale ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment173">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -78697,7 +78785,11 @@ f_GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode__init_1: ; js
     pop rbp
     ret
 f_GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode__new_1: ; jsig I&gt;I
-    push rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment179">
+<xsl:text>    push rbp
     mov rbp, rsp
     sub rsp, 16
     call f_GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode__clinit ; jsig &gt;I
@@ -79056,11 +79148,7 @@ f_GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode__m_processGDG
     mov [rbp-32], rax
     push qword [rbp-16]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment174">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     mov [rbp-40], rax
     push qword [rbp-40]
     call f_jr_lin ; jsig I&gt;I
@@ -79148,6 +79236,11 @@ f_GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17439"/><xsl:text>
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment180">
+<xsl:text>; jreflect GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17439"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17439"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode GD0Action1GDNodes
@@ -79425,11 +79518,7 @@ f_GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode__initFields: 
     call f_GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode__uset_gameGlobals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment175">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L14
@@ -79480,7 +79569,11 @@ f_GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode__initFields: 
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L17
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment181">
+<xsl:text>    jz .L17
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -79881,11 +79974,7 @@ f_GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode__m_process_0:
     push qword [rbp-32]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment176">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_tp ; jsig I&gt;I
     add rsp, 8
     push qword [rbp+16]
@@ -79932,7 +80021,11 @@ f_GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode__m_process_0:
     jmp .ret
 .L15:
     push qword [rbp-24]
-    call f_jr_lto ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment182">
+<xsl:text>    call f_jr_lto ; jsig I&gt;I
     add rsp, 8
 .L14:
     cmp qword [g_jexc], 0
@@ -80280,6 +80373,7 @@ f_GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17466"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17466"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17466"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode GD0Action1GDNodes
@@ -80287,11 +80381,7 @@ section .data
 g_GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode__sinit: dq 0
 section .text
 f_GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode__clinit: ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment177">
-<xsl:text>    push rbp
+    push rbp
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode__sinit], 0
@@ -80306,7 +80396,11 @@ f_GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode__clinit: ; js
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment183">
+<xsl:text>    jmp .ret
 .L2:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
@@ -80700,11 +80794,7 @@ f_GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode__initFields: 
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment178">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L22:
     push qword [rbp+16]
     lea rax, [jlso_7307e9a039b1e091c4b3]
@@ -80715,7 +80805,11 @@ f_GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode__initFields: 
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment184">
+<xsl:text>    test rax, rax
     jz .L23
     push qword [rbp-8]
     push 0
@@ -81174,11 +81268,7 @@ f_GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode__m_processGD_
     push 0
     call f_jm_Width_1__hN ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment179">
-<xsl:text>    push rax
+    push rax
     call f_jm_setX_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -81195,7 +81285,11 @@ f_GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode__m_processGD_
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L6
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment185">
+<xsl:text>    jz .L6
     jmp .L2
 .L6:
     push qword [rbp-32]
@@ -81394,6 +81488,7 @@ f_GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17529"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17529"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17529"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode GD0Action1GDNodes
@@ -81536,7 +81631,11 @@ f_GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode__initFields: 
 .L5:
     push qword [rbp+16]
     call f_VirtualKeyboardEventHandler__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment186">
+<xsl:text>    push rax
     call f_GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode__uset_virtualKeyboardEventHandler ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -81555,11 +81654,7 @@ f_GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode__initFields: 
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode__uset_smallBasicColorCacheFactory ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment180">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -81957,7 +82052,11 @@ f_GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode__m_process_0:
     push qword [rbp+16]
     call f_GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode__uget_gameGlobals ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment187">
+<xsl:text>    push rax
     call f_jgetf_tempGameLayerArray__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
     add rsp, 8
     mov [rbp-40], rax
@@ -81976,11 +82075,7 @@ f_GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode__m_process_0:
     add rsp, 8
     push rax
     call f_jgetf_FireGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment181">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     mov [rbp-48], rax
     push qword [rbp-48]
     call f_jr_lin ; jsig I&gt;I
@@ -82435,7 +82530,11 @@ f_GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode__m_processGDG
     mov rax, [rbp+24]
     mov [rbp-24], rax
     mov rax, [rbp+16]
-    mov [rbp-32], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment188">
+<xsl:text>    mov [rbp-32], rax
     push qword [rbp-16]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
     add rsp, 8
@@ -82459,11 +82558,7 @@ f_GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode__m_processGDG
     push qword [rbp-24]
     push qword [rbp-32]
     call f_jm_processGDObject_3__hOII__xGDObject_int_int ; jsig IIII&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment182">
-<xsl:text>    add rsp, 32
+    add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -82530,6 +82625,7 @@ f_GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17556"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17556"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17556"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode GD0Action1GDNodes
@@ -82768,7 +82864,11 @@ f_GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode__initFields: 
 .L11:
     push qword [rbp+16]
     call f_GDGameSoftwareInfo__sget_TEMP_HACK_CLIENT_INFORMATION ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment189">
+<xsl:text>    push rax
     call f_jcast_AbeClientInformationInterface ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -82824,11 +82924,7 @@ f_GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode__initFields: 
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment183">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L15
     push qword [rbp-8]
@@ -83209,7 +83305,11 @@ f_GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode__m_process_0:
     call f_GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode__uget_gdUtil ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jm_SceneWindowWidth_0 ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment190">
+<xsl:text>    call f_jm_SceneWindowWidth_0 ; jsig I&gt;I
     add rsp, 8
     push rax
     push 2
@@ -83280,11 +83380,7 @@ f_GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode__m_process_0:
     push rax
     push qword [rbp+16]
     call f_GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode__uget_commonStrings ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment184">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_EXCEPTION_LABEL ; jsig I&gt;I
     add rsp, 8
@@ -83678,7 +83774,12 @@ f_GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD17699GDNode extends GDNode
 ; jfield GD17699GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_17699
-; jprim GD17699GDNode scale
+; jreflect GD17699GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_17699:18:String
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment191">
+<xsl:text>; jprim GD17699GDNode scale
 ; jfref GD17699GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_17699:String
 ; jouter GD17699GDNode GD0Action1GDNodes
 section .data
@@ -83719,11 +83820,7 @@ f_GD17699GDNode__clinit: ; jsig &gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment185">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -84105,7 +84202,11 @@ f_GD17699GDNode__initFields: ; jsig I&gt;I
     shr rax, 3
     push rax
     call f_GD17699GDNode__uset_ACTION_AS_STRING_17699 ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment192">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -84186,11 +84287,7 @@ f_GD17699GDNode__new_1: ; jsig I&gt;I
     mov rbp, rsp
     sub rsp, 16
     call f_GD17699GDNode__clinit ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment186">
-<xsl:text>    cmp qword [g_jexc], 0
+    cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
     jmp .ret
@@ -84459,6 +84556,7 @@ f_GD17699GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
 
 ; jclass GD17727GDNode extends GDNode
 ; jfield GD17727GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_17727
+; jreflect GD17727GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_17727:18:String
 ; jprim GD17727GDNode scale
 ; jfref GD17727GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_17727:String
 ; jouter GD17727GDNode GD0Action1GDNodes
@@ -84509,7 +84607,11 @@ f_GD17727GDNode__clinit: ; jsig &gt;I
     ret
 ; jstr 5ca4d02949552b7ca738 190 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 51 50 54 51 32 45 32 49 55 55 50 55 32 116 121 112 101 61 82 101 115 105 122 97 98 108 101 67 97 112 97 98 105 108 105 116 121 58 58 82 101 115 105 122 97 98 108 101 66 101 104 97 118 105 111 114 58 58 83 101 116 83 105 122 101 32 112 97 114 97 109 101 116 101 114 115 61 66 97 99 107 103 114 111 117 110 100 44 82 101 115 105 122 97 98 108 101 44 116 104 105 115 46 103 100 85 116 105 108 46 83 99 101 110 101 87 105 110 100 111 119 87 105 100 116 104 40 41 32 43 32 51 48 44 116 104 105 115 46 103 100 85 116 105 108 46 83 99 101 110 101 87 105 110 100 111 119 72 101 105 103 104 116 40 41 32 43 32 51 48 44
 f_GD17727GDNode__initFields: ; jsig I&gt;I
-    push rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment193">
+<xsl:text>    push rbp
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_jexc], 0
@@ -84617,11 +84719,7 @@ f_GD17727GDNode__initFields: ; jsig I&gt;I
 .L6:
     push qword [rbp+16]
     call f_SmallBasicColorCacheFactory__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment187">
-<xsl:text>    push rax
+    push rax
     call f_GD17727GDNode__uset_smallBasicColorCacheFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -84995,7 +85093,11 @@ f_GD17727GDNode__new_1: ; jsig I&gt;I
     push qword [rbp-16]
     call f_jr_fret ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment194">
+<xsl:text>    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
@@ -85114,11 +85216,7 @@ f_GD17727GDNode__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp-48]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment188">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jcast_GD0GDObjectsFactory_Background ; jsig I&gt;I
     add rsp, 8
@@ -85496,7 +85594,11 @@ f_GD17727GDNode__m_processIndex_1__pI: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jgetf_PROCESS ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment195">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp-32]
     call f_jm_put_4__hSOUO ; jsig IIIII&gt;I
@@ -85616,11 +85718,7 @@ f_GD17727GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 16
     mov [rbp-40], rax
     push qword [rbp-40]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment189">
-<xsl:text>    call f_jr_lin ; jsig I&gt;I
+    call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     mov [rbp-48], rax
     push qword [rbp-8]
@@ -85912,12 +86010,17 @@ f_GD17727GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD17748GDNode extends GDNode
 ; jfield GD17748GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_17748
+; jreflect GD17748GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_17748:18:String
 ; jprim GD17748GDNode scale
 ; jfref GD17748GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_17748:String
 ; jouter GD17748GDNode GD0Action1GDNodes
 section .data
 g_GD17748GDNode__sinit: dq 0
-section .text
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment196">
+<xsl:text>section .text
 f_GD17748GDNode__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
@@ -86054,11 +86157,7 @@ f_GD17748GDNode__initFields: ; jsig I&gt;I
 .L5:
     push qword [rbp+16]
     call f_VirtualKeyboardEventHandler__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment190">
-<xsl:text>    push rax
+    push rax
     call f_GD17748GDNode__uset_virtualKeyboardEventHandler ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -86384,7 +86483,11 @@ f_GD17748GDNode__init_1: ; jsig II&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L1
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment197">
+<xsl:text>    jz .L1
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -86543,11 +86646,7 @@ f_GD17748GDNode__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp-72]
     call f_jm_get_1__hI ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment191">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
     add rsp, 8
@@ -86886,7 +86985,11 @@ f_GD17748GDNode__m_processIndex_1__pI: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jgetf_EXCEPTION_LABEL ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment198">
+<xsl:text>    add rsp, 8
     push rax
     call f_jr_strOf ; jsig I&gt;I
     add rsp, 8
@@ -87039,11 +87142,7 @@ f_GD17748GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jcast_GD0GDObjectsFactory_Background ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment192">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     mov [rbp-56], rax
     push qword [rbp-56]
     call f_jr_lin ; jsig I&gt;I
@@ -87307,9 +87406,14 @@ f_GD17748GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD17778GDNode extends GDNode
 ; jfield GD17778GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_17778
+; jreflect GD17778GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_17778:18:String
 ; jprim GD17778GDNode scale
 ; jfref GD17778GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_17778:String
-; jouter GD17778GDNode GD0Action1GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment199">
+<xsl:text>; jouter GD17778GDNode GD0Action1GDNodes
 section .data
 g_GD17778GDNode__sinit: dq 0
 section .text
@@ -87476,11 +87580,7 @@ f_GD17778GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment193">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L7:
     push qword [rbp+16]
@@ -87776,7 +87876,11 @@ f_GD17778GDNode__init_1: ; jsig II&gt;I
     call f_GDNode__init_1 ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment200">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L1
@@ -87970,11 +88074,7 @@ f_GD17778GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jcast_Base ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment194">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jr_lset ; jsig III&gt;I
     add rsp, 24
@@ -88296,7 +88396,11 @@ f_GD17778GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jr_concat ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment201">
+<xsl:text>    add rsp, 16
     push rax
     push qword [rbp+24]
     push qword [rbp+24]
@@ -88449,13 +88553,10 @@ f_GD17778GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17836"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17836"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17836"/><xsl:text>:String
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment195">
-<xsl:text>; jouter GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode GD0Action1GDNodes
+; jouter GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode GD0Action1GDNodes
 section .data
 g_GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode__sinit: dq 0
 section .text
@@ -88644,7 +88745,11 @@ f_GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode__initFields: 
     push qword [rbp+16]
     call f_GameGlobalsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode__uset_gameGlobalsFactory ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment202">
+<xsl:text>    call f_GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode__uset_gameGlobalsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -88854,11 +88959,7 @@ f_GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode__initFields: 
 .L21:
     push qword [rbp+16]
     call f_GD0LayoutUtil__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment196">
-<xsl:text>    push rax
+    push rax
     call f_jgetf_scale__of_org_dallbinary_dgame_dcanvas_dGD0LayoutUtil ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -89078,7 +89179,11 @@ f_GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode__m_process_0:
     push qword [rbp-48]
     lea rax, [rbp-40]
     push rax
-    push qword [rbp-16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment203">
+<xsl:text>    push qword [rbp-16]
     call f_jgetf_layoutNameList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationExternalLayoutGDNodes ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -89230,6 +89335,7 @@ f_GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode__m_processGD_
 
 ; jclass GD17885GDNode extends GDNode
 ; jfield GD17885GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_17885
+; jreflect GD17885GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_17885:18:String
 ; jprim GD17885GDNode scale
 ; jfref GD17885GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_17885:String
 ; jouter GD17885GDNode GD0Action1GDNodes
@@ -89279,11 +89385,7 @@ f_GD17885GDNode__clinit: ; jsig &gt;I
     pop rbp
     ret
 ; jstr 4e4434a264db4d76a244 124 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 51 52 50 49 32 45 32 49 55 56 56 53 32 116 121 112 101 61 83 99 97 108 97 98 108 101 67 97 112 97 98 105 108 105 116 121 58 58 83 99 97 108 97 98 108 101 66 101 104 97 118 105 111 114 58 58 83 101 116 86 97 108 117 101 32 112 97 114 97 109 101 116 101 114 115 61 66 97 99 107 103 114 111 117 110 100 44 83 99 97 108 101 44 61 44 49 49 54 32 47 32 49 48 48 44
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment197">
-<xsl:text>f_GD17885GDNode__initFields: ; jsig I&gt;I
+f_GD17885GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -89468,7 +89570,11 @@ f_GD17885GDNode__clinit: ; jsig &gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment204">
+<xsl:text>    jmp .ret
 .L11:
     push qword [rbp+16]
     call f_GDGameSoftwareInfo__sget_TEMP_HACK_CLIENT_INFORMATION ; jsig &gt;I
@@ -89764,11 +89870,7 @@ f_GD17885GDNode__new_1: ; jsig I&gt;I
 .L1:
     push qword [rbp-8]
     push qword [rbp-16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment198">
-<xsl:text>    call f_jr_fret ; jsig II&gt;I
+    call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
@@ -89965,7 +90067,11 @@ f_GD17885GDNode__m_process_0: ; jsig I&gt;I
     je .L14
     push jcid_Exception
     call f_jr_catch ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment205">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L14
     call f_jr_excTake ; jsig &gt;I
@@ -90261,11 +90367,7 @@ f_GD17885GDNode__m_processIndex_1__pI: ; jsig II&gt;I
     pop rbp
     ret
 f_GD17885GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput: ; jsig III&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment199">
-<xsl:text>    push rbp
+    push rbp
     mov rbp, rsp
     sub rsp, 24
     cmp qword [g_jexc], 0
@@ -90459,7 +90561,11 @@ f_GD17885GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push rax
     push qword [rbp+24]
     call f_GD17885GDNode__uget_commonStrings ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment206">
+<xsl:text>    add rsp, 8
     push rax
     call f_jgetf_EXCEPTION_LABEL ; jsig I&gt;I
     add rsp, 8
@@ -90625,6 +90731,7 @@ f_GD17885GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD17915GDNode extends GDNode
 ; jfield GD17915GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_17915
+; jreflect GD17915GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_17915:18:String
 ; jprim GD17915GDNode scale
 ; jfref GD17915GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_17915:String
 ; jouter GD17915GDNode GD0Action1GDNodes
@@ -90705,11 +90812,7 @@ f_GD17915GDNode__initFields: ; jsig I&gt;I
     call f_ArrayUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD17915GDNode__uset_arrayUtil ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment200">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -90855,7 +90958,11 @@ f_GD17915GDNode__initFields: ; jsig I&gt;I
     call f_GD17915GDNode__uset_gdBehaviorUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment207">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L11
@@ -91192,11 +91299,7 @@ f_GD17915GDNode__m_process_0: ; jsig I&gt;I
     call f_jgetf_tempGameLayerArray__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
     add rsp, 8
     mov [rbp-40], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment201">
-<xsl:text>    push qword [rbp-40]
+    push qword [rbp-40]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -91362,7 +91465,11 @@ f_GD17915GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L14
-    call f_jr_excTake ; jsig &gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment208">
+<xsl:text>    call f_jr_excTake ; jsig &gt;I
     mov [rbp-32], rax
     push qword [rbp-32]
     call f_jr_lin ; jsig I&gt;I
@@ -91709,11 +91816,7 @@ f_GD17915GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment202">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L2:
     push qword [rbp-8]
@@ -91771,9 +91874,14 @@ f_GD17915GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18005"/><xsl:text> createdGameLayer
+; jreflect GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>:18:String createdGameLayer:2:CollidableDestroyableDamageableLayer
 ; jprim GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>:String createdGameLayer:CollidableDestroyableDamageableLayer
-; jouter GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode GD0Action1GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment209">
+<xsl:text>; jouter GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode GD0Action1GDNodes
 section .data
 g_GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode__sinit: dq 0
 section .text
@@ -92073,11 +92181,7 @@ f_GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode__initFields: 
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment203">
-<xsl:text>.L15:
+.L15:
     push qword [rbp+16]
     call f_GDGlobalsGDResources__s_getInstance_0 ; jsig &gt;I
     push rax
@@ -92176,7 +92280,11 @@ f_GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode__initFields: 
 .L21:
     push qword [rbp+16]
     call f_GD0LayoutUtil__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment210">
+<xsl:text>    push rax
     call f_jgetf_scale__of_org_dallbinary_dgame_dcanvas_dGD0LayoutUtil ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -92487,11 +92595,7 @@ f_GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode__m_process_0:
 .L5:
     push qword [rbp+16]
     push qword [rbp-32]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment204">
-<xsl:text>    call f_jm_processCreateWithGDObject_1__hO__xInvader1 ; jsig II&gt;I
+    call f_jm_processCreateWithGDObject_1__hO__xInvader1 ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -92600,7 +92704,11 @@ f_GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode__m_processCre
     add rsp, 8
     push rax
     call f_jgetf_Invader1GDObjectFactory__of_org_dallbinary_dgame_dcanvas_dGD0GDObjectsFactory ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment211">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode__uget_imageResources ; jsig I&gt;I
@@ -92912,11 +93020,7 @@ f_GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode__m_processCre
     add rsp, 8
     push rax
     call f_jgetf_creationIndex__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment205">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push 4
     push qword [rbp+24]
@@ -93032,7 +93136,11 @@ f_GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode__m_processCre
     test rax, rax
     jz .L16
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment212">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -93352,11 +93460,7 @@ f_GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode__m_processGD_
 .L4:
     push qword [rbp+24]
     call f_GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode__uget_gdObjectsFactory ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment206">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_Invader1GDObjectFactory__of_org_dallbinary_dgame_dcanvas_dGD0GDObjectsFactory ; jsig I&gt;I
     add rsp, 8
@@ -93441,7 +93545,11 @@ f_GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode__m_processGD_
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment213">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L7
     jmp .L3
@@ -93806,11 +93914,8 @@ f_GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode__m_processEnd
 
 ; jclass GD18027GDNode extends GDNode
 ; jfield GD18027GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18027
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment207">
-<xsl:text>; jprim GD18027GDNode scale
+; jreflect GD18027GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18027:18:String
+; jprim GD18027GDNode scale
 ; jfref GD18027GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18027:String
 ; jouter GD18027GDNode GD0Action1GDNodes
 section .data
@@ -93843,7 +93948,11 @@ f_GD18027GDNode__clinit: ; jsig &gt;I
     test rax, rax
     jz .L3
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment214">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -94240,11 +94349,7 @@ f_GD18027GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L23
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment208">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -94319,7 +94424,11 @@ f_GD18027GDNode__new_1: ; jsig I&gt;I
     sub rsp, 16
     call f_GD18027GDNode__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
-    je .L0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment215">
+<xsl:text>    je .L0
     xor eax, eax
     jmp .ret
 .L0:
@@ -94751,11 +94860,7 @@ f_GD18027GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     mov [rbp-32], rax
     call f_RuntimeException__new_0 ; jsig &gt;I
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment209">
-<xsl:text>    call f_jthrow ; jsig I&gt;I
+    call f_jthrow ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -94781,7 +94886,12 @@ f_GD18027GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18045GDNode extends GDNode
 ; jfield GD18045GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18045 createdGameLayer
-; jprim GD18045GDNode scale
+; jreflect GD18045GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18045:18:String createdGameLayer:2:CollidableDestroyableDamageableLayer
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment216">
+<xsl:text>; jprim GD18045GDNode scale
 ; jfref GD18045GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18045:String createdGameLayer:CollidableDestroyableDamageableLayer
 ; jouter GD18045GDNode GD0Action1GDNodes
 section .data
@@ -95166,11 +95276,7 @@ f_GD18045GDNode__initFields: ; jsig I&gt;I
 .L20:
     push qword [rbp+16]
     call f_GD0SpecialAnimationGDResources__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment210">
-<xsl:text>    push rax
+    push rax
     call f_GD18045GDNode__uset_resources ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -95205,7 +95311,11 @@ f_GD18045GDNode__initFields: ; jsig I&gt;I
 .L22:
     push qword [rbp+16]
     lea rax, [jlso_60d078c46bb26a9b7fdf]
-    shr rax, 3
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment217">
+<xsl:text>    shr rax, 3
     push rax
     call f_GD18045GDNode__uset_ACTION_AS_STRING_18045 ; jsig II&gt;I
     add rsp, 16
@@ -95660,11 +95770,7 @@ f_GD18045GDNode__m_processCreate_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment211">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L4:
     push qword [rbp+16]
@@ -95695,7 +95801,11 @@ f_GD18045GDNode__m_processCreate_0: ; jsig I&gt;I
     call f_jgetf_Invader2GDObjectFactory__of_org_dallbinary_dgame_dcanvas_dGD0GDObjectsFactory ; jsig I&gt;I
     add rsp, 8
     push rax
-    push qword [rbp+16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment218">
+<xsl:text>    push qword [rbp+16]
     call f_GD18045GDNode__uget_imageResources ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -96129,11 +96239,7 @@ f_GD18045GDNode__m_processCreateWithGDObject_1__pO__xGDObject: ; jsig II&gt;I
 .L16:
     push qword [rbp+24]
     call f_GD18045GDNode__uget_gameGlobals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment212">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_tempGameLayerArray__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
     add rsp, 8
@@ -96165,7 +96271,11 @@ f_GD18045GDNode__m_processCreateWithGDObject_1__pO__xGDObject: ; jsig II&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment219">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L18:
     push qword [rbp+24]
@@ -96593,11 +96703,7 @@ f_GD18045GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push 88
     push 6
     call f_jm_set_4__hSIII__xString_int_int_int ; jsig IIIII&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment213">
-<xsl:text>    add rsp, 40
+    add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -96633,7 +96739,11 @@ f_GD18045GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     test rax, rax
     jz .L10
     call f_jr_excTake ; jsig &gt;I
-    mov [rbp-32], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment220">
+<xsl:text>    mov [rbp-32], rax
     push qword [rbp-32]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
@@ -96976,6 +97086,7 @@ f_GD18045GDNode__m_processEnd_0: ; jsig I&gt;I
 
 ; jclass GD18067GDNode extends GDNode
 ; jfield GD18067GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18067
+; jreflect GD18067GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18067:18:String
 ; jprim GD18067GDNode scale
 ; jfref GD18067GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18067:String
 ; jouter GD18067GDNode GD0Action1GDNodes
@@ -97043,18 +97154,18 @@ f_GD18067GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment221">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L1
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment214">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L1:
     push qword [rbp+16]
     call f_ArrayUtil__s_getInstance_0 ; jsig &gt;I
@@ -97532,18 +97643,18 @@ f_GD18067GDNode__m_process_0: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GDNode__m_processStats_0 ; jsig I&gt;I
     add rsp, 8
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment222">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L1
     push qword [rbp-8]
     push 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment215">
-<xsl:text>    call f_jr_fretp ; jsig II&gt;I
+    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L1:
@@ -97947,9 +98058,14 @@ f_GD18067GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18085GDNode extends GDNode
 ; jfield GD18085GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18085 createdGameLayer
+; jreflect GD18085GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18085:18:String createdGameLayer:2:CollidableDestroyableDamageableLayer
 ; jprim GD18085GDNode scale
 ; jfref GD18085GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18085:String createdGameLayer:CollidableDestroyableDamageableLayer
-; jouter GD18085GDNode GD0Action1GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment223">
+<xsl:text>; jouter GD18085GDNode GD0Action1GDNodes
 section .data
 g_GD18085GDNode__sinit: dq 0
 section .text
@@ -97990,11 +98106,7 @@ f_GD18085GDNode__clinit: ; jsig &gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment216">
-<xsl:text>    xor eax, eax
+    xor eax, eax
 .ret:
     mov rsp, rbp
     pop rbp
@@ -98413,7 +98525,11 @@ f_GD18085GDNode__initFields: ; jsig I&gt;I
     pop rbp
     ret
 f_GD18085GDNode__init_1: ; jsig II&gt;I
-    push rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment224">
+<xsl:text>    push rbp
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_jexc], 0
@@ -98451,11 +98567,7 @@ f_GD18085GDNode__init_1: ; jsig II&gt;I
     test rax, rax
     jz .L2
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment217">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -98909,7 +99021,11 @@ f_GD18085GDNode__m_processCreate_0: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment225">
+<xsl:text>    test rax, rax
     jz .L6
     push qword [rbp-8]
     push 0
@@ -98943,11 +99059,7 @@ f_GD18085GDNode__m_processCreate_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_Invader3GDObjectFactory__of_org_dallbinary_dgame_dcanvas_dGD0GDObjectsFactory ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment218">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD18085GDNode__uget_imageResources ; jsig I&gt;I
@@ -99377,7 +99489,11 @@ f_GD18085GDNode__m_processCreateWithGDObject_1__pO__xGDObject: ; jsig II&gt;I
     jz .L16
     push qword [rbp-8]
     push 0
-    call f_jr_fretp ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment226">
+<xsl:text>    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L16:
@@ -99414,11 +99530,7 @@ f_GD18085GDNode__m_processCreateWithGDObject_1__pO__xGDObject: ; jsig II&gt;I
     jz .L18
     push qword [rbp-8]
     push 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment219">
-<xsl:text>    call f_jr_fretp ; jsig II&gt;I
+    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L18:
@@ -99854,7 +99966,11 @@ f_GD18085GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jgetf_Invader3GDObjectFactory__of_org_dallbinary_dgame_dcanvas_dGD0GDObjectsFactory ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment227">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+24]
     call f_GD18085GDNode__uget_imageResources ; jsig I&gt;I
@@ -99885,11 +100001,7 @@ f_GD18085GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     call f_jcast_Invader3 ; jsig I&gt;I
     add rsp, 8
     mov [rbp-104], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment220">
-<xsl:text>    push qword [rbp-104]
+    push qword [rbp-104]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     mov [rbp-112], rax
@@ -100306,7 +100418,12 @@ f_GD18085GDNode__m_processEnd_0: ; jsig I&gt;I
 
 ; jclass GD18107GDNode extends GDNode
 ; jfield GD18107GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18107
-; jprim GD18107GDNode scale
+; jreflect GD18107GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18107:18:String
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment228">
+<xsl:text>; jprim GD18107GDNode scale
 ; jfref GD18107GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18107:String
 ; jouter GD18107GDNode GD0Action1GDNodes
 section .data
@@ -100347,11 +100464,7 @@ f_GD18107GDNode__clinit: ; jsig &gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment221">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -100740,7 +100853,11 @@ f_GD18107GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L23
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment229">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -100823,11 +100940,7 @@ f_GD18107GDNode__new_1: ; jsig I&gt;I
     mov [rbp-8], rax
     push jcid_GD18107GDNode
     push jsize_GD18107GDNode
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment222">
-<xsl:text>    call f_jnew ; jsig II&gt;I
+    call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
     push qword [rbp-16]
@@ -101251,7 +101364,11 @@ f_GD18107GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     mov [rbp-32], rax
     call f_RuntimeException__new_0 ; jsig &gt;I
     push rax
-    call f_jthrow ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment230">
+<xsl:text>    call f_jthrow ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -101277,13 +101394,10 @@ f_GD18107GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18168GDNode extends GDNode
 ; jfield GD18168GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18168 __A
+; jreflect GD18168GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18168:18:String __A:18:String
 ; jprim GD18168GDNode scale
 ; jfref GD18168GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18168:String __A:String
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment223">
-<xsl:text>; jouter GD18168GDNode GD0Action1GDNodes
+; jouter GD18168GDNode GD0Action1GDNodes
 section .data
 g_GD18168GDNode__sinit: dq 0
 section .text
@@ -101637,7 +101751,11 @@ f_GD18168GDNode__initFields: ; jsig I&gt;I
     call f_GD0GDObjectsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD18168GDNode__uset_gdObjectsFactory ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment231">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -101752,11 +101870,7 @@ f_GD18168GDNode__init_1: ; jsig II&gt;I
     je .L0
     xor eax, eax
     jmp .ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment224">
-<xsl:text>.L0:
+.L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     push qword [rbp+24]
@@ -102150,7 +102264,11 @@ f_GD18168GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment232">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp-8]
@@ -102166,6 +102284,7 @@ f_GD18168GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18338GDNode extends GDNode
 ; jfield GD18338GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18338
+; jreflect GD18338GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18338:18:String
 ; jprim GD18338GDNode scale
 ; jfref GD18338GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18338:String
 ; jouter GD18338GDNode GD0Action1GDNodes
@@ -102215,11 +102334,7 @@ f_GD18338GDNode__clinit: ; jsig &gt;I
     pop rbp
     ret
 ; jstr c7aa8e8502d6475b1b76 58 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 51 56 55 52 32 45 32 49 56 51 51 56 32 116 121 112 101 61 72 105 100 101 32 112 97 114 97 109 101 116 101 114 115 61 76 101 102 116 44
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment225">
-<xsl:text>f_GD18338GDNode__initFields: ; jsig I&gt;I
+f_GD18338GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -102541,7 +102656,11 @@ f_GD18338GDNode__clinit: ; jsig &gt;I
     call f_GD0SpecialAnimationImageResources__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD18338GDNode__uset_imageResources ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment233">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -102700,11 +102819,7 @@ f_GD18338GDNode__new_1: ; jsig I&gt;I
 .L1:
     push qword [rbp-8]
     push qword [rbp-16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment226">
-<xsl:text>    call f_jr_fret ; jsig II&gt;I
+    call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
@@ -103071,7 +103186,11 @@ f_GD18338GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     jmp .L3
 .L8:
 .L7:
-    push qword [rbp-40]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment234">
+<xsl:text>    push qword [rbp-40]
     push 0
     call f_jm_get_1__hI ; jsig II&gt;I
     add rsp, 16
@@ -103227,11 +103346,7 @@ f_GD18338GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     mov [rbp-32], rax
     push qword [rbp-16]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment227">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     mov [rbp-40], rax
     push qword [rbp-40]
     call f_jr_lin ; jsig I&gt;I
@@ -103319,6 +103434,7 @@ f_GD18338GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18438GDNode extends GDNode
 ; jfield GD18438GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18438
+; jreflect GD18438GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18438:18:String
 ; jprim GD18438GDNode scale
 ; jfref GD18438GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18438:String
 ; jouter GD18438GDNode GD0Action1GDNodes
@@ -103477,7 +103593,11 @@ f_GD18438GDNode__initFields: ; jsig I&gt;I
 .L6:
     push qword [rbp+16]
     call f_SmallBasicColorCacheFactory__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment235">
+<xsl:text>    push rax
     call f_GD18438GDNode__uset_smallBasicColorCacheFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -103656,11 +103776,7 @@ f_GD18438GDNode__initFields: ; jsig I&gt;I
 .L17:
     push qword [rbp+16]
     call f_GD0SpecialAnimationGlobals__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment228">
-<xsl:text>    push rax
+    push rax
     call f_GD18438GDNode__uset_globals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -103965,7 +104081,11 @@ f_GD18438GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment236">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L6
     push qword [rbp-8]
@@ -104162,11 +104282,7 @@ f_GD18438GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jr_strOf ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment229">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+24]
     call f_GD18438GDNode__uget_ACTION_AS_STRING_18438 ; jsig I&gt;I
@@ -104326,6 +104442,7 @@ f_GD18438GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18506GDNode extends GDNode
 ; jfield GD18506GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18506 createdGameLayer
+; jreflect GD18506GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18506:18:String createdGameLayer:2:CollidableDestroyableDamageableLayer
 ; jprim GD18506GDNode scale
 ; jfref GD18506GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18506:String createdGameLayer:CollidableDestroyableDamageableLayer
 ; jouter GD18506GDNode GD0Action1GDNodes
@@ -104375,7 +104492,11 @@ f_GD18506GDNode__clinit: ; jsig &gt;I
     pop rbp
     ret
 ; jstr defade9e598b183f12d9 117 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 52 48 52 50 32 45 32 49 56 53 48 54 32 116 121 112 101 61 67 114 101 97 116 101 32 112 97 114 97 109 101 116 101 114 115 61 44 66 111 109 98 44 73 110 118 97 100 101 114 49 46 88 40 41 32 43 32 40 73 110 118 97 100 101 114 49 46 87 105 100 116 104 40 110 117 108 108 41 32 47 32 50 41 44 73 110 118 97 100 101 114 49 46 89 40 41 44 44
-f_GD18506GDNode__initFields: ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment237">
+<xsl:text>f_GD18506GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -104592,11 +104713,7 @@ f_GD18506GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L13
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment230">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -104858,7 +104975,11 @@ f_GD18506GDNode__new_1: ; jsig I&gt;I
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     push jcid_GD18506GDNode
-    push jsize_GD18506GDNode
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment238">
+<xsl:text>    push jsize_GD18506GDNode
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax
@@ -105079,11 +105200,7 @@ f_GD18506GDNode__m_process_0: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment231">
-<xsl:text>    jz .L7
+    jz .L7
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -105344,7 +105461,11 @@ f_GD18506GDNode__m_processCreate_0: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment239">
+<xsl:text>    jmp .ret
 .L8:
     push qword [rbp-8]
     push 1
@@ -105559,11 +105680,7 @@ f_GD18506GDNode__m_processCreateWithGDObject_1__pO__xGDObject: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jgetf_creationIndex__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment232">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push 16
     push qword [rbp+24]
@@ -105828,7 +105945,11 @@ f_GD18506GDNode__m_processCreateGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     jz .L1
     push qword [rbp-8]
     push 0
-    call f_jr_fretp ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment240">
+<xsl:text>    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L1:
@@ -106051,11 +106172,7 @@ f_GD18506GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     mov [rbp-56], rax
     push qword [rbp-56]
     call f_jr_lin ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment233">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -106309,7 +106426,11 @@ f_GD18506GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment241">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L2
     push qword [rbp-8]
@@ -106537,13 +106658,10 @@ f_GD18506GDNode__m_processEnd_0: ; jsig I&gt;I
 
 ; jclass GD18528GDNode extends GDNode
 ; jfield GD18528GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18528
+; jreflect GD18528GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18528:18:String
 ; jprim GD18528GDNode scale
 ; jfref GD18528GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18528:String
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment234">
-<xsl:text>; jouter GD18528GDNode GD0Action1GDNodes
+; jouter GD18528GDNode GD0Action1GDNodes
 section .data
 g_GD18528GDNode__sinit: dq 0
 section .text
@@ -106720,7 +106838,11 @@ f_GD18528GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment242">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L8
     push qword [rbp-8]
@@ -107013,11 +107135,7 @@ f_GD18528GDNode__init_1: ; jsig II&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment235">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp+24]
@@ -107214,7 +107332,11 @@ f_GD18528GDNode__m_process_0: ; jsig I&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-    xor eax, eax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment243">
+<xsl:text>    xor eax, eax
 .ret:
     mov rsp, rbp
     pop rbp
@@ -107520,11 +107642,7 @@ f_GD18528GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     mov [rbp-32], rax
     call f_RuntimeException__new_0 ; jsig &gt;I
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment236">
-<xsl:text>    call f_jthrow ; jsig I&gt;I
+    call f_jthrow ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -107550,6 +107668,7 @@ f_GD18528GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18556"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18556"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18556"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode GD0Action1GDNodes
@@ -107599,7 +107718,11 @@ f_GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode__clinit: ; js
     pop rbp
     ret
 ; jstr 4efc55a4efd13dbe4ec5 122 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 52 48 57 50 32 45 32 49 56 53 53 54 32 116 121 112 101 61 77 101 116 116 114 101 88 32 112 97 114 97 109 101 116 101 114 115 61 73 110 118 97 100 101 114 50 44 43 44 50 48 32 42 32 116 104 105 115 46 103 100 85 116 105 108 46 86 97 114 105 97 98 108 101 40 116 104 105 115 46 103 108 111 98 97 108 115 46 101 110 101 109 121 68 105 114 101 99 116 105 111 110 41 44
-f_GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode__initFields: ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment244">
+<xsl:text>f_GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -107875,11 +107998,7 @@ f_GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode__initFields: 
     call f_GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode__uset_gdGlobalsObjectsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment237">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L17
@@ -108016,7 +108135,11 @@ f_GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode__init_1: ; js
     add rsp, 16
     push qword [rbp+24]
     push </xsl:text><xsl:value-of select="$node18556"/><xsl:text>
-    call f_GDNode__init_1 ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment245">
+<xsl:text>    call f_GDNode__init_1 ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -108322,11 +108445,7 @@ f_GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode__m_process_0:
     push qword [rbp+16]
     push qword [rbp+16]
     call f_GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode__uget_commonStrings ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment238">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_PROCESS ; jsig I&gt;I
     add rsp, 8
@@ -108478,7 +108597,11 @@ f_GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode__m_processGD_
     add rsp, 8
     push rax
     call f_jgetf_enemyDirection__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment246">
+<xsl:text>    add rsp, 8
     push rax
     call f_jm_Variable_1__hI__xint ; jsig II&gt;I
     add rsp, 16
@@ -108706,6 +108829,7 @@ f_GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD18716GDNode extends GDNode
 ; jfield GD18716GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18716
+; jreflect GD18716GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18716:18:String
 ; jprim GD18716GDNode scale
 ; jfref GD18716GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18716:String
 ; jouter GD18716GDNode GD0Action1GDNodes
@@ -108755,11 +108879,7 @@ f_GD18716GDNode__clinit: ; jsig &gt;I
     pop rbp
     ret
 ; jstr 5dec71c334fa9151a935 122 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 52 50 53 50 32 45 32 49 56 55 49 54 32 116 121 112 101 61 77 101 116 116 114 101 88 32 112 97 114 97 109 101 116 101 114 115 61 73 110 118 97 100 101 114 51 44 43 44 50 48 32 42 32 116 104 105 115 46 103 100 85 116 105 108 46 86 97 114 105 97 98 108 101 40 116 104 105 115 46 103 108 111 98 97 108 115 46 101 110 101 109 121 68 105 114 101 99 116 105 111 110 41 44
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment239">
-<xsl:text>f_GD18716GDNode__initFields: ; jsig I&gt;I
+f_GD18716GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -108868,7 +108988,11 @@ f_GD18716GDNode__clinit: ; jsig &gt;I
 .L6:
     push qword [rbp+16]
     call f_SmallBasicColorCacheFactory__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment247">
+<xsl:text>    push rax
     call f_GD18716GDNode__uset_smallBasicColorCacheFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -109240,11 +109364,7 @@ f_GD18716GDNode__new_1: ; jsig I&gt;I
 .L1:
     push qword [rbp-8]
     push qword [rbp-16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment240">
-<xsl:text>    call f_jr_fret ; jsig II&gt;I
+    call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
@@ -109362,7 +109482,11 @@ f_GD18716GDNode__m_process_0: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L10
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment248">
+<xsl:text>    jz .L10
     jmp .L2
 .L10:
     push qword [rbp-88]
@@ -109746,11 +109870,7 @@ f_GD18716GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     jmp .ret
 .L9:
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment241">
-<xsl:text>    push 1
+    push 1
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -109866,6 +109986,11 @@ f_GD18716GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD18895GDNode extends GDNode
 ; jfield GD18895GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18895
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment249">
+<xsl:text>; jreflect GD18895GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18895:18:String
 ; jprim GD18895GDNode scale
 ; jfref GD18895GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18895:String
 ; jouter GD18895GDNode GD0Action1GDNodes
@@ -110182,11 +110307,7 @@ f_GD18895GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment242">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L16:
     push qword [rbp+16]
@@ -110264,7 +110385,11 @@ f_GD18895GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L21
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment250">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -110691,11 +110816,7 @@ f_GD18895GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     mov rax, [rbp+24]
     mov [rbp-24], rax
     mov rax, [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment243">
-<xsl:text>    mov [rbp-32], rax
+    mov [rbp-32], rax
     push qword [rbp-16]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
     add rsp, 8
@@ -110785,7 +110906,12 @@ f_GD18895GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     ret
 
 ; jclass GD18909GDNode extends GDNode
-; jfield GD18909GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18909
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment251">
+<xsl:text>; jfield GD18909GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_18909
+; jreflect GD18909GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_18909:18:String
 ; jprim GD18909GDNode scale
 ; jfref GD18909GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_18909:String
 ; jouter GD18909GDNode GD0Action1GDNodes
@@ -111119,11 +111245,7 @@ f_GD18909GDNode__initFields: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment244">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L17:
     push qword [rbp+16]
     call f_GD0SpecialAnimationGlobals__s_getInstance_0 ; jsig &gt;I
@@ -111164,7 +111286,11 @@ f_GD18909GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment252">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L20
     push qword [rbp-8]
@@ -111634,11 +111760,7 @@ f_GD18909GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment245">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L1
     push qword [rbp-8]
     push 0
@@ -111688,7 +111810,11 @@ f_GD18909GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push qword [rbp+24]
     call f_GD18909GDNode__uget_logUtil ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment253">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+24]
     call f_GD18909GDNode__uget_commonStrings ; jsig I&gt;I
@@ -111858,6 +111984,7 @@ f_GD18909GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19095GDNode extends GDNode
 ; jfield GD19095GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19095
+; jreflect GD19095GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19095:18:String
 ; jprim GD19095GDNode scale
 ; jfref GD19095GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19095:String
 ; jouter GD19095GDNode GD0Action1GDNodes
@@ -112080,16 +112207,16 @@ f_GD19095GDNode__initFields: ; jsig I&gt;I
 .L10:
     push qword [rbp+16]
     call f_GDBehaviorUtil__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment246">
-<xsl:text>    push rax
+    push rax
     call f_GD19095GDNode__uset_gdBehaviorUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment254">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L11
     push qword [rbp-8]
@@ -112581,17 +112708,17 @@ f_GD19095GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment247">
-<xsl:text>    mov [rbp-8], rax
+    mov [rbp-8], rax
     mov rax, [rbp+16]
     mov [rbp-16], rax
     push qword [rbp+24]
     push qword [rbp-16]
     call f_GDNode__m_processGDStats_1__hA__xGDGameLayerA ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment255">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -112850,6 +112977,7 @@ f_GD19095GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19259GDNode extends GDNode
 ; jfield GD19259GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19259
+; jreflect GD19259GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19259:18:String
 ; jprim GD19259GDNode scale
 ; jfref GD19259GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19259:String
 ; jouter GD19259GDNode GD0Action1GDNodes
@@ -112976,7 +113104,11 @@ f_GD19259GDNode__initFields: ; jsig I&gt;I
 .L4:
     push qword [rbp+16]
     call f_BasicColorUtil__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment256">
+<xsl:text>    push rax
     call f_GD19259GDNode__uset_basicColorUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -113003,11 +113135,7 @@ f_GD19259GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment248">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L6:
     push qword [rbp+16]
@@ -113458,7 +113586,11 @@ f_GD19259GDNode__m_process_0: ; jsig I&gt;I
     call f_jm_GlobalVariable_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
-    call f_jidiv ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment257">
+<xsl:text>    call f_jidiv ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jsetf_delayNominator__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig II&gt;I
@@ -113487,11 +113619,7 @@ f_GD19259GDNode__m_process_0: ; jsig I&gt;I
     mov [rbp-24], rax
     push qword [rbp-24]
     call f_jr_lin ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment249">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push qword [rbp-8]
     call f_jr_tp ; jsig I&gt;I
     add rsp, 8
@@ -113877,9 +114005,14 @@ f_GD19259GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19277GDNode extends GDNode
 ; jfield GD19277GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19277
+; jreflect GD19277GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19277:18:String
 ; jprim GD19277GDNode scale
 ; jfref GD19277GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19277:String
-; jouter GD19277GDNode GD0Action1GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment258">
+<xsl:text>; jouter GD19277GDNode GD0Action1GDNodes
 section .data
 g_GD19277GDNode__sinit: dq 0
 section .text
@@ -113931,11 +114064,7 @@ f_GD19277GDNode__initFields: ; jsig I&gt;I
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_jexc], 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment250">
-<xsl:text>    je .L0
+    je .L0
     xor eax, eax
     jmp .ret
 .L0:
@@ -114354,7 +114483,11 @@ f_GD19277GDNode__init_1: ; jsig II&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment259">
+<xsl:text>    jmp .ret
 .L1:
     push qword [rbp+24]
     call f_GD19277GDNode__initFields ; jsig I&gt;I
@@ -114418,11 +114551,7 @@ f_GD19277GDNode__new_1: ; jsig I&gt;I
 .ret:
     mov rsp, rbp
     pop rbp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment251">
-<xsl:text>    ret
+    ret
 f_GD19277GDNode__m_process_0: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
@@ -114832,7 +114961,12 @@ f_GD19277GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19319GDNode extends GDNode
 ; jfield GD19319GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19319
-; jprim GD19319GDNode scale
+; jreflect GD19319GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19319:18:String
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment260">
+<xsl:text>; jprim GD19319GDNode scale
 ; jfref GD19319GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19319:String
 ; jouter GD19319GDNode GD0Action1GDNodes
 section .data
@@ -114881,11 +115015,7 @@ f_GD19319GDNode__clinit: ; jsig &gt;I
     pop rbp
     ret
 ; jstr a305c0061b4664a02492 214 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 52 56 53 53 32 45 32 49 57 51 49 57 32 116 121 112 101 61 77 111 100 86 97 114 83 99 101 110 101 32 112 97 114 97 109 101 116 101 114 115 61 100 101 108 97 121 78 111 109 105 110 97 116 111 114 44 61 44 50 48 48 32 42 32 116 104 105 115 46 103 100 85 116 105 108 46 71 108 111 98 97 108 86 97 114 105 97 98 108 101 40 116 104 105 115 46 103 97 109 101 71 108 111 98 97 108 115 46 100 105 102 102 105 99 117 108 116 121 78 111 109 105 110 97 116 111 114 41 32 47 32 116 104 105 115 46 103 100 85 116 105 108 46 71 108 111 98 97 108 86 97 114 105 97 98 108 101 40 116 104 105 115 46 103 97 109 101 71 108 111 98 97 108 115 46 100 101 102 97 117 108 116 68 101 110 111 109 105 110 97 116 111 114 41 44
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment252">
-<xsl:text>f_GD19319GDNode__initFields: ; jsig I&gt;I
+f_GD19319GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -115243,7 +115373,11 @@ f_GD19319GDNode__clinit: ; jsig &gt;I
     push rax
     call f_GD19319GDNode__uset_scale ; jsig II&gt;I
     add rsp, 16
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment261">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -115366,11 +115500,7 @@ f_GD19319GDNode__new_1: ; jsig I&gt;I
 .L1:
     push qword [rbp-8]
     push qword [rbp-16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment253">
-<xsl:text>    call f_jr_fret ; jsig II&gt;I
+    call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
@@ -115740,7 +115870,11 @@ f_GD19319GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment262">
+<xsl:text>    jmp .ret
 .L7:
     push qword [rbp-8]
     push 1
@@ -115859,11 +115993,8 @@ f_GD19319GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19337GDNode extends GDNode
 ; jfield GD19337GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19337
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment254">
-<xsl:text>; jprim GD19337GDNode scale
+; jreflect GD19337GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19337:18:String
+; jprim GD19337GDNode scale
 ; jfref GD19337GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19337:String
 ; jouter GD19337GDNode GD0Action1GDNodes
 section .data
@@ -116140,7 +116271,11 @@ f_GD19337GDNode__initFields: ; jsig I&gt;I
     call f_GD19337GDNode__uset_gameGlobals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment263">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L14
@@ -116294,11 +116429,7 @@ f_GD19337GDNode__initFields: ; jsig I&gt;I
     jz .L23
     push qword [rbp-8]
     push 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment255">
-<xsl:text>    call f_jr_fretp ; jsig II&gt;I
+    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L23:
@@ -116645,7 +116776,11 @@ f_GD19337GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp+24]
     call f_GD19337GDNode__uget_logUtil ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment264">
+<xsl:text>    push rax
     push qword [rbp+24]
     call f_GD19337GDNode__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
@@ -116814,11 +116949,8 @@ f_GD19337GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19379GDNode extends GDNode
 ; jfield GD19379GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19379
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment256">
-<xsl:text>; jprim GD19379GDNode scale
+; jreflect GD19379GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19379:18:String
+; jprim GD19379GDNode scale
 ; jfref GD19379GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19379:String
 ; jouter GD19379GDNode GD0Action1GDNodes
 section .data
@@ -117026,7 +117158,11 @@ f_GD19379GDNode__initFields: ; jsig I&gt;I
     call f_GDStrings__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD19379GDNode__uset_gdStrings ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment265">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -117225,11 +117361,7 @@ f_GD19379GDNode__initFields: ; jsig I&gt;I
     push rax
     call f_GD19379GDNode__uset_scale ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment257">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -117515,7 +117647,11 @@ f_GD19379GDNode__m_process_0: ; jsig I&gt;I
     jmp .ret
 .L7:
     push qword [rbp-8]
-    push 1
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment266">
+<xsl:text>    push 1
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -117722,11 +117858,7 @@ f_GD19379GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment258">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L7:
     push qword [rbp-8]
     push 1
@@ -117845,6 +117977,7 @@ f_GD19379GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19397GDNode extends GDNode
 ; jfield GD19397GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19397
+; jreflect GD19397GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19397:18:String
 ; jprim GD19397GDNode scale
 ; jfref GD19397GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19397:String
 ; jouter GD19397GDNode GD0Action1GDNodes
@@ -117922,7 +118055,11 @@ f_GD19397GDNode__initFields: ; jsig I&gt;I
     jmp .ret
 .L1:
     push qword [rbp+16]
-    call f_ArrayUtil__s_getInstance_0 ; jsig &gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment267">
+<xsl:text>    call f_ArrayUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD19397GDNode__uset_arrayUtil ; jsig II&gt;I
     add rsp, 16
@@ -118159,11 +118296,7 @@ f_GD19397GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment259">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -118410,7 +118543,11 @@ f_GD19397GDNode__m_process_0: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment268">
+<xsl:text>    jmp .ret
 .L1:
     call f_jr_lmark ; jsig &gt;I
     mov [rbp-16], rax
@@ -118662,11 +118799,7 @@ f_GD19397GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     test rax, rax
     jz .L6
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment260">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -118800,6 +118933,7 @@ f_GD19397GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19439GDNode extends GDNode
 ; jfield GD19439GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19439
+; jreflect GD19439GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19439:18:String
 ; jprim GD19439GDNode scale
 ; jfref GD19439GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19439:String
 ; jouter GD19439GDNode GD0Action1GDNodes
@@ -118831,7 +118965,11 @@ f_GD19439GDNode__clinit: ; jsig &gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L3
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment269">
+<xsl:text>    jz .L3
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -119079,11 +119217,7 @@ f_GD19439GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment261">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L14
     push qword [rbp-8]
     push 0
@@ -119281,7 +119415,11 @@ f_GD19439GDNode__init_1: ; jsig II&gt;I
 .L1:
     push qword [rbp+24]
     call f_GD19439GDNode__initFields ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment270">
+<xsl:text>    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -119575,11 +119713,7 @@ f_GD19439GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment262">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L1:
     call f_jr_lmark ; jsig &gt;I
     mov [rbp-24], rax
@@ -119775,7 +119909,11 @@ f_GD19439GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment271">
+<xsl:text>    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -119827,6 +119965,7 @@ f_GD19439GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19457GDNode extends GDNode
 ; jfield GD19457GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19457
+; jreflect GD19457GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19457:18:String
 ; jprim GD19457GDNode scale
 ; jfref GD19457GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19457:String
 ; jouter GD19457GDNode GD0Action1GDNodes
@@ -120010,11 +120149,7 @@ f_GD19457GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L8
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment263">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -120168,7 +120303,11 @@ f_GD19457GDNode__initFields: ; jsig I&gt;I
 .L17:
     push qword [rbp+16]
     call f_GD0SpecialAnimationGlobals__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment272">
+<xsl:text>    push rax
     call f_GD19457GDNode__uset_globals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -120508,11 +120647,7 @@ f_GD19457GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment264">
-<xsl:text>    mov rax, [rbp+24]
+    mov rax, [rbp+24]
     mov [rbp-16], rax
     mov rax, [rbp+16]
     mov [rbp-24], rax
@@ -120678,7 +120813,11 @@ f_GD19457GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
 f_GD19457GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII&gt;I
     push rbp
     mov rbp, rsp
-    sub rsp, 40
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment273">
+<xsl:text>    sub rsp, 40
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -120782,6 +120921,7 @@ f_GD19457GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19499GDNode extends GDNode
 ; jfield GD19499GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19499
+; jreflect GD19499GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19499:18:String
 ; jprim GD19499GDNode scale
 ; jfref GD19499GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19499:String
 ; jouter GD19499GDNode GD0Action1GDNodes
@@ -120933,11 +121073,7 @@ f_GD19499GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L6
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment265">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -121054,7 +121190,11 @@ f_GD19499GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment274">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L13:
     push qword [rbp+16]
@@ -121418,11 +121558,7 @@ f_GD19499GDNode__m_process_0: ; jsig I&gt;I
     call f_jr_excTake ; jsig &gt;I
     mov [rbp-24], rax
     push qword [rbp-24]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment266">
-<xsl:text>    call f_jr_lin ; jsig I&gt;I
+    call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_tp ; jsig I&gt;I
@@ -121550,7 +121686,11 @@ f_GD19499GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     mov [rbp-16], rax
     push qword [rbp+24]
     push qword [rbp-16]
-    call f_GDNode__m_processGDStats_1__hA__xGDGameLayerA ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment275">
+<xsl:text>    call f_GDNode__m_processGDStats_1__hA__xGDGameLayerA ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -121809,6 +121949,7 @@ f_GD19499GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19517GDNode extends GDNode
 ; jfield GD19517GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19517
+; jreflect GD19517GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19517:18:String
 ; jprim GD19517GDNode scale
 ; jfref GD19517GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19517:String
 ; jouter GD19517GDNode GD0Action1GDNodes
@@ -121861,11 +122002,7 @@ f_GD19517GDNode__clinit: ; jsig &gt;I
 f_GD19517GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment267">
-<xsl:text>    sub rsp, 8
+    sub rsp, 8
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -121950,7 +122087,11 @@ f_GD19517GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment276">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L5:
     push qword [rbp+16]
@@ -122347,11 +122488,7 @@ f_GD19517GDNode__new_1: ; jsig I&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment268">
-<xsl:text>.ret:
+.ret:
     mov rsp, rbp
     pop rbp
     ret
@@ -122438,7 +122575,11 @@ f_GD19517GDNode__m_process_0: ; jsig I&gt;I
     push rax
     call f_jr_concat ; jsig II&gt;I
     add rsp, 16
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment277">
+<xsl:text>    push rax
     push qword [rbp+16]
     push qword [rbp+16]
     call f_GD19517GDNode__uget_commonStrings ; jsig I&gt;I
@@ -122764,6 +122905,7 @@ f_GD19517GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19578GDNode extends GDNode
 ; jfield GD19578GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19578
+; jreflect GD19578GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19578:18:String
 ; jprim GD19578GDNode scale
 ; jfref GD19578GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19578:String
 ; jouter GD19578GDNode GD0Action1GDNodes
@@ -122813,11 +122955,7 @@ f_GD19578GDNode__clinit: ; jsig &gt;I
     pop rbp
     ret
 ; jstr 89c89ab07a0bb9cfc5ba 67 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 53 49 49 52 32 45 32 49 57 53 55 56 32 116 121 112 101 61 83 104 111 119 76 97 121 101 114 32 112 97 114 97 109 101 116 101 114 115 61 44 79 118 101 114 108 97 121 44
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment269">
-<xsl:text>f_GD19578GDNode__initFields: ; jsig I&gt;I
+f_GD19578GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -122855,7 +122993,11 @@ f_GD19578GDNode__clinit: ; jsig &gt;I
     test rax, rax
     jz .L2
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment278">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -123298,11 +123440,7 @@ f_GD19578GDNode__new_1: ; jsig I&gt;I
 .L1:
     push qword [rbp-8]
     push qword [rbp-16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment270">
-<xsl:text>    call f_jr_fret ; jsig II&gt;I
+    call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
@@ -123346,7 +123484,11 @@ f_GD19578GDNode__m_process_0: ; jsig I&gt;I
     pop rbp
     ret
 f_GD19578GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput: ; jsig III&gt;I
-    push rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment279">
+<xsl:text>    push rbp
     mov rbp, rsp
     sub rsp, 24
     cmp qword [g_jexc], 0
@@ -123628,6 +123770,7 @@ f_GD19578GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19606GDNode extends GDNode
 ; jfield GD19606GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19606
+; jreflect GD19606GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19606:18:String
 ; jprim GD19606GDNode scale
 ; jfref GD19606GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19606:String
 ; jouter GD19606GDNode GD0Action1GDNodes
@@ -123762,7 +123905,7 @@ f_GD19606GDNode__initFields: ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment271">
+<xsl:template name="fragment280">
 <xsl:text>    add rsp, 8
     test rax, rax
     jz .L5
@@ -124257,7 +124400,7 @@ f_GD19606GDNode__m_process_0: ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment272">
+<xsl:template name="fragment281">
 <xsl:text>.L7:
     push qword [rbp-40]
     lea rax, [rbp-32]
@@ -124780,8 +124923,9 @@ f_GD19606GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment273">
-<xsl:text>; jprim GD19699GDNode scale
+<xsl:template name="fragment282">
+<xsl:text>; jreflect GD19699GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19699:18:String
+; jprim GD19699GDNode scale
 ; jfref GD19699GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19699:String
 ; jouter GD19699GDNode GD0Action1GDNodes
 section .data
@@ -125171,7 +125315,11 @@ f_GD19699GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment283">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L21
     push qword [rbp-8]
@@ -125207,11 +125355,7 @@ f_GD19699GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment274">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L23
     push qword [rbp-8]
@@ -125691,7 +125835,11 @@ f_GD19699GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     je .L5
     push qword [rbp-8]
     call f_jr_tp ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment284">
+<xsl:text>    add rsp, 8
     jmp .L2
 .L5:
     push qword [rbp-8]
@@ -125733,11 +125881,7 @@ f_GD19699GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     mov [rbp-64], rax
     push qword [rbp-64]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment275">
-<xsl:text>    call f_jr_lin ; jsig I&gt;I
+    call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     mov [rbp-72], rax
     push qword [rbp-8]
@@ -125992,6 +126136,7 @@ f_GD19699GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>
+; jreflect GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>:18:String
 ; jprim GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode scale
 ; jfref GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode GD0Action1GDNodes
@@ -126072,7 +126217,11 @@ f_GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode__initFields: 
     call f_ArrayUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode__uset_arrayUtil ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment285">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -126139,11 +126288,7 @@ f_GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode__initFields: 
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment276">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L6
     push qword [rbp-8]
@@ -126496,7 +126641,11 @@ f_GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode__init_1: ; js
     pop rbp
     ret
 f_GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode__new_1: ; jsig I&gt;I
-    push rbp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment286">
+<xsl:text>    push rbp
     mov rbp, rsp
     sub rsp, 16
     call f_GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode__clinit ; jsig &gt;I
@@ -126562,11 +126711,7 @@ f_GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode__m_process_0:
     push qword [rbp-40]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment277">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -126972,7 +127117,11 @@ f_GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode__m_processGD_
     push qword [rbp+24]
     call f_GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode__uget_gdUtil ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment287">
+<xsl:text>    push rax
     call f_jm_TimeDelta_0 ; jsig I&gt;I
     add rsp, 8
     mov rcx, rax
@@ -127047,11 +127196,7 @@ f_GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode__m_processGD_
     push rax
     push qword [rbp+24]
     call f_GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode__uget_ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node19766"/><xsl:text> ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment278">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jr_concat ; jsig II&gt;I
     add rsp, 16
@@ -127207,6 +127352,7 @@ f_GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode__m_processGDO
 
 ; jclass GD19855GDNode extends GDNode
 ; jfield GD19855GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19855
+; jreflect GD19855GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19855:18:String
 ; jprim GD19855GDNode scale
 ; jfref GD19855GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19855:String
 ; jouter GD19855GDNode GD0Action1GDNodes
@@ -127365,7 +127511,11 @@ f_GD19855GDNode__initFields: ; jsig I&gt;I
 .L6:
     push qword [rbp+16]
     call f_SmallBasicColorCacheFactory__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment288">
+<xsl:text>    push rax
     call f_GD19855GDNode__uset_smallBasicColorCacheFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -127479,11 +127629,7 @@ f_GD19855GDNode__initFields: ; jsig I&gt;I
     jmp .ret
 .L13:
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment279">
-<xsl:text>    call f_GDGameGlobals__s_getInstance_0 ; jsig &gt;I
+    call f_GDGameGlobals__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD19855GDNode__uset_gameGlobals ; jsig II&gt;I
     add rsp, 16
@@ -127857,7 +128003,11 @@ f_GD19855GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_channelSoundArray__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment289">
+<xsl:text>    add rsp, 8
     push rax
     push 1
     call f_jr_aget ; jsig II&gt;I
@@ -127987,11 +128137,7 @@ f_GD19855GDNode__m_processIndex_1__pI: ; jsig II&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment280">
-<xsl:text>    xor eax, eax
+    xor eax, eax
 .ret:
     mov rsp, rbp
     pop rbp
@@ -128279,6 +128425,7 @@ f_GD19855GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD19948GDNode extends GDNode
 ; jfield GD19948GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_19948
+; jreflect GD19948GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_19948:18:String
 ; jprim GD19948GDNode scale
 ; jfref GD19948GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_19948:String
 ; jouter GD19948GDNode GD0Action1GDNodes
@@ -128290,7 +128437,11 @@ f_GD19948GDNode__clinit: ; jsig &gt;I
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_GD19948GDNode__sinit], 0
-    jne .L1
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment290">
+<xsl:text>    jne .L1
     cmp qword [g_jexc], 0
     je .L0
 .L1:
@@ -128437,11 +128588,7 @@ f_GD19948GDNode__initFields: ; jsig I&gt;I
 .L6:
     push qword [rbp+16]
     call f_SmallBasicColorCacheFactory__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment281">
-<xsl:text>    push rax
+    push rax
     call f_GD19948GDNode__uset_smallBasicColorCacheFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -128763,7 +128910,11 @@ f_GD19948GDNode__init_1: ; jsig II&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment291">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L2
     push qword [rbp-8]
@@ -128931,11 +129082,7 @@ f_GD19948GDNode__m_process_0: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment282">
-<xsl:text>    jz .L10
+    jz .L10
     jmp .L2
 .L10:
     push qword [rbp-88]
@@ -129286,7 +129433,11 @@ f_GD19948GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
 .L10:
     push qword [rbp-48]
     call f_jm_updatePosition_0 ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment292">
+<xsl:text>    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -129447,11 +129598,7 @@ f_GD19948GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     ret
 f_GD19948GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     push rbp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment283">
-<xsl:text>    mov rbp, rsp
+    mov rbp, rsp
     sub rsp, 32
     cmp qword [g_jexc], 0
     je .L0
@@ -129494,6 +129641,7 @@ f_GD19948GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20168GDNode extends GDNode
 ; jfield GD20168GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20168
+; jreflect GD20168GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20168:18:String
 ; jprim GD20168GDNode scale
 ; jfref GD20168GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20168:String
 ; jouter GD20168GDNode GD0Action1GDNodes
@@ -129693,7 +129841,11 @@ f_GD20168GDNode__initFields: ; jsig I&gt;I
     test rax, rax
     jz .L9
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment293">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -129878,11 +130030,7 @@ f_GD20168GDNode__initFields: ; jsig I&gt;I
     jmp .ret
 .L20:
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment284">
-<xsl:text>    call f_GD0SpecialAnimationGDResources__s_getInstance_0 ; jsig &gt;I
+    call f_GD0SpecialAnimationGDResources__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD20168GDNode__uset_resources ; jsig II&gt;I
     add rsp, 16
@@ -130194,7 +130342,11 @@ f_GD20168GDNode__m_process_0: ; jsig I&gt;I
     push 1
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment294">
+<xsl:text>    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
@@ -130393,11 +130545,7 @@ f_GD20168GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push rax
     push qword [rbp+24]
     call f_GD20168GDNode__uget_ACTION_AS_STRING_20168 ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment285">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jr_concat ; jsig II&gt;I
     add rsp, 16
@@ -130706,7 +130854,11 @@ f_GD20168GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     mov rax, [rbp+32]
     mov [rbp-16], rax
     mov rax, [rbp+24]
-    mov [rbp-24], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment295">
+<xsl:text>    mov [rbp-24], rax
     mov rax, [rbp+16]
     mov [rbp-32], rax
     call f_RuntimeException__new_0 ; jsig &gt;I
@@ -130737,6 +130889,7 @@ f_GD20168GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20196GDNode extends GDNode
 ; jfield GD20196GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20196
+; jreflect GD20196GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20196:18:String
 ; jprim GD20196GDNode scale
 ; jfref GD20196GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20196:String
 ; jouter GD20196GDNode GD0Action1GDNodes
@@ -130849,11 +131002,7 @@ f_GD20196GDNode__initFields: ; jsig I&gt;I
     call f_TsUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD20196GDNode__uset_tsUtil ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment286">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -131095,7 +131244,11 @@ f_GD20196GDNode__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GD0GDObjectsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_GD20196GDNode__uset_gdObjectsFactory ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment296">
+<xsl:text>    call f_GD20196GDNode__uset_gdObjectsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -131337,11 +131490,7 @@ f_GD20196GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     cmp qword [g_jexc], 0
     je .L5
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment287">
-<xsl:text>    push jcid_Exception
+    push jcid_Exception
     call f_jr_catch ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -131598,7 +131747,11 @@ f_GD20196GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     call f_jr_catch ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L9
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment297">
+<xsl:text>    jz .L9
     call f_jr_excTake ; jsig &gt;I
     mov [rbp-32], rax
     push qword [rbp-32]
@@ -131779,6 +131932,7 @@ f_GD20196GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20296GDNode extends GDNode
 ; jfield GD20296GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20296
+; jreflect GD20296GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20296:18:String
 ; jprim GD20296GDNode scale
 ; jfref GD20296GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20296:String
 ; jouter GD20296GDNode GD0Action1GDNodes
@@ -131789,11 +131943,7 @@ f_GD20296GDNode__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment288">
-<xsl:text>    cmp qword [g_GD20296GDNode__sinit], 0
+    cmp qword [g_GD20296GDNode__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -132002,7 +132152,11 @@ f_GD20296GDNode__initFields: ; jsig I&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-.L10:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment298">
+<xsl:text>.L10:
     push qword [rbp+16]
     call f_GDBehaviorUtil__s_getInstance_0 ; jsig &gt;I
     push rax
@@ -132267,11 +132421,7 @@ f_GD20296GDNode__init_1: ; jsig II&gt;I
     test rax, rax
     jz .L2
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment289">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -132505,7 +132655,11 @@ f_GD20296GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     mov rax, [rbp+16]
     mov [rbp-24], rax
     push qword [rbp+32]
-    push qword [rbp-16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment299">
+<xsl:text>    push qword [rbp-16]
     call f_GDNode__m_processMotionStats_1__hO__xMotionGestureEvent ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -132788,11 +132942,7 @@ f_GD20296GDNode__m_processGD2_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp-16]
     push 41
     call f_jr_aget ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment290">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     mov [rbp-72], rax
     push qword [rbp-72]
     call f_jr_lin ; jsig I&gt;I
@@ -133018,7 +133168,11 @@ f_GD20296GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     jmp .ret
 .L1:
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment300">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -133030,6 +133184,7 @@ f_GD20296GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20328GDNode extends GDNode
 ; jfield GD20328GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20328
+; jreflect GD20328GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20328:18:String
 ; jprim GD20328GDNode scale
 ; jfref GD20328GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20328:String
 ; jouter GD20328GDNode GD0Action1GDNodes
@@ -133226,11 +133381,7 @@ f_GD20328GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment291">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L9
     push qword [rbp-8]
     push 0
@@ -133401,7 +133552,11 @@ f_GD20328GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     jmp .ret
 .L19:
-    push qword [rbp+16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment301">
+<xsl:text>    push qword [rbp+16]
     call f_GD0SpecialAnimationImageResources__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD20328GDNode__uset_imageResources ; jsig II&gt;I
@@ -133728,11 +133883,7 @@ f_GD20328GDNode__m_process_0: ; jsig I&gt;I
     call f_jr_catch ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment292">
-<xsl:text>    jz .L12
+    jz .L12
     call f_jr_excTake ; jsig &gt;I
     mov [rbp-24], rax
     push qword [rbp-24]
@@ -133922,7 +134073,11 @@ f_GD20328GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     test rax, rax
     jz .L5
-    call f_jr_excTake ; jsig &gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment302">
+<xsl:text>    call f_jr_excTake ; jsig &gt;I
     mov [rbp-32], rax
     push qword [rbp-32]
     call f_jr_lin ; jsig I&gt;I
@@ -134102,6 +134257,7 @@ f_GD20328GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20378GDNode extends GDNode
 ; jfield GD20378GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20378
+; jreflect GD20378GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20378:18:String
 ; jprim GD20378GDNode scale
 ; jfref GD20378GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20378:String
 ; jouter GD20378GDNode GD0Action1GDNodes
@@ -134187,11 +134343,7 @@ f_GD20378GDNode__initFields: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment293">
-<xsl:text>    jz .L2
+    jz .L2
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -134325,7 +134477,11 @@ f_GD20378GDNode__initFields: ; jsig I&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-.L10:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment303">
+<xsl:text>.L10:
     push qword [rbp+16]
     call f_GDBehaviorUtil__s_getInstance_0 ; jsig &gt;I
     push rax
@@ -134673,11 +134829,7 @@ f_GD20378GDNode__m_process_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment294">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp-16]
@@ -134828,7 +134980,11 @@ f_GD20378GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     mov rax, [rbp+16]
     mov [rbp-24], rax
     push qword [rbp+32]
-    push qword [rbp-16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment304">
+<xsl:text>    push qword [rbp-16]
     call f_GDNode__m_processMotionStats_1__hO__xMotionGestureEvent ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -135189,11 +135345,7 @@ f_GD20378GDNode__m_processGD2_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jr_strOf ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment295">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+24]
     call f_GD20378GDNode__uget_ACTION_AS_STRING_20378 ; jsig I&gt;I
@@ -135341,7 +135493,11 @@ f_GD20378GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     jmp .ret
 .L1:
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment305">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -135353,6 +135509,7 @@ f_GD20378GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20406GDNode extends GDNode
 ; jfield GD20406GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20406
+; jreflect GD20406GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20406:18:String
 ; jprim GD20406GDNode scale
 ; jfref GD20406GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20406:String
 ; jouter GD20406GDNode GD0Action1GDNodes
@@ -135625,11 +135782,7 @@ f_GD20406GDNode__initFields: ; jsig I&gt;I
     jmp .ret
 .L13:
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment296">
-<xsl:text>    call f_GDGameGlobals__s_getInstance_0 ; jsig &gt;I
+    call f_GDGameGlobals__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD20406GDNode__uset_gameGlobals ; jsig II&gt;I
     add rsp, 16
@@ -135724,7 +135877,11 @@ f_GD20406GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     jmp .ret
 .L19:
-    push qword [rbp+16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment306">
+<xsl:text>    push qword [rbp+16]
     call f_GD0SpecialAnimationImageResources__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD20406GDNode__uset_imageResources ; jsig II&gt;I
@@ -136133,11 +136290,7 @@ f_GD20406GDNode__m_processIndex_1__pI: ; jsig II&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment297">
-<xsl:text>    xor eax, eax
+    xor eax, eax
 .ret:
     mov rsp, rbp
     pop rbp
@@ -136245,7 +136398,11 @@ f_GD20406GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     test rax, rax
     jz .L5
-    call f_jr_excTake ; jsig &gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment307">
+<xsl:text>    call f_jr_excTake ; jsig &gt;I
     mov [rbp-32], rax
     push qword [rbp-32]
     call f_jr_lin ; jsig I&gt;I
@@ -136425,6 +136582,7 @@ f_GD20406GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20437GDNode extends GDNode
 ; jfield GD20437GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20437
+; jreflect GD20437GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20437:18:String
 ; jprim GD20437GDNode scale
 ; jfref GD20437GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20437:String
 ; jouter GD20437GDNode GD0Action1GDNodes
@@ -136562,11 +136720,7 @@ f_GD20437GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment298">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L5:
     push qword [rbp+16]
@@ -136621,7 +136775,11 @@ f_GD20437GDNode__initFields: ; jsig I&gt;I
     call f_GameGlobalsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD20437GDNode__uset_gameGlobalsFactory ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment308">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -137051,11 +137209,7 @@ f_GD20437GDNode__m_process_0: ; jsig I&gt;I
     jnz .L8
     mov rax, [rbp-96]
     add rax, 1
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment299">
-<xsl:text>    movsxd rax, eax
+    movsxd rax, eax
     mov [rbp-96], rax
 .L8:
     mov qword [rbp-104], 0
@@ -137118,7 +137272,11 @@ f_GD20437GDNode__m_process_0: ; jsig I&gt;I
     call f_GD20437GDNode__uget_gdUtil ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jm_TimeDelta_0 ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment309">
+<xsl:text>    call f_jm_TimeDelta_0 ; jsig I&gt;I
     add rsp, 8
     mov rcx, rax
     pop rax
@@ -137545,11 +137703,7 @@ f_GD20437GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp-24]
     call f_jr_lto ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment300">
-<xsl:text>.L7:
+.L7:
     cmp qword [g_jexc], 0
     je .L9
     push qword [rbp-8]
@@ -137613,7 +137767,11 @@ f_GD20437GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L2
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment310">
+<xsl:text>    jz .L2
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -137675,6 +137833,7 @@ f_GD20437GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20478GDNode extends GDNode
 ; jfield GD20478GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20478
+; jreflect GD20478GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20478:18:String
 ; jprim GD20478GDNode scale
 ; jfref GD20478GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20478:String
 ; jouter GD20478GDNode GD0Action1GDNodes
@@ -137984,11 +138143,7 @@ f_GD20478GDNode__initFields: ; jsig I&gt;I
     call f_GD20478GDNode__uset_globalResources ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment301">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L16
@@ -138010,7 +138165,11 @@ f_GD20478GDNode__initFields: ; jsig I&gt;I
     jz .L17
     push qword [rbp-8]
     push 0
-    call f_jr_fretp ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment311">
+<xsl:text>    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L17:
@@ -138495,11 +138654,7 @@ f_GD20478GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push 1
     call f_jm_setDestroyed_1__hZ__xboolean ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment302">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -138525,7 +138680,11 @@ f_GD20478GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     call f_jr_excTake ; jsig &gt;I
     mov [rbp-32], rax
     push qword [rbp-32]
-    call f_jr_lin ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment312">
+<xsl:text>    call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_tp ; jsig I&gt;I
@@ -138854,6 +139013,7 @@ f_GD20478GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20525GDNode extends GDNode
 ; jfield GD20525GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20525
+; jreflect GD20525GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20525:18:String
 ; jprim GD20525GDNode scale
 ; jfref GD20525GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20525:String
 ; jouter GD20525GDNode GD0Action1GDNodes
@@ -138932,7 +139092,11 @@ f_GD20525GDNode__initFields: ; jsig I&gt;I
 .L1:
     push qword [rbp+16]
     call f_ArrayUtil__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment313">
+<xsl:text>    push rax
     call f_GD20525GDNode__uset_arrayUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -138948,11 +139112,7 @@ f_GD20525GDNode__initFields: ; jsig I&gt;I
 .L2:
     push qword [rbp+16]
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment303">
-<xsl:text>    push rax
+    push rax
     call f_GD20525GDNode__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -139419,7 +139579,11 @@ f_GD20525GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_tempGameLayerArray__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment314">
+<xsl:text>    add rsp, 8
     mov [rbp-40], rax
     push qword [rbp-40]
     call f_jr_lin ; jsig I&gt;I
@@ -139434,11 +139598,7 @@ f_GD20525GDNode__m_process_0: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GD20525GDNode__uget_globals ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment304">
-<xsl:text>    push rax
+    push rax
     call f_jgetf_BombGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     mov [rbp-48], rax
@@ -139935,7 +140095,11 @@ f_GD20525GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     test rax, rax
     jz .L1
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment315">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -139948,11 +140112,7 @@ f_GD20525GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment305">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L2
     push qword [rbp-8]
@@ -140016,6 +140176,7 @@ f_GD20525GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20566GDNode extends GDNode
 ; jfield GD20566GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20566
+; jreflect GD20566GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20566:18:String
 ; jprim GD20566GDNode scale
 ; jfref GD20566GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20566:String
 ; jouter GD20566GDNode GD0Action1GDNodes
@@ -140333,7 +140494,11 @@ f_GD20566GDNode__initFields: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment316">
+<xsl:text>    jmp .ret
 .L16:
     push qword [rbp+16]
     call f_GDGlobalsGDObjectsFactory__s_getInstance_0 ; jsig &gt;I
@@ -140384,11 +140549,7 @@ f_GD20566GDNode__initFields: ; jsig I&gt;I
     jmp .ret
 .L19:
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment306">
-<xsl:text>    call f_GD0SpecialAnimationImageResources__s_getInstance_0 ; jsig &gt;I
+    call f_GD0SpecialAnimationImageResources__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD20566GDNode__uset_imageResources ; jsig II&gt;I
     add rsp, 16
@@ -140846,7 +141007,11 @@ f_GD20566GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp-32]
     call f_jr_lto ; jsig I&gt;I
     add rsp, 8
-    jmp .L3
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment317">
+<xsl:text>    jmp .L3
     jmp .L2
 .L3:
     push qword [rbp-24]
@@ -140897,11 +141062,7 @@ f_GD20566GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment307">
-<xsl:text>    call f_jm_put_4__hSOUO ; jsig IIIII&gt;I
+    call f_jm_put_4__hSOUO ; jsig IIIII&gt;I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -141195,6 +141356,7 @@ f_GD20566GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20627GDNode extends GDNode
 ; jfield GD20627GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20627
+; jreflect GD20627GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20627:18:String
 ; jprim GD20627GDNode scale
 ; jfref GD20627GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20627:String
 ; jouter GD20627GDNode GD0Action1GDNodes
@@ -141264,7 +141426,11 @@ f_GD20627GDNode__initFields: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L1
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment318">
+<xsl:text>    jz .L1
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -141354,11 +141520,7 @@ f_GD20627GDNode__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_SmallBasicColorCacheFactory__s_getInstance_0 ; jsig &gt;I
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment308">
-<xsl:text>    call f_GD20627GDNode__uset_smallBasicColorCacheFactory ; jsig II&gt;I
+    call f_GD20627GDNode__uset_smallBasicColorCacheFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -141753,7 +141915,11 @@ f_GD20627GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_BombRemoveList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment319">
+<xsl:text>    add rsp, 8
     mov [rbp-16], rax
     push qword [rbp-16]
     call f_jr_lin ; jsig I&gt;I
@@ -141849,11 +142015,7 @@ f_GD20627GDNode__m_process_0: ; jsig I&gt;I
     test rax, rax
     jz .L8
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment309">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -142273,7 +142435,11 @@ f_GD20627GDNode__m_processGD2_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp+24]
     call f_GD20627GDNode__uget_logUtil ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment320">
+<xsl:text>    push rax
     push qword [rbp+24]
     call f_GD20627GDNode__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
@@ -142362,11 +142528,7 @@ f_GD20627GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment310">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L1
     push qword [rbp-8]
     push 0
@@ -142446,6 +142608,7 @@ f_GD20627GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20655GDNode extends GDNode
 ; jfield GD20655GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20655
+; jreflect GD20655GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20655:18:String
 ; jprim GD20655GDNode scale
 ; jfref GD20655GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20655:String
 ; jouter GD20655GDNode GD0Action1GDNodes
@@ -142675,7 +142838,11 @@ f_GD20655GDNode__initFields: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L11
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment321">
+<xsl:text>    jz .L11
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -142795,11 +142962,7 @@ f_GD20655GDNode__initFields: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment311">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L18:
     push qword [rbp+16]
     call f_GD0GDObjectsFactory__s_getInstance_0 ; jsig &gt;I
@@ -143172,7 +143335,11 @@ f_GD20655GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     mov rbp, rsp
     sub rsp, 96
     cmp qword [g_jexc], 0
-    je .L0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment322">
+<xsl:text>    je .L0
     xor eax, eax
     jmp .ret
 .L0:
@@ -143299,11 +143466,7 @@ f_GD20655GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp-24]
     call f_jr_lto ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment312">
-<xsl:text>    cmp qword [g_jexc], 0
+    cmp qword [g_jexc], 0
     je .L9
     push jcid_Exception
     call f_jr_catch ; jsig I&gt;I
@@ -143490,6 +143653,7 @@ f_GD20655GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20767GDNode extends GDNode
 ; jfield GD20767GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20767 createdGameLayer
+; jreflect GD20767GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20767:18:String createdGameLayer:2:CollidableDestroyableDamageableLayer
 ; jprim GD20767GDNode scale
 ; jfref GD20767GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20767:String createdGameLayer:CollidableDestroyableDamageableLayer
 ; jouter GD20767GDNode GD0Action1GDNodes
@@ -143576,7 +143740,11 @@ f_GD20767GDNode__initFields: ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L2
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment323">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -143733,11 +143901,7 @@ f_GD20767GDNode__initFields: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_GD20767GDNode__uset_abeClientInformation ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment313">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -144063,7 +144227,11 @@ f_GD20767GDNode__m_process_0: ; jsig I&gt;I
     call f_GDNode__m_processStats_0 ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment324">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L1
@@ -144221,11 +144389,7 @@ f_GD20767GDNode__m_process_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 1
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment314">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -144539,7 +144703,11 @@ f_GD20767GDNode__m_processCreateWithGDObject_1__pO__xGDObject: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jgetf_UFO_OBJECT_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment325">
+<xsl:text>    add rsp, 8
     push rax
     call f_jm_append_1__hS ; jsig II&gt;I
     add rsp, 16
@@ -144696,11 +144864,7 @@ f_GD20767GDNode__m_processCreateWithGDObject_1__pO__xGDObject: ; jsig II&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment315">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L15
     push qword [rbp-8]
     push 0
@@ -145014,7 +145178,11 @@ f_GD20767GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     call f_jgetf_UFOGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     mov [rbp-40], rax
-    push qword [rbp-40]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment326">
+<xsl:text>    push qword [rbp-40]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
@@ -145170,11 +145338,7 @@ f_GD20767GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
 .L9:
     push qword [rbp-24]
     call f_jr_lto ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment316">
-<xsl:text>    add rsp, 8
+    add rsp, 8
 .L8:
     cmp qword [g_jexc], 0
     je .L10
@@ -145465,7 +145629,12 @@ f_GD20767GDNode__m_processEnd_0: ; jsig I&gt;I
 
 ; jclass GD20789GDNode extends GDNode
 ; jfield GD20789GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20789
-; jprim GD20789GDNode scale
+; jreflect GD20789GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20789:18:String
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment327">
+<xsl:text>; jprim GD20789GDNode scale
 ; jfref GD20789GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20789:String
 ; jouter GD20789GDNode GD0Action1GDNodes
 section .data
@@ -145625,11 +145794,7 @@ f_GD20789GDNode__initFields: ; jsig I&gt;I
     call f_SmallBasicColorCacheFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD20789GDNode__uset_smallBasicColorCacheFactory ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment317">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -145900,7 +146065,11 @@ f_GD20789GDNode__initFields: ; jsig I&gt;I
     jz .L23
     push qword [rbp-8]
     push 0
-    call f_jr_fretp ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment328">
+<xsl:text>    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L23:
@@ -146116,11 +146285,7 @@ f_GD20789GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     push qword [rbp+32]
     push qword [rbp-16]
     call f_GDNode__m_processMotionStats_1__hO__xMotionGestureEvent ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment318">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -146385,7 +146550,12 @@ f_GD20789GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20847GDNode extends GDNode
 ; jfield GD20847GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20847
-; jprim GD20847GDNode scale
+; jreflect GD20847GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20847:18:String
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment329">
+<xsl:text>; jprim GD20847GDNode scale
 ; jfref GD20847GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20847:String
 ; jouter GD20847GDNode GD0Action1GDNodes
 section .data
@@ -146563,11 +146733,7 @@ f_GD20847GDNode__initFields: ; jsig I&gt;I
     call f_GD20847GDNode__uset_gameTickTimeDelayHelper ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment319">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L8
@@ -146816,7 +146982,11 @@ f_GD20847GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment330">
+<xsl:text>    test rax, rax
     jz .L23
     push qword [rbp-8]
     push 0
@@ -147062,11 +147232,7 @@ f_GD20847GDNode__m_process_0: ; jsig I&gt;I
     call f_jm_start_0 ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment320">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L11
@@ -147343,7 +147509,11 @@ f_GD20847GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp-8]
     push 1
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment331">
+<xsl:text>    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -147457,6 +147627,7 @@ f_GD20847GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20915GDNode extends GDNode
 ; jfield GD20915GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20915
+; jreflect GD20915GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20915:18:String
 ; jprim GD20915GDNode scale
 ; jfref GD20915GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20915:String
 ; jouter GD20915GDNode GD0Action1GDNodes
@@ -147525,11 +147696,7 @@ f_GD20915GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment321">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L1
     push qword [rbp-8]
     push 0
@@ -147744,7 +147911,11 @@ f_GD20915GDNode__initFields: ; jsig I&gt;I
     jz .L14
     push qword [rbp-8]
     push 0
-    call f_jr_fretp ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment332">
+<xsl:text>    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L14:
@@ -148014,11 +148185,7 @@ f_GD20915GDNode__m_process_0: ; jsig I&gt;I
     call f_GD20915GDNode__uget_globals ; jsig I&gt;I
     add rsp, 8
     push rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment322">
-<xsl:text>    call f_jgetf_UFORemoveList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
+    call f_jgetf_UFORemoveList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     mov [rbp-16], rax
     push qword [rbp-16]
@@ -148253,7 +148420,11 @@ f_GD20915GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     mov [rbp-48], rax
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment333">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L4
@@ -148530,11 +148701,7 @@ f_GD20915GDNode__m_processGD2_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp-8]
     call f_jr_tp ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment323">
-<xsl:text>    push qword [rbp+24]
+    push qword [rbp+24]
     call f_GD20915GDNode__uget_logUtil ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -148706,9 +148873,14 @@ f_GD20915GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20929GDNode extends GDNode
 ; jfield GD20929GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20929
+; jreflect GD20929GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20929:18:String
 ; jprim GD20929GDNode scale
 ; jfref GD20929GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20929:String
-; jouter GD20929GDNode GD0Action1GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment334">
+<xsl:text>; jouter GD20929GDNode GD0Action1GDNodes
 section .data
 g_GD20929GDNode__sinit: dq 0
 section .text
@@ -148965,11 +149137,7 @@ f_GD20929GDNode__initFields: ; jsig I&gt;I
     call f_GDUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD20929GDNode__uset_gdUtil ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment324">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -149182,7 +149350,11 @@ f_GD20929GDNode__init_1: ; jsig II&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment335">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp+24]
@@ -149466,11 +149638,7 @@ f_GD20929GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment325">
-<xsl:text>    mov rax, [rbp+16]
+    mov rax, [rbp+16]
     mov [rbp-16], rax
     call f_jr_lmark ; jsig &gt;I
     mov [rbp-24], rax
@@ -149686,7 +149854,11 @@ f_GD20929GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment336">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp+40]
@@ -149761,6 +149933,7 @@ f_GD20929GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20947GDNode extends GDNode
 ; jfield GD20947GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20947
+; jreflect GD20947GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20947:18:String
 ; jprim GD20947GDNode scale
 ; jfref GD20947GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20947:String
 ; jouter GD20947GDNode GD0Action1GDNodes
@@ -149908,11 +150081,7 @@ f_GD20947GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment326">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L6
     push qword [rbp-8]
@@ -150083,7 +150252,11 @@ f_GD20947GDNode__initFields: ; jsig I&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-.L16:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment337">
+<xsl:text>.L16:
     push qword [rbp+16]
     call f_GDGlobalsGDObjectsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
@@ -150397,11 +150570,7 @@ f_GD20947GDNode__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp-24]
     call f_jm_put_4__hSOUO ; jsig IIIII&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment327">
-<xsl:text>    add rsp, 40
+    add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -150587,7 +150756,11 @@ f_GD20947GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment338">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L8
     jmp .L3
@@ -150788,6 +150961,7 @@ f_GD20947GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD20965GDNode extends GDNode
 ; jfield GD20965GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_20965
+; jreflect GD20965GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_20965:18:String
 ; jprim GD20965GDNode scale
 ; jfref GD20965GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_20965:String
 ; jouter GD20965GDNode GD0Action1GDNodes
@@ -150850,11 +151024,7 @@ f_GD20965GDNode__initFields: ; jsig I&gt;I
     mov [rbp-8], rax
     push qword [rbp+16]
     call f_NullUtil__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment328">
-<xsl:text>    push rax
+    push rax
     call f_GD20965GDNode__uset_nullUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -150987,7 +151157,11 @@ f_GD20965GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment339">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L9
     push qword [rbp-8]
@@ -151340,11 +151514,7 @@ f_GD20965GDNode__m_process_0: ; jsig I&gt;I
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment329">
-<xsl:text>    mov [rbp-8], rax
+    mov [rbp-8], rax
     push qword [rbp+16]
     call f_GDNode__m_processStats_0 ; jsig I&gt;I
     add rsp, 8
@@ -151490,7 +151660,11 @@ f_GD20965GDNode__m_process_0: ; jsig I&gt;I
     call f_jr_catch ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L12
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment340">
+<xsl:text>    jz .L12
     call f_jr_excTake ; jsig &gt;I
     mov [rbp-24], rax
     push qword [rbp-24]
@@ -151860,11 +152034,8 @@ f_GD20965GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD21037GDNode extends GDNode
 ; jfield GD21037GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_21037
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment330">
-<xsl:text>; jprim GD21037GDNode scale
+; jreflect GD21037GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD0SpecialAnimationGlobals gdObjectsFactory:18:GD0GDObjectsFactory imageResources:18:GD0SpecialAnimationImageResources resources:18:GD0SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_21037:18:String
+; jprim GD21037GDNode scale
 ; jfref GD21037GDNode jouter:GD0Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD0SpecialAnimationGlobals gdObjectsFactory:GD0GDObjectsFactory imageResources:GD0SpecialAnimationImageResources resources:GD0SpecialAnimationGDResources ACTION_AS_STRING_21037:String
 ; jouter GD21037GDNode GD0Action1GDNodes
 section .data
@@ -151913,7 +152084,11 @@ f_GD21037GDNode__clinit: ; jsig &gt;I
     pop rbp
     ret
 ; jstr e57ca17cbfac629f3837 63 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 54 53 55 51 32 45 32 50 49 48 51 55 32 116 121 112 101 61 83 99 101 110 101 32 112 97 114 97 109 101 116 101 114 115 61 44 80 104 97 115 101 49 44 44
-f_GD21037GDNode__initFields: ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment341">
+<xsl:text>f_GD21037GDNode__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -152296,11 +152471,7 @@ f_GD21037GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment331">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L23:
     push qword [rbp-8]
@@ -152398,7 +152569,11 @@ f_GD21037GDNode__new_1: ; jsig I&gt;I
 .L1:
     push qword [rbp-8]
     push qword [rbp-16]
-    call f_jr_fret ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment342">
+<xsl:text>    call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
@@ -152803,11 +152978,7 @@ f_GD21037GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment332">
-<xsl:text>.L1:
+.L1:
     call f_jr_lmark ; jsig &gt;I
     mov [rbp-24], rax
 .L2:
@@ -152895,7 +153066,11 @@ f_GD21037GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     call f_jr_lto ; jsig I&gt;I
     add rsp, 8
 .L5:
-    cmp qword [g_jexc], 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment343">
+<xsl:text>    cmp qword [g_jexc], 0
     je .L7
     push qword [rbp-8]
     push 0
@@ -153021,13 +153196,14 @@ f_GD21037GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment333">
+<xsl:template name="fragment344">
 <xsl:text>;objectsGroupsAsString=,
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.canvas.node.action
 
 ; jclass GD1Action0GDNodes extends Object
 ; jfield GD1Action0GDNodes nullUtil arrayUtil pointFactory stringUtil EMPTY_STRING basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameTickDisplayInfoSingleton smallIntegerSingletonFactory gameGlobalsFactory gdStrings gdBehaviorUtil gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources abeClientInformation scale halfScale scaleTouchButtons NODE_22284 NODE_22302 NODE_22320 NODE_22440
+; jreflect GD1Action0GDNodes nullUtil:18:NullUtil arrayUtil:18:ArrayUtil pointFactory:18:PointFactory stringUtil:18:StringUtil EMPTY_STRING:18:String basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory imageResources:18:GD1SpecialAnimationImageResources resources:18:GD1SpecialAnimationGDResources abeClientInformation:18:AbeClientInformationInterface scale:18:float halfScale:18:float scaleTouchButtons:18:float NODE_22284:17:GD22284GDNode NODE_22302:17:GD22302GDNode NODE_22320:17:GD22320GDNode NODE_22440:17:GD22440GDNode
 ; jprim GD1Action0GDNodes scale halfScale scaleTouchButtons
 ; jfref GD1Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil pointFactory:PointFactory stringUtil:StringUtil EMPTY_STRING:String basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory imageResources:GD1SpecialAnimationImageResources resources:GD1SpecialAnimationGDResources abeClientInformation:AbeClientInformationInterface NODE_22284:GD22284GDNode NODE_22302:GD22302GDNode NODE_22320:GD22320GDNode NODE_22440:GD22440GDNode
 section .data
@@ -153386,7 +153562,11 @@ f_GD1Action0GDNodes__initFields: ; jsig I&gt;I
 .L15:
     push qword [rbp+16]
     call f_GDGameGlobals__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment345">
+<xsl:text>    push rax
     call f_GD1Action0GDNodes__uset_gameGlobals ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -153434,11 +153614,7 @@ f_GD1Action0GDNodes__initFields: ; jsig I&gt;I
 .L18:
     push qword [rbp+16]
     call f_GDGlobalsGDObjectsFactory__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment334">
-<xsl:text>    push rax
+    push rax
     call f_GD1Action0GDNodes__uset_gdGlobalsObjectsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -153845,7 +154021,12 @@ f_GD1Action0GDNodes__s_getInstance_0: ; jsig &gt;I
 
 ; jclass GD22284GDNode extends GDNode
 ; jfield GD22284GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_22284
-; jprim GD22284GDNode scale
+; jreflect GD22284GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory imageResources:18:GD1SpecialAnimationImageResources resources:18:GD1SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_22284:18:String
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment346">
+<xsl:text>; jprim GD22284GDNode scale
 ; jfref GD22284GDNode jouter:GD1Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory imageResources:GD1SpecialAnimationImageResources resources:GD1SpecialAnimationGDResources ACTION_AS_STRING_22284:String
 ; jouter GD22284GDNode GD1Action0GDNodes
 section .data
@@ -153886,11 +154067,7 @@ f_GD22284GDNode__clinit: ; jsig &gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment335">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -154272,7 +154449,11 @@ f_GD22284GDNode__initFields: ; jsig I&gt;I
     shr rax, 3
     push rax
     call f_GD22284GDNode__uset_ACTION_AS_STRING_22284 ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment347">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -154353,11 +154534,7 @@ f_GD22284GDNode__new_1: ; jsig I&gt;I
     mov rbp, rsp
     sub rsp, 16
     call f_GD22284GDNode__clinit ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment336">
-<xsl:text>    cmp qword [g_jexc], 0
+    cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
     jmp .ret
@@ -154799,7 +154976,11 @@ f_GD22284GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     mov [rbp-72], rax
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment348">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -154876,11 +155057,7 @@ f_GD22284GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push qword [rbp+24]
     call f_GD22284GDNode__uget_logUtil ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment337">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+24]
     call f_GD22284GDNode__uget_commonStrings ; jsig I&gt;I
@@ -155050,6 +155227,7 @@ f_GD22284GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD22302GDNode extends GDNode
 ; jfield GD22302GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_22302
+; jreflect GD22302GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory imageResources:18:GD1SpecialAnimationImageResources resources:18:GD1SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_22302:18:String
 ; jprim GD22302GDNode scale
 ; jfref GD22302GDNode jouter:GD1Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory imageResources:GD1SpecialAnimationImageResources resources:GD1SpecialAnimationGDResources ACTION_AS_STRING_22302:String
 ; jouter GD22302GDNode GD1Action0GDNodes
@@ -155202,7 +155380,11 @@ f_GD22302GDNode__initFields: ; jsig I&gt;I
     jz .L6
     push qword [rbp-8]
     push 0
-    call f_jr_fretp ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment349">
+<xsl:text>    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L6:
@@ -155305,11 +155487,7 @@ f_GD22302GDNode__initFields: ; jsig I&gt;I
     add rsp, 16
     jmp .ret
 .L12:
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment338">
-<xsl:text>    push qword [rbp+16]
+    push qword [rbp+16]
     call f_GDUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD22302GDNode__uset_gdUtil ; jsig II&gt;I
@@ -155694,7 +155872,11 @@ f_GD22302GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment350">
+<xsl:text>    add rsp, 8
     push rax
     call f_jr_lset ; jsig III&gt;I
     add rsp, 24
@@ -155810,11 +155992,7 @@ f_GD22302GDNode__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GD22302GDNode__uget_ACTION_AS_STRING_22302 ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment339">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jr_concat ; jsig II&gt;I
     add rsp, 16
@@ -156213,7 +156391,11 @@ f_GD22302GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment351">
+<xsl:text>    jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
@@ -156251,6 +156433,7 @@ f_GD22302GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD22320GDNode extends GDNode
 ; jfield GD22320GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_22320
+; jreflect GD22320GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory imageResources:18:GD1SpecialAnimationImageResources resources:18:GD1SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_22320:18:String
 ; jprim GD22320GDNode scale
 ; jfref GD22320GDNode jouter:GD1Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory imageResources:GD1SpecialAnimationImageResources resources:GD1SpecialAnimationGDResources ACTION_AS_STRING_22320:String
 ; jouter GD22320GDNode GD1Action0GDNodes
@@ -156280,11 +156463,7 @@ f_GD22320GDNode__clinit: ; jsig &gt;I
     call f_GDNode__clinit ; jsig &gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment340">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L3
     push qword [rbp-8]
@@ -156594,7 +156773,11 @@ f_GD22320GDNode__initFields: ; jsig I&gt;I
     call f_GD1SpecialAnimationGlobals__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD22320GDNode__uset_globals ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment352">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -156745,11 +156928,7 @@ f_GD22320GDNode__init_1: ; jsig II&gt;I
     jmp .ret
 .L2:
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment341">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -157109,7 +157288,11 @@ f_GD22320GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput:
     ret
 f_GD22320GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push rbp
-    mov rbp, rsp
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment353">
+<xsl:text>    mov rbp, rsp
     sub rsp, 72
     cmp qword [g_jexc], 0
     je .L0
@@ -157269,11 +157452,7 @@ f_GD22320GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     je .L12
     push jcid_Exception
     call f_jr_catch ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment342">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L12
     call f_jr_excTake ; jsig &gt;I
@@ -157456,6 +157635,7 @@ f_GD22320GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD22440GDNode extends GDNode
 ; jfield GD22440GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_22440
+; jreflect GD22440GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory imageResources:18:GD1SpecialAnimationImageResources resources:18:GD1SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_22440:18:String
 ; jprim GD22440GDNode scale
 ; jfref GD22440GDNode jouter:GD1Action0GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory imageResources:GD1SpecialAnimationImageResources resources:GD1SpecialAnimationGDResources ACTION_AS_STRING_22440:String
 ; jouter GD22440GDNode GD1Action0GDNodes
@@ -157530,7 +157710,11 @@ f_GD22440GDNode__initFields: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment354">
+<xsl:text>    jmp .ret
 .L1:
     push qword [rbp+16]
     call f_ArrayUtil__s_getInstance_0 ; jsig &gt;I
@@ -157708,11 +157892,7 @@ f_GD22440GDNode__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment343">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L12:
     push qword [rbp+16]
@@ -158019,7 +158199,11 @@ f_GD22440GDNode__m_process_0: ; jsig I&gt;I
     jz .L1
     push qword [rbp-8]
     push 0
-    call f_jr_fretp ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment355">
+<xsl:text>    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L1:
@@ -158201,11 +158385,7 @@ f_GD22440GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jcast_MyCanvas ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment344">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     mov [rbp-48], rax
     push qword [rbp-48]
     call f_jr_lin ; jsig I&gt;I
@@ -158517,7 +158697,11 @@ f_GD22440GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     mov rax, [rbp+32]
-    mov [rbp-16], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment356">
+<xsl:text>    mov [rbp-16], rax
     mov rax, [rbp+24]
     mov [rbp-24], rax
     mov rax, [rbp+16]
@@ -158613,13 +158797,14 @@ f_GD22440GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment345">
+<xsl:template name="fragment357">
 <xsl:text>;objectsGroupsAsString=,
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.canvas.node.action
 
 ; jclass GD1Action1GDNodes extends Object
 ; jfield GD1Action1GDNodes nullUtil arrayUtil pointFactory stringUtil EMPTY_STRING basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameTickDisplayInfoSingleton smallIntegerSingletonFactory gameGlobalsFactory gdStrings gdBehaviorUtil gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources abeClientInformation scale halfScale scaleTouchButtons NODE_22266 NODE_22338 NODE_22406
+; jreflect GD1Action1GDNodes nullUtil:18:NullUtil arrayUtil:18:ArrayUtil pointFactory:18:PointFactory stringUtil:18:StringUtil EMPTY_STRING:18:String basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory imageResources:18:GD1SpecialAnimationImageResources resources:18:GD1SpecialAnimationGDResources abeClientInformation:18:AbeClientInformationInterface scale:18:float halfScale:18:float scaleTouchButtons:18:float NODE_22266:17:GD22266GDNode NODE_22338:17:GD22338GDNode NODE_22406:17:GD22406GDNode
 ; jprim GD1Action1GDNodes scale halfScale scaleTouchButtons
 ; jfref GD1Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil pointFactory:PointFactory stringUtil:StringUtil EMPTY_STRING:String basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory imageResources:GD1SpecialAnimationImageResources resources:GD1SpecialAnimationGDResources abeClientInformation:AbeClientInformationInterface NODE_22266:GD22266GDNode NODE_22338:GD22338GDNode NODE_22406:GD22406GDNode
 section .data
@@ -158980,7 +159165,11 @@ f_GD1Action1GDNodes__initFields: ; jsig I&gt;I
     call f_GDGameGlobals__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD1Action1GDNodes__uset_gameGlobals ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment358">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -159026,11 +159215,7 @@ f_GD1Action1GDNodes__initFields: ; jsig I&gt;I
 .L18:
     push qword [rbp+16]
     call f_GDGlobalsGDObjectsFactory__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment346">
-<xsl:text>    push rax
+    push rax
     call f_GD1Action1GDNodes__uset_gdGlobalsObjectsFactory ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -159419,9 +159604,14 @@ f_GD1Action1GDNodes__s_getInstance_0: ; jsig &gt;I
 
 ; jclass GD22266GDNode extends GDNode
 ; jfield GD22266GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_22266
+; jreflect GD22266GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory imageResources:18:GD1SpecialAnimationImageResources resources:18:GD1SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_22266:18:String
 ; jprim GD22266GDNode scale
 ; jfref GD22266GDNode jouter:GD1Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory imageResources:GD1SpecialAnimationImageResources resources:GD1SpecialAnimationGDResources ACTION_AS_STRING_22266:String
-; jouter GD22266GDNode GD1Action1GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment359">
+<xsl:text>; jouter GD22266GDNode GD1Action1GDNodes
 section .data
 g_GD22266GDNode__sinit: dq 0
 section .text
@@ -159469,11 +159659,7 @@ f_GD22266GDNode__clinit: ; jsig &gt;I
     ret
 ; jstr c6a6b31493e3c557bf5a 75 66 58 32 65 99 116 105 111 110 32 110 111 100 101 73 100 61 78 56 55 56 48 50 32 45 32 50 50 50 54 54 32 116 121 112 101 61 77 111 100 86 97 114 71 108 111 98 97 108 32 112 97 114 97 109 101 116 101 114 115 61 115 99 111 114 101 76 111 110 103 44 61 44 48 44
 f_GD22266GDNode__initFields: ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment347">
-<xsl:text>    push rbp
+    push rbp
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_jexc], 0
@@ -159895,7 +160081,11 @@ f_GD22266GDNode__init_1: ; jsig II&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment360">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp+24]
@@ -159955,11 +160145,7 @@ f_GD22266GDNode__new_1: ; jsig I&gt;I
     push qword [rbp-16]
     call f_jr_fret ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment348">
-<xsl:text>    jmp .ret
+    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
@@ -160305,6 +160491,7 @@ f_GD22266GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD22338GDNode extends GDNode
 ; jfield GD22338GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_22338
+; jreflect GD22338GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory imageResources:18:GD1SpecialAnimationImageResources resources:18:GD1SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_22338:18:String
 ; jprim GD22338GDNode scale
 ; jfref GD22338GDNode jouter:GD1Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory imageResources:GD1SpecialAnimationImageResources resources:GD1SpecialAnimationGDResources ACTION_AS_STRING_22338:String
 ; jouter GD22338GDNode GD1Action1GDNodes
@@ -160324,7 +160511,11 @@ f_GD22338GDNode__clinit: ; jsig &gt;I
     jmp .ret
 .L0:
     mov qword [g_GD22338GDNode__sinit], 1
-    cmp qword [g_jexc], 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment361">
+<xsl:text>    cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
     jmp .ret
@@ -160399,11 +160590,7 @@ f_GD22338GDNode__initFields: ; jsig I&gt;I
 .L2:
     push qword [rbp+16]
     call f_StringUtil__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment349">
-<xsl:text>    push rax
+    push rax
     call f_GD22338GDNode__uset_stringUtil ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -160787,7 +160974,11 @@ f_GD22338GDNode__init_1: ; jsig II&gt;I
     push qword [rbp+24]
     call f_GD22338GDNode__initFields ; jsig I&gt;I
     add rsp, 8
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment362">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -160885,11 +161076,7 @@ f_GD22338GDNode__m_process_0: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GD22338GDNode__uget_globals ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment350">
-<xsl:text>    push rax
+    push rax
     call f_jgetf_Instruction2GDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     mov [rbp-48], rax
@@ -161312,7 +161499,11 @@ f_GD22338GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
 .L11:
     push qword [rbp-32]
     call f_jr_lto ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment363">
+<xsl:text>    add rsp, 8
     jmp .L2
     jmp .L1
 .L2:
@@ -161406,11 +161597,7 @@ f_GD22338GDNode__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment351">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
@@ -161510,6 +161697,7 @@ f_GD22338GDNode__m_processGDObject_3__pOII__xGDObject_int_int: ; jsig IIII&gt;I
 
 ; jclass GD22406GDNode extends GDNode
 ; jfield GD22406GDNode jouter nullUtil arrayUtil stringUtil tsUtil basicColorUtil virtualKeyboardEventHandler smallBasicColorCacheFactory gameTickTimeDelayHelper gameGlobalsFactory gdStrings gdBehaviorUtil abeClientInformation gdUtil gameGlobals gdExtensionGDNodes globalResources gdGlobalsObjectsFactory globals gdObjectsFactory imageResources resources scale ACTION_AS_STRING_22406
+; jreflect GD22406GDNode nullUtil:18:NullUtil arrayUtil:18:ArrayUtil stringUtil:18:StringUtil tsUtil:18:TsUtil basicColorUtil:18:BasicColorUtil virtualKeyboardEventHandler:18:VirtualKeyboardEventHandler smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickTimeDelayHelper:18:GameTickTimeDelayHelper gameGlobalsFactory:18:GameGlobalsFactory gdStrings:18:GDStrings gdBehaviorUtil:18:GDBehaviorUtil abeClientInformation:18:AbeClientInformationInterface gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globalResources:18:GDGlobalsGDResources gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory globals:18:GD1SpecialAnimationGlobals gdObjectsFactory:18:GD1GDObjectsFactory imageResources:18:GD1SpecialAnimationImageResources resources:18:GD1SpecialAnimationGDResources scale:18:float ACTION_AS_STRING_22406:18:String
 ; jprim GD22406GDNode scale
 ; jfref GD22406GDNode jouter:GD1Action1GDNodes nullUtil:NullUtil arrayUtil:ArrayUtil stringUtil:StringUtil tsUtil:TsUtil basicColorUtil:BasicColorUtil virtualKeyboardEventHandler:VirtualKeyboardEventHandler smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickTimeDelayHelper:GameTickTimeDelayHelper gameGlobalsFactory:GameGlobalsFactory gdStrings:GDStrings gdBehaviorUtil:GDBehaviorUtil abeClientInformation:AbeClientInformationInterface gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globalResources:GDGlobalsGDResources gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory globals:GD1SpecialAnimationGlobals gdObjectsFactory:GD1GDObjectsFactory imageResources:GD1SpecialAnimationImageResources resources:GD1SpecialAnimationGDResources ACTION_AS_STRING_22406:String
 ; jouter GD22406GDNode GD1Action1GDNodes
@@ -161717,7 +161905,11 @@ f_GD22406GDNode__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GDStrings__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_GD22406GDNode__uset_gdStrings ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment364">
+<xsl:text>    call f_GD22406GDNode__uset_gdStrings ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -161839,11 +162031,7 @@ f_GD22406GDNode__initFields: ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L17
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment352">
-<xsl:text>    push qword [rbp-8]
+    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -162208,7 +162396,11 @@ f_GD22406GDNode__m_process_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GD22406GDNode__uget_ACTION_AS_STRING_22406 ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment365">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+16]
     push qword [rbp+16]
@@ -162333,11 +162525,7 @@ f_GD22406GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jr_concat ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment353">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push rax
     push qword [rbp+16]
     push qword [rbp+16]

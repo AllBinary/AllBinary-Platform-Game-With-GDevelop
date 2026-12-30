@@ -7,6 +7,7 @@
 
 ; jclass GDSprite extends Object
 ; jfield GDSprite hasCustomCollisionMask imageAsString pointList originPoint centerPoint polygon2dList
+; jreflect GDSprite hasCustomCollisionMask:17:boolean imageAsString:17:String pointList:17:BasicArrayList originPoint:17:GDPoint centerPoint:17:GDPoint polygon2dList:17:BasicArrayList
 ; jprim GDSprite hasCustomCollisionMask
 ; jfref GDSprite imageAsString:String pointList:BasicArrayList originPoint:GDPoint centerPoint:GDPoint polygon2dList:BasicArrayList
 section .data

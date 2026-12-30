@@ -7,6 +7,7 @@
 
 ; jclass GDProjectBehavior extends Object
 ; jfield GDProjectBehavior type
+; jreflect GDProjectBehavior type:17:String
 ; jfref GDProjectBehavior type:String
 section .data
 g_GDProjectBehavior__sinit: dq 0

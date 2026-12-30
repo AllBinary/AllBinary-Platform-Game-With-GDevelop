@@ -26,13 +26,13 @@ The numeric GDevelop action `SpineObject::SpineObject::SetAnimation` sets the mi
 
 ```java
 final GDSpineAnimation animation = GDSpineAnimation.readJson(jsonText, atlasText);
-animation.setAnimation("walk", true);
+animation.setAnimationLooping("walk", true);
 animation.advanceMillis(16);
 ```
 
 Call `advanceMillis` with elapsed time on each tick. The loader accepts strings or input streams. To use an existing skeleton, pass it to the constructor. Use `setSkin` for named skins and `getEvents()` for the latest tick's events. For custom rendering, iterate from zero to `getDrawCount() - 1` with `getDraw(index)`. Each part exposes world vertices, normalized UVs, triangle indices, texture name, tint and blend mode. Consume the arrays before the next update.
 
-For a binary skeleton, call `GDSpineAnimation.readBinary(skeletonBytes, atlasText)` or pass the skeleton and atlas input streams. Select a clip after loading. The caller owns the streams. Binary input is limited to 32 MiB. The local tests use 4.3.75-beta exports. Earlier binary formats have different layouts and are rejected.
+For a binary skeleton, call `GDSpineAnimation.readBinary(skeletonBytes, atlasText)` or `GDSpineAnimation.readBinaryStreams(binary, atlas)` for input streams. JSON also supports `readJsonWithoutAtlas(json)` and `readJsonStreams(json, atlas)`. Select a clip after loading. The caller owns the streams. Binary input is limited to 32 MiB. The local tests use 4.3.75-beta exports. Earlier binary formats have different layouts and are rejected.
 
 The single-argument selector loops. The two-argument form accepts a loop flag. A missing name leaves the old pose intact. Selecting the same clip and loop mode preserves playback time. Use `restart()` to replay it explicitly.
 
@@ -41,14 +41,14 @@ The single-argument selector loops. The two-argument form accepts a loop flag. A
 Track zero is the sprite's main animation. Higher track numbers overlay the lower tracks. This example gives a running character a wave on a second track and queues a transition to a resting arm pose.
 
 ```java
-animation.setAnimation("run", true);
+animation.setAnimationLooping("run", true);
 animation.setMix("wave", "rest-arm", 0.25f);
 animation.setTrack(1, "wave", false, 0.75f, false);
 animation.addAnimation(1, "rest-arm", true, 0f);
 animation.advanceMillis(16);
 ```
 
-The last two `setTrack` arguments are weight from zero to one and an additive bone-motion flag. `addAnimation` accepts a delay in seconds. A zero delay starts the next clip at the previous clip's duration minus its mix time. Use `clearTrack(1)` to reveal the base pose. The main getters refer to track zero. `getTime(index)` and `getAnimationName(index)` inspect other tracks. `isPlaying()` covers all tracks. These are Java playback APIs. The sprite's named animation action still selects track zero.
+The last two `setTrack` arguments are weight from zero to one and an additive bone-motion flag. `addAnimation` accepts a delay in seconds. A zero delay starts the next clip at the previous clip's duration minus its mix time. Use `clearTrack(1)` to reveal the base pose. The main getters refer to track zero. `getTrackTime(index)` and `getTrackAnimationName(index)` inspect other tracks. `isPlaying()` covers all tracks. These are Java playback APIs. The sprite's named animation action still selects track zero.
 
 ## Scope and tests
 
@@ -62,3 +62,5 @@ Run the module tests with these optional Maven properties to exercise local expo
 * `-Dgd.spine.upstream=<spine-runtimes-4.3>/spine-libgdx/spine-libgdx-tests/assets` enables Spineboy, Goblins, Raptor, Cloud Pot, Coin, Sack, Mix and Match, Celestial Circus, Snowglobe and Dragon.
 
 Check [Spine runtime licensing](https://esotericsoftware.com/spine-runtimes-license) before distribution.
+
+Use `setAnimation(name)` for a looping clip on the main track, `setAnimationLooping(name, loop)` to set the looping flag or `setTrackAnimation(index, name, loop)` for another track. Construct single-page sprite factories with `GDSpineSprite.Factory.singleTexture` or `singleTextureWithOrigin`. Generated code uses the full constructor for page arrays and binary input.

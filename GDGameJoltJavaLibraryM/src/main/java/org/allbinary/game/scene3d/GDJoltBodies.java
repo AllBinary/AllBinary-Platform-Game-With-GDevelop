@@ -16,67 +16,18 @@ import jolt.physics.collision.ContactManifold;
 import jolt.physics.collision.ContactSettings;
 import jolt.physics.collision.ShapeContact;
 import jolt.physics.collision.ValidateResult;
-import jolt.physics.collision.shape.HeightFieldShape;
+import jolt.physics.collision.shape.SubShapeIdPair;
 
 /** Sync event edits before stepping, then return GD coordinates and selections to the scene. */
 public final class GDJoltBodies<Piece extends GDSceneBody> extends GDSceneSphereMotion.Solver<Piece> implements ContactListenerFn {
-    /** Project on the live height cell, including newly sculpted terrain and moving procedural tiles. */
-    static final class Terrain extends GDSceneBody.ControllerShape {
-        private final FVec3 result = FVec3.of();
-        private final float[] patch = new float[9];
-        private HeightFieldShape field = HeightFieldShape.of(this.patch,FVec3.of(),FVec3.of(1),3);
-        int projections;
 
-        @Override
-        double surface(final float[] samples, final int at, final int stride, final double x, final double y) {
-            // The flipped row order maps GD's top-right to bottom-left diagonal to Jolt's 00 to 11 diagonal.
-            if (this.patch[0] != samples[at+stride] || this.patch[1] != samples[at+stride+1]
-                    || this.patch[3] != samples[at] || this.patch[4] != samples[at+1]) {
-                this.patch[0] = samples[at+stride];
-                this.patch[1] = samples[at+stride+1];
-                this.patch[3] = samples[at];
-                this.patch[4] = samples[at+1];
-                // Repeat the far row and column. Jolt's half-open grid now includes both edges
-                // of the authored cell, including a stationary controller on an exact grid line.
-                this.patch[2] = this.patch[1];
-                this.patch[5] = this.patch[4];
-                this.patch[6] = this.patch[3];
-                this.patch[7] = this.patch[4];
-                this.patch[8] = this.patch[4];
-                this.field = HeightFieldShape.of(this.patch,FVec3.of(),FVec3.of(1),3);
-            }
-            if (!this.field.projectOntoSurface(FVec3.of((float) x,0,(float) (1-y)),this.result)) {
-                return super.surface(samples,at,stride,x,y);
-            }
-            this.projections++;
-            return this.result.getY();
-        }
-    }
+    private final GDJoltBodiesTerrain terrain = new GDJoltBodiesTerrain();
 
-    private final Terrain terrain = new Terrain();
-    private final class Entry {
-        final Piece piece;
-        final int id;
-        final GDJoltShape geometry;
-
-        Entry(final Piece piece, final GDJoltPhysics physics, final GDSceneSphereMotion<Piece> scene) {
-            this.piece = piece;
-            this.geometry = new GDJoltShape(piece,scene);
-            final Quat rotation = GDJoltShape.rotation(piece);
-            this.id = physics.addBody(this.geometry.shape,this.geometry.position(piece,rotation),
-                    rotation.mul(this.geometry.localRotation),this.geometry.motion,(float) this.geometry.mass);
-        }
-
-        boolean matches(final Piece current) {
-            return this.piece == current && this.geometry.matches(current);
-        }
-    }
-
-    private final ArrayList<Entry> entries=new ArrayList<>();
-    private final HashMap<Integer,Piece> owners=new HashMap<>();
-    private final HashSet<Long> seen=new HashSet<>();
-    private final ArrayList<Piece> contacts=new ArrayList<>();
-    private final ArrayList<Piece> active=new ArrayList<>();
+    private final ArrayList<GDJoltBodiesEntry<Piece> > entries=new ArrayList<GDJoltBodiesEntry<Piece> >();
+    private final HashMap<Integer,Piece> owners=new HashMap<Integer,Piece>();
+    private final HashSet<Long> seen=new HashSet<Long>();
+    private final ArrayList<Piece> contacts=new ArrayList<Piece>();
+    private final ArrayList<Piece> active=new ArrayList<Piece>();
     private float scale=100;
     private GDJoltPhysics physics=new GDJoltPhysics(1,100);
 
@@ -98,7 +49,7 @@ public final class GDJoltBodies<Piece extends GDSceneBody> extends GDSceneSphere
                 + " hits=" + hits + " heightSamples=" + this.terrain.projections;
     }
 
-    @Override public ValidateResult onContactValidate(final Body a, final Body b, final ShapeContact hit) {
+    public ValidateResult onContactValidate(final Body a, final Body b, final ShapeContact hit) {
         final Piece first=this.owners.get(a.getId());
         final Piece second=this.owners.get(b.getId());
         if ((first.layers&second.masks)==0 || (second.layers&first.masks)==0) {
@@ -107,7 +58,7 @@ public final class GDJoltBodies<Piece extends GDSceneBody> extends GDSceneSphere
         return ValidateResult.ACCEPT_ALL_CONTACTS_FOR_THIS_BODY_PAIR;
     }
 
-    @Override public void onContactAdded(final Body a, final Body b, final ContactManifold hit, final ContactSettings settings) {
+    public void onContactAdded(final Body a, final Body b, final ContactManifold hit, final ContactSettings settings) {
         final long pair=((long)Math.min(a.getId(),b.getId())<<32) | (Math.max(a.getId(),b.getId())&0xffffffffL);
         if (this.seen.add(pair)) {
             this.contacts.add(this.owners.get(a.isDynamic() ? a.getId() : b.getId()));
@@ -115,9 +66,11 @@ public final class GDJoltBodies<Piece extends GDSceneBody> extends GDSceneSphere
         }
     }
 
-    @Override public void onContactPersisted(final Body a, final Body b, final ContactManifold hit, final ContactSettings settings) {
+    public void onContactPersisted(final Body a, final Body b, final ContactManifold hit, final ContactSettings settings) {
         this.onContactAdded(a,b,hit,settings);
     }
+
+    public void onContactRemoved(final SubShapeIdPair pair) { }
 
     private boolean supported(final ArrayList<Piece> pieces) {
         this.active.clear();
@@ -149,7 +102,7 @@ public final class GDJoltBodies<Piece extends GDSceneBody> extends GDSceneSphere
         this.entries.clear();
         this.owners.clear();
         for (final Piece p : this.active) {
-            final Entry entry = new Entry(p, this.physics, scene);
+            final GDJoltBodiesEntry<Piece> entry = new GDJoltBodiesEntry<Piece>(p, this.physics, scene);
             this.entries.add(entry);
             this.owners.put(entry.id, p);
         }
@@ -178,7 +131,7 @@ public final class GDJoltBodies<Piece extends GDSceneBody> extends GDSceneSphere
                         final ArrayList<double[]> faces = spheres.triangles(p);
                         p.controllerShape = faces.isEmpty() ? GDSceneBody.DEFAULT_SHAPE : new GDJoltShape(p,faces);
                     } else {
-                        p.controllerShape = new GDJoltShape(p,spheres);
+                        p.controllerShape = GDJoltShape.fromScene(p,spheres);
                     }
                 }
             }
@@ -199,12 +152,12 @@ public final class GDJoltBodies<Piece extends GDSceneBody> extends GDSceneSphere
         }
         int steps = Math.max(1, (int) Math.ceil(seconds * 120));
         final BodyInterface bodies = this.physics.getWorld().getBodyInterface();
-        for (final Entry entry : this.entries) {
+        for (final GDJoltBodiesEntry<Piece> entry : this.entries) {
             final Piece p = entry.piece;
             final MutableBody body = bodies.getBody(entry.id);
             final Quat pose = GDJoltShape.rotation(p);
             final FVec3 position = entry.geometry.position(p, pose);
-            final Quat rotation = pose.mul(entry.geometry.localRotation);
+            final Quat rotation = pose.multiplyQuaternion(entry.geometry.localRotation);
             body.setRestitution((float) p.restitution);
             body.setFriction((float) p.bodyFriction);
             if (entry.geometry.motion == MotionType.KINEMATIC) {
@@ -218,7 +171,7 @@ public final class GDJoltBodies<Piece extends GDSceneBody> extends GDSceneSphere
             body.setLinearDamping((float) p.drag);
             body.setGravityFactor((float) p.bodyGravity / this.scale);
             this.physics.setVelocity(entry.id, (float) p.vx, (float) p.vy, -(float) p.falling);
-            body.setAngularVelocity(p.fixedRotation ? FVec3.of() : FVec3.of(
+            body.setAngularVelocity(p.fixedRotation ? FVec3.zero() : FVec3.of(
                     (float) Math.toRadians(-p.spin[0]), (float) Math.toRadians(p.spin[2]), (float) Math.toRadians(-p.spin[1])));
             final double speed = Math.hypot(Math.hypot(p.vx, p.vy), p.falling);
             final double distance = entry.geometry.shape.getInnerRadius() * this.scale * (p.bullet ? 0.25 : 0.5);
@@ -227,13 +180,13 @@ public final class GDJoltBodies<Piece extends GDSceneBody> extends GDSceneSphere
         final float dt = (float) (seconds / steps);
         for (int i = 0; i < steps; i++) {
             this.physics.step(dt);
-            for (final Entry entry : this.entries) {
+            for (final GDJoltBodiesEntry<Piece> entry : this.entries) {
                 if (entry.piece.fixedRotation && entry.geometry.motion == MotionType.DYNAMIC) {
-                    bodies.getBody(entry.id).setAngularVelocity(FVec3.of());
+                    bodies.getBody(entry.id).setAngularVelocity(FVec3.zero());
                 }
             }
         }
-        for (final Entry entry : this.entries) {
+        for (final GDJoltBodiesEntry<Piece> entry : this.entries) {
             if (entry.geometry.motion == MotionType.DYNAMIC) {
                 this.writeBack(entry, bodies.getBody(entry.id));
             }
@@ -243,9 +196,9 @@ public final class GDJoltBodies<Piece extends GDSceneBody> extends GDSceneSphere
         }
     }
 
-    private void writeBack(final Entry entry, final MutableBody body) {
+    private void writeBack(final GDJoltBodiesEntry<Piece> entry, final MutableBody body) {
         final Piece p = entry.piece;
-        final Quat pose = body.getRotation().mul(entry.geometry.localRotation.conjugated()).normalized();
+        final Quat pose = body.getRotation().multiplyQuaternion(entry.geometry.localRotation.conjugated()).normalized();
         final FVec3 center = body.getPosition().sub(GDJoltShape.offset(p, pose));
         p.x += center.getX() * this.scale - p.centerX();
         p.y += -center.getZ() * this.scale - p.centerY();

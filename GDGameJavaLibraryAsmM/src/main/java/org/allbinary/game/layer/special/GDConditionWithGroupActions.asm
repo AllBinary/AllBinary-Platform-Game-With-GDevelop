@@ -15,6 +15,7 @@
 
 ; jclass GDConditionWithGroupActions extends Object
 ; jfield GDConditionWithGroupActions groupWithActionsList actionForGroupsList
+; jreflect GDConditionWithGroupActions groupWithActionsList:17:BasicArrayList actionForGroupsList:17:BasicArrayList
 ; jfref GDConditionWithGroupActions groupWithActionsList:BasicArrayList actionForGroupsList:BasicArrayList
 section .data
 g_GDConditionWithGroupActions__sinit: dq 0

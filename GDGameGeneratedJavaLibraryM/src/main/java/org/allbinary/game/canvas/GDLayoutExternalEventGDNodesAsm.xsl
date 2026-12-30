@@ -27,6 +27,7 @@
 
 ; jclass GD0SpecialAnimationExternalEventGDNodes extends SpecialAnimation
 ; jfield GD0SpecialAnimationExternalEventGDNodes stringUtil nullUtil arrayUtil gdUtil gameGlobals gdExtensionGDNodes globals
+; jreflect GD0SpecialAnimationExternalEventGDNodes stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD0SpecialAnimationGlobals
 ; jfref GD0SpecialAnimationExternalEventGDNodes stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD0SpecialAnimationGlobals
 section .data
 g_GD0SpecialAnimationExternalEventGDNodes__sinit: dq 0
@@ -458,7 +459,11 @@ f_GD0SpecialAnimationExternalEventGDNodes__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_EXCEPTION ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+16]
     push qword [rbp+16]
@@ -466,11 +471,7 @@ f_GD0SpecialAnimationExternalEventGDNodes__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp-24]
     call f_jm_put_4__hUOUO ; jsig IIIII&gt;I
@@ -557,6 +558,7 @@ f_GD0SpecialAnimationExternalEventGDNodes__new_0: ; jsig &gt;I
 
 ; jclass GD1SpecialAnimationExternalEventGDNodes extends SpecialAnimation
 ; jfield GD1SpecialAnimationExternalEventGDNodes stringUtil nullUtil arrayUtil gdUtil gameGlobals gdExtensionGDNodes globals
+; jreflect GD1SpecialAnimationExternalEventGDNodes stringUtil:18:StringUtil nullUtil:18:NullUtil arrayUtil:18:ArrayUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD1SpecialAnimationGlobals
 ; jfref GD1SpecialAnimationExternalEventGDNodes stringUtil:StringUtil nullUtil:NullUtil arrayUtil:ArrayUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD1SpecialAnimationGlobals
 section .data
 g_GD1SpecialAnimationExternalEventGDNodes__sinit: dq 0
@@ -988,7 +990,11 @@ f_GD1SpecialAnimationExternalEventGDNodes__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_EXCEPTION ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+16]
     push qword [rbp+16]
@@ -997,11 +1003,7 @@ f_GD1SpecialAnimationExternalEventGDNodes__init_0: ; jsig I&gt;I
     push rax
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    push rax
+    push rax
     push qword [rbp-24]
     call f_jm_put_4__hUOUO ; jsig IIIII&gt;I
     add rsp, 40

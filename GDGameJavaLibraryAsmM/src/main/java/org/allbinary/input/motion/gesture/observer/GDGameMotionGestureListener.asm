@@ -15,6 +15,7 @@
 
 ; jclass GDGameMotionGestureListener extends Object implements MotionGestureEventListener
 ; jfield GDGameMotionGestureListener logUtil commonStrings rectangleCollisionUtil gameLayerDraggedList
+; jreflect GDGameMotionGestureListener logUtil:20:LogUtil commonStrings:18:CommonStrings rectangleCollisionUtil:18:RectangleCollisionUtil gameLayerDraggedList:2:BasicArrayList
 ; jfref GDGameMotionGestureListener logUtil:LogUtil commonStrings:CommonStrings rectangleCollisionUtil:RectangleCollisionUtil gameLayerDraggedList:BasicArrayList
 section .data
 g_GDGameMotionGestureListener__sinit: dq 0

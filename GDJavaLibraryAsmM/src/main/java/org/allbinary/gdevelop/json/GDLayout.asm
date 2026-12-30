@@ -7,6 +7,7 @@
 
 ; jclass GDLayout extends Object
 ; jfield GDLayout logUtil name basicColor title standardSortMethod stopSoundsOnStartup disableInputWhenNotFocused objectList initialInstanceList layerList variableList behaviorContentList eventList
+; jreflect GDLayout logUtil:20:LogUtil name:17:String basicColor:17:BasicColor title:17:String standardSortMethod:17:boolean stopSoundsOnStartup:17:boolean disableInputWhenNotFocused:17:boolean objectList:17:BasicArrayList initialInstanceList:17:BasicArrayList layerList:17:BasicArrayList variableList:18:BasicArrayList behaviorContentList:17:BasicArrayList eventList:17:BasicArrayList
 ; jprim GDLayout standardSortMethod stopSoundsOnStartup disableInputWhenNotFocused
 ; jfref GDLayout logUtil:LogUtil name:String basicColor:BasicColor title:String objectList:BasicArrayList initialInstanceList:BasicArrayList layerList:BasicArrayList variableList:BasicArrayList behaviorContentList:BasicArrayList eventList:BasicArrayList
 section .data

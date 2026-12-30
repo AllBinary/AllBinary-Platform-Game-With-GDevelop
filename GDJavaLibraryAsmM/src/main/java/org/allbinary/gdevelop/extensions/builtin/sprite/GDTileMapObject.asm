@@ -7,6 +7,7 @@
 
 ; jclass GDTileMapObject extends GDObject
 ; jfield GDTileMapObject content
+; jreflect GDTileMapObject content:18:GDContent
 ; jfref GDTileMapObject content:GDContent
 section .data
 g_GDTileMapObject__sinit: dq 0

@@ -3,6 +3,7 @@
 
 ; jclass GDExtensionObjectList extends Object
 ; jfield GDExtensionObjectList layout name objects layers width height scale instances sequence
+; jreflect GDExtensionObjectList layout:18:int name:18:String objects:18:GDObjectFactory layers:18:GDGameLayerFactory width:18:int height:18:int scale:18:float instances:16:BasicArrayList sequence:2:int
 ; jprim GDExtensionObjectList layout width height scale sequence
 ; jfref GDExtensionObjectList name:String objects:GDObjectFactory layers:GDGameLayerFactory instances:BasicArrayList
 section .data

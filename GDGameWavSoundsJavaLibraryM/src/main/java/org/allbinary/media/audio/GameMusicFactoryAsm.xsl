@@ -27,6 +27,7 @@
 
 ; jclass GD0GameMusicFactory extends Object
 ; jfield GD0GameMusicFactory logUtil commonStrings soundList
+; jreflect GD0GameMusicFactory logUtil:18:LogUtil commonStrings:18:CommonStrings soundList:17:BasicArrayList
 ; jfref GD0GameMusicFactory logUtil:LogUtil commonStrings:CommonStrings soundList:BasicArrayList
 section .data
 g_GD0GameMusicFactory__sinit: dq 0
@@ -410,6 +411,7 @@ f_GD0GameMusicFactory__new_0: ; jsig &gt;I
 
 ; jclass GD1GameMusicFactory extends Object
 ; jfield GD1GameMusicFactory logUtil commonStrings soundList
+; jreflect GD1GameMusicFactory logUtil:18:LogUtil commonStrings:18:CommonStrings soundList:17:BasicArrayList
 ; jfref GD1GameMusicFactory logUtil:LogUtil commonStrings:CommonStrings soundList:BasicArrayList
 section .data
 g_GD1GameMusicFactory__sinit: dq 0

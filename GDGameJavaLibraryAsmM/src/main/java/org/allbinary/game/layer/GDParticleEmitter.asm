@@ -3,6 +3,7 @@
 
 ; jclass GDParticleEmitter extends Object
 ; jfield GDParticleEmitter particles random count remaining credit flow autoDestroy radius angle arc force forceRange lifetime lifeRange gravityX gravityY start end additive line width height initialSize sizeChange texture textureWidth textureHeight pixels disk minSpin spinRange
+; jreflect GDParticleEmitter particles:18:GDParticleEmitter_Particle[] random:18:Random count:2:int remaining:2:int credit:2:double flow:18:double autoDestroy:18:boolean radius:18:double angle:18:double arc:18:double force:18:double forceRange:18:double lifetime:18:double lifeRange:18:double gravityX:18:double gravityY:18:double start:18:int[] end:18:int[] additive:18:boolean line:18:boolean width:18:double height:18:double initialSize:18:double sizeChange:18:double texture:2:int[] textureWidth:2:int textureHeight:2:int pixels:2:int[] disk:2:boolean minSpin:2:double spinRange:2:double
 ; jprim GDParticleEmitter count remaining credit flow autoDestroy radius angle arc force forceRange lifetime lifeRange gravityX gravityY additive line width height initialSize sizeChange textureWidth textureHeight disk minSpin spinRange
 ; jfref GDParticleEmitter particles:GDParticleEmitter_Particle[] random:Random start:int[] end:int[] texture:int[] pixels:int[]
 section .data
@@ -4436,6 +4437,7 @@ f_GDParticleEmitter__m_paint_3__pOII__xGraphics_int_int: ; jsig IIII>I
 
 ; jclass GDParticleEmitter_Particle extends Object
 ; jfield GDParticleEmitter_Particle x y vx vy age life spin bearing
+; jreflect GDParticleEmitter_Particle x:0:double y:0:double vx:0:double vy:0:double age:0:double life:0:double spin:0:double bearing:0:double
 ; jprim GDParticleEmitter_Particle x y vx vy age life spin bearing
 ; jouter GDParticleEmitter_Particle GDParticleEmitter
 section .data

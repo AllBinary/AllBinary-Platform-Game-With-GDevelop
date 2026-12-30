@@ -7,6 +7,7 @@
 
 ; jclass GDInstructionMetadata extends Object
 ; jfield GDInstructionMetadata parameterFactory commonSeps stringUtil name fullname description sentence group icon smallIcon extensionNamespace helpPath canHaveSubInstructions isPrivate objectInstruction behaviorInstruction codeExtraInformation parameterList hidden usageComplexity
+; jreflect GDInstructionMetadata parameterFactory:18:GDParameterFactory commonSeps:18:CommonSeps stringUtil:18:StringUtil name:17:String fullname:17:String description:17:String sentence:1:String group:17:String icon:17:String smallIcon:17:String extensionNamespace:17:String helpPath:17:String canHaveSubInstructions:17:boolean isPrivate:17:boolean objectInstruction:17:boolean behaviorInstruction:17:boolean codeExtraInformation:17:GDExtraInformation parameterList:17:BasicArrayList hidden:1:boolean usageComplexity:1:int
 ; jprim GDInstructionMetadata canHaveSubInstructions isPrivate objectInstruction behaviorInstruction hidden usageComplexity
 ; jfref GDInstructionMetadata parameterFactory:GDParameterFactory commonSeps:CommonSeps stringUtil:StringUtil name:String fullname:String description:String sentence:String group:String icon:String smallIcon:String extensionNamespace:String helpPath:String codeExtraInformation:GDExtraInformation parameterList:BasicArrayList
 section .data

@@ -6,6 +6,7 @@
 
 ; jclass GDFlagLayerInterfaceFactory extends Object implements LayerInterfaceFactoryInterface
 ; jfield GDFlagLayerInterfaceFactory logUtil index
+; jreflect GDFlagLayerInterfaceFactory logUtil:20:LogUtil index:2:int
 ; jprim GDFlagLayerInterfaceFactory index
 ; jfref GDFlagLayerInterfaceFactory logUtil:LogUtil
 section .data

@@ -15,6 +15,7 @@
 
 ; jclass GDObjectStrings extends Object
 ; jfield GDObjectStrings GDOBJECT NAME GD_GAME_LAYER_WAS_NULL CALLING_GDNODE
+; jreflect GDObjectStrings GDOBJECT:17:String NAME:17:String GD_GAME_LAYER_WAS_NULL:17:String CALLING_GDNODE:17:String
 ; jfref GDObjectStrings GDOBJECT:String NAME:String GD_GAME_LAYER_WAS_NULL:String CALLING_GDNODE:String
 section .data
 g_GDObjectStrings__sinit: dq 0

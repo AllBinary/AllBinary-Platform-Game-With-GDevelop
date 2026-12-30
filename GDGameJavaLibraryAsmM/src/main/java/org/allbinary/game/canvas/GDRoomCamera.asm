@@ -3,6 +3,7 @@
 
 ; jclass GDRoomCamera extends Object
 ; jfield GDRoomCamera active centerX centerY changed moving zooming
+; jreflect GDRoomCamera active:18:ArrayList centerX:2:double centerY:2:double changed:0:boolean moving:0:boolean zooming:0:boolean
 ; jprim GDRoomCamera centerX centerY changed moving zooming
 ; jfref GDRoomCamera active:ArrayList
 section .data

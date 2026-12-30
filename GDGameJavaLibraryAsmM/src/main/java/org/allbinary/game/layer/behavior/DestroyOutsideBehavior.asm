@@ -15,6 +15,7 @@
 
 ; jclass DestroyOutsideBehavior extends GDBehavior
 ; jfield DestroyOutsideBehavior gdUtil
+; jreflect DestroyOutsideBehavior gdUtil:18:GDUtil
 ; jfref DestroyOutsideBehavior gdUtil:GDUtil
 section .data
 g_DestroyOutsideBehavior__sinit: dq 0

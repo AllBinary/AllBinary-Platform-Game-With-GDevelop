@@ -27,6 +27,7 @@
 
 ; jclass GD0GameSoundsFactory extends Object
 ; jfield GD0GameSoundsFactory logUtil commonStrings soundList
+; jreflect GD0GameSoundsFactory logUtil:18:LogUtil commonStrings:18:CommonStrings soundList:17:BasicArrayList
 ; jfref GD0GameSoundsFactory logUtil:LogUtil commonStrings:CommonStrings soundList:BasicArrayList
 section .data
 g_GD0GameSoundsFactory__sinit: dq 0
@@ -515,6 +516,7 @@ f_GD0GameSoundsFactory__new_0: ; jsig &gt;I
 
 ; jclass GD1GameSoundsFactory extends Object
 ; jfield GD1GameSoundsFactory logUtil commonStrings soundList
+; jreflect GD1GameSoundsFactory logUtil:18:LogUtil commonStrings:18:CommonStrings soundList:17:BasicArrayList
 ; jfref GD1GameSoundsFactory logUtil:LogUtil commonStrings:CommonStrings soundList:BasicArrayList
 section .data
 g_GD1GameSoundsFactory__sinit: dq 0

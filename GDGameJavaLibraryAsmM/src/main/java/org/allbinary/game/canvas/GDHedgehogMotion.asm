@@ -3,6 +3,7 @@
 
 ; jclass GDHedgehogMotion extends Object
 ; jfield GDHedgehogMotion bodies
+; jreflect GDHedgehogMotion bodies:18:IdentityHashMap
 ; jfref GDHedgehogMotion bodies:IdentityHashMap
 section .data
 g_GDHedgehogMotion__sinit: dq 0
@@ -1973,6 +1974,7 @@ f_GDHedgehogMotion__m_step_17__pOOOLSZDDDDDDDDDDD__xGDGameLayer_GDInstructionSta
 
 ; jclass GDHedgehogMotion_Body extends Object
 ; jfield GDHedgehogMotion_Body x y vx vy grounded placed left right jump previousJump
+; jreflect GDHedgehogMotion_Body x:0:double y:0:double vx:0:double vy:0:double grounded:0:boolean placed:0:boolean left:0:boolean right:0:boolean jump:0:boolean previousJump:0:boolean
 ; jprim GDHedgehogMotion_Body x y vx vy grounded placed left right jump previousJump
 ; jouter GDHedgehogMotion_Body GDHedgehogMotion
 section .data
@@ -2170,6 +2172,7 @@ f_GDHedgehogMotion_Body__new_1: ; jsig I>I
 
 ; jclass Profile extends Object
 ; jfield Profile edges
+; jreflect Profile edges:18:ArrayList
 ; jfref Profile edges:ArrayList
 ; jouter Profile GDHedgehogMotion
 section .data

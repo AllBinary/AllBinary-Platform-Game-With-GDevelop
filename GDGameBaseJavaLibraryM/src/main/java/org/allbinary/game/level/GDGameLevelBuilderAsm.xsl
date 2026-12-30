@@ -38,6 +38,7 @@
 
 ; jclass GDGamePhase1LevelBuilder extends Object implements LayerInterfaceVisitor
 ; jfield GDGamePhase1LevelBuilder logUtil commonStrings commonSeps COLORS gdResources layerManager generatedWidth generatedHeight
+; jreflect GDGamePhase1LevelBuilder logUtil:20:LogUtil commonStrings:18:CommonStrings commonSeps:18:CommonSeps COLORS:18:BasicColor[] gdResources:18:GDResources layerManager:18:AllBinaryGameLayerManager generatedWidth:2:int generatedHeight:2:int
 ; jprim GDGamePhase1LevelBuilder generatedWidth generatedHeight
 ; jfref GDGamePhase1LevelBuilder logUtil:LogUtil commonStrings:CommonStrings commonSeps:CommonSeps COLORS:BasicColor[] gdResources:GDResources layerManager:AllBinaryGameLayerManager
 section .data
@@ -492,7 +493,11 @@ f_GDGamePhase1LevelBuilder__m_visit_1__pO__xAllBinaryLayer: ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L2
     push qword [rbp-8]
@@ -505,11 +510,7 @@ f_GDGamePhase1LevelBuilder__m_visit_1__pO__xAllBinaryLayer: ; jsig II&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    jmp .ret
+    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
@@ -537,6 +538,7 @@ f_GDGamePhase1LevelBuilder__m_visit_1__pO__xAllBinaryLayer: ; jsig II&gt;I
 
 ; jclass GDGameTitleLevelBuilder extends Object implements LayerInterfaceVisitor
 ; jfield GDGameTitleLevelBuilder logUtil commonStrings commonSeps COLORS gdResources layerManager generatedWidth generatedHeight
+; jreflect GDGameTitleLevelBuilder logUtil:20:LogUtil commonStrings:18:CommonStrings commonSeps:18:CommonSeps COLORS:18:BasicColor[] gdResources:18:GDResources layerManager:18:AllBinaryGameLayerManager generatedWidth:2:int generatedHeight:2:int
 ; jprim GDGameTitleLevelBuilder generatedWidth generatedHeight
 ; jfref GDGameTitleLevelBuilder logUtil:LogUtil commonStrings:CommonStrings commonSeps:CommonSeps COLORS:BasicColor[] gdResources:GDResources layerManager:AllBinaryGameLayerManager
 section .data
@@ -992,7 +994,11 @@ f_GDGameTitleLevelBuilder__m_visit_1__pO__xAllBinaryLayer: ; jsig II&gt;I
     call f_jm_setVisible_1__hZ ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L1
@@ -1004,11 +1010,7 @@ f_GDGameTitleLevelBuilder__m_visit_1__pO__xAllBinaryLayer: ; jsig II&gt;I
 .L1:
     push qword [rbp+24]
     call f_GDGameTitleLevelBuilder__uget_layerManager ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp-16]
     call f_jm_append_1__hO__xAllBinaryLayer ; jsig II&gt;I

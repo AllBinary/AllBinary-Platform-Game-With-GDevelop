@@ -6,8 +6,8 @@ import org.jbox2d.dynamics.contacts.ContactEdge;
 
 /** Preserve contacts that begin and end between two GDevelop event passes. */
 final class GDPhysicsContacts {
-    private final IdentityHashMap<Body,Boolean> previous=new IdentityHashMap<>();
-    private final IdentityHashMap<Body,Boolean> current=new IdentityHashMap<>();
+    private final IdentityHashMap<Body,Boolean> previous = new IdentityHashMap<Body,Boolean>();
+    private final IdentityHashMap<Body,Boolean> current = new IdentityHashMap<Body,Boolean>();
 
     void begin(final Body body) {
         this.previous.clear();

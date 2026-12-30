@@ -15,6 +15,7 @@
 
 ; jclass GDNodeStatsFactory extends BaseGDNodeStats
 ; jfield GDNodeStatsFactory callCountGDNodeStats callStackGDNodeStats
+; jreflect GDNodeStatsFactory callCountGDNodeStats:18:CallCountGDNodeStats callStackGDNodeStats:18:CallStackGDNodeStats
 ; jfref GDNodeStatsFactory callCountGDNodeStats:CallCountGDNodeStats callStackGDNodeStats:CallStackGDNodeStats
 section .data
 g_GDNodeStatsFactory__sinit: dq 0

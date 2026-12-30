@@ -6,12 +6,12 @@ import java.util.HashMap;
 
 /** Rasterizes Spine draw order to the straight ARGB surface used by AllBinary. */
 public final class GDSpineRasterizer {
-    private static final class Page {
+    private static final class RasterPage {
         final int width;
         final int height;
         final int[] pixels;
 
-        Page(final int width, final int height, final int[] pixels) {
+        RasterPage(final int width, final int height, final int[] pixels) {
             if (width<=0 || height<=0 || (long)width*height!=pixels.length) {
                 throw new IllegalArgumentException("Atlas page dimensions");
             }
@@ -27,7 +27,7 @@ public final class GDSpineRasterizer {
         }
     }
 
-    private final HashMap<String,Page> pages=new HashMap<>();
+    private final HashMap<String,RasterPage> pages=new HashMap<String,RasterPage>();
     private final int width;
     private final int height;
     private final int[] pixels;
@@ -57,7 +57,7 @@ public final class GDSpineRasterizer {
     }
 
     public void page(final String name, final int width, final int height, final int[] rgba) {
-        this.pages.put(name,new Page(width,height,rgba));
+        this.pages.put(name,new RasterPage(width,height,rgba));
     }
 
     public boolean hasPage(final String name) { return this.pages.containsKey(name); }
@@ -112,7 +112,7 @@ public final class GDSpineRasterizer {
 
     int[] draw(final String texture, final float[] xy, final float[] uv, final int[] indices,
             final int tint, final int dark, final String blend, final boolean premultiplied) {
-        final Page page=this.pages.get(texture);
+        final RasterPage page=this.pages.get(texture);
         if (page==null) { throw new IllegalArgumentException("Unknown atlas page "+texture); }
         if (xy.length!=uv.length || (xy.length&1)!=0 || indices.length%3!=0) {
             throw new IllegalArgumentException("Invalid mesh");

@@ -15,6 +15,7 @@
 
 ; jclass TempGameLayerUtil extends Object
 ; jfield TempGameLayerUtil gameLayerArray
+; jreflect TempGameLayerUtil gameLayerArray:17:CollidableCompositeLayer[]
 ; jfref TempGameLayerUtil gameLayerArray:CollidableCompositeLayer[]
 section .data
 g_TempGameLayerUtil__sinit: dq 0

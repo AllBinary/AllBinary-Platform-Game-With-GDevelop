@@ -15,6 +15,7 @@
 
 ; jclass GDGameLayerStrings extends Object
 ; jfield GDGameLayerStrings ADD_FORCE_AL LENGTH MULTIPLE_TIMES
+; jreflect GDGameLayerStrings ADD_FORCE_AL:17:String LENGTH:17:String MULTIPLE_TIMES:17:String
 ; jfref GDGameLayerStrings ADD_FORCE_AL:String LENGTH:String MULTIPLE_TIMES:String
 section .data
 g_GDGameLayerStrings__sinit: dq 0

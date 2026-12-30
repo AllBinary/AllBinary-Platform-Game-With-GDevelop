@@ -3,6 +3,7 @@
 
 ; jclass GDJointConnector extends Object
 ; jfield GDJointConnector joint distance frequency damping breakingForce motor speed torque limits lower upper
+; jreflect GDJointConnector joint:2:int distance:2:double frequency:2:double damping:2:double breakingForce:2:double motor:2:boolean speed:2:double torque:2:double limits:2:boolean lower:2:double upper:2:double
 ; jprim GDJointConnector joint distance frequency damping breakingForce motor speed torque limits lower upper
 section .data
 g_GDJointConnector__sinit: dq 0

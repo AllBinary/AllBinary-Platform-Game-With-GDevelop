@@ -15,6 +15,7 @@
 
 ; jclass J2MEGDGameStaticInitializer extends GDGameStaticInitializer
 ; jfield J2MEGDGameStaticInitializer platformGameInitialized
+; jreflect J2MEGDGameStaticInitializer platformGameInitialized:2:boolean
 ; jprim J2MEGDGameStaticInitializer platformGameInitialized
 section .data
 g_J2MEGDGameStaticInitializer__sinit: dq 0

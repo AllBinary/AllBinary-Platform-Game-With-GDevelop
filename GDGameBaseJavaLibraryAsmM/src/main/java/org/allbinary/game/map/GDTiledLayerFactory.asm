@@ -15,6 +15,7 @@
 
 ; jclass GDTiledLayerFactory extends Object implements AllBinaryTiledLayerFactoryInterface
 ; jfield GDTiledLayerFactory tileLayer map tileSetImage debugColor useAsMiniAllBinaryTiledLayerLateInit
+; jreflect GDTiledLayerFactory tileLayer:18:TileLayer map:18:TiledMap tileSetImage:18:Image debugColor:18:BasicColor useAsMiniAllBinaryTiledLayerLateInit:2:AllBinaryTiledLayer
 ; jfref GDTiledLayerFactory tileLayer:TileLayer map:TiledMap tileSetImage:Image debugColor:BasicColor useAsMiniAllBinaryTiledLayerLateInit:AllBinaryTiledLayer
 section .data
 g_GDTiledLayerFactory__sinit: dq 0

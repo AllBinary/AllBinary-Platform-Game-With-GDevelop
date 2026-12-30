@@ -7,6 +7,7 @@
 
 ; jclass GDLayer extends Object
 ; jfield GDLayer name isVisible isLightingLayer followBaseLayerCamera ambientLightBasicColor cameraList effectsList
+; jreflect GDLayer name:17:String isVisible:17:boolean isLightingLayer:17:boolean followBaseLayerCamera:17:boolean ambientLightBasicColor:17:BasicColor cameraList:17:BasicArrayList effectsList:17:BasicArrayList
 ; jprim GDLayer isVisible isLightingLayer followBaseLayerCamera
 ; jfref GDLayer name:String ambientLightBasicColor:BasicColor cameraList:BasicArrayList effectsList:BasicArrayList
 section .data

@@ -7,6 +7,7 @@
 
 ; jclass GDAudioResource extends GDResource
 ; jfield GDAudioResource preloadAsSound preloadAsMusic
+; jreflect GDAudioResource preloadAsSound:17:boolean preloadAsMusic:17:boolean
 ; jprim GDAudioResource preloadAsSound preloadAsMusic
 section .data
 g_GDAudioResource__sinit: dq 0

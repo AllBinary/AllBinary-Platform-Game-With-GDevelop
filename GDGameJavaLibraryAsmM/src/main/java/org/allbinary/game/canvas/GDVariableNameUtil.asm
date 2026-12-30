@@ -15,6 +15,7 @@
 
 ; jclass GDVariableNameUtil extends Object
 ; jfield GDVariableNameUtil NOT_FOUND
+; jreflect GDVariableNameUtil NOT_FOUND:17:Any
 ; jfref GDVariableNameUtil NOT_FOUND:Any
 section .data
 g_GDVariableNameUtil__sinit: dq 0

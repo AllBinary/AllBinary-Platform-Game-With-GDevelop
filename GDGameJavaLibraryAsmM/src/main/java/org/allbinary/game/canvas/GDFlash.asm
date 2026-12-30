@@ -3,6 +3,7 @@
 
 ; jclass GDFlash extends Object
 ; jfield GDFlash kind halfPeriod elapsed duration running original opacity target color tint effect
+; jreflect GDFlash kind:18:String halfPeriod:2:double elapsed:2:long duration:2:long running:2:boolean original:2:boolean opacity:2:float target:2:double color:2:BasicColor tint:2:BasicColor effect:2:String
 ; jprim GDFlash halfPeriod elapsed duration running original opacity target
 ; jfref GDFlash kind:String color:BasicColor tint:BasicColor effect:String
 section .data

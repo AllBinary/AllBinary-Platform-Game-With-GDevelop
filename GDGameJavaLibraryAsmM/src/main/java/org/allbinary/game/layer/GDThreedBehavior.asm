@@ -15,6 +15,7 @@
 
 ; jclass GDThreedBehavior extends GDTwodBehavior
 ; jfield GDThreedBehavior rotationAnimationInterfaceArray rotationRemainderZ
+; jreflect GDThreedBehavior rotationAnimationInterfaceArray:18:RotationAnimation[] rotationRemainderZ:2:float
 ; jprim GDThreedBehavior rotationRemainderZ
 ; jfref GDThreedBehavior rotationAnimationInterfaceArray:RotationAnimation[]
 section .data

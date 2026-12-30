@@ -3,6 +3,7 @@
 
 ; jclass GDVideoTimeline extends Object
 ; jfield GDVideoTimeline frames stripSize rate time playing loop muted toggleHeld playingAtToggle volume
+; jreflect GDVideoTimeline frames:18:int stripSize:18:int rate:18:double time:2:double playing:2:boolean loop:2:boolean muted:2:boolean toggleHeld:2:boolean playingAtToggle:2:boolean volume:2:double
 ; jprim GDVideoTimeline frames stripSize rate time playing loop muted toggleHeld playingAtToggle volume
 section .data
 g_GDVideoTimeline__sinit: dq 0

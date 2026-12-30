@@ -15,6 +15,7 @@
 
 ; jclass GDPrimitiveDrawingLinesOnly extends Animation
 ; jfield GDPrimitiveDrawingLinesOnly logUtil pointFactory NULL_ALLBINARY_LAYER colorAnimation linePathAnimation pointList
+; jreflect GDPrimitiveDrawingLinesOnly logUtil:20:LogUtil pointFactory:18:PointFactory NULL_ALLBINARY_LAYER:18:AllBinaryLayer colorAnimation:18:Animation linePathAnimation:18:LinePathAnimation pointList:18:BasicArrayList
 ; jfref GDPrimitiveDrawingLinesOnly logUtil:LogUtil pointFactory:PointFactory NULL_ALLBINARY_LAYER:AllBinaryLayer colorAnimation:Animation linePathAnimation:LinePathAnimation pointList:BasicArrayList
 section .data
 g_GDPrimitiveDrawingLinesOnly__sinit: dq 0

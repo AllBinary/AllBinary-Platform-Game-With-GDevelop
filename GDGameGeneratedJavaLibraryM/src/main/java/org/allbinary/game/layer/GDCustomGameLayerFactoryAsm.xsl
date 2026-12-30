@@ -25,6 +25,7 @@
 
 ; jclass GDCustomGameLayerFactory extends GDGameLayerFactory
 ; jfield GDCustomGameLayerFactory primitiveDrawingAnimationFactory width height
+; jreflect GDCustomGameLayerFactory primitiveDrawingAnimationFactory:18:AnimationInterfaceFactoryInterface width:18:int height:18:int
 ; jprim GDCustomGameLayerFactory width height
 ; jfref GDCustomGameLayerFactory primitiveDrawingAnimationFactory:AnimationInterfaceFactoryInterface
 section .data
@@ -483,18 +484,18 @@ f_GDCustomGameLayerFactory__m_create_6__pISODDO__xint_String_GDObject_float_floa
     call f_jm_setWidth_1__hI ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L12
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L12:
     push qword [rbp+64]

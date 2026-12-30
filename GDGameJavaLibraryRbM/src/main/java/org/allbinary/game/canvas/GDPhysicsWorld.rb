@@ -77,11 +77,11 @@ class GDPhysicsWorld
         def initialize(data, scale)
             scale = scale.to_f
             jfields_org_allbinary_game_canvas_GDPhysicsWorld_Drive
-            @offset = ::Org::Jbox2d::Common::Vec2.new((data.n(3)).to_f / scale, (data.n(4)).to_f / scale)
+            @offset = ::Org::Jbox2d::Common::Vec2.of((data.n(3)).to_f / scale, (data.n(4)).to_f / scale)
             @angle = ((data.n(5)) * Math::PI / 180)
             @force = ((0).java_max(data.n(6))).to_f
             @torque = ((0).java_max(data.n(7))).to_f
-            @correction = (data.p(8).isEmpty() ? 0.3 : ((0).java_max((1).java_min(data.n(8)))).to_f)
+            @correction = (data.p(8).length() == 0 ? 0.3 : ((0).java_max((1).java_min(data.n(8)))).to_f)
         end
         
 
@@ -113,7 +113,7 @@ class GDPhysicsWorld
 
     def jfields_org_allbinary_game_canvas_GDPhysicsWorld
         @pool = GDPhysicsPool.new()
-        @world = ::Org::Jbox2d::Dynamics::World.new(::Org::Jbox2d::Common::Vec2.new(0, 9.8), @pool)
+        @world = ::Org::Jbox2d::Dynamics::World.withPool(::Org::Jbox2d::Common::Vec2.of(0, 9.8), @pool)
         @fixed = @world.createBody(::Org::Jbox2d::Dynamics::BodyDef.new())
         @bodies = ::Java::Util::IdentityHashMap.new()
         @contactQueries = ::Java::Util::ArrayList.new()
@@ -160,7 +160,7 @@ class GDPhysicsWorld
     def gravity(x, y)
         x = x.to_f
         y = y.to_f
-        @world.setGravity(::Org::Jbox2d::Common::Vec2.new(x, y))
+        @world.setGravity(::Org::Jbox2d::Common::Vec2.of(x, y))
         (@bodies.values()).java_for_each do |entry|
             entry.body.setAwake(true)
         end
@@ -195,7 +195,7 @@ class GDPhysicsWorld
         @cameraTargets.clear()
         if @frame == 0
             @scale = (scale > 0.0 ? scale : 100)
-            @world.setGravity(::Org::Jbox2d::Common::Vec2.new(gravityX, gravityY))
+            @world.setGravity(::Org::Jbox2d::Common::Vec2.of(gravityX, gravityY))
             @world.setAutoClearForces(false)
         end
         @frame = ((((@frame + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -270,7 +270,7 @@ class GDPhysicsWorld
         x = x.to_f
         y = y.to_f
         if @frame == 1
-            @templates.get(anyType).anchors.put(point, ::Org::Jbox2d::Common::Vec2.new(x, y))
+            @templates.get(anyType).anchors.put(point, ::Org::Jbox2d::Common::Vec2.of(x, y))
         end
     end
     
@@ -296,7 +296,7 @@ class GDPhysicsWorld
     def point(x, y)
         x = x.to_f
         y = y.to_f
-        return ::Org::Jbox2d::Common::Vec2.new((x / @scale), (y / @scale))
+        return ::Org::Jbox2d::Common::Vec2.of((x / @scale), (y / @scale))
     end
     
 
@@ -327,7 +327,7 @@ class GDPhysicsWorld
             rectangle = ::Org::Jbox2d::Collision::Shapes::PolygonShape.new()
             w = (config.width > 0.0 ? config.width : anyType.width)
             h = (config.height > 0.0 ? config.height : anyType.height)
-            rectangle.setAsBox(((0.1).java_max(w) * 0.5 / @scale), ((0.1).java_max(h) * 0.5 / @scale), self.point(config.offsetX, config.offsetY), 0)
+            rectangle.setAsOrientedBox(((0.1).java_max(w) * 0.5 / @scale), ((0.1).java_max(h) * 0.5 / @scale), self.point(config.offsetX, config.offsetY), 0)
             config.fixture.shape = rectangle
         end
         body.createFixture(config.fixture)
@@ -371,7 +371,7 @@ class GDPhysicsWorld
         gear.joint2 = second
         gear.bodyA = first.getBodyB()
         gear.bodyB = second.getBodyB()
-        gear.ratio = (data.p(4).isEmpty() ? 1 : (data.n(4)).to_f)
+        gear.ratio = (data.p(4).length() == 0 ? 1 : (data.n(4)).to_f)
         gear.collideConnected = GDPhysicsJoints.enabled(data.p(5))
         return self.add(@world.createJoint(gear))
     end
@@ -397,22 +397,25 @@ class GDPhysicsWorld
         joint = @joints.get(id)
         if @drives.containsKey(joint)
             drive = @drives.get(joint)
-            case property
-            when "MotorJointOffsetX"
-                    return drive.offset.x * @scale
-            when "MotorJointOffsetY"
-                    return drive.offset.y * @scale
-            when "MotorJointAngularOffset"
-                    return ((drive.angle) * 180 / Math::PI)
-            when "MotorJointMaxForce"
-                    return drive.force
-            when "MotorJointMaxTorque"
-                    return drive.torque
-            when "MotorJointCorrectionFactor"
-                    return drive.correction
-            else
-                    return 0.0
+            if ("MotorJointOffsetX" == property)
+                return drive.offset.x * @scale
             end
+            if ("MotorJointOffsetY" == property)
+                return drive.offset.y * @scale
+            end
+            if ("MotorJointAngularOffset" == property)
+                return ((drive.angle) * 180 / Math::PI)
+            end
+            if ("MotorJointMaxForce" == property)
+                return drive.force
+            end
+            if ("MotorJointMaxTorque" == property)
+                return drive.torque
+            end
+            if ("MotorJointCorrectionFactor" == property)
+                return drive.correction
+            end
+            return 0.0
         end
         return GDPhysicsJointSettings.read(@joints, joint, property, @scale, @inverseStep)
     end
@@ -460,7 +463,7 @@ class GDPhysicsWorld
         elsif @drives.containsKey(joint)
             drive = @drives.get(joint)
             if (property == "MotorJointOffset")
-                drive.offset.set((data.n(3)).to_f / @scale, (data.n(4)).to_f / @scale)
+                drive.offset.setXY((data.n(3)).to_f / @scale, (data.n(4)).to_f / @scale)
             else
                 value = (data.speedValue(self.jointValue(property, id), 3)).to_f
                 if (property == "MotorJointMaxForce") && value >= 0.0
@@ -718,7 +721,7 @@ class GDPhysicsWorld
         y = y.to_f
         px = px.to_f
         py = py.to_f
-        self.body(layer).applyLinearImpulse(::Org::Jbox2d::Common::Vec2.new(x, y), self.point(px, py))
+        self.body(layer).applyLinearImpulse(::Org::Jbox2d::Common::Vec2.of(x, y), self.point(px, py))
     end
     
 
@@ -727,7 +730,7 @@ class GDPhysicsWorld
         y = y.to_f
         px = px.to_f
         py = py.to_f
-        self.body(layer).applyForce(::Org::Jbox2d::Common::Vec2.new(x, y), self.point(px, py))
+        self.body(layer).applyForce(::Org::Jbox2d::Common::Vec2.of(x, y), self.point(px, py))
     end
     
 
@@ -828,7 +831,7 @@ class GDPhysicsWorld
                 next
             end
             config = entry.config
-            if !(config.activationName.isEmpty())
+            if config.activationName.length() > 0
                 active = state.enabled(layer, config.activationName)
                 if entry.body.isActive() != active
                     if active

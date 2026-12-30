@@ -19,6 +19,7 @@ class GDPhysicsWorld:
 
         def _init_fields(self) -> None:
             from java.util.HashMap import HashMap
+            from org.jbox2d.common.Vec2 import Vec2
             from org.jbox2d.dynamics.BodyDef import BodyDef
             from org.jbox2d.dynamics.FixtureDef import FixtureDef
             self.activationName: str = ""
@@ -76,11 +77,11 @@ class GDPhysicsWorld:
         def __init__(self, data: GDInstruction, scale: float) -> None:
             from org.jbox2d.common.Vec2 import Vec2
             __class__._init_fields(self)
-            self.offset = Vec2((float(data.n(3)) / scale if scale else java_fdiv(float(data.n(3)), scale)), (float(data.n(4)) / scale if scale else java_fdiv(float(data.n(4)), scale)))
+            self.offset = Vec2.of((float(data.n(3)) / scale if scale else java_fdiv(float(data.n(3)), scale)), (float(data.n(4)) / scale if scale else java_fdiv(float(data.n(4)), scale)))
             self.angle = math.radians(data.n(5))
             self.force = float(max(0, data.n(6)))
             self.torque = float(max(0, data.n(7)))
-            self.correction = (0.3 if java_predicate(data.p(8), "isEmpty") else float(max(0, min(1, data.n(8)))))
+            self.correction = (0.3 if len(data.p(8)) == 0 else float(max(0, min(1, data.n(8)))))
         
 
         def step(self, joint: Joint, dt: float) -> None:
@@ -111,11 +112,13 @@ class GDPhysicsWorld:
         from java.util.ArrayList import ArrayList
         from java.util.HashMap import HashMap
         from java.util.IdentityHashMap import IdentityHashMap
+        from org.allbinary.game.layer.GDGameLayer import GDGameLayer
         from org.jbox2d.common.Vec2 import Vec2
         from org.jbox2d.dynamics.BodyDef import BodyDef
         from org.jbox2d.dynamics.World import World
+        from org.jbox2d.dynamics.joints.Joint import Joint
         self.pool: GDPhysicsPool = GDPhysicsPool()
-        self.world: World = World(Vec2(0, 9.8), self.pool)
+        self.world: World = World.withPool(Vec2.of(0.0, 9.8), self.pool)
         self.fixed: Body = self.world.createBody(BodyDef())
         self.bodies: IdentityHashMap[GDGameLayer, Entry] = IdentityHashMap()
         self.contactQueries: ArrayList[Entry] = ArrayList()
@@ -154,7 +157,7 @@ class GDPhysicsWorld:
 
     def gravity(self, x: float, y: float) -> None:
         from org.jbox2d.common.Vec2 import Vec2
-        self.world.setGravity(Vec2(x, y))
+        self.world.setGravity(Vec2.of(x, y))
         for entry in self.bodies.values():
             entry.body.setAwake(True)
     
@@ -176,7 +179,7 @@ class GDPhysicsWorld:
         entry.angle = anyType.Angle()
         entry.body.setTransform(self.center(anyType), math.radians(entry.angle))
         entry.body.setLinearVelocity(Vec2())
-        entry.body.setAngularVelocity(0)
+        entry.body.setAngularVelocity(0.0)
         entry.body.setAwake(True)
     
 
@@ -185,7 +188,7 @@ class GDPhysicsWorld:
         self.cameraTargets.clear()
         if self.frame == 0:
             self.scale = (scale if scale > 0.0 else 100)
-            self.world.setGravity(Vec2(gravityX, gravityY))
+            self.world.setGravity(Vec2.of(gravityX, gravityY))
             self.world.setAutoClearForces(False)
         self.frame = self.frame + 1 if self.frame != 2147483647 else -2147483648
     
@@ -240,7 +243,7 @@ class GDPhysicsWorld:
     def anchor(self, anyType: str, point: str, x: float, y: float) -> None:
         from org.jbox2d.common.Vec2 import Vec2
         if self.frame == 1:
-            self.templates.get(anyType).anchors.put(point, Vec2(x, y))
+            self.templates.get(anyType).anchors.put(point, Vec2.of(x, y))
     
 
     def hasAnchor(self, layer: GDGameLayer, name: str) -> bool:
@@ -264,7 +267,7 @@ class GDPhysicsWorld:
 
     def point(self, x: float, y: float) -> Vec2:
         from org.jbox2d.common.Vec2 import Vec2
-        return Vec2(((x / self.scale if self.scale else java_fdiv(x, self.scale))), ((y / self.scale if self.scale else java_fdiv(y, self.scale))))
+        return Vec2.of(((x / self.scale if self.scale else java_fdiv(x, self.scale))), ((y / self.scale if self.scale else java_fdiv(y, self.scale))))
     
 
     def center(self, anyType: GDObject) -> Vec2:
@@ -298,7 +301,7 @@ class GDPhysicsWorld:
             rectangle: PolygonShape = PolygonShape()
             w: float = (config.width if config.width > 0.0 else anyType.width)
             h: float = (config.height if config.height > 0.0 else anyType.height)
-            rectangle.setAsBox(((java_fmax(0.1, w) * 0.5 / self.scale if self.scale else java_fdiv(java_fmax(0.1, w) * 0.5, self.scale))), ((java_fmax(0.1, h) * 0.5 / self.scale if self.scale else java_fdiv(java_fmax(0.1, h) * 0.5, self.scale))), self.point(config.offsetX, config.offsetY), 0)
+            rectangle.setAsOrientedBox(((java_fmax(0.1, w) * 0.5 / self.scale if self.scale else java_fdiv(java_fmax(0.1, w) * 0.5, self.scale))), ((java_fmax(0.1, h) * 0.5 / self.scale if self.scale else java_fdiv(java_fmax(0.1, h) * 0.5, self.scale))), self.point(config.offsetX, config.offsetY), 0.0)
             config.fixture.shape = rectangle
         body.createFixture(config.fixture)
         entry: Entry = GDPhysicsWorld.Entry(body, config, anyType)
@@ -347,7 +350,7 @@ class GDPhysicsWorld:
         gear.joint2 = second
         gear.bodyA = first.getBodyB()
         gear.bodyB = second.getBodyB()
-        gear.ratio = (1 if java_predicate(data.p(4), "isEmpty") else float(data.n(4)))
+        gear.ratio = (1 if len(data.p(4)) == 0 else float(data.n(4)))
         gear.collideConnected = GDPhysicsJoints.enabled(data.p(5))
         return self.add(self.world.createJoint(gear))
     
@@ -373,21 +376,19 @@ class GDPhysicsWorld:
         joint: Joint = self.joints.get(id)
         if self.drives.containsKey(joint):
             drive: Drive = self.drives.get(joint)
-            switch_value = property
-            if switch_value in ("MotorJointOffsetX",):
-                    return drive.offset.x * self.scale
-            elif switch_value in ("MotorJointOffsetY",):
-                    return drive.offset.y * self.scale
-            elif switch_value in ("MotorJointAngularOffset",):
-                    return math.degrees(drive.angle)
-            elif switch_value in ("MotorJointMaxForce",):
-                    return drive.force
-            elif switch_value in ("MotorJointMaxTorque",):
-                    return drive.torque
-            elif switch_value in ("MotorJointCorrectionFactor",):
-                    return drive.correction
-            else:
-                    return 0.0
+            if java_equals("MotorJointOffsetX", property):
+                return drive.offset.x * self.scale
+            if java_equals("MotorJointOffsetY", property):
+                return drive.offset.y * self.scale
+            if java_equals("MotorJointAngularOffset", property):
+                return math.degrees(drive.angle)
+            if java_equals("MotorJointMaxForce", property):
+                return drive.force
+            if java_equals("MotorJointMaxTorque", property):
+                return drive.torque
+            if java_equals("MotorJointCorrectionFactor", property):
+                return drive.correction
+            return 0.0
         return GDPhysicsJointSettings.read(self.joints, joint, property, self.scale, self.inverseStep)
     
 
@@ -433,7 +434,7 @@ class GDPhysicsWorld:
         elif self.drives.containsKey(joint):
             drive: Drive = self.drives.get(joint)
             if java_equals(property, "MotorJointOffset"):
-                drive.offset.set((float(data.n(3)) / self.scale if self.scale else java_fdiv(float(data.n(3)), self.scale)), (float(data.n(4)) / self.scale if self.scale else java_fdiv(float(data.n(4)), self.scale)))
+                drive.offset.setXY((float(data.n(3)) / self.scale if self.scale else java_fdiv(float(data.n(3)), self.scale)), (float(data.n(4)) / self.scale if self.scale else java_fdiv(float(data.n(4)), self.scale)))
             else:
                 value: float = float(data.speedValue(self.jointValue(property, id), 3))
                 if java_equals(property, "MotorJointMaxForce") and value >= 0.0:
@@ -516,7 +517,7 @@ class GDPhysicsWorld:
     def stationary(self, layer: GDGameLayer) -> bool:
         from org.allbinary.game.layer.GDGameLayer import GDGameLayer
         from org.jbox2d.dynamics.BodyType import BodyType
-        return self.body(layer).getType() == BodyType.STATIC
+        return self.body(layer).getType() is BodyType.STATIC
     
 
     def stationaryMode(self, layer: GDGameLayer) -> None:
@@ -531,7 +532,7 @@ class GDPhysicsWorld:
         body: Body = self.body(layer)
         if java_predicate(body, "isFixedRotation") != fixed:
             if fixed:
-                body.setAngularVelocity(0)
+                body.setAngularVelocity(0.0)
             body.setFixedRotation(fixed)
             body.setAwake(True)
     
@@ -653,13 +654,13 @@ class GDPhysicsWorld:
     def impulseAt(self, layer: GDGameLayer, x: float, y: float, px: float, py: float) -> None:
         from org.allbinary.game.layer.GDGameLayer import GDGameLayer
         from org.jbox2d.common.Vec2 import Vec2
-        self.body(layer).applyLinearImpulse(Vec2(x, y), self.point(px, py))
+        self.body(layer).applyLinearImpulse(Vec2.of(x, y), self.point(px, py))
     
 
     def forceAt(self, layer: GDGameLayer, x: float, y: float, px: float, py: float) -> None:
         from org.allbinary.game.layer.GDGameLayer import GDGameLayer
         from org.jbox2d.common.Vec2 import Vec2
-        self.body(layer).applyForce(Vec2(x, y), self.point(px, py))
+        self.body(layer).applyForce(Vec2.of(x, y), self.point(px, py))
     
 
     def dynamic(self, layer: GDGameLayer) -> None:
@@ -735,14 +736,14 @@ class GDPhysicsWorld:
                 joints: Iterator[Joint] = self.joints.values().iterator()
                 while java_predicate(joints, "hasNext"):
                     joint: Joint = joints.next()
-                    if joint.getBodyB() == entry.body or joint.getBodyA() == entry.body:
+                    if joint.getBodyB() is entry.body or joint.getBodyA() is entry.body:
                         self.drives.remove(joint)
                         joints.remove()
                 self.world.destroyBody(entry.body)
                 it.remove()
                 continue
             config: Config = entry.config
-            if not (java_predicate(config.activationName, "isEmpty")):
+            if len(config.activationName) > 0:
                 active: bool = state.enabled(layer, config.activationName)
                 if java_predicate(entry.body, "isActive") != active:
                     if active:
@@ -790,12 +791,12 @@ class GDPhysicsWorld:
         self.world.clearForces()
         for layer in self.bodies.keySet():
             entry: Entry = self.bodies.get(layer)
-            if not (java_predicate(entry.body, "isActive")) or entry.body.getType() == BodyType.STATIC:
+            if not (java_predicate(entry.body, "isActive")) or entry.body.getType() is BodyType.STATIC:
                 continue
             anyType: GDObject = layer.gdObject
             position: Vec2 = entry.body.getPosition()
-            entry.x = java_round(position.x * self.scale - float(anyType.width) * 0.5)
-            entry.y = java_round(position.y * self.scale - float(anyType.height) * 0.5)
+            entry.x = java_round(position.x * self.scale - float(anyType.width) * 0.5, 32)
+            entry.y = java_round(position.y * self.scale - float(anyType.height) * 0.5, 32)
             entry.angle = ((int(java_round(java_frem(math.degrees(entry.body.getAngle()), 360.0))) + 32768) % 65536 - 32768)
             layer.setPosition(entry.x, entry.y, layer.getZP())
             if entry.angle != anyType.Angle():

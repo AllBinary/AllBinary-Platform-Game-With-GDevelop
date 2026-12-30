@@ -15,6 +15,7 @@
 
 ; jclass GDGameGameInputMappingFactory extends Object
 ; jfield GDGameGameInputMappingFactory gameInputMappingArray
+; jreflect GDGameGameInputMappingFactory gameInputMappingArray:2:GameInputMapping[]
 ; jfref GDGameGameInputMappingFactory gameInputMappingArray:GameInputMapping[]
 section .data
 g_GDGameGameInputMappingFactory__sinit: dq 0

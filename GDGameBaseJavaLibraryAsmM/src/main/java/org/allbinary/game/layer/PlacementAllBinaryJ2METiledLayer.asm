@@ -15,6 +15,7 @@
 
 ; jclass PlacementAllBinaryJ2METiledLayer extends AllBinaryJ2METiledLayer
 ; jfield PlacementAllBinaryJ2METiledLayer colorArray
+; jreflect PlacementAllBinaryJ2METiledLayer colorArray:18:int[]
 ; jfref PlacementAllBinaryJ2METiledLayer colorArray:int[]
 section .data
 g_PlacementAllBinaryJ2METiledLayer__sinit: dq 0

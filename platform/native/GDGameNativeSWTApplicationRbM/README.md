@@ -1,5 +1,7 @@
 # Ruby desktop SWT game
 
+The shared JBox2D physics sources are loaded from `working_thirdpartyruby/physics/jbox2d/jbox2d-libraryRb`. The package includes the upstream license at `licenses/jbox2d/LICENSE`.
+
 Run GDGenerator with `-language=Rb` from GDToolJavaLibraryM when changing Mini Space invaders. The direct templates target the current two layouts and event structure. The other game modules come from the Ruby converter.
 
 Use Windows x64 with RubyInstaller 4.0 and Devkit, the platform's ffi gem compiled for x64-mingw-ucrt, a JDK with Java source-file launch, the sibling shared Ruby platform checkouts, installed Ruby platform artifacts and existing GDGamesP SWT resources. The default Ruby installation is C:/Ruby40-x64. Supply `-Druby.home` for another location. Set `$gems` to the directory containing the native ffi gem and `$output` to a fresh absolute scratch directory. Run in this project.

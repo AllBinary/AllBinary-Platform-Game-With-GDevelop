@@ -3,6 +3,7 @@
 
 ; jclass GDUpgradePicker extends Object
 ; jfield GDUpgradePicker cards originalTitle originalSubtitle originalRerollText originalCount spacing pause darken escape lastFrame pickedFrame rerollFrame picked focused bounds opened previousScale title subtitle rerollText rerolls
+; jreflect GDUpgradePicker cards:18:ArrayList originalTitle:18:String originalSubtitle:18:String originalRerollText:18:String originalCount:18:int spacing:18:int pause:18:boolean darken:18:boolean escape:18:boolean lastFrame:2:long pickedFrame:2:long rerollFrame:2:long picked:2:String focused:2:int bounds:2:int[] opened:2:boolean previousScale:2:double title:0:String subtitle:0:String rerollText:0:String rerolls:0:int
 ; jprim GDUpgradePicker originalCount spacing pause darken escape lastFrame pickedFrame rerollFrame focused opened previousScale rerolls
 ; jfref GDUpgradePicker cards:ArrayList originalTitle:String originalSubtitle:String originalRerollText:String picked:String bounds:int[] title:String subtitle:String rerollText:String
 section .data
@@ -3288,6 +3289,7 @@ f_GDUpgradePicker__m_paint_5__pOIIII__xGraphics_int_int_int_int: ; jsig IIIIII>I
 
 ; jclass GDUpgradePicker_Card extends Object
 ; jfield GDUpgradePicker_Card id title description icon rarity badge stat
+; jreflect GDUpgradePicker_Card id:16:String title:16:String description:16:String icon:16:String rarity:16:String badge:16:String stat:16:String
 ; jfref GDUpgradePicker_Card id:String title:String description:String icon:String rarity:String badge:String stat:String
 ; jouter GDUpgradePicker_Card GDUpgradePicker
 section .data

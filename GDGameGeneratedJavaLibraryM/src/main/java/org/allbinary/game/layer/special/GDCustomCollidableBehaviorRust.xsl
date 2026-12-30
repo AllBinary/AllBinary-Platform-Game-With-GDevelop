@@ -16,7 +16,7 @@
 <xsl:param name="GD_DURATION"/>
 <xsl:param name="GD_FILE_NAME"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="true()"><xsl:call-template name="fragment0"/></xsl:when>
+<xsl:when test="true()"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDCustomCollidableBehavior</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -68,13 +68,22 @@ pub struct GDCustomCollidableBehavior {
     pub conditionWIthGroupActions: Option&lt;Rc&lt;RefCell&lt;GDConditionWithGroupActions&gt;&gt;&gt;,
 }
 
+impl crate::org::allbinary::game::collision::CollidableInterface::CollidableInterface for GDCustomCollidableBehavior {
+    fn isCollidable(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;) -&gt; bool { crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehavior::isCollidable(crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::as_CollidableBaseBehavior_mut(self), p1) }
+    fn isCollision(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;, mut collisionLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;) -&gt; bool { Self::isCollision(self, ownerLayer, collisionLayer) }
+    fn collide(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;, mut collisionLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;) { Self::collide(self, ownerLayer, collisionLayer) }
+    fn getCollisionTypeWith(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::collision::CollisionType::CollisionType&gt;&gt;&gt; { crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehavior::getCollisionTypeWith(crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::as_CollidableBaseBehavior_mut(self), p1) }
+}
+impl crate::org::allbinary::layer::NamedInterface::NamedInterface for GDCustomCollidableBehavior {
+    fn getName(&amp;mut self) -&gt; String { crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehavior::getName(crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::as_CollidableBaseBehavior_mut(self)) }
+}
 
 impl GDCustomCollidableBehavior {
     
 
     pub fn new_struct(mut collidableBehavior: Option&lt;Rc&lt;RefCell&lt;GDConditionWithGroupActions&gt;&gt;&gt;, mut collidable: bool) -&gt; Self {
         let mut this = Self {
-            base: CollidableBaseBehavior::new_struct1(collidable.clone()),
+            base: CollidableBaseBehavior::new_struct(collidable.clone()),
             stringUtil: None,
             conditionWIthGroupActions: None,
         };
@@ -85,19 +94,19 @@ impl GDCustomCollidableBehavior {
     }
 
     pub fn new(mut collidableBehavior: Option&lt;Rc&lt;RefCell&lt;GDConditionWithGroupActions&gt;&gt;&gt;, mut collidable: bool) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(collidableBehavior, collidable))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(collidableBehavior, collidable)))))
     }
     
 
-    pub fn isCollision(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;CollidableCompositeLayer&gt;&gt;&gt;, mut collisionLayer: Option&lt;Rc&lt;RefCell&lt;CollidableCompositeLayer&gt;&gt;&gt;) -&gt; bool {
-        let mut collisionMaskCustomGameLayer: Option&lt;Rc&lt;RefCell&lt;GDCustomGameLayer&gt;&gt;&gt; = ((collisionLayer).clone());
+    pub fn isCollision(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;, mut collisionLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;) -&gt; bool {
+        let mut collisionMaskCustomGameLayer: Option&lt;Rc&lt;RefCell&lt;GDCustomGameLayer&gt;&gt;&gt; = ((collisionLayer).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;GDCustomGameLayer&gt;() }, "ClassCastException: not a GDCustomGameLayer"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;GDCustomGameLayer&gt;) } }));
         return { let java_arguments = (ownerLayer.clone(), collisionLayer.clone(),); self.base.isCollision(java_arguments.0, java_arguments.1) };
     }
     
 
-    pub fn isCollision2(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;CollidableCompositeLayer&gt;&gt;&gt;, mut collisionLayer: Option&lt;Rc&lt;RefCell&lt;CollidableCompositeLayer&gt;&gt;&gt;) -&gt; bool {
-        if jcall!(({ let java_field = jcall!(({ let java_field = jcall!(((jcall!(collisionLayer).getCollidableInferface()).clone())).conditionWIthGroupActions.clone(); java_field })).groupWithActionsList.clone(); java_field })).size() &gt; 0 {
-            if !match (&amp;jcall!(ownerLayer).getGroupInterface()[(0) as usize], &amp;jcall!(collisionLayer).getGroupInterface()[(0) as usize]) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+    pub fn isCollision2(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;, mut collisionLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;) -&gt; bool {
+        if { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(({ let java_field = jcall!((({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(collisionLayer)) }).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;GDCustomCollidableBehavior&gt;() }, "ClassCastException: not a GDCustomCollidableBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;GDCustomCollidableBehavior&gt;) } }))).conditionWIthGroupActions.clone(); java_field })).groupWithActionsList.clone(); java_field }))) } &gt; 0 {
+            if !match (&amp;{ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(jcall!(ownerLayer)) }[(0) as usize], &amp;{ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(jcall!(collisionLayer)) }[(0) as usize]) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
                 return { let java_arguments = (ownerLayer.clone(), collisionLayer.clone(),); self.base.isCollision(java_arguments.0, java_arguments.1) };
             }
         } else {
@@ -107,22 +116,26 @@ impl GDCustomCollidableBehavior {
     
 
     // throws Exception
-    pub fn collide(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;CollidableCompositeLayer&gt;&gt;&gt;, mut collisionLayer: Option&lt;Rc&lt;RefCell&lt;CollidableCompositeLayer&gt;&gt;&gt;) {
-        if jcall!(((collisionLayer).clone() /* as CollidableDestroyableDamageableLayer */)).isDestroyed() {
+    pub fn collide(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;, mut collisionLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;) {
+        if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(((collisionLayer).clone().map(|reference| crate::java::lang::JavaSelf::java_self::&lt;dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn&gt;(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"))))) } {
             return;
         }
-        if jcall!(((ownerLayer).clone() /* as CollidableDestroyableDamageableLayer */)).isDestroyed() {
+        if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(((ownerLayer).clone().map(|reference| crate::java::lang::JavaSelf::java_self::&lt;dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn&gt;(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"))))) } {
             return;
         }
-        if jcall!(({ let java_field = jcall!(self.conditionWIthGroupActions).groupWithActionsList.clone(); java_field })).size() &gt; 0 {
-            let mut groupInterfaceArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;Group&gt;&gt;&gt;&gt; = jcall!(collisionLayer).getGroupInterface();
-            let mut size: i32 = (groupInterfaceArray.len() as i32).clone();
+        if { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.conditionWIthGroupActions).groupWithActionsList.clone(); java_field }))) } &gt; 0 {
+            let mut groupInterfaceArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;Group&gt;&gt;&gt;&gt; = { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(jcall!(collisionLayer)) };
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>            let mut size: i32 = (groupInterfaceArray.len() as i32).clone();
             let mut indexOfGroup: i32 = 0;
-            let mut node: Option&lt;Rc&lt;RefCell&lt;GDNode&gt;&gt;&gt; = None;
+            let mut node: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = None;
             for index in (0..size) {
-                indexOfGroup = { let java_value = (jcall!(({ let java_field = jcall!(self.conditionWIthGroupActions).groupWithActionsList.clone(); java_field })).indexOf(groupInterfaceArray[(index) as usize].clone())).clone(); java_value };
+                indexOfGroup = { let java_value = (jcall!(({ let java_field = jcall!(self.conditionWIthGroupActions).groupWithActionsList.clone(); java_field })).indexOf(crate::java_into_object(groupInterfaceArray[(index) as usize].clone()))).clone(); java_value };
                 if indexOfGroup &gt;= 0 {
-                    node = { let java_value = (((jcall!(({ let java_field = jcall!(self.conditionWIthGroupActions).actionForGroupsList.clone(); java_field })).get(indexOfGroup.clone())).clone() /* as GDNode */)).clone(); java_value };
+                    node = { let java_value = (({ let erased = ({ let java_arguments = (indexOfGroup.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(({ let java_field = jcall!(self.conditionWIthGroupActions).actionForGroupsList.clone(); java_field })), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layout::GDNode::GDNode&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;) }) })).clone(); java_value };
                     if true {
                         panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
                     }
@@ -138,29 +151,53 @@ impl GDCustomCollidableBehavior {
     }
     
 
-    pub fn isCollisionInterface(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;CollidableCompositeLayer&gt;&gt;&gt;, mut collidableInterfaceCompositeInterface: Option&lt;Rc&lt;RefCell&lt;dyn CollidableInterfaceCompositeInterface&gt;&gt;&gt;) -&gt; bool {
+    pub fn isCollisionInterface(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;, mut collidableInterfaceCompositeInterface: Option&lt;Rc&lt;RefCell&lt;dyn CollidableInterfaceCompositeInterface&gt;&gt;&gt;) -&gt; bool {
         ForcedLogUtil::log(String::from("No Longer Used"), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())));
         return false;
     }
     
 
     // throws Exception
-    pub fn collideInterface(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;CollidableCompositeLayer&gt;&gt;&gt;, mut collidableInterfaceCompositeInterface: Option&lt;Rc&lt;RefCell&lt;dyn CollidableInterfaceCompositeInterface&gt;&gt;&gt;) {
+    pub fn collideInterface(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;, mut collidableInterfaceCompositeInterface: Option&lt;Rc&lt;RefCell&lt;dyn CollidableInterfaceCompositeInterface&gt;&gt;&gt;) {
         ForcedLogUtil::log(String::from("No Longer Used"), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())));
     }
     
 
-    pub fn toString(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;CollidableCompositeLayer&gt;&gt;&gt;, mut collisionLayer: Option&lt;Rc&lt;RefCell&lt;CollidableCompositeLayer&gt;&gt;&gt;, mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt;) -&gt; String {
-        let mut size: i32 = (jcall!(ownerLayer).getGroupInterface().len() as i32).clone();
+    pub fn toString(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;, mut collisionLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;, mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt;) -&gt; String {
+        let mut size: i32 = ({ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(jcall!(ownerLayer)) }.len() as i32).clone();
         for index in (0..size) {
-            jcall!(stringBuilder).append({ let java_receiver = self.stringUtil.clone(); let java_arguments = (jcall!(ownerLayer).getGroupInterface()[(index) as usize].clone(),); let java_result = jcall!(java_receiver).toString(java_arguments.0); java_result });
+            { let java_receiver = stringBuilder.clone(); let java_arguments = ({ let java_argument = { let java_receiver = self.stringUtil.clone(); let java_arguments = (crate::java_into_object({ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(jcall!(ownerLayer)) }[(index) as usize].clone()),); let java_result = jcall!(java_receiver).toString(java_arguments.0); java_result }; java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         }
         jcall!(stringBuilder).append(String::from(" != "));
-        size = { let java_value = ((jcall!(collisionLayer).getGroupInterface().len() as i32)).clone(); java_value }.clone();
+        size = { let java_value = (({ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(jcall!(collisionLayer)) }.len() as i32)).clone(); java_value }.clone();
         for index in (0..size) {
-            jcall!(stringBuilder).append({ let java_receiver = self.stringUtil.clone(); let java_arguments = (jcall!(collisionLayer).getGroupInterface()[(index) as usize].clone(),); let java_result = jcall!(java_receiver).toString(java_arguments.0); java_result });
+            { let java_receiver = stringBuilder.clone(); let java_arguments = ({ let java_argument = { let java_receiver = self.stringUtil.clone(); let java_arguments = (crate::java_into_object({ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(jcall!(collisionLayer)) }[(index) as usize].clone()),); let java_result = jcall!(java_receiver).toString(java_arguments.0); java_result }; java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         }
         return jcall!(stringBuilder).toString();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::collision::CollidableInterface::CollidableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::collision::CollidableInterface::CollidableInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::layer::NamedInterface::NamedInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::NamedInterface::NamedInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDCustomCollidableBehavior CollidableBaseBehavior ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDCustomCollidableBehavior CollidableBaseBehavior ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: CollidableBaseBehavior::default_struct(),
+            stringUtil: None,
+            conditionWIthGroupActions: None,
+        }
     }
 }
 impl std::ops::Deref for GDCustomCollidableBehavior {
@@ -171,6 +208,14 @@ impl std::ops::DerefMut for GDCustomCollidableBehavior {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn for GDCustomCollidableBehavior {
+    fn as_CollidableBaseBehavior(&amp;self) -&gt; &amp;crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehavior { &amp;self.base }
+    fn as_CollidableBaseBehavior_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehavior { &amp;mut self.base }
+    fn collide(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;, mut collisionLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;) { Self::collide(self, ownerLayer, collisionLayer) }
+    fn isCollision(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;, mut collisionLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;) -&gt; bool { Self::isCollision(self, ownerLayer, collisionLayer) }
+    fn isCollisionInterface(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;, mut collidableInterfaceCompositeInterface: Option&lt;Rc&lt;RefCell&lt;dyn CollidableInterfaceCompositeInterface&gt;&gt;&gt;) -&gt; bool { Self::isCollisionInterface(self, ownerLayer, collidableInterfaceCompositeInterface) }
+    fn collideInterface(&amp;mut self, mut ownerLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;&gt;, mut collidableInterfaceCompositeInterface: Option&lt;Rc&lt;RefCell&lt;dyn CollidableInterfaceCompositeInterface&gt;&gt;&gt;) { Self::collideInterface(self, ownerLayer, collidableInterfaceCompositeInterface) }
+}
 
 
 </xsl:text>

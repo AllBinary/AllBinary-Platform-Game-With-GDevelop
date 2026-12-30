@@ -28,6 +28,7 @@
 
 ; jclass GD0SpecialAnimationBuilder extends SpecialAnimation
 ; jfield GD0SpecialAnimationBuilder nullUtil arrayUtil pointFactory basicColorUtil smallBasicColorCacheFactory gameTickDisplayInfoSingleton smallIntegerSingletonFactory gameGlobalsFactory objectStrings gdNodeStatsFactory gdUtil gameGlobals gdExtensionGDNodes globals gdGlobalsObjectsFactory gdObjectsFactory
+; jreflect GD0SpecialAnimationBuilder nullUtil:18:NullUtil arrayUtil:18:ArrayUtil pointFactory:18:PointFactory basicColorUtil:18:BasicColorUtil smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory gameGlobalsFactory:18:GameGlobalsFactory objectStrings:18:GDObjectStrings gdNodeStatsFactory:18:BaseGDNodeStats gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD0SpecialAnimationGlobals gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory gdObjectsFactory:18:GD0GDObjectsFactory
 ; jfref GD0SpecialAnimationBuilder nullUtil:NullUtil arrayUtil:ArrayUtil pointFactory:PointFactory basicColorUtil:BasicColorUtil smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory gameGlobalsFactory:GameGlobalsFactory objectStrings:GDObjectStrings gdNodeStatsFactory:BaseGDNodeStats gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD0SpecialAnimationGlobals gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory gdObjectsFactory:GD0GDObjectsFactory
 section .data
 g_GD0SpecialAnimationBuilder__sinit: dq 0
@@ -420,7 +421,11 @@ f_GD0SpecialAnimationBuilder__m_createSpecialAnimationImageResources_0: ; jsig I
     push rax
     push qword [rbp+16]
     push qword [rbp+16]
-    call f_GD0SpecialAnimationBuilder__uget_commonStrings ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    call f_GD0SpecialAnimationBuilder__uget_commonStrings ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
@@ -450,11 +455,7 @@ f_GD0SpecialAnimationBuilder__m_createSpecialAnimationImageResources_0: ; jsig I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    jmp .ret
+    jmp .ret
 .L6:
     push qword [rbp-8]
     push 0
@@ -910,7 +911,11 @@ f_GD0SpecialAnimationBuilder__init_0: ; jsig I&gt;I
     mov [rbp-8], rax
     push qword [rbp+16]
     call f_AnimationBehavior__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>    push rax
     call f_SpecialAnimation__init_1 ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -939,11 +944,7 @@ f_GD0SpecialAnimationBuilder__init_0: ; jsig I&gt;I
     jmp .ret
 .L2:
     call f_GD0LayoutUtil__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>    push rax
+    push rax
     call f_jgetf_scale__of_org_dallbinary_dgame_dcanvas_dGD0LayoutUtil ; jsig I&gt;I
     add rsp, 8
     mov [rbp-16], rax
@@ -1375,7 +1376,11 @@ f_GD0SpecialAnimationBuilder__init_0: ; jsig I&gt;I
     lea rax, [rbp-136]
     push rax
     call f_GD0SpecialAnimationActionGDNodes__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>    push rax
     call f_jr_lset ; jsig III&gt;I
     add rsp, 24
     push qword [rbp-8]
@@ -1404,11 +1409,7 @@ f_GD0SpecialAnimationBuilder__init_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L22:
     push qword [rbp-176]
@@ -1820,7 +1821,11 @@ f_GD0SpecialAnimationBuilder__m_build_0: ; jsig I&gt;I
     call f_jm_process_0 ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L6
@@ -1851,11 +1856,7 @@ f_GD0SpecialAnimationBuilder__m_build_0: ; jsig I&gt;I
     jmp .L2
 .L8:
     call f_BasicArrayListD__new_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>    mov [rbp-80], rax
+    mov [rbp-80], rax
     push qword [rbp-80]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
@@ -2226,6 +2227,7 @@ f_GD0SpecialAnimationBuilder__m_build_0: ; jsig I&gt;I
 
 ; jclass GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener extends GDMotionGestureEventListener
 ; jfield GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener jouter gameGlobalsFactory globals
+; jreflect GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener gameGlobalsFactory:18:GameGlobalsFactory globals:18:GD0SpecialAnimationGlobals
 ; jfref GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener jouter:GD0SpecialAnimationBuilder gameGlobalsFactory:GameGlobalsFactory globals:GD0SpecialAnimationGlobals
 ; jouter GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener GD0SpecialAnimationBuilder
 section .data
@@ -2252,7 +2254,11 @@ f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__clinit:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     call f_GDMotionGestureEventListener__clinit ; jsig &gt;I
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -2288,11 +2294,7 @@ f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__initFie
     call f_GameGlobalsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__uset_gameGlobalsFactory ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -2656,6 +2658,7 @@ f_GD0SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__m_onScr
 
 ; jclass GD0SpecialAnimationBuilder_1 extends GDNode
 ; jfield GD0SpecialAnimationBuilder_1 jouter touchMotionGestureFactory gdUtil gameGlobals
+; jreflect GD0SpecialAnimationBuilder_1 touchMotionGestureFactory:18:TouchMotionGestureFactory gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals
 ; jfref GD0SpecialAnimationBuilder_1 jouter:GD0SpecialAnimationBuilder touchMotionGestureFactory:TouchMotionGestureFactory gdUtil:GDUtil gameGlobals:GDGameGlobals
 ; jouter GD0SpecialAnimationBuilder_1 GD0SpecialAnimationBuilder
 f_GD0SpecialAnimationBuilder_1__clinit: ; jsig &gt;I
@@ -2695,7 +2698,11 @@ f_GD0SpecialAnimationBuilder_1__initFields: ; jsig I&gt;I
     add rsp, 16
     jmp .ret
 .L1:
-    push qword [rbp+16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>    push qword [rbp+16]
     call f_GDUtil__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD0SpecialAnimationBuilder_1__uset_gdUtil ; jsig II&gt;I
@@ -2740,11 +2747,7 @@ f_GD0SpecialAnimationBuilder_1__initFields: ; jsig I&gt;I
 f_GD0SpecialAnimationBuilder_1__new_2: ; jsig II&gt;I
     push rbp
     mov rbp, rsp
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>    sub rsp, 16
+    sub rsp, 16
     call f_GDNode__clinit ; jsig &gt;I
     cmp qword [g_jexc], 0
     je .L0
@@ -2823,6 +2826,7 @@ f_GD0SpecialAnimationBuilder_1__m_processMotion_2__pOO__xMotionGestureEvent_Moti
 
 ; jclass GD0SpecialAnimationBuilder_2 extends GDNode
 ; jfield GD0SpecialAnimationBuilder_2 jouter gdUtil gameGlobals
+; jreflect GD0SpecialAnimationBuilder_2 gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals
 ; jfref GD0SpecialAnimationBuilder_2 jouter:GD0SpecialAnimationBuilder gdUtil:GDUtil gameGlobals:GDGameGlobals
 ; jouter GD0SpecialAnimationBuilder_2 GD0SpecialAnimationBuilder
 f_GD0SpecialAnimationBuilder_2__clinit: ; jsig &gt;I
@@ -3039,6 +3043,7 @@ f_GD0SpecialAnimationBuilder_2__m_processReleased_0: ; jsig I&gt;I
 
 ; jclass GD1SpecialAnimationBuilder extends SpecialAnimation
 ; jfield GD1SpecialAnimationBuilder nullUtil arrayUtil pointFactory basicColorUtil smallBasicColorCacheFactory gameTickDisplayInfoSingleton smallIntegerSingletonFactory gameGlobalsFactory objectStrings gdNodeStatsFactory gdUtil gameGlobals gdExtensionGDNodes globals gdGlobalsObjectsFactory gdObjectsFactory
+; jreflect GD1SpecialAnimationBuilder nullUtil:18:NullUtil arrayUtil:18:ArrayUtil pointFactory:18:PointFactory basicColorUtil:18:BasicColorUtil smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gameTickDisplayInfoSingleton:18:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:18:SmallIntegerSingletonFactory gameGlobalsFactory:18:GameGlobalsFactory objectStrings:18:GDObjectStrings gdNodeStatsFactory:18:BaseGDNodeStats gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD1SpecialAnimationGlobals gdGlobalsObjectsFactory:18:GDGlobalsGDObjectsFactory gdObjectsFactory:18:GD1GDObjectsFactory
 ; jfref GD1SpecialAnimationBuilder nullUtil:NullUtil arrayUtil:ArrayUtil pointFactory:PointFactory basicColorUtil:BasicColorUtil smallBasicColorCacheFactory:SmallBasicColorCacheFactory gameTickDisplayInfoSingleton:GameTickDisplayInfoSingleton smallIntegerSingletonFactory:SmallIntegerSingletonFactory gameGlobalsFactory:GameGlobalsFactory objectStrings:GDObjectStrings gdNodeStatsFactory:BaseGDNodeStats gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD1SpecialAnimationGlobals gdGlobalsObjectsFactory:GDGlobalsGDObjectsFactory gdObjectsFactory:GD1GDObjectsFactory
 section .data
 g_GD1SpecialAnimationBuilder__sinit: dq 0
@@ -3432,7 +3437,11 @@ f_GD1SpecialAnimationBuilder__m_createSpecialAnimationImageResources_0: ; jsig I
     push qword [rbp+16]
     push qword [rbp+16]
     call f_GD1SpecialAnimationBuilder__uget_commonStrings ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>    add rsp, 8
     push rax
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
     add rsp, 8
@@ -3462,11 +3471,7 @@ f_GD1SpecialAnimationBuilder__m_createSpecialAnimationImageResources_0: ; jsig I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>.L6:
+.L6:
     push qword [rbp-8]
     push 0
     call f_jr_fret ; jsig II&gt;I
@@ -3923,7 +3928,11 @@ f_GD1SpecialAnimationBuilder__init_0: ; jsig I&gt;I
     call f_AnimationBehavior__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_SpecialAnimation__init_1 ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -3950,11 +3959,7 @@ f_GD1SpecialAnimationBuilder__init_0: ; jsig I&gt;I
     jmp .ret
 .L2:
     call f_GD1LayoutUtil__s_getInstance_0 ; jsig &gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>    push rax
+    push rax
     call f_jgetf_scale__of_org_dallbinary_dgame_dcanvas_dGD1LayoutUtil ; jsig I&gt;I
     add rsp, 8
     mov [rbp-16], rax
@@ -4388,7 +4393,11 @@ f_GD1SpecialAnimationBuilder__init_0: ; jsig I&gt;I
     lea rax, [rbp-120]
     push rax
     call f_GD1SpecialAnimationExternalObjectEventGDNodes__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    push rax
     call f_jr_lset ; jsig III&gt;I
     add rsp, 24
     push qword [rbp-8]
@@ -4412,11 +4421,7 @@ f_GD1SpecialAnimationBuilder__init_0: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L22
     push qword [rbp-8]
     push 0
@@ -4843,7 +4848,11 @@ f_GD1SpecialAnimationBuilder__m_build_0: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>    test rax, rax
     jz .L8
     jmp .L2
 .L8:
@@ -4867,11 +4876,7 @@ f_GD1SpecialAnimationBuilder__m_build_0: ; jsig I&gt;I
     test rax, rax
     jz .L9
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>    call f_GD1SpecialAnimationBuilder__uget_globals ; jsig I&gt;I
+    call f_GD1SpecialAnimationBuilder__uget_globals ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_anyKeyProcessorArray__of_org_dallbinary_dgame_dcanvas_dGDSceneGlobals ; jsig I&gt;I
@@ -5097,6 +5102,7 @@ f_GD1SpecialAnimationBuilder__m_build_0: ; jsig I&gt;I
 
 ; jclass GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener extends GDMotionGestureEventListener
 ; jfield GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener jouter gameGlobalsFactory globals
+; jreflect GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener gameGlobalsFactory:18:GameGlobalsFactory globals:18:GD1SpecialAnimationGlobals
 ; jfref GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener jouter:GD1SpecialAnimationBuilder gameGlobalsFactory:GameGlobalsFactory globals:GD1SpecialAnimationGlobals
 ; jouter GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener GD1SpecialAnimationBuilder
 section .data
@@ -5271,7 +5277,11 @@ f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__new_1: 
     push qword [rbp-8]
     push qword [rbp-16]
     call f_jr_fret ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -5300,11 +5310,7 @@ f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__m_onMot
     add rsp, 8
     test rax, rax
     sete al
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>    movzx eax, al
+    movzx eax, al
     push rax
     call f_jr_cond ; jsig II&gt;I
     add rsp, 16
@@ -5527,6 +5533,7 @@ f_GD1SpecialAnimationBuilder_local0_MouseBaseMotionGestureEventListener__m_onScr
 
 ; jclass GD1SpecialAnimationBuilder_1 extends GDNode
 ; jfield GD1SpecialAnimationBuilder_1 jouter touchMotionGestureFactory gdUtil gameGlobals
+; jreflect GD1SpecialAnimationBuilder_1 touchMotionGestureFactory:18:TouchMotionGestureFactory gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals
 ; jfref GD1SpecialAnimationBuilder_1 jouter:GD1SpecialAnimationBuilder touchMotionGestureFactory:TouchMotionGestureFactory gdUtil:GDUtil gameGlobals:GDGameGlobals
 ; jouter GD1SpecialAnimationBuilder_1 GD1SpecialAnimationBuilder
 f_GD1SpecialAnimationBuilder_1__clinit: ; jsig &gt;I
@@ -5690,6 +5697,7 @@ f_GD1SpecialAnimationBuilder_1__m_processMotion_2__pOO__xMotionGestureEvent_Moti
 
 ; jclass GD1SpecialAnimationBuilder_2 extends GDNode
 ; jfield GD1SpecialAnimationBuilder_2 jouter gdUtil gameGlobals
+; jreflect GD1SpecialAnimationBuilder_2 gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals
 ; jfref GD1SpecialAnimationBuilder_2 jouter:GD1SpecialAnimationBuilder gdUtil:GDUtil gameGlobals:GDGameGlobals
 ; jouter GD1SpecialAnimationBuilder_2 GD1SpecialAnimationBuilder
 f_GD1SpecialAnimationBuilder_2__clinit: ; jsig &gt;I
@@ -5723,7 +5731,11 @@ f_GD1SpecialAnimationBuilder_2__initFields: ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L1
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -5768,11 +5780,7 @@ f_GD1SpecialAnimationBuilder_2__new_2: ; jsig II&gt;I
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     push jcid_GD1SpecialAnimationBuilder_2
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>    push jsize_GD1SpecialAnimationBuilder_2
+    push jsize_GD1SpecialAnimationBuilder_2
     call f_jnew ; jsig II&gt;I
     add rsp, 16
     mov [rbp-16], rax

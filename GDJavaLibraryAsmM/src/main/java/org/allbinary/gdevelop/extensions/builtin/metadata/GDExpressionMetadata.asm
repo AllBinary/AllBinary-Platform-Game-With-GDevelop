@@ -7,6 +7,7 @@
 
 ; jclass GDExpressionMetadata extends Object
 ; jfield GDExpressionMetadata stringUtil parameterFactory returnType fullname description group smallIconFilename extensionNamespace isPrivate parameterMetadataList shown helpPath
+; jreflect GDExpressionMetadata stringUtil:18:StringUtil parameterFactory:18:GDParameterFactory returnType:17:String fullname:17:String description:17:String group:17:String smallIconFilename:17:String extensionNamespace:17:String isPrivate:17:boolean parameterMetadataList:17:BasicArrayList shown:1:boolean helpPath:1:String
 ; jprim GDExpressionMetadata isPrivate shown
 ; jfref GDExpressionMetadata stringUtil:StringUtil parameterFactory:GDParameterFactory returnType:String fullname:String description:String group:String smallIconFilename:String extensionNamespace:String parameterMetadataList:BasicArrayList helpPath:String
 section .data

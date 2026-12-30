@@ -1977,7 +1977,7 @@ def m_execute_2 (this : JV) (jargs : Array JV) : JM JV := do
                                 break
                             pure ()
                         for jeach26 in (<- JR.elements (<- JR.getInherited this "GDInstruction" "selection")) do
-                            let mut l_owner : JV := jeach26
+                            l_owner := jeach26
                             if JR.truth (<- JR.cand l_selectedOwner (do pure (<- JR.ne l_owner (<- JR.callInherited this "GDInstruction" "sourceLayer_1" #[(<- JR.getInherited this "GDInstruction" "selection")])))) then
                                 continue
                             let _ := (<- JR.call (<- JR.getInherited this "GDInstruction" "variables") "set_3" #[(<- JR.getField l_owner "gdObject"), l_horizontal, l_x])
@@ -5755,7 +5755,7 @@ def m_change_1 (this : JV) (jargs : Array JV) : JM JV := do
                     let _ := (<- JR.callInherited this "GDInstruction" "collect_2" #[(<- JR.call this "p_1" #[(JV.int 2)]), l_fields])
                     let mut l_operation : JV := (<- JR.call this "s_1" #[(JV.int 4)])
                     for jeach94 in (<- JR.elements l_fields) do
-                        let mut l_field : JV := jeach94
+                        l_field := jeach94
                         if JR.truth (JR.not (<- JR.call l_field "isDestroyed_0" #[])) then
                             let _ := (<- JR.call (<- JR.getField l_layer "field") "merge_2" #[(<- JR.getField l_field "field"), l_operation])
                             pure ()
@@ -5785,7 +5785,7 @@ def m_change_1 (this : JV) (jargs : Array JV) : JM JV := do
                     let mut l_fields : JV := (<- JR.new "ArrayList" #[])
                     let _ := (<- JR.callInherited this "GDInstruction" "collect_2" #[(<- JR.call this "p_1" #[(JV.int 2)]), l_fields])
                     for jeach95 in (<- JR.elements l_fields) do
-                        let mut l_field : JV := jeach95
+                        l_field := jeach95
                         if JR.truth (JR.not (<- JR.call l_field "isDestroyed_0" #[])) then
                             let _ := (<- JR.call (<- JR.call (<- JR.getField (<- JR.getInherited this "GDInstruction" "state") "fieldPaths") "get_1" #[l_layer]) "deposit_1" #[(<- JR.getField l_field "field")])
                             pure ()

@@ -3,6 +3,7 @@
 
 ; jclass GDMarchingField extends Object
 ; jfield GDMarchingField cellWidth cellHeight threshold outside interpolated territoryBorder values width height runs bounds dirty hitboxesDirty pixels fill firstRow lastRow floodQueue
+; jreflect GDMarchingField cellWidth:2:double cellHeight:2:double threshold:2:double outside:2:boolean interpolated:2:boolean territoryBorder:2:double values:2:double[][] width:18:int height:18:int runs:2:int[] bounds:2:int[] dirty:2:boolean hitboxesDirty:2:boolean pixels:2:int[] fill:2:int firstRow:2:int lastRow:2:int floodQueue:2:int[]
 ; jprim GDMarchingField cellWidth cellHeight threshold outside interpolated territoryBorder width height dirty hitboxesDirty fill firstRow lastRow
 ; jfref GDMarchingField values:double[][] runs:int[] bounds:int[] pixels:int[] floodQueue:int[]
 section .data

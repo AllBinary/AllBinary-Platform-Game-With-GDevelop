@@ -18,7 +18,7 @@ public final class GDJBox2D {
     }
 
     public GDJBox2D(final float pixelsPerMeter) {
-        if (!(pixelsPerMeter > 0) || !Float.isFinite(pixelsPerMeter)) {
+        if (!(pixelsPerMeter > 0) || Float.isInfinite(pixelsPerMeter)) {
             throw new IllegalArgumentException("Expected a positive finite number of pixels per meter");
         }
         this.pixelsPerMeter = pixelsPerMeter;
@@ -28,11 +28,11 @@ public final class GDJBox2D {
     public float toMeters(final double pixels) { return (float) (pixels / this.pixelsPerMeter); }
     public float toPixels(final float meters) { return meters * this.pixelsPerMeter; }
     public Vec2 toWorld(final double x, final double y) {
-        return new Vec2(this.toMeters(x), this.toMeters(y));
+        return Vec2.of(this.toMeters(x), this.toMeters(y));
     }
 
     public Vec2 toScene(final Vec2 point) {
-        return new Vec2(this.toPixels(point.x), this.toPixels(point.y));
+        return Vec2.of(this.toPixels(point.x), this.toPixels(point.y));
     }
 
     public Vec2 bodyCenter(final double x, final double y, final double width, final double height) {
@@ -40,12 +40,12 @@ public final class GDJBox2D {
     }
 
     public Vec2 spriteOrigin(final Vec2 center, final float width, final float height) {
-        return new Vec2(this.toPixels(center.x) - width * 0.5f, this.toPixels(center.y) - height * 0.5f);
+        return Vec2.of(this.toPixels(center.x) - width * 0.5f, this.toPixels(center.y) - height * 0.5f);
     }
 
     /** Gravity components in GD Physics2 world settings are already meters per second squared. */
     public World createWorld(final float gravityX, final float gravityY) {
-        return new World(new Vec2(gravityX, gravityY));
+        return World.create(Vec2.of(gravityX, gravityY));
     }
 
     public void setSpritePose(final Body body, final double x, final double y, final double width,

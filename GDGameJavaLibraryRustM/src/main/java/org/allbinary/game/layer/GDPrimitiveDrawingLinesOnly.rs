@@ -41,7 +41,7 @@ pub struct GDPrimitiveDrawingLinesOnly {
     pub pointFactory: Option<Rc<RefCell<PointFactory>>>,
     pub NULL_ALLBINARY_LAYER: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>,
     pub colorAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>,
-    pub linePathAnimation: Option<Rc<RefCell<LinePathAnimation>>>,
+    pub linePathAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::LinePathAnimation::LinePathAnimationDyn>>>,
     pub pointList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
 
@@ -69,7 +69,7 @@ impl GDPrimitiveDrawingLinesOnly {
         this.pointFactory = PointFactory::getInstance();
         this.NULL_ALLBINARY_LAYER = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer_NULL_ALLBINARY_LAYER.with(Clone::clone).clone();
         this.colorAnimation = Animation::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
-        this.linePathAnimation = LinePathAnimation::new();
+        this.linePathAnimation = LinePathAnimation::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::LinePathAnimation::LinePathAnimationDyn>>);
         this.pointList = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         this
     }
@@ -107,7 +107,7 @@ impl GDPrimitiveDrawingLinesOnly {
         for index in (1..size).step_by((2) as usize) {
             point = { let java_value = ({ let erased = ({ let java_arguments = (index - 1,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(self.pointList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::GPoint::GPoint>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>) }) }).clone(); java_value };
             nextPoint = { let java_value = ({ let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(self.pointList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::GPoint::GPoint>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>) }) }).clone(); java_value };
-            jcall!(self.linePathAnimation).paint(graphics.clone(), point.clone(), nextPoint.clone(), self.NULL_ALLBINARY_LAYER.clone());
+            jcall!(self.linePathAnimation).paint(graphics.clone(), point.clone(), nextPoint.clone(), self.NULL_ALLBINARY_LAYER.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
         }
     }
     

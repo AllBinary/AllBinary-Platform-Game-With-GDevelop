@@ -7,6 +7,7 @@
 
 ; jclass GDJsonResource extends GDResource
 ; jfield GDJsonResource disablePreload
+; jreflect GDJsonResource disablePreload:17:boolean
 ; jprim GDJsonResource disablePreload
 section .data
 g_GDJsonResource__sinit: dq 0

@@ -39,7 +39,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::javax::microedition::lcdui::Command::Command;
+use crate::javax::microedition::lcdui::Command::Command;
 use crate::org::allbinary::logic::string::StringUtil::StringUtil;
 
 // Borrows the object of a Java reference
@@ -50,8 +50,8 @@ macro_rules! jcall {
 }
 
 pub struct GDGameCommandFactory {
-    pub PHASE1_GD_LAYOUT: Option&lt;Rc&lt;RefCell&lt;Command&gt;&gt;&gt;,
-    pub TITLE_GD_LAYOUT: Option&lt;Rc&lt;RefCell&lt;Command&gt;&gt;&gt;,
+    pub PHASE1_GD_LAYOUT: Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Command::CommandDyn&gt;&gt;&gt;,
+    pub TITLE_GD_LAYOUT: Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Command::CommandDyn&gt;&gt;&gt;,
 }
 
 pub static GDGameCommandFactory_instance: crate::JavaStatic&lt;Option&lt;Rc&lt;RefCell&lt;GDGameCommandFactory&gt;&gt;&gt;&gt; = crate::JavaStatic::new(|| GDGameCommandFactory::new());
@@ -67,8 +67,8 @@ impl GDGameCommandFactory {
             PHASE1_GD_LAYOUT: None,
             TITLE_GD_LAYOUT: None,
         };
-        this.PHASE1_GD_LAYOUT = Command::new(String::from("Phase1"), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), unsafe { crate::javax::microedition::lcdui::Command::Command_SCREEN.clone() }.clone(), 1);
-        this.TITLE_GD_LAYOUT = Command::new(String::from("Title"), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), unsafe { crate::javax::microedition::lcdui::Command::Command_SCREEN.clone() }.clone(), 1);
+        this.PHASE1_GD_LAYOUT = Command::new4(String::from("Phase1"), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, crate::javax::microedition::lcdui::Command::Command_SCREEN.with(Clone::clone).clone(), 1).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Command::CommandDyn&gt;&gt;);
+        this.TITLE_GD_LAYOUT = Command::new4(String::from("Title"), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, crate::javax::microedition::lcdui::Command::Command_SCREEN.with(Clone::clone).clone(), 1).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Command::CommandDyn&gt;&gt;);
         this
     }
 
@@ -79,6 +79,14 @@ impl GDGameCommandFactory {
 
     pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;GDGameCommandFactory&gt;&gt;&gt; {
         return GDGameCommandFactory_instance.with(Clone::clone).clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            PHASE1_GD_LAYOUT: None,
+            TITLE_GD_LAYOUT: None,
+        }
     }
 }
 

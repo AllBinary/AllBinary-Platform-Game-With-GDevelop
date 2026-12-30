@@ -7,6 +7,7 @@
 
 ; jclass GDExternalLayout extends Object
 ; jfield GDExternalLayout name initialInstanceList associatedLayout
+; jreflect GDExternalLayout name:17:String initialInstanceList:17:BasicArrayList associatedLayout:17:String
 ; jfref GDExternalLayout name:String initialInstanceList:BasicArrayList associatedLayout:String
 section .data
 g_GDExternalLayout__sinit: dq 0

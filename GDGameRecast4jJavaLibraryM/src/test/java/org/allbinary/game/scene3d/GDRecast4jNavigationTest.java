@@ -38,7 +38,7 @@ public final class GDRecast4jNavigationTest {
         final GDRecast4jNavigation navigation = GDRecast4jNavigation.fromTriangles(
                 vertices, triangles, 1, 0.25f, 4, 1, 1, 40);
         Assert.assertArrayEquals(new float[]{6, 9, 17, 53, 22, 17},
-                navigation.findPath(6, 9, 17, 53, 22, 17), 0.001f);
-        Assert.assertEquals(0, navigation.findPath(6, 9, 0, 53, 22, 17).length);
+                navigation.findPath3D(6, 9, 17, 53, 22, 17), 0.001f);
+        Assert.assertEquals(0, navigation.findPath3D(6, 9, 0, 53, 22, 17).length);
     }
 }

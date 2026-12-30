@@ -34,8 +34,8 @@ public final class GDJoltBabyfootIntegrationTest {
         final Piece ball = scene.first("Ball");
         final Piece keeper = scene.first("Player1");
         final Piece goal = scene.first("Goal");
-        final GDJoltShape capsule = new GDJoltShape(keeper,scene.spheres);
-        final GDJoltShape mesh = new GDJoltShape(goal,scene.spheres);
+        final GDJoltShape capsule = GDJoltShape.fromScene(keeper,scene.spheres);
+        final GDJoltShape mesh = GDJoltShape.fromScene(goal,scene.spheres);
         Assert.assertTrue(capsule.shape instanceof CapsuleShape);
         Assert.assertTrue(mesh.shape instanceof MeshShape);
         final MeshShape goalShape = (MeshShape) mesh.shape;
@@ -68,7 +68,7 @@ public final class GDJoltBabyfootIntegrationTest {
 
         // Probe an actual goal face, independent of the kick direction and the asset dimensions.
         float largest = 0;
-        FVec3 contact = FVec3.of();
+        FVec3 contact = FVec3.zero();
         for (int index = 0; index < goalShape.getTriangleCount(); index++) {
             final TriangleShape face = goalShape.getTriangle(index);
             final FVec3 a = face.getV1();

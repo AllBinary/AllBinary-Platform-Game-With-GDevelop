@@ -26,6 +26,7 @@
 
 ; jclass GDGameSounds extends BaseSoundsFactory
 ; jfield GDGameSounds soundInterfaceArray
+; jreflect GDGameSounds soundInterfaceArray:2:Sound[]
 ; jfref GDGameSounds soundInterfaceArray:Sound[]
 section .data
 g_GDGameSounds__sinit: dq 0

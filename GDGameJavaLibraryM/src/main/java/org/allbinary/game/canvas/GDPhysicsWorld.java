@@ -29,17 +29,17 @@ import org.jbox2d.dynamics.joints.RevoluteJointDef;
 /** One Box2D world per active scene. Only layouts with Physics2 request this class. */
 public final class GDPhysicsWorld {
     private final GDPhysicsPool pool = new GDPhysicsPool();
-    private final World world = new World(new Vec2(0, 9.8f),this.pool);
+    private final World world = World.withPool(Vec2.of(0, 9.8f),this.pool);
     private final Body fixed = this.world.createBody(new BodyDef());
-    private final IdentityHashMap<GDGameLayer, Entry> bodies = new IdentityHashMap<>();
-    private final ArrayList<Entry> contactQueries = new ArrayList<>();
-    private final HashMap<Integer, Joint> joints = new HashMap<>();
-    private final HashMap<String, GDGameLayer> cameraTargets = new HashMap<>();
+    private final IdentityHashMap<GDGameLayer, Entry> bodies = new IdentityHashMap<GDGameLayer, Entry>();
+    private final ArrayList<Entry> contactQueries = new ArrayList<Entry>();
+    private final HashMap<Integer, Joint> joints = new HashMap<Integer, Joint>();
+    private final HashMap<String, GDGameLayer> cameraTargets = new HashMap<String, GDGameLayer>();
 
     void followCamera(final String name, final GDGameLayer layer) {
         this.cameraTargets.put(name,layer);
     }
-    private final HashMap<String, Config> templates = new HashMap<>();
+    private final HashMap<String, Config> templates = new HashMap<String, Config>();
     private int sequence;
     private float scale = 100;
     private double rate = 1;
@@ -51,7 +51,7 @@ public final class GDPhysicsWorld {
     }
 
     void gravity(final double x, final double y) {
-        this.world.setGravity(new Vec2((float)x,(float)y));
+        this.world.setGravity(Vec2.of((float)x,(float)y));
         for (final Entry entry : this.bodies.values()) { entry.body.setAwake(true); }
     }
     private int frame;
@@ -60,7 +60,7 @@ public final class GDPhysicsWorld {
         String activationName="";
         final BodyDef body = new BodyDef();
         final FixtureDef fixture = new FixtureDef();
-        final HashMap<String,Vec2> anchors = new HashMap<>();
+        final HashMap<String,Vec2> anchors = new HashMap<String,Vec2>();
         boolean circle;
         double width;
         double height;
@@ -115,7 +115,7 @@ public final class GDPhysicsWorld {
         this.cameraTargets.clear();
         if (this.frame == 0) {
             this.scale = scale > 0 ? (float)scale : 100;
-            this.world.setGravity(new Vec2((float)gravityX,(float)gravityY));
+            this.world.setGravity(Vec2.of((float)gravityX,(float)gravityY));
             this.world.setAutoClearForces(false);
         }
         this.frame++;
@@ -171,7 +171,7 @@ public final class GDPhysicsWorld {
     }
 
     public void anchor(final String object, final String point, final double x, final double y) {
-        if (this.frame == 1) { this.templates.get(object).anchors.put(point,new Vec2((float)x,(float)y)); }
+        if (this.frame == 1) { this.templates.get(object).anchors.put(point,Vec2.of((float)x,(float)y)); }
     }
 
     boolean hasAnchor(final GDGameLayer layer, final String name) {
@@ -193,7 +193,7 @@ public final class GDPhysicsWorld {
     }
 
     private Vec2 point(final double x, final double y) {
-        return new Vec2((float)(x / this.scale), (float)(y / this.scale));
+        return Vec2.of((float)(x / this.scale), (float)(y / this.scale));
     }
 
     private Vec2 center(final GDObject object) {
@@ -218,7 +218,7 @@ public final class GDPhysicsWorld {
             final PolygonShape rectangle = new PolygonShape();
             final double w = config.width > 0 ? config.width : object.width;
             final double h = config.height > 0 ? config.height : object.height;
-            rectangle.setAsBox((float)(Math.max(0.1,w)*0.5/this.scale), (float)(Math.max(0.1,h)*0.5/this.scale),
+            rectangle.setAsOrientedBox((float)(Math.max(0.1,w)*0.5/this.scale), (float)(Math.max(0.1,h)*0.5/this.scale),
                     this.point(config.offsetX, config.offsetY), 0);
             config.fixture.shape = rectangle;
         }
@@ -239,11 +239,11 @@ public final class GDPhysicsWorld {
         float correction;
 
         Drive(final GDInstruction data, final float scale) throws Exception {
-            this.offset = new Vec2((float)data.n(3)/scale,(float)data.n(4)/scale);
+            this.offset = Vec2.of((float)data.n(3)/scale,(float)data.n(4)/scale);
             this.angle = (float)Math.toRadians(data.n(5));
             this.force = (float)Math.max(0,data.n(6));
             this.torque = (float)Math.max(0,data.n(7));
-            this.correction = data.p(8).isEmpty() ? 0.3f : (float)Math.max(0,Math.min(1,data.n(8)));
+            this.correction = data.p(8).length() == 0 ? 0.3f : (float)Math.max(0,Math.min(1,data.n(8)));
         }
 
         void step(final Joint joint, final float dt) {
@@ -272,7 +272,7 @@ public final class GDPhysicsWorld {
         }
     }
 
-    private final IdentityHashMap<Joint,Drive> drives = new IdentityHashMap<>();
+    private final IdentityHashMap<Joint,Drive> drives = new IdentityHashMap<Joint,Drive>();
 
     int connect(final String type, final GDGameLayer first, final GDGameLayer second, final GDInstruction data) throws Exception {
         if (first == second) { return 0; }
@@ -301,7 +301,7 @@ public final class GDPhysicsWorld {
         gear.joint2 = second;
         gear.bodyA = first.getBodyB();
         gear.bodyB = second.getBodyB();
-        gear.ratio = data.p(4).isEmpty() ? 1 : (float)data.n(4);
+        gear.ratio = data.p(4).length() == 0 ? 1 : (float)data.n(4);
         gear.collideConnected = GDPhysicsJoints.enabled(data.p(5));
         return this.add(this.world.createJoint(gear));
     }
@@ -324,15 +324,13 @@ public final class GDPhysicsWorld {
         final Joint joint = this.joints.get(id);
         if (this.drives.containsKey(joint)) {
             final Drive drive = this.drives.get(joint);
-            switch (property) {
-                case "MotorJointOffsetX": return drive.offset.x*this.scale;
-                case "MotorJointOffsetY": return drive.offset.y*this.scale;
-                case "MotorJointAngularOffset": return Math.toDegrees(drive.angle);
-                case "MotorJointMaxForce": return drive.force;
-                case "MotorJointMaxTorque": return drive.torque;
-                case "MotorJointCorrectionFactor": return drive.correction;
-                default: return 0;
-            }
+            if ("MotorJointOffsetX".equals(property)) { return drive.offset.x*this.scale; }
+            if ("MotorJointOffsetY".equals(property)) { return drive.offset.y*this.scale; }
+            if ("MotorJointAngularOffset".equals(property)) { return Math.toDegrees(drive.angle); }
+            if ("MotorJointMaxForce".equals(property)) { return drive.force; }
+            if ("MotorJointMaxTorque".equals(property)) { return drive.torque; }
+            if ("MotorJointCorrectionFactor".equals(property)) { return drive.correction; }
+            return 0;
         }
         return GDPhysicsJointSettings.read(this.joints,joint,property,this.scale,this.inverseStep);
     }
@@ -366,7 +364,7 @@ public final class GDPhysicsWorld {
         } else if (this.drives.containsKey(joint)) {
             final Drive drive = this.drives.get(joint);
             if (property.equals("MotorJointOffset")) {
-                drive.offset.set((float)data.n(3)/this.scale,(float)data.n(4)/this.scale);
+                drive.offset.setXY((float)data.n(3)/this.scale,(float)data.n(4)/this.scale);
             } else {
                 final float value = (float)data.speedValue(this.jointValue(property,id),3);
                 if (property.equals("MotorJointMaxForce") && value>=0) { drive.force=value; }
@@ -529,11 +527,11 @@ public final class GDPhysicsWorld {
     }
 
     void impulseAt(final GDGameLayer layer, final double x, final double y, final double px, final double py) {
-        this.body(layer).applyLinearImpulse(new Vec2((float)x,(float)y),this.point(px,py));
+        this.body(layer).applyLinearImpulse(Vec2.of((float)x,(float)y),this.point(px,py));
     }
 
     void forceAt(final GDGameLayer layer, final double x, final double y, final double px, final double py) {
-        this.body(layer).applyForce(new Vec2((float)x,(float)y),this.point(px,py));
+        this.body(layer).applyForce(Vec2.of((float)x,(float)y),this.point(px,py));
     }
 
     void dynamic(final GDGameLayer layer) {
@@ -595,7 +593,7 @@ public final class GDPhysicsWorld {
                 continue;
             }
             final Config config = entry.config;
-            if (!config.activationName.isEmpty()) {
+            if (config.activationName.length() > 0) {
                 final boolean active=state.enabled(layer,config.activationName);
                 if (entry.body.isActive()!=active) {
                     if (active) {

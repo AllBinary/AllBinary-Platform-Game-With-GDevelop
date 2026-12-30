@@ -15,6 +15,7 @@
 
 ; jclass GDWithAllBinaryCollidableBehavior extends CollidableBaseBehavior
 ; jfield GDWithAllBinaryCollidableBehavior conditionWIthGroupActions IS_COLLISION
+; jreflect GDWithAllBinaryCollidableBehavior conditionWIthGroupActions:17:GDConditionWithGroupActions IS_COLLISION:18:String
 ; jfref GDWithAllBinaryCollidableBehavior conditionWIthGroupActions:GDConditionWithGroupActions IS_COLLISION:String
 section .data
 g_GDWithAllBinaryCollidableBehavior__sinit: dq 0

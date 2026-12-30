@@ -15,6 +15,7 @@
 
 ; jclass GDConfig extends Object
 ; jfield GDConfig fingerControls exactText
+; jreflect GDConfig fingerControls:2:boolean exactText:2:boolean
 ; jprim GDConfig fingerControls exactText
 section .data
 g_GDConfig__sinit: dq 0

@@ -7,10 +7,13 @@ import org.allbinary.game.scene3d.GDJoglScene.Piece;
 import org.junit.Assert;
 import org.junit.Test;
 
-public final class GDJoltSceneBodiesTest {
+public final class GDJoltSceneBodiesTest implements GDSceneMeshQuery<Piece> {
     private final ArrayList<Piece> pieces=new ArrayList<>();
     private final HashMap<String,Piece> selected=new HashMap<>();
-    private final GDSceneSphereMotion<Piece> motion=new GDSceneSphereMotion<>(this.pieces,this.selected,p -> new ArrayList<>());
+    private final GDSceneSphereMotion<Piece> motion=new GDSceneSphereMotion<Piece>(this.pieces,this.selected,this);
+
+    public ArrayList<double[]> meshBounds(final Piece piece) { return new ArrayList<double[]>(); }
+    public ArrayList<double[]> meshTriangles(final Piece piece) { return new ArrayList<double[]>(); }
     private final GDSceneRigidBodies provider=ServiceLoader.load(GDSceneRigidBodies.class).iterator().next();
 
     private Piece ball(final String name, final double x) {

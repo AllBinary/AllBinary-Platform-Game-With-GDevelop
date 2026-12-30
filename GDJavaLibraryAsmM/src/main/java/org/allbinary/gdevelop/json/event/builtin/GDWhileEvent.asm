@@ -7,6 +7,7 @@
 
 ; jclass GDWhileEvent extends GDStandardEvent
 ; jfield GDWhileEvent whileConditionInstructionList infiniteLoopWarning justCreatedByTheUser
+; jreflect GDWhileEvent whileConditionInstructionList:17:BasicArrayList infiniteLoopWarning:17:boolean justCreatedByTheUser:17:boolean
 ; jprim GDWhileEvent infiniteLoopWarning justCreatedByTheUser
 ; jfref GDWhileEvent whileConditionInstructionList:BasicArrayList
 section .data

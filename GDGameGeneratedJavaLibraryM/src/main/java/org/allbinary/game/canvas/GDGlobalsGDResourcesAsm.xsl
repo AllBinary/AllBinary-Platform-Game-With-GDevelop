@@ -26,6 +26,7 @@
 
 ; jclass GDGlobalsGDResources extends SpecialAnimation
 ; jfield GDGlobalsGDResources basicColorUtil pointFactory smallBasicColorCacheFactory gdUtil gameGlobals gdExtensionGDNodes specialAnimationResources animationInterfaceFactoryInterfaceFactory
+; jreflect GDGlobalsGDResources basicColorUtil:18:BasicColorUtil pointFactory:18:PointFactory smallBasicColorCacheFactory:18:SmallBasicColorCacheFactory gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes specialAnimationResources:18:GDGlobalSpecialAnimationResources animationInterfaceFactoryInterfaceFactory:18:GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory
 ; jfref GDGlobalsGDResources basicColorUtil:BasicColorUtil pointFactory:PointFactory smallBasicColorCacheFactory:SmallBasicColorCacheFactory gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes specialAnimationResources:GDGlobalSpecialAnimationResources animationInterfaceFactoryInterfaceFactory:GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory
 section .data
 g_GDGlobalsGDResources__sinit: dq 0
@@ -465,7 +466,11 @@ f_GDGlobalsGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    add rsp, 8
     test rax, rax
     jz .L5
     push qword [rbp-8]
@@ -485,11 +490,7 @@ f_GDGlobalsGDResources__init_0: ; jsig I&gt;I
     call f_jm_isFeature_1__hU ; jsig II&gt;I
     add rsp, 16
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    jnz .L9
+    jnz .L9
     push qword [rbp-16]
     push qword [rbp-24]
     call f_jgetf_OPENGL_3D ; jsig I&gt;I

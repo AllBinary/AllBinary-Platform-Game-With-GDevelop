@@ -7,6 +7,7 @@
 
 ; jclass GDParameterMetadata extends Object
 ; jfield GDParameterMetadata type supplementaryInformation optional description codeOnly longDescription defaultValue name
+; jreflect GDParameterMetadata type:17:String supplementaryInformation:17:String optional:17:boolean description:17:String codeOnly:17:boolean longDescription:2:String defaultValue:2:String name:2:String
 ; jprim GDParameterMetadata optional codeOnly
 ; jfref GDParameterMetadata type:String supplementaryInformation:String description:String longDescription:String defaultValue:String name:String
 section .data

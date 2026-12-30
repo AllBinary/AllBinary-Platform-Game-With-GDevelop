@@ -3,6 +3,7 @@
 
 ; jclass GDRtsSelection extends Object
 ; jfield GDRtsSelection selected preview startX startY dragging additive subtractive
+; jreflect GDRtsSelection selected:18:HashSet preview:18:HashSet startX:2:int startY:2:int dragging:2:boolean additive:2:boolean subtractive:2:boolean
 ; jprim GDRtsSelection startX startY dragging additive subtractive
 ; jfref GDRtsSelection selected:HashSet preview:HashSet
 section .data

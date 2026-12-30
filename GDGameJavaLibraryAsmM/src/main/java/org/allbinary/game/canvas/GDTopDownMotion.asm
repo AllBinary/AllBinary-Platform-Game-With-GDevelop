@@ -3,6 +3,7 @@
 
 ; jclass GDTopDownMotion extends Object
 ; jfield GDTopDownMotion motions bounds
+; jreflect GDTopDownMotion motions:18:WeakHashMap bounds:18:HashMap
 ; jfref GDTopDownMotion motions:WeakHashMap bounds:HashMap
 section .data
 g_GDTopDownMotion__sinit: dq 0
@@ -5927,6 +5928,7 @@ f_GDTopDownMotion__m_step_12__pOOLZZDDDZDDD__xGDGameLayer_GDInstructionState_lon
 
 ; jclass GDTopDownMotion_Motion extends Object
 ; jfield GDTopDownMotion_Motion vx vy remainderX remainderY remainderAngle movementAngle speedSetting decelerationSetting defaultControls controls cellSize offsetX offsetY brakingX brakingY pixelIsometric navigationCollision targetX targetY barriers
+; jreflect GDTopDownMotion_Motion vx:0:double vy:0:double remainderX:0:double remainderY:0:double remainderAngle:0:double movementAngle:0:double speedSetting:0:double decelerationSetting:0:double defaultControls:0:int controls:0:int cellSize:0:int offsetX:0:int offsetY:0:int brakingX:0:boolean brakingY:0:boolean pixelIsometric:0:boolean navigationCollision:0:boolean targetX:0:int targetY:0:int barriers:16:ArrayList
 ; jprim GDTopDownMotion_Motion vx vy remainderX remainderY remainderAngle movementAngle speedSetting decelerationSetting defaultControls controls cellSize offsetX offsetY brakingX brakingY pixelIsometric navigationCollision targetX targetY
 ; jfref GDTopDownMotion_Motion barriers:ArrayList
 ; jouter GDTopDownMotion_Motion GDTopDownMotion

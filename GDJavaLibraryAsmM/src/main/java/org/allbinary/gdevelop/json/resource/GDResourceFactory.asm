@@ -7,6 +7,7 @@
 
 ; jclass GDResourceFactory extends Object
 ; jfield GDResourceFactory logUtil KIND IMAGE AUDIO ATLAS SPINE MODEL_3D FONT VIDEO JSON BITMAP_FONT TILE_MAP TILE_SET
+; jreflect GDResourceFactory logUtil:20:LogUtil KIND:17:String IMAGE:17:String AUDIO:17:String ATLAS:17:String SPINE:17:String MODEL_3D:17:String FONT:17:String VIDEO:17:String JSON:17:String BITMAP_FONT:17:String TILE_MAP:17:String TILE_SET:17:String
 ; jfref GDResourceFactory logUtil:LogUtil KIND:String IMAGE:String AUDIO:String ATLAS:String SPINE:String MODEL_3D:String FONT:String VIDEO:String JSON:String BITMAP_FONT:String TILE_MAP:String TILE_SET:String
 section .data
 g_GDResourceFactory__sinit: dq 0

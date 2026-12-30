@@ -29,7 +29,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::javax::microedition::lcdui::Graphics::Graphics;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
 use crate::org::json::me::JSONArray::JSONArray;
 use crate::org::json::me::JSONObject::JSONObject;
 use crate::org::allbinary::AndroidUtil::AndroidUtil;
@@ -86,7 +86,7 @@ pub struct GD0Game0ExternalLinkLayoutGDNode {
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;,
 }
 
-pub static mut GD0Game0ExternalLinkLayoutGDNode_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()));
+pub static mut GD0Game0ExternalLinkLayoutGDNode_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl GD0Game0ExternalLinkLayoutGDNode {
 
@@ -97,7 +97,7 @@ impl GD0Game0ExternalLinkLayoutGDNode {
 
     pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;GD0Game0ExternalLinkLayoutGDNode&gt;&gt;&gt; {
         if match (&amp;unsafe { GD0Game0ExternalLinkLayoutGDNode_instance.clone() }, &amp;({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
-            unsafe { *GD0Game0ExternalLinkLayoutGDNode_instance = crate::java_into_object(GD0Game0ExternalLinkLayoutGDNode::new()) };
+            unsafe { *GD0Game0ExternalLinkLayoutGDNode_instance = crate::java::lang::JavaSelf::java_box_reference(GD0Game0ExternalLinkLayoutGDNode::new()) };
         }
         return { let java_object = (unsafe { GD0Game0ExternalLinkLayoutGDNode_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;GD0Game0ExternalLinkLayoutGDNode&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
     }
@@ -128,7 +128,7 @@ impl GD0Game0ExternalLinkLayoutGDNode {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -138,10 +138,10 @@ impl GD0Game0ExternalLinkLayoutGDNode {
             let mut scale: f32 = ({ let java_field = jcall!(GD0LayoutUtil::GD0LayoutUtil::getInstance()).scale.clone(); java_field }).clone();
             let mut scaleLayout: i32 = 1;
             let mut scaleTouchButtons: f32 = 1.0_f32;
-            if jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_106.clone(); java_field })) as usize].is_some() {
+            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_106.clone(); java_field })) as usize])) {
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("106"))));
             }
-            let mut NODE_106: Option&lt;Rc&lt;RefCell&lt;GDNode&gt;&gt;&gt; = GD0Game0ExternalLinkLayoutGDNodeAnonymous1::new(self as *const Self as *mut Self, None).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+            let mut NODE_106: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD0Game0ExternalLinkLayoutGDNodeAnonymous1::new(self as *const Self as *mut Self, None).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
             jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_106.clone(); java_field })) as usize] = NODE_106.clone();
             jcall!(self.globals).LandscapeBasesGDNode = NODE_106.clone();
             jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
@@ -150,8 +150,33 @@ impl GD0Game0ExternalLinkLayoutGDNode {
             Err(e) =&gt; {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
 
-            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), e.clone());
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0Game0ExternalLinkLayoutGDNode ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            stringUtil: None,
+            nullUtil: None,
+            arrayUtil: None,
+            gdUtil: None,
+            gameGlobals: None,
+            globals: None,
+            gdObjectsFactory: None,
         }
     }
 }
@@ -170,39 +195,44 @@ impl GD0Game0ExternalLinkLayoutGDNodeAnonymous1 {
         
 
         pub fn new_struct(jouter: *mut GD0Game0ExternalLinkLayoutGDNode, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0Game0ExternalLinkLayoutGDNode&gt;&gt;&gt;) -&gt; Self {
-            let mut this = Self {
-            base: GDNode::new_struct1(106),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            imageResources: None,
-            resources: None,
-            EVENT_AS_STRING_106: String::new(),
-            };
-        this.imageResources = GD0SpecialAnimationImageResources::getInstance();
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct();
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(106);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>        this.imageResources = GD0SpecialAnimationImageResources::getInstance();
         this.resources = GD0SpecialAnimationGDResources::getInstance();
         this.EVENT_AS_STRING_106 = String::from("Event - nodeId=N65642 - 106 position=1 totalRecursions=-1 type= disable=");
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0Game0ExternalLinkLayoutGDNode, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0Game0ExternalLinkLayoutGDNode&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+            this
         }
         
 
         // throws Exception
         pub fn process(&amp;mut self) -&gt; bool {
-            jcall!(self.logUtil).putF(format!("{}{}", self.EVENT_AS_STRING_106, String::from("LandscapeBases")), None /* Java this: a &amp;mut self method has no Rc of itself */, ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
+            jcall!(self.logUtil).putF(format!("{}{}", self.EVENT_AS_STRING_106, String::from("LandscapeBases")), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
             jcall!(GD0GameExternal0CreateInstance::GD0GameExternal0CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal1CreateInstance::GD0GameExternal1CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal2CreateInstance::GD0GameExternal2CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal3CreateInstance::GD0GameExternal3CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal4CreateInstance::GD0GameExternal4CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>            jcall!(GD0GameExternal5CreateInstance::GD0GameExternal5CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+            jcall!(GD0GameExternal5CreateInstance::GD0GameExternal5CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal6CreateInstance::GD0GameExternal6CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal7CreateInstance::GD0GameExternal7CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal8CreateInstance::GD0GameExternal8CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
@@ -259,7 +289,11 @@ impl GD0Game0ExternalLinkLayoutGDNodeAnonymous1 {
             jcall!(GD0GameExternal59CreateInstance::GD0GameExternal59CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal60CreateInstance::GD0GameExternal60CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal61CreateInstance::GD0GameExternal61CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-            jcall!(GD0GameExternal62CreateInstance::GD0GameExternal62CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>            jcall!(GD0GameExternal62CreateInstance::GD0GameExternal62CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal63CreateInstance::GD0GameExternal63CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal64CreateInstance::GD0GameExternal64CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal65CreateInstance::GD0GameExternal65CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
@@ -272,11 +306,7 @@ impl GD0Game0ExternalLinkLayoutGDNodeAnonymous1 {
             jcall!(GD0GameExternal72CreateInstance::GD0GameExternal72CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal73CreateInstance::GD0GameExternal73CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal74CreateInstance::GD0GameExternal74CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>            jcall!(GD0GameExternal75CreateInstance::GD0GameExternal75CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+            jcall!(GD0GameExternal75CreateInstance::GD0GameExternal75CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal76CreateInstance::GD0GameExternal76CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal77CreateInstance::GD0GameExternal77CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal78CreateInstance::GD0GameExternal78CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
@@ -332,7 +362,11 @@ impl GD0Game0ExternalLinkLayoutGDNodeAnonymous1 {
             jcall!(GD0GameExternal128CreateInstance::GD0GameExternal128CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal129CreateInstance::GD0GameExternal129CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal130CreateInstance::GD0GameExternal130CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-            jcall!(GD0GameExternal131CreateInstance::GD0GameExternal131CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>            jcall!(GD0GameExternal131CreateInstance::GD0GameExternal131CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal132CreateInstance::GD0GameExternal132CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal133CreateInstance::GD0GameExternal133CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal134CreateInstance::GD0GameExternal134CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
@@ -345,11 +379,7 @@ impl GD0Game0ExternalLinkLayoutGDNodeAnonymous1 {
             jcall!(GD0GameExternal141CreateInstance::GD0GameExternal141CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal142CreateInstance::GD0GameExternal142CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal143CreateInstance::GD0GameExternal143CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>            jcall!(GD0GameExternal144CreateInstance::GD0GameExternal144CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+            jcall!(GD0GameExternal144CreateInstance::GD0GameExternal144CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal145CreateInstance::GD0GameExternal145CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal146CreateInstance::GD0GameExternal146CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal147CreateInstance::GD0GameExternal147CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
@@ -405,7 +435,11 @@ impl GD0Game0ExternalLinkLayoutGDNodeAnonymous1 {
             jcall!(GD0GameExternal197CreateInstance::GD0GameExternal197CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal198CreateInstance::GD0GameExternal198CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal199CreateInstance::GD0GameExternal199CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-            jcall!(GD0GameExternal200CreateInstance::GD0GameExternal200CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>            jcall!(GD0GameExternal200CreateInstance::GD0GameExternal200CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal201CreateInstance::GD0GameExternal201CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal202CreateInstance::GD0GameExternal202CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal203CreateInstance::GD0GameExternal203CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
@@ -418,15 +452,36 @@ impl GD0Game0ExternalLinkLayoutGDNodeAnonymous1 {
             jcall!(GD0GameExternal210CreateInstance::GD0GameExternal210CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal211CreateInstance::GD0GameExternal211CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal212CreateInstance::GD0GameExternal212CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>            jcall!(GD0GameExternal213CreateInstance::GD0GameExternal213CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+            jcall!(GD0GameExternal213CreateInstance::GD0GameExternal213CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal214CreateInstance::GD0GameExternal214CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal215CreateInstance::GD0GameExternal215CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             return true;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0Game0ExternalLinkLayoutGDNodeAnonymous1 GDNode ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0Game0ExternalLinkLayoutGDNodeAnonymous1 GDNode ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDNode::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            imageResources: None,
+            resources: None,
+            EVENT_AS_STRING_106: String::new(),
+        }
+    }
 }
 impl std::ops::Deref for GD0Game0ExternalLinkLayoutGDNodeAnonymous1 {
     type Target = GDNode;
@@ -436,6 +491,11 @@ impl std::ops::DerefMut for GD0Game0ExternalLinkLayoutGDNodeAnonymous1 {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0Game0ExternalLinkLayoutGDNodeAnonymous1 {
+    fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
+    fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
+    fn process(&amp;mut self) -&gt; bool { Self::process(self) }
+}
 
 
 </xsl:text>
@@ -450,7 +510,7 @@ impl std::ops::DerefMut for GD0Game0ExternalLinkLayoutGDNodeAnonymous1 {
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::javax::microedition::lcdui::Graphics::Graphics;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
 use crate::org::json::me::JSONArray::JSONArray;
 use crate::org::json::me::JSONObject::JSONObject;
 use crate::org::allbinary::AndroidUtil::AndroidUtil;
@@ -507,7 +567,7 @@ pub struct GD0Game1ExternalLinkLayoutGDNode {
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;,
 }
 
-pub static mut GD0Game1ExternalLinkLayoutGDNode_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()));
+pub static mut GD0Game1ExternalLinkLayoutGDNode_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl GD0Game1ExternalLinkLayoutGDNode {
 
@@ -518,7 +578,7 @@ impl GD0Game1ExternalLinkLayoutGDNode {
 
     pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;GD0Game1ExternalLinkLayoutGDNode&gt;&gt;&gt; {
         if match (&amp;unsafe { GD0Game1ExternalLinkLayoutGDNode_instance.clone() }, &amp;({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
-            unsafe { *GD0Game1ExternalLinkLayoutGDNode_instance = crate::java_into_object(GD0Game1ExternalLinkLayoutGDNode::new()) };
+            unsafe { *GD0Game1ExternalLinkLayoutGDNode_instance = crate::java::lang::JavaSelf::java_box_reference(GD0Game1ExternalLinkLayoutGDNode::new()) };
         }
         return { let java_object = (unsafe { GD0Game1ExternalLinkLayoutGDNode_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;GD0Game1ExternalLinkLayoutGDNode&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
     }
@@ -549,7 +609,7 @@ impl GD0Game1ExternalLinkLayoutGDNode {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -559,10 +619,10 @@ impl GD0Game1ExternalLinkLayoutGDNode {
             let mut scale: f32 = ({ let java_field = jcall!(GD0LayoutUtil::GD0LayoutUtil::getInstance()).scale.clone(); java_field }).clone();
             let mut scaleLayout: i32 = 1;
             let mut scaleTouchButtons: f32 = 1.0_f32;
-            if jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_7074.clone(); java_field })) as usize].is_some() {
+            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_7074.clone(); java_field })) as usize])) {
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("7074"))));
             }
-            let mut NODE_7074: Option&lt;Rc&lt;RefCell&lt;GDNode&gt;&gt;&gt; = GD0Game1ExternalLinkLayoutGDNodeAnonymous1::new(self as *const Self as *mut Self, None).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+            let mut NODE_7074: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD0Game1ExternalLinkLayoutGDNodeAnonymous1::new(self as *const Self as *mut Self, None).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
             jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_7074.clone(); java_field })) as usize] = NODE_7074.clone();
             jcall!(self.globals).PortraitBasesGDNode = NODE_7074.clone();
             jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
@@ -571,8 +631,33 @@ impl GD0Game1ExternalLinkLayoutGDNode {
             Err(e) =&gt; {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
 
-            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), e.clone());
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0Game1ExternalLinkLayoutGDNode ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            stringUtil: None,
+            nullUtil: None,
+            arrayUtil: None,
+            gdUtil: None,
+            gameGlobals: None,
+            globals: None,
+            gdObjectsFactory: None,
         }
     }
 }
@@ -591,39 +676,44 @@ impl GD0Game1ExternalLinkLayoutGDNodeAnonymous1 {
         
 
         pub fn new_struct(jouter: *mut GD0Game1ExternalLinkLayoutGDNode, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0Game1ExternalLinkLayoutGDNode&gt;&gt;&gt;) -&gt; Self {
-            let mut this = Self {
-            base: GDNode::new_struct1(7074),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            imageResources: None,
-            resources: None,
-            EVENT_AS_STRING_7074: String::new(),
-            };
-        this.imageResources = GD0SpecialAnimationImageResources::getInstance();
+            let mut java_value = Self::default_struct();
+            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct();
+            java_value
+        }
+
+        // The Java constructor on the object (two-phase construction: this is registered)
+        pub fn init_struct(&amp;mut self) {
+            let this: &amp;mut Self = self;
+            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+        this.base.init_struct(7074);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>        this.imageResources = GD0SpecialAnimationImageResources::getInstance();
         this.resources = GD0SpecialAnimationGDResources::getInstance();
         this.EVENT_AS_STRING_7074 = String::from("Event - nodeId=N72610 - 7074 position=2 totalRecursions=-1 type= disable=");
             // super(...) is in the struct literal above
-            this
         }
 
         pub fn new(jouter: *mut GD0Game1ExternalLinkLayoutGDNode, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0Game1ExternalLinkLayoutGDNode&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+            this
         }
         
 
         // throws Exception
         pub fn process(&amp;mut self) -&gt; bool {
-            jcall!(self.logUtil).putF(format!("{}{}", self.EVENT_AS_STRING_7074, String::from("PortraitBases")), None /* Java this: a &amp;mut self method has no Rc of itself */, ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
+            jcall!(self.logUtil).putF(format!("{}{}", self.EVENT_AS_STRING_7074, String::from("PortraitBases")), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
             jcall!(GD0GameExternal0CreateInstance::GD0GameExternal0CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal1CreateInstance::GD0GameExternal1CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal2CreateInstance::GD0GameExternal2CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal3CreateInstance::GD0GameExternal3CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal4CreateInstance::GD0GameExternal4CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>            jcall!(GD0GameExternal5CreateInstance::GD0GameExternal5CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+            jcall!(GD0GameExternal5CreateInstance::GD0GameExternal5CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal6CreateInstance::GD0GameExternal6CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal7CreateInstance::GD0GameExternal7CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal8CreateInstance::GD0GameExternal8CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
@@ -680,7 +770,11 @@ impl GD0Game1ExternalLinkLayoutGDNodeAnonymous1 {
             jcall!(GD0GameExternal59CreateInstance::GD0GameExternal59CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal60CreateInstance::GD0GameExternal60CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal61CreateInstance::GD0GameExternal61CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-            jcall!(GD0GameExternal62CreateInstance::GD0GameExternal62CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>            jcall!(GD0GameExternal62CreateInstance::GD0GameExternal62CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal63CreateInstance::GD0GameExternal63CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal64CreateInstance::GD0GameExternal64CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal65CreateInstance::GD0GameExternal65CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
@@ -693,11 +787,7 @@ impl GD0Game1ExternalLinkLayoutGDNodeAnonymous1 {
             jcall!(GD0GameExternal72CreateInstance::GD0GameExternal72CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal73CreateInstance::GD0GameExternal73CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal74CreateInstance::GD0GameExternal74CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>            jcall!(GD0GameExternal75CreateInstance::GD0GameExternal75CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+            jcall!(GD0GameExternal75CreateInstance::GD0GameExternal75CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal76CreateInstance::GD0GameExternal76CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal77CreateInstance::GD0GameExternal77CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal78CreateInstance::GD0GameExternal78CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
@@ -753,7 +843,11 @@ impl GD0Game1ExternalLinkLayoutGDNodeAnonymous1 {
             jcall!(GD0GameExternal128CreateInstance::GD0GameExternal128CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal129CreateInstance::GD0GameExternal129CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal130CreateInstance::GD0GameExternal130CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-            jcall!(GD0GameExternal131CreateInstance::GD0GameExternal131CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>            jcall!(GD0GameExternal131CreateInstance::GD0GameExternal131CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal132CreateInstance::GD0GameExternal132CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal133CreateInstance::GD0GameExternal133CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal134CreateInstance::GD0GameExternal134CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
@@ -766,11 +860,7 @@ impl GD0Game1ExternalLinkLayoutGDNodeAnonymous1 {
             jcall!(GD0GameExternal141CreateInstance::GD0GameExternal141CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal142CreateInstance::GD0GameExternal142CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal143CreateInstance::GD0GameExternal143CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>            jcall!(GD0GameExternal144CreateInstance::GD0GameExternal144CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+            jcall!(GD0GameExternal144CreateInstance::GD0GameExternal144CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal145CreateInstance::GD0GameExternal145CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal146CreateInstance::GD0GameExternal146CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal147CreateInstance::GD0GameExternal147CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
@@ -826,7 +916,11 @@ impl GD0Game1ExternalLinkLayoutGDNodeAnonymous1 {
             jcall!(GD0GameExternal197CreateInstance::GD0GameExternal197CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal198CreateInstance::GD0GameExternal198CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal199CreateInstance::GD0GameExternal199CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-            jcall!(GD0GameExternal200CreateInstance::GD0GameExternal200CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>            jcall!(GD0GameExternal200CreateInstance::GD0GameExternal200CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal201CreateInstance::GD0GameExternal201CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal202CreateInstance::GD0GameExternal202CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal203CreateInstance::GD0GameExternal203CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
@@ -839,15 +933,36 @@ impl GD0Game1ExternalLinkLayoutGDNodeAnonymous1 {
             jcall!(GD0GameExternal210CreateInstance::GD0GameExternal210CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal211CreateInstance::GD0GameExternal211CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal212CreateInstance::GD0GameExternal212CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>            jcall!(GD0GameExternal213CreateInstance::GD0GameExternal213CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
+            jcall!(GD0GameExternal213CreateInstance::GD0GameExternal213CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal214CreateInstance::GD0GameExternal214CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             jcall!(GD0GameExternal215CreateInstance::GD0GameExternal215CreateInstance::getInstance()).init(self.imageResources.clone(), self.resources.clone());
             return true;
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+        if let Some(reference) = &amp;this {
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0Game1ExternalLinkLayoutGDNodeAnonymous1 GDNode ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0Game1ExternalLinkLayoutGDNodeAnonymous1 GDNode ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -&gt; Self {
+        Self {
+            base: GDNode::default_struct(),
+            jouter: std::ptr::null_mut(),
+            jouter_rc: None,
+            imageResources: None,
+            resources: None,
+            EVENT_AS_STRING_7074: String::new(),
+        }
+    }
 }
 impl std::ops::Deref for GD0Game1ExternalLinkLayoutGDNodeAnonymous1 {
     type Target = GDNode;
@@ -857,6 +972,11 @@ impl std::ops::DerefMut for GD0Game1ExternalLinkLayoutGDNodeAnonymous1 {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
+impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0Game1ExternalLinkLayoutGDNodeAnonymous1 {
+    fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
+    fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
+    fn process(&amp;mut self) -&gt; bool { Self::process(self) }
+}
 
 
 </xsl:text>

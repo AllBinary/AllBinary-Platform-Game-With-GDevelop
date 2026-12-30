@@ -12,6 +12,8 @@ class GDPhysicsPool(IWorldPool):
 
     def _init_fields(self) -> None:
         from java.util.ArrayList import ArrayList
+        from org.jbox2d.common.Rot import Rot
+        from org.jbox2d.common.Vec2 import Vec2
         from org.jbox2d.dynamics.World import World
         from org.jbox2d.pooling.normal.DefaultWorldPool import DefaultWorldPool
         self.pool: DefaultWorldPool = DefaultWorldPool(World.WORLD_POOL_SIZE, World.WORLD_POOL_CONTAINER_SIZE)
@@ -48,24 +50,19 @@ class GDPhysicsPool(IWorldPool):
         self.rotations = (_jw if (_jw := self.rotations - count) <= 1073741823 and _jw >= -1073741823 else ((_jw + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     
 
-    def popVec2_j0(self) -> Vec2:
+    def popVec2(self) -> Vec2:
         from org.jbox2d.common.Vec2 import Vec2
         if self.vectors == self.vectorStack.size():
             self.vectorStack.add(Vec2())
         return self.vectorStack.get((setattr(self, "vectors", _jo0 + 1 if (_jo0 := self.vectors) < 1073741823 else (_jo0 + 1 if _jo0 != 2147483647 else -2147483648)) or _jo0))
     
 
-    def popVec2_j1(self, count: int) -> list[Vec2]:
+    def popVec2Array(self, count: int) -> list[Vec2]:
         from org.jbox2d.common.Vec2 import Vec2
         values: list[Vec2] = [None] * (count)
         for index in range(0, count):
             values[index] = self.popVec2()
         return values
-
-    def popVec2(self, *args):
-        implementation = __class__.__dict__.get("popVec2_j" + str(len(args)))
-        if implementation is not None: return implementation.__get__(self, __class__)(*args)
-        return super().popVec2(*args)
     
 
     def pushVec2(self, count: int) -> None:
@@ -116,38 +113,28 @@ class GDPhysicsPool(IWorldPool):
         return self.pool.getChainPolyContactStack()
     
 
-    def popVec3_j0(self) -> Vec3:
+    def popVec3(self) -> Vec3:
         from org.jbox2d.common.Vec3 import Vec3
         return self.pool.popVec3()
     
 
-    def popVec3_j1(self, count: int) -> list[Vec3]:
+    def popVec3Array(self, count: int) -> list[Vec3]:
         from org.jbox2d.common.Vec3 import Vec3
-        return self.pool.popVec3(count)
-
-    def popVec3(self, *args):
-        implementation = __class__.__dict__.get("popVec3_j" + str(len(args)))
-        if implementation is not None: return implementation.__get__(self, __class__)(*args)
-        return super().popVec3(*args)
+        return self.pool.popVec3Array(count)
     
 
     def pushVec3(self, count: int) -> None:
         self.pool.pushVec3(count)
     
 
-    def popMat22_j0(self) -> Mat22:
+    def popMat22(self) -> Mat22:
         from org.jbox2d.common.Mat22 import Mat22
         return self.pool.popMat22()
     
 
-    def popMat22_j1(self, count: int) -> list[Mat22]:
+    def popMat22Array(self, count: int) -> list[Mat22]:
         from org.jbox2d.common.Mat22 import Mat22
-        return self.pool.popMat22(count)
-
-    def popMat22(self, *args):
-        implementation = __class__.__dict__.get("popMat22_j" + str(len(args)))
-        if implementation is not None: return implementation.__get__(self, __class__)(*args)
-        return super().popMat22(*args)
+        return self.pool.popMat22Array(count)
     
 
     def pushMat22(self, count: int) -> None:
@@ -163,19 +150,14 @@ class GDPhysicsPool(IWorldPool):
         self.pool.pushMat33(count)
     
 
-    def popAABB_j0(self) -> AABB:
+    def popAABB(self) -> AABB:
         from org.jbox2d.collision.AABB import AABB
         return self.pool.popAABB()
     
 
-    def popAABB_j1(self, count: int) -> list[AABB]:
+    def popAABBArray(self, count: int) -> list[AABB]:
         from org.jbox2d.collision.AABB import AABB
-        return self.pool.popAABB(count)
-
-    def popAABB(self, *args):
-        implementation = __class__.__dict__.get("popAABB_j" + str(len(args)))
-        if implementation is not None: return implementation.__get__(self, __class__)(*args)
-        return super().popAABB(*args)
+        return self.pool.popAABBArray(count)
     
 
     def pushAABB(self, count: int) -> None:

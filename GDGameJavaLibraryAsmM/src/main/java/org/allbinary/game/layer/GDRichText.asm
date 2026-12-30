@@ -3,6 +3,7 @@
 
 ; jclass GDRichText extends Object
 ; jfield GDRichText markup family align size fontScale fontPixels naturalWrap wrap color outline outlineWidth shadow shadowColor distance direction drawnLines drawnStyles
+; jreflect GDRichText markup:1:boolean family:1:String align:1:String size:1:int fontScale:1:double fontPixels:1:double naturalWrap:1:double wrap:1:int color:1:int outline:1:int outlineWidth:1:int shadow:1:boolean shadowColor:1:int distance:1:int direction:1:double drawnLines:1:int drawnStyles:1:int
 ; jprim GDRichText markup size fontScale fontPixels naturalWrap wrap color outline outlineWidth shadow shadowColor distance direction drawnLines drawnStyles
 ; jfref GDRichText family:String align:String
 section .data

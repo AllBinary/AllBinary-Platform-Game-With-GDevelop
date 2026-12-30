@@ -25,6 +25,7 @@
 
 ; jclass GDLazyResources extends Object
 ; jfield GDLazyResources gdResources imageResourceWidthArray imageResourceHeightArray requiredResourcesBeforeLoadingArray
+; jreflect GDLazyResources gdResources:16:GDResources imageResourceWidthArray:17:int[] imageResourceHeightArray:17:int[] requiredResourcesBeforeLoadingArray:17:String[]
 ; jfref GDLazyResources gdResources:GDResources imageResourceWidthArray:int[] imageResourceHeightArray:int[] requiredResourcesBeforeLoadingArray:String[]
 section .data
 g_GDLazyResources__sinit: dq 0

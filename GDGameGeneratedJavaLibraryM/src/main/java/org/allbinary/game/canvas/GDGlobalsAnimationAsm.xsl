@@ -26,6 +26,7 @@
 
 ; jclass GDGlobalsSpecialAnimation extends GDSpecialAnimation
 ; jfield GDGlobalsSpecialAnimation nullUtil arrayUtil pointFactory gdUtil gameGlobals gdExtensionGDNodes
+; jreflect GDGlobalsSpecialAnimation nullUtil:18:NullUtil arrayUtil:18:ArrayUtil pointFactory:18:PointFactory gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes
 ; jfref GDGlobalsSpecialAnimation nullUtil:NullUtil arrayUtil:ArrayUtil pointFactory:PointFactory gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes
 section .data
 g_GDGlobalsSpecialAnimation__sinit: dq 0
@@ -497,7 +498,11 @@ f_GDGlobalsSpecialAnimation__m_paint_3__pOII__xGraphics_int_int: ; jsig IIII&gt;
     push qword [rbp-40]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -507,11 +512,7 @@ f_GDGlobalsSpecialAnimation__m_paint_3__pOII__xGraphics_int_int: ; jsig IIII&gt;
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>.L1:
+.L1:
     push qword [rbp-40]
     push qword [rbp-16]
     call f_BasicColorFactory__s_getInstance_0 ; jsig &gt;I

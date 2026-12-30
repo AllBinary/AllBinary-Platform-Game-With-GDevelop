@@ -15,6 +15,7 @@
 
 ; jclass JSONPersistance extends BasicPersitance
 ; jfield JSONPersistance tsUtil
+; jreflect JSONPersistance tsUtil:18:TsUtil
 ; jfref JSONPersistance tsUtil:TsUtil
 section .data
 g_JSONPersistance__sinit: dq 0

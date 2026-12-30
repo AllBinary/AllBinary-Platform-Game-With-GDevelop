@@ -3,6 +3,7 @@
 
 ; jclass GDQuestUI extends Object
 ; jfield GDQuestUI items enabled
+; jreflect GDQuestUI items:18:LinkedHashMap enabled:0:boolean
 ; jprim GDQuestUI enabled
 ; jfref GDQuestUI items:LinkedHashMap
 section .data
@@ -1035,6 +1036,7 @@ f_GDQuestUI__m_process_2__pOS__xGDInstruction_String: ; jsig III>I
 
 ; jclass GDQuestUI_Task extends Object
 ; jfield GDQuestUI_Task title target reward progress claimed
+; jreflect GDQuestUI_Task title:16:String target:16:int reward:16:int progress:0:int claimed:0:boolean
 ; jprim GDQuestUI_Task target reward progress claimed
 ; jfref GDQuestUI_Task title:String
 ; jouter GDQuestUI_Task GDQuestUI
@@ -1219,6 +1221,7 @@ f_GDQuestUI_Task__new_3: ; jsig III>I
 
 ; jclass GDQuestUI_Item extends Object
 ; jfield GDQuestUI_Item name consumable count equipped
+; jreflect GDQuestUI_Item name:16:String consumable:16:boolean count:0:int equipped:0:boolean
 ; jprim GDQuestUI_Item consumable count equipped
 ; jfref GDQuestUI_Item name:String
 ; jouter GDQuestUI_Item GDQuestUI
@@ -1392,6 +1395,7 @@ f_GDQuestUI_Item__new_2: ; jsig II>I
 
 ; jclass Panel extends Object
 ; jfield Panel ui type title inventory width height tasks opened interactive closed used claimed sampled banner until previousScale markerX markerY pointing
+; jreflect Panel ui:18:GDQuestUI type:18:String title:18:String inventory:18:String width:18:int height:18:int tasks:18:LinkedHashMap opened:2:boolean interactive:2:boolean closed:2:long used:2:long claimed:2:long sampled:2:long banner:2:String until:2:long previousScale:2:double markerX:2:int markerY:2:int pointing:2:boolean
 ; jprim Panel width height opened interactive closed used claimed sampled until previousScale markerX markerY pointing
 ; jfref Panel ui:GDQuestUI type:String title:String inventory:String tasks:LinkedHashMap banner:String
 ; jouter Panel GDQuestUI

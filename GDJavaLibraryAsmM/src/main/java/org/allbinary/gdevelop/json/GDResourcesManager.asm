@@ -7,6 +7,7 @@
 
 ; jclass GDResourcesManager extends Object
 ; jfield GDResourcesManager logUtil RESOURCES resourceList
+; jreflect GDResourcesManager logUtil:20:LogUtil RESOURCES:18:String resourceList:17:BasicArrayList
 ; jfref GDResourcesManager logUtil:LogUtil RESOURCES:String resourceList:BasicArrayList
 section .data
 g_GDResourcesManager__sinit: dq 0

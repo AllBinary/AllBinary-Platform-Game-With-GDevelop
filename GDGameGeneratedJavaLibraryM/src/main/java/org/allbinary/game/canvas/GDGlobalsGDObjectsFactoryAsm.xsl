@@ -26,6 +26,7 @@
 
 ; jclass GDGlobalsGDObjectsFactory extends Object
 ; jfield GDGlobalsGDObjectsFactory logUtil stringUtil gdBehaviorUtil gdUtil gameGlobals gdExtensionGDNodes
+; jreflect GDGlobalsGDObjectsFactory logUtil:20:LogUtil stringUtil:18:StringUtil gdBehaviorUtil:18:GDBehaviorUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes
 ; jfref GDGlobalsGDObjectsFactory logUtil:LogUtil stringUtil:StringUtil gdBehaviorUtil:GDBehaviorUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes
 section .data
 g_GDGlobalsGDObjectsFactory__sinit: dq 0
@@ -375,6 +376,7 @@ f_GDGlobalsGDObjectsFactory__new_0: ; jsig &gt;I
 
 ; jclass GDGlobalsGDObjectsFactory_Enemy extends GDObject
 ; jfield GDGlobalsGDObjectsFactory_Enemy jouter stringUtil tsUtil
+; jreflect GDGlobalsGDObjectsFactory_Enemy stringUtil:18:StringUtil tsUtil:18:TsUtil
 ; jfref GDGlobalsGDObjectsFactory_Enemy jouter:GDGlobalsGDObjectsFactory stringUtil:StringUtil tsUtil:TsUtil
 ; jouter GDGlobalsGDObjectsFactory_Enemy GDGlobalsGDObjectsFactory
 section .data
@@ -491,7 +493,11 @@ f_GDGlobalsGDObjectsFactory_Enemy__init_5: ; jsig IIIIII&gt;I
     call f_GDGlobalsGDObjectsFactory_Enemy__uset_jouter ; jsig II&gt;I
     add rsp, 16
     mov rax, [rbp+40]
-    mov [rbp-16], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    mov [rbp-16], rax
     mov rax, [rbp+32]
     mov [rbp-24], rax
     mov rax, [rbp+24]
@@ -503,11 +509,7 @@ f_GDGlobalsGDObjectsFactory_Enemy__init_5: ; jsig IIIIII&gt;I
     push qword [rbp-24]
     push qword [rbp-32]
     push qword [rbp-40]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    call f_GDObject__init_4 ; jsig IIIII&gt;I
+    call f_GDObject__init_4 ; jsig IIIII&gt;I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I

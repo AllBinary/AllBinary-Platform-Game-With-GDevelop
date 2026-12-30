@@ -15,6 +15,7 @@
 
 ; jclass GDGameLayerManager extends AllBinaryGameLayerManager implements GeographicMapCompositeInterface
 ; jfield GDGameLayerManager geographicMapInterfaceArray geographicMapCellTypeArray layout
+; jreflect GDGameLayerManager geographicMapInterfaceArray:2:BasicGeographicMap[] geographicMapCellTypeArray:2:GeographicMapCellType[] layout:1:int
 ; jprim GDGameLayerManager layout
 ; jfref GDGameLayerManager geographicMapInterfaceArray:BasicGeographicMap[] geographicMapCellTypeArray:GeographicMapCellType[]
 section .data

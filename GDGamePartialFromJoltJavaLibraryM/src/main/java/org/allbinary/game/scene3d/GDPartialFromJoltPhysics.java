@@ -4,12 +4,12 @@ import java.util.Collections;
 
 /** Optional facade over the existing scene body's mass and ballistic integration. */
 public final class GDPartialFromJoltPhysics {
-    private final GDSceneEventState<GDSceneBody> scene = new GDSceneEventState<>();
+    private final GDSceneEventState<GDSceneBody> scene = new GDSceneEventState<GDSceneBody>();
     private final float scale;
     private float gravity = -9.81f;
 
     public GDPartialFromJoltPhysics(final float pixelsPerMetre) {
-        if (!Float.isFinite(pixelsPerMetre) || pixelsPerMetre <= 0) {
+        if (Float.isInfinite(pixelsPerMetre) || Float.isNaN(pixelsPerMetre) || pixelsPerMetre <= 0) {
             throw new IllegalArgumentException("pixelsPerMetre");
         }
         this.scale = pixelsPerMetre;
@@ -44,8 +44,8 @@ public final class GDPartialFromJoltPhysics {
     public double getMass(final GDSceneBody body) { return GDSceneBallistics.mass(body); }
     public void remove(final GDSceneBody body) { this.scene.pieces.remove(body); }
     public void step(final float seconds) {
-        if (!Float.isFinite(seconds) || seconds < 0) { throw new IllegalArgumentException("seconds"); }
-        this.scene.ballistics.update(seconds,Collections.emptyList());
+        if (Float.isInfinite(seconds) || Float.isNaN(seconds) || seconds < 0) { throw new IllegalArgumentException("seconds"); }
+        this.scene.ballistics.update(seconds,Collections.<String>emptyList());
     }
     public void close() { this.scene.pieces.clear(); }
 }

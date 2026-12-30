@@ -10,7 +10,7 @@ namespace jclass_GDPhysicsWorld
 
 def jfields (this : JV) : JM JV := do
     JR.setField this "pool" (<- JR.new "GDPhysicsPool" #[])
-    JR.setField this "world" (<- JR.new "World" #[(<- JR.new "Vec2" #[(JV.int 0), (JV.float 9.8)]), (<- JR.getField this "pool")])
+    JR.setField this "world" (<- JR.callStatic "World" "withPool_2" #[(<- JR.callStatic "Vec2" "of_2" #[(JV.int 0), (JV.float 9.8)]), (<- JR.getField this "pool")])
     JR.setField this "fixed" (<- JR.call (<- JR.getField this "world") "createBody_1" #[(<- JR.new "BodyDef" #[])])
     JR.setField this "bodies" (<- JR.new "IdentityHashMap" #[])
     JR.setField this "contactQueries" (<- JR.new "ArrayList" #[])
@@ -49,7 +49,7 @@ def m_timeScale_1 (this : JV) (jargs : Array JV) : JM JV := do
 def m_gravity_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_x : JV := (JR.asD (JR.arg jargs 0))
     let mut l_y : JV := (JR.asD (JR.arg jargs 1))
-    let _ := (<- JR.call (<- JR.getField this "world") "setGravity_1" #[(<- JR.new "Vec2" #[(JR.toF l_x), (JR.toF l_y)])])
+    let _ := (<- JR.call (<- JR.getField this "world") "setGravity_1" #[(<- JR.callStatic "Vec2" "of_2" #[(JR.toF l_x), (JR.toF l_y)])])
     for jeach0 in (<- JR.elements (<- JR.call (<- JR.getField this "bodies") "values_0" #[])) do
         let mut l_entry : JV := jeach0
         let _ := (<- JR.call (<- JR.getField l_entry "body") "setAwake_1" #[(JV.bool true)])
@@ -84,7 +84,7 @@ def m_begin_3 (this : JV) (jargs : Array JV) : JM JV := do
     let _ := (<- JR.call (<- JR.getField this "cameraTargets") "clear_0" #[])
     if JR.truth (<- JR.eq (<- JR.getField this "frame") (JV.int 0)) then
         JR.setField this "scale" (JR.asF (<- JR.cond (<- JR.gt l_scale (JV.double 0.0)) (do pure (JR.toF l_scale)) (do pure (JV.int 100))))
-        let _ := (<- JR.call (<- JR.getField this "world") "setGravity_1" #[(<- JR.new "Vec2" #[(JR.toF l_gravityX), (JR.toF l_gravityY)])])
+        let _ := (<- JR.call (<- JR.getField this "world") "setGravity_1" #[(<- JR.callStatic "Vec2" "of_2" #[(JR.toF l_gravityX), (JR.toF l_gravityY)])])
         let _ := (<- JR.call (<- JR.getField this "world") "setAutoClearForces_1" #[(JV.bool false)])
         pure ()
     JR.setField this "frame" (JR.inc (<- JR.getField this "frame"))
@@ -179,7 +179,7 @@ def m_anchor_4 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_x : JV := (JR.asD (JR.arg jargs 2))
     let mut l_y : JV := (JR.asD (JR.arg jargs 3))
     if JR.truth (<- JR.eq (<- JR.getField this "frame") (JV.int 1)) then
-        let _ := (<- JR.call (<- JR.getField (<- JR.call (<- JR.getField this "templates") "get_1" #[l_anyType]) "anchors") "put_2" #[l_point, (<- JR.new "Vec2" #[(JR.toF l_x), (JR.toF l_y)])])
+        let _ := (<- JR.call (<- JR.getField (<- JR.call (<- JR.getField this "templates") "get_1" #[l_anyType]) "anchors") "put_2" #[l_point, (<- JR.callStatic "Vec2" "of_2" #[(JR.toF l_x), (JR.toF l_y)])])
         pure ()
     pure JV.null
 
@@ -207,7 +207,7 @@ def m_anchorValue_3 (this : JV) (jargs : Array JV) : JM JV := do
 def m_point_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_x : JV := (JR.asD (JR.arg jargs 0))
     let mut l_y : JV := (JR.asD (JR.arg jargs 1))
-    return (<- JR.new "Vec2" #[(JR.toF ((<- JR.div l_x (JR.toD (<- JR.getField this "scale"))))), (JR.toF ((<- JR.div l_y (JR.toD (<- JR.getField this "scale")))))])
+    return (<- JR.callStatic "Vec2" "of_2" #[(JR.toF ((<- JR.div l_x (JR.toD (<- JR.getField this "scale"))))), (JR.toF ((<- JR.div l_y (JR.toD (<- JR.getField this "scale")))))])
 
 
 def m_center_1 (this : JV) (jargs : Array JV) : JM JV := do
@@ -238,7 +238,7 @@ def m_attach_2 (this : JV) (jargs : Array JV) : JM JV := do
         let mut l_rectangle : JV := (<- JR.new "PolygonShape" #[])
         let mut l_w : JV := (JR.asD (<- JR.cond (<- JR.gt (<- JR.getField l_config "width") (JV.int 0)) (do pure (<- JR.getField l_config "width")) (do pure (<- JR.getField l_anyType "width"))))
         let mut l_h : JV := (JR.asD (<- JR.cond (<- JR.gt (<- JR.getField l_config "height") (JV.int 0)) (do pure (<- JR.getField l_config "height")) (do pure (<- JR.getField l_anyType "height"))))
-        let _ := (<- JR.call l_rectangle "setAsBox_4" #[(JR.toF ((<- JR.div (<- JR.mul (<- JR.callStatic "Math" "max_2" #[(JV.double 0.1), l_w]) (JV.double 0.5)) (<- JR.getField this "scale")))), (JR.toF ((<- JR.div (<- JR.mul (<- JR.callStatic "Math" "max_2" #[(JV.double 0.1), l_h]) (JV.double 0.5)) (<- JR.getField this "scale")))), (<- JR.call this "point_2" #[(<- JR.getField l_config "offsetX"), (<- JR.getField l_config "offsetY")]), (JV.int 0)])
+        let _ := (<- JR.call l_rectangle "setAsOrientedBox_4" #[(JR.toF ((<- JR.div (<- JR.mul (<- JR.callStatic "Math" "max_2" #[(JV.double 0.1), l_w]) (JV.double 0.5)) (<- JR.getField this "scale")))), (JR.toF ((<- JR.div (<- JR.mul (<- JR.callStatic "Math" "max_2" #[(JV.double 0.1), l_h]) (JV.double 0.5)) (<- JR.getField this "scale")))), (<- JR.call this "point_2" #[(<- JR.getField l_config "offsetX"), (<- JR.getField l_config "offsetY")]), (JV.int 0)])
         JR.setField (<- JR.getField l_config "fixture") "shape" l_rectangle
         pure ()
     let _ := (<- JR.call l_body "createFixture_1" #[(<- JR.getField l_config "fixture")])
@@ -280,7 +280,7 @@ def m_gear_1 (this : JV) (jargs : Array JV) : JM JV := do
     JR.setField l_gear "joint2" l_second
     JR.setField l_gear "bodyA" (<- JR.call l_first "getBodyB_0" #[])
     JR.setField l_gear "bodyB" (<- JR.call l_second "getBodyB_0" #[])
-    JR.setField l_gear "ratio" (<- JR.cond (<- JR.call (<- JR.call l_data "p_1" #[(JV.int 4)]) "isEmpty_0" #[]) (do pure (JV.int 1)) (do pure (JR.toF (<- JR.call l_data "n_1" #[(JV.int 4)]))))
+    JR.setField l_gear "ratio" (<- JR.cond (<- JR.eq (<- JR.call (<- JR.call l_data "p_1" #[(JV.int 4)]) "length_0" #[]) (JV.int 0)) (do pure (JV.int 1)) (do pure (JR.toF (<- JR.call l_data "n_1" #[(JV.int 4)]))))
     JR.setField l_gear "collideConnected" (<- JR.callStatic "GDPhysicsJoints" "enabled_1" #[(<- JR.call l_data "p_1" #[(JV.int 5)])])
     return (JR.asI (<- JR.call this "add_1" #[(<- JR.call (<- JR.getField this "world") "createJoint_1" #[l_gear])]))
 
@@ -308,32 +308,19 @@ def m_jointValue_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_joint : JV := (<- JR.call (<- JR.getField this "joints") "get_1" #[l_id])
     if JR.truth (<- JR.call (<- JR.getField this "drives") "containsKey_1" #[l_joint]) then
         let mut l_drive : JV := (<- JR.call (<- JR.getField this "drives") "get_1" #[l_joint])
-        let jsw0 : JV := l_property
-        let mut jfall0 := false
-        repeat
-            if jfall0 || JR.caseOf jsw0 #[(JV.str "MotorJointOffsetX")] then
-                jfall0 := true
-                return (JR.asD (<- JR.mul (<- JR.getField (<- JR.getField l_drive "offset") "x") (<- JR.getField this "scale")))
-            if jfall0 || JR.caseOf jsw0 #[(JV.str "MotorJointOffsetY")] then
-                jfall0 := true
-                return (JR.asD (<- JR.mul (<- JR.getField (<- JR.getField l_drive "offset") "y") (<- JR.getField this "scale")))
-            if jfall0 || JR.caseOf jsw0 #[(JV.str "MotorJointAngularOffset")] then
-                jfall0 := true
-                return (JR.asD (<- JR.callStatic "Math" "toDegrees_1" #[(<- JR.getField l_drive "angle")]))
-            if jfall0 || JR.caseOf jsw0 #[(JV.str "MotorJointMaxForce")] then
-                jfall0 := true
-                return (JR.asD (<- JR.getField l_drive "force"))
-            if jfall0 || JR.caseOf jsw0 #[(JV.str "MotorJointMaxTorque")] then
-                jfall0 := true
-                return (JR.asD (<- JR.getField l_drive "torque"))
-            if jfall0 || JR.caseOf jsw0 #[(JV.str "MotorJointCorrectionFactor")] then
-                jfall0 := true
-                return (JR.asD (<- JR.getField l_drive "correction"))
-            if jfall0 || !(JR.caseOf jsw0 #[(JV.str "MotorJointOffsetX"), (JV.str "MotorJointOffsetY"), (JV.str "MotorJointAngularOffset"), (JV.str "MotorJointMaxForce"), (JV.str "MotorJointMaxTorque"), (JV.str "MotorJointCorrectionFactor")]) then
-                jfall0 := true
-                return (JR.asD (JV.double 0.0))
-            break
-        pure ()
+        if JR.truth (<- JR.call (JV.str "MotorJointOffsetX") "equals_1" #[l_property]) then
+            return (JR.asD (<- JR.mul (<- JR.getField (<- JR.getField l_drive "offset") "x") (<- JR.getField this "scale")))
+        if JR.truth (<- JR.call (JV.str "MotorJointOffsetY") "equals_1" #[l_property]) then
+            return (JR.asD (<- JR.mul (<- JR.getField (<- JR.getField l_drive "offset") "y") (<- JR.getField this "scale")))
+        if JR.truth (<- JR.call (JV.str "MotorJointAngularOffset") "equals_1" #[l_property]) then
+            return (JR.asD (<- JR.callStatic "Math" "toDegrees_1" #[(<- JR.getField l_drive "angle")]))
+        if JR.truth (<- JR.call (JV.str "MotorJointMaxForce") "equals_1" #[l_property]) then
+            return (JR.asD (<- JR.getField l_drive "force"))
+        if JR.truth (<- JR.call (JV.str "MotorJointMaxTorque") "equals_1" #[l_property]) then
+            return (JR.asD (<- JR.getField l_drive "torque"))
+        if JR.truth (<- JR.call (JV.str "MotorJointCorrectionFactor") "equals_1" #[l_property]) then
+            return (JR.asD (<- JR.getField l_drive "correction"))
+        return (JR.asD (JV.double 0.0))
     return (JR.asD (<- JR.callStatic "GDPhysicsJointSettings" "read_5" #[(<- JR.getField this "joints"), l_joint, l_property, (<- JR.getField this "scale"), (<- JR.getField this "inverseStep")]))
 
 
@@ -393,7 +380,7 @@ def m_adjustJoint_2 (this : JV) (jargs : Array JV) : JM JV := do
                 if JR.truth (<- JR.call (<- JR.getField this "drives") "containsKey_1" #[l_joint]) then
                     let mut l_drive : JV := (<- JR.call (<- JR.getField this "drives") "get_1" #[l_joint])
                     if JR.truth (<- JR.call l_property "equals_1" #[(JV.str "MotorJointOffset")]) then
-                        let _ := (<- JR.call (<- JR.getField l_drive "offset") "set_2" #[(<- JR.div (JR.toF (<- JR.call l_data "n_1" #[(JV.int 3)])) (<- JR.getField this "scale")), (<- JR.div (JR.toF (<- JR.call l_data "n_1" #[(JV.int 4)])) (<- JR.getField this "scale"))])
+                        let _ := (<- JR.call (<- JR.getField l_drive "offset") "setXY_2" #[(<- JR.div (JR.toF (<- JR.call l_data "n_1" #[(JV.int 3)])) (<- JR.getField this "scale")), (<- JR.div (JR.toF (<- JR.call l_data "n_1" #[(JV.int 4)])) (<- JR.getField this "scale"))])
                         pure ()
                     else
                         let mut l_value : JV := (JR.asF (JR.toF (<- JR.call l_data "speedValue_2" #[(<- JR.call this "jointValue_2" #[l_property, l_id]), (JV.int 3)])))
@@ -661,7 +648,7 @@ def m_impulseAt_5 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_y : JV := (JR.asD (JR.arg jargs 2))
     let mut l_px : JV := (JR.asD (JR.arg jargs 3))
     let mut l_py : JV := (JR.asD (JR.arg jargs 4))
-    let _ := (<- JR.call (<- JR.call this "body_1" #[l_layer]) "applyLinearImpulse_2" #[(<- JR.new "Vec2" #[(JR.toF l_x), (JR.toF l_y)]), (<- JR.call this "point_2" #[l_px, l_py])])
+    let _ := (<- JR.call (<- JR.call this "body_1" #[l_layer]) "applyLinearImpulse_2" #[(<- JR.callStatic "Vec2" "of_2" #[(JR.toF l_x), (JR.toF l_y)]), (<- JR.call this "point_2" #[l_px, l_py])])
     pure JV.null
 
 
@@ -671,7 +658,7 @@ def m_forceAt_5 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_y : JV := (JR.asD (JR.arg jargs 2))
     let mut l_px : JV := (JR.asD (JR.arg jargs 3))
     let mut l_py : JV := (JR.asD (JR.arg jargs 4))
-    let _ := (<- JR.call (<- JR.call this "body_1" #[l_layer]) "applyForce_2" #[(<- JR.new "Vec2" #[(JR.toF l_x), (JR.toF l_y)]), (<- JR.call this "point_2" #[l_px, l_py])])
+    let _ := (<- JR.call (<- JR.call this "body_1" #[l_layer]) "applyForce_2" #[(<- JR.callStatic "Vec2" "of_2" #[(JR.toF l_x), (JR.toF l_y)]), (<- JR.call this "point_2" #[l_px, l_py])])
     pure JV.null
 
 
@@ -754,7 +741,7 @@ def m_step_2 (this : JV) (jargs : Array JV) : JM JV := do
             let _ := (<- JR.call l_it "remove_0" #[])
             continue
         let mut l_config : JV := (<- JR.getField l_entry "config")
-        if JR.truth (JR.not (<- JR.call (<- JR.getField l_config "activationName") "isEmpty_0" #[])) then
+        if JR.truth (<- JR.gt (<- JR.call (<- JR.getField l_config "activationName") "length_0" #[]) (JV.int 0)) then
             let mut l_active : JV := (<- JR.call l_state "enabled_2" #[l_layer, (<- JR.getField l_config "activationName")])
             if JR.truth (<- JR.ne (<- JR.call (<- JR.getField l_entry "body") "isActive_0" #[]) l_active) then
                 if JR.truth l_active then
@@ -1044,11 +1031,11 @@ def jinit_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_scale : JV := (JR.asF (JR.arg jargs 1))
     let _ <- JR.superInit "Object" this #[]
     let _ <- jfields this
-    JR.setField this "offset" (<- JR.new "Vec2" #[(<- JR.div (JR.toF (<- JR.call l_data "n_1" #[(JV.int 3)])) l_scale), (<- JR.div (JR.toF (<- JR.call l_data "n_1" #[(JV.int 4)])) l_scale)])
+    JR.setField this "offset" (<- JR.callStatic "Vec2" "of_2" #[(<- JR.div (JR.toF (<- JR.call l_data "n_1" #[(JV.int 3)])) l_scale), (<- JR.div (JR.toF (<- JR.call l_data "n_1" #[(JV.int 4)])) l_scale)])
     JR.setField this "angle" (JR.toF (<- JR.callStatic "Math" "toRadians_1" #[(<- JR.call l_data "n_1" #[(JV.int 5)])]))
     JR.setField this "force" (JR.toF (<- JR.callStatic "Math" "max_2" #[(JV.int 0), (<- JR.call l_data "n_1" #[(JV.int 6)])]))
     JR.setField this "torque" (JR.asF (JR.toF (<- JR.callStatic "Math" "max_2" #[(JV.int 0), (<- JR.call l_data "n_1" #[(JV.int 7)])])))
-    JR.setField this "correction" (JR.asF (<- JR.cond (<- JR.call (<- JR.call l_data "p_1" #[(JV.int 8)]) "isEmpty_0" #[]) (do pure (JV.float 0.3)) (do pure (JR.toF (<- JR.callStatic "Math" "max_2" #[(JV.int 0), (<- JR.callStatic "Math" "min_2" #[(JV.int 1), (<- JR.call l_data "n_1" #[(JV.int 8)])])])))))
+    JR.setField this "correction" (JR.asF (<- JR.cond (<- JR.eq (<- JR.call (<- JR.call l_data "p_1" #[(JV.int 8)]) "length_0" #[]) (JV.int 0)) (do pure (JV.float 0.3)) (do pure (JR.toF (<- JR.callStatic "Math" "max_2" #[(JV.int 0), (<- JR.callStatic "Math" "min_2" #[(JV.int 1), (<- JR.call l_data "n_1" #[(JV.int 8)])])])))))
     pure this
 
 initialize JR.registerClass {

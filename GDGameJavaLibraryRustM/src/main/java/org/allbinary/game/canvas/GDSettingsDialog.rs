@@ -7,8 +7,8 @@ use std::rc::Rc;
 use super::*;
 use crate::java::util::ArrayList::ArrayList;
 use crate::java::util::HashMap::HashMap;
-// use crate::javax::microedition::lcdui::Font::Font;
-// use crate::javax::microedition::lcdui::Graphics::Graphics;
+use crate::javax::microedition::lcdui::Font::Font;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
 use crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer;
 use crate::org::allbinary::logic::system::security::licensing::AbeClientInformationInterface::AbeClientInformationInterface;
 use crate::org::json::me::JSONObject::JSONObject;
@@ -102,7 +102,7 @@ impl GDSettingsDialog {
     }
 
     pub fn new(mut pause: bool, mut freeze: bool, mut save: bool, mut closeOnEscape: bool, mut title: String, mut storage: String, mut resetLabel: String, mut bounds: Vec<i32>, mut buttons: Vec<String>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(pause, freeze, save, closeOnEscape, title, storage, resetLabel, bounds, buttons))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(pause, freeze, save, closeOnEscape, title, storage, resetLabel, bounds, buttons)))))
     }
     
 
@@ -117,8 +117,8 @@ impl GDSettingsDialog {
             }
             }
         }
-        let mut shared: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>> = jcall!(({ let java_field = jcall!(state).dialogs.clone(); java_field })).register(state.clone(), None /* Java this: a &mut self method has no Rc of itself */, item.clone());
-        jcall!(self.rows).add(crate::java_into_object(Row::new(shared.clone(), caption.clone(), category.clone())));
+        let mut shared: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>> = jcall!(({ let java_field = jcall!(state).dialogs.clone(); java_field })).register(state.clone(), crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::game::canvas::GDSettingsDialog::GDSettingsDialog>(crate::java::lang::JavaSelf::java_self_address(&*self)), item.clone());
+        jcall!(self.rows).add(crate::java::lang::JavaSelf::java_box_reference(Row::new(shared.clone(), caption.clone(), category.clone())));
         if !jcall!(self.categories).contains(crate::java_into_object(category.clone())) {
             jcall!(self.categories).add(crate::java_into_object(category.clone()));
         }
@@ -157,7 +157,7 @@ impl GDSettingsDialog {
     }
     
 
-    pub fn reset(&mut self, mut layer: Option<Rc<RefCell<GDGameLayer>>>) {
+    pub fn reset(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>) {
         jcall!(self.rows).clear();
         jcall!(self.categories).clear();
         self.lastInput = ((-1) as i64);
@@ -165,12 +165,12 @@ impl GDSettingsDialog {
         self.moved = ((-1) as i64);
         self.changed = ((-1) as i64);
         self.clicked = String::from("");
-        jcall!(layer).setVisible(false);
+        { let java_arguments = (false,); crate::org::allbinary::layer::Layer::LayerDyn::setVisible(jcall!(layer), java_arguments.0) };
     }
     
 
-    pub fn open(&mut self, mut state: Option<Rc<RefCell<GDInstructionState>>>, mut layer: Option<Rc<RefCell<GDGameLayer>>>) {
-        if !jcall!(layer).isVisible() && self.freeze {
+    pub fn open(&mut self, mut state: Option<Rc<RefCell<GDInstructionState>>>, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>) {
+        if !{ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::isVisible(jcall!(layer)) } && self.freeze {
             self.previousScale = { let java_value = (({ let java_field = jcall!(state).timeScale.clone(); java_field })).clone(); java_value }.clone();
             jcall!(state).timeScale = 0.0;
         }
@@ -183,16 +183,16 @@ impl GDSettingsDialog {
         self.lastInput = { let java_value = (jcall!(state).frameIndex()).clone(); java_value };
         self.closed = ((-1) as i64);
         self.clicked = String::from("");
-        jcall!(layer).setVisible(true);
+        { let java_arguments = (true,); crate::org::allbinary::layer::Layer::LayerDyn::setVisible(jcall!(layer), java_arguments.0) };
     }
     
 
-    pub fn close(&mut self, mut state: Option<Rc<RefCell<GDInstructionState>>>, mut layer: Option<Rc<RefCell<GDGameLayer>>>) {
+    pub fn close(&mut self, mut state: Option<Rc<RefCell<GDInstructionState>>>, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>) {
         if self.freeze {
             jcall!(state).timeScale = self.previousScale.clone();
         }
         self.closed = { let java_value = (jcall!(state).frameIndex()).clone(); java_value };
-        jcall!(layer).setVisible(false);
+        { let java_arguments = (false,); crate::org::allbinary::layer::Layer::LayerDyn::setVisible(jcall!(layer), java_arguments.0) };
     }
     
 
@@ -222,7 +222,7 @@ impl GDSettingsDialog {
     
 
     pub fn clicked(&mut self, mut name: String) -> bool {
-        return !name.is_empty() && self.clicked.eq_ignore_ascii_case(&name.clone());
+        return ({ let java_value = !name.is_empty(); java_value }) && self.clicked.eq_ignore_ascii_case(&name.clone());
     }
     
 
@@ -288,7 +288,7 @@ impl GDSettingsDialog {
         jcall!(item).assign(desired.clone());
         if previous != ({ let java_field = jcall!(item).as_Item_mut().value.clone(); java_field }) {
             self.changed = { let java_value = (jcall!(state).frameIndex()).clone(); java_value };
-            jcall!(({ let java_field = jcall!(state).dialogs.clone(); java_field })).write(state.clone(), None /* Java this: a &mut self method has no Rc of itself */, item.clone());
+            jcall!(({ let java_field = jcall!(state).dialogs.clone(); java_field })).write(state.clone(), crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::game::canvas::GDSettingsDialog::GDSettingsDialog>(crate::java::lang::JavaSelf::java_self_address(&*self)), item.clone());
         }
     }
     
@@ -306,19 +306,19 @@ impl GDSettingsDialog {
     
 
     // throws Exception
-    pub fn input(&mut self, mut state: Option<Rc<RefCell<GDInstructionState>>>, mut layer: Option<Rc<RefCell<GDGameLayer>>>) {
+    pub fn input(&mut self, mut state: Option<Rc<RefCell<GDInstructionState>>>, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>) {
         let mut frame: i64 = jcall!(state).frameIndex();
         if self.lastInput == frame {
             return;
         }
         self.lastInput = frame.clone();
         self.clicked = String::from("");
-        if !jcall!(layer).isVisible() {
+        if !{ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::isVisible(jcall!(layer)) } {
             return;
         }
         let mut px: i32 = jcall!(state).dialogCoordinate(layer.clone(), true);
         let mut py: i32 = jcall!(state).dialogCoordinate(layer.clone(), false);
-        if (self.closeOnEscape && jcall!(state).justPressed(String::from("Escape"))) || (!self.pause && GDSettingsDialog::contains(self.bounds.clone(), 11, px.clone(), py.clone())) {
+        if ({ let java_value = (self.closeOnEscape && jcall!(state).justPressed(String::from("Escape"))); java_value }) || (!self.pause && GDSettingsDialog::contains(self.bounds.clone(), 11, px.clone(), py.clone())) {
             self.close(state.clone(), layer.clone());
             return;
         }
@@ -348,10 +348,10 @@ impl GDSettingsDialog {
         if count == 0 {
             return;
         }
-        if jcall!(state).justPressed(String::from("Up")) || jcall!(state).justPressed(String::from("w")) {
+        if ({ let java_value = jcall!(state).justPressed(String::from("Up")); java_value }) || jcall!(state).justPressed(String::from("w")) {
             { let java_arguments = (state.clone(), (self.selection + count - 1) % count,); self.select(java_arguments.0, java_arguments.1) };
         }
-        if jcall!(state).justPressed(String::from("Down")) || jcall!(state).justPressed(String::from("s")) {
+        if ({ let java_value = jcall!(state).justPressed(String::from("Down")); java_value }) || jcall!(state).justPressed(String::from("s")) {
             { let java_arguments = (state.clone(), (self.selection + 1) % count,); self.select(java_arguments.0, java_arguments.1) };
         }
         let mut left: i32 = self.bounds[(3) as usize].clone();
@@ -359,14 +359,14 @@ impl GDSettingsDialog {
         let mut hit: bool = false;
         if px >= left && px < left + width {
             for i in (self.first..(count).min(self.first + self.capacity())) {
-                if py >= self.top(i.clone()) && py < self.top(i.clone()) + self.bounds[(6) as usize] {
+                if ({ let java_value = py >= self.top(i.clone()); java_value }) && py < self.top(i.clone()) + self.bounds[(6) as usize] {
                     self.select(state.clone(), i.clone());
                     hit = true;
                     break;
                 }
             }
         }
-        let mut confirm: bool = jcall!(state).justPressed(String::from("Return")) || jcall!(state).justPressed(String::from("Space"));
+        let mut confirm: bool = ({ let java_value = jcall!(state).justPressed(String::from("Return")); java_value }) || jcall!(state).justPressed(String::from("Space"));
         if self.pause {
             if hit || confirm {
                 self.clicked = { let java_value = (self.buttons[(self.selection) as usize]).clone(); java_value }.clone();
@@ -374,8 +374,8 @@ impl GDSettingsDialog {
             }
             return;
         }
-        let mut previous: bool = jcall!(state).justPressed(String::from("Left")) || jcall!(state).justPressed(String::from("a"));
-        let mut next: bool = jcall!(state).justPressed(String::from("Right")) || jcall!(state).justPressed(String::from("d"));
+        let mut previous: bool = ({ let java_value = jcall!(state).justPressed(String::from("Left")); java_value }) || jcall!(state).justPressed(String::from("a"));
+        let mut next: bool = ({ let java_value = jcall!(state).justPressed(String::from("Right")); java_value }) || jcall!(state).justPressed(String::from("d"));
         if !hit && !previous && !next && !confirm {
             return;
         }
@@ -398,7 +398,7 @@ impl GDSettingsDialog {
     }
     
 
-    pub fn r#box(mut g: Option<Rc<RefCell<Graphics>>>, mut left: i32, mut top: i32, mut w: i32, mut h: i32, mut color: i32) {
+    pub fn r#box(mut g: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut left: i32, mut top: i32, mut w: i32, mut h: i32, mut color: i32) {
         if w <= 0 || h <= 0 {
             return;
         }
@@ -417,28 +417,28 @@ impl GDSettingsDialog {
     }
     
 
-    pub fn text(mut g: Option<Rc<RefCell<Graphics>>>, mut label: String, mut left: i32, mut middle: i32, mut color: i32) {
+    pub fn text(mut g: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut label: String, mut left: i32, mut middle: i32, mut color: i32) {
         jcall!(g).setColor(0xff000000_u32 as i32 | color);
-        jcall!(g).drawString(label.clone(), left.clone(), middle - jcall!(jcall!(g).getFont()).getHeight() / 2, unsafe { crate::javax::microedition::lcdui::Graphics::Graphics_TOP.clone() } | unsafe { crate::javax::microedition::lcdui::Graphics::Graphics_LEFT.clone() });
+        { let java_receiver = g.clone(); let java_arguments = (label.clone(), left.clone(), middle - crate::javax::microedition::lcdui::Font::Font::getHeightOnReference(({ let java_arguments = (); crate::javax::microedition::lcdui::Graphics::GraphicsDyn::getFont(jcall!(g)) }).clone()) / 2, crate::javax::microedition::lcdui::Graphics::Graphics_TOP.with(Clone::clone) | crate::javax::microedition::lcdui::Graphics::Graphics_LEFT.with(Clone::clone),); jcall!(java_receiver).drawString(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
     }
     
 
-    pub fn center(mut g: Option<Rc<RefCell<Graphics>>>, mut label: String, mut x: i32, mut middle: i32) {
-        GDSettingsDialog::text(g.clone(), label.clone(), x - jcall!(jcall!(g).getFont()).stringWidth(label.clone()) / 2, middle.clone(), 0xffffff);
+    pub fn center(mut g: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut label: String, mut x: i32, mut middle: i32) {
+        GDSettingsDialog::text(g.clone(), label.clone(), x - crate::javax::microedition::lcdui::Font::Font::stringWidthOnReference(({ let java_arguments = (); crate::javax::microedition::lcdui::Graphics::GraphicsDyn::getFont(jcall!(g)) }).clone(), label.clone()) / 2, middle.clone(), 0xffffff);
     }
     
 
-    pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<Graphics>>>, mut x: i32, mut y: i32) {
-        let mut original: Option<Rc<RefCell<Font>>> = jcall!(graphics).getFont();
+    pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
+        let mut original: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = { let java_arguments = (); crate::javax::microedition::lcdui::Graphics::GraphicsDyn::getFont(jcall!(graphics)) };
         let mut color: i32 = jcall!(graphics).getColor();
         let mut width: i32 = self.bounds[(0) as usize].clone();
         let mut height: i32 = self.bounds[(1) as usize].clone();
         let mut accent: i32 = (if self.pause { 0x9959ba } else { 0x316eaf });
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             GDSettingsDialog::r#box(graphics.clone(), x + 16, y + 16, width - 32, height - 32, 0x172640);
-            jcall!(graphics).setFont(Font::getFont(unsafe { crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.clone() }.clone(), unsafe { crate::javax::microedition::lcdui::Font::Font_STYLE_BOLD.clone() }.clone(), 30));
+            { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = Font::getFont(crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.with(Clone::clone).clone(), crate::javax::microedition::lcdui::Font::Font_STYLE_BOLD.with(Clone::clone).clone(), 30); java_argument },); jcall!(java_receiver).setFont(java_arguments.0); };
             GDSettingsDialog::center(graphics.clone(), self.title.clone(), x + width / 2, y + 58);
-            jcall!(graphics).setFont(Font::getFont(unsafe { crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.clone() }.clone(), unsafe { crate::javax::microedition::lcdui::Font::Font_STYLE_BOLD.clone() }.clone(), 22));
+            { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = Font::getFont(crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.with(Clone::clone).clone(), crate::javax::microedition::lcdui::Font::Font_STYLE_BOLD.with(Clone::clone).clone(), 22); java_argument },); jcall!(java_receiver).setFont(java_arguments.0); };
             if !self.pause {
                 GDSettingsDialog::r#box(graphics.clone(), x + self.bounds[(11) as usize], y + self.bounds[(12) as usize], self.bounds[(13) as usize].clone(), self.bounds[(14) as usize].clone(), 0x953a64);
                 GDSettingsDialog::center(graphics.clone(), String::from("X"), x + self.bounds[(11) as usize] + self.bounds[(13) as usize] / 2, y + self.bounds[(12) as usize] + self.bounds[(14) as usize] / 2);
@@ -446,15 +446,15 @@ impl GDSettingsDialog {
                     for i in (0..{ let java_bound = jcall!(self.categories).size(); java_bound }) {
                         let mut left: i32 = x + self.bounds[(7) as usize] + i * (self.bounds[(9) as usize] + self.bounds[(2) as usize]);
                         GDSettingsDialog::r#box(graphics.clone(), left.clone(), y + self.bounds[(8) as usize], self.bounds[(9) as usize].clone(), self.bounds[(10) as usize].clone(), (if i == self.page { accent.clone() } else { 0x324763 }));
-                        GDSettingsDialog::center(graphics.clone(), jcall!(self.categories).get(i.clone()), left + self.bounds[(9) as usize] / 2, y + self.bounds[(8) as usize] + self.bounds[(10) as usize] / 2);
+                        GDSettingsDialog::center(graphics.clone(), { let java_argument = jcall!(self.categories).get(i.clone()); java_argument }, left + self.bounds[(9) as usize] / 2, y + self.bounds[(8) as usize] + self.bounds[(10) as usize] / 2);
                     }
                 }
                 GDSettingsDialog::r#box(graphics.clone(), x + self.bounds[(15) as usize], y + self.bounds[(16) as usize], self.bounds[(17) as usize].clone(), self.bounds[(18) as usize].clone(), 0x804666);
                 GDSettingsDialog::center(graphics.clone(), self.resetLabel.clone(), x + self.bounds[(15) as usize] + self.bounds[(17) as usize] / 2, y + self.bounds[(16) as usize] + self.bounds[(18) as usize] / 2);
-                if self.count() > 0 && !({ let java_field = jcall!({ let java_arguments = (self.selection.clone(),); self.row(java_arguments.0) }).description.clone(); java_field }).is_empty() && width > 700 {
-                    jcall!(graphics).setFont(Font::getFont(unsafe { crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.clone() }.clone(), unsafe { crate::javax::microedition::lcdui::Font::Font_STYLE_PLAIN.clone() }.clone(), 18));
+                if ({ let java_value = self.count() > 0; java_value }) && !({ let java_field = jcall!({ let java_arguments = (self.selection.clone(),); self.row(java_arguments.0) }).description.clone(); java_field }).is_empty() && width > 700 {
+                    { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = Font::getFont(crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.with(Clone::clone).clone(), crate::javax::microedition::lcdui::Font::Font_STYLE_PLAIN.with(Clone::clone).clone(), 18); java_argument },); jcall!(java_receiver).setFont(java_arguments.0); };
                     GDSettingsDialog::text(graphics.clone(), ({ let java_field = jcall!({ let java_arguments = (self.selection.clone(),); self.row(java_arguments.0) }).description.clone(); java_field }).clone(), x + self.bounds[(15) as usize] + self.bounds[(17) as usize] + 14, y + self.bounds[(16) as usize] + self.bounds[(18) as usize] / 2, 0xbbcde4);
-                    jcall!(graphics).setFont(Font::getFont(unsafe { crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.clone() }.clone(), unsafe { crate::javax::microedition::lcdui::Font::Font_STYLE_BOLD.clone() }.clone(), 22));
+                    { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = Font::getFont(crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.with(Clone::clone).clone(), crate::javax::microedition::lcdui::Font::Font_STYLE_BOLD.with(Clone::clone).clone(), 22); java_argument },); jcall!(java_receiver).setFont(java_arguments.0); };
                 }
             }
             let mut left: i32 = x + self.bounds[(3) as usize];
@@ -496,6 +496,42 @@ impl GDSettingsDialog {
         { // finally
             jcall!(graphics).setFont(original.clone());
             jcall!(graphics).setColor(color.clone());
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDSettingsDialog ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            pause: false,
+            freeze: false,
+            save: false,
+            closeOnEscape: false,
+            title: String::new(),
+            storage: String::new(),
+            resetLabel: String::new(),
+            bounds: Vec::new(),
+            buttons: Vec::new(),
+            rows: None,
+            categories: None,
+            page: 0,
+            selection: 0,
+            first: 0,
+            previousScale: 0.0,
+            lastInput: 0_i64,
+            changed: 0_i64,
+            moved: 0_i64,
+            closed: 0_i64,
+            clicked: String::new(),
         }
     }
 }
@@ -552,10 +588,10 @@ impl Values {
                 if jcall!(record).has(({ let java_field = jcall!(item).as_Item_mut().id.clone(); java_field }).clone()) {
                     let mut entry: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object(jcall!(record).get(({ let java_field = jcall!(item).as_Item_mut().id.clone(); java_field }).clone()));
                     let mut number: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object((if (entry).is_some() /* instanceof JSONObject */ { crate::java_into_object(jcall!(((entry).clone() /* as JSONObject */)).get(String::from("value"))) } else { entry.clone() }));
-                    jcall!(item).assign({ let java_object = (number).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } }.parse::<f64>().unwrap());
+                    { let java_receiver = item.clone(); let java_arguments = ({ let java_object = (number).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } }.parse::<f64>().unwrap(),); jcall!(java_receiver).assign(java_arguments.0); };
                 }
             }
-            jcall!(self.settings).put(crate::java_into_object(key.clone()), crate::java_into_object(item.clone()));
+            jcall!(self.settings).put(crate::java_into_object(key.clone()), crate::java::lang::JavaSelf::java_box_reference(item.clone()));
             return item.clone();
         }
         
@@ -564,7 +600,7 @@ impl Values {
         pub fn write(&mut self, mut state: Option<Rc<RefCell<GDInstructionState>>>, mut dialog: Option<Rc<RefCell<GDSettingsDialog>>>, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>>) {
             self.active = { let java_value = (({ let java_field = jcall!(dialog).storage.clone(); java_field })).clone(); java_value }.clone();
             if ({ let java_field = jcall!(dialog).save.clone(); java_field }) && !self.active.is_empty() {
-                jcall!(state).storeValue(self.active.clone(), jcall!(state).load(self.active.clone(), self.client.clone(), false), ({ let java_field = jcall!(item).as_Item_mut().id.clone(); java_field }).clone(), crate::java_into_object(({ let java_field = jcall!(item).as_Item_mut().value.clone(); java_field }).clone()), self.client.clone());
+                { let java_receiver = state.clone(); let java_arguments = (self.active.clone(), jcall!(state).load(self.active.clone(), self.client.clone(), false), ({ let java_field = jcall!(item).as_Item_mut().id.clone(); java_field }).clone(), crate::java_into_object(({ let java_field = jcall!(item).as_Item_mut().value.clone(); java_field }).clone()), self.client.clone(),); jcall!(java_receiver).storeValue(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4); };
             }
         }
         
@@ -577,7 +613,7 @@ impl Values {
 
         pub fn label(&mut self, mut id: String) -> String {
             let mut key: String = format!("{}{}", format!("{}{}", self.active, String::from("/")), id);
-            return (if jcall!(self.settings).containsKey(crate::java_into_object(key.clone())) { jcall!(jcall!(self.settings).get(crate::java_into_object(key.clone()))).label() } else { String::from("") });
+            return (if jcall!(self.settings).containsKey(crate::java_into_object(key.clone())) { jcall!({ let receiver = jcall!(self.settings).get(crate::java_into_object(key.clone())); receiver }).label() } else { String::from("") });
         }
 }
 
@@ -621,7 +657,7 @@ impl Item {
             this.initial = initial.clone();
             this.choices = choices.clone();
             this.suffix = suffix.clone();
-            this.assign(initial.clone());
+            { let java_arguments = (initial.clone(),); this.assign(java_arguments.0) };
             this
         }
 

@@ -7,6 +7,7 @@
 
 ; jclass GDStandardEvent extends GDEvent
 ; jfield GDStandardEvent conditionList actionList eventList
+; jreflect GDStandardEvent conditionList:17:BasicArrayList actionList:17:BasicArrayList eventList:17:BasicArrayList
 ; jfref GDStandardEvent conditionList:BasicArrayList actionList:BasicArrayList eventList:BasicArrayList
 section .data
 g_GDStandardEvent__sinit: dq 0

@@ -37,7 +37,13 @@ For [Spine animation](../GDGameSpineJavaLibraryM/README.md), select `Spine` and 
 
 ## Build
 
-Use JDK 17, the existing AllBinary Maven dependencies and the adjacent working_thirdparty checkout. Run `mvn test` here for the full matrix. Run `mvn install` here to populate the local repository before a separate application build. JBox2D uses the upstream Maven artifact 2.2.1.1. Its matching Java source is in working_thirdparty/physics/jbox2d. The other three Java projects are included as source modules.
+Use JDK 17 to run Maven with the existing AllBinary dependencies and the adjacent `working_thirdparty` checkout. Run `mvn test` here for the combined matrix. The reactor builds all four libraries from source, including the adapted JBox2D core. The unmodified upstream JBox2D jar does not provide the new API. Run `mvn install` here before building applications separately.
+
+## Converter compatibility
+
+Keep the shipped Java library and adapter code compatible with Java 5. The converter itself supports Java 11. Check the client sources against Java 5 platform classes, since setting the compiler's source level alone still allows calls to newer APIs.
+
+Use one constructor per class and descriptive factory names for other construction paths. For example, `Vec2.of(x, y)` creates a vector from coordinates, `Vec2.copyOf(source)` copies one and `World.create(gravity)` chooses the default pool and broad phase. Use `vector.setXY(x, y)` for components and `vector.set(other)` for an existing vector. Update the Java callers and regenerate the parser XML when these APIs change.
 
 The 3D adapter maps GD positions in pixels with Z up to Jolt metres using (x, z, -y). Its gravity vector is in metres per second squared. The partial scene adapter delegates to existing ballistic motion. The partial Box2D adapter uses the existing scene's GDPhysicsWorld. The Recast4j adapter takes mesh triangles or grid data. The partial navigation adapter uses the existing grid solver. The Spine adapter loads skeletal JSON and atlas data and the partial adapter uses named GD sprite animations.
 
