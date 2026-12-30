@@ -106,6 +106,43 @@ GD*Sounds.*
 
 non_gwt_javascript.js
 
+# GDTool writes scene classes, split node files and nested class directories.
+# Match the generated owners, including flattened and shortened Haxe names.
+/GDGameGeneratedJavaLibrary*M/src/main/java/org/allbinary/game/canvas/**/GD[0-9]*
+/GDGameGeneratedJavaLibrary*M/src/main/java/org/allbinary/game/canvas/GDGameGlobals*
+/GDGameGeneratedJavaLibrary*M/src/main/java/org/allbinary/game/canvas/GDGlobalsGDObjectsFactory*
+/GDGameGeneratedJavaLibrary*M/src/main/java/org/allbinary/game/canvas/GDGlobalsGDResources*
+/GDGameGeneratedJavaLibrary*M/src/main/java/org/allbinary/game/canvas/GDGlobalsSpecialAnimation*
+/GDGameGeneratedJavaLibrary*M/src/main/java/org/allbinary/game/canvas/GDGG_*.hx
+/GDGameBaseJavaLibrary*M/src/main/java/org/allbinary/game/canvas/GDGame*Canvas/
+/GDGameBaseJavaLibrary*M/src/main/java/org/allbinary/game/canvas/GDGame*Canvas_*
+!/GDGameBaseJavaLibrary*M/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas/
+!/GDGameBaseJavaLibrary*M/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas/
+!/GDGameBaseJavaLibrary*M/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas_*
+!/GDGameBaseJavaLibrary*M/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas_*
+/GDGameBaseJavaLibraryHxM/src/main/java/org/allbinary/game/canvas/GDG*_Anon_setPlayingGameState_*.hx
+/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibrary*M/src/main/java/org/allbinary/animation/image/GD[0-9]*
+!/GDGameGeneratedJavaLibraryM/src/main/java/org/allbinary/game/canvas/**/*.xsl
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryM/src/main/java/org/allbinary/animation/image/GD[0-9]*.xsl
+
+# Gleam uses snake case for the same GDTool outputs.
+/GDGameGeneratedJavaLibraryGleamM/src/main/java/**/j_g_d*.gleam
+!/GDGameGeneratedJavaLibraryGleamM/src/main/java/**/j_g_d_game_resource_initialization.gleam
+/GDGameBaseJavaLibraryGleamM/src/main/java/**/j_g_d_game_*_canvas.gleam
+!/GDGameBaseJavaLibraryGleamM/src/main/java/**/j_g_d_game_game_canvas.gleam
+!/GDGameBaseJavaLibraryGleamM/src/main/java/**/j_g_d_game_start_canvas.gleam
+/GDGameBaseJavaLibraryGleamM/src/main/java/**/j_g_d_game_*_canvas_runnable.gleam
+/GDGameBaseJavaLibraryGleamM/src/main/java/**/j_g_d_game_*_level_builder.gleam
+/GDGameBaseJavaLibraryGleamM/src/main/java/**/j_g_d_game_m_i_dlet.gleam
+/GDGamePreBaseJavaLibraryGleamM/src/main/java/**/j_g_d_game_software_info.gleam
+/GDGamePreBaseJavaLibraryGleamM/src/main/java/**/j_g_d*_special_animation*resources.gleam
+/GDGameWavSoundsJavaLibraryGleamM/src/main/java/**/j_g_d*.gleam
+/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryGleamM/src/main/java/**/j_g_d[0-9]*.gleam
+/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryGleamM/src/main/java/**/j_g_d_game_global_game_resources_*.gleam
+/resource/GDGameResourceJavaLibraryGleamM/src/main/java/**/j_g_d[0-9]*_layout_util.gleam
+/resource/GDGameResourceJavaLibraryGleamM/src/main/java/**/j_g_d*_resources.gleam
+/resource/GDGameResourceJavaLibraryGleamM/src/main/java/**/j_g_d_*_sound.gleam
+
 # C# support classes with tracked Java counterparts
 !/GDGameBaseJavaLibraryCSharpM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.cs
 !/GDGameBaseJavaLibraryCSharpM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.cs
