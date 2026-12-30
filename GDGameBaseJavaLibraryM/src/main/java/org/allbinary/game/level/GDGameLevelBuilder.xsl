@@ -462,7 +462,7 @@ public class GDGame<xsl:value-of select="$layoutClassName" />LevelBuilder implem
             </xsl:call-template>
         </xsl:for-each>
         //this.logUtil.put(new StringMaker().append("numStaticTiles: ").append((tileSetImage.getWidth() / map.getTileWidth()) * (tileSetImage.getHeight() / map.getTileHeight())).toString(), this, this.commonStrings.PROCESS);
-        //this.logUtil.put(new StringMaker().append("tileset w/h: ").append(tileSetImage.getWidth()).append(',').append(tileSetImage.getHeight()).toString(), this, this.commonStrings.PROCESS);
+        this.logUtil.putF(new StringMaker().append("Tileset dimensions ").appendint(tileSetImage.getWidth()).append("x").appendint(tileSetImage.getHeight()).append(" tile ").appendint(map.getTileWidth()).append("x").appendint(map.getTileHeight()).toString(), this, this.commonStrings.PROCESS);
         //final String string2 = new StringMaker().append("w: ").append(map.getWidth()).append(" h: ").append(map.getHeight()).append("tw: ").append(map.getTileWidth()).append(" th: ").append(map.getTileHeight()).toString();
         //this.logUtil.put(string2, this, this.commonStrings.PROCESS);
         //final String string = new StringMaker().append("w: ").append((int) (map.getWidth() * tileMapScale)).append(" h: ").append((int) (map.getHeight() * tileMapScale)).append("tw: ").append((int) (map.getTileWidth() * tileMapScale)).append(" th: ").append((int) (map.getTileHeight() * tileMapScale)).toString();

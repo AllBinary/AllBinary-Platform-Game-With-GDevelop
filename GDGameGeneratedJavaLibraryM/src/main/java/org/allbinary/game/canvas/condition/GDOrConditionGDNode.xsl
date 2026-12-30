@@ -112,7 +112,10 @@ Created By: Travis Berthelot
                             if (<xsl:if test="$inverted = 'true'">!</xsl:if>matched) {
                             </xsl:otherwise>
                             </xsl:choose>
+                                <!-- The enclosing ForEach runs the selected cell's actions once itself. -->
+                                <xsl:if test="not(../type='BuiltinCommonInstructions::ForEach' and ancestor::events/conditions[type/value='LinkTools::CanReachWithMaxWeight'])">
                                 this.processArraySub(gameLayerArray);
+                                </xsl:if>
                                 return true;
                             }
                             return false;
@@ -120,7 +123,8 @@ Created By: Travis Berthelot
 
                         @Override
                         public void processSub() throws Exception {
-                            <xsl:for-each select="../conditions[type/value='LinkedObjects::PickObjectsLinkedTo' or type/value='MarchingSquares::MarchingSquaresBehavior::ContainsPoint']">
+                            <xsl:for-each select="../conditions[type/value='LinkedObjects::PickObjectsLinkedTo' or type/value='MarchingSquares::MarchingSquaresBehavior::ContainsPoint' or
+                                    (type/value='StringObjectVariable' and parameters[1]=ancestor::layouts[1]/objectsGroups/name and ../conditions/subInstructions/type/value='KeyFromTextPressed')]">
                             if (!this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>].process()) { return; }
                             </xsl:for-each>
                             <xsl:for-each select=".." >

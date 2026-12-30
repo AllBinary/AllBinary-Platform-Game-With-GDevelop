@@ -344,6 +344,7 @@ Created By: Travis Berthelot
 
                     <xsl:variable name="groupCreate" select="$typeValue='Create' and ancestor::events[conditions[type/value='MouseButtonPressed'] and conditions[type/value='BuiltinCommonInstructions::Once'] and conditions[type/value='IsCursorOnObject']/parameters[1]=ancestor::layouts[1]/objectsGroups/name] and ancestor::layouts[1]/objects/name=parameters[2]"/>
                     <xsl:variable name="useBehaviorInstruction"><xsl:call-template name="useBehaviorInstruction">
+                        <xsl:with-param name="layoutIndex" select="$layoutIndex"/>
                         <xsl:with-param name="typeValue" select="$typeValue"/>
                         <xsl:with-param name="forExtension" select="$forExtension"/>
                     </xsl:call-template></xsl:variable>
@@ -484,10 +485,6 @@ Created By: Travis Berthelot
                     </xsl:when>
                     <xsl:when test="$typeValue='ActivateBehavior' and (parameters[2]='Physics3D' or
                             (ancestor::layouts[1]/objects | /game/objects)[name=current()/parameters[1]]/behaviors[type='Physics2::Physics2Behavior' and name=current()/parameters[2]])">
-                        <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
-                    </xsl:when>
-                    <xsl:when test="($typeValue='Show' or $typeValue='Hide') and
-                                    (ancestor::layouts[1]/objectsGroups/name=parameters[1] or /game/objectsGroups/name=parameters[1])">
                         <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                     </xsl:when>
                     <xsl:when test="$instructionCreateByName">
@@ -959,7 +956,7 @@ Created By: Travis Berthelot
                                 $typeValue = 'SetCenter' or $typeValue = 'SetCenterX' or $typeValue = 'SetCenterY' or
                                 $typeValue = 'Tween::TweenBehavior::AddObjectOpacityTween2' or
                                 $typeValue = 'Tween::TweenBehavior::AddObjectScaleTween2' or
-                                $typeValue = 'Tween::TweenSceneVariableNumber3' or
+                                $typeValue = 'Tween::TweenSceneVariableNumber3' or $typeValue = 'Tween::TweenCameraPosition' or
                                 $typeValue='Tween::TweenBehavior::AddObjectPositionYTween2' or $typeValue='Tween::TweenBehavior::AddObjectPositionXTween2' or
                                 $typeValue='PlatformBehavior::SimulateUpKey' or $typeValue='PlatformBehavior::SimulateDownKey' or $typeValue='PlatformBehavior::SimulateLadderKey' or
                                 $typeValue = 'Tween::TweenBehavior::AddObjectPositionTween2' or
@@ -1651,6 +1648,10 @@ Created By: Travis Berthelot
                     }
                     //+ stringMaker.toString()
                     //logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + LAYOUT, this, commonStrings.PROCESS);
+                    if (index == size) {
+                        this.logUtil.putF("Unknown external layout " + LAYOUT, this, this.commonStrings.PROCESS);
+                        return false;
+                    }
                     final GDNode layoutGDNode = (GDNode) gdLayoutGDNodes.layoutGDNodeList.get(index);
                     //externalLinkLayoutGDNode - process
                     <xsl:choose>
@@ -2777,7 +2778,7 @@ Created By: Travis Berthelot
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
                 </xsl:when>
                 <xsl:when test="$typeValue = 'ChangeLayer'" >
-                    //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
+                    <xsl:call-template name="instructionMethods"><xsl:with-param name="forExtension" select="$forExtension"/></xsl:call-template>
                 </xsl:when>
                 <xsl:when test="$typeValue = 'MettreAutour'" >
                     //<xsl:value-of select="$typeValue" /> NOT_IMPLEMENTEDA
@@ -3901,7 +3902,21 @@ Created By: Travis Berthelot
     <xsl:template name="useBehaviorInstruction">
         <xsl:param name="typeValue"/>
         <xsl:param name="forExtension"/>
+        <xsl:param name="layoutIndex"/>
         <xsl:choose>
+                    <xsl:when test="$typeValue='BitmapText::BitmapTextObject::SetOpacity'">found</xsl:when>
+                    <!-- A delayed delete must resolve its own target after the parent selection has expired. -->
+                    <xsl:when test="$typeValue='Delete' and preceding-sibling::actions[type/value='Wait']
+                                    and parameters[1]=/game/objects/name and not(ancestor::events/conditions/parameters=parameters[1])">found</xsl:when>
+                    <!-- External events inherit picked objects from the caller, including group members. -->
+                    <xsl:when test="$typeValue='SetStringObjectVariable' and ancestor::externalEvents">found</xsl:when>
+                    <xsl:when test="($typeValue='Show' or $typeValue='Hide' or $typeValue='Delete') and
+                                    (/game/layouts[position()=number($layoutIndex)+1]/objectsGroups/name=parameters[1] or /game/objectsGroups/name=parameters[1] or
+                                    (ancestor::externalEvents and ancestor::events/conditions[type/value='IsCursorOnObject' and parameters[1]!=current()/parameters[1]]) or
+                                    (($typeValue='Show' or $typeValue='Hide') and not(../conditions) and ancestor::events/conditions
+                                     and not(ancestor::events/conditions/parameters=parameters[1]) and not(ancestor::events/object=parameters[1])))">found</xsl:when>
+                    <xsl:when test="($typeValue='SetY' or $typeValue='SetX') and ../conditions/subInstructions/type/value='KeyFromTextPressed'
+                            and ../conditions[type/value='StringObjectVariable' and parameters[1]=ancestor::layouts[1]/objectsGroups/name]">found</xsl:when>
                     <xsl:when test="not(ancestor::eventsFunctionsExtensions) and
                             (starts-with($typeValue,'CancellableDraggable::CancellableDraggable::CancelLastDragging') or
                             $typeValue='Sticker::Sticker::Unstick' or
@@ -3911,6 +3926,9 @@ Created By: Travis Berthelot
                     <xsl:when test="not(contains($forExtension,'found')) and (starts-with($typeValue,'MousePointerLock::')
                             or (($typeValue='TextObject::String' or $typeValue='Rotate') and
                                 (parameters[contains(.,'MousePointerLock::')] or ../conditions[starts-with(type/value,'MousePointerLock::')])))">found</xsl:when>
+                    <!-- The referenced object may not exist until a child action loads an external layout. -->
+                    <xsl:when test="$typeValue='SetNumberObjectVariable' and ancestor::externalEvents and
+                            ../conditions[type/value='SceneJustBegins'] and starts-with(parameters[4],concat(parameters[1],'.'))">found</xsl:when>
                     <xsl:when test="starts-with($typeValue,'JointConnector::') and not(contains($forExtension,'found'))">found</xsl:when>
                     <xsl:when test="not(contains($forExtension,'found')) and ($typeValue='DungeonGenerator::GenerateDungeonRooms' or $typeValue='DungeonGenerator::GenerateDungeonCave' or parameters[contains(.,'DungeonGenerator::') or contains(.,'FindCenterOfObjects::')])">found</xsl:when>
                     <xsl:when test="not(contains($forExtension,'found')) and (starts-with($typeValue,'CharacterSelector::CharacterSelector::')
@@ -3921,6 +3939,7 @@ Created By: Travis Berthelot
                              or $typeValue='TopDownMovementBehavior::IgnoreDefaultControls' or $typeValue='AnimatableCapability::AnimatableBehavior::SetName')))">found</xsl:when>
                     <xsl:when test="$typeValue='FlashTransitionPainter::FlashTransitionPainter::PaintEffect'">found</xsl:when>
                     <xsl:when test="$typeValue='LinkTools::LinkPathFinding::MoveTo' or $typeValue='LinkTools::LinkPathFinding::ForgetPath'
+                            or ($typeValue='Delete' and parameters[1]=ancestor::layouts[1]//actions[type/value='LinkTools::LinkPathFinding::MoveTo']/parameters[4])
                             or ($typeValue='LinkedObjects::LinkObjects' and ancestor::layouts[1]/objects/behaviors/type='LinkTools::LinkPathFinding')">found</xsl:when>
                     <xsl:when test="($typeValue='SetBooleanObjectVariable' or $typeValue='ActivateBehavior') and
                             ../conditions[type/value='BooleanObjectVariable' and parameters[1]=current()/parameters[1]] and
@@ -4005,6 +4024,8 @@ Created By: Travis Berthelot
                         found
                     </xsl:when>
                     <xsl:when test="$typeValue='VoiceRecognition::StartListening' or ($typeValue='TextObject::String' and contains(parameters[3],'VoiceRecognition::'))">found</xsl:when>
+                    <xsl:when test="not(contains($forExtension,'found')) and ($typeValue='GamepadTester::GamepadTester::SetPlayerId' or
+                        ($typeValue='OpacityCapability::OpacityBehavior::SetValue' and ancestor::events/conditions[type/value='GamepadTester::GamepadTester::PlayerId' and parameters[1]=current()/parameters[1]]))">found</xsl:when>
                     <xsl:when test="(starts-with($typeValue,'WeaponHUD::WeaponHUD::') and not(contains($forExtension,'found'))) or
                               starts-with($typeValue,'UpgradePicker::UpgradePicker::') or $typeValue='GameOverDialog::GameOverDialog::SetScore' or
                             (starts-with($typeValue,'DialogueBox::DialogueBox::') and not(contains($forExtension,'found')))">

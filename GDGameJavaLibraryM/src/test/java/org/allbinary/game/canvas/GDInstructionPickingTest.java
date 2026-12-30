@@ -983,6 +983,46 @@ public final class GDInstructionPickingTest extends TestCase {
         TestCase.assertFalse(cancelled.execute());
     }
 
+    public void testKeyboardReleaseGatePicksOneMenuTarget() throws Exception {
+        final GDInstructionState state = this.scene.instructions;
+        state.variables.set(this.game, "keyboardUp", "w");
+        state.variables.set(this.game, "keyboardAttack", "k");
+        final GDInstruction released = this.node("KeyFromTextPressed", true, "", "keyboardUp");
+        final GDInstruction select = this.node("KeyFromTextPressed", false, "", "keyboardAttack");
+        TestCase.assertTrue(state.firstMatch(100, released.execute()));
+        TestCase.assertFalse(state.firstMatch(100, released.execute()));
+        state.key('W', true);
+        TestCase.assertFalse(state.firstMatch(100, released.execute()));
+        state.key('W', false);
+        TestCase.assertTrue(state.firstMatch(100, released.execute()));
+        state.key('k', true);
+        TestCase.assertTrue(select.execute());
+        state.key('k', false);
+        TestCase.assertFalse(select.execute());
+        final GDGameLayer selector = this.layer(0);
+        final GDGameLayer other = this.layer(120);
+        final GDGameLayer chosen = this.layer(120);
+        this.scene.TargetGDGameLayerList.remove(other);
+        this.scene.TargetGDGameLayerList.remove(chosen);
+        this.scene.LabelGDGameLayerList.add(other);
+        this.scene.LabelGDGameLayerList.add(chosen);
+        chosen.gdObject.setY(64);
+        chosen.updatePosition();
+        state.variables.set(other.gdObject, "Action", "Exit");
+        state.variables.set(chosen.gdObject, "Action", "Start");
+        state.variables.set(this.scene, "Navigation.Up", "Start");
+        final GDInstruction pick = this.node("StringObjectVariable", false, "Label", "Action", "=", "Navigation.Up")
+                .withInstanceFilters(101, new int[0]);
+        TestCase.assertTrue(pick.execute());
+        this.node("SetY", false, "Target", "=", "Label.Y()-16").withInstanceFilters(-1, new int[]{101}).execute();
+        TestCase.assertEquals(48, selector.getYP());
+        final GDGameLayer[] pair = {selector, chosen};
+        TestCase.assertTrue(this.node("StringObjectVariable", false, "Label", "Action", "=", "\"Start\"")
+                .withObjectSlot(1).executePicked(pair));
+        TestCase.assertFalse(this.node("StringObjectVariable", false, "Label", "Action", "=", "\"Exit\"")
+                .withObjectSlot(1).executePicked(pair));
+    }
+
     public void testSharedCardTimerDuringStartup() throws Exception {
         final GDInstructionState state = this.scene.instructions;
         final GDInstruction draw = this.node("Timer", false, "", "0.1", "\"NextCard\"");

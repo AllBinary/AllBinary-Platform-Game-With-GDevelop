@@ -81,7 +81,7 @@ Created By: Travis Berthelot
         <xsl:for-each select="objects" >
             //Object name = <xsl:value-of select="name" /> as <xsl:value-of select="type" /> - //With tags <xsl:for-each select="tags" >?</xsl:for-each> - //With variables <xsl:for-each select="variables" >?</xsl:for-each> - //With effects <xsl:for-each select="effects" >?</xsl:for-each>
 
-            <xsl:variable name="nativeDialog" select="type='TextEntryObject::TextEntry' or type='WeaponHUD::WeaponHUD' or type='UpgradePicker::UpgradePicker' or type='GameOverDialog::GameOverDialog' or type='DialogueBox::DialogueBox' or type='CharacterSelector::CharacterSelector'
+            <xsl:variable name="nativeDialog" select="type='GamepadTester::GamepadTester' or type='TextEntryObject::TextEntry' or type='WeaponHUD::WeaponHUD' or type='UpgradePicker::UpgradePicker' or type='GameOverDialog::GameOverDialog' or type='DialogueBox::DialogueBox' or type='CharacterSelector::CharacterSelector'
                     or (/game/layouts/objects/type='CharacterSelector::CharacterSelector' and contains('|Objectives::ObjectiveTracker|Objectives::MissionBanner|Objectives::MissionsDialog|InventoryUI::InventoryBar|InventoryUI::InventoryDialog|PauseMenu::PauseDialog|ObjectiveMarker::ObjectiveMarker|FloatingText::FloatingText|',concat('|',type,'|')))"/>
             <xsl:if test="type != 'PrimitiveDrawing::Drawer' and not($nativeDialog)" >
                 <xsl:variable name="stringValue" select="string" />

@@ -1,0 +1,105 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+
+package allbinary
+
+import (
+    "errors"
+    "fmt"
+    "math"
+    "math/rand"
+    "os"
+    "reflect"
+    "runtime"
+    "strconv"
+    "strings"
+    "time"
+    "unicode"
+)
+
+var _ = errors.New
+var _ = fmt.Sprint
+var _ = math.Abs
+var _ = rand.Float64
+var _ = os.Exit
+var _ = reflect.TypeOf
+var _ = runtime.GC
+var _ = strconv.Itoa
+var _ = strings.Contains
+var _ = time.Now
+var _ = unicode.IsDigit
+
+type GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory struct {
+    BaseResourceAnimationInterfaceFactoryInterfaceFactory
+}
+
+var GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory_DEFAULT_IMAGE_ANIMATIONS string = "Image Animations"
+
+
+func NewGDGameImageBasedAnimationInterfaceFactoryInterfaceFactory(name string) *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory {
+    this := &GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory{}
+        this.BaseResourceAnimationInterfaceFactoryInterfaceFactory = *NewBaseResourceAnimationInterfaceFactoryInterfaceFactory(name, StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable())
+    return this
+}
+
+
+// throws Exception
+func (this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) Init(level int) {
+        this.InitImageCache(ImageCacheFactory_GetInstance(), level)
+}
+
+
+// throws Exception
+func (this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) InitImageCache(imageCache IImageCache, level int) {
+        if this.IsInitialized() {
+            return
+        }
+        var portion int = 120; _ = portion
+        var loadingString string = Java_ObjectToString(this) + " Loading: "; _ = loadingString
+        var index int = 0; _ = index
+        var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
+        progressCanvas.AddNormalPortion(portion, loadingString + fmt.Sprint(Java_PostIncrement(&index)))
+        this.AddRectangles()
+        progressCanvas.AddNormalPortion(portion, loadingString + fmt.Sprint(Java_PostIncrement(&index)))
+        this.BaseResourceAnimationInterfaceFactoryInterfaceFactory.Init(level)
+}
+
+
+func (this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) IsLoadingLevel(level int) bool {
+        if level > 0 && level < Integer_MAX_VALUE - 100 {
+            return true
+        } else {
+            return this.BaseResourceAnimationInterfaceFactoryInterfaceFactory.IsLoadingLevel(level)
+        }
+    panic("unreachable")
+}
+
+
+func (this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) IsFeature() bool {
+        var features *Features = Features_GetInstance(); _ = features
+        if features.IsFeature(GraphicsFeatureFactory_GetInstance().IMAGE_GRAPHICS) && features.IsFeature(GraphicsFeatureFactory_GetInstance().IMAGE_TO_ARRAY_GRAPHICS) && !features.IsDefault(OpenGLFeatureFactory_GetInstance().OPENGL) {
+            return true
+        } else {
+            return false
+        }
+    panic("unreachable")
+}
+
+
+// throws Exception
+func (this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) AddRectangles() {
+}
+

@@ -88,6 +88,23 @@ public class GDLanguagePathsTest extends TestCase {
         }
     }
 
+    public void testHaxeNestedModuleFiles() throws Exception {
+        final GDPaths paths = this.create(this.gdLanguageFactory.HAXE);
+        final Path folder = Files.createTempDirectory("gd-haxe-");
+        final Path owner = folder.resolve("Scene.hx");
+        paths.writeGeneratedFile(owner.toString(), "class Scene {}\n// GD_MODULE Scene_Child\nclass Scene_Child {}");
+        assertEquals("class Scene {}", Files.readString(owner).trim());
+        assertEquals("class Scene_Child {}", Files.readString(folder.resolve("Scene_Child.hx")).trim());
+        for (final String invalid : new String[]{"../Child", "Other/Child", "Scene", "child", "Child.hx"}) {
+            try {
+                paths.writeGeneratedFile(owner.toString(), "bad\n// GD_MODULE " + invalid + "\nclass Invalid {}");
+                fail("Invalid nested name accepted");
+            } catch (final IllegalArgumentException expected) {
+                assertEquals("class Scene {}", Files.readString(owner).trim());
+            }
+        }
+    }
+
     public void testHaskellNestedModuleFiles() throws Exception {
         final GDPaths paths = create(this.gdLanguageFactory.HASKELL);
         final java.nio.file.Path folder = java.nio.file.Files.createTempDirectory("gd-hs-modules");

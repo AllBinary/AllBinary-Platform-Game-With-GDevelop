@@ -5,6 +5,8 @@
  */
 package org.allbinary.gdevelop.loader;
 
+import java.util.regex.Pattern;
+
 import org.allbinary.data.tree.dom.document.DomDocumentHelper;
 import org.allbinary.data.tree.dom.document.XmlDocumentHelper;
 import org.allbinary.logic.io.StreamUtil;
@@ -56,8 +58,11 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
 
     private static boolean hasNodeDeclaration(final String result) {
         return result.contains(GDPaths.C_SOURCE_MARKER) || result.contains("package org.allbinary.game.canvas.node.")
-            || result.contains("namespace org.allbinary.game.canvas.node.");
+            || result.contains("namespace org.allbinary.game.canvas.node.")
+            || result.contains("package org::allbinary::game::canvas::node::")
+            || GDLayoutsToAllBinaryLayoutGenerator.NODE_MODULE.matcher(result).find();
     }
+    private static final Pattern NODE_MODULE = Pattern.compile("GD[0-9]+(?:ExternalAction|Action|BuiltIn)[0-9]+GDNodes");
     private final String BUILT_IN = "BuiltIn";
     private final String END2 = "GDNodes.java";
 

@@ -173,6 +173,11 @@ Created By: Travis Berthelot
                         <xsl:when test="contains(layer, 'Below') or contains(layer, 'touch') or (layer='Background' and ../layers[1]/name=layer)"><xsl:value-of select="zOrder"/></xsl:when>
                         <xsl:when test="zOrder=0 and layer='' and ../objects[name=current()/name and type='TiledSpriteObject::TiledSprite'] and ../events//actions[type/value='SnapToGrid::SnapObjectToVirtualGrid']">0</xsl:when>
                         <xsl:when test="../objects[name=current()/name and gdChoices] and ../layers[name='']/following-sibling::layers/name=layer"><xsl:value-of select="1000000 + zOrder"/></xsl:when>
+                        <xsl:when test="string(layer) and ../layers[name='']/following-sibling::layers/name=layer
+                                and not(../objects[gdChoices]) and ../layers[name='']/following-sibling::layers[
+                                not(contains(name,'Below') or contains(name,'touch') or contains(name,'Above') or contains(name,'Overlay') or contains(name,'UI') or contains(name,'gui') or contains(name,'Top'))]">
+                            <xsl:call-template name="upperPlacementDepth"/>
+                        </xsl:when>
                         <xsl:when test="contains(layer, 'Above')"><xsl:value-of select="zOrder + 400"/></xsl:when>
                         <xsl:when test="contains(layer, 'Overlay') or contains(layer, 'UI') or contains(layer, 'gui')"><xsl:value-of select="zOrder + 600"/></xsl:when>
                         <xsl:when test="contains(layer, 'Top')"><xsl:value-of select="zOrder + 800"/></xsl:when>
@@ -253,6 +258,15 @@ Created By: Travis Berthelot
                         <xsl:value-of select="name"/>GDGameLayer.setVisible(false);
                         </xsl:if>
                         <xsl:variable name="sprite" select="ancestor::layouts[1]/objects[name=current()/name and type='Sprite'] | /game/objects[name=current()/name and type='Sprite']"/>
+                        <!-- Group hit tests and initial centering need the glyph bounds before the first event. -->
+                        <xsl:if test="not(customSize='true') and name=ancestor::layouts[1]/objectsGroups/objects/name">
+                            <xsl:for-each select="$sprite/gdBitmap">
+                            <xsl:value-of select="$name"/>GDGameLayer.initBitmapText("<xsl:value-of select="atlas"/>","<xsl:value-of select="metrics"/>",
+                                    <xsl:value-of select="scale"/>,<xsl:value-of select="wrap"/>,<xsl:value-of select="tint"/>,"<xsl:value-of select="initial"/>");
+                            <xsl:value-of select="$name"/>.updateSize(<xsl:value-of select="$name"/>GDGameLayer.bitmapText.width(), <xsl:value-of select="$name"/>GDGameLayer.bitmapText.height());
+                            <xsl:value-of select="$name"/>GDGameLayer.updateSize();
+                            </xsl:for-each>
+                        </xsl:if>
                         <xsl:variable name="centeredText" select="../objects[type='TextObject::Text' and (content/textAlignment='center' or textAlignment='center') and content/verticalTextAlignment='center']"/>
                         <xsl:if test="customSize='true' and width&gt;0 and height&gt;0 and name=$centeredText/name">
                         <xsl:value-of select="name"/>GDGameLayer.configureCenteredText(width, height);
@@ -590,6 +604,34 @@ Created By: Travis Berthelot
     </xsl:template>
     <!-- Keep the first layer behind the base layer even when logical Z ranges
          overlap the usual 200-unit gap. Shift all its placements together. -->
+    <!-- An unclassified upper layer previously shared the base offset. Allocate one
+         range per upper layer in scene order, including negative placements and the
+         default Create depth one above the highest original Z. -->
+    <xsl:template name="upperPlacementDepth">
+        <xsl:variable name="upper" select="../layers[name=current()/layer]"/>
+        <xsl:variable name="rank" select="count($upper/preceding-sibling::layers) - count(../layers[name='']/preceding-sibling::layers)"/>
+        <xsl:variable name="minimum">
+            <xsl:for-each select="../instances/zOrder">
+                <xsl:sort select="." data-type="number"/>
+                <xsl:if test="position()=1"><xsl:value-of select="number(.) * number(. &lt; 0)"/></xsl:if>
+            </xsl:for-each>
+        </xsl:variable>
+        <xsl:variable name="maximum">
+            <xsl:for-each select="../instances/zOrder">
+                <xsl:sort select="." data-type="number" order="descending"/>
+                <xsl:if test="position()=1"><xsl:value-of select="number(.) * number(. &gt; 0)"/></xsl:if>
+            </xsl:for-each>
+        </xsl:variable>
+        <xsl:variable name="span" select="number($maximum) - number($minimum) + 2"/>
+        <xsl:choose>
+            <xsl:when test="$span &gt;= 200 and 200 + $rank * $span + number($maximum) &lt; 2147483647">
+                <xsl:value-of select="format-number(200 + $rank * $span + zOrder, '0')"/>
+            </xsl:when>
+            <xsl:when test="$span &lt; 200"><xsl:value-of select="200 + $rank * 200 + zOrder"/></xsl:when>
+            <xsl:otherwise><xsl:value-of select="zOrder + 200"/></xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
     <xsl:template name="lowerPlacementDepth">
         <xsl:variable name="lowerLayer" select="layer"/>
         <xsl:variable name="highest">

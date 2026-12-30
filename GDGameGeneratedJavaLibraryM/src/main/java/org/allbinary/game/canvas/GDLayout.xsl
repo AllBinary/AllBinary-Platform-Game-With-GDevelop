@@ -716,7 +716,10 @@ Created By: Travis Berthelot
                            size = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.size();
                            GDGameLayer gameLayer;
                            for(int index = 0; index <xsl:text disable-output-escaping="yes" >&lt;</xsl:text> size; index++) {
-                               gameLayer = ((GDGameLayer) <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList.get(index));
+                               // A scene change can clear the layer list during this frame.
+                               final BasicArrayList activeLayers = <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="name" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="name" />GDGameLayerList;
+                               if (index <xsl:text disable-output-escaping="yes">&gt;=</xsl:text> activeLayers.size()) { break; }
+                               gameLayer = (GDGameLayer) activeLayers.get(index);
                                gameLayer.sceneLayerVisible = this.globals.instructions.layerVisible(gameLayer.gdObject.gdLayerName);
                                <!-- Prepare glyphs before button effects so a paused menu never paints its whole atlas. -->
                                <xsl:for-each select="gdBitmap">

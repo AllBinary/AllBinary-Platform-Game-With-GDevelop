@@ -83,6 +83,19 @@ public final class GDInstructionServiceTest extends TestCase {
         return new GDInstruction(this.scene, this.game, new BasicArrayList[2], type, false, args);
     }
 
+    public void testSoundVolumeConditionUsesLogicalChannel() throws Exception {
+        final GDInstruction silent = this.node("SoundChannelVolume", "", "100", "=", "0");
+        final GDInstruction above = this.node("SoundChannelVolume", "", "100", ">", "35");
+        TestCase.assertTrue(silent.execute());
+        this.game.trackSound(100, new AudioProbe(), 35);
+        TestCase.assertFalse(silent.execute());
+        TestCase.assertFalse(above.execute());
+        this.game.soundChannels.get(100).volumeFraction = 0.5;
+        TestCase.assertTrue(above.execute());
+        TestCase.assertEquals(35.5, above.number("SoundChannelVolume(100)"), 0.001);
+        TestCase.assertEquals(0.0, above.number("MusicChannelVolume(100)"), 0.001);
+    }
+
     public void testChannelConditions() throws Exception {
         final GDInstruction playing = this.node("SoundPlaying", "", "1");
         final GDInstruction paused = this.node("SoundPaused", "", "1");

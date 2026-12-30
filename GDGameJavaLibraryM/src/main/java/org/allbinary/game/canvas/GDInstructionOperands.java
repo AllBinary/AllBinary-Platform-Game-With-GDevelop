@@ -1070,6 +1070,11 @@ class GDInstructionOperands {
                 case "FPS::FPS":
                 case "FPS::PreciseFPS": return this.state.frameRate();
                 case "TimeDelta": return this.util.TimeDelta();
+                case "SoundChannelVolume": case "MusicChannelVolume": {
+                    final GDGlobals.Channel volumeChannel = ("SoundChannelVolume".equals(function)
+                            ? this.game.soundChannels : this.game.musicChannels).get((int) this.number(arg));
+                    return volumeChannel == null ? 0 : volumeChannel.volume + volumeChannel.volumeFraction;
+                }
                 case "MusicChannelPlayingOffset":
                     final GDGlobals.Channel music = this.game.musicChannels.get((int) this.number(arg));
                     return music == null ? 0 : music.player.getMediaTime() / 1000000.0;
@@ -1153,6 +1158,10 @@ class GDInstructionOperands {
                             if (method.equals("CardCount") || method.equals("this.gdUtil.CardCount")) {
                                 return layer.upgradePicker.count();
                             }
+                        }
+                        // PlayingCard computes Id and SuiteId from the per-instance CardId.
+                        if (method.startsWith("PlayingCard::")) {
+                            return this.behaviorValue(layer, function, arg);
                         }
                         if (behaviorSeparator > 0 && method.endsWith("Id") && arg.isEmpty()) {
                             final String behavior = method.substring(0, behaviorSeparator + 2);

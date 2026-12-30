@@ -50,7 +50,7 @@ public class GDLanguageFactory {
     public final GDLanguage C = new GDLanguage(this.commonDataFileStrings.C, this.commonDataFileStrings.C_SHORT_NAME, this.commonDataFileStrings._C, new String[] {this.commonDataFileStrings.C23, this.commonDataFileStrings.H}, new String[] {this.commonDataFileStrings._H}, "C23");
     public final GDLanguage ZIG = new GDLanguage(this.commonDataFileStrings.ZIG, this.commonDataFileStrings.ZIG_SHORT_NAME, this.commonDataFileStrings._ZIG, NO_ALIASES);
     public final GDLanguage RUBY = new GDLanguage(this.commonDataFileStrings.RUBY, this.commonDataFileStrings.RB_SHORT_NAME, this.commonDataFileStrings._RB, NO_ALIASES);
-    public final GDLanguage PERL = new GDLanguage(this.commonDataFileStrings.PERL, this.commonDataFileStrings.PL_SHORT_NAME, this.commonDataFileStrings._PM, new String[] {this.commonDataFileStrings.PL}, new String[] {this.commonDataFileStrings._PL});
+    public final GDLanguage PERL = new GDLanguage(this.commonDataFileStrings.PERL, "Perl", this.commonDataFileStrings._PL, new String[] {this.commonDataFileStrings.PL, "pm"}, new String[] {this.commonDataFileStrings._PM});
     public final GDLanguage OBJECT_PASCAL = new GDLanguage(this.commonDataFileStrings.OBJECT_PASCAL, this.commonDataFileStrings.PAS_SHORT_NAME, this.commonDataFileStrings._PAS, new String[] {this.commonDataFileStrings.OBJECT_PASCAL_ALIAS, this.commonDataFileStrings.PASCAL});
     public final GDLanguage OCAML = new GDLanguage(this.commonDataFileStrings.OCAML, this.commonDataFileStrings.ML_SHORT_NAME, this.commonDataFileStrings._ML, NO_ALIASES);
     public final GDLanguage HASKELL = new GDLanguage(this.commonDataFileStrings.HASKELL, this.commonDataFileStrings.HS_SHORT_NAME, this.commonDataFileStrings._HS, NO_ALIASES);
@@ -86,6 +86,11 @@ public class GDLanguageFactory {
     public final GDLanguage FSHARP = new GDLanguage("fsharp", "FSharp", ".fs", new String[] {"F#"});
     public final GDLanguage GDSCRIPT = new GDLanguage("gdscript", "GDScript", ".gd", NO_ALIASES);
     public final GDLanguage CLOJURE = new GDLanguage("clojure", "Clojure", ".clj", new String[] {"clj"});
+    public final GDLanguage SQUIRREL = new GDLanguage("squirrel", "Squirrel", ".nut", NO_ALIASES);
+    public final GDLanguage QUIRREL = new GDLanguage("quirrel", "Quirrel", ".nut", NO_ALIASES);
+    public final GDLanguage GLEAM = new GDLanguage("gleam", "Gleam", ".gleam", NO_ALIASES);
+    public final GDLanguage LEAN = new GDLanguage("lean", "Lean", ".lean", new String[] {"Lean 4"});
+    public final GDLanguage ASSEMBLYSCRIPT = new GDLanguage("assemblyscript", "AssemblyScript", ".ts", NO_ALIASES);
     public final GDLanguage ODIN = new GDLanguage("odin", "Odin", ".odin", NO_ALIASES);
     public final GDLanguage LUAU = new GDLanguage("luau", "Luau", ".luau", NO_ALIASES);
 
@@ -95,6 +100,7 @@ public class GDLanguageFactory {
         COBOL, FORTRAN, DART, ELIXIR, OBJECTIVE_C, SWIFT, ASM, NIM, VALA, LISP,
         RACKET, SCHEME, ACTIONSCRIPT, OBERON_PLUS, SCALA, GROOVY, JULIA, TCL, WREN, JANET,
         GRAIN, ELM, ANGELSCRIPT, D, FSHARP, GDSCRIPT, ODIN, LUAU, CLOJURE,
+        SQUIRREL, QUIRREL, GLEAM, LEAN, ASSEMBLYSCRIPT,
     };
 
     /**

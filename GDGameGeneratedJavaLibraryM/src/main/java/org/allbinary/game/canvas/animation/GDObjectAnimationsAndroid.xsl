@@ -61,7 +61,7 @@ Created By: Travis Berthelot
             </xsl:when>
 -->
 
-            <xsl:when test="$typeValue='WeaponHUD::WeaponHUD' or $typeValue='UpgradePicker::UpgradePicker' or $typeValue='DialogueBox::DialogueBox' or $typeValue='GameOverDialog::GameOverDialog' or $typeValue='CharacterSelector::CharacterSelector'
+            <xsl:when test="$typeValue='GamepadTester::GamepadTester' or $typeValue='WeaponHUD::WeaponHUD' or $typeValue='UpgradePicker::UpgradePicker' or $typeValue='DialogueBox::DialogueBox' or $typeValue='GameOverDialog::GameOverDialog' or $typeValue='CharacterSelector::CharacterSelector'
                     or (/game/layouts/objects/type='CharacterSelector::CharacterSelector' and contains('|Objectives::ObjectiveTracker|Objectives::MissionBanner|Objectives::MissionsDialog|InventoryUI::InventoryBar|InventoryUI::InventoryDialog|PauseMenu::PauseDialog|ObjectiveMarker::ObjectiveMarker|FloatingText::FloatingText|',concat('|',$typeValue,'|')))">
                 <!-- GDObjectAssign supplies these dialogs' factories. GDGameLayer paints them directly. -->
             </xsl:when>

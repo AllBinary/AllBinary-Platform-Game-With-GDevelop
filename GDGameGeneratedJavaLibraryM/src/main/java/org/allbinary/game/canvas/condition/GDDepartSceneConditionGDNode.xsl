@@ -44,6 +44,12 @@ Created By: Travis Berthelot
                             super.processStats();
                             
                             if(<xsl:if test="type/inverted='true'">!</xsl:if><xsl:choose>
+                                <!-- Linked event sheets are evaluated after the scene builder has cleared newCanvas.
+                                     Load each external layout at most once even if motion is also dispatched. -->
+                                <xsl:when test="ancestor::externalEvents and ../descendant::actions[type/value='BuiltinExternalLayouts::CreateObjectsFromExternalLayout']">
+                                    globals.instructions.firstMatch(<xsl:value-of select="$nodeId"/>, globals.instructions.sceneStarted)
+                                </xsl:when>
+                                <xsl:when test="ancestor::layouts and ../../type='BuiltinCommonInstructions::Repeat' and ../../actions[type/value='SetNumberVariable'] and ../actions[type/value='Create']">GD<xsl:value-of select="count(ancestor::layouts[1]/preceding-sibling::layouts)"/>SpecialAnimationGlobals.getInstance().instructions.sceneStarted</xsl:when>
                                 <xsl:when test="../actions[starts-with(type/value,'LevelSelector::LevelSelector::')] and ancestor::layouts[1]/objects/gdLevelSelector">GD<xsl:value-of select="count(ancestor::layouts[1]/preceding-sibling::layouts)"/>SpecialAnimationGlobals.getInstance().instructions.startingSelectors()</xsl:when>
                                 <xsl:when test="self::subInstructions and ../type/value='BuiltinCommonInstructions::Or' and ancestor::layouts">GD<xsl:value-of select="count(ancestor::layouts[1]/preceding-sibling::layouts)"/>SpecialAnimationGlobals.getInstance().instructions.firstMatch(<xsl:value-of select="number(substring(generate-id(),2)-65536)"/>,true)</xsl:when>
                                 <xsl:otherwise>this.gameGlobalsFactory.newCanvas</xsl:otherwise>

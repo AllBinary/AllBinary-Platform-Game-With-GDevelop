@@ -5,6 +5,30 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public final class GDExternalLayoutUsageTest extends TestCase {
+    public void testLinkedNumberedLevelsWithCycle() {
+        final JSONObject game = new JSONObject();
+        final JSONArray levels = new JSONArray();
+        levels.put(this.placement("Level 1", "Cup").put("associatedLayout", "Play"));
+        levels.put(this.placement("Level 2", "Cup").put("associatedLayout", "Level 2"));
+        levels.put(this.placement("Level 3", "Unavailable"));
+        levels.put(this.placement("Unrelated", "Cup"));
+        game.put("externalLayouts", levels);
+        game.put("objects", new JSONArray().put(new JSONObject().put("name", "Cup")));
+        final JSONObject link = new JSONObject().put("type", "BuiltinCommonInstructions::Link").put("target", "Logic");
+        final JSONObject nested = new JSONObject().put("type", "BuiltinCommonInstructions::Link").put("target", "Levels");
+        final JSONObject load = new JSONObject().put("actions", new JSONArray().put(this.action("\"Level \" + CurrentLevel")));
+        game.put("layouts", new JSONArray().put(new JSONObject().put("name", "Play").put("events", new JSONArray().put(link)))
+                .put(new JSONObject().put("name", "Menu")));
+        game.put("externalEvents", new JSONArray()
+                .put(new JSONObject().put("name", "Logic").put("events", new JSONArray().put(nested)))
+                .put(new JSONObject().put("name", "Levels").put("events", new JSONArray().put(link).put(load))));
+        GDExternalLayoutUsage.prepare(game);
+        GDExternalLayoutUsage.prepare(game);
+        assertEquals(5, levels.length());
+        assertEquals("Level 2", levels.getJSONObject(4).getString("name"));
+        assertEquals("Play", levels.getJSONObject(4).getString("associatedLayout"));
+    }
+
     private JSONObject placement(final String name, final String object) {
         final JSONObject external=new JSONObject();
         external.put("name",name);

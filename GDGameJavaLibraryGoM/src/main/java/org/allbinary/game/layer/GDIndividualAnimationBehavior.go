@@ -1,0 +1,121 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+
+package allbinary
+
+import (
+    "errors"
+    "fmt"
+    "math"
+    "math/rand"
+    "os"
+    "reflect"
+    "runtime"
+    "strconv"
+    "strings"
+    "time"
+    "unicode"
+)
+
+var _ = errors.New
+var _ = fmt.Sprint
+var _ = math.Abs
+var _ = rand.Float64
+var _ = os.Exit
+var _ = reflect.TypeOf
+var _ = runtime.GC
+var _ = strconv.Itoa
+var _ = strings.Contains
+var _ = time.Now
+var _ = unicode.IsDigit
+
+type GDIndividualAnimationBehavior struct {
+    GDAnimationBehaviorBase
+}
+
+var GDIndividualAnimationBehavior_Instance *GDIndividualAnimationBehavior = NewGDIndividualAnimationBehavior()
+
+func NewGDIndividualAnimationBehavior() *GDIndividualAnimationBehavior {
+    this := &GDIndividualAnimationBehavior{}
+    this.GDAnimationBehaviorBase = *NewGDAnimationBehaviorBase()
+    return this
+}
+
+
+func GDIndividualAnimationBehavior_GetInstance() *GDIndividualAnimationBehavior {
+        return GDIndividualAnimationBehavior_Instance
+}
+
+
+func GDIndividualAnimationBehavior_HasAnimationEnded(current IIndexedAnimation) bool {
+        if !current.IsLastFrame() || !(func() bool { _, ok := any(current.GetAnimationBehavior()).(*IndexedAnimationBehavior); return ok }()) {
+            return false
+        }
+        var behavior *IndexedAnimationBehavior = func() *IndexedAnimationBehavior { value := any(current.GetAnimationBehavior()); if value == nil { var zero *IndexedAnimationBehavior; return zero }; return value.(*IndexedAnimationBehavior) }(); _ = behavior
+        return behavior.LoopTotal >= 0 && behavior.ElapsedTime >= behavior.FrameDelayTime
+}
+
+
+func (this *GDIndividualAnimationBehavior) Animate(gdObject *GDObject, initIndexedAnimationInterfaceArray []IIndexedAnimation, timeDelta int64) {
+        if tryControl1 := func() (tryControl1 int) {
+            defer func() {
+                if recovered := recover(); recovered != nil {
+                    e := Java_ToError(recovered)
+                    _ = e
+            var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
+            this.LogUtil.Put(commonStrings.EXCEPTION, this, "animate", e)
+                }
+            }()
+            if timeDelta <= 0 || gdObject.TimeScale == 0 {
+                tryControl1 = 1; return
+            }
+            var indexedAnimation IIndexedAnimation = initIndexedAnimationInterfaceArray[gdObject.Animation]; _ = indexedAnimation
+            var expected int = gdObject.AnimationFrameCount(); _ = expected
+            if expected > 0 && expected != indexedAnimation.GetSize() {
+                tryControl1 = 1; return
+            }
+            var timing *IndexedAnimationBehavior = func() *IndexedAnimationBehavior { value := any(indexedAnimation.GetAnimationBehavior()); if value == nil { var zero *IndexedAnimationBehavior; return zero }; return value.(*IndexedAnimationBehavior) }(); _ = timing
+            var forward bool = gdObject.TimeScale > 0; _ = forward
+            var looping bool = timing.LoopTotal < 0; _ = looping
+            var delay int64 = timing.FrameDelayTime; _ = delay
+            var scaledDelta int64 = int64(math.Floor(float64(timeDelta * int64(max(float64(gdObject.TimeScale), -(float64(gdObject.TimeScale))))) + 0.5)); _ = scaledDelta
+            var elapsed int64 = min(timing.ElapsedTime, Long_MAX_VALUE - scaledDelta) + scaledDelta; _ = elapsed
+            var steps int64 = func() int64 { if delay > 0 { return elapsed / delay }; return 1 }(); _ = steps
+            timing.ElapsedTime = func() int64 { if delay > 0 { return elapsed % delay }; return 0 }()
+            var size int = indexedAnimation.GetSize(); _ = size
+            if looping && size > 0 {
+                steps %= int64(size)
+            } else {
+                steps = int64(min(steps, int64(max(1, size))))
+            }
+            for steps > 0 {
+                if !looping && forward && indexedAnimation.IsLastFrame() {
+                    timing.ElapsedTime = delay
+                    break
+                }
+                if forward {
+                    indexedAnimation.NextFrame()
+                } else {
+                    indexedAnimation.PreviousFrame()
+                }
+                steps--
+            }
+            return
+        }(); tryControl1 == 1 {
+            return
+        }
+}
+

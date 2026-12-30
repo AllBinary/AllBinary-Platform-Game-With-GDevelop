@@ -1,0 +1,7395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+<xsl:output method="text"/>
+<xsl:param name="GD_CURRENT_INDEX" select="0"/>
+<xsl:param name="GD_NODE_IDS" select="''"/>
+<xsl:variable name="index" select="number($GD_CURRENT_INDEX)"/>
+<xsl:variable name="scene" select="/game/layouts[position() = $index + 1]"/>
+<xsl:variable name="roots" select="$scene | /game/externalLayouts[associatedLayout = $scene/name] | /game/externalEvents[associatedLayout = $scene/name]"/>
+<xsl:variable name="events" select="$roots//events"/>
+<xsl:variable name="actions" select="$events/actions"/>
+<xsl:variable name="conditions" select="$events/conditions | $events/whileConditions | $events/conditions//subInstructions"/>
+<xsl:variable name="partition" select="floor((number(substring-before(substring-after($GD_NODE_IDS,','),',')) mod 10) div 5)"/>
+<xsl:param name="GD_CREATE_INSTANCE_INDEX" select="0"/>
+<xsl:param name="GD_EXTERNAL_LAYOUT_INDEX" select="0"/>
+<xsl:param name="GDNAME"/>
+<xsl:param name="GD_DURATION"/>
+<xsl:param name="GD_FILE_NAME"/>
+<xsl:variable name="node17091" select="number(substring(generate-id($events[1]),2)) - 65536"/>
+<xsl:variable name="node17114" select="number(substring(generate-id($events[2]),2)) - 65536"/>
+<xsl:variable name="node17119" select="number(substring(generate-id($conditions[1]),2)) - 65536"/>
+<xsl:variable name="node17130" select="number(substring(generate-id($actions[1]),2)) - 65536"/>
+<xsl:variable name="node17144" select="number(substring(generate-id($actions[2]),2)) - 65536"/>
+<xsl:variable name="node17158" select="number(substring(generate-id($actions[3]),2)) - 65536"/>
+<xsl:variable name="node17176" select="number(substring(generate-id($actions[4]),2)) - 65536"/>
+<xsl:variable name="node17194" select="number(substring(generate-id($actions[5]),2)) - 65536"/>
+<xsl:variable name="node17212" select="number(substring(generate-id($actions[6]),2)) - 65536"/>
+<xsl:variable name="node17230" select="number(substring(generate-id($actions[7]),2)) - 65536"/>
+<xsl:variable name="node17248" select="number(substring(generate-id($actions[8]),2)) - 65536"/>
+<xsl:variable name="node17266" select="number(substring(generate-id($actions[9]),2)) - 65536"/>
+<xsl:variable name="node17284" select="number(substring(generate-id($actions[10]),2)) - 65536"/>
+<xsl:variable name="node17302" select="number(substring(generate-id($actions[11]),2)) - 65536"/>
+<xsl:variable name="node17320" select="number(substring(generate-id($actions[12]),2)) - 65536"/>
+<xsl:variable name="node17338" select="number(substring(generate-id($actions[13]),2)) - 65536"/>
+<xsl:variable name="node17356" select="number(substring(generate-id($events[3]),2)) - 65536"/>
+<xsl:variable name="node17386" select="number(substring(generate-id($events[4]),2)) - 65536"/>
+<xsl:variable name="node17416" select="number(substring(generate-id($events[5]),2)) - 65536"/>
+<xsl:variable name="node17421" select="number(substring(generate-id($actions[14]),2)) - 65536"/>
+<xsl:variable name="node17439" select="number(substring(generate-id($actions[15]),2)) - 65536"/>
+<xsl:variable name="node17461" select="number(substring(generate-id($events[6]),2)) - 65536"/>
+<xsl:variable name="node17466" select="number(substring(generate-id($actions[16]),2)) - 65536"/>
+<xsl:variable name="node17484" select="number(substring(generate-id($actions[17]),2)) - 65536"/>
+<xsl:variable name="node17506" select="number(substring(generate-id($events[7]),2)) - 65536"/>
+<xsl:variable name="node17511" select="number(substring(generate-id($actions[18]),2)) - 65536"/>
+<xsl:variable name="node17529" select="number(substring(generate-id($actions[19]),2)) - 65536"/>
+<xsl:variable name="node17551" select="number(substring(generate-id($events[8]),2)) - 65536"/>
+<xsl:variable name="node17556" select="number(substring(generate-id($actions[20]),2)) - 65536"/>
+<xsl:variable name="node17574" select="number(substring(generate-id($actions[21]),2)) - 65536"/>
+<xsl:variable name="node17596" select="number(substring(generate-id($events[9]),2)) - 65536"/>
+<xsl:variable name="node17626" select="number(substring(generate-id($events[10]),2)) - 65536"/>
+<xsl:variable name="node17836" select="number(substring(generate-id($conditions[3]),2)) - 65536"/>
+<xsl:variable name="node18005" select="number(substring(generate-id($actions[34]),2)) - 65536"/>
+<xsl:variable name="node18556" select="number(substring(generate-id($events[27]),2)) - 65536"/>
+<xsl:variable name="node19536" select="number(substring(generate-id($conditions[27]),2)) - 65536"/>
+<xsl:variable name="node19766" select="number(substring(generate-id($conditions[32]),2)) - 65536"/>
+<xsl:variable name="node20214" select="number(substring(generate-id($conditions[40]),2)) - 65536"/>
+<xsl:variable name="node20310" select="number(substring(generate-id($events[64]),2)) - 65536"/>
+<xsl:variable name="node21053" select="number(substring(generate-id($conditions[51]),2)) - 65536"/>
+<xsl:variable name="node21119" select="number(substring(generate-id($actions[124]),2)) - 65536"/>
+<xsl:template match="/"><xsl:choose>
+<xsl:when test="$index=0 and $partition=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/></xsl:when>
+<xsl:when test="$index=0 and $partition=1"><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/></xsl:when>
+<xsl:when test="$index=1 and $partition=0"><xsl:call-template name="fragment27"/></xsl:when>
+<xsl:when test="$index=1 and $partition=1"><xsl:call-template name="fragment28"/></xsl:when>
+<xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDOtherEventGDNodes</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
+
+<xsl:template name="fragment0">
+<xsl:text>// Generated Code Do Not Modify
+
+package allbinary
+
+import (
+    "errors"
+    "fmt"
+    "math"
+    "math/rand"
+    "os"
+    "reflect"
+    "runtime"
+    "strconv"
+    "strings"
+    "time"
+    "unicode"
+)
+
+var _ = errors.New
+var _ = fmt.Sprint
+var _ = math.Abs
+var _ = rand.Float64
+var _ = os.Exit
+var _ = reflect.TypeOf
+var _ = runtime.GC
+var _ = strconv.Itoa
+var _ = strings.Contains
+var _ = time.Now
+var _ = unicode.IsDigit
+
+//selectedNodeIdSet=1
+type GD0BuiltIn0GDNodes struct {
+    LogUtil *LogUtil
+    CommonStrings *CommonStrings
+    NullUtil *NullUtil
+    ArrayUtil *ArrayUtil
+    SmallIntegerSingletonFactory *SmallIntegerSingletonFactory
+    GameTickDisplayInfoSingleton *GameTickDisplayInfoSingleton
+    GameGlobalsFactory *GameGlobalsFactory
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    GdObjectsFactory *GD0GDObjectsFactory
+    Globals *GD0SpecialAnimationGlobals
+    ImageResources *GD0SpecialAnimationImageResources
+    NODE_</xsl:text><xsl:value-of select="$node17091"/><xsl:text> *GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode
+    NODE_</xsl:text><xsl:value-of select="$node17114"/><xsl:text> *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode
+    NODE_</xsl:text><xsl:value-of select="$node17461"/><xsl:text> *GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode
+    NODE_</xsl:text><xsl:value-of select="$node17551"/><xsl:text> *GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode
+    NODE_17722 *GD17722GDNode
+    NODE_17773 *GD17773GDNode
+    NODE_17801 *GD17801GDNode
+    NODE_17831 *GD17831GDNode
+    NODE_17910 *GD17910GDNode
+    NODE_18211 *GD18211GDNode
+    NODE_18241 *GD18241GDNode
+    NODE_18301 *GD18301GDNode
+    NODE_18551 *GD18551GDNode
+    NODE_18610 *GD18610GDNode
+    NODE_18701 *GD18701GDNode
+    NODE_18711 *GD18711GDNode
+    NODE_18770 *GD18770GDNode
+    NODE_18890 *GD18890GDNode
+    NODE_18970 *GD18970GDNode
+    NODE_19072 *GD19072GDNode
+    NODE_19652 *GD19652GDNode
+    NODE_19743 *GD19743GDNode
+    NODE_19810 *GD19810GDNode
+    NODE_19883 *GD19883GDNode
+    NODE_20030 *GD20030GDNode
+    NODE_20121 *GD20121GDNode
+    NODE_20144 *GD20144GDNode
+    NODE_20354 *GD20354GDNode
+    NODE_20432 *GD20432GDNode
+    NODE_20520 *GD20520GDNode
+    NODE_20543 *GD20543GDNode
+    NODE_20603 *GD20603GDNode
+    NODE_20722 *GD20722GDNode
+    NODE_20744 *GD20744GDNode
+    NODE_20991 *GD20991GDNode
+    NODE_21014 *GD21014GDNode
+    NODE_21072 *GD21072GDNode
+    NODE_21142 *GD21142GDNode
+    NODE_21172 *GD21172GDNode
+    NODE_21241 *GD21241GDNode
+}
+
+var GD0BuiltIn0GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+
+func (this *GD0BuiltIn0GDNodes) initFields() {
+    this.LogUtil = LogUtil_GetInstance()
+    this.CommonStrings = CommonStrings_GetInstance()
+    this.NullUtil = NullUtil_GetInstance()
+    this.ArrayUtil = ArrayUtil_GetInstance()
+    this.SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_GetInstance()
+    this.GameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton_GetInstance()
+    this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
+    this.GdUtil = GDUtil_GetInstance()
+    this.GameGlobals = GDGameGlobals_GetInstance()
+    this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+    this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
+    this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+    this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
+    this.NODE_</xsl:text><xsl:value-of select="$node17091"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode(this)
+    this.NODE_</xsl:text><xsl:value-of select="$node17114"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode(this)
+    this.NODE_</xsl:text><xsl:value-of select="$node17461"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode(this)
+    this.NODE_</xsl:text><xsl:value-of select="$node17551"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode(this)
+    this.NODE_17722 = NewGD17722GDNode(this)
+    this.NODE_17773 = NewGD17773GDNode(this)
+    this.NODE_17801 = NewGD17801GDNode(this)
+    this.NODE_17831 = NewGD17831GDNode(this)
+    this.NODE_17910 = NewGD17910GDNode(this)
+    this.NODE_18211 = NewGD18211GDNode(this)
+    this.NODE_18241 = NewGD18241GDNode(this)
+    this.NODE_18301 = NewGD18301GDNode(this)
+    this.NODE_18551 = NewGD18551GDNode(this)
+    this.NODE_18610 = NewGD18610GDNode(this)
+    this.NODE_18701 = NewGD18701GDNode(this)
+    this.NODE_18711 = NewGD18711GDNode(this)
+    this.NODE_18770 = NewGD18770GDNode(this)
+    this.NODE_18890 = NewGD18890GDNode(this)
+    this.NODE_18970 = NewGD18970GDNode(this)
+    this.NODE_19072 = NewGD19072GDNode(this)
+    this.NODE_19652 = NewGD19652GDNode(this)
+    this.NODE_19743 = NewGD19743GDNode(this)
+    this.NODE_19810 = NewGD19810GDNode(this)
+    this.NODE_19883 = NewGD19883GDNode(this)
+    this.NODE_20030 = NewGD20030GDNode(this)
+    this.NODE_20121 = NewGD20121GDNode(this)
+    this.NODE_20144 = NewGD20144GDNode(this)
+    this.NODE_20354 = NewGD20354GDNode(this)
+    this.NODE_20432 = NewGD20432GDNode(this)
+    this.NODE_20520 = NewGD20520GDNode(this)
+    this.NODE_20543 = NewGD20543GDNode(this)
+    this.NODE_20603 = NewGD20603GDNode(this)
+    this.NODE_20722 = NewGD20722GDNode(this)
+    this.NODE_20744 = NewGD20744GDNode(this)
+    this.NODE_20991 = NewGD20991GDNode(this)
+    this.NODE_21014 = NewGD21014GDNode(this)
+    this.NODE_21072 = NewGD21072GDNode(this)
+    this.NODE_21142 = NewGD21142GDNode(this)
+    this.NODE_21172 = NewGD21172GDNode(this)
+    this.NODE_21241 = NewGD21241GDNode(this)
+}
+
+
+func GD0BuiltIn0GDNodes_GetInstance() *GD0BuiltIn0GDNodes {
+        if GD0BuiltIn0GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
+            GD0BuiltIn0GDNodes_Instance = NewGD0BuiltIn0GDNodes()
+        }
+        return func() *GD0BuiltIn0GDNodes { value := any(GD0BuiltIn0GDNodes_Instance); if value == nil { var zero *GD0BuiltIn0GDNodes; return zero }; return value.(*GD0BuiltIn0GDNodes) }()
+}
+
+
+func NewGD0BuiltIn0GDNodes() *GD0BuiltIn0GDNodes {
+    this := &amp;GD0BuiltIn0GDNodes{}
+    this.initFields()
+    return this
+}
+
+//BuiltinCommonInstructions::Group - //nodeId=</xsl:text><xsl:value-of select="$node17091"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17091"/><xsl:text> string
+}
+
+
+func (this *GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17091"/><xsl:text> = "Event - nodeId=N82627 - </xsl:text><xsl:value-of select="$node17091"/><xsl:text> position=1 totalRecursions=0 type=BuiltinCommonInstructions::Group disable="
+}
+    
+
+    func NewGD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode(outer *GD0BuiltIn0GDNodes) *GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode {
+        this := &amp;GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17091"/><xsl:text>)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            return true
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=</xsl:text><xsl:value-of select="$node17114"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17114"/><xsl:text> string
+}
+
+
+func (this *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17114"/><xsl:text> = "Event - nodeId=N82650 - </xsl:text><xsl:value-of select="$node17114"/><xsl:text> position=2 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode(outer *GD0BuiltIn0GDNodes) *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode {
+        this := &amp;GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17114"/><xsl:text>)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>].Process()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17144"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17416"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17461"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17506"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17551"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17626"/><xsl:text>].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17688].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17831].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17956].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18127].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17144"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17416"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17461"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17506"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17551"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17626"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17688].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17831].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17956].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18127].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17144"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17416"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17461"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17506"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17551"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17626"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17688].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17831].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17956].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18127].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17144"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>].ProcessGD(gameLayerArray)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17416"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17461"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17506"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17551"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17626"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17688].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17831].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17956].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18127].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17144"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17416"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17461"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17506"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17551"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17626"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17688].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17831].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17956].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18127].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=</xsl:text><xsl:value-of select="$node17461"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17461"/><xsl:text> string
+}
+
+
+func (this *GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17461"/><xsl:text> = "Event - nodeId=N82997 - </xsl:text><xsl:value-of select="$node17461"/><xsl:text> position=4 totalRecursions=1 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode(outer *GD0BuiltIn0GDNodes) *GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode {
+        this := &amp;GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17461"/><xsl:text>)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.RightGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.RightGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var RightGDGameLayer *GDGameLayer; _ = RightGDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                RightGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[11] = RightGDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17466"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17484"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=</xsl:text><xsl:value-of select="$node17551"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17551"/><xsl:text> string
+}
+
+
+func (this *GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17551"/><xsl:text> = "Event - nodeId=N83087 - </xsl:text><xsl:value-of select="$node17551"/><xsl:text> position=6 totalRecursions=1 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode(outer *GD0BuiltIn0GDNodes) *GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>        this := &amp;GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17551"/><xsl:text>)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var ShipGDGameLayer *GDGameLayer; _ = ShipGDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                ShipGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[7] = ShipGDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17556"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17574"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=17722 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD17722GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_17722 string
+}
+
+
+func (this *GD17722GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_17722 = "Event - nodeId=N83258 - 17722 position=1 totalRecursions=2 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD17722GDNode(outer *GD0BuiltIn0GDNodes) *GD17722GDNode {
+        this := &amp;GD17722GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(17722)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD17722GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.BackgroundGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17722GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD17722GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.BackgroundGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17722GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var BackgroundGDGameLayer *GDGameLayer; _ = BackgroundGDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                BackgroundGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[8] = BackgroundGDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17727].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17748].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=17773 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD17773GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_17773 string
+}
+
+
+func (this *GD17773GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_17773 = "Event - nodeId=N83309 - 17773 position=2 totalRecursions=2 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD17773GDNode(outer *GD0BuiltIn0GDNodes) *GD17773GDNode {
+        this := &amp;GD17773GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(17773)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD17773GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.BaseGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17773GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD17773GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.BaseGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17773GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var BaseGDGameLayer *GDGameLayer; _ = BaseGDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                BaseGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[19] = BaseGDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17778].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::Comment - //nodeId=17801 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD17801GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+}
+
+
+func (this *GD17801GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+}
+    
+
+    func NewGD17801GDNode(outer *GD0BuiltIn0GDNodes) *GD17801GDNode {
+        this := &amp;GD17801GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(17801)
+            this.initFields()
+        return this
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=17831 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD17831GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_17831 string
+}
+
+
+func (this *GD17831GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_17831 = "Event - nodeId=N83367 - 17831 position=12 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD17831GDNode(outer *GD0BuiltIn0GDNodes) *GD17831GDNode {
+        this := &amp;GD17831GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(17831)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD17831GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17836"/><xsl:text>].Process()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_17859].Process()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_17910].Process()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17831GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17836"/><xsl:text>].ProcessIndex(index3)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>            this.GameGlobals.NodeArray[this.GameGlobals.NODE_17859].ProcessIndex(index3)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_17910].ProcessIndex(index3)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17831GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17836"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_17859].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_17910].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17831GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17836"/><xsl:text>].ProcessGD(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_17859].ProcessGD(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_17910].ProcessGD(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17831GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17836"/><xsl:text>].ProcessReleased()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_17859].ProcessReleased()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_17910].ProcessReleased()
+            return false
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=17910 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD17910GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_17910 string
+}
+
+
+func (this *GD17910GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_17910 = "Event - nodeId=N83446 - 17910 position=2 totalRecursions=2 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD17910GDNode(outer *GD0BuiltIn0GDNodes) *GD17910GDNode {
+        this := &amp;GD17910GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(17910)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD17910GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.BaseGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17910GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD17910GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.BaseGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17910GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var BaseGDGameLayer *GDGameLayer; _ = BaseGDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                BaseGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[19] = BaseGDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17915].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17933].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::Comment - //nodeId=18211 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18211GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+}
+
+
+func (this *GD18211GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+}
+    
+
+    func NewGD18211GDNode(outer *GD0BuiltIn0GDNodes) *GD18211GDNode {
+        this := &amp;GD18211GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18211)
+            this.initFields()
+        return this
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=18241 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18241GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18241 string
+}
+
+
+func (this *GD18241GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18241 = "Event - nodeId=N83777 - 18241 position=5 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD18241GDNode(outer *GD0BuiltIn0GDNodes) *GD18241GDNode {
+        this := &amp;GD18241GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18241)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18241GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18246].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18264].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18282].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18241GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18246].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18264].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18282].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18241GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18246].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18264].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18282].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18241GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18246].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18264].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18282].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18241GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18246].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18264].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18282].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=18301 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18301GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18301 string
+}
+
+
+func (this *GD18301GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18301 = "Event - nodeId=N83837 - 18301 position=6 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD18301GDNode(outer *GD0BuiltIn0GDNodes) *GD18301GDNode {
+        this := &amp;GD18301GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18301)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18301GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18306].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18324].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18338].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18350].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18362].Process()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18301GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18306].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18324].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18338].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18350].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18362].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18301GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18306].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18324].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18338].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18350].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18362].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18301GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18306].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18324].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18338].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18350].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18362].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18301GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18306].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18324].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18338].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18350].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18362].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=18551 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18551GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18551 string
+}
+
+
+func (this *GD18551GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18551 = "Event - nodeId=N84087 - 18551 position=2 totalRecursions=1 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD18551GDNode(outer *GD0BuiltIn0GDNodes) *GD18551GDNode {
+        this := &amp;GD18551GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18551)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18551GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.Invader2GDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18551GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD18551GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.Invader2GDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18551GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var Invader2GDGameLayer *GDGameLayer; _ = Invader2GDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                Invader2GDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[5] = Invader2GDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18556"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18574].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18592].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18610].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18701].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=18610 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18610GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18610 string
+}
+
+
+func (this *GD18610GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18610 = "Event - nodeId=N84146 - 18610 position=1 totalRecursions=2 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD18610GDNode(outer *GD0BuiltIn0GDNodes) *GD18610GDNode {
+        this := &amp;GD18610GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18610)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18610GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18615].Process()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18610GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18615].ProcessIndex(index3)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18610GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18615].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18610GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18615].ProcessGD(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18610GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18615].ProcessReleased()
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=18701 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18701GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18701 string
+}
+
+
+func (this *GD18701GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18701 = "Event - nodeId=N84237 - 18701 position=2 totalRecursions=2 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD18701GDNode(outer *GD0BuiltIn0GDNodes) *GD18701GDNode {
+        this := &amp;GD18701GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18701)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18701GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18701GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18701GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18701GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18701GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            return false
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=18711 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>type GD18711GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18711 string
+}
+
+
+func (this *GD18711GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18711 = "Event - nodeId=N84247 - 18711 position=3 totalRecursions=1 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD18711GDNode(outer *GD0BuiltIn0GDNodes) *GD18711GDNode {
+        this := &amp;GD18711GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18711)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18711GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.Invader3GDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18711GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD18711GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.Invader3GDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18711GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var Invader3GDGameLayer *GDGameLayer; _ = Invader3GDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                Invader3GDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[6] = Invader3GDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18716].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18734].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18752].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18770].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=18770 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18770GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18770 string
+}
+
+
+func (this *GD18770GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18770 = "Event - nodeId=N84306 - 18770 position=1 totalRecursions=2 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD18770GDNode(outer *GD0BuiltIn0GDNodes) *GD18770GDNode {
+        this := &amp;GD18770GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18770)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18770GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18775].Process()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18770GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18775].ProcessIndex(index3)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18770GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18775].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18770GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18775].ProcessGD(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18770GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18775].ProcessReleased()
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=18890 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18890GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18890 string
+}
+
+
+func (this *GD18890GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18890 = "Event - nodeId=N84426 - 18890 position=4 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD18890GDNode(outer *GD0BuiltIn0GDNodes) *GD18890GDNode {
+        this := &amp;GD18890GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18890)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18890GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18895].Process()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18909].Process()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18890GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18895].ProcessIndex(index3)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18909].ProcessIndex(index3)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18890GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18895].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18909].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18890GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18895].ProcessGD(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18909].ProcessGD(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18890GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18895].ProcessReleased()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18909].ProcessReleased()
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=18970 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18970GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18970 string
+}
+
+
+func (this *GD18970GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18970 = "Event - nodeId=N84506 - 18970 position=1 totalRecursions=2 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD18970GDNode(outer *GD0BuiltIn0GDNodes) *GD18970GDNode {
+        this := &amp;GD18970GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18970)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18970GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18975].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18993].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19011].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19029].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18970GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18975].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18993].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19011].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19029].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18970GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18975].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18993].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19011].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19029].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18970GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18975].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18993].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19011].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19029].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18970GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18975].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18993].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19011].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19029].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19072 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19072GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19072 string
+}
+
+
+func (this *GD19072GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19072 = "Event - nodeId=N84608 - 19072 position=2 totalRecursions=2 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19072GDNode(outer *GD0BuiltIn0GDNodes) *GD19072GDNode {
+        this := &amp;GD19072GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19072)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19072GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19077].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19095].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19113].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19072GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19077].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19095].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19113].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19072GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19077].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19095].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19113].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19072GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19077].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19095].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19113].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19072GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19077].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19095].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19113].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19652 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19652GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19652 string
+}
+
+
+func (this *GD19652GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19652 = "Event - nodeId=N85188 - 19652 position=1 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19652GDNode(outer *GD0BuiltIn0GDNodes) *GD19652GDNode {
+        this := &amp;GD19652GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19652)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19652GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19652GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19652GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19657].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19676].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19652GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19657].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19676].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19652GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19657].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19676].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19743 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19743GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19743 string
+}
+
+
+func (this *GD19743GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19743 = "Event - nodeId=N85279 - 19743 position=1 totalRecursions=2 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19743GDNode(outer *GD0BuiltIn0GDNodes) *GD19743GDNode {
+        this := &amp;GD19743GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19743)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19743GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19748].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19743GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19748].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19743GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19748].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19743GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19748].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19743GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19748].ProcessReleased() {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19810 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19810GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19810 string
+}
+
+
+func (this *GD19810GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19810 = "Event - nodeId=N85346 - 19810 position=1 totalRecursions=2 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19810GDNode(outer *GD0BuiltIn0GDNodes) *GD19810GDNode {
+        this := &amp;GD19810GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19810)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19810GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19815].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19833].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19855].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19833].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19810GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19815].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19833].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19855].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19833].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19810GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19815].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19833].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19855].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19833].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19810GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19815].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19833].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19855].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19833].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19810GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19815].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19855].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19833].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Group - //nodeId=19883 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19883GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19883 string
+}
+
+
+func (this *GD19883GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19883 = "Event - nodeId=N85419 - 19883 position=16 totalRecursions=0 type=BuiltinCommonInstructions::Group disable="
+}
+    
+
+    func NewGD19883GDNode(outer *GD0BuiltIn0GDNodes) *GD19883GDNode {
+        this := &amp;GD19883GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19883)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19883GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19883GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19883GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19883GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19883GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            return true
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=20030 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20030GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20030 string
+}
+
+
+func (this *GD20030GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20030 = "Event - nodeId=N85566 - 20030 position=19 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD20030GDNode(outer *GD0BuiltIn0GDNodes) *GD20030GDNode {
+        this := &amp;GD20030GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20030)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20030GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20030GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20030GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20035].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20049].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20030GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20035].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20049].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20030GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20035].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20049].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Group - //nodeId=20121 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20121GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20121 string
+}
+
+
+func (this *GD20121GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20121 = "Event - nodeId=N85657 - 20121 position=20 totalRecursions=0 type=BuiltinCommonInstructions::Group disable="
+}
+    
+
+    func NewGD20121GDNode(outer *GD0BuiltIn0GDNodes) *GD20121GDNode {
+        this := &amp;GD20121GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20121)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20121GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20121GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20121GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20121GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20121GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            return true
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=20144 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20144GDNode struct {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20144 string
+}
+
+
+func (this *GD20144GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20144 = "Event - nodeId=N85680 - 20144 position=21 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD20144GDNode(outer *GD0BuiltIn0GDNodes) *GD20144GDNode {
+        this := &amp;GD20144GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20144)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20144GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20149].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20168].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20182].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20196].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node20214"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20232].ProcessGD(this.GameGlobals.TempGameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20144GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20149].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20168].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20182].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20196].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node20214"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20232].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20144GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20149].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20168].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20182].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20196].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node20214"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20232].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20144GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20149].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20168].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20182].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20196].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node20214"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20232].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20144GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20149].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20168].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20182].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20196].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node20214"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20232].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=20354 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20354GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20354 string
+}
+
+
+func (this *GD20354GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20354 = "Event - nodeId=N85890 - 20354 position=23 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD20354GDNode(outer *GD0BuiltIn0GDNodes) *GD20354GDNode {
+        this := &amp;GD20354GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20354)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20354GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20359].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20378].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20392].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20406].ProcessGD(this.GameGlobals.TempGameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20354GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20359].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20378].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20392].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20406].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20354GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20359].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20378].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20392].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20406].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20354GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20359].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20378].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20392].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20406].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20354GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20359].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20378].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20392].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20406].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=20432 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20432GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20432 string
+}
+
+
+func (this *GD20432GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20432 = "Event - nodeId=N85968 - 20432 position=24 totalRecursions=0 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD20432GDNode(outer *GD0BuiltIn0GDNodes) *GD20432GDNode {
+        this := &amp;GD20432GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20432)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20432GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20432GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD20432GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20432GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var BulletGDGameLayer *GDGameLayer; _ = BulletGDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                BulletGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[9] = BulletGDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20437].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20455].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=20520 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20520GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20520 string
+}
+
+
+func (this *GD20520GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20520 = "Event - nodeId=N86056 - 20520 position=26 totalRecursions=0 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD20520GDNode(outer *GD0BuiltIn0GDNodes) *GD20520GDNode {
+        this := &amp;GD20520GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20520)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20520GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20520GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD20520GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20520GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var BombGDGameLayer *GDGameLayer; _ = BombGDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                BombGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[16] = BombGDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20525].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20543].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=20543 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20543GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20543 string
+}
+
+
+func (this *GD20543GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20543 = "Event - nodeId=N86079 - 20543 position=1 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD20543GDNode(outer *GD0BuiltIn0GDNodes) *GD20543GDNode {
+        this := &amp;GD20543GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20543)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20543GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20548].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20566].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20580].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20543GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20548].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20566].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20580].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20543GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20548].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20566].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20580].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20543GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20548].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20566].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20580].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20543GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20548].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20566].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20580].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=20603 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20603GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20603 string
+}
+
+
+func (this *GD20603GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20603 = "Event - nodeId=N86139 - 20603 position=27 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD20603GDNode(outer *GD0BuiltIn0GDNodes) *GD20603GDNode {
+        this := &amp;GD20603GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20603)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20603GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20608].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20627].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20641].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20655].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20673].ProcessGD(this.GameGlobals.TempGameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20603GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20608].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20627].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20641].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20655].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20673].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20603GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20608].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20627].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20641].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20655].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20673].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20603GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20608].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20627].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20641].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20655].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20673].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20603GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20608].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20627].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20641].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20655].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20673].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=20722 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20722GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20722 string
+}
+
+
+func (this *GD20722GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20722 = "Event - nodeId=N86258 - 20722 position=29 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD20722GDNode(outer *GD0BuiltIn0GDNodes) *GD20722GDNode {
+        this := &amp;GD20722GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20722)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20722GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20727].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20744].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20722GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20727].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20744].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20722GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20727].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20744].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20722GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20727].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20744].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20722GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20727].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20744].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=20744 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20744GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20744 string
+}
+
+
+func (this *GD20744GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20744 = "Event - nodeId=N86280 - 20744 position=1 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD20744GDNode(outer *GD0BuiltIn0GDNodes) *GD20744GDNode {
+        this := &amp;GD20744GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20744)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20744GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20749].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20767].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20789].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20767].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20744GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20749].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20767].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20789].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20767].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20744GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20749].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20767].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20789].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20767].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20744GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20749].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20767].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20789].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20767].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20744GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20749].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20789].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20767].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Group - //nodeId=20991 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20991GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20991 string
+}
+
+
+func (this *GD20991GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20991 = "Event - nodeId=N86527 - 20991 position=32 totalRecursions=0 type=BuiltinCommonInstructions::Group disable="
+}
+    
+
+    func NewGD20991GDNode(outer *GD0BuiltIn0GDNodes) *GD20991GDNode {
+        this := &amp;GD20991GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20991)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20991GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20991GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20991GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20991GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20991GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            return true
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=21014 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD21014GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_21014 string
+}
+
+
+func (this *GD21014GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_21014 = "Event - nodeId=N86550 - 21014 position=33 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD21014GDNode(outer *GD0BuiltIn0GDNodes) *GD21014GDNode {
+        this := &amp;GD21014GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(21014)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD21014GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_21019].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_21037].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node21053"/><xsl:text>].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21014GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_21019].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_21037].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node21053"/><xsl:text>].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21014GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_21019].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_21037].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node21053"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21014GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_21019].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_21037].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node21053"/><xsl:text>].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21014GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_21019].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_21037].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node21053"/><xsl:text>].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Group - //nodeId=21072 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD21072GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_21072 string
+}
+
+
+func (this *GD21072GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_21072 = "Event - nodeId=N86608 - 21072 position=34 totalRecursions=0 type=BuiltinCommonInstructions::Group disable="
+}
+    
+
+    func NewGD21072GDNode(outer *GD0BuiltIn0GDNodes) *GD21072GDNode {
+        this := &amp;GD21072GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(21072)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD21072GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21072GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21072GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21072GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21072GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            return true
+    }
+
+//BuiltinCommonInstructions::Comment - //nodeId=21142 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD21142GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+}
+
+
+func (this *GD21142GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+}
+    
+
+    func NewGD21142GDNode(outer *GD0BuiltIn0GDNodes) *GD21142GDNode {
+        this := &amp;GD21142GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(21142)
+            this.initFields()
+        return this
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=21172 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD21172GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_21172 string
+}
+
+
+func (this *GD21172GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_21172 = "Event - nodeId=N86708 - 21172 position=38 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD21172GDNode(outer *GD0BuiltIn0GDNodes) *GD21172GDNode {
+        this := &amp;GD21172GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(21172)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD21172GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21177].Process()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21172GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21177].ProcessIndex(index3)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21172GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21177].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21172GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21177].ProcessGD(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21172GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21177].ProcessReleased()
+            return false
+    }
+
+//BuiltinCommonInstructions::Group - //nodeId=21241 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD21241GDNode struct {
+    Outer *GD0BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_21241 string
+}
+
+
+func (this *GD21241GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_21241 = "Event - nodeId=N86777 - 21241 position=39 totalRecursions=0 type=BuiltinCommonInstructions::Group disable=true"
+}
+    
+
+    func NewGD21241GDNode(outer *GD0BuiltIn0GDNodes) *GD21241GDNode {
+        this := &amp;GD21241GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(21241)
+            this.initFields()
+        return this
+    }
+
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>// Generated Code Do Not Modify
+
+package allbinary
+
+import (
+    "errors"
+    "fmt"
+    "math"
+    "math/rand"
+    "os"
+    "reflect"
+    "runtime"
+    "strconv"
+    "strings"
+    "time"
+    "unicode"
+)
+
+var _ = errors.New
+var _ = fmt.Sprint
+var _ = math.Abs
+var _ = rand.Float64
+var _ = os.Exit
+var _ = reflect.TypeOf
+var _ = runtime.GC
+var _ = strconv.Itoa
+var _ = strings.Contains
+var _ = time.Now
+var _ = unicode.IsDigit
+
+//selectedNodeIdSet=7
+type GD0BuiltIn1GDNodes struct {
+    LogUtil *LogUtil
+    CommonStrings *CommonStrings
+    NullUtil *NullUtil
+    ArrayUtil *ArrayUtil
+    SmallIntegerSingletonFactory *SmallIntegerSingletonFactory
+    GameTickDisplayInfoSingleton *GameTickDisplayInfoSingleton
+    GameGlobalsFactory *GameGlobalsFactory
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    GdObjectsFactory *GD0GDObjectsFactory
+    Globals *GD0SpecialAnimationGlobals
+    ImageResources *GD0SpecialAnimationImageResources
+    NODE_</xsl:text><xsl:value-of select="$node17356"/><xsl:text> *GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode
+    NODE_</xsl:text><xsl:value-of select="$node17386"/><xsl:text> *GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode
+    NODE_</xsl:text><xsl:value-of select="$node17416"/><xsl:text> *GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode
+    NODE_</xsl:text><xsl:value-of select="$node17506"/><xsl:text> *GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode
+    NODE_</xsl:text><xsl:value-of select="$node17596"/><xsl:text> *GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode
+    NODE_</xsl:text><xsl:value-of select="$node17626"/><xsl:text> *GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode
+    NODE_17658 *GD17658GDNode
+    NODE_17688 *GD17688GDNode
+    NODE_17859 *GD17859GDNode
+    NODE_17956 *GD17956GDNode
+    NODE_17979 *GD17979GDNode
+    NODE_18127 *GD18127GDNode
+    NODE_18188 *GD18188GDNode
+    NODE_18375 *GD18375GDNode
+    NODE_18397 *GD18397GDNode
+    NODE_18456 *GD18456GDNode
+    NODE_18935 *GD18935GDNode
+    NODE_18965 *GD18965GDNode
+    NODE_19029 *GD19029GDNode
+    NODE_19136 *GD19136GDNode
+    NODE_19166 *GD19166GDNode
+    NODE_19206 *GD19206GDNode
+    NODE_19236 *GD19236GDNode
+    NODE_19296 *GD19296GDNode
+    NODE_19356 *GD19356GDNode
+    NODE_19416 *GD19416GDNode
+    NODE_19476 *GD19476GDNode
+    NODE_</xsl:text><xsl:value-of select="$node19536"/><xsl:text> *GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode
+    NODE_19559 *GD19559GDNode
+    NODE_19676 *GD19676GDNode
+    NODE_19719 *GD19719GDNode
+    NODE_19786 *GD19786GDNode
+    NODE_19906 *GD19906GDNode
+    NODE_19925 *GD19925GDNode
+    NODE_19968 *GD19968GDNode
+    NODE_19987 *GD19987GDNode
+    NODE_20049 *GD20049GDNode
+    NODE_20258 *GD20258GDNode
+    NODE_20455 *GD20455GDNode
+    NODE_20497 *GD20497GDNode
+    NODE_20699 *GD20699GDNode
+    NODE_20805 *GD20805GDNode
+    NODE_20828 *GD20828GDNode
+    NODE_20877 *GD20877GDNode
+    NODE_21095 *GD21095GDNode
+    NODE_</xsl:text><xsl:value-of select="$node21119"/><xsl:text> *GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode
+    NODE_21267 *GD21267GDNode
+}
+
+var GD0BuiltIn1GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+
+func (this *GD0BuiltIn1GDNodes) initFields() {
+    this.LogUtil = LogUtil_GetInstance()
+    this.CommonStrings = CommonStrings_GetInstance()
+    this.NullUtil = NullUtil_GetInstance()
+    this.ArrayUtil = ArrayUtil_GetInstance()
+    this.SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_GetInstance()
+    this.GameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton_GetInstance()
+    this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
+    this.GdUtil = GDUtil_GetInstance()
+    this.GameGlobals = GDGameGlobals_GetInstance()
+    this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+    this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
+    this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+    this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
+    this.NODE_</xsl:text><xsl:value-of select="$node17356"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode(this)
+    this.NODE_</xsl:text><xsl:value-of select="$node17386"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode(this)
+    this.NODE_</xsl:text><xsl:value-of select="$node17416"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode(this)
+    this.NODE_</xsl:text><xsl:value-of select="$node17506"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode(this)
+    this.NODE_</xsl:text><xsl:value-of select="$node17596"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode(this)
+    this.NODE_</xsl:text><xsl:value-of select="$node17626"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode(this)
+    this.NODE_17658 = NewGD17658GDNode(this)
+    this.NODE_17688 = NewGD17688GDNode(this)
+    this.NODE_17859 = NewGD17859GDNode(this)
+    this.NODE_17956 = NewGD17956GDNode(this)
+    this.NODE_17979 = NewGD17979GDNode(this)
+    this.NODE_18127 = NewGD18127GDNode(this)
+    this.NODE_18188 = NewGD18188GDNode(this)
+    this.NODE_18375 = NewGD18375GDNode(this)
+    this.NODE_18397 = NewGD18397GDNode(this)
+    this.NODE_18456 = NewGD18456GDNode(this)
+    this.NODE_18935 = NewGD18935GDNode(this)
+    this.NODE_18965 = NewGD18965GDNode(this)
+    this.NODE_19029 = NewGD19029GDNode(this)
+    this.NODE_19136 = NewGD19136GDNode(this)
+    this.NODE_19166 = NewGD19166GDNode(this)
+    this.NODE_19206 = NewGD19206GDNode(this)
+    this.NODE_19236 = NewGD19236GDNode(this)
+    this.NODE_19296 = NewGD19296GDNode(this)
+    this.NODE_19356 = NewGD19356GDNode(this)
+    this.NODE_19416 = NewGD19416GDNode(this)
+    this.NODE_19476 = NewGD19476GDNode(this)
+    this.NODE_</xsl:text><xsl:value-of select="$node19536"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode(this)
+    this.NODE_19559 = NewGD19559GDNode(this)
+    this.NODE_19676 = NewGD19676GDNode(this)
+    this.NODE_19719 = NewGD19719GDNode(this)
+    this.NODE_19786 = NewGD19786GDNode(this)
+    this.NODE_19906 = NewGD19906GDNode(this)
+    this.NODE_19925 = NewGD19925GDNode(this)
+    this.NODE_19968 = NewGD19968GDNode(this)
+    this.NODE_19987 = NewGD19987GDNode(this)
+    this.NODE_20049 = NewGD20049GDNode(this)
+    this.NODE_20258 = NewGD20258GDNode(this)
+    this.NODE_20455 = NewGD20455GDNode(this)
+    this.NODE_20497 = NewGD20497GDNode(this)
+    this.NODE_20699 = NewGD20699GDNode(this)
+    this.NODE_20805 = NewGD20805GDNode(this)
+    this.NODE_20828 = NewGD20828GDNode(this)
+    this.NODE_20877 = NewGD20877GDNode(this)
+    this.NODE_21095 = NewGD21095GDNode(this)
+    this.NODE_</xsl:text><xsl:value-of select="$node21119"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode(this)
+    this.NODE_21267 = NewGD21267GDNode(this)
+}
+
+
+func GD0BuiltIn1GDNodes_GetInstance() *GD0BuiltIn1GDNodes {
+        if GD0BuiltIn1GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
+            GD0BuiltIn1GDNodes_Instance = NewGD0BuiltIn1GDNodes()
+        }
+        return func() *GD0BuiltIn1GDNodes { value := any(GD0BuiltIn1GDNodes_Instance); if value == nil { var zero *GD0BuiltIn1GDNodes; return zero }; return value.(*GD0BuiltIn1GDNodes) }()
+}
+
+
+func NewGD0BuiltIn1GDNodes() *GD0BuiltIn1GDNodes {
+    this := &amp;GD0BuiltIn1GDNodes{}
+    this.initFields()
+    return this
+}
+
+//BuiltinCommonInstructions::Comment - //nodeId=</xsl:text><xsl:value-of select="$node17356"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+}
+
+
+func (this *GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+}
+    
+
+    func NewGD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode {
+        this := &amp;GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17356"/><xsl:text>)
+            this.initFields()
+        return this
+    }
+
+//BuiltinCommonInstructions::Comment - //nodeId=</xsl:text><xsl:value-of select="$node17386"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+}
+
+
+func (this *GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+}
+    
+
+    func NewGD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode {
+        this := &amp;GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17386"/><xsl:text>)
+            this.initFields()
+        return this
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=</xsl:text><xsl:value-of select="$node17416"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17416"/><xsl:text> string
+}
+
+
+func (this *GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17416"/><xsl:text> = "Event - nodeId=N82952 - </xsl:text><xsl:value-of select="$node17416"/><xsl:text> position=3 totalRecursions=1 type=BuiltinCommonInstructions::ForEach disable="
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>}
+    
+
+    func NewGD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode {
+        this := &amp;GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17416"/><xsl:text>)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.LeftGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.LeftGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var LeftGDGameLayer *GDGameLayer; _ = LeftGDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                LeftGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[10] = LeftGDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17421"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17439"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=</xsl:text><xsl:value-of select="$node17506"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17506"/><xsl:text> string
+}
+
+
+func (this *GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17506"/><xsl:text> = "Event - nodeId=N83042 - </xsl:text><xsl:value-of select="$node17506"/><xsl:text> position=5 totalRecursions=1 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode {
+        this := &amp;GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17506"/><xsl:text>)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.FireGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.FireGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var FireGDGameLayer *GDGameLayer; _ = FireGDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                FireGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[12] = FireGDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17511"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17529"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::Comment - //nodeId=</xsl:text><xsl:value-of select="$node17596"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+}
+
+
+func (this *GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+}
+    
+
+    func NewGD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode {
+        this := &amp;GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17596"/><xsl:text>)
+            this.initFields()
+        return this
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=</xsl:text><xsl:value-of select="$node17626"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17626"/><xsl:text> string
+}
+
+
+func (this *GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17626"/><xsl:text> = "Event - nodeId=N83162 - </xsl:text><xsl:value-of select="$node17626"/><xsl:text> position=8 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable=true"
+}
+    
+
+    func NewGD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode {
+        this := &amp;GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17626"/><xsl:text>)
+            this.initFields()
+        return this
+    }
+
+//BuiltinCommonInstructions::Comment - //nodeId=17658 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD17658GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+}
+
+
+func (this *GD17658GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+}
+    
+
+    func NewGD17658GDNode(outer *GD0BuiltIn1GDNodes) *GD17658GDNode {
+        this := &amp;GD17658GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(17658)
+            this.initFields()
+        return this
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=17688 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD17688GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_17688 string
+}
+
+
+func (this *GD17688GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_17688 = "Event - nodeId=N83224 - 17688 position=10 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable=true"
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>}
+    
+
+    func NewGD17688GDNode(outer *GD0BuiltIn1GDNodes) *GD17688GDNode {
+        this := &amp;GD17688GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(17688)
+            this.initFields()
+        return this
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=17859 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD17859GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_17859 string
+}
+
+
+func (this *GD17859GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_17859 = "Event - nodeId=N83395 - 17859 position=1 totalRecursions=2 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD17859GDNode(outer *GD0BuiltIn1GDNodes) *GD17859GDNode {
+        this := &amp;GD17859GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(17859)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD17859GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.BackgroundGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17859GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD17859GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.BackgroundGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17859GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var BackgroundGDGameLayer *GDGameLayer; _ = BackgroundGDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                BackgroundGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[8] = BackgroundGDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17864].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17885].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=17956 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD17956GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_17956 string
+}
+
+
+func (this *GD17956GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_17956 = "Event - nodeId=N83492 - 17956 position=13 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD17956GDNode(outer *GD0BuiltIn1GDNodes) *GD17956GDNode {
+        this := &amp;GD17956GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(17956)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD17956GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_17961].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17979].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17956GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_17961].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17979].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17956GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_17961].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17979].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17956GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_17961].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17979].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17956GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_17961].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17979].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::While - //nodeId=17979 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD17979GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    GdStrings *GDStrings
+    EVENT_AS_STRING_17979 string
+    IterationTotal int64
+}
+
+
+func (this *GD17979GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.GdStrings = GDStrings_GetInstance()
+        this.EVENT_AS_STRING_17979 = "Event - nodeId=N83515 - 17979 position=1 totalRecursions=2 type=BuiltinCommonInstructions::While disable="
+        
+}
+    
+
+    func NewGD17979GDNode(outer *GD0BuiltIn1GDNodes) *GD17979GDNode {
+        this := &amp;GD17979GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(17979)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD17979GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            this.IterationTotal = 0
+            for this.GameGlobals.NodeArray[this.GameGlobals.NODE_17981].Process() {
+                this.IterationTotal++
+                if this.IterationTotal % 10000 == 0 {
+                    this.LogUtil.PutF(this.EVENT_AS_STRING_17979 + fmt.Sprint(this.GdStrings.LONG_RUNNING_WHILE_LOOP) + fmt.Sprint(this.IterationTotal), this, this.CommonStrings.PROCESS)
+                }
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18027].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18045].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18067].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18085].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18107].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>].ProcessEnd()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18045].ProcessEnd()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18085].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17979GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            this.IterationTotal = 0
+            for this.GameGlobals.NodeArray[this.GameGlobals.NODE_17981].ProcessIndex(index3) {
+                this.IterationTotal++
+                if this.IterationTotal % 10000 == 0 {
+                    this.LogUtil.PutF(this.EVENT_AS_STRING_17979 + fmt.Sprint(this.GdStrings.LONG_RUNNING_WHILE_LOOP) + fmt.Sprint(this.IterationTotal), this, this.CommonStrings.PROCESS)
+                }
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18027].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18045].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18067].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18085].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18107].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>].ProcessEnd()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18045].ProcessEnd()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18085].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17979GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.IterationTotal = 0
+            for this.GameGlobals.NodeArray[this.GameGlobals.NODE_17981].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.IterationTotal++
+                if this.IterationTotal % 10000 == 0 {
+                    this.LogUtil.PutF(this.EVENT_AS_STRING_17979 + fmt.Sprint(this.GdStrings.LONG_RUNNING_WHILE_LOOP) + fmt.Sprint(this.IterationTotal), this, this.CommonStrings.PROCESS)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>                }
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18027].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18045].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18067].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18085].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18107].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>].ProcessEnd()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18045].ProcessEnd()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18085].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD17979GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            this.IterationTotal = 0
+            for this.GameGlobals.NodeArray[this.GameGlobals.NODE_17981].ProcessGD(gameLayerArray) {
+                this.IterationTotal++
+                if this.IterationTotal % 10000 == 0 {
+                    this.LogUtil.PutF(this.EVENT_AS_STRING_17979 + fmt.Sprint(this.GdStrings.LONG_RUNNING_WHILE_LOOP) + fmt.Sprint(this.IterationTotal), this, this.CommonStrings.PROCESS)
+                }
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18027].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18045].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18067].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18085].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18107].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>].ProcessEnd()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18045].ProcessEnd()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18085].ProcessEnd()
+            }
+            return true
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=18127 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18127GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18127 string
+}
+
+
+func (this *GD18127GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18127 = "Event - nodeId=N83663 - 18127 position=14 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD18127GDNode(outer *GD0BuiltIn1GDNodes) *GD18127GDNode {
+        this := &amp;GD18127GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18127)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18127GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18132].Process()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18150].Process()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18168].Process()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18127GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18132].ProcessIndex(index3)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18150].ProcessIndex(index3)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18168].ProcessIndex(index3)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18127GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18132].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18150].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18168].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18127GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18132].ProcessGD(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18150].ProcessGD(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18168].ProcessGD(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18127GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18132].ProcessReleased()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18150].ProcessReleased()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18168].ProcessReleased()
+            return false
+    }
+
+//BuiltinCommonInstructions::Group - //nodeId=18188 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18188GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18188 string
+}
+
+
+func (this *GD18188GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18188 = "Event - nodeId=N83724 - 18188 position=3 totalRecursions=0 type=BuiltinCommonInstructions::Group disable="
+}
+    
+
+    func NewGD18188GDNode(outer *GD0BuiltIn1GDNodes) *GD18188GDNode {
+        this := &amp;GD18188GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18188)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18188GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18188GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18188GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18188GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18188GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            return true
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=18375 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18375GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18375 string
+}
+
+
+func (this *GD18375GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18375 = "Event - nodeId=N83911 - 18375 position=7 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD18375GDNode(outer *GD0BuiltIn1GDNodes) *GD18375GDNode {
+        this := &amp;GD18375GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18375)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18375GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18380].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18397].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18551].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18711].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18890].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18965].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19166].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18375GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18380].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18397].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18551].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18711].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18890].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18965].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19166].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18375GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18380].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18397].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18551].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18711].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18890].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18965].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19166].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18375GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18380].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18397].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18551].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18711].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18890].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18965].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19166].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18375GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18380].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18397].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18551].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18711].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18890].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18965].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19166].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=18397 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18397GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18397 string
+}
+
+
+func (this *GD18397GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18397 = "Event - nodeId=N83933 - 18397 position=1 totalRecursions=1 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD18397GDNode(outer *GD0BuiltIn1GDNodes) *GD18397GDNode {
+        this := &amp;GD18397GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18397)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18397GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.Invader1GDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18397GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD18397GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.Invader1GDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18397GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var Invader1GDGameLayer *GDGameLayer; _ = Invader1GDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                Invader1GDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[4] = Invader1GDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18402].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18420].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18438].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18456].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=18456 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18456GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18456 string
+}
+
+
+func (this *GD18456GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18456 = "Event - nodeId=N83992 - 18456 position=1 totalRecursions=2 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD18456GDNode(outer *GD0BuiltIn1GDNodes) *GD18456GDNode {
+        this := &amp;GD18456GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18456)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18456GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18461].Process()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18456GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18461].ProcessIndex(index3)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18456GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18461].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18456GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18461].ProcessGD(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18456GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18461].ProcessReleased()
+            return false
+    }
+
+//BuiltinCommonInstructions::Comment - //nodeId=18935 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18935GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+}
+
+
+func (this *GD18935GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+}
+    
+
+    func NewGD18935GDNode(outer *GD0BuiltIn1GDNodes) *GD18935GDNode {
+        this := &amp;GD18935GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18935)
+            this.initFields()
+        return this
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=18965 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD18965GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_18965 string
+}
+
+
+func (this *GD18965GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_18965 = "Event - nodeId=N84501 - 18965 position=6 totalRecursions=1 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD18965GDNode(outer *GD0BuiltIn1GDNodes) *GD18965GDNode {
+        this := &amp;GD18965GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(18965)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD18965GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var size3 int = this.Globals.EnemyGDGameLayerListOfList.Size(); _ = size3
+            for index3 := int(0); index3 &lt; size3; index3++ {
+                var gdGameLayerList IBasicArrayList = func() IBasicArrayList { value := any(this.Globals.EnemyGDGameLayerListOfList.Get(index3)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = gdGameLayerList
+                this.ProcessList(gdGameLayerList)
+            }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18965GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD18965GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var size3 int = this.Globals.EnemyGDGameLayerListOfList.Size(); _ = size3
+            for index3 := int(0); index3 &lt; size3; index3++ {
+                var gdGameLayerList IBasicArrayList = func() IBasicArrayList { value := any(this.Globals.EnemyGDGameLayerListOfList.Get(index3)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = gdGameLayerList
+                this.ProcessList(gdGameLayerList)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD18965GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var EnemyGDGameLayer *GDGameLayer; _ = EnemyGDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                EnemyGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[0] = EnemyGDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_18970].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19072].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19029 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19029GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19029 string
+}
+
+
+func (this *GD19029GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19029 = "Event - nodeId=N84565 - 19029 position=1 totalRecursions=3 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19029GDNode(outer *GD0BuiltIn1GDNodes) *GD19029GDNode {
+        this := &amp;GD19029GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19029)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19029GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19034].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19052].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19029GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19034].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19052].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19029GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19034].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19052].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19029GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19034].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19052].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19029GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19034].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19052].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Comment - //nodeId=19136 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19136GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+}
+
+
+func (this *GD19136GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+}
+    
+
+    func NewGD19136GDNode(outer *GD0BuiltIn1GDNodes) *GD19136GDNode {
+        this := &amp;GD19136GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19136)
+            this.initFields()
+        return this
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19166 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19166GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19166 string
+}
+
+
+func (this *GD19166GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19166 = "Event - nodeId=N84702 - 19166 position=8 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19166GDNode(outer *GD0BuiltIn1GDNodes) *GD19166GDNode {
+        this := &amp;GD19166GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19166)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19166GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19171].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19190].ProcessGD(this.GameGlobals.TempGameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19166GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19171].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19190].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19166GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19171].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19190].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19166GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19171].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19190].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19166GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19171].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19190].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Comment - //nodeId=19206 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19206GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+}
+
+
+func (this *GD19206GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+}
+    
+
+    func NewGD19206GDNode(outer *GD0BuiltIn1GDNodes) *GD19206GDNode {
+        this := &amp;GD19206GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19206)
+            this.initFields()
+        return this
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19236 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19236GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19236 string
+}
+
+
+func (this *GD19236GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19236 = "Event - nodeId=N84772 - 19236 position=9 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19236GDNode(outer *GD0BuiltIn1GDNodes) *GD19236GDNode {
+        this := &amp;GD19236GDNode{}
+        this.Outer = outer
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>            this.GDNode = *NewGDNode(19236)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19236GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19241].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19259].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19277].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19236GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19241].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19259].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19277].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19236GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19241].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19259].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19277].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19236GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19241].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19259].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19277].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19236GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19241].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19259].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19277].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19296 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19296GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19296 string
+}
+
+
+func (this *GD19296GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19296 = "Event - nodeId=N84832 - 19296 position=10 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19296GDNode(outer *GD0BuiltIn1GDNodes) *GD19296GDNode {
+        this := &amp;GD19296GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19296)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19296GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19301].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19319].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19337].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19296GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19301].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19319].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19337].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19296GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19301].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19319].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19337].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19296GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19301].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19319].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19337].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19296GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19301].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19319].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19337].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19356 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19356GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19356 string
+}
+
+
+func (this *GD19356GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19356 = "Event - nodeId=N84892 - 19356 position=11 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19356GDNode(outer *GD0BuiltIn1GDNodes) *GD19356GDNode {
+        this := &amp;GD19356GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19356)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19356GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19361].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19379].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19397].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19356GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19361].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19379].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19397].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19356GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19361].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19379].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19397].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19356GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19361].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19379].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19397].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19356GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19361].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19379].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19397].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19416 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19416GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19416 string
+}
+
+
+func (this *GD19416GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19416 = "Event - nodeId=N84952 - 19416 position=12 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19416GDNode(outer *GD0BuiltIn1GDNodes) *GD19416GDNode {
+        this := &amp;GD19416GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19416)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19416GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19421].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19439].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19457].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19416GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19421].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19439].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19457].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19416GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19421].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19439].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19457].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19416GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19421].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19439].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19457].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19416GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19421].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19439].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19457].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19476 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19476GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19476 string
+}
+
+
+func (this *GD19476GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19476 = "Event - nodeId=N85012 - 19476 position=13 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19476GDNode(outer *GD0BuiltIn1GDNodes) *GD19476GDNode {
+        this := &amp;GD19476GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19476)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19476GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19481].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19499].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19517].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19476GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19481].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19499].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19517].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19476GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19481].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19499].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19517].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19476GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19481].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19499].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19517].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19476GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19481].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19499].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19517].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Group - //nodeId=</xsl:text><xsl:value-of select="$node19536"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node19536"/><xsl:text> string
+}
+
+
+func (this *GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node19536"/><xsl:text> = "Event - nodeId=N85072 - </xsl:text><xsl:value-of select="$node19536"/><xsl:text> position=14 totalRecursions=0 type=BuiltinCommonInstructions::Group disable="
+}
+    
+
+    func NewGD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode {
+        this := &amp;GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node19536"/><xsl:text>)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            return true
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19559 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19559GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19559 string
+}
+
+
+func (this *GD19559GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19559 = "Event - nodeId=N85095 - 19559 position=15 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19559GDNode(outer *GD0BuiltIn1GDNodes) *GD19559GDNode {
+        this := &amp;GD19559GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19559)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19559GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19559GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19559GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19564].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19578].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19592].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19606].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19620].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19634].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19652].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19719].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19786].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19559GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19564].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19578].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19592].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19606].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19620].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19634].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19652].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19719].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19786].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19559GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19564].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19578].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19592].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19606].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19620].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19634].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19652].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19719].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19786].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19676 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19676GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19676 string
+}
+
+
+func (this *GD19676GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19676 = "Event - nodeId=N85212 - 19676 position=1 totalRecursions=2 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19676GDNode(outer *GD0BuiltIn1GDNodes) *GD19676GDNode {
+        this := &amp;GD19676GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19676)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19676GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19681].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19699].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19676GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19681].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19699].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19676GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19681].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19699].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19676GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19681].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19699].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19676GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19681].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19699].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19719 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19719GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19719 string
+}
+
+
+func (this *GD19719GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19719 = "Event - nodeId=N85255 - 19719 position=2 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19719GDNode(outer *GD0BuiltIn1GDNodes) *GD19719GDNode {
+        this := &amp;GD19719GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19719)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19719GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19719GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19719GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19724].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19743].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19719GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19724].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19743].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19719GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19724].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19743].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19786 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19786GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19786 string
+}
+
+
+func (this *GD19786GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19786 = "Event - nodeId=N85322 - 19786 position=3 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19786GDNode(outer *GD0BuiltIn1GDNodes) *GD19786GDNode {
+        this := &amp;GD19786GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19786)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19786GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19786GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19786GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19791].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19810].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19786GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19791].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19810].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19786GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19791].ProcessReleased() {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19810].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19906 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19906GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19906 string
+}
+
+
+func (this *GD19906GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19906 = "Event - nodeId=N85442 - 19906 position=17 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19906GDNode(outer *GD0BuiltIn1GDNodes) *GD19906GDNode {
+        this := &amp;GD19906GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19906)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19906GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19906GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19906GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19911].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19925].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19906GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19911].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19925].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19906GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19911].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19925].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19925 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19925GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19925 string
+}
+
+
+func (this *GD19925GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19925 = "Event - nodeId=N85461 - 19925 position=1 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19925GDNode(outer *GD0BuiltIn1GDNodes) *GD19925GDNode {
+        this := &amp;GD19925GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19925)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19925GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19930].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19948].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19925GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19930].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19948].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19925GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19930].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19948].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19925GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19930].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19948].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19925GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19930].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19948].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19968 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19968GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19968 string
+}
+
+
+func (this *GD19968GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19968 = "Event - nodeId=N85504 - 19968 position=18 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19968GDNode(outer *GD0BuiltIn1GDNodes) *GD19968GDNode {
+        this := &amp;GD19968GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19968)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19968GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19968GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19968GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19973].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19987].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19968GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19973].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19987].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19968GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19973].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19987].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=19987 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD19987GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_19987 string
+}
+
+
+func (this *GD19987GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_19987 = "Event - nodeId=N85523 - 19987 position=1 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD19987GDNode(outer *GD0BuiltIn1GDNodes) *GD19987GDNode {
+        this := &amp;GD19987GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(19987)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD19987GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19992].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20010].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19987GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19992].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20010].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19987GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19992].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20010].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>    }
+    
+
+    // throws Exception
+    func (this *GD19987GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19992].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20010].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD19987GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19992].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20010].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=20049 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20049GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20049 string
+}
+
+
+func (this *GD20049GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20049 = "Event - nodeId=N85585 - 20049 position=1 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD20049GDNode(outer *GD0BuiltIn1GDNodes) *GD20049GDNode {
+        this := &amp;GD20049GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20049)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20049GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20054].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20072].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20094].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20072].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20049GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20054].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20072].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20094].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20072].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20049GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20054].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20072].ProcessCreate()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20094].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20072].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20049GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20054].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20072].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20094].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20072].ProcessEnd()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20049GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20054].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20094].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20072].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=20258 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20258GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20258 string
+}
+
+
+func (this *GD20258GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20258 = "Event - nodeId=N85794 - 20258 position=22 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD20258GDNode(outer *GD0BuiltIn1GDNodes) *GD20258GDNode {
+        this := &amp;GD20258GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20258)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20258GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20263].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20282].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20296].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20328].ProcessGD(this.GameGlobals.TempGameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20258GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20263].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20282].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20296].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20328].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20258GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20263].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20282].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20296].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20328].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20258GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20263].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20282].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20296].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20328].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20258GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20263].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20282].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20296].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20328].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=20455 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20455GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20455 string
+}
+
+
+func (this *GD20455GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20455 = "Event - nodeId=N85991 - 20455 position=1 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD20455GDNode(outer *GD0BuiltIn1GDNodes) *GD20455GDNode {
+        this := &amp;GD20455GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20455)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20455GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20460].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20478].Process()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20455GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20460].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20478].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20455GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20460].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20478].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20455GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20460].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20478].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20455GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20460].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20478].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Group - //nodeId=20497 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20497GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20497 string
+}
+
+
+func (this *GD20497GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20497 = "Event - nodeId=N86033 - 20497 position=25 totalRecursions=0 type=BuiltinCommonInstructions::Group disable="
+}
+    
+
+    func NewGD20497GDNode(outer *GD0BuiltIn1GDNodes) *GD20497GDNode {
+        this := &amp;GD20497GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20497)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20497GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20497GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20497GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20497GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20497GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            return true
+    }
+
+//BuiltinCommonInstructions::Group - //nodeId=20699 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20699GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20699 string
+}
+
+
+func (this *GD20699GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20699 = "Event - nodeId=N86235 - 20699 position=28 totalRecursions=0 type=BuiltinCommonInstructions::Group disable="
+}
+    
+
+    func NewGD20699GDNode(outer *GD0BuiltIn1GDNodes) *GD20699GDNode {
+        this := &amp;GD20699GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20699)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20699GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20699GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20699GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20699GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20699GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            return true
+    }
+
+//BuiltinCommonInstructions::ForEach - //nodeId=20805 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20805GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20805 string
+}
+
+
+func (this *GD20805GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20805 = "Event - nodeId=N86341 - 20805 position=30 totalRecursions=0 type=BuiltinCommonInstructions::ForEach disable="
+}
+    
+
+    func NewGD20805GDNode(outer *GD0BuiltIn1GDNodes) *GD20805GDNode {
+        this := &amp;GD20805GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20805)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20805GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            var gdGameLayerList IBasicArrayList = this.Globals.UFOGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20805GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return this.Process()
+    }
+    
+
+    // throws Exception
+    func (this *GD20805GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            var gdGameLayerList IBasicArrayList = this.Globals.UFOGDGameLayerList; _ = gdGameLayerList
+            this.ProcessList(gdGameLayerList)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20805GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+            var UFOGDGameLayer *GDGameLayer; _ = UFOGDGameLayer
+            var index int = 0; _ = index
+            for index &lt; gdGameLayerList.Size() {
+                var initialSize int = gdGameLayerList.Size(); _ = initialSize
+                UFOGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                this.GameGlobals.TempGameLayerArray[15] = UFOGDGameLayer
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20810].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20828].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                if initialSize &gt; gdGameLayerList.Size() {
+                    index--
+                }
+                index++
+            }
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=20828 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20828GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20828 string
+}
+
+
+func (this *GD20828GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20828 = "Event - nodeId=N86364 - 20828 position=1 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD20828GDNode(outer *GD0BuiltIn1GDNodes) *GD20828GDNode {
+        this := &amp;GD20828GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20828)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20828GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20833].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20847].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20828GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20833].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20847].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20828GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20833].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20847].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment25">
+<xsl:text>            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20828GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20833].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20847].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20828GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20833].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20847].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=20877 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD20877GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_20877 string
+}
+
+
+func (this *GD20877GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_20877 = "Event - nodeId=N86413 - 20877 position=31 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD20877GDNode(outer *GD0BuiltIn1GDNodes) *GD20877GDNode {
+        this := &amp;GD20877GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(20877)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD20877GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20882].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20901].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20915].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20929].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20947].ProcessGD(this.GameGlobals.TempGameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20965].ProcessGD(this.GameGlobals.TempGameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20877GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20882].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20901].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20915].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20929].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20947].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20965].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20877GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20882].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20901].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20915].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20929].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20947].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20965].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20877GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20882].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20901].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20915].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20929].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20947].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20965].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD20877GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20882].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20901].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20915].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20929].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20947].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_20965].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=21095 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD21095GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_21095 string
+}
+
+
+func (this *GD21095GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_21095 = "Event - nodeId=N86631 - 21095 position=35 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD21095GDNode(outer *GD0BuiltIn1GDNodes) *GD21095GDNode {
+        this := &amp;GD21095GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(21095)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD21095GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21100].Process()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21095GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21100].ProcessIndex(index3)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21095GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21100].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21095GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21100].ProcessGD(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21095GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21100].ProcessReleased()
+            return false
+    }
+
+//BuiltinCommonInstructions::Group - //nodeId=</xsl:text><xsl:value-of select="$node21119"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node21119"/><xsl:text> string
+}
+
+
+func (this *GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node21119"/><xsl:text> = "Event - nodeId=N86655 - </xsl:text><xsl:value-of select="$node21119"/><xsl:text> position=36 totalRecursions=0 type=BuiltinCommonInstructions::Group disable="
+}
+    
+
+    func NewGD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode {
+        this := &amp;GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node21119"/><xsl:text>)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment26">
+<xsl:text>            this.GDNode.ProcessGDStats(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            return true
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=21267 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD21267GDNode struct {
+    Outer *GD0BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD0SpecialAnimationGlobals
+    EVENT_AS_STRING_21267 string
+}
+
+
+func (this *GD21267GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_21267 = "Event - nodeId=N86803 - 21267 position=40 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD21267GDNode(outer *GD0BuiltIn1GDNodes) *GD21267GDNode {
+        this := &amp;GD21267GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(21267)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD21267GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21272].Process()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21290].Process()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21267GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21272].ProcessIndex(index3)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21290].ProcessIndex(index3)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21267GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21272].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21290].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21267GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21272].ProcessGD(gameLayerArray)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21290].ProcessGD(gameLayerArray)
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD21267GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21272].ProcessReleased()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21290].ProcessReleased()
+            return false
+    }
+
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment27">
+<xsl:text>// Generated Code Do Not Modify
+
+package allbinary
+
+import (
+    "errors"
+    "fmt"
+    "math"
+    "math/rand"
+    "os"
+    "reflect"
+    "runtime"
+    "strconv"
+    "strings"
+    "time"
+    "unicode"
+)
+
+var _ = errors.New
+var _ = fmt.Sprint
+var _ = math.Abs
+var _ = rand.Float64
+var _ = os.Exit
+var _ = reflect.TypeOf
+var _ = runtime.GC
+var _ = strconv.Itoa
+var _ = strings.Contains
+var _ = time.Now
+var _ = unicode.IsDigit
+
+//selectedNodeIdSet=4
+type GD1BuiltIn0GDNodes struct {
+    LogUtil *LogUtil
+    CommonStrings *CommonStrings
+    NullUtil *NullUtil
+    ArrayUtil *ArrayUtil
+    SmallIntegerSingletonFactory *SmallIntegerSingletonFactory
+    GameTickDisplayInfoSingleton *GameTickDisplayInfoSingleton
+    GameGlobalsFactory *GameGlobalsFactory
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    GdObjectsFactory *GD1GDObjectsFactory
+    Globals *GD1SpecialAnimationGlobals
+    ImageResources *GD1SpecialAnimationImageResources
+    NODE_22250 *GD22250GDNode
+    NODE_22424 *GD22424GDNode
+}
+
+var GD1BuiltIn0GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+
+func (this *GD1BuiltIn0GDNodes) initFields() {
+    this.LogUtil = LogUtil_GetInstance()
+    this.CommonStrings = CommonStrings_GetInstance()
+    this.NullUtil = NullUtil_GetInstance()
+    this.ArrayUtil = ArrayUtil_GetInstance()
+    this.SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_GetInstance()
+    this.GameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton_GetInstance()
+    this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
+    this.GdUtil = GDUtil_GetInstance()
+    this.GameGlobals = GDGameGlobals_GetInstance()
+    this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+    this.GdObjectsFactory = GD1GDObjectsFactory_GetInstance()
+    this.Globals = GD1SpecialAnimationGlobals_GetInstance()
+    this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
+    this.NODE_22250 = NewGD22250GDNode(this)
+    this.NODE_22424 = NewGD22424GDNode(this)
+}
+
+
+func GD1BuiltIn0GDNodes_GetInstance() *GD1BuiltIn0GDNodes {
+        if GD1BuiltIn0GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
+            GD1BuiltIn0GDNodes_Instance = NewGD1BuiltIn0GDNodes()
+        }
+        return func() *GD1BuiltIn0GDNodes { value := any(GD1BuiltIn0GDNodes_Instance); if value == nil { var zero *GD1BuiltIn0GDNodes; return zero }; return value.(*GD1BuiltIn0GDNodes) }()
+}
+
+
+func NewGD1BuiltIn0GDNodes() *GD1BuiltIn0GDNodes {
+    this := &amp;GD1BuiltIn0GDNodes{}
+    this.initFields()
+    return this
+}
+
+//BuiltinCommonInstructions::Standard - //nodeId=22250 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD22250GDNode struct {
+    Outer *GD1BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD1SpecialAnimationGlobals
+    EVENT_AS_STRING_22250 string
+}
+
+
+func (this *GD22250GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD1SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_22250 = "Event - nodeId=N87786 - 22250 position=1 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD22250GDNode(outer *GD1BuiltIn0GDNodes) *GD22250GDNode {
+        this := &amp;GD22250GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(22250)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD22250GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22255].Process() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22266].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22284].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22302].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22320].Process()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22338].Process()
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD22250GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22255].ProcessIndex(index3) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22266].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22284].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22302].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22320].ProcessIndex(index3)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22338].ProcessIndex(index3)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD22250GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22255].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22266].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22284].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22302].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22320].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22338].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD22250GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22255].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22266].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22284].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22302].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22320].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22338].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD22250GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22255].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22266].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22284].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22302].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22320].ProcessReleased()
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22338].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=22424 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD22424GDNode struct {
+    Outer *GD1BuiltIn0GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD1SpecialAnimationGlobals
+    EVENT_AS_STRING_22424 string
+}
+
+
+func (this *GD22424GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD1SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_22424 = "Event - nodeId=N87960 - 22424 position=4 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD22424GDNode(outer *GD1BuiltIn0GDNodes) *GD22424GDNode {
+        this := &amp;GD22424GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(22424)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD22424GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD22424GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD22424GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22429].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22440].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD22424GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22429].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22440].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD22424GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22429].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22440].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment28">
+<xsl:text>// Generated Code Do Not Modify
+
+package allbinary
+
+import (
+    "errors"
+    "fmt"
+    "math"
+    "math/rand"
+    "os"
+    "reflect"
+    "runtime"
+    "strconv"
+    "strings"
+    "time"
+    "unicode"
+)
+
+var _ = errors.New
+var _ = fmt.Sprint
+var _ = math.Abs
+var _ = rand.Float64
+var _ = os.Exit
+var _ = reflect.TypeOf
+var _ = runtime.GC
+var _ = strconv.Itoa
+var _ = strings.Contains
+var _ = time.Now
+var _ = unicode.IsDigit
+
+//selectedNodeIdSet=7
+type GD1BuiltIn1GDNodes struct {
+    LogUtil *LogUtil
+    CommonStrings *CommonStrings
+    NullUtil *NullUtil
+    ArrayUtil *ArrayUtil
+    SmallIntegerSingletonFactory *SmallIntegerSingletonFactory
+    GameTickDisplayInfoSingleton *GameTickDisplayInfoSingleton
+    GameGlobalsFactory *GameGlobalsFactory
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    GdObjectsFactory *GD1GDObjectsFactory
+    Globals *GD1SpecialAnimationGlobals
+    ImageResources *GD1SpecialAnimationImageResources
+    NODE_22357 *GD22357GDNode
+    NODE_22387 *GD22387GDNode
+}
+
+var GD1BuiltIn1GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+
+func (this *GD1BuiltIn1GDNodes) initFields() {
+    this.LogUtil = LogUtil_GetInstance()
+    this.CommonStrings = CommonStrings_GetInstance()
+    this.NullUtil = NullUtil_GetInstance()
+    this.ArrayUtil = ArrayUtil_GetInstance()
+    this.SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_GetInstance()
+    this.GameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton_GetInstance()
+    this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
+    this.GdUtil = GDUtil_GetInstance()
+    this.GameGlobals = GDGameGlobals_GetInstance()
+    this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+    this.GdObjectsFactory = GD1GDObjectsFactory_GetInstance()
+    this.Globals = GD1SpecialAnimationGlobals_GetInstance()
+    this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
+    this.NODE_22357 = NewGD22357GDNode(this)
+    this.NODE_22387 = NewGD22387GDNode(this)
+}
+
+
+func GD1BuiltIn1GDNodes_GetInstance() *GD1BuiltIn1GDNodes {
+        if GD1BuiltIn1GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
+            GD1BuiltIn1GDNodes_Instance = NewGD1BuiltIn1GDNodes()
+        }
+        return func() *GD1BuiltIn1GDNodes { value := any(GD1BuiltIn1GDNodes_Instance); if value == nil { var zero *GD1BuiltIn1GDNodes; return zero }; return value.(*GD1BuiltIn1GDNodes) }()
+}
+
+
+func NewGD1BuiltIn1GDNodes() *GD1BuiltIn1GDNodes {
+    this := &amp;GD1BuiltIn1GDNodes{}
+    this.initFields()
+    return this
+}
+
+//BuiltinCommonInstructions::Comment - //nodeId=22357 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD22357GDNode struct {
+    Outer *GD1BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD1SpecialAnimationGlobals
+}
+
+
+func (this *GD22357GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD1SpecialAnimationGlobals_GetInstance()
+}
+    
+
+    func NewGD22357GDNode(outer *GD1BuiltIn1GDNodes) *GD22357GDNode {
+        this := &amp;GD22357GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(22357)
+            this.initFields()
+        return this
+    }
+
+//BuiltinCommonInstructions::Standard - //nodeId=22387 - //BuiltinCommonInstructions - //Event - //repeatExpression=
+type GD22387GDNode struct {
+    Outer *GD1BuiltIn1GDNodes
+    GDNode
+    NullUtil *NullUtil
+    GdUtil *GDUtil
+    GameGlobals *GDGameGlobals
+    GdExtensionGDNodes *GDExtensionGDNodes
+    Globals *GD1SpecialAnimationGlobals
+    EVENT_AS_STRING_22387 string
+}
+
+
+func (this *GD22387GDNode) initFields() {
+        this.NullUtil = NullUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.Globals = GD1SpecialAnimationGlobals_GetInstance()
+        this.EVENT_AS_STRING_22387 = "Event - nodeId=N87923 - 22387 position=3 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
+}
+    
+
+    func NewGD22387GDNode(outer *GD1BuiltIn1GDNodes) *GD22387GDNode {
+        this := &amp;GD22387GDNode{}
+        this.Outer = outer
+            this.GDNode = *NewGDNode(22387)
+            this.initFields()
+        return this
+    }
+    
+
+    // throws Exception
+    func (this *GD22387GDNode) Process() bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD22387GDNode) ProcessIndex(index3 int) bool {
+            this.GDNode.ProcessStats()
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD22387GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22392].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22406].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD22387GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22392].ProcessGD(gameLayerArray) {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22406].ProcessGD(gameLayerArray)
+            }
+            return true
+    }
+    
+
+    // throws Exception
+    func (this *GD22387GDNode) ProcessReleased() bool {
+            this.GDNode.ProcessReleasedStats()
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22392].ProcessReleased() {
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_22406].ProcessReleased()
+                return true
+            }
+            return false
+    }
+
+</xsl:text>
+</xsl:template>
+</xsl:stylesheet>

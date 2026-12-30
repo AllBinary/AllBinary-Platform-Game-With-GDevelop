@@ -1,6 +1,7 @@
 package org.allbinary.gdevelop.loader;
 
 import java.util.HashSet;
+import java.util.HashMap;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -12,10 +13,18 @@ final class GDExternalLayoutUsage {
         return array;
     }
 
-    private static void collect(final JSONObject parent, final HashSet<String> names, final HashSet<String> prefixes) {
+    private static void collect(final JSONObject parent, final HashSet<String> names, final HashSet<String> prefixes,
+            final HashMap<String,JSONObject> sheets, final HashSet<String> visited) {
         final JSONArray events=GDExternalLayoutUsage.rows(parent,"events");
         for (int i=0;i<events.length();i++) {
             final JSONObject event=events.getJSONObject(i);
+            if (event.optBoolean("disabled", false)) { continue; }
+            if ("BuiltinCommonInstructions::Link".equals(event.optString("type"))) {
+                final String target = event.optString("target");
+                if (sheets.containsKey(target) && visited.add(target)) {
+                    GDExternalLayoutUsage.collect(sheets.get(target), names, prefixes, sheets, visited);
+                }
+            }
             final JSONArray actions=GDExternalLayoutUsage.rows(event,"actions");
             for (int j=0;j<actions.length();j++) {
                 final JSONObject action=actions.getJSONObject(j);
@@ -30,7 +39,7 @@ final class GDExternalLayoutUsage {
                 if (rest.isEmpty()) { names.add(literal); }
                 else if (rest.startsWith("+")) { prefixes.add(literal); }
             }
-            GDExternalLayoutUsage.collect(event,names,prefixes);
+            GDExternalLayoutUsage.collect(event,names,prefixes,sheets,visited);
         }
     }
 
@@ -52,12 +61,18 @@ final class GDExternalLayoutUsage {
         final JSONArray externals=GDExternalLayoutUsage.rows(game,"externalLayouts");
         final int count=externals.length();
         if (count==0) { return; }
+        final HashMap<String,JSONObject> sheets = new HashMap<>();
+        final JSONArray links = GDExternalLayoutUsage.rows(game, "externalEvents");
+        for (int i = 0; i < links.length(); i++) {
+            final JSONObject sheet = links.getJSONObject(i);
+            sheets.put(sheet.getString("name"), sheet);
+        }
         for (int i=0;i<layouts.length();i++) {
             final JSONObject scene=layouts.getJSONObject(i);
             final String target=scene.getString("name");
             final HashSet<String> names=new HashSet<>();
             final HashSet<String> prefixes=new HashSet<>();
-            GDExternalLayoutUsage.collect(scene,names,prefixes);
+            GDExternalLayoutUsage.collect(scene,names,prefixes,sheets,new HashSet<String>());
             if (names.isEmpty() && prefixes.isEmpty()) { continue; }
             final HashSet<String> available=new HashSet<>();
             GDExternalLayoutUsage.objects(game,available);

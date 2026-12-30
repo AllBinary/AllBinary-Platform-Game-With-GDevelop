@@ -20,6 +20,79 @@ public final class GDLinkedGridTest extends TestCase {
         return layer;
     }
 
+    public void testExternalLabelsStayBoundToTheirCreatingCell() throws Exception {
+        final GDInstruction link = this.node("LinkedObjects::LinkObjects", "", "Target", "Label");
+        final GDGameLayer[] cells = new GDGameLayer[170];
+        for (int i = 0; i < cells.length; i++) {
+            cells[i] = this.seed(i);
+            for (int j = 0; j < 3; j++) {
+                final GDGameLayer label = this.fixture.layer(i);
+                TestCase.assertTrue(link.linkCreated(label, cells[i]));
+                TestCase.assertEquals(1, label.linkedGDGameLayerList.size());
+                TestCase.assertSame(cells[i], label.linkedGDGameLayerList.get(0));
+            }
+        }
+        for (final GDGameLayer cell : cells) {
+            TestCase.assertEquals(3, cell.linkedGDGameLayerList.size());
+        }
+    }
+
+    public void testMovingSelectionBetweenTerrainAndUnitLayerPreservesLogicalZ() throws Exception {
+        final GDGameLayer unit = this.seed(50);
+        final GDGameLayer selection = this.fixture.layer(0);
+        final GDInstructionState state = this.fixture.scene.instructions;
+        unit.gdObject.gdLayerName = "Units";
+        unit.gdObject.zOrder = 574;
+        state.registerPlacementDepth(unit.gdObject, 174, false);
+        selection.gdObject.gdLayerName = "";
+        selection.gdObject.zOrder = 381;
+        state.registerPlacementDepth(selection.gdObject, 181, false);
+        selection.setPosition(0, 0, 381);
+        TestCase.assertTrue(this.node("ChangeLayer", "Target", "\"Units\"").execute());
+        TestCase.assertEquals("Units", selection.gdObject.gdLayerName);
+        TestCase.assertEquals(581, selection.getZP());
+        TestCase.assertEquals(181, selection.gdObject.zOrder - selection.gdObject.placementDepthBase);
+        TestCase.assertTrue(this.node("ChangeLayer", "Target", "\"\"").execute());
+        TestCase.assertEquals(381, selection.getZP());
+        TestCase.assertEquals(200, selection.gdObject.placementDepthBase);
+    }
+
+    public void testClickSelectsOneUnitAndUsesItsOwnTravelBudget() throws Exception {
+        final GDGameLayer boat = this.seed(20);
+        final GDGameLayer car = this.seed(80);
+        final GDGameLayer start = this.fixture.layer(80);
+        final GDGameLayer road = this.fixture.layer(136);
+        final GDGameLayer[] slots = {boat, car};
+        final GDInstructionState state = this.fixture.scene.instructions;
+        state.variables.set(boat.gdObject, "costClass", "Naval");
+        state.variables.set(car.gdObject, "costClass", "Ground");
+        state.variables.set(car.gdObject, "speed", 2);
+        state.variables.set(start.gdObject, "linktools_Cost.Ground", 1);
+        state.variables.set(road.gdObject, "linktools_Cost.Ground", 2);
+        final GDInstruction cell = this.node("CollisionPoint", "Target", "Label.X()", "Label.Y()")
+                .withInstanceFilters(500, new int[0]);
+        TestCase.assertTrue(cell.executeLinkSource(slots, 1));
+        final GDInstruction link = this.node("LinkedObjects::LinkObjects", "", "Target", "Label")
+                .withInstanceFilters(-1, new int[]{500});
+        TestCase.assertTrue(link.executeLinkSource(slots, 1));
+        TestCase.assertEquals(0, boat.linkedGDGameLayerList.size());
+        TestCase.assertTrue(car.linkedGDGameLayerList.contains(start));
+        GDInstruction.link(start, road);
+        final GDInstruction click = this.node("CollisionPoint", "Label", "85", "5")
+                .withInstanceFilters(501, new int[0]);
+        TestCase.assertTrue(click.execute());
+        TestCase.assertFalse(state.isPicked(501, boat));
+        TestCase.assertTrue(state.isPicked(501, car));
+        final GDInstruction previous = this.node("LinkedObjects::PickObjectsLinkedTo", "", "Marker", "Label")
+                .withInstanceFilters(502, new int[]{501});
+        TestCase.assertFalse(previous.execute());
+        final GDInstruction reach = this.node("LinkTools::CanReachWithMaxWeight", "", "Target", "Label",
+                "\"\"", "Label.Variable(speed)", "Label.VariableString(costClass)", "100", "yes")
+                .withInstanceFilters(503, new int[]{501});
+        TestCase.assertTrue(reach.execute());
+        TestCase.assertTrue(state.isPicked(503, road));
+    }
+
     public void testWeightedCostsAndMissingClass() throws Exception {
         final GDGameLayer unit = this.seed(0);
         final GDGameLayer start = this.fixture.layer(10);
@@ -46,6 +119,26 @@ public final class GDLinkedGridTest extends TestCase {
         TestCase.assertFalse(state.isPicked(101, beyond));
         TestCase.assertEquals(0.0, reach.numericVariable(start.gdObject, GDLinkedGrid.DISTANCE), 0.001);
         TestCase.assertEquals(2.0, reach.numericVariable(forest.gdObject, GDLinkedGrid.DISTANCE), 0.001);
+    }
+
+    public void testRemovingHighlightsOnlyClearsMarkersLinkedToSelectedUnit() throws Exception {
+        final GDGameLayer unit = this.seed(0);
+        final GDGameLayer first = this.fixture.layer(10);
+        final GDGameLayer second = this.fixture.layer(20);
+        final GDGameLayer unrelated = this.fixture.layer(30);
+        GDInstruction.link(unit, first);
+        GDInstruction.link(unit, second);
+        final GDInstruction pick = this.node("LinkedObjects::PickObjectsLinkedTo", "", "Target", "Label")
+                .withInstanceFilters(420, new int[0]);
+        TestCase.assertTrue(pick.execute());
+        TestCase.assertTrue(this.node("Delete", "Target", "").withUnlinkOnDelete()
+                .withInstanceFilters(-1, new int[]{420}).execute());
+        TestCase.assertFalse(pick.execute());
+        TestCase.assertTrue(first.isDestroyed());
+        TestCase.assertTrue(second.isDestroyed());
+        TestCase.assertFalse(unrelated.isDestroyed());
+        TestCase.assertEquals(0, unit.linkedGDGameLayerList.size());
+        TestCase.assertEquals(0, first.linkedGDGameLayerList.size());
     }
 
     public void testStreetDistanceAndDepthBound() throws Exception {

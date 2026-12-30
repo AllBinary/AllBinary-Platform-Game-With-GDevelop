@@ -1,0 +1,222 @@
+// Generated Code Do Not Modify
+
+package allbinary
+
+import (
+    "errors"
+    "fmt"
+    "math"
+    "math/rand"
+    "os"
+    "reflect"
+    "runtime"
+    "strconv"
+    "strings"
+    "time"
+    "unicode"
+)
+
+var _ = errors.New
+var _ = fmt.Sprint
+var _ = math.Abs
+var _ = rand.Float64
+var _ = os.Exit
+var _ = reflect.TypeOf
+var _ = runtime.GC
+var _ = strconv.Itoa
+var _ = strings.Contains
+var _ = time.Now
+var _ = unicode.IsDigit
+
+// Fixed-step ground and air motion on a Tiled polygon profile. 
+type GDHedgehogMotion struct {
+    Bodies *IdentityHashMap[*GDGameLayer, *Body]
+}
+
+
+func (this *GDHedgehogMotion) initFields() {
+    this.Bodies = NewIdentityHashMap()
+}
+
+func NewGDHedgehogMotion() *GDHedgehogMotion {
+    this := &GDHedgehogMotion{}
+    this.initFields()
+    return this
+}
+
+
+func (this *GDHedgehogMotion) Body(layer *GDGameLayer) *Body {
+        if !this.Bodies.ContainsKey(layer) {
+            this.Bodies.Put(layer, NewBody(layer))
+        }
+        return this.Bodies.Get(layer)
+}
+
+
+func (this *GDHedgehogMotion) Reset() {
+        this.Bodies.Clear()
+}
+
+
+func (this *GDHedgehogMotion) Control(layer *GDGameLayer, control string) {
+        var body *Body = this.Body(layer); _ = body
+        if ("Left" == control) {
+            body.Left = true
+        } else if ("Right" == control) {
+            body.Right = true
+        } else if ("Jump" == control) {
+            body.Jump = true
+        }
+}
+
+
+func GDHedgehogMotion_Approach(value float64, target float64, change float64) float64 {
+        return float64(func() int { if value < target { return min(target, value + change) }; return max(target, value - change) }())
+}
+
+
+// throws Exception
+func (this *GDHedgehogMotion) Step(layer *GDGameLayer, state *GDInstructionState, profile *Profile, milliseconds int64, name string, controls bool, gravity float64, jump float64, maxSpeed float64, fallLimit float64, acceleration float64, airAcceleration float64, friction float64, braking float64, jumpReducer float64, originToFoot float64, sensor float64) {
+        var body *Body = this.Body(layer); _ = body
+        var anyType *GDObject = layer.GdObject; _ = anyType
+        var foot float64 = float64(anyType.Height); _ = foot
+        if controls {
+            body.Left |= state.Held("Left")
+            body.Right |= state.Held("Right")
+            body.Jump |= state.Held("Space")
+        }
+        if int64(math.Floor(float64(body.X) + 0.5)) != layer.GetXP() || int64(math.Floor(float64(body.Y) + 0.5)) != layer.GetYP() {
+            body.X = layer.GetXP()
+            body.Y = layer.GetYP()
+            body.Grounded = false
+        }
+        if !body.Placed {
+            body.Y -= foot - originToFoot
+            body.Placed = true
+        }
+        var direction int = (func() int { if body.Right { return 1 }; return 0 }()) - (func() int { if body.Left { return 1 }; return 0 }()); _ = direction
+        if !body.Jump && body.PreviousJump && body.Vy < -jump * jumpReducer {
+            body.Vy = -jump * jumpReducer
+        }
+        var steps int = max(1, int(math.Ceil(float64(float64(min(100, milliseconds)) / 8.0)))); _ = steps
+        var dt float64 = float64(min(100, milliseconds)) * 0.001 / float64(steps); _ = dt
+        for i := int(0); i < steps; i++ {
+            var bottom float64 = body.Y + foot; _ = bottom
+            var rate float64 = func() float64 { if body.Grounded { return (func() float64 { if direction == 0 { return friction }; return (func() float64 { if body.Vx * direction < 0 { return braking }; return acceleration }()) }()) }; return airAcceleration }(); _ = rate
+            if direction != 0 || body.Grounded {
+                body.Vx = GDHedgehogMotion_Approach(body.Vx, float64(direction) * maxSpeed, rate * dt)
+            }
+            if body.Grounded && body.Jump && !body.PreviousJump {
+                body.Vy = -jump
+                body.Grounded = false
+            }
+            var dx float64 = body.Vx * dt; _ = dx
+            body.X += dx
+            body.Vy = min(fallLimit, body.Vy + gravity * dt)
+            var dy float64 = body.Vy * dt; _ = dy
+            var snap float64 = float64(func() int { if body.Grounded { return max(3, max(dx, -(dx)) + 1) }; return 1 }()); _ = snap
+            var surface float64 = profile.Support(body.X + sensor, bottom, snap, max(snap, dy)); _ = surface
+            if body.Vy >= 0 && Double_IsFinite(surface) {
+                body.Y = surface - foot
+                body.Vy = 0
+                body.Grounded = true
+            } else {
+                body.Grounded = false
+                body.Y += dy
+            }
+        }
+        anyType.SetX(int(int64(math.Floor(float64(body.X) + 0.5))))
+        anyType.SetY(int(int64(math.Floor(float64(body.Y) + 0.5))))
+        layer.UpdatePosition()
+        var prefix string = "__behavior." + name + "."; _ = prefix
+        state.Variables.Set(anyType, prefix + "GroundSpeed", body.Vx)
+        state.Variables.Set(anyType, prefix + "SpeedX", body.Vx)
+        state.Variables.Set(anyType, prefix + "SpeedY", body.Vy)
+        state.Variables.Set(anyType, prefix + "IsOnFloor", body.Grounded)
+        state.Variables.Set(anyType, prefix + "IsJumping", !body.Grounded && body.Vy < 0)
+        state.Variables.Set(anyType, prefix + "IsLeftKeyPressed", body.Left)
+        state.Variables.Set(anyType, prefix + "IsRightKeyPressed", body.Right)
+        body.PreviousJump = body.Jump
+        body.Left = false
+        body.Right = false
+        body.Jump = false
+}
+
+type Body struct {
+    X float64
+    Y float64
+    Vx float64
+    Vy float64
+    Grounded bool
+    Placed bool
+    Left bool
+    Right bool
+    Jump bool
+    PreviousJump bool
+}
+
+
+func (this *Body) initFields() {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+}
+    
+
+    func NewBody(layer *GDGameLayer) *Body {
+        this := &Body{}
+        this.initFields()
+            this.X = layer.GetXP()
+            this.Y = layer.GetYP()
+        return this
+    }
+
+type Profile struct {
+    Edges *ArrayList
+}
+
+
+func (this *Profile) initFields() {
+        this.Edges = NewArrayList()
+}
+    
+
+    func NewProfile(encoded string) *Profile {
+        this := &Profile{}
+        this.initFields()
+            var index int = 0; _ = index
+            for index < len(encoded) {
+                var edge []int = make([]int, 4); _ = edge
+                for i := int(0); i < len(edge); i++ {
+                    var end int = Java_StringIndexOf(encoded, string(','), index); _ = end
+                    edge[i] = Java_ParseInt(encoded[index:end])
+                    index = end + 1
+                }
+                this.Edges.Add(edge)
+            }
+        return this
+    }
+    
+
+    func (this *Profile) Support(x float64, bottom float64, above float64, below float64) float64 {
+            var nearest float64 = Double_POSITIVE_INFINITY; _ = nearest
+            for i := int(0); i < this.Edges.Size(); i++ {
+                var edge []int = this.Edges.Get(i); _ = edge
+                if x < float64(edge[0]) || x >= float64(edge[2]) {
+                    continue
+                }
+                var y float64 = float64(edge[1]) + (x - float64(edge[0])) * float64((edge[3] - edge[1])) / float64((edge[2] - edge[0])); _ = y
+                if bottom - above <= y && y <= bottom + below {
+                    nearest = float64(min(nearest, y))
+                }
+            }
+            return nearest
+    }
+

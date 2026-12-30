@@ -428,6 +428,26 @@ public final class GDInstruction extends GDInstructionOperands {
         return this.execute(-1, new GDGameLayer[]{picked[slot]});
     }
 
+    // A Create positioned by a caller's group pick binds a single pair. Expanding
+    // both object lists here would link every previously created label to every cell.
+    public boolean linkCreated(final GDGameLayer created, final GDGameLayer source) throws Exception {
+        if (created == null || source == null || created.isDestroyed() || source.isDestroyed()) { return false; }
+        GDInstruction.link(created, source);
+        return true;
+    }
+
+    public boolean scaleCreatedText(final GDGameLayer[] created) throws Exception {
+        this.context = GDInstruction.NO_PICK;
+        this.selection.clear();
+        for (final GDGameLayer layer : created) {
+            if (layer != null && !layer.isDestroyed()) { this.selection.add(layer); }
+        }
+        for (this.selected = 0; this.selected < this.selection.size(); this.selected++) {
+            this.change(this.selection.get(this.selected));
+        }
+        return !this.selection.isEmpty();
+    }
+
     public boolean executeExtension(final String[] names, final Object[] objects, final int[] ints,
             final long[] longs, final float[] floats) throws Exception {
         this.arguments.clear();
@@ -925,6 +945,23 @@ public final class GDInstruction extends GDInstructionOperands {
             matches = true;
         }
         return this.inverted != matches;
+    }
+
+    private static final String[][] NO_TESTER_CONTROLS = new String[0][0];
+    private String[][] testerControls = GDInstruction.NO_TESTER_CONTROLS;
+    private int testerWidth;
+    private int testerHeight;
+    private int testerSceneWidth;
+    private int testerSceneHeight;
+
+    public GDInstruction withGamepadTester(final String[][] controls, final int width, final int height,
+            final int sceneWidth, final int sceneHeight) {
+        this.testerControls = controls;
+        this.testerWidth = width;
+        this.testerHeight = height;
+        this.testerSceneWidth = sceneWidth;
+        this.testerSceneHeight = sceneHeight;
+        return this;
     }
 
     private boolean weaponHud() throws Exception {
@@ -1531,6 +1568,10 @@ public final class GDInstruction extends GDInstructionOperands {
                 return true;
             case "MusicPlaying": return this.inverted != this.game.musicPlaying((int)this.n(1));
             case "MusicPaused": return this.inverted != this.game.musicPaused((int)this.n(1));
+            case "SoundChannelVolume": {
+                final GDGlobals.Channel channel = this.game.soundChannels.get((int) this.n(1));
+                return this.inverted != this.matches(channel == null ? 0 : channel.volume + channel.volumeFraction, 2);
+            }
             case "MusicChannelVolume":
             case "MusicCanalVolume":
                 final GDGlobals.Channel music = this.game.musicChannels.get((int) this.n(1));
@@ -1589,6 +1630,11 @@ public final class GDInstruction extends GDInstructionOperands {
             case "Tween::TweenSceneVariableNumber3":
                 this.state.tweens.startSceneVariable(this.scene,this.variables,this.s(1),this.structurePath(this.p(2)),
                         this.n(3),this.s(4),this.state.sceneTime(),Math.round(1000*this.n(5)));
+                return true;
+            case "Tween::TweenCameraPosition":
+                this.state.tweens.startCamera(this.state, this.s(1), this.s(4),
+                        this.n(2) - this.util.SceneWindowWidth() / 2.0, this.n(3) - this.util.SceneWindowHeight() / 2.0,
+                        this.s(6), Math.round(this.n(5)));
                 return true;
             case "ZoomCamera": this.state.setCameraZoom(this.s(2),this.n(1)); return true;
             case "SetCameraCenterX": return this.moveCamera(true);
@@ -2128,12 +2174,7 @@ public final class GDInstruction extends GDInstructionOperands {
                     }
                 }
                 for (final GDGameLayer linkedOwner : this.selection) {
-                    final BasicArrayList links = linkedOwner.linkedGDGameLayerList;
-                    for (int n = links.size()-1; n >= 0; n--) {
-                        final GDGameLayer partner = (GDGameLayer)links.get(n);
-                        partner.linkedGDGameLayerList.remove(linkedOwner);
-                    }
-                    links.clear();
+                    GDInstruction.unlinkAll(linkedOwner);
                 }
                 return true;
             case "RectangleMovement::MoveToNearestCorner":
@@ -2631,6 +2672,22 @@ public final class GDInstruction extends GDInstructionOperands {
             }
         }
         return true;
+    }
+
+    private boolean unlinkOnDelete;
+
+    public GDInstruction withUnlinkOnDelete() {
+        this.unlinkOnDelete = true;
+        return this;
+    }
+
+    private static void unlinkAll(final GDGameLayer owner) throws Exception {
+        final BasicArrayList links = owner.linkedGDGameLayerList;
+        for (int n = links.size() - 1; n >= 0; n--) {
+            final GDGameLayer partner = (GDGameLayer) links.get(n);
+            partner.linkedGDGameLayerList.remove(owner);
+        }
+        links.clear();
     }
 
     static void link(final GDGameLayer first, final GDGameLayer second) throws Exception {
@@ -3197,6 +3254,7 @@ public final class GDInstruction extends GDInstructionOperands {
         final boolean action = (this.type.startsWith("LevelSelector::LevelSelector::") && !this.type.endsWith("::IsAnyLevelChosen")) || this.orbitDefaults!=GDInstruction.NO_ORBIT || this.type.equals("ObjectStack::ObjectStack::AddOnTop") || this.type.equals("ObjectStack::ObjectStack::Remove") || this.type.equals("ObjectStack::ObjectStack::Clear")
                 || this.type.startsWith("Recolorizer::")
                 || this.type.equals("PlayingCard::PlayingCard::SetCardId")
+                || this.type.equals("GamepadTester::GamepadTester::SetPlayerId")
                 || this.type.equals("CancellableDraggable::CancellableDraggable::CancelLastDragging")
                 || this.type.equals("CancellableDraggable::CancellableDraggable::CancelLastDraggingS")
                 || this.type.equals("Sticker::Sticker::Unstick")
@@ -3291,6 +3349,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 || this.type.equals("DraggableSliderControl::DraggableSliderControl::SetValue")
                 || this.type.equals("DraggableSliderControl::DraggableSliderControl::SetValueMax")
                 || this.type.equals("BitmapText::SetTint") || this.type.equals("BitmapText::BitmapTextObject::SetText")
+                || this.type.equals("BitmapText::BitmapTextObject::SetOpacity")
                 || this.type.equals("ScalableCapability::ScalableBehavior::SetValue") || this.type.equals("ChangeColor") || this.type.equals("Opacity") || this.type.equals("Rotate") || this.type.equals("RotateTowardPosition") || this.type.equals("TourneVersPos") || this.type.equals("TourneVers") || this.type.equals("MultitouchJoystick::MultitouchJoystick::ActivateJoystick") || this.type.equals("RotateTowardAngle")
                 || this.type.equals("TiledUnitsBar::TiledUnitsBar::SetValue") || this.type.equals("TiledSpriteObject::Width") || this.type.equals("TiledSpriteObject::SetOpacity") || this.type.equals("TiledSpriteObject::XOffset") || this.type.equals("TiledSpriteObject::YOffset")
                 || this.type.equals("SeparateFromObjects") || this.type.equals("AddForceTowardPosition") || this.type.equals("PathfindingBehavior::MaxSpeed") || this.type.equals("PathfindingBehavior::SetDestination")
@@ -3313,6 +3372,9 @@ public final class GDInstruction extends GDInstructionOperands {
     }
 
     private boolean test(final GDGameLayer layer) throws Exception {
+        if ("GamepadTester::GamepadTester::PlayerId".equals(this.type)) {
+            return layer.gamepadTester.length > 0 && this.matches(layer.gamepadTester[0].player, 1);
+        }
         if ("ResizableCapability::ResizableBehavior::Width".equals(this.type)) {
             return this.matches(layer.strokeSurface == GDStrokeSurface.EMPTY ? layer.gdObject.width : layer.strokeSurface.width(), 2);
         }
@@ -3838,6 +3900,13 @@ public final class GDInstruction extends GDInstructionOperands {
             case "PlayingCard::PlayingCard::SetCardId":
                 this.setCardId(layer, this.p(1), this.n(2));
                 break;
+            case "GamepadTester::GamepadTester::SetPlayerId":
+                final int priorId = layer.gamepadTester.length == 0 ? 1 : layer.gamepadTester[0].player;
+                final int playerId = (int)this.adjusted(priorId, 1);
+                layer.gamepadTester = new GDGamepadTester[]{new GDGamepadTester(this.state, playerId,
+                        this.testerControls, this.testerWidth, this.testerHeight, this.testerSceneWidth, this.testerSceneHeight)};
+                layer.setTextGeometry(this.testerWidth, this.testerHeight);
+                break;
             case "Player::PlayerBehavior::PutBomb": this.putBomb(layer); break;
             case "Player::PlayerBehavior::AllowToWalkOnBomb": this.bombContact(layer, true); break;
             case "Player::PlayerBehavior::SeparateFromBomb": this.bombContact(layer, false); break;
@@ -4359,7 +4428,24 @@ public final class GDInstruction extends GDInstructionOperands {
                 break;
             case "PlatformBehavior::SetCanJump": this.state.platforms.allowJump(layer); break;
             case "PlatformBehavior::SimulateControl": this.state.platforms.control(layer, this.s(2)); break;
-            case "ChangeLayer": layer.gdObject.gdLayerName = this.s(1); break;
+            case "ChangeLayer": {
+                final String destination = this.s(1);
+                final GDObject object = layer.gdObject;
+                if (destination.equals(object.gdLayerName)) { break; }
+                final int offset = this.state.layerDepthOffset(destination);
+                object.gdLayerName = destination;
+                // Keep the event-visible Z when crossing an upper layer boundary.
+                if (offset > 200 || object.placementDepthBase > 200) {
+                    final int logical = object.zOrder - object.placementDepthBase;
+                    object.placementDepthBase = offset;
+                    object.zOrder = logical + offset;
+                    if (layer.getZP() != object.zOrder) {
+                        layer.setPosition(layer.getXP(), layer.getYP(), object.zOrder);
+                        this.state.updateDepth(layer);
+                    }
+                }
+                break;
+            }
             case "SetXY":
             case "MettreXY":
                 if ("+".equals(this.p(1)) && "+".equals(this.p(3))) {
@@ -4647,6 +4733,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 }
                 break;
             case "Delete":
+                if (this.unlinkOnDelete) { GDInstruction.unlinkAll(layer); }
                 this.state.forgetStroke(layer);
                 this.state.flock.remove(layer);
                 layer.setDestroyed(true);
@@ -4807,6 +4894,7 @@ public final class GDInstruction extends GDInstructionOperands {
             case "OpacityCapability::OpacityBehavior::SetValue":
             case "TiledSpriteObject::SetOpacity":
             case "PanelSpriteButton::PanelSpriteButton::SetOpacity":
+            case "BitmapText::BitmapTextObject::SetOpacity":
             case "Opacity":
                 final int operatorIndex = this.type.equals("OpacityCapability::OpacityBehavior::SetValue") ? 2 : 1;
                 final double value = this.n(operatorIndex + 1);

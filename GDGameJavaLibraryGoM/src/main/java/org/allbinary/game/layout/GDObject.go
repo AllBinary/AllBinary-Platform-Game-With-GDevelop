@@ -1,0 +1,669 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *   
+ */
+// Generated Code Do Not Modify
+
+package allbinary
+
+import (
+    "errors"
+    "fmt"
+    "math"
+    "math/rand"
+    "os"
+    "reflect"
+    "runtime"
+    "strconv"
+    "strings"
+    "time"
+    "unicode"
+)
+
+var _ = errors.New
+var _ = fmt.Sprint
+var _ = math.Abs
+var _ = rand.Float64
+var _ = os.Exit
+var _ = reflect.TypeOf
+var _ = runtime.GC
+var _ = strconv.Itoa
+var _ = strings.Contains
+var _ = time.Now
+var _ = unicode.IsDigit
+
+type GDObject struct {
+    LogUtil *LogUtil
+    NoDecimalTrigTable *NoDecimalTrigTable
+    InitialVariables *GDInitialVariables
+    Name string
+    Type string
+    BehaviorArray []*GDBehavior
+    IsBehaviorEnabledArray []bool
+    HasBehaviorArray []bool
+    OffsetBehavior *BaseOffsetBehavior
+    XP int
+    YP int
+    ZOrder int
+    PlacementDepthBase int
+    GdLayerName string
+    SharedFrame []*GDWorldImage
+    RotationP float32
+    RotationZP float32
+    AngleP int16
+    Movement_angle int
+    ScaleX float32
+    ScaleY float32
+    InitScaleX float32
+    InitScaleY float32
+    CustomScale float32
+    MaskAnchorX float64
+    MaskAnchorY float64
+    Animation int
+    Video *GDVideoTimeline
+    Turrets []*GDTurret
+    TimeScale float32
+    AnimationMixingDuration float32
+    Opacity float32
+    BasicColor *BasicColor
+    WidthAtInitialScale int
+    HeightAtInitialScale int
+    Width int
+    Height int
+    HalfWidth int
+    HalfHeight int
+    UpdateSinceSetAngle bool
+    ForceAngle int
+    RemainderX float64
+    RemainderY float64
+    CenteredParts [][]float64
+    AnimationParts [][][]float64
+    OrbitSurface bool
+    BoxOriginX float64
+    BoxOriginY float64
+    CenterAtOrigin bool
+    OffsetX float32
+    OffsetY float32
+}
+
+var GDObject_NO_SHARED_FRAME []*GDWorldImage = make([]*GDWorldImage, 0)
+var GDObject_NO_TURRETS []*GDTurret = make([]*GDTurret, 0)
+var GDObject_NO_PARTS [][]float64 = make([][]float64, 0)
+var GDObject_NO_ANIMATION_PARTS [][][]float64 = make([][][]float64, 0)
+
+func (this *GDObject) initFields() {
+    this.LogUtil = LogUtil_GetInstance()
+    this.NoDecimalTrigTable = NoDecimalTrigTable_GetInstance()
+    this.InitialVariables = GDInitialVariables_GetInstance()
+    
+    
+    this.BehaviorArray = make([]*GDBehavior, GDBehaviorUtil_GetInstance().MAX)
+    this.IsBehaviorEnabledArray = make([]bool, 10)
+    this.HasBehaviorArray = make([]bool, 10)
+    
+    
+    
+    
+    
+    this.GdLayerName = ""
+    this.SharedFrame = GDObject_NO_SHARED_FRAME
+    
+    
+    
+    
+    this.ScaleX = 1.0
+    this.ScaleY = 1.0
+    this.InitScaleX = 1.0
+    this.InitScaleY = 1.0
+    this.CustomScale = 1.0
+    
+    
+    
+    this.Video = GDVideoTimeline_EMPTY
+    this.Turrets = GDObject_NO_TURRETS
+    this.TimeScale = 1.0
+    
+    this.Opacity = 255.0
+    this.BasicColor = BasicColorFactory_GetInstance().NULL_COLOR
+    
+    
+    
+    
+    
+    
+    
+    this.ForceAngle = 0
+    
+    
+    this.CenteredParts = GDObject_NO_PARTS
+    this.AnimationParts = GDObject_NO_ANIMATION_PARTS
+    
+    
+    
+    
+    this.OffsetX = GDConfig_GetInstance().GetInverseScale()
+    this.OffsetY = 1.00
+}
+
+
+func (this *GDObject) ConfigureTurret(name string, minimum float64, maximum float64, speedMax float64, acceleration float64, deceleration float64, rotate bool) {
+        var configured []*GDTurret = make([]*GDTurret, len(this.Turrets) + 1); _ = configured
+        copy(configured[0:0 + len(this.Turrets)], this.Turrets[0:0 + len(this.Turrets)])
+        configured[len(this.Turrets)] = NewGDTurret(name, minimum, maximum, speedMax, acceleration, deceleration, rotate)
+        this.Turrets = configured
+}
+
+
+func (this *GDObject) Turret(name string) *GDTurret {
+        /* Otherwise - statement - ForEachStmt */
+        panic(errors.New(fmt.Sprint("Unknown turret " + name)))
+}
+
+
+func (this *GDObject) ConfigureClip(frames int, strip int, rate float64, loop bool, volume float64) {
+        this.Video = NewGDVideoTimeline(frames, strip, rate, loop, volume)
+}
+
+
+func NewGDObject(width int, height int, name string, type_ string) *GDObject {
+    this := &GDObject{}
+    this.initFields()
+        this.Name = name
+        this.Type = type_
+        this.UpdateSize(width, height)
+        var features *Features = Features_GetInstance(); _ = features
+        var openGLFeatureFactory *OpenGLFeatureFactory = OpenGLFeatureFactory_GetInstance(); _ = openGLFeatureFactory
+        if features.IsFeature(openGLFeatureFactory.OPENGL_2D_AND_3D) || features.IsFeature(openGLFeatureFactory.OPENGL_3D) {
+            this.OffsetBehavior = BaseOffsetBehavior_GetInstance()
+        } else {
+            this.OffsetBehavior = OffsetBehavior_GetInstance()
+        }
+    return this
+}
+
+
+func (this *GDObject) Set_1(unknown string, x float64, y float64, zOrder int) {
+        this.Set(unknown, int(x), int(y), zOrder)
+}
+
+// Java overloads of GDObject.set
+func (this *GDObject) Set(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 4 && Java_IsArg[string](args[0], pass) && Java_IsArg[float64](args[1], pass) && Java_IsArg[float64](args[2], pass) && Java_IsArg[int](args[3], pass) {
+            this.Set_1(Java_Arg[string](args[0]), Java_Arg[float64](args[1]), Java_Arg[float64](args[2]), Java_Arg[int](args[3]))
+            return
+        }
+        if len(args) == 4 && Java_IsArg[string](args[0], pass) && Java_IsArg[int](args[1], pass) && Java_IsArg[int](args[2], pass) && Java_IsArg[int](args[3], pass) {
+            this.Set_2(Java_Arg[string](args[0]), Java_Arg[int](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]))
+            return
+        }
+    }
+    panic("No Java overload of GDObject.set for the arguments")
+}
+
+
+func (this *GDObject) Set_2(unknown string, x int, y int, zOrder int) {
+        this.XP = x
+        this.YP = y
+        this.RemainderX = 0.0
+        this.RemainderY = 0.0
+        this.ZOrder = zOrder
+        this.PlacementDepthBase = 0
+}
+
+
+func (this *GDObject) UpdateScale(scaleX float32, scaleY float32) {
+        this.InitScaleX = scaleX
+        this.InitScaleY = scaleY
+        this.UpdateSize(int((float32(this.Width) * scaleX)), int((float32(this.Height) * scaleY)))
+}
+
+
+func (this *GDObject) UpdateSize(width int, height int) {
+        this.Width = width
+        this.Height = height
+        this.HalfWidth = width / 2
+        this.HalfHeight = height / 2
+}
+
+
+func (this *GDObject) HasEffect(name string) bool {
+        return false
+}
+
+
+func (this *GDObject) UsesMultipleDirections() bool {
+        return false
+}
+
+
+func (this *GDObject) Direction() int {
+        return this.DirectionOrAngle()
+}
+
+
+func (this *GDObject) Animation() int {
+        return this.Animation
+}
+
+
+func (this *GDObject) DirectionOrAngle() int {
+        var angle int = int(this.Angle()); _ = angle
+        if this.UsesMultipleDirections() {
+            var normalized int = ((angle % 360) + 360) % 360; _ = normalized
+            return ((normalized + 22) / 45) % 8
+        }
+        return angle
+}
+
+
+func (this *GDObject) ForceAngle() int {
+        return this.ForceAngle
+}
+
+
+func (this *GDObject) AnimationFrameCount() int {
+        return 0
+}
+
+
+func (this *GDObject) SetAnimationByIndex(index int) bool {
+        return this.SetAnimation(this.GetAnimationFromIndex(index))
+}
+
+
+func (this *GDObject) GetAnimationFromIndex(index int) string {
+        return StringUtil_GetInstance().EMPTY_STRING
+}
+
+
+func (this *GDObject) GetAnimation(animationName string) string {
+        panic(errors.New(fmt.Sprint()))
+}
+
+
+func (this *GDObject) SetAnimation(animationName string) bool {
+        return false
+}
+
+
+func (this *GDObject) Width(graphicsCanBeNull IGraphics) int {
+        return this.Width
+}
+
+
+func (this *GDObject) Height(graphicsCanBeNull IGraphics) int {
+        return this.Height
+}
+
+
+func (this *GDObject) AddX(change float64) {
+        this.RemainderX += change
+        var delta int = int(int64(math.Floor(float64(this.RemainderX) + 0.5))); _ = delta
+        this.RemainderX -= float64(delta)
+        this.XP += delta
+}
+
+
+func (this *GDObject) SetX_1(x float64) {
+        this.SetX(int(x))
+}
+
+// Java overloads of GDObject.setX
+func (this *GDObject) SetX(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[float64](args[0], pass) {
+            this.SetX_1(Java_Arg[float64](args[0]))
+            return
+        }
+        if len(args) == 1 && Java_IsArg[int](args[0], pass) {
+            this.SetX_2(Java_Arg[int](args[0]))
+            return
+        }
+    }
+    panic("No Java overload of GDObject.setX for the arguments")
+}
+
+
+func (this *GDObject) SetX_2(x int) {
+        this.XP = x
+}
+
+
+func (this *GDObject) AddY(change float64) {
+        this.RemainderY += change
+        var delta int = int(int64(math.Floor(float64(this.RemainderY) + 0.5))); _ = delta
+        this.RemainderY -= float64(delta)
+        this.YP += delta
+}
+
+
+func (this *GDObject) SetY_1(y float64) {
+        this.SetY(int(y))
+}
+
+// Java overloads of GDObject.setY
+func (this *GDObject) SetY(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[float64](args[0], pass) {
+            this.SetY_1(Java_Arg[float64](args[0]))
+            return
+        }
+        if len(args) == 1 && Java_IsArg[int](args[0], pass) {
+            this.SetY_2(Java_Arg[int](args[0]))
+            return
+        }
+    }
+    panic("No Java overload of GDObject.setY for the arguments")
+}
+
+
+func (this *GDObject) SetY_2(y int) {
+        this.YP = y
+}
+
+
+func (this *GDObject) X() int {
+        return this.XP
+}
+
+
+func (this *GDObject) Y() int {
+        return this.YP
+}
+
+
+func (this *GDObject) AngleToObject(other *GDObject) int {
+        return this.AngleToPosition(other.CenterX(), other.CenterY())
+}
+
+
+func (this *GDObject) AngleToPosition(x int, y int) int {
+        return int(int64(math.Floor(float64((float64(math.Atan2(float64(y - this.CenterY()), float64(x - this.CenterX()))) * 180 / math.Pi)) + 0.5)))
+}
+
+
+func (this *GDObject) BoundingBoxLeft() int {
+        return this.X()
+}
+
+
+func (this *GDObject) BoundingBoxBottom() int {
+        return this.Y2()
+}
+
+
+func (this *GDObject) BoundingBoxTop() int {
+        return this.Y()
+}
+
+
+func (this *GDObject) XFromAngleAndDistance(degrees float64, distance float64) float64 {
+        return float64(this.CenterX()) + distance * math.Cos(float64((float64(degrees) * math.Pi / 180)))
+}
+
+
+func (this *GDObject) YFromAngleAndDistance(degrees float64, distance float64) float64 {
+        return float64(this.CenterY()) + distance * math.Sin(float64((float64(degrees) * math.Pi / 180)))
+}
+
+
+func (this *GDObject) BoundingBoxCenterX() int {
+        return this.CenterX()
+}
+
+
+func (this *GDObject) BoundingBoxCenterY() int {
+        return this.CenterY()
+}
+
+
+func (this *GDObject) BoundingBoxRight() int {
+        return this.X2()
+}
+
+
+func (this *GDObject) ScaleX() float32 {
+        return this.ScaleX
+}
+
+
+func (this *GDObject) ScaleY() float32 {
+        return this.ScaleY
+}
+
+
+func (this *GDObject) CollisionParts() [][]float64 {
+        return Java_Arg[[][]float64](func() [][]float64 { if this.Animation >= 0 && this.Animation < len(this.AnimationParts) { return this.AnimationParts[this.Animation] }; return this.CenteredParts }())
+}
+
+
+func (this *GDObject) IntersectsCenteredParts(box *GDObject) bool {
+        if this.ScaleX == 0.0 || this.ScaleY == 0.0 {
+            return false
+        }
+        var cx float64 = (box.X() + box.Width * 0.5 - box.BoxOriginX * max(box.ScaleX, -(box.ScaleX)) - this.X()) / this.ScaleX; _ = cx
+        var cy float64 = (box.Y() + box.Height * 0.5 - box.BoxOriginY * max(box.ScaleY, -(box.ScaleY)) - this.Y()) / this.ScaleY; _ = cy
+        var halfWidth float64 = float64(max(box.Width * 0.5 / this.ScaleX, -(box.Width * 0.5 / this.ScaleX))); _ = halfWidth
+        var halfHeight float64 = float64(max(box.Height * 0.5 / this.ScaleY, -(box.Height * 0.5 / this.ScaleY))); _ = halfHeight
+        /* Otherwise - statement - ForEachStmt */
+        return false
+}
+
+
+func (this *GDObject) RotateAboutOrigin(originX float64, originY float64) {
+        this.CenterAtOrigin = true
+        var radians float64 = (float64(this.Angle()) * math.Pi / 180); _ = radians
+        var cosine float64 = math.Cos(float64(radians)); _ = cosine
+        var sine float64 = math.Sin(float64(radians)); _ = sine
+        var x float64 = float64(this.Width) * 0.5 - originX; _ = x
+        var y float64 = float64(this.Height) * 0.5 - originY; _ = y
+        this.BoxOriginX = float64(this.Width) * 0.5 - (x * cosine - y * sine)
+        this.BoxOriginY = float64(this.Height) * 0.5 - (x * sine + y * cosine)
+}
+
+
+func (this *GDObject) CenterX() int {
+        return func() int { if this.CenterAtOrigin { return this.X() }; return this.X() + this.Width / 2 - int((float64(this.Width) * this.MaskAnchorX)) }()
+}
+
+
+func (this *GDObject) CenterY() int {
+        return func() int { if this.CenterAtOrigin { return this.Y() }; return this.Y() + this.Height / 2 - int((float64(this.Height) * this.MaskAnchorY)) }()
+}
+
+
+func (this *GDObject) X2() int {
+        return this.XP + this.Width
+}
+
+
+func (this *GDObject) Y2() int {
+        return this.YP + this.Height
+}
+
+
+func (this *GDObject) PointX(point IGPoint) int {
+        var adjustedAngle int = int(this.AngleP); _ = adjustedAngle
+        for adjustedAngle > 359 {
+            adjustedAngle -= 360
+        }
+        for adjustedAngle < 0 {
+            adjustedAngle += 360
+        }
+        var x int = int((this.NoDecimalTrigTable.Cos(adjustedAngle) * int64((point.GetX() - this.HalfWidth - (this.HalfWidth / 2))))) / this.NoDecimalTrigTable.SCALE; _ = x
+        return int((float32(this.XP) + (float32(x) * this.OffsetX) + float32(this.OffsetBehavior.PointX(this.HalfWidth))))
+}
+
+
+func (this *GDObject) PointY(point IGPoint) int {
+        var adjustedAngle int = int(this.AngleP); _ = adjustedAngle
+        for adjustedAngle > 359 {
+            adjustedAngle -= 360
+        }
+        for adjustedAngle < 0 {
+            adjustedAngle += 360
+        }
+        if point.GetX() > this.HalfWidth {
+            var y int = int((this.NoDecimalTrigTable.Sin(adjustedAngle) * int64((point.GetY() - (this.HalfHeight / 2))))) / this.NoDecimalTrigTable.SCALE; _ = y
+            return int((float32(this.YP) + (float32(y) * this.OffsetY) + float32(this.OffsetBehavior.PointY(this.HalfHeight))))
+        } else {
+            var y int = int((this.NoDecimalTrigTable.Sin(adjustedAngle) * int64(-(point.GetY() - (this.HalfHeight / 2))))) / this.NoDecimalTrigTable.SCALE; _ = y
+            return int((float32(this.YP) + (float32(y) * this.OffsetY) + float32(this.OffsetBehavior.PointY(this.HalfHeight))))
+        }
+    panic("unreachable")
+}
+
+
+func (this *GDObject) SetAngle_1(angle int16) {
+        this.AngleP = angle
+}
+
+// Java overloads of GDObject.setAngle
+func (this *GDObject) SetAngle(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[int16](args[0], pass) {
+            this.SetAngle_1(Java_Arg[int16](args[0]))
+            return
+        }
+        if len(args) == 2 && Java_IsArg[int16](args[0], pass) && Java_IsArg[*GDGameLayer](args[1], pass) {
+            this.SetAngle_2(Java_Arg[int16](args[0]), Java_Arg[*GDGameLayer](args[1]))
+            return
+        }
+    }
+    panic("No Java overload of GDObject.setAngle for the arguments")
+}
+
+
+func (this *GDObject) SetAngle_2(angle int16, gameLayer *GDGameLayer) {
+        this.UpdateSinceSetAngle = false
+        var adjustedAngle int16 = angle; _ = adjustedAngle
+        for int(adjustedAngle) > 359 {
+            adjustedAngle = int16(int(adjustedAngle) - 360)
+        }
+        for int(adjustedAngle) < 0 {
+            adjustedAngle = int16(int(adjustedAngle) + 360)
+        }
+        var change int16 = int16((int(adjustedAngle) - int(this.AngleP))); _ = change
+        this.AngleP = adjustedAngle
+        gameLayer.SetRotation(change)
+}
+
+
+func (this *GDObject) Angle_1(gameLayer *GDGameLayer) int16 {
+        return this.AngleP
+}
+
+// Java overloads of GDObject.Angle
+func (this *GDObject) Angle(args ...any) int16 {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[*GDGameLayer](args[0], pass) {
+            return this.Angle_1(Java_Arg[*GDGameLayer](args[0]))
+        }
+        if len(args) == 0 {
+            return this.Angle_2()
+        }
+    }
+    panic("No Java overload of GDObject.Angle for the arguments")
+}
+
+
+func (this *GDObject) Angle_2() int16 {
+        return this.AngleP
+}
+
+
+func (this *GDObject) Variable_1(value int) int {
+        return value
+}
+
+// Java overloads of GDObject.Variable
+func (this *GDObject) Variable(args ...any) any {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[int](args[0], pass) {
+            return this.Variable_1(Java_Arg[int](args[0]))
+        }
+        if len(args) == 1 && Java_IsArg[float32](args[0], pass) {
+            return this.Variable_2(Java_Arg[float32](args[0]))
+        }
+    }
+    panic("No Java overload of GDObject.Variable for the arguments")
+}
+
+
+func (this *GDObject) Variable_2(value float32) float32 {
+        return value
+}
+
+
+func (this *GDObject) VariableChildCount_1(array []int) int {
+        return len(array)
+}
+
+// Java overloads of GDObject.VariableChildCount
+func (this *GDObject) VariableChildCount(args ...any) int {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[[]int](args[0], pass) {
+            return this.VariableChildCount_1(Java_Arg[[]int](args[0]))
+        }
+        if len(args) == 1 && Java_IsArg[[]string](args[0], pass) {
+            return this.VariableChildCount_2(Java_Arg[[]string](args[0]))
+        }
+    }
+    panic("No Java overload of GDObject.VariableChildCount for the arguments")
+}
+
+
+func (this *GDObject) VariableChildCount_2(array []string) int {
+        return len(array)
+}
+
+
+func (this *GDObject) ObjectName() string {
+        return this.Name
+}
+
+
+func (this *GDObject) Reset() {
+}
+
+
+func (this *GDObject) GetBehavior(index int) *GDBehavior {
+        return func() *GDBehavior { value := any(this.BehaviorArray[index]); if value == nil { var zero *GDBehavior; return zero }; return value.(*GDBehavior) }()
+}
+
+
+func (this *GDObject) ToShortString() string {
+        var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
+        var gdObjectStrings *GDObjectStrings = GDObjectStrings_GetInstance(); _ = gdObjectStrings
+        var positionStrings *PositionStrings = PositionStrings_GetInstance(); _ = positionStrings
+        var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
+        var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
+        return fmt.Sprint(stringBuilder.Append(gdObjectStrings.GDOBJECT).Append(CommonSeps_GetInstance().COLON).Append(this.Name).Append(commonSeps.SPACE).Append(positionStrings.X_LABEL).Appendint(this.XP).Append(positionStrings.Y_LABEL).Appendint(this.YP).Append(commonLabels.WIDTH_LABEL).Appendint(this.Width).Append(commonLabels.HEIGHT_LABEL).Appendint(this.Height))
+}
+
+
+func (this *GDObject) ToString() string {
+        var commonSeps *CommonSeps = CommonSeps_GetInstance(); _ = commonSeps
+        var graphicsStrings *GraphicsStrings = GraphicsStrings_GetInstance(); _ = graphicsStrings
+        var positionStrings *PositionStrings = PositionStrings_GetInstance(); _ = positionStrings
+        var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
+        var gdObjectStrings *GDObjectStrings = GDObjectStrings_GetInstance(); _ = gdObjectStrings
+        var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
+        return fmt.Sprint(stringBuilder.Append(gdObjectStrings.GDOBJECT).Append(CommonSeps_GetInstance().COLON).Append(this.Name).Appendint(this.HashCode()).Append(commonSeps.SPACE).Append(positionStrings.X_LABEL).Appendint(this.XP).Append(positionStrings.Y_LABEL).Appendint(this.YP).Append(commonSeps.SPACE).Append(positionStrings.Z_LABEL).Appendint(this.ZOrder).Append(commonSeps.SPACE).Append(commonLabels.WIDTH_LABEL).Appendint(this.Width).Append(commonSeps.SPACE).Append(commonLabels.HEIGHT_LABEL).Appendint(this.Height).Append(commonSeps.SPACE).Append(commonLabels.WIDTH_LABEL).Appendint(this.HalfWidth).Append(commonSeps.SPACE).Append(commonLabels.HEIGHT_LABEL).Appendint(this.HalfHeight).Append(commonSeps.SPACE).Append(graphicsStrings.ANIMATION).Appendint(this.Animation).Append(commonSeps.SPACE).Append(graphicsStrings.ANGLE).Append(commonSeps.COLON).Appendint(int(this.AngleP)).Append(commonSeps.SPACE).Append(graphicsStrings.MOVEMENT_ANGLE).Append(commonSeps.COLON).Appendint(this.Movement_angle).Append(commonSeps.SPACE).Append(graphicsStrings.ROTATION).Append(commonSeps.COLON).Appendfloat(this.RotationP).Append(commonSeps.SPACE).Append(graphicsStrings.OPACITY).Append(commonSeps.COLON).Appendfloat(this.Opacity))
+}
+
+func (this *GDObject) String() string {
+    return this.ToString()
+}
+

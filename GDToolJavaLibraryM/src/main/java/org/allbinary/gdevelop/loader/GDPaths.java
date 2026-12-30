@@ -14,6 +14,9 @@
 package org.allbinary.gdevelop.loader;
 
 import java.io.File;
+import java.nio.file.Files;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import org.allbinary.logic.io.BufferedWriterUtil;
 
 import org.allbinary.logic.NullUtil;
@@ -253,6 +256,18 @@ public class GDPaths {
         String result = stringBuilder.toString();
         if (result.endsWith(this.JAVA_EXTENSION)) {
             result = new StringBuilder().append(result.substring(0, result.length() - this.JAVA_EXTENSION.length())).append(this.language.extension).toString();
+            if (this.language == GDLanguageFactory.getInstance().GLEAM) {
+                final int offset = Math.max(result.lastIndexOf('/'), result.lastIndexOf('\\')) + 1;
+                final StringBuilder module = new StringBuilder(result.substring(0, offset)).append('j');
+                for (int i = offset; i < result.length() - this.language.extension.length(); i++) {
+                    final char ch = result.charAt(i);
+                    if (Character.isUpperCase(ch) || ch == '_' || ch == '$') {
+                        module.append('_');
+                    }
+                    module.append(ch == '$' ? 'd' : Character.toLowerCase(ch));
+                }
+                result = module.append(this.language.extension).toString();
+            }
         }
 
         // Wren's converter uses a 64-character class limit. The source basename
@@ -276,17 +291,23 @@ public class GDPaths {
         return this.language == factory.CSHARP || this.language == factory.C || this.language == factory.CPP || this.language == factory.ANGELSCRIPT || this.language == factory.DART || this.language == factory.SCALA || this.language == factory.GROOVY || this.language == factory.CLOJURE || this.language == factory.D || this.language == factory.JULIA
             || this.language == factory.ERLANG || this.language == factory.FSHARP || this.language == factory.GDSCRIPT
             || this.language == factory.ODIN || this.language == factory.LUA || this.language == factory.LUAU || this.language == factory.WREN
-            || this.language == factory.ZIG || this.language == factory.HASKELL || this.language == factory.JANET;
+            || this.language == factory.ZIG || this.language == factory.HASKELL || this.language == factory.JANET
+            || this.language == factory.PYTHON || this.language == factory.RUBY || this.language == factory.PERL
+            || this.language == factory.HAXE || this.language == factory.SQUIRREL || this.language == factory.QUIRREL
+            || this.language == factory.GO || this.language == factory.RUST || this.language == factory.ASM
+            || this.language == factory.GLEAM || this.language == factory.LEAN || this.language == factory.ASSEMBLYSCRIPT;
     }
 
-    // Haskell emits sibling modules. Erlang places nested modules under the owner.
+    // Haskell and Haxe emit sibling modules. Erlang places nested modules under the owner.
     private static void writeModules(final String path, final String result, final BufferedWriterUtil writer, final boolean erlang) throws Exception {
         final File primary = new File(path);
-        final String suffix = erlang ? ".erl" : ".hs";
+        final boolean haxe = path.endsWith(".hx");
+        final String suffix = erlang ? ".erl" : haxe ? ".hx" : ".hs";
         final String owner = erlang ? primary.getName().substring(0, primary.getName().length() - suffix.length()) + "/" : "";
-        final String validName = erlang ? "[A-Z][A-Za-z0-9_]*(/[A-Z][A-Za-z0-9_]*)*" : "[A-Z][A-Za-z0-9_']*";
-        final String[] parts = result.split(erlang ? "\\r?\\n% GD_MODULE " : "\\r?\\n-- GD_MODULE ", -1);
-        final java.util.Map<String, String> files = new java.util.LinkedHashMap<String, String>();
+        final String validName = erlang ? "[A-Z][A-Za-z0-9_]*(/[A-Z][A-Za-z0-9_]*)*" : haxe ? "[A-Z][A-Za-z0-9_]*" : "[A-Z][A-Za-z0-9_']*";
+        final String marker = erlang ? "%" : haxe ? "//" : "--";
+        final String[] parts = result.split("\\r?\\n" + marker + " GD_MODULE ", -1);
+        final LinkedHashMap<String, String> files = new LinkedHashMap<>();
         files.put(primary.getName(), parts[0]);
         for (int i = 1; i < parts.length; i++) {
             final int end = parts[i].indexOf('\n');
@@ -300,10 +321,10 @@ public class GDPaths {
             }
             files.put(owner + name + suffix, body);
         }
-        for (final java.util.Map.Entry<String, String> entry : files.entrySet()) {
+        for (final Map.Entry<String, String> entry : files.entrySet()) {
             final File target = new File(primary.getParentFile(), entry.getKey());
             if (erlang) {
-                java.nio.file.Files.createDirectories(target.getParentFile().toPath());
+                Files.createDirectories(target.getParentFile().toPath());
             }
             writer.overwrite(target.getPath(), entry.getValue());
         }
@@ -311,6 +332,10 @@ public class GDPaths {
 
     public void writeGeneratedFile(final String path, final String result) throws Exception {
         final BufferedWriterUtil writer = BufferedWriterUtil.getInstance();
+        if (this.language == GDLanguageFactory.getInstance().HAXE && path.endsWith(".hx") && result.contains("\n// GD_MODULE ")) {
+            GDPaths.writeModules(path, result, writer, false);
+            return;
+        }
         if (this.language == GDLanguageFactory.getInstance().HASKELL && path.endsWith(".hs") && result.contains("\n-- GD_MODULE ")) {
             writeModules(path, result, writer, false);
             return;

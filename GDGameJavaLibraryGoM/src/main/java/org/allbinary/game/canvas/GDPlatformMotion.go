@@ -1,0 +1,815 @@
+// Generated Code Do Not Modify
+
+package allbinary
+
+import (
+    "errors"
+    "fmt"
+    "math"
+    "math/rand"
+    "os"
+    "reflect"
+    "runtime"
+    "strconv"
+    "strings"
+    "time"
+    "unicode"
+)
+
+var _ = errors.New
+var _ = fmt.Sprint
+var _ = math.Abs
+var _ = rand.Float64
+var _ = os.Exit
+var _ = reflect.TypeOf
+var _ = runtime.GC
+var _ = strconv.Itoa
+var _ = strings.Contains
+var _ = time.Now
+var _ = unicode.IsDigit
+
+// Rectangular GDevelop platforms and per-instance motion in scene coordinates. 
+type GDPlatformMotion struct {
+    Bodies *WeakHashMap[*GDGameLayer, *Body]
+    Bounds *IdentityHashMap[IBasicArrayList, []int]
+    Surfaces *ArrayList
+    Ladders *ArrayList
+}
+
+var GDPlatformMotion_WHOLE_OBJECT []int = make([]int, 0)
+
+func (this *GDPlatformMotion) initFields() {
+    this.Bodies = NewWeakHashMap()
+    this.Bounds = NewIdentityHashMap()
+    this.Surfaces = NewArrayList()
+    this.Ladders = NewArrayList()
+}
+
+func NewGDPlatformMotion() *GDPlatformMotion {
+    this := &GDPlatformMotion{}
+    this.initFields()
+    return this
+}
+
+
+func (this *GDPlatformMotion) Body(layer *GDGameLayer) *Body {
+        if !this.Bodies.ContainsKey(layer) {
+            this.Bodies.Put(layer, NewBody())
+        }
+        return this.Bodies.Get(layer)
+}
+
+
+func (this *GDPlatformMotion) Reset() {
+        this.Surfaces.Clear()
+        this.Ladders.Clear()
+        this.Bodies.Clear()
+        this.Bounds.Clear()
+}
+
+
+func (this *GDPlatformMotion) BeginFrame() {
+        this.Surfaces.Clear()
+        this.Ladders.Clear()
+}
+
+
+func (this *GDPlatformMotion) AddLadders_1(platforms IBasicArrayList) {
+        this.Ladders.Add(platforms)
+}
+
+// Java overloads of GDPlatformMotion.addLadders
+func (this *GDPlatformMotion) AddLadders(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[IBasicArrayList](args[0], pass) {
+            this.AddLadders_1(Java_Arg[IBasicArrayList](args[0]))
+            return
+        }
+        if len(args) == 2 && Java_IsArg[IBasicArrayList](args[0], pass) && Java_IsArg[[]int](args[1], pass) {
+            this.AddLadders_2(Java_Arg[IBasicArrayList](args[0]), Java_Arg[[]int](args[1]))
+            return
+        }
+    }
+    panic("No Java overload of GDPlatformMotion.addLadders for the arguments")
+}
+
+
+func (this *GDPlatformMotion) AddLadders_2(platforms IBasicArrayList, rectangles []int) {
+        this.AddLadders(platforms)
+        this.Bounds.Put(platforms, rectangles)
+}
+
+
+// throws Exception
+func (this *GDPlatformMotion) AddJumpThroughTiles(platforms IBasicArrayList, rectangles []int) {
+        this.AddSurfaces(platforms, rectangles)
+        for i := int(0); i < platforms.Size(); i++ {
+            this.JumpThrough(func() *GDGameLayer { value := any(platforms.Get(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(), true)
+        }
+}
+
+
+func (this *GDPlatformMotion) OnLadder(layer *GDGameLayer) bool {
+        return this.Body(layer).Climbing
+}
+
+
+// throws Exception
+func (this *GDPlatformMotion) NearLadder(layer *GDGameLayer) bool {
+        var mid int = layer.GetXP() + layer.GdObject.Width / 2; _ = mid
+        /* Otherwise - statement - ForEachStmt */
+        return false
+}
+
+
+func (this *GDPlatformMotion) AddSurfaces_1(platforms IBasicArrayList) {
+        this.Surfaces.Add(platforms)
+}
+
+// Java overloads of GDPlatformMotion.addSurfaces
+func (this *GDPlatformMotion) AddSurfaces(args ...any) {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[IBasicArrayList](args[0], pass) {
+            this.AddSurfaces_1(Java_Arg[IBasicArrayList](args[0]))
+            return
+        }
+        if len(args) == 2 && Java_IsArg[IBasicArrayList](args[0], pass) && Java_IsArg[[]int](args[1], pass) {
+            this.AddSurfaces_2(Java_Arg[IBasicArrayList](args[0]), Java_Arg[[]int](args[1]))
+            return
+        }
+    }
+    panic("No Java overload of GDPlatformMotion.addSurfaces for the arguments")
+}
+
+
+func (this *GDPlatformMotion) Contains(target *GDGameLayer, x int, y int) bool {
+        /* Otherwise - statement - ForEachStmt */
+        return x >= target.GetXP() && x < target.GetX2() && y >= target.GetYP() && y < target.GetY2()
+}
+
+
+func (this *GDPlatformMotion) AddSurfaces_2(platforms IBasicArrayList, rectangles []int) {
+        this.AddSurfaces(platforms)
+        this.Bounds.Put(platforms, rectangles)
+}
+
+
+func (this *GDPlatformMotion) Falling(layer *GDGameLayer) bool {
+        return this.Body(layer).Vy > 0
+}
+
+
+func (this *GDPlatformMotion) Grounded(layer *GDGameLayer) bool {
+        return this.Body(layer).Grounded
+}
+
+
+func (this *GDPlatformMotion) MarkFootOrigin(layer *GDGameLayer) {
+        this.Body(layer).FootOrigin = true
+}
+
+
+func (this *GDPlatformMotion) CanJump(layer *GDGameLayer) bool {
+        var body *Body = this.Body(layer); _ = body
+        return !body.Paused && (body.CanJump || body.RemainingMillis > 0)
+}
+
+
+func (this *GDPlatformMotion) AllowJump(layer *GDGameLayer) {
+        this.Body(layer).CanJump = true
+}
+
+
+func (this *GDPlatformMotion) JumpSpeed_1(layer *GDGameLayer) float64 {
+        return float64(this.Body(layer).JumpSpeed)
+}
+
+// Java overloads of GDPlatformMotion.jumpSpeed
+func (this *GDPlatformMotion) JumpSpeed(args ...any) any {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[*GDGameLayer](args[0], pass) {
+            return this.JumpSpeed_1(Java_Arg[*GDGameLayer](args[0]))
+        }
+        if len(args) == 2 && Java_IsArg[*GDGameLayer](args[0], pass) && Java_IsArg[float64](args[1], pass) {
+            this.JumpSpeed_2(Java_Arg[*GDGameLayer](args[0]), Java_Arg[float64](args[1]))
+            return nil
+        }
+    }
+    panic("No Java overload of GDPlatformMotion.jumpSpeed for the arguments")
+}
+
+
+// throws Exception
+func (this *GDPlatformMotion) ConfigureEvaluator(characters IBasicArrayList, gravity float64, maxFall float64, maxSpeed float64, sustain float64, height float64) {
+        for index := int(0); index < characters.Size(); index++ {
+            var layer *GDGameLayer = func() *GDGameLayer { value := any(characters.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = layer
+            var body *Body = this.Body(layer); _ = body
+            if body.Evaluator {
+                continue
+            }
+            body.Evaluator = true
+            body.Gravity = gravity
+            body.MaxFall = maxFall
+            body.MaxSpeed = maxSpeed
+            this.SetJumpSustain(layer, sustain)
+            this.JumpHeight(layer, height)
+        }
+}
+
+
+func (this *GDPlatformMotion) Gravity_1(layer *GDGameLayer) float64 {
+        return float64(this.Body(layer).Gravity)
+}
+
+// Java overloads of GDPlatformMotion.gravity
+func (this *GDPlatformMotion) Gravity(args ...any) any {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[*GDGameLayer](args[0], pass) {
+            return this.Gravity_1(Java_Arg[*GDGameLayer](args[0]))
+        }
+        if len(args) == 2 && Java_IsArg[*GDGameLayer](args[0], pass) && Java_IsArg[float64](args[1], pass) {
+            this.Gravity_2(Java_Arg[*GDGameLayer](args[0]), Java_Arg[float64](args[1]))
+            return nil
+        }
+    }
+    panic("No Java overload of GDPlatformMotion.gravity for the arguments")
+}
+
+
+func (this *GDPlatformMotion) MaxFall_1(layer *GDGameLayer) float64 {
+        return float64(this.Body(layer).MaxFall)
+}
+
+// Java overloads of GDPlatformMotion.maxFall
+func (this *GDPlatformMotion) MaxFall(args ...any) any {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[*GDGameLayer](args[0], pass) {
+            return this.MaxFall_1(Java_Arg[*GDGameLayer](args[0]))
+        }
+        if len(args) == 2 && Java_IsArg[*GDGameLayer](args[0], pass) && Java_IsArg[float64](args[1], pass) {
+            this.MaxFall_2(Java_Arg[*GDGameLayer](args[0]), Java_Arg[float64](args[1]))
+            return nil
+        }
+    }
+    panic("No Java overload of GDPlatformMotion.maxFall for the arguments")
+}
+
+
+func (this *GDPlatformMotion) Sustain_1(layer *GDGameLayer) float64 {
+        return float64(this.Body(layer).SustainDuration)
+}
+
+// Java overloads of GDPlatformMotion.sustain
+func (this *GDPlatformMotion) Sustain(args ...any) any {
+    for pass := 0; pass < 2; pass++ {
+        if len(args) == 1 && Java_IsArg[*GDGameLayer](args[0], pass) {
+            return this.Sustain_1(Java_Arg[*GDGameLayer](args[0]))
+        }
+        if len(args) == 2 && Java_IsArg[*GDGameLayer](args[0], pass) && Java_IsArg[float64](args[1], pass) {
+            this.Sustain_2(Java_Arg[*GDGameLayer](args[0]), Java_Arg[float64](args[1]))
+            return nil
+        }
+    }
+    panic("No Java overload of GDPlatformMotion.sustain for the arguments")
+}
+
+
+func (this *GDPlatformMotion) Gravity_2(layer *GDGameLayer, value float64) {
+        var body *Body = this.Body(layer); _ = body
+        body.Gravity = max(0.0, value)
+        body.CustomGravity = true
+}
+
+
+func (this *GDPlatformMotion) MaxFall_2(layer *GDGameLayer, value float64) {
+        var body *Body = this.Body(layer); _ = body
+        body.MaxFall = max(0.0, value)
+        body.CustomMaxFall = true
+}
+
+
+func (this *GDPlatformMotion) Sustain_2(layer *GDGameLayer, value float64) {
+        var body *Body = this.Body(layer); _ = body
+        body.SustainDuration = max(0.0, value)
+        body.CustomSustain = true
+}
+
+
+func (this *GDPlatformMotion) JumpHeight(layer *GDGameLayer, height float64) {
+        var body *Body = this.Body(layer); _ = body
+        this.JumpSpeed(layer, GDPlatformerTrajectory_SpeedForHeight(height, body.SustainDuration, body.Gravity, body.MaxFall))
+}
+
+
+func (this *GDPlatformMotion) DrawJump(layer *GDGameLayer, painter *GDPrimitiveDrawing) {
+        var body *Body = this.Body(layer); _ = body
+        var frequency int = 30; _ = frequency
+        var samples int = 3 * frequency; _ = samples
+        var x []int = make([]int, samples); _ = x
+        var held []int = make([]int, samples); _ = held
+        var released []int = make([]int, samples); _ = released
+        var speed float64 = this.MaximumSpeed(layer); _ = speed
+        for index := int(0); index < samples; index++ {
+            var time float64 = float64(index) / float64(frequency); _ = time
+            x[index] = int(int64(math.Floor(float64(speed * time) + 0.5)))
+            held[index] = int(int64(math.Floor(float64(GDPlatformerTrajectory_JumpY(time, body.SustainDuration, body.JumpSpeed, body.Gravity, body.MaxFall)) + 0.5)))
+            released[index] = int(int64(math.Floor(float64(GDPlatformerTrajectory_JumpY(time, 0, body.JumpSpeed, body.Gravity, body.MaxFall)) + 0.5)))
+        }
+        painter.DrawBand(x, held, released)
+}
+
+
+func (this *GDPlatformMotion) EvaluateJump(layer *GDGameLayer, property string, value float64, sustain float64) float64 {
+        var body *Body = this.Body(layer); _ = body
+        var speed float64 = float64(body.JumpSpeed); _ = speed
+        if (property == "JumpY") {
+            return GDPlatformerTrajectory_JumpY(value, sustain, speed, body.Gravity, body.MaxFall)
+        }
+        if (property == "JumpPeakTime") || (property == "JumpPeakY") {
+            var peak float64 = GDPlatformerTrajectory_PeakTime(sustain, speed, body.Gravity, body.MaxFall); _ = peak
+            return func() float64 { if (property == "JumpPeakTime") { return peak }; return GDPlatformerTrajectory_JumpY(peak, sustain, speed, body.Gravity, body.MaxFall) }()
+        }
+        return GDPlatformerTrajectory_CrossingTime(value, (property == "JumpDownTime"), sustain, speed, body.Gravity, body.MaxFall)
+}
+
+
+func (this *GDPlatformMotion) JumpSpeed_2(layer *GDGameLayer, value float64) {
+        var body *Body = this.Body(layer); _ = body
+        body.JumpSpeed = max(0.0, value)
+        body.CustomJumpSpeed = true
+}
+
+
+func (this *GDPlatformMotion) CoyoteTime(layer *GDGameLayer, seconds float64) {
+        var body *Body = this.Body(layer); _ = body
+        if body.InitialStep {
+            body.CanJump = false
+        }
+        body.GraceMillis = max(0, int64(math.Floor(float64(seconds * 1000.0) + 0.5)))
+}
+
+
+func (this *GDPlatformMotion) CanCoyoteJump(layer *GDGameLayer) bool {
+        return this.Body(layer).RemainingMillis > 0
+}
+
+
+func (this *GDPlatformMotion) Jumping(layer *GDGameLayer) bool {
+        return !this.OnLadder(layer) && this.Body(layer).Vy < 0
+}
+
+
+func (this *GDPlatformMotion) HasBodies() bool {
+        return !this.Bodies.IsEmpty()
+}
+
+
+func (this *GDPlatformMotion) UsesLayerBounds(layer *GDGameLayer) bool {
+        return this.Bodies.ContainsKey(layer) && this.Body(layer).MaxSpeed > 0
+}
+
+
+func (this *GDPlatformMotion) HorizontalSpeed(layer *GDGameLayer) float64 {
+        return float64(this.Body(layer).Vx)
+}
+
+
+func (this *GDPlatformMotion) Moving(layer *GDGameLayer) bool {
+        var body *Body = this.Body(layer); _ = body
+        return body.Vx != 0 || body.Vy != 0 || body.Move != 0
+}
+
+
+func (this *GDPlatformMotion) MovingEvenALittle(layer *GDGameLayer) bool {
+        var body *Body = this.Body(layer); _ = body
+        return body.Vx != 0 || body.Vy != 0
+}
+
+
+func (this *GDPlatformMotion) SetMaximumSpeed(layer *GDGameLayer, value float64) {
+        this.Body(layer).SpeedLimit = max(0.0, value)
+}
+
+
+func (this *GDPlatformMotion) MaximumSpeed(layer *GDGameLayer) float64 {
+        var body *Body = this.Body(layer); _ = body
+        return func() float64 { if body.SpeedLimit >= 0 { return body.SpeedLimit }; return body.MaxSpeed }()
+}
+
+
+func (this *GDPlatformMotion) IgnoreControls(layer *GDGameLayer, ignore bool) {
+        this.Body(layer).IgnoreControls = ignore
+}
+
+
+func (this *GDPlatformMotion) JumpThrough(layer *GDGameLayer, jumpThrough bool) {
+        this.Body(layer).JumpThrough = jumpThrough
+}
+
+
+func (this *GDPlatformMotion) Active(layer *GDGameLayer, active bool) {
+        this.Body(layer).Paused = !active
+}
+
+
+func (this *GDPlatformMotion) ConfigureDive(layer *GDGameLayer, speed float64, gravity float64, limit float64) {
+        var body *Body = this.Body(layer); _ = body
+        body.DiveSpeed = speed
+        body.DiveGravity = gravity
+        body.DiveLimit = limit
+}
+
+
+func (this *GDPlatformMotion) ConfigureDash(layer *GDGameLayer, initial float64, acceleration float64, maximum float64, gravity float64, minimumTime float64, maximumTime float64) {
+        var body *Body = this.Body(layer); _ = body
+        body.DashInitial = initial
+        body.DashAcceleration = acceleration
+        body.DashMax = maximum
+        body.DashGravity = gravity
+        body.MinDuration = minimumTime
+        body.MaxDuration = maximumTime
+}
+
+
+func (this *GDPlatformMotion) Dash(layer *GDGameLayer) {
+        this.Body(layer).DashHeld = true
+}
+
+
+func (this *GDPlatformMotion) Dive(layer *GDGameLayer) {
+        var body *Body = this.Body(layer); _ = body
+        if !body.Paused && !body.Grounded && !body.Diving && body.Vy != 0 {
+            body.RequestDive = true
+        }
+}
+
+
+func (this *GDPlatformMotion) SetJumpSustain(layer *GDGameLayer, seconds float64) {
+        var body *Body = this.Body(layer); _ = body
+        if !body.CustomSustain {
+            body.SustainDuration = max(0.0, seconds)
+        }
+}
+
+
+func (this *GDPlatformMotion) MapControls(layer *GDGameLayer, up string, left string, down string, right string, jump string) {
+        this.Body(layer).Controls = []string{up, left, down, right, jump}
+}
+
+
+func (this *GDPlatformMotion) RemappedControls(layer *GDGameLayer, state *GDInstructionState, defaults bool) {
+        var body *Body = this.Body(layer); _ = body
+        if len(body.Controls) == 0 {
+            if defaults {
+                this.DefaultControls(layer, state)
+            }
+            return
+        }
+        if body.IgnoreControls || body.Paused {
+            return
+        }
+        if state.Held(body.Controls[0]) {
+            this.Control(layer, "Up")
+        }
+        if state.Held(body.Controls[1]) {
+            this.Control(layer, "Left")
+        }
+        if state.Held(body.Controls[2]) {
+            this.Control(layer, "Down")
+        }
+        if state.Held(body.Controls[3]) {
+            this.Control(layer, "Right")
+        }
+        body.JumpHeld = state.Held(body.Controls[4])
+        if state.JustPressed(body.Controls[4]) {
+            this.Control(layer, "Jump")
+        }
+}
+
+
+func (this *GDPlatformMotion) DefaultControls(layer *GDGameLayer, state *GDInstructionState) {
+        var body *Body = this.Body(layer); _ = body
+        if body.IgnoreControls || body.Paused {
+            return
+        }
+        if !this.Ladders.IsEmpty() {
+            if state.Held("Up") {
+                this.Control(layer, "Up")
+            }
+            if state.Held("Down") {
+                this.Control(layer, "Down")
+            }
+        }
+        if state.Held("Left") {
+            this.Control(layer, "Left")
+        }
+        if state.Held("Right") {
+            this.Control(layer, "Right")
+        }
+        body.JumpHeld = state.Held("Space") || state.Held("Up") || state.Held("LShift")
+        if state.JustPressed("Space") || state.JustPressed("Up") || state.JustPressed("LShift") {
+            this.Control(layer, "Jump")
+        }
+}
+
+
+func (this *GDPlatformMotion) TouchControls(layer *GDGameLayer, state *GDInstructionState, mapper string, sticks IBasicArrayList, buttons IBasicArrayList) {
+        var body *Body = this.Body(layer); _ = body
+        if body.Paused || !state.Enabled(layer, mapper) {
+            body.TouchJumpHeld = false
+            return
+        }
+        for i := int(0); i < sticks.Size(); i++ {
+            var stick *GDGameLayer = func() *GDGameLayer { value := any(sticks.Get(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = stick
+            if state.Joystick(stick, false) <= 0.2 {
+                continue
+            }
+            var direction float64 = state.Joystick(stick, true); _ = direction
+            var angle float64 = float64(max(direction, -(direction))); _ = angle
+            if angle < 67.5 {
+                this.Control(layer, "Right")
+            }
+            if angle > 112.5 {
+                this.Control(layer, "Left")
+            }
+            if !this.Ladders.IsEmpty() && angle > 22.5 && angle < 157.5 {
+                this.Control(layer, func() string { if direction < 0.0 { return "Up" }; return "Down" }())
+            }
+            break
+        }
+        var pressed bool = state.PressingAny(buttons); _ = pressed
+        if pressed && !body.TouchJumpHeld {
+            this.Control(layer, "Jump")
+        }
+        body.TouchJumpHeld = pressed
+        body.JumpHeld |= pressed
+}
+
+
+func (this *GDPlatformMotion) Control(layer *GDGameLayer, command string) {
+        var body *Body = this.Body(layer); _ = body
+        if strings.EqualFold("Jump", command) {
+            body.Jump = true
+            body.JumpHeld = true
+        }
+        if strings.EqualFold("Ladder", command) {
+            body.GrabLadder = true
+        }
+        if strings.EqualFold("Up", command) {
+            body.Climb = -1
+        }
+        if strings.EqualFold("Down", command) {
+            body.Climb = 1
+        }
+        if strings.EqualFold("Right", command) {
+            body.Move++
+        }
+        if strings.EqualFold("Left", command) {
+            body.Move--
+        }
+}
+
+
+// throws Exception
+func (this *GDPlatformMotion) Step(layer *GDGameLayer, elapsed int64, gravity float64, maxFall float64, jump float64, maxSpeed float64, acceleration float64, deceleration float64) {
+        if elapsed <= 0 || layer.IsDestroyed() {
+            return
+        }
+        var body *Body = this.Body(layer); _ = body
+        if !body.CustomJumpSpeed {
+            body.JumpSpeed = jump
+        }
+        if !body.CustomGravity {
+            body.Gravity = gravity
+        }
+        if !body.CustomMaxFall {
+            body.MaxFall = maxFall
+        }
+        if body.Paused {
+            return
+        }
+        body.MaxSpeed = maxSpeed
+        var limit float64 = this.MaximumSpeed(layer); _ = limit
+        var seconds float64 = float64(min(elapsed, 100)) / 1000.0; _ = seconds
+        if body.RemainingMillis > 0 {
+            body.RemainingMillis = max(0, body.RemainingMillis - elapsed)
+        }
+        var ladder bool = (!this.Ladders.IsEmpty() && (body.Climbing || body.GrabLadder || body.Climb != 0)) && this.NearLadder(layer); _ = ladder
+        body.Climbing = ladder && (!body.Jump || body.Climb != 0)
+        body.GrabLadder = false
+        if body.Climbing {
+            body.Jump = false
+            body.CanJump = true
+            body.SustainLeft = 0
+        }
+        var takingOff bool = (body.CanJump || body.RemainingMillis > 0) && body.Jump; _ = takingOff
+        if takingOff {
+            body.RemainingMillis = 0
+            body.Vy = -body.JumpSpeed
+            if body.Evaluator {
+                body.FlightTime = 0
+                body.FlightSpeed = body.JumpSpeed
+                body.FlightSustain = body.SustainDuration
+            }
+            body.SustainLeft = body.SustainDuration
+            body.CanJump = false
+        }
+        body.Jump = false
+        if !body.Dashing && body.Move != 0 {
+            body.Facing = func() int { if body.Move < 0 { return -1 }; return 1 }()
+        }
+        if body.DashHeld && body.DashReady && body.MaxDuration > 0 {
+            body.DashReady = false
+            body.Dashing = true
+            body.DashTime = 0
+            body.Vx = body.Facing * body.DashInitial
+            body.Vy = 0
+            body.RemainderY = 0
+        }
+        if body.Dashing && (body.RequestDive || body.DashTime >= body.MaxDuration || (!body.DashHeld && body.DashTime >= body.MinDuration)) {
+            body.Dashing = false
+        }
+        if !body.DashHeld && body.Grounded && !body.Dashing {
+            body.DashReady = true
+        }
+        body.DashHeld = false
+        if body.Dashing {
+            body.DashTime += seconds
+            body.Vx = body.Facing * min(body.DashMax, max(body.Vx, -(body.Vx)) + body.DashAcceleration * seconds)
+        } else if body.Move != 0 {
+            body.Vx = max(-limit, float64(min(limit, body.Vx + math.Signum(body.Move) * acceleration * seconds)))
+        } else {
+            body.Vx = math.Signum(body.Vx) * max(0.0, float64(max(body.Vx, -(body.Vx))) - deceleration * seconds)
+        }
+        body.Move = 0
+        if body.RequestDive && body.DiveLimit > 0 {
+            body.Diving = true
+            body.RemainingMillis = 0
+            body.CanJump = false
+            body.Vy = body.DiveSpeed
+            body.RemainderY = 0
+        }
+        body.RequestDive = false
+        if !body.JumpHeld && body.Evaluator {
+            body.FlightSustain = min(body.FlightTime, body.FlightSustain)
+        }
+        if !body.JumpHeld || body.Vy >= 0 || body.Dashing || body.Diving {
+            body.SustainLeft = 0
+        }
+        body.JumpHeld = false
+        var sustained float64 = float64(min(seconds, body.SustainLeft)); _ = sustained
+        body.SustainLeft -= sustained
+        body.RemainderX += body.Vx * seconds
+        if body.Evaluator && body.FlightSpeed > 0 && !body.Diving && !body.Dashing && !body.Climbing {
+            var before float64 = GDPlatformerTrajectory_JumpY(body.FlightTime, body.FlightSustain, body.FlightSpeed, body.Gravity, body.MaxFall); _ = before
+            body.FlightTime += seconds
+            var after float64 = GDPlatformerTrajectory_JumpY(body.FlightTime, body.FlightSustain, body.FlightSpeed, body.Gravity, body.MaxFall); _ = after
+            body.Vy = (after - before) / seconds
+            body.RemainderY += after - before
+        } else {
+            body.FlightSpeed = 0
+            body.Vy = func() int { if body.Diving { return min(body.DiveLimit, body.Vy + body.DiveGravity * seconds) }; return min(body.MaxFall, body.Vy + (func() any { if body.Dashing { return body.DashGravity }; return body.Gravity }()) * (seconds - sustained)) }()
+            if body.Climbing {
+                body.Vy = body.Climb * limit
+            }
+            body.RemainderY += body.Vy * seconds
+        }
+        body.Climb = 0
+        var dx int = int(body.RemainderX); _ = dx
+        var dy int = int(body.RemainderY); _ = dy
+        body.RemainderX -= dx
+        body.RemainderY -= dy
+        var x int = layer.GetXP() + dx; _ = x
+        var y int = layer.GetYP() + dy; _ = y
+        var height int = layer.GetY2() - layer.GetYP(); _ = height
+        var wasGrounded bool = body.Grounded; _ = wasGrounded
+        body.Grounded = false
+        /* Otherwise - statement - ForEachStmt */
+        if body.Grounded {
+            body.RemainingMillis = 0
+        } else if wasGrounded && !takingOff && body.GraceMillis >= 0 {
+            body.CanJump = false
+            body.RemainingMillis = body.GraceMillis
+        }
+        body.InitialStep = false
+        layer.SetPosition(x, y, layer.GetZP())
+        layer.UpdateGDObject(elapsed)
+}
+
+type Body struct {
+    Controls []string
+    Vx float64
+    Vy float64
+    RemainderX float64
+    RemainderY float64
+    Grounded bool
+    FootOrigin bool
+    GraceMillis int64
+    RemainingMillis int64
+    InitialStep bool
+    Paused bool
+    CanJump bool
+    Jump bool
+    JumpHeld bool
+    TouchJumpHeld bool
+    JumpSpeed float64
+    CustomJumpSpeed bool
+    Evaluator bool
+    CustomSustain bool
+    Gravity float64
+    MaxFall float64
+    CustomGravity bool
+    CustomMaxFall bool
+    FlightTime float64
+    FlightSpeed float64
+    FlightSustain float64
+    SustainLeft float64
+    SustainDuration float64
+    Diving bool
+    RequestDive bool
+    DashHeld bool
+    Dashing bool
+    DashReady bool
+    Facing int
+    DashTime float64
+    DashInitial float64
+    DashAcceleration float64
+    DashMax float64
+    DashGravity float64
+    MinDuration float64
+    MaxDuration float64
+    DiveSpeed float64
+    DiveGravity float64
+    DiveLimit float64
+    Move int
+    SpeedLimit float64
+    MaxSpeed float64
+    IgnoreControls bool
+    JumpThrough bool
+    Climbing bool
+    GrabLadder bool
+    Climb int
+}
+
+
+func (this *Body) initFields() {
+        this.Controls = make([]string, 0)
+        
+        
+        
+        
+        
+        
+        this.GraceMillis = int64(-1)
+        
+        this.InitialStep = true
+        
+        this.CanJump = true
+        
+        
+        
+        
+        
+        
+        
+        this.Gravity = 1000.0
+        this.MaxFall = 700.0
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        this.DashReady = true
+        this.Facing = 1
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        this.SpeedLimit = float64(-1)
+        
+        
+        
+        
+        
+        
+}
+
+func NewBody() *Body {
+    this := &Body{}
+    this.initFields()
+    return this
+}
+

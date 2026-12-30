@@ -208,6 +208,8 @@ public class GDToAllBinaryResourcesGenerator
                 this.appendImmediatelyLoadedImages(resource, templateData);
 
             //PanelSpriteSlider::PanelSpriteSlider -> texture must not lazy load textures
+            } else if (this.gdResourceSelection.isTileAtlas((String) this.gdResources.resourceNameList.get(index))) {
+                templateData.add(this.REQUIRED, this.NAME_ARRAY, new String[] {(String) this.gdResources.resourceNameList.get(index)});
             } else if(resource.indexOf(this.BUTTON) >= 0) {
                 this.appendImmediatelyLoadedImage(resource, templateData);
             } else if(resource.indexOf(this.SLIDER) >= 0) {

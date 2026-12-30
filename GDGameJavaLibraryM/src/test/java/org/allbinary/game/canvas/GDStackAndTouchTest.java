@@ -31,6 +31,25 @@ public final class GDStackAndTouchTest extends TestCase {
         TestCase.assertTrue(source.isEmpty());
     }
 
+    public void testEntryIgnoresActivationKeyAndSupportsBackspace() throws Exception {
+        final GDGameLayer layer = this.fixture.layer(0);
+        final GDInstructionState state = this.fixture.scene.instructions;
+        final BasicArrayList entries = this.fixture.scene.TargetGDGameLayerList;
+        state.key('n', true);
+        state.updateTextEntries(entries);
+        TestCase.assertEquals("", layer.Text());
+        state.key('n', false);
+        state.finishFrame();
+        state.key('g', true);
+        state.updateTextEntries(entries);
+        TestCase.assertEquals("g", layer.Text());
+        state.key('g', false);
+        state.finishFrame();
+        state.key(8, true);
+        state.updateTextEntries(entries);
+        TestCase.assertEquals("", layer.Text());
+    }
+
     public void testPausedTimerAndInversion() throws Exception {
         final GDGlobals game = new GDGlobals();
         final BasicArrayList[] sounds = new BasicArrayList[0];

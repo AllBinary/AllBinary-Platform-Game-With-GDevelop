@@ -49,10 +49,16 @@ public class GDResourceSelection {
     
     private final int SIZE = 100;
     private final HashSet<String> firstFrames = new HashSet<>();
+    private final HashSet<String> tileAtlases = new HashSet<>();
+
+    boolean isTileAtlas(final String name) {
+        return this.tileAtlases.contains(name.toUpperCase(Locale.ROOT));
+    }
 
     // A new animation may start at any frame number in a shared image sequence.
     public void indexFirstFrames(final JSONObject game) {
         this.firstFrames.clear();
+        this.tileAtlases.clear();
         this.hasRead = false;
         this.collectFrames(game, "objects");
         this.collectFrames(game, "layouts");
@@ -88,6 +94,17 @@ public class GDResourceSelection {
             } else if ("objects".equals(key)) {
                 // A panel texture such as hud_32.png is an independent image, even with a numeric suffix.
                 if (item.has("texture")) { this.indexImage(item.optString("texture")); }
+                if ("TileMap::TileMap".equals(item.optString("type")) && item.optJSONObject("content") != null) {
+                    // Embedded tilesets need the atlas ready when the layer is constructed.
+                    final String image = item.getJSONObject("content").optString("tilemapAtlasImage")
+                            .replace('\\', '/').replace(' ', '_').replace('-', '_');
+                    final int start = image.lastIndexOf('/') + 1;
+                    final int end = image.lastIndexOf('.');
+                    if (end > start) {
+                        this.indexImage(image);
+                        this.tileAtlases.add(image.substring(start, end).toUpperCase(Locale.ROOT));
+                    }
+                }
                 this.collectFrames(item, "animations");
             } else if ("eventsFunctionsExtensions".equals(key)) {
                 this.collectFrames(item, "eventsBasedObjects");

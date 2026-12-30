@@ -51,7 +51,11 @@ Created By: Travis Berthelot
                         </xsl:for-each>
                     </xsl:if>
                 </xsl:if>-->
-                <xsl:if test="type/value = 'DepartScene' or type/value = 'SceneJustBegins'" >
+                <!-- A creation nested in a counted loop needs that iteration's variables.
+                     The ordinary first frame enters the Repeat before testing its child. -->
+                <xsl:if test="(type/value = 'DepartScene' or type/value = 'SceneJustBegins') and
+                        not(ancestor::layouts and ../../type='BuiltinCommonInstructions::Repeat'
+                        and ../../actions[type/value='SetNumberVariable'] and ../actions[type/value='Create'])" >
                     //Condition nodeId=<xsl:value-of select="generate-id()" /> - [<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />] type=<xsl:value-of select="type/value" /> parameters=<xsl:value-of select="$parametersAsString" /> totalRecursions=<xsl:value-of select="$totalRecursions" />
                     //startConditionProcessActions - //Condition - //DepartScene - builder
                     <xsl:for-each select=".." >

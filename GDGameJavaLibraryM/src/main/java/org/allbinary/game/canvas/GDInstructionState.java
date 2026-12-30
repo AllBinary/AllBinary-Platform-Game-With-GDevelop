@@ -1685,6 +1685,9 @@ public final class GDInstructionState {
     }
 
     public void reset() {
+        // A scene restart separates consecutive evaluations of shared Once nodes.
+        this.frameIndex++;
+        this.touchSticks.clear();
         this.initialDepthChecked=false;
         this.initialDepthPending=false;
         this.selectorStart = -1;

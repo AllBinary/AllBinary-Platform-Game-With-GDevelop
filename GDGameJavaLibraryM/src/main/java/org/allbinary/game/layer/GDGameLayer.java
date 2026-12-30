@@ -19,6 +19,7 @@ import org.allbinary.AndroidUtil;
 import org.allbinary.game.canvas.GDPathMotion;
 import org.allbinary.game.canvas.GDTitleMenu;
 import org.allbinary.game.canvas.GDUpgradePicker;
+import org.allbinary.game.canvas.GDGamepadTester;
 import org.allbinary.game.canvas.GDWeaponHud;
 import org.allbinary.game.canvas.GDCharacterSelector;
 import org.allbinary.game.canvas.GDQuestUI;
@@ -38,6 +39,7 @@ import org.allbinary.animation.IndexedAnimationBehavior;
 import org.allbinary.animation.NullIndexedAnimationFactory;
 import org.allbinary.animation.NullRotationAnimationFactory;
 import org.allbinary.animation.RotationAnimation;
+import org.allbinary.animation.text.CustomTextBoxIndexedAnimationFactory;
 import org.allbinary.animation.text.TextChangeListener;
 import org.allbinary.canvas.Processor;
 import org.allbinary.game.combat.CombatBaseBehavior;
@@ -416,6 +418,7 @@ public class GDGameLayer
     // Keep the layer flag separate from visibility set by individual Hide / Show events.
     public GDTitleMenu titleMenu = GDTitleMenu.EMPTY;
     public GDUpgradePicker upgradePicker = GDUpgradePicker.EMPTY;
+    public GDGamepadTester[] gamepadTester = GDGamepadTester.NONE;
     public GDWeaponHud weaponHud = GDWeaponHud.EMPTY;
     public GDCharacterSelector characterSelector = GDCharacterSelector.EMPTY;
     public GDQuestUI.Panel questPanel = GDQuestUI.Panel.EMPTY;
@@ -631,7 +634,10 @@ public class GDGameLayer
                 scaleProperties.shouldScale = true;
                 //logUtil.put(new StringMaker().append(this.gdObject.toShortString()).append(scaleProperties.toString()).toString(), this, commonStrings.CONSTRUCTOR);
             }
-            factories[index].setInitialScale(scaleProperties);
+            // Keep the configured font size independent of the input area height.
+            if (!(factories[index] instanceof CustomTextBoxIndexedAnimationFactory)) {
+                factories[index].setInitialScale(scaleProperties);
+            }
         }
 
         this.initIndexedAnimationInterfaceArrayP = animationBehavior.init(this.gdObject, factories);
@@ -681,6 +687,7 @@ public class GDGameLayer
 
     public void setGDObject(final GDObject gdObject) throws Exception {
         this.assignment++;
+        this.gamepadTester = GDGamepadTester.NONE;
         this.strokeSurface = GDStrokeSurface.EMPTY;
         if (this.skeleton!=GDSkeletalSprite.EMPTY) {
             this.skeleton=GDSkeletalSprite.EMPTY;
@@ -984,6 +991,8 @@ public class GDGameLayer
         if (this.gameOverDialog != GDGameOverDialog.EMPTY) { this.gameOverDialog.reset(); }
         if (this.dialogueBox != GDDialogueBox.EMPTY) { this.dialogueBox.reset(); }
         this.transition = GDFlashTransition.NONE;
+        this.textEntryActive = false;
+        this.textEntryValue = "";
         if (this.dialog!=GDSettingsDialog.EMPTY) { this.dialog.reset(this); }
         if (this.shop!=GDShopDialog.EMPTY) { this.shop.reset(this); }
         this.floatingLabel = "";
@@ -1276,6 +1285,10 @@ public class GDGameLayer
                     this.weaponHud.paint(graphics, x, y, System.currentTimeMillis());
                     return;
                 }
+                if (this.gamepadTester.length > 0) {
+                    this.gamepadTester[0].paint(graphics, this, x, y);
+                    return;
+                }
                 if (this.upgradePicker != GDUpgradePicker.EMPTY) {
                     this.upgradePicker.paint(graphics, x, y, this.gdObject.width, this.gdObject.height);
                     return;
@@ -1305,9 +1318,17 @@ public class GDGameLayer
                         final int rgb=this.gdObject.basicColor==BasicColorFactory.getInstance().NULL_COLOR
                                 ? 0xffffff : this.gdObject.basicColor.intValue() & 0xffffff;
                         final int opacity=Math.max(0,Math.min(255,(int)this.gdObject.opacity));
-                        image.draw(graphics,x-this.skeleton.offsetX(this.gdObject.width),
-                                y-this.skeleton.offsetY(this.gdObject.height),this.gdObject.Angle(),this.gdObject.width,this.gdObject.height,
-                                opacity<<24 | rgb);
+                        if (this.worldImage == this.gdObject.sharedFrame && this.worldImage.length > 0
+                                && palette == GDRecolorizer.EMPTY && rgb == 0xffffff && opacity == 255
+                                && this.gdObject.Angle() == 0 && this.gdObject.width == image.getSource().getWidth()
+                                && this.gdObject.height == image.getSource().getHeight()) {
+                            // The graphics backend clips a full shared tile after applying the camera transform.
+                            graphics.drawImage(image.getSource(), x, y, Graphics.LEFT | Graphics.TOP);
+                        } else {
+                            image.draw(graphics,x-this.skeleton.offsetX(this.gdObject.width),
+                                    y-this.skeleton.offsetY(this.gdObject.height),this.gdObject.Angle(),this.gdObject.width,this.gdObject.height,
+                                    opacity<<24 | rgb);
+                        }
                     }
                 } else if (this.bitmapText == GDBitmapText.EMPTY) {
                     if (this.centeredTextBox) {
@@ -1335,7 +1356,7 @@ public class GDGameLayer
                         this.indexedAnimationInterfaceArrayP[this.gdObject.animation].paintXY(spriteGraphics, x, y);
                     }
                     this.primitiveDrawing.paintXY(graphics, x, y);
-                } else {
+                } else if (this.gdObject.opacity > 0) {
                     this.bitmapText.paint(graphics,x,y);
                 }
             } finally {

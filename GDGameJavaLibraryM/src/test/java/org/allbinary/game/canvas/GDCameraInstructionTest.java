@@ -3,9 +3,54 @@ package org.allbinary.game.canvas;
 import junit.framework.TestCase;
 import org.allbinary.game.layout.GDUtil;
 import org.allbinary.game.layer.GDViewControl;
+import org.allbinary.game.layer.GDGameLayer;
 import org.allbinary.util.BasicArrayList;
+import org.allbinary.util.BasicArrayListD;
 
 public final class GDCameraInstructionTest extends TestCase {
+    public void testCameraSlideInWithExternalLayout() throws Exception {
+        this.scene.activate();
+        final GDUtil util = GDUtil.getInstance();
+        final GDInstructionState state = this.scene.instructions;
+        try {
+            this.action("SetGameResolutionSize", "", "720", "1280").execute();
+            final GDGameLayer cup = new GDGridCopiesTest().factory("Cup", new BasicArrayListD()).create(state, 160, 672, "");
+            state.variables.set(this.game, "CameraMoveDuration", 1.5);
+            this.action("SetCameraCenterX", "", "-", "this.gdUtil.CameraWidth(EMPTY_STRING,0) + Cloud.Width(null)",
+                    "\"\"", "0").withRoomView().execute();
+            assertEquals(-720, state.cameraLeft(""));
+            assertEquals(160, cup.getXP());
+            assertEquals(-720, cup.viewOriginX);
+            this.action("Tween::TweenCameraPosition", "", "\"SlideCameraIn\"",
+                    "this.gdUtil.CameraCenterX(\"\",0) + this.gdUtil.CameraWidth(EMPTY_STRING,0)",
+                    "this.gdUtil.CameraCenterY(\"\",0)", "\"\"",
+                    "this.gdUtil.GlobalVariable(this.gameGlobals.CameraMoveDuration) * 1000", "\"easeOutBack\"").execute();
+            state.beginFrame(750);
+            state.tweens.update(state.sceneTime());
+            assertTrue(state.cameraLeft("") > 0);
+            assertEquals(0, state.cameraTop(""));
+            assertEquals(0, state.cameraLeft("UI"));
+            state.beginFrame(750);
+            state.tweens.update(state.sceneTime());
+            assertEquals(0, state.cameraLeft(""));
+            assertEquals(0, cup.viewOriginX);
+            assertEquals(160, cup.getXP());
+            this.action("Tween::TweenCameraPosition", "", "\"Pan\"", "720", "840", "\"\"", "1000", "\"linear\"").execute();
+            state.beginFrame(500);
+            state.tweens.update(state.sceneTime());
+            assertEquals(180, state.cameraLeft(""));
+            assertEquals(100, state.cameraTop(""));
+            this.action("Tween::TweenCameraPosition", "", "\"Pan\"", "360", "640", "\"\"", "0", "\"linear\"").execute();
+            state.beginFrame(500);
+            state.tweens.update(state.sceneTime());
+            assertEquals(0, state.cameraLeft(""));
+            assertEquals(0, state.cameraTop(""));
+        } finally {
+            this.scene.deactivate();
+            util.resetResolution();
+        }
+    }
+
     private final GDSceneGlobals scene = new GDSceneGlobals();
     private final GDGlobals game = new GDGlobals();
 

@@ -8,14 +8,16 @@ import org.allbinary.game.layout.GDObject;
 
 /** Updates position relative to the layer's current position, including camera scrolling. */
 final class GDPositionTweens {
+    private final Object lockObject = new Object();
     private final ArrayList<Transition> active = new ArrayList<>();
     private final ArrayList<SceneTransition> sceneTransitions = new ArrayList<>();
+    private final ArrayList<CameraTransition> cameraTransitions = new ArrayList<>();
 
     private static double eased(final double t, final String easing) {
         final double progress;
-        if ("swingFrom".equals(easing)) {
+        if ("swingFrom".equals(easing) || "easeInBack".equals(easing)) {
             progress=t*t*(2.70158*t-1.70158);
-        } else if ("swingTo".equals(easing)) {
+        } else if ("swingTo".equals(easing) || "easeOutBack".equals(easing)) {
             final double u=t-1;
             progress=u*u*(2.70158*u+1.70158)+1;
         } else if ("bouncePast".equals(easing)) {
@@ -46,6 +48,53 @@ final class GDPositionTweens {
             progress = t;
         }
         return progress;
+    }
+
+    private static final class CameraTransition {
+        final GDInstructionState state;
+        final String name;
+        final String layer;
+        final String easing;
+        final int fromX;
+        final int fromY;
+        final double toX;
+        final double toY;
+        final long start;
+        final long duration;
+
+        CameraTransition(final GDInstructionState state, final String name, final String layer, final double x,
+                final double y, final String easing, final long duration) {
+            this.state = state;
+            this.name = name;
+            this.layer = layer;
+            this.easing = easing;
+            this.fromX = state.cameraLeft(layer);
+            this.fromY = state.cameraTop(layer);
+            this.toX = x;
+            this.toY = y;
+            this.start = state.sceneTime();
+            this.duration = duration;
+        }
+
+        boolean update(final long now) {
+            final double t = this.duration <= 0 ? 1 : Math.max(0, Math.min(1, (now - this.start) / (double)this.duration));
+            final double progress = t >= 1 ? 1 : GDPositionTweens.eased(t, this.easing);
+            this.state.centerWorldView(this.layer, (int)Math.round(this.fromX + (this.toX - this.fromX) * progress),
+                    (int)Math.round(this.fromY + (this.toY - this.fromY) * progress));
+            return t >= 1;
+        }
+    }
+
+    void startCamera(final GDInstructionState state, final String name, final String layer, final double x,
+            final double y, final String easing, final long duration) {
+        synchronized (this.lockObject) {
+            for (int i = this.cameraTransitions.size() - 1; i >= 0; i--) {
+                final CameraTransition prior = this.cameraTransitions.get(i);
+                if (prior.name.equals(name) || prior.layer.equals(layer)) { this.cameraTransitions.remove(i); }
+            }
+            final CameraTransition camera = new CameraTransition(state, name, layer, x, y, easing, duration);
+            if (!camera.update(camera.start)) { this.cameraTransitions.add(camera); }
+        }
     }
 
     private static final class SceneTransition {
@@ -85,11 +134,13 @@ final class GDPositionTweens {
     void startSceneVariable(final GDSceneGlobals scene, final GDInstructionVariables variables,
             final String name, final String path, final double target, final String easing,
             final long start, final long duration) throws Exception {
-        for (int index=this.sceneTransitions.size()-1; index>=0; index--) {
-            if (this.sceneTransitions.get(index).name.equals(name)) { this.sceneTransitions.remove(index); }
+        synchronized (this.lockObject) {
+            for (int index=this.sceneTransitions.size()-1; index>=0; index--) {
+                if (this.sceneTransitions.get(index).name.equals(name)) { this.sceneTransitions.remove(index); }
+            }
+            final SceneTransition transition = new SceneTransition(scene,variables,name,path,target,easing,start,duration);
+            if (!transition.update(start)) { this.sceneTransitions.add(transition); }
         }
-        final SceneTransition transition = new SceneTransition(scene,variables,name,path,target,easing,start,duration);
-        if (!transition.update(start)) { this.sceneTransitions.add(transition); }
     }
 
     private static class Transition {
@@ -199,11 +250,13 @@ final class GDPositionTweens {
     }
 
     void stop(final GDGameLayer layer, final String name, final boolean finish) throws Exception {
-        for (int index=this.active.size()-1; index>=0; index--) {
-            final Transition item = this.active.get(index);
-            if (item.layer==layer && item.name.equals(name)) {
-                this.active.remove(index);
-                if (finish && item.update(item.start+item.duration)) { this.complete(item); }
+        synchronized (this.lockObject) {
+            for (int index=this.active.size()-1; index>=0; index--) {
+                final Transition item = this.active.get(index);
+                if (item.layer==layer && item.name.equals(name)) {
+                    this.active.remove(index);
+                    if (finish && item.update(item.start+item.duration)) { this.complete(item); }
+                }
             }
         }
     }
@@ -211,13 +264,18 @@ final class GDPositionTweens {
     private final WeakHashMap<GDObject, HashSet<String>> completed = new WeakHashMap<>();
 
     void clear() {
-        this.active.clear();
-        this.sceneTransitions.clear();
-        this.completed.clear();
+        synchronized (this.lockObject) {
+            this.active.clear();
+            this.sceneTransitions.clear();
+            this.cameraTransitions.clear();
+            this.completed.clear();
+        }
     }
 
     boolean finished(final GDGameLayer layer, final String name) {
-        return this.completed.containsKey(layer.gdObject) && this.completed.get(layer.gdObject).contains(name);
+        synchronized (this.lockObject) {
+            return this.completed.containsKey(layer.gdObject) && this.completed.get(layer.gdObject).contains(name);
+        }
     }
 
     private void complete(final Transition transition) throws Exception {
@@ -230,19 +288,23 @@ final class GDPositionTweens {
     }
 
     double progress(final GDGameLayer layer, final String name, final long now) {
-        for (final Transition item : this.active) {
-            if (item.layer == layer && item.owner == layer.gdObject && item.name.equals(name)) {
-                return item.progress(now);
+        synchronized (this.lockObject) {
+            for (final Transition item : this.active) {
+                if (item.layer == layer && item.owner == layer.gdObject && item.name.equals(name)) {
+                    return item.progress(now);
+                }
             }
+            return this.finished(layer, name) ? 1.0 : 0.0;
         }
-        return this.finished(layer, name) ? 1.0 : 0.0;
     }
 
     boolean playing(final GDGameLayer layer, final String name) {
-        for (final Transition item : this.active) {
-            if (item.layer == layer && item.owner == layer.gdObject && item.name.equals(name)) { return true; }
+        synchronized (this.lockObject) {
+            for (final Transition item : this.active) {
+                if (item.layer == layer && item.owner == layer.gdObject && item.name.equals(name)) { return true; }
+            }
+            return false;
         }
-        return false;
     }
 
     void start(final GDGameLayer layer, final String name, final boolean horizontal, final double target,
@@ -297,24 +359,31 @@ final class GDPositionTweens {
     }
 
     private void schedule(final Transition next) throws Exception {
-        for (int index = this.active.size() - 1; index >= 0; index--) {
-            final Transition item = this.active.get(index);
-            if (item.layer == next.layer && item.name.equals(next.name)) { this.active.remove(index); }
+        synchronized (this.lockObject) {
+            for (int index = this.active.size() - 1; index >= 0; index--) {
+                final Transition item = this.active.get(index);
+                if (item.layer == next.layer && item.name.equals(next.name)) { this.active.remove(index); }
+            }
+            if (this.completed.containsKey(next.layer.gdObject)) { this.completed.get(next.layer.gdObject).remove(next.name); }
+            if (next.update(next.start)) { this.complete(next); }
+            else { this.active.add(next); }
         }
-        if (this.completed.containsKey(next.layer.gdObject)) { this.completed.get(next.layer.gdObject).remove(next.name); }
-        if (next.update(next.start)) { this.complete(next); }
-        else { this.active.add(next); }
     }
 
     void update(final long now) throws Exception {
-        for (int index=this.sceneTransitions.size()-1; index>=0; index--) {
-            if (this.sceneTransitions.get(index).update(now)) { this.sceneTransitions.remove(index); }
-        }
-        for (int index = this.active.size() - 1; index >= 0; index--) {
-            final Transition transition = this.active.get(index);
-            if (transition.update(now)) {
-                this.active.remove(index);
-                this.complete(transition);
+        synchronized (this.lockObject) {
+            for (int index = this.cameraTransitions.size() - 1; index >= 0; index--) {
+                if (this.cameraTransitions.get(index).update(now)) { this.cameraTransitions.remove(index); }
+            }
+            for (int index=this.sceneTransitions.size()-1; index>=0; index--) {
+                if (this.sceneTransitions.get(index).update(now)) { this.sceneTransitions.remove(index); }
+            }
+            for (int index = this.active.size() - 1; index >= 0; index--) {
+                final Transition transition = this.active.get(index);
+                if (transition.update(now)) {
+                    this.active.remove(index);
+                    this.complete(transition);
+                }
             }
         }
     }
