@@ -159,7 +159,7 @@ func (this *GDParticleEmitter) Emit() {
         particle.Y = distance * math.Sin(float64(bearing))
         particle.Vx = speed * math.Cos(float64(direction))
         particle.Vy = speed * math.Sin(float64(direction))
-        particle.Age = 0
+        particle.Age = 0.0
         particle.Spin = this.MinSpin + this.SpinRange * float64(this.Random.NextDouble())
         particle.Bearing = direction
         particle.Life = max(0.001, this.Lifetime + this.LifeRange * float64(this.Random.NextDouble()))
@@ -256,14 +256,14 @@ func (this *GDParticleEmitter) Paint(graphics IGraphics, x int, y int) {
             var cx int = int(int64(math.Floor(float64(p.X) + 0.5))) - left; _ = cx
             var cy int = int(int64(math.Floor(float64(p.Y) + 0.5))) - top; _ = cy
             if this.Disk {
-                for dy := int(max(-w, -cy)); dy <= float64(min(w, rows - 1 - cy)); dy++ {
+                for dy := int(max(-w, -cy)); dy <= min(w, rows - 1 - cy); dy++ {
                     var extent int = int(math.Sqrt(float64(float64(w) * float64(w) - dy * dy))); _ = extent
-                    for dx := int(max(-extent, -cx)); dx <= float64(min(extent, stride - 1 - cx)); dx++ {
+                    for dx := int(max(-extent, -cx)); dx <= min(extent, stride - 1 - cx); dx++ {
                         this.Blend((float64(cy) + dy) * float64(stride) + float64(cx) + dx, alpha, red, green, blue)
                     }
                 }
             } else if this.Line {
-                var direction float64 = func() float64 { if p.Spin == 0 && (p.Vx != 0 || p.Vy != 0) { return math.Atan2(float64(p.Vy), float64(p.Vx)) }; return p.Bearing + p.Age * p.Spin }(); _ = direction
+                var direction float64 = func() float64 { if p.Spin == 0.0 && (p.Vx != 0.0 || p.Vy != 0.0) { return math.Atan2(float64(p.Vy), float64(p.Vx)) }; return p.Bearing + p.Age * p.Spin }(); _ = direction
                 var cos float64 = math.Cos(float64(direction)); _ = cos
                 var sin float64 = math.Sin(float64(direction)); _ = sin
                 for j := int(-w / 2); j < w - w / 2; j++ {
@@ -275,7 +275,7 @@ func (this *GDParticleEmitter) Paint(graphics IGraphics, x int, y int) {
                         }
                     }
                 }
-            } else if p.Spin != 0 {
+            } else if p.Spin != 0.0 {
                 var cos float64 = math.Cos(float64(p.Age * p.Spin)); _ = cos
                 var sin float64 = math.Sin(float64(p.Age * p.Spin)); _ = sin
                 var radius int = int(math.Ceil(float64(math.Hypot(float64(w), float64(h)) / 2.0))); _ = radius

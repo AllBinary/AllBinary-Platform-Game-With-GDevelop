@@ -71,8 +71,8 @@ type GD0SpecialAnimationGlobals struct {
     TouchMotionGestureFactory *TouchMotionGestureFactory
     PROCESS_RELEASE string
     HighscoreSubmissionComplete bool
-    LandscapeBasesGDNode *GDNode
-    PortraitBasesGDNode *GDNode
+    LandscapeBasesGDNode IGDNode
+    PortraitBasesGDNode IGDNode
     Graphics IGraphics
     ENEMY_OBJECT_GROUPS_NAME string
     EnemyGroupInterface *Group
@@ -140,7 +140,7 @@ type GD0SpecialAnimationGlobals struct {
     CountGDInstanceGDGameLayerList IBasicArrayList
     BombTextNUMGDInstanceGDGameLayerList IBasicArrayList
     BaseGDInstanceGDGameLayerList IBasicArrayList
-    DestroyOutsideBehavior *GDBehavior
+    DestroyOutsideBehavior IGDBehavior
     Invader1CacheGDGameLayerList IBasicArrayList
     Invader2CacheGDGameLayerList IBasicArrayList
     Invader3CacheGDGameLayerList IBasicArrayList
@@ -191,10 +191,10 @@ type GD0SpecialAnimationGlobals struct {
     BOMB_MAX int
     BombFrequency int
     InvaderTimerTimeDelayHelper ITimeDelayHelper
-    MouseButtonGDNode_19564 *GDNode
+    MouseButtonGDNode_19564 IGDNode
     UFOTimerTimeDelayHelper ITimeDelayHelper
-    EventListenerInterfaceLastPoint *GDMotionGestureEventListener
-    LastPointGDNode *GDNode
+    EventListenerInterfaceLastPoint IGDMotionGestureEventListener
+    LastPointGDNode IGDNode
     InUseMotionEventListIndex int
     ProcessingMotionEventListIndex int
     MotionEventListOfList []IBasicArrayList
@@ -378,7 +378,7 @@ func (this *GD0SpecialAnimationGlobals) initFields() {
     this.RandomValue = 0
     this.BOMB_MAX = 0
     this.BombFrequency = 0
-    this.InvaderTimerTimeDelayHelper = NewTimeDelayHelper(int((1000 * this.GdUtil.Variable(this.DelayNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator))))
+    this.InvaderTimerTimeDelayHelper = NewTimeDelayHelper((1000 * this.GdUtil.Variable(this.DelayNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)))
     this.MouseButtonGDNode_19564 = this.GdNodeUtil.NULL_GDNODE
     this.UFOTimerTimeDelayHelper = NewTimeDelayHelper((1000 * 15))
     this.EventListenerInterfaceLastPoint = GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER
@@ -460,7 +460,7 @@ func NewGD0SpecialAnimationGlobals() *GD0SpecialAnimationGlobals {
     this := &amp;GD0SpecialAnimationGlobals{}
     this.GDSceneGlobals = *NewGDSceneGlobals()
     this.initFields()
-        var scale float32 = float32(GD0LayoutUtil_GetInstance().Scale); _ = scale
+        var scale float32 = GD0LayoutUtil_GetInstance().Scale; _ = scale
         var scaleLayout int = 1; _ = scaleLayout
         var scaleTouchButtons float32 = 1.0; _ = scaleTouchButtons
         this.Invader1GroupInterface = this.GroupFactory.GetNextGroupByName(this.INVADER1_OBJECT_NAME)
@@ -489,19 +489,19 @@ func NewGD0SpecialAnimationGlobals() *GD0SpecialAnimationGlobals {
         this.EnemyGDGameLayerRemoveListOfList.Add(this.Invader3RemoveList)
         this.EnemyCacheGDGameLayerListOfList.Add(this.Invader3CacheGDGameLayerList)
         var layerManagerEventHandler *LayerManagerEventHandler = LayerManagerEventHandler_GetInstance(); _ = layerManagerEventHandler
-        this.LayerManagerEventListener = NewLayoutSceneLayerManagerEventListener(this, this)
+        this.LayerManagerEventListener = NewGD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener(this, this)
         layerManagerEventHandler.AddListener(this.LayerManagerEventListener)
     return this
 }
 
 
 func (this *GD0SpecialAnimationGlobals) LayerManagerEventListenerRemove(layerInterface IAllBinaryLayer) {
-        if this.Invader1GDGameLayerDestroyedList.Contains(layerInterface) {
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment2">
-<xsl:text>            this.Invader1GDGameLayerDestroyedList.Remove(layerInterface)
+<xsl:text>        if this.Invader1GDGameLayerDestroyedList.Contains(layerInterface) {
+            this.Invader1GDGameLayerDestroyedList.Remove(layerInterface)
             if !this.Invader1CacheGDGameLayerList.Contains(layerInterface) {
                 this.Invader1CacheGDGameLayerList.Add(layerInterface)
             } else {
@@ -586,20 +586,20 @@ func (this *GD0SpecialAnimationGlobals) LayerManagerEventListenerRemove(layerInt
         }
 }
 
-type LayoutSceneLayerManagerEventListener struct {
+type GD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener struct {
     Outer *GD0SpecialAnimationGlobals
     LayerManagerEventListener
     GdGameGlobals *GD0SpecialAnimationGlobals
 }
 
 
-func (this *LayoutSceneLayerManagerEventListener) initFields() {
+func (this *GD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener) initFields() {
         
 }
     
 
-    func NewLayoutSceneLayerManagerEventListener(outer *GD0SpecialAnimationGlobals, gdGameGlobals *GD0SpecialAnimationGlobals) *LayoutSceneLayerManagerEventListener {
-        this := &amp;LayoutSceneLayerManagerEventListener{}
+    func NewGD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener(outer *GD0SpecialAnimationGlobals, gdGameGlobals *GD0SpecialAnimationGlobals) *GD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener {
+        this := &amp;GD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener{}
         this.Outer = outer
         this.LayerManagerEventListener = *NewLayerManagerEventListener()
         this.initFields()
@@ -609,7 +609,7 @@ func (this *LayoutSceneLayerManagerEventListener) initFields() {
     
 
     // throws Exception
-    func (this *LayoutSceneLayerManagerEventListener) OnDeleteLayerManagerEvent(layerManagerEvent *LayerManagerEvent) {
+    func (this *GD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener) OnDeleteLayerManagerEvent(layerManagerEvent *LayerManagerEvent) {
             var layerInterface IAllBinaryLayer = layerManagerEvent.GetLayerInterface(); _ = layerInterface
             this.GdGameGlobals.LayerManagerEventListenerRemove(layerInterface)
     }
@@ -704,9 +704,9 @@ type GD1SpecialAnimationGlobals struct {
     GdExtensionGDNodes *GDExtensionGDNodes
     SPRITE string
     TEXTOBJECT__TEXT string
-    MouseButtonGDNode_22392 *GDNode
-    EventListenerInterfaceLastPoint *GDMotionGestureEventListener
-    LastPointGDNode *GDNode
+    MouseButtonGDNode_22392 IGDNode
+    EventListenerInterfaceLastPoint IGDMotionGestureEventListener
+    LastPointGDNode IGDNode
     InUseMotionEventListIndex int
     ProcessingMotionEventListIndex int
     MotionEventListOfList []IBasicArrayList
@@ -827,7 +827,7 @@ func NewGD1SpecialAnimationGlobals() *GD1SpecialAnimationGlobals {
     this := &amp;GD1SpecialAnimationGlobals{}
     this.GDSceneGlobals = *NewGDSceneGlobals()
     this.initFields()
-        var scale float32 = float32(GD1LayoutUtil_GetInstance().Scale); _ = scale
+        var scale float32 = GD1LayoutUtil_GetInstance().Scale; _ = scale
         var scaleLayout int = 1; _ = scaleLayout
         var scaleTouchButtons float32 = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0); _ = scaleTouchButtons
         this.BackgroundGroupInterface = this.GroupFactory.GetNextGroupByName(this.BACKGROUND_OBJECT_NAME)
@@ -836,7 +836,7 @@ func NewGD1SpecialAnimationGlobals() *GD1SpecialAnimationGlobals {
         this.Instruction2GroupInterface = this.GroupFactory.GetNextGroupByName(this.INSTRUCTION2_OBJECT_NAME)
         this.Instruction1bGroupInterface = this.GroupFactory.GetNextGroupByName(this.INSTRUCTION1B_OBJECT_NAME)
         var layerManagerEventHandler *LayerManagerEventHandler = LayerManagerEventHandler_GetInstance(); _ = layerManagerEventHandler
-        this.LayerManagerEventListener = NewLayoutSceneLayerManagerEventListener(this, this)
+        this.LayerManagerEventListener = NewGD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener(this, this)
         layerManagerEventHandler.AddListener(this.LayerManagerEventListener)
     return this
 }
@@ -852,24 +852,24 @@ func (this *GD1SpecialAnimationGlobals) LayerManagerEventListenerRemove(layerInt
         }
 }
 
-type LayoutSceneLayerManagerEventListener struct {
+type GD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener struct {
     Outer *GD1SpecialAnimationGlobals
     LayerManagerEventListener
     GdGameGlobals *GD1SpecialAnimationGlobals
 }
 
 
-func (this *LayoutSceneLayerManagerEventListener) initFields() {
+func (this *GD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener) initFields() {
         
 }
     
 
-    func NewLayoutSceneLayerManagerEventListener(outer *GD1SpecialAnimationGlobals, gdGameGlobals *GD1SpecialAnimationGlobals) *LayoutSceneLayerManagerEventListener {
+    func NewGD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener(outer *GD1SpecialAnimationGlobals, gdGameGlobals *GD1SpecialAnimationGlobals) *GD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener {
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment4">
-<xsl:text>        this := &amp;LayoutSceneLayerManagerEventListener{}
+<xsl:text>        this := &amp;GD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener{}
         this.Outer = outer
         this.LayerManagerEventListener = *NewLayerManagerEventListener()
         this.initFields()
@@ -879,7 +879,7 @@ func (this *LayoutSceneLayerManagerEventListener) initFields() {
     
 
     // throws Exception
-    func (this *LayoutSceneLayerManagerEventListener) OnDeleteLayerManagerEvent(layerManagerEvent *LayerManagerEvent) {
+    func (this *GD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener) OnDeleteLayerManagerEvent(layerManagerEvent *LayerManagerEvent) {
             var layerInterface IAllBinaryLayer = layerManagerEvent.GetLayerInterface(); _ = layerInterface
             this.GdGameGlobals.LayerManagerEventListenerRemove(layerInterface)
     }

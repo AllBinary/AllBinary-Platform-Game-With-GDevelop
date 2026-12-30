@@ -45,7 +45,17 @@ var _ = unicode.IsDigit
 type GDAnimationBehaviorBaseFactory struct {
 }
 
-var GDAnimationBehaviorBaseFactory_Instance *GDAnimationBehaviorBaseFactory = NewGDAnimationBehaviorBaseFactory()
+// The Java class GDAnimationBehaviorBaseFactory has subclasses so its variables are this interface
+type IGDAnimationBehaviorBaseFactory interface {
+    GDAnimationBehaviorBaseFactory_() *GDAnimationBehaviorBaseFactory
+    Create() IGDAnimationBehaviorBase
+}
+
+func (this *GDAnimationBehaviorBaseFactory) GDAnimationBehaviorBaseFactory_() *GDAnimationBehaviorBaseFactory {
+    return this
+}
+
+var GDAnimationBehaviorBaseFactory_Instance IGDAnimationBehaviorBaseFactory = NewGDAnimationBehaviorBaseFactory()
 
 func NewGDAnimationBehaviorBaseFactory() *GDAnimationBehaviorBaseFactory {
     this := &GDAnimationBehaviorBaseFactory{}
@@ -53,12 +63,12 @@ func NewGDAnimationBehaviorBaseFactory() *GDAnimationBehaviorBaseFactory {
 }
 
 
-func GDAnimationBehaviorBaseFactory_GetInstance() *GDAnimationBehaviorBaseFactory {
+func GDAnimationBehaviorBaseFactory_GetInstance() IGDAnimationBehaviorBaseFactory {
         return GDAnimationBehaviorBaseFactory_Instance
 }
 
 
-func (this *GDAnimationBehaviorBaseFactory) Create() *GDAnimationBehaviorBase {
+func (this *GDAnimationBehaviorBaseFactory) Create() IGDAnimationBehaviorBase {
         return GDAnimationBehaviorBase_GetInstance()
 }
 

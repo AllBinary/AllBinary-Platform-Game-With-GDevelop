@@ -54,7 +54,7 @@ func (this *GDRelativePointer) initFields() {
     
     
     
-    this.TouchSpeed = float64(GDRelativePointer_DEFAULT_TOUCH_SPEED)
+    this.TouchSpeed = GDRelativePointer_DEFAULT_TOUCH_SPEED
 }
 
 func NewGDRelativePointer() *GDRelativePointer {
@@ -97,7 +97,7 @@ func (this *GDRelativePointer) Reset() {
         this.Exit()
         this.Contact = false
         this.Sampled = false
-        this.TouchSpeed = float64(GDRelativePointer_DEFAULT_TOUCH_SPEED)
+        this.TouchSpeed = GDRelativePointer_DEFAULT_TOUCH_SPEED
 }
 
 

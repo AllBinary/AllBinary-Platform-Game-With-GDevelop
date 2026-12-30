@@ -57,8 +57,8 @@ type GDGameInputProcessor struct {
     PlayerGameInput IPlayerGameInput
 }
 
-var GDGameInputProcessor_LETTER_SCENES *WeakHashMap[*GDSceneGlobals, *ConcurrentLinkedQueue[int]] = NewWeakHashMap()
-var GDGameInputProcessor_NO_LETTERS *ConcurrentLinkedQueue[int] = NewConcurrentLinkedQueue()
+var GDGameInputProcessor_LETTER_SCENES *JavaTypedMap[IGDSceneGlobals, *ConcurrentLinkedQueue[int]] = NewJavaTypedMap[IGDSceneGlobals, *ConcurrentLinkedQueue[int]]()
+var GDGameInputProcessor_NO_LETTERS *ConcurrentLinkedQueue[int] = NewConcurrentLinkedQueue[int]()
 var GDGameInputProcessor_ActiveLetters *ConcurrentLinkedQueue[int] = GDGameInputProcessor_NO_LETTERS
 var GDGameInputProcessor_BoundLetters int
 var GDGameInputProcessor_SPACE *PhysicalKey = NewPhysicalKey(32)
@@ -96,7 +96,7 @@ func GDGameInputProcessor_EnqueueBoundLetter(letter int, down bool) bool {
 }
 
 
-func GDGameInputProcessor_RegisterLetterInput(scene *GDSceneGlobals) {
+func GDGameInputProcessor_RegisterLetterInput(scene IGDSceneGlobals) {
         { // synchronized (GDGameInputProcessor_LETTER_SCENES)
             if !GDGameInputProcessor_LETTER_SCENES.ContainsKey(scene) {
                 GDGameInputProcessor_LETTER_SCENES.Put(scene, NewConcurrentLinkedQueue())
@@ -116,16 +116,16 @@ func GDGameInputProcessor_EnqueueLetter(letter int, down bool) bool {
 
 
 // throws Exception
-func (this *GDGameInputProcessor) ProcessLetters(globals *GDSceneGlobals, manager IAllBinaryLayerManager) {
+func (this *GDGameInputProcessor) ProcessLetters(globals IGDSceneGlobals, manager IAllBinaryLayerManager) {
         var events *ConcurrentLinkedQueue[int]; _ = events
-        var polled int = globals.Instructions.PolledLetterMask(); _ = polled
+        var polled int = globals.GDSceneGlobals_().Instructions.PolledLetterMask(); _ = polled
         { // synchronized (GDGameInputProcessor_LETTER_SCENES)
             if polled != 0 && !GDGameInputProcessor_LETTER_SCENES.ContainsKey(globals) {
                 GDGameInputProcessor_RegisterLetterInput(globals)
             }
             if !GDGameInputProcessor_LETTER_SCENES.ContainsKey(globals) {
-                for key := int(int('a')); key <= 'z' && key < len(globals.InputProcessorArray); key++ {
-                    if func() bool { _, ok := any(globals.InputProcessorArray[key]).(*GDRGameInputProcessor); return ok }() {
+                for key := int(int('a')); key <= 'z' && key < len(globals.GDSceneGlobals_().InputProcessorArray); key++ {
+                    if func() bool { _, ok := any(globals.GDSceneGlobals_().InputProcessorArray[key]).(*GDRGameInputProcessor); return ok }() {
                         GDGameInputProcessor_RegisterLetterInput(globals)
                         break
                     }
@@ -144,16 +144,16 @@ func (this *GDGameInputProcessor) ProcessLetters(globals *GDSceneGlobals, manage
             GDGameInputProcessor_BoundLetters = 0
             return
         }
-        var edge int = events.Poll(); _ = edge
+        var edge int = Java_CollectionValue[int](events.Poll()); _ = edge
         if edge != 0 {
             var letter int = max(edge, -(edge)); _ = letter
-            globals.Instructions.Key(letter, edge > 0)
+            globals.GDSceneGlobals_().Instructions.Key(letter, edge > 0)
             this.HeldLetters[letter - 'A'] = edge > 0
         }
         var bindings int = polled; _ = bindings
         for i := int(0); i < len(this.HeldLetters); i++ {
             var code int = 'a' + i; _ = code
-            if code >= len(globals.InputProcessorArray) || !(func() bool { _, ok := any(globals.InputProcessorArray[code]).(*GDRGameInputProcessor); return ok }()) {
+            if code >= len(globals.GDSceneGlobals_().InputProcessorArray) || !(func() bool { _, ok := any(globals.GDSceneGlobals_().InputProcessorArray[code]).(*GDRGameInputProcessor); return ok }()) {
                 continue
             }
             bindings |= int(1) << i
@@ -163,9 +163,9 @@ func (this *GDGameInputProcessor) ProcessLetters(globals *GDSceneGlobals, manage
             }
             var key *GameKeyEvent = GameKeyEvent_CreateEvent(this, 0, code); _ = key
             if released {
-                globals.InputProcessorArray[code].ProcessReleasedEvent(manager, key)
+                globals.GDSceneGlobals_().InputProcessorArray[code].ProcessReleasedEvent(manager, key)
             } else {
-                globals.InputProcessorArray[code].ProcessEvent(manager, key)
+                globals.GDSceneGlobals_().InputProcessorArray[code].ProcessEvent(manager, key)
             }
         }
         GDGameInputProcessor_BoundLetters = bindings
@@ -216,7 +216,7 @@ func (this *GDGameInputProcessor) Process(allbinaryLayerManager IAllBinaryLayerM
         if specialAnimation == SpecialAnimation_GetInstance() {
             return
         }
-        var globals *GDSceneGlobals = (func() *GDSpecialAnimation { value := any(specialAnimation); if value == nil { var zero *GDSpecialAnimation; return zero }; return value.(*GDSpecialAnimation) }()).GetGlobals(); _ = globals
+        var globals IGDSceneGlobals = (func() IGDSpecialAnimation { value := any(specialAnimation); if value == nil { var zero IGDSpecialAnimation; return zero }; return value.(IGDSpecialAnimation) }()).GetGlobals(); _ = globals
         this.ProcessLetters(globals, allbinaryLayerManager)
         GDGameInputProcessor_SPACE.Process(globals, allbinaryLayerManager, this.PhysicalSpace)
         GDGameInputProcessor_CONTROL.Process(globals, allbinaryLayerManager, this.PhysicalControl)
@@ -227,29 +227,29 @@ func (this *GDGameInputProcessor) Process(allbinaryLayerManager IAllBinaryLayerM
         var size int = this.GameKeyEventList.Size(); _ = size
         for index := int(0); index < size; index++ {
             gameKeyEvent = func() *GameKeyEvent { value := any(this.GameKeyEventList.Get(index)); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }()
-            globals.Instructions.Key(gameKeyEvent.GetKey(), true)
-            globals.InputProcessorArray[gameKeyEvent.GetKey()].ProcessEvent(allbinaryLayerManager, gameKeyEvent)
+            globals.GDSceneGlobals_().Instructions.Key(gameKeyEvent.GetKey(), true)
+            globals.GDSceneGlobals_().InputProcessorArray[gameKeyEvent.GetKey()].ProcessEvent(allbinaryLayerManager, gameKeyEvent)
         }
         var size2 int = this.RemovalGameKeyEventList.Size(); _ = size2
         for index := int(0); index < size2; index++ {
             gameKeyEvent = func() *GameKeyEvent { value := any(this.RemovalGameKeyEventList.Get(index)); if value == nil { var zero *GameKeyEvent; return zero }; return value.(*GameKeyEvent) }()
-            globals.Instructions.Key(gameKeyEvent.GetKey(), false)
-            globals.InputProcessorArray[gameKeyEvent.GetKey()].ProcessReleasedEvent(allbinaryLayerManager, gameKeyEvent)
+            globals.GDSceneGlobals_().Instructions.Key(gameKeyEvent.GetKey(), false)
+            globals.GDSceneGlobals_().InputProcessorArray[gameKeyEvent.GetKey()].ProcessReleasedEvent(allbinaryLayerManager, gameKeyEvent)
         }
         var keyAsInteger int; _ = keyAsInteger
         var size3 int = this.KeyEventList.Size(); _ = size3
         if size3 > 0 {
             keyAsInteger = func() int { value := any(this.KeyEventList.Get(0)); if value == nil { var zero int; return zero }; return value.(int) }()
-            globals.AnyKeyProcessorArray[0].Process(allbinaryLayerManager, keyAsInteger)
+            globals.GDSceneGlobals_().AnyKeyProcessorArray[0].Process(allbinaryLayerManager, keyAsInteger)
         }
         for index := int(0); index < size3; index++ {
             keyAsInteger = func() int { value := any(this.KeyEventList.Get(index)); if value == nil { var zero int; return zero }; return value.(int) }()
-            globals.UnmappedInputProcessorArray[int(keyAsInteger)].Process(allbinaryLayerManager, keyAsInteger)
+            globals.GDSceneGlobals_().UnmappedInputProcessorArray[int(keyAsInteger)].Process(allbinaryLayerManager, keyAsInteger)
         }
         var size4 int = this.RemovalKeyEventList.Size(); _ = size4
         for index := int(0); index < size4; index++ {
             keyAsInteger = func() int { value := any(this.RemovalKeyEventList.Get(index)); if value == nil { var zero int; return zero }; return value.(int) }()
-            globals.UnmappedInputProcessorArray[int(keyAsInteger)].ProcessReleased(allbinaryLayerManager, keyAsInteger)
+            globals.GDSceneGlobals_().UnmappedInputProcessorArray[int(keyAsInteger)].ProcessReleased(allbinaryLayerManager, keyAsInteger)
         }
         this.ProcessInput(allbinaryLayerManager)
 }
@@ -294,7 +294,7 @@ type PhysicalKey struct {
 
 func (this *PhysicalKey) initFields() {
         
-        this.Edges = NewConcurrentLinkedQueue()
+        this.Edges = NewConcurrentLinkedQueue[bool]()
         
         
 }
@@ -318,9 +318,9 @@ func (this *PhysicalKey) initFields() {
     
 
     // throws Exception
-    func (this *PhysicalKey) Process(globals *GDSceneGlobals, manager IAllBinaryLayerManager, key *GameKeyEvent) {
-            var hasHandler bool = func() bool { _, ok := any(globals.InputProcessorArray[this.Code]).(*GDRGameInputProcessor); return ok }(); _ = hasHandler
-            if !hasHandler && !globals.Instructions.PollsPhysicalKey(this.Code) {
+    func (this *PhysicalKey) Process(globals IGDSceneGlobals, manager IAllBinaryLayerManager, key *GameKeyEvent) {
+            var hasHandler bool = func() bool { _, ok := any(globals.GDSceneGlobals_().InputProcessorArray[this.Code]).(*GDRGameInputProcessor); return ok }(); _ = hasHandler
+            if !hasHandler && !globals.GDSceneGlobals_().Instructions.PollsPhysicalKey(this.Code) {
                 if this.Bound {
                     this.Bound = false
                     this.Edges.Clear()
@@ -329,16 +329,16 @@ func (this *PhysicalKey) initFields() {
                 return
             }
             this.Bound = true
-            var edge bool = this.Edges.Poll(); _ = edge
+            var edge bool = Java_CollectionValue[bool](this.Edges.Poll()); _ = edge
             if edge != false {
                 this.Held = edge
-                globals.Instructions.Key(this.Code, this.Held)
+                globals.GDSceneGlobals_().Instructions.Key(this.Code, this.Held)
                 if !this.Held && hasHandler {
-                    globals.InputProcessorArray[this.Code].ProcessReleasedEvent(manager, key)
+                    globals.GDSceneGlobals_().InputProcessorArray[this.Code].ProcessReleasedEvent(manager, key)
                 }
             }
             if this.Held && hasHandler {
-                globals.InputProcessorArray[this.Code].ProcessEvent(manager, key)
+                globals.GDSceneGlobals_().InputProcessorArray[this.Code].ProcessEvent(manager, key)
             }
     }
 

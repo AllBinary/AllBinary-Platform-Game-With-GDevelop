@@ -82,7 +82,7 @@ func (this *GD0SpecialAnimationExternalLayoutGDNodes) CreateSpecialAnimationImag
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + "GD0SpecialAnimationImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + "GD0SpecialAnimationImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
                 }
             }()
             tryControl1, tryResult1 = 1, GD0SpecialAnimationImageResources_GetInstanceOrCreate(); return
@@ -206,7 +206,7 @@ func (this *GD1SpecialAnimationExternalLayoutGDNodes) CreateSpecialAnimationImag
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + "GD1SpecialAnimationImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + "GD1SpecialAnimationImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
                 }
             }()
             tryControl1, tryResult1 = 1, GD1SpecialAnimationImageResources_GetInstanceOrCreate(); return

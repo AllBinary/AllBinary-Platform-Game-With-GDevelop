@@ -235,7 +235,7 @@ func (this *GDGameGameCanvas) SetGameState(gameState *GameState) {
 }
 
 
-func (this *GDGameGameCanvas) Draw(graphics IGraphics) {
+func (this *GDGameGameCanvas) Draw_Java(graphics IGraphics) {
         this.Clear(graphics)
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.GameLayerManager.GetForegroundBasicColor())
         this.GameLayerManager.Paint(graphics, 0, 0)

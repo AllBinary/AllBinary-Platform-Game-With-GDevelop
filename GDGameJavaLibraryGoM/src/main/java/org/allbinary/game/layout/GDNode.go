@@ -45,10 +45,52 @@ var _ = unicode.IsDigit
 type GDNode struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
-    NodeStatsFactory *BaseGDNodeStats
+    NodeStatsFactory IBaseGDNodeStats
     CurrentRunnable Runnable
     MatchedForElse bool
     Name int
+}
+
+// The Java class GDNode has subclasses so its variables are this interface
+type IGDNode interface {
+    GDNode_() *GDNode
+    Init()
+    Reset()
+    Process() bool
+    ProcessExtensionParams(objecArray []any, intArray []int, longArray []int64, floatArray []float32) bool
+    ProcessStats()
+    ProcessStatsE()
+    ProcessReleased(args ...any) bool
+    ProcessReleasedStats(args ...any)
+    ProcessGameKey(gameKeyEvent *GameKeyEvent) bool
+    ProcessKeyAsInteger(keyAsInteger int) bool
+    ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool
+    ProcessScrolling(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool
+    ProcessMotionStats(motionGestureEvent *MotionGestureEvent)
+    ProcessIndex(index int) bool
+    ProcessIndexStats(index int)
+    ProcessEnd()
+    ProcessIndexEnd(index int, createIndex int)
+    ProcessEndStats()
+    ProcessCreate() bool
+    ProcessCreateWithGDObject(gdObject IGDObject) bool
+    ProcessCreateByName(gdObject IGDObject, createString string, createIndex int) bool
+    ProcessCreateGD(gameLayerArray []IGDGameLayer) bool
+    ProcessCreateStats(gdObject IGDObject)
+    ProcessGD(gameLayerArray []IGDGameLayer) bool
+    ProcessGDStats(gameLayerArray []IGDGameLayer)
+    ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int)
+    ProcessGDObject(gdObject IGDObject, x int, y int)
+    ProcessSub()
+    ProcessMotionSub(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput)
+    ProcessArraySub(gameLayerArray []IGDGameLayer)
+    ProcessC() bool
+    GetReturnValue() any
+    GetName() int64
+}
+
+func (this *GDNode) GDNode_() *GDNode {
+    return this
 }
 
 
@@ -135,8 +177,8 @@ func (this *GDNode) ProcessReleasedStats(args ...any) {
             this.ProcessReleasedStats_1()
             return
         }
-        if len(args) == 1 && Java_IsArg[*GDObject](args[0], pass) {
-            this.ProcessReleasedStats_2(Java_Arg[*GDObject](args[0]))
+        if len(args) == 1 && Java_IsArg[IGDObject](args[0], pass) {
+            this.ProcessReleasedStats_2(Java_Arg[IGDObject](args[0]))
             return
         }
     }
@@ -223,7 +265,7 @@ func (this *GDNode) ProcessCreate() bool {
 
 
 // throws Exception
-func (this *GDNode) ProcessCreateWithGDObject(gdObject *GDObject) bool {
+func (this *GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
         if true {
             panic(errors.New(fmt.Sprint()))
         }
@@ -232,7 +274,7 @@ func (this *GDNode) ProcessCreateWithGDObject(gdObject *GDObject) bool {
 
 
 // throws Exception
-func (this *GDNode) ProcessCreateByName(gdObject *GDObject, createString string, createIndex int) bool {
+func (this *GDNode) ProcessCreateByName(gdObject IGDObject, createString string, createIndex int) bool {
         if true {
             panic(errors.New(fmt.Sprint()))
         }
@@ -241,7 +283,7 @@ func (this *GDNode) ProcessCreateByName(gdObject *GDObject, createString string,
 
 
 // throws Exception
-func (this *GDNode) ProcessCreateGD(gameLayerArray []*GDGameLayer) bool {
+func (this *GDNode) ProcessCreateGD(gameLayerArray []IGDGameLayer) bool {
         if true {
             panic(errors.New(fmt.Sprint()))
         }
@@ -249,34 +291,34 @@ func (this *GDNode) ProcessCreateGD(gameLayerArray []*GDGameLayer) bool {
 }
 
 
-func (this *GDNode) ProcessCreateStats(gdObject *GDObject) {
+func (this *GDNode) ProcessCreateStats(gdObject IGDObject) {
         this.NodeStatsFactory.Push(10, this.Name)
 }
 
 
-func (this *GDNode) ProcessReleasedStats_2(gdObject *GDObject) {
+func (this *GDNode) ProcessReleasedStats_2(gdObject IGDObject) {
         this.NodeStatsFactory.Push(11, this.Name)
 }
 
 
 // throws Exception
-func (this *GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+func (this *GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
         this.ProcessGDStats(gameLayerArray)
         return false
 }
 
 
-func (this *GDNode) ProcessGDStats(gameLayerArray []*GDGameLayer) {
+func (this *GDNode) ProcessGDStats(gameLayerArray []IGDGameLayer) {
         this.NodeStatsFactory.Push(14, this.Name)
 }
 
 
-func (this *GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
+func (this *GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
         panic(errors.New(fmt.Sprint()))
 }
 
 
-func (this *GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+func (this *GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -294,7 +336,7 @@ func (this *GDNode) ProcessMotionSub(motionGestureEvent *MotionGestureEvent, las
 
 
 // throws Exception
-func (this *GDNode) ProcessArraySub(gameLayerArray []*GDGameLayer) {
+func (this *GDNode) ProcessArraySub(gameLayerArray []IGDGameLayer) {
         panic(errors.New(fmt.Sprint()))
 }
 

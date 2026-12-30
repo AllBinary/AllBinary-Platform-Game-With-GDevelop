@@ -29,15 +29,15 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDInstructionVariables struct {
-    Dynamic *WeakHashMap[any, *HashMap]
-    Fields *HashMap
+    Dynamic *JavaTypedMap[any, *JavaTypedMap[string, any]]
+    Fields *JavaTypedMap[reflect.Type, *JavaTypedMap[string, *Field]]
     Removed any
 }
 
 
 func (this *GDInstructionVariables) initFields() {
-    this.Dynamic = NewWeakHashMap()
-    this.Fields = NewHashMap()
+    this.Dynamic = NewJavaTypedMap[any, *JavaTypedMap[string, any]]()
+    this.Fields = NewJavaTypedMap[reflect.Type, *JavaTypedMap[string, *Field]]()
     this.Removed = new(struct{})
 }
 
@@ -56,7 +56,7 @@ func (this *GDInstructionVariables) Reset() {
 func (this *GDInstructionVariables) Field(owner any, key string) *Field {
         var type_ reflect.Type = reflect.TypeOf(owner); _ = type_
         if !this.Fields.ContainsKey(type_) {
-            var names *HashMap = NewHashMap(); _ = names
+            var names *JavaTypedMap[string, *Field] = NewJavaTypedMap[string, *Field](); _ = names
             /* Otherwise - statement - ForEachStmt */
             this.Fields.Put(type_, names)
         }
@@ -99,8 +99,8 @@ func (this *GDInstructionVariables) Get(owner any, path string) any {
         }
         var field *Field = this.Field(owner, path); _ = field
         if field == nil {
-            if func() bool { _, ok := any(owner).(*GDVariableNames); return ok }() {
-                var value any = (func() *GDVariableNames { value := any(owner); if value == nil { var zero *GDVariableNames; return zero }; return value.(*GDVariableNames) }()).GetVariableByName(path); _ = value
+            if func() bool { _, ok := any(owner).(GDVariableNames); return ok }() {
+                var value any = (func() GDVariableNames { value := any(owner); if value == nil { var zero GDVariableNames; return zero }; return value.(GDVariableNames) }()).GetVariableByName(path); _ = value
                 if value != GDVariableNameUtil_GetInstance().NOT_FOUND {
                     return value
                 }
@@ -157,7 +157,7 @@ func (this *GDInstructionVariables) Set(owner any, path string, value any) {
         if dot > 0 {
             var name string = path[0:dot]; _ = name
             if !this.Has(owner, name) {
-                this.Set(owner, name, NewHashMap())
+                this.Set(owner, name, NewJavaTypedMap[string, any]())
             }
             this.Set(this.Get(owner, name), path[dot + 1:], value)
             return
@@ -165,7 +165,7 @@ func (this *GDInstructionVariables) Set(owner any, path string, value any) {
         if (reflect.TypeOf(owner).Kind() == reflect.Slice) && unicode.IsDigit(rune(path[0])) && value != this.Removed {
             var index int = Java_ParseInt(path); _ = index
             if index >= 0 && index < Array_GetLength(owner) {
-                Array_Set(owner, index, GDInstructionVariables_Convert(reflect.TypeOf(owner).GetComponentType(), value))
+                Array_Set(owner, index, GDInstructionVariables_Convert(reflect.TypeOf(owner).Elem(), value))
                 return
             }
         }
@@ -179,10 +179,10 @@ func (this *GDInstructionVariables) Set(owner any, path string, value any) {
             return
         }
         var field *Field = this.Field(owner, path); _ = field
-        if field == nil && value != this.Removed && func() bool { _, ok := any(owner).(*GDVariableNames); return ok }() && (func() *GDVariableNames { value := any(owner); if value == nil { var zero *GDVariableNames; return zero }; return value.(*GDVariableNames) }()).SetVariableByName(path, value) {
+        if field == nil && value != this.Removed && func() bool { _, ok := any(owner).(GDVariableNames); return ok }() && (func() GDVariableNames { value := any(owner); if value == nil { var zero GDVariableNames; return zero }; return value.(GDVariableNames) }()).SetVariableByName(path, value) {
             return
         }
-        if field != nil && value != this.Removed && !Modifier_IsFinal(field.GetModifiers()) && (!field.GetType().IsPrimitive() || !(func() bool { _, ok := any(value).(string); return ok }())) && (!(reflect.TypeOf(value).Kind() == reflect.Slice) || field.GetType().IsAssignableFrom(reflect.TypeOf(value))) {
+        if field != nil && value != this.Removed && !Modifier_IsFinal(field.GetModifiers()) && (!Java_IsPrimitiveType(field.GetType()) || !(func() bool { _, ok := any(value).(string); return ok }())) && (!(reflect.TypeOf(value).Kind() == reflect.Slice) || field.GetType().IsAssignableFrom(reflect.TypeOf(value))) {
             field.Set(owner, GDInstructionVariables_Convert(field.GetType(), value))
             if this.Dynamic.ContainsKey(owner) {
                 this.Dynamic.Get(owner).Remove(path)
@@ -195,7 +195,7 @@ func (this *GDInstructionVariables) Set(owner any, path string, value any) {
 
 func (this *GDInstructionVariables) PutDynamic(owner any, path string, value any) {
         if !this.Dynamic.ContainsKey(owner) {
-            this.Dynamic.Put(owner, NewHashMap())
+            this.Dynamic.Put(owner, NewJavaTypedMap[string, any]())
         }
         this.Dynamic.Get(owner).Put(path, value)
 }
@@ -218,7 +218,7 @@ func (this *GDInstructionVariables) AppendAll(owner any, source string, name str
         }
         var start int = Array_GetLength(target); _ = start
         var size int = Array_GetLength(array); _ = size
-        var result any = Array_NewInstance(reflect.TypeOf(target).GetComponentType(), start + size); _ = result
+        var result any = Array_NewInstance(reflect.TypeOf(target).Elem(), start + size); _ = result
         reflect.Copy(reflect.ValueOf(result).Slice(0, 0 + start), reflect.ValueOf(target).Slice(0, 0 + start))
         for i := int(0); i < size; i++ {
             var value any = Array_Get(array, i); _ = value
@@ -360,7 +360,7 @@ func (this *GDInstructionVariables) RemoveAt(owner any, path string, index int) 
             (func() *ArrayList { value := any(current); if value == nil { var zero *ArrayList; return zero }; return value.(*ArrayList) }()).Remove(position)
             return
         }
-        this.Resize(owner, path, position, 0, false)
+        this.Resize(owner, path, position, 0.0, false)
 }
 
 
@@ -386,7 +386,7 @@ func (this *GDInstructionVariables) Resize(owner any, name string, index int, nu
             }
             return
         }
-        var type_ reflect.Type = reflect.TypeOf(array).GetComponentType(); _ = type_
+        var type_ reflect.Type = reflect.TypeOf(array).Elem(); _ = type_
         if type_ == nil {
             panic(errors.New(fmt.Sprint("Expected array " + name)))
         }
@@ -409,8 +409,8 @@ func (this *GDInstructionVariables) Collect(owner any, anyType string, layers *A
             this.CollectList(func() IBasicArrayList { value := any(this.Get(owner, list)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(), layers)
         } else if this.Has(owner, list + "OfList") {
             this.CollectList(func() IBasicArrayList { value := any(this.Get(owner, list + "OfList")); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(), layers)
-        } else if func() bool { _, ok := any(owner).(*GDSceneGlobals); return ok }() {
-            var state *GDInstructionState = (func() *GDSceneGlobals { value := any(owner); if value == nil { var zero *GDSceneGlobals; return zero }; return value.(*GDSceneGlobals) }()).Instructions; _ = state
+        } else if func() bool { _, ok := any(owner).(IGDSceneGlobals); return ok }() {
+            var state *GDInstructionState = (func() IGDSceneGlobals { value := any(owner); if value == nil { var zero IGDSceneGlobals; return zero }; return value.(IGDSceneGlobals) }()).GDSceneGlobals_().Instructions; _ = state
             if state.LayerListMap.ContainsKey(anyType) {
                 this.CollectList(state.LayerListMap.Get(anyType), layers)
             }
@@ -421,8 +421,8 @@ func (this *GDInstructionVariables) Collect(owner any, anyType string, layers *A
 func (this *GDInstructionVariables) CollectList(list IBasicArrayList, layers *ArrayList) {
         for index := int(0); index < list.Size(); index++ {
             var element any = list.Get(index); _ = element
-            if func() bool { _, ok := any(element).(*GDGameLayer); return ok }() {
-                layers.Add(func() *GDGameLayer { value := any(element); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }())
+            if func() bool { _, ok := any(element).(IGDGameLayer); return ok }() {
+                layers.Add(func() IGDGameLayer { value := any(element); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
             } else if func() bool { _, ok := any(element).(IBasicArrayList); return ok }() {
                 this.CollectList(func() IBasicArrayList { value := any(element); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(), layers)
             }

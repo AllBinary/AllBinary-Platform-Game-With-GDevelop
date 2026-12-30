@@ -43,8 +43,21 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDTwodBehavior struct {
-    AnimationBehavior *GDAnimationBehaviorBase
+    AnimationBehavior IGDAnimationBehaviorBase
     RotationRemainder float32
+}
+
+// The Java class GDTwodBehavior has subclasses so its variables are this interface
+type IGDTwodBehavior interface {
+    GDTwodBehavior_() *GDTwodBehavior
+    Process(gdObject IGDObject, rotationAnimation IRotationAnimation)
+    Reset(gameLayer IGDGameLayer, gdObject IGDObject)
+    UpdateRotation(gameLayer IGDGameLayer, timeDelta int64)
+    GetAnimationBehavior() IGDAnimationBehaviorBase
+}
+
+func (this *GDTwodBehavior) GDTwodBehavior_() *GDTwodBehavior {
+    return this
 }
 
 
@@ -54,7 +67,7 @@ func (this *GDTwodBehavior) initFields() {
 }
 
 
-func NewGDTwodBehavior(animationBehavior *GDAnimationBehaviorBase) *GDTwodBehavior {
+func NewGDTwodBehavior(animationBehavior IGDAnimationBehaviorBase) *GDTwodBehavior {
     this := &GDTwodBehavior{}
     this.initFields()
         this.AnimationBehavior = animationBehavior
@@ -62,24 +75,24 @@ func NewGDTwodBehavior(animationBehavior *GDAnimationBehaviorBase) *GDTwodBehavi
 }
 
 
-func (this *GDTwodBehavior) Process(gdObject *GDObject, rotationAnimation IRotationAnimation) {
+func (this *GDTwodBehavior) Process(gdObject IGDObject, rotationAnimation IRotationAnimation) {
 }
 
 
 // throws Exception
-func (this *GDTwodBehavior) Reset(gameLayer *GDGameLayer, gdObject *GDObject) {
+func (this *GDTwodBehavior) Reset(gameLayer IGDGameLayer, gdObject IGDObject) {
         this.RotationRemainder = 0.0
         this.AnimationBehavior.Set(gameLayer, gdObject)
 }
 
 
-func (this *GDTwodBehavior) UpdateRotation(gameLayer *GDGameLayer, timeDelta int64) {
-        var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
-        var newPortion float32 = (gdObject.RotationP * timeDelta / 1000); _ = newPortion
+func (this *GDTwodBehavior) UpdateRotation(gameLayer IGDGameLayer, timeDelta int64) {
+        var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
+        var newPortion float32 = (gdObject.GDObject_().RotationP * float32(timeDelta) / 1000); _ = newPortion
         this.RotationRemainder = this.RotationRemainder + newPortion
         var angleAdjustment int16 = int16(this.RotationRemainder); _ = angleAdjustment
         if int(angleAdjustment) != 0 {
-            var adjustedAngle2 int = int(gdObject.AngleP) + int(angleAdjustment); _ = adjustedAngle2
+            var adjustedAngle2 int = int(gdObject.GDObject_().AngleP) + int(angleAdjustment); _ = adjustedAngle2
             for adjustedAngle2 > 359 {
                 adjustedAngle2 -= 360
             }
@@ -87,7 +100,7 @@ func (this *GDTwodBehavior) UpdateRotation(gameLayer *GDGameLayer, timeDelta int
                 adjustedAngle2 += 360
             }
             gdObject.SetAngle(int16(adjustedAngle2))
-            gdObject.AngleP = int16(adjustedAngle2)
+            gdObject.GDObject_().AngleP = int16(adjustedAngle2)
             this.GetAnimationBehavior().SetRotation(gameLayer, angleAdjustment)
             this.RotationRemainder -= float32(angleAdjustment)
         } else {
@@ -95,7 +108,7 @@ func (this *GDTwodBehavior) UpdateRotation(gameLayer *GDGameLayer, timeDelta int
 }
 
 
-func (this *GDTwodBehavior) GetAnimationBehavior() *GDAnimationBehaviorBase {
+func (this *GDTwodBehavior) GetAnimationBehavior() IGDAnimationBehaviorBase {
         return this.AnimationBehavior
 }
 

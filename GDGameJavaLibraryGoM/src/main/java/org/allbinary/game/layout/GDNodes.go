@@ -59,21 +59,21 @@ func NewGDNodes() *GDNodes {
 
 
 func (this *GDNodes) Process() {
-        var gdNode *GDNode; _ = gdNode
+        var gdNode IGDNode; _ = gdNode
         var size2 int = this.RunnableList.Size(); _ = size2
         for index := int(0); index < size2; index++ {
-            gdNode = func() *GDNode { value := any(this.RunnableList.Get(index)); if value == nil { var zero *GDNode; return zero }; return value.(*GDNode) }()
-            gdNode.CurrentRunnable.Run()
+            gdNode = func() IGDNode { value := any(this.RunnableList.Get(index)); if value == nil { var zero IGDNode; return zero }; return value.(IGDNode) }()
+            gdNode.GDNode_().CurrentRunnable.Run()
         }
 }
 
 
 func (this *GDNodes) Clear() {
-        var gdNode *GDNode; _ = gdNode
+        var gdNode IGDNode; _ = gdNode
         var size2 int = this.RunnableList.Size(); _ = size2
         for index := int(0); index < size2; index++ {
-            gdNode = func() *GDNode { value := any(this.RunnableList.Get(index)); if value == nil { var zero *GDNode; return zero }; return value.(*GDNode) }()
-            gdNode.CurrentRunnable = NullRunnable_GetInstance()
+            gdNode = func() IGDNode { value := any(this.RunnableList.Get(index)); if value == nil { var zero IGDNode; return zero }; return value.(IGDNode) }()
+            gdNode.GDNode_().CurrentRunnable = NullRunnable_GetInstance()
         }
 }
 

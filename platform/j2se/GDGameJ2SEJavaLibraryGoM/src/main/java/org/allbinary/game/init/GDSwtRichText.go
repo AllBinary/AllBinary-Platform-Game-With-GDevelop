@@ -30,19 +30,19 @@ var _ = unicode.IsDigit
 
 // Lay out styled labels into transparent pixels for the existing game graphics surface. 
 type GDSwtRichText struct {
-    Renderer
-    Cache *WeakHashMap[*GDRichText, *GDSwtRichText_Frame]
+    GDRichText__Renderer
+    Cache *JavaTypedMap[*GDRichText, *GDSwtRichText_Frame]
 }
 
 var GDSwtRichText_CONTEXT *FontRenderContext = NewFontRenderContext(NewAffineTransform(), true, true)
 
 func (this *GDSwtRichText) initFields() {
-    this.Cache = NewWeakHashMap()
+    this.Cache = NewJavaTypedMap[*GDRichText, *GDSwtRichText_Frame]()
 }
 
 func NewGDSwtRichText() *GDSwtRichText {
     this := &GDSwtRichText{}
-    this.Renderer = *NewRenderer()
+    this.GDRichText__Renderer = *NewGDRichText__Renderer()
     this.initFields()
     return this
 }
@@ -51,7 +51,7 @@ func NewGDSwtRichText() *GDSwtRichText {
 func GDSwtRichText_Parse(source string, base *GDRichText, spans *ArrayList) string {
         var stack *ArrayList = NewArrayList(); _ = stack
         var plain *strings.Builder = &strings.Builder{}; _ = plain
-        var current *GDSwtRichText_Span = NewGDSwtRichText_Span(base); _ = current
+        var current *Span = NewSpan(base); _ = current
         for i := int(0); i < len(source); i++ {
             var ch rune = rune(source[i]); _ = ch
             if base.Markup && ch == '[' {
@@ -59,7 +59,7 @@ func GDSwtRichText_Parse(source string, base *GDRichText, spans *ArrayList) stri
                 if end > i {
                     var tag string = source[i + 1:end]; _ = tag
                     var close_ bool = strings.HasPrefix(tag, "/") && !stack.IsEmpty(); _ = close_
-                    var next *GDSwtRichText_Span = func() *GDSwtRichText_Span { if close_ { return NewGDSwtRichText_Span(stack.Get(stack.Size() - 1)) }; return NewGDSwtRichText_Span(current) }(); _ = next
+                    var next *Span = func() *Span { if close_ { return NewSpan(stack.Get(stack.Size() - 1)) }; return NewSpan(current) }(); _ = next
                     if close_ || next.Apply(tag) {
                         current.End = Java_StringBuilderLength(plain)
                         if current.End > current.Begin {
@@ -89,16 +89,16 @@ func GDSwtRichText_Parse(source string, base *GDRichText, spans *ArrayList) stri
 }
 
 
-func (this *GDSwtRichText) Paint(style *GDRichText, graphics IGraphics, layer *GDGameLayer, x int, y int) bool {
+func (this *GDSwtRichText) Paint(style *GDRichText, graphics IGraphics, layer IGDGameLayer, x int, y int) bool {
         var content string = layer.Text(); _ = content
         var signature int = Objects_Hash(style.Family, style.Align, style.Size, style.Color, style.Wrap, style.Shadow, style.ShadowColor, style.Outline, style.OutlineWidth, style.Distance, style.Direction); _ = signature
-        var frame *GDSwtRichText_Frame = this.Cache.Get(style); _ = frame
-        if frame == nil || frame.Signature != signature || !Java_Equals(frame.Source, content) {
+        var frame *GDSwtRichText_Frame = Java_CollectionValue[*GDSwtRichText_Frame](this.Cache.Get(style)); _ = frame
+        if frame == nil || frame.Signature != signature || !(frame.Source == content) {
             frame = NewGDSwtRichText_Frame(style, content, signature)
             this.Cache.Put(style, frame)
             layer.SetTextGeometry(frame.Width, frame.Height)
         }
-        var alpha int = min(255, max(0, int(layer.GdObject.Opacity))); _ = alpha
+        var alpha int = min(255, max(0, int(layer.GDGameLayer_().GdObject.GDObject_().Opacity))); _ = alpha
         if alpha > 0 {
             var pixels []int; _ = pixels
             if alpha == 255 {
@@ -115,7 +115,7 @@ func (this *GDSwtRichText) Paint(style *GDRichText, graphics IGraphics, layer *G
         return true
 }
 
-type GDSwtRichText_Span struct {
+type Span struct {
     Begin int
     End int
     Style int
@@ -128,7 +128,7 @@ type GDSwtRichText_Span struct {
 }
 
 
-func (this *GDSwtRichText_Span) initFields() {
+func (this *Span) initFields() {
         
         
         
@@ -143,23 +143,23 @@ func (this *GDSwtRichText_Span) initFields() {
 
     
 
-// Java overloads of new GDSwtRichText_Span
-func NewGDSwtRichText_Span(args ...any) *GDSwtRichText_Span {
+// Java overloads of new Span
+func NewSpan(args ...any) *Span {
     for pass := 0; pass < 2; pass++ {
         if len(args) == 1 && Java_IsArg[*GDRichText](args[0], pass) {
-            return NewGDSwtRichText_Span_1(Java_Arg[*GDRichText](args[0]))
+            return NewSpan_1(Java_Arg[*GDRichText](args[0]))
         }
-        if len(args) == 1 && Java_IsArg[*GDSwtRichText_Span](args[0], pass) {
-            return NewGDSwtRichText_Span_2(Java_Arg[*GDSwtRichText_Span](args[0]))
+        if len(args) == 1 && Java_IsArg[*Span](args[0], pass) {
+            return NewSpan_2(Java_Arg[*Span](args[0]))
         }
     }
-    panic("No Java overload of new GDSwtRichText_Span for the arguments")
+    panic("No Java overload of new Span for the arguments")
 }
-func NewGDSwtRichText_Span_1(base *GDRichText) *GDSwtRichText_Span {
-        this := &GDSwtRichText_Span{}
+func NewSpan_1(base *GDRichText) *Span {
+        this := &Span{}
         this.initFields()
-            this.Size = int(base.Size)
-            this.Color = int(base.Color)
+            this.Size = base.Size
+            this.Color = base.Color
             this.Outline = func() int { if base.OutlineWidth > 0 { return base.Outline }; return -1 }()
             this.Shadow = func() int { if base.Shadow { return base.ShadowColor }; return -1 }()
             this.Family = base.Family
@@ -167,21 +167,21 @@ func NewGDSwtRichText_Span_1(base *GDRichText) *GDSwtRichText_Span {
     }
     
 
-    func NewGDSwtRichText_Span_2(source *GDSwtRichText_Span) *GDSwtRichText_Span {
-        this := &GDSwtRichText_Span{}
+    func NewSpan_2(source *Span) *Span {
+        this := &Span{}
         this.initFields()
-            this.Style = int(source.Style)
-            this.Size = int(source.Size)
+            this.Style = source.Style
+            this.Size = source.Size
             this.Family = source.Family
-            this.Color = int(source.Color)
-            this.Spacing = float32(source.Spacing)
-            this.Outline = int(source.Outline)
-            this.Shadow = int(source.Shadow)
+            this.Color = source.Color
+            this.Spacing = source.Spacing
+            this.Outline = source.Outline
+            this.Shadow = source.Shadow
         return this
     }
     
 
-    func GDSwtRichText_Span_Color(value string) int {
+    func Span_Color(value string) int {
             switch strings.ToLower(value) {
                 case "red":
                     return 0xff0000
@@ -202,7 +202,7 @@ func NewGDSwtRichText_Span_1(base *GDRichText) *GDSwtRichText_Span {
     }
     
 
-    func (this *GDSwtRichText_Span) Apply(tag string) bool {
+    func (this *Span) Apply(tag string) bool {
             var equal int = strings.Index(tag, string('=')); _ = equal
             var token string = func() string { if equal < 0 { return tag }; return tag[0:equal] }(); _ = token
             var value string = tag[equal + 1:]; _ = value
@@ -222,13 +222,13 @@ func NewGDSwtRichText_Span_1(base *GDRichText) *GDSwtRichText_Span {
                         this.Style |= int(Font_ITALIC)
                         break
                     case "color":
-                        this.Color = GDSwtRichText_Span_Color(value)
+                        this.Color = Span_Color(value)
                         break
                     case "outline":
-                        this.Outline = GDSwtRichText_Span_Color(value)
+                        this.Outline = Span_Color(value)
                         break
                     case "shadow":
-                        this.Shadow = GDSwtRichText_Span_Color(value)
+                        this.Shadow = Span_Color(value)
                         break
                     case "font":
                         this.Family = func() string { if strings.EqualFold("times", value) { return "Serif" }; return value }()
@@ -237,7 +237,7 @@ func NewGDSwtRichText_Span_1(base *GDRichText) *GDSwtRichText_Span {
                         this.Size = min(512, max(1, Java_ParseInt(value)))
                         break
                     case "spacing":
-                        this.Spacing = Java_ParseFloat(value) / float32(max(1, this.Size))
+                        this.Spacing = Java_ParseFloat(value) / max(1, this.Size)
                         break
                     default:
                         tryControl1, tryResult1 = 1, false; return
@@ -252,7 +252,7 @@ func NewGDSwtRichText_Span_1(base *GDRichText) *GDSwtRichText_Span {
     }
     
 
-    func (this *GDSwtRichText_Span) Attribute(text *AttributedString) {
+    func (this *Span) Attribute(text *AttributedString) {
             var font *Font = NewFont(this.Family, this.Style, this.Size); _ = font
             text.AddAttribute(TextAttribute_FAMILY, font.GetFamily(), this.Begin, this.End)
             text.AddAttribute(TextAttribute_SIZE, float32(this.Size), this.Begin, this.End)
@@ -331,7 +331,7 @@ func (this *GDSwtRichText_Frame) initFields() {
                 var first int = measure.GetPosition(); _ = first
                 if rune(plain[first]) == '\n' {
                     measure.SetPosition(first + 1)
-                    top += int(style.Size)
+                    top += style.Size
                     continue
                 }
                 var next int = Java_StringIndexOf(plain, string('\n'), first); _ = next

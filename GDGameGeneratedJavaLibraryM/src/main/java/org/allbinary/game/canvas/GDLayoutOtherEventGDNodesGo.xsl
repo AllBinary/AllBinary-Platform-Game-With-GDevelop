@@ -121,7 +121,7 @@ func NewGD0SpecialAnimationOtherEventGDNodes() *GD0SpecialAnimationOtherEventGDN
                 }
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
-            var scale float32 = float32(GD0LayoutUtil_GetInstance().Scale); _ = scale
+            var scale float32 = GD0LayoutUtil_GetInstance().Scale; _ = scale
             var scaleLayout int = 1; _ = scaleLayout
             var scaleTouchButtons float32 = 1.0; _ = scaleTouchButtons
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17091"/><xsl:text>] != nil {
@@ -543,7 +543,7 @@ func NewGD1SpecialAnimationOtherEventGDNodes() *GD1SpecialAnimationOtherEventGDN
                 }
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
-            var scale float32 = float32(GD1LayoutUtil_GetInstance().Scale); _ = scale
+            var scale float32 = GD1LayoutUtil_GetInstance().Scale; _ = scale
             var scaleLayout int = 1; _ = scaleLayout
             var scaleTouchButtons float32 = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0); _ = scaleTouchButtons
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22250] != nil {

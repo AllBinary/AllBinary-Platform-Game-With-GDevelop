@@ -141,7 +141,7 @@ def jclinit : JM JV := do
 
 def m_cameraZoom_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_layer : JV := (JR.arg jargs 0)
-    return (JR.asD (<- JR.call (<- JR.getField this "cameraZooms") "getOrDefault_2" #[l_layer, (JV.double 1.0)]))
+    return (JR.asD (<- (do let jmap := (<- JR.getField this "cameraZooms"); let ja : Array JV := #[l_layer, (JV.double 1.0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
 
 
 def m_setCameraZoom_2 (this : JV) (jargs : Array JV) : JM JV := do
@@ -159,18 +159,18 @@ def m_setCameraZoom_2 (this : JV) (jargs : Array JV) : JM JV := do
 def m_copyCameraAngle_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_source : JV := (JR.arg jargs 0)
     let mut l_destination : JV := (JR.arg jargs 1)
-    let _ := (<- JR.call (<- JR.getField this "cameraAngles") "put_2" #[l_destination, (<- JR.call (<- JR.getField this "cameraAngles") "getOrDefault_2" #[l_source, (JV.double 0.0)])])
+    let _ := (<- JR.call (<- JR.getField this "cameraAngles") "put_2" #[l_destination, (<- (do let jmap := (<- JR.getField this "cameraAngles"); let ja : Array JV := #[l_source, (JV.double 0.0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))])
     pure JV.null
 
 
 def m_cameraLeft_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_layer : JV := (JR.arg jargs 0)
-    return (JR.asI (<- JR.call (<- JR.getField this "cameraX") "getOrDefault_2" #[l_layer, (JV.int 0)]))
+    return (JR.asI (<- (do let jmap := (<- JR.getField this "cameraX"); let ja : Array JV := #[l_layer, (JV.int 0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
 
 
 def m_cameraTop_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_layer : JV := (JR.arg jargs 0)
-    return (JR.asI (<- JR.call (<- JR.getField this "cameraY") "getOrDefault_2" #[l_layer, (JV.int 0)]))
+    return (JR.asI (<- (do let jmap := (<- JR.getField this "cameraY"); let ja : Array JV := #[l_layer, (JV.int 0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
 
 
 def m_installVoiceRecognition_1 (this : JV) (jargs : Array JV) : JM JV := do
@@ -205,7 +205,7 @@ def m_swipePoint_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_layerVisible_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_name : JV := (JR.arg jargs 0)
-    return (<- JR.call (<- JR.getField this "layersVisible") "getOrDefault_2" #[l_name, (JV.bool true)])
+    return (<- (do let jmap := (<- JR.getField this "layersVisible"); let ja : Array JV := #[l_name, (JV.bool true)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))
 
 
 def m_setLayerVisible_2 (this : JV) (jargs : Array JV) : JM JV := do
@@ -217,7 +217,7 @@ def m_setLayerVisible_2 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_initiallyHidden_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_name : JV := (JR.arg jargs 0)
-    let _ := (<- JR.call (<- JR.getField this "layersVisible") "putIfAbsent_2" #[l_name, (JV.bool false)])
+    let _ := (<- (do let jmap := (<- JR.getField this "layersVisible"); let ja : Array JV := #[l_name, (JV.bool false)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "putIfAbsent_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then JR.call jmap "put_2" ja else pure jv))
     pure JV.null
 
 
@@ -504,7 +504,7 @@ def m_hasPointerInput_0 (this : JV) (jargs : Array JV) : JM JV := do
 def m_updateSwitch_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_layer : JV := (JR.arg jargs 0)
     let mut l_initial : JV := (JR.arg jargs 1)
-    let mut l_value : JV := (<- JR.call (<- JR.getField this "switches") "getOrDefault_2" #[l_layer, l_initial])
+    let mut l_value : JV := (<- (do let jmap := (<- JR.getField this "switches"); let ja : Array JV := #[l_layer, l_initial]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))
     let _ := (<- JR.call (<- JR.getField this "previousSwitches") "put_2" #[l_layer, l_value])
     if JR.truth (JR.not (<- JR.call (<- JR.getField this "switches") "containsKey_1" #[l_layer])) then
         let _ := (<- JR.call this "setSwitch_2" #[l_layer, l_value])
@@ -527,13 +527,13 @@ def m_setSwitch_2 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_checked_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_layer : JV := (JR.arg jargs 0)
-    return (<- JR.call (<- JR.getField this "switches") "getOrDefault_2" #[l_layer, (JV.bool false)])
+    return (<- (do let jmap := (<- JR.getField this "switches"); let ja : Array JV := #[l_layer, (JV.bool false)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))
 
 
 def m_justSwitched_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_layer : JV := (JR.arg jargs 0)
     let mut l_value : JV := (JR.arg jargs 1)
-    return (<- JR.cand (<- JR.eq (<- JR.call this "checked_1" #[l_layer]) l_value) (do pure (<- JR.ne (<- JR.call (<- JR.getField this "previousSwitches") "getOrDefault_2" #[l_layer, (JV.bool false)]) l_value)))
+    return (<- JR.cand (<- JR.eq (<- JR.call this "checked_1" #[l_layer]) l_value) (do pure (<- JR.ne (<- (do let jmap := (<- JR.getField this "previousSwitches"); let ja : Array JV := #[l_layer, (JV.bool false)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)) l_value)))
 
 
 def m_registerTouchStick_3 (this : JV) (jargs : Array JV) : JM JV := do
@@ -579,14 +579,14 @@ def m_joystick_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_angle : JV := (JR.arg jargs 1)
     let mut l_point : JV := (<- JR.call this "stickPosition_1" #[l_layer])
     if JR.truth (<- JR.eq l_point (<- JR.getField this "idlePoint")) then
-        return (JR.asD (<- JR.cond l_angle (do pure (<- JR.call (<- JR.getField this "stickAngles") "getOrDefault_2" #[l_layer, (JV.double 0.0)])) (do pure (JV.int 0))))
+        return (JR.asD (<- JR.cond l_angle (do pure (<- (do let jmap := (<- JR.getField this "stickAngles"); let ja : Array JV := #[l_layer, (JV.double 0.0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))) (do pure (JV.int 0))))
     let mut l_x : JV := (JR.asD (<- JR.sub (<- JR.call l_point "getX_0" #[]) (<- JR.call (<- JR.getField l_layer "gdObject") "CenterX_0" #[])))
     let mut l_y : JV := (JR.asD (<- JR.sub (<- JR.call l_point "getY_0" #[]) (<- JR.call (<- JR.getField l_layer "gdObject") "CenterY_0" #[])))
     let mut l_radius : JV := (JR.asD (<- JR.callStatic "Math" "max_2" #[(JV.int 1), (<- JR.mul (<- JR.callStatic "Math" "min_2" #[(<- JR.getField (<- JR.getField l_layer "gdObject") "width"), (<- JR.getField (<- JR.getField l_layer "gdObject") "height")]) (JV.double 0.5))]))
     if JR.truth (<- JR.cor (<- JR.ne l_x (JV.double 0.0)) (do pure (<- JR.ne l_y (JV.double 0.0)))) then
         let _ := (<- JR.call (<- JR.getField this "stickAngles") "put_2" #[l_layer, (<- JR.callStatic "Math" "toDegrees_1" #[(<- JR.callStatic "Math" "atan2_2" #[l_y, l_x])])])
         pure ()
-    return (JR.asD (<- JR.cond l_angle (do pure (<- JR.call (<- JR.getField this "stickAngles") "getOrDefault_2" #[l_layer, (JV.double 0.0)])) (do pure (<- JR.callStatic "Math" "min_2" #[(JV.int 1), (<- JR.div (<- JR.callStatic "Math" "hypot_2" #[l_x, l_y]) l_radius)]))))
+    return (JR.asD (<- JR.cond l_angle (do pure (<- (do let jmap := (<- JR.getField this "stickAngles"); let ja : Array JV := #[l_layer, (JV.double 0.0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))) (do pure (<- JR.callStatic "Math" "min_2" #[(JV.int 1), (<- JR.div (<- JR.callStatic "Math" "hypot_2" #[l_x, l_y]) l_radius)]))))
 
 
 def m_activateJoystick_2 (this : JV) (jargs : Array JV) : JM JV := do
@@ -941,7 +941,7 @@ def m_moveTouch_3 (this : JV) (jargs : Array JV) : JM JV := do
     if JR.truth (<- JR.call (<- JR.getField this "drags") "containsKey_1" #[l_id]) then
         let mut l_drag : JV := (<- JR.call (<- JR.getField this "drags") "get_1" #[l_id])
         if JR.truth (<- JR.cand (JR.not (<- JR.call (<- JR.getField l_drag "layer") "isDestroyed_0" #[])) (do pure (<- JR.call this "enabled_2" #[(<- JR.getField l_drag "layer"), (<- JR.getField l_drag "behavior")]))) then
-            let mut l_previous : JV := (<- JR.call (<- JR.getField this "touchPoints") "getOrDefault_2" #[l_id, l_point])
+            let mut l_previous : JV := (<- (do let jmap := (<- JR.getField this "touchPoints"); let ja : Array JV := #[l_id, l_point]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))
             if JR.truth (<- JR.cor (<- JR.cor (JR.not l_ended) (do pure (<- JR.ne (<- JR.call l_previous "getX_0" #[]) (<- JR.call l_point "getX_0" #[])))) (do pure (<- JR.ne (<- JR.call l_previous "getY_0" #[]) (<- JR.call l_point "getY_0" #[])))) then
                 let _ := (<- JR.call (<- JR.getField l_drag "layer") "setPosition_3" #[(<- JR.sub (<- JR.call this "groupCoordinate_3" #[(<- JR.getField l_drag "layer"), (<- JR.call l_point "getX_0" #[]), (JV.bool true)]) (<- JR.getField l_drag "offsetX")), (<- JR.sub (<- JR.call this "groupCoordinate_3" #[(<- JR.getField l_drag "layer"), (<- JR.call l_point "getY_0" #[]), (JV.bool false)]) (<- JR.getField l_drag "offsetY")), (<- JR.call (<- JR.getField l_drag "layer") "getZP_0" #[])])
                 let _ := (<- JR.call (<- JR.getField l_drag "layer") "updateGDObject_1" #[(JV.int 0)])
@@ -1350,10 +1350,10 @@ def m_noise2d_3 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_generator : JV := (JR.arg jargs 0)
     let mut l_x : JV := (JR.asD (JR.arg jargs 1))
     let mut l_y : JV := (JR.asD (JR.arg jargs 2))
-    let mut l_frequency : JV := (JR.asD (<- JR.call (<- JR.getField this "noiseFrequencies") "getOrDefault_2" #[l_generator, (JV.double 1.0)]))
-    let mut l_persistence : JV := (JR.asD (<- JR.call (<- JR.getField this "noisePersistence") "getOrDefault_2" #[l_generator, (JV.double 0.5)]))
-    let mut l_lacunarity : JV := (JR.asD (<- JR.call (<- JR.getField this "noiseLacunarity") "getOrDefault_2" #[l_generator, (JV.double 2.0)]))
-    let mut l_octaves : JV := (JR.asI (<- JR.call (<- JR.getField this "noiseOctaves") "getOrDefault_2" #[l_generator, (JV.int 1)]))
+    let mut l_frequency : JV := (JR.asD (<- (do let jmap := (<- JR.getField this "noiseFrequencies"); let ja : Array JV := #[l_generator, (JV.double 1.0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
+    let mut l_persistence : JV := (JR.asD (<- (do let jmap := (<- JR.getField this "noisePersistence"); let ja : Array JV := #[l_generator, (JV.double 0.5)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
+    let mut l_lacunarity : JV := (JR.asD (<- (do let jmap := (<- JR.getField this "noiseLacunarity"); let ja : Array JV := #[l_generator, (JV.double 2.0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
+    let mut l_octaves : JV := (JR.asI (<- (do let jmap := (<- JR.getField this "noiseOctaves"); let ja : Array JV := #[l_generator, (JV.int 1)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
     let mut l_amplitude : JV := (JR.asD (JV.double 1.0))
     let mut l_weights : JV := (JR.asD (JV.double 0.0))
     let mut l_total : JV := (JR.asD (JV.double 0.0))
@@ -1618,12 +1618,12 @@ def m_pauseTimer_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_timer : JV := (JR.arg jargs 0)
     let mut l_paused : JV := (JR.arg jargs 1)
     if JR.truth l_paused then
-        let _ := (<- JR.call (<- JR.getField this "pausedTimers") "putIfAbsent_2" #[l_timer, (<- JR.getField this "sceneMillis")])
+        let _ := (<- (do let jmap := (<- JR.getField this "pausedTimers"); let ja : Array JV := #[l_timer, (<- JR.getField this "sceneMillis")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "putIfAbsent_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then JR.call jmap "put_2" ja else pure jv))
         pure ()
     else
         if JR.truth (<- JR.call (<- JR.getField this "pausedTimers") "containsKey_1" #[l_timer]) then
             let mut l_duration : JV := (JR.asJ (<- JR.sub (<- JR.getField this "sceneMillis") (<- JR.call (<- JR.getField this "pausedTimers") "remove_1" #[l_timer])))
-            let _ := (<- JR.call (<- JR.getField this "timerStarts") "put_2" #[l_timer, (<- JR.add (<- JR.call (<- JR.getField this "timerStarts") "getOrDefault_2" #[l_timer, (JV.long 0)]) l_duration)])
+            let _ := (<- JR.call (<- JR.getField this "timerStarts") "put_2" #[l_timer, (<- JR.add (<- (do let jmap := (<- JR.getField this "timerStarts"); let ja : Array JV := #[l_timer, (JV.long 0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)) l_duration)])
             pure ()
     pure JV.null
 
@@ -1638,7 +1638,7 @@ def m_resetTimer_1 (this : JV) (jargs : Array JV) : JM JV := do
 def m_repeatEvery_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_timer : JV := (JR.arg jargs 0)
     let mut l_interval : JV := (JR.asD (JR.arg jargs 1))
-    let _ := (<- JR.call (<- JR.getField this "timerStarts") "putIfAbsent_2" #[l_timer, (<- JR.getField this "sceneMillis")])
+    let _ := (<- (do let jmap := (<- JR.getField this "timerStarts"); let ja : Array JV := #[l_timer, (<- JR.getField this "sceneMillis")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "putIfAbsent_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then JR.call jmap "put_2" ja else pure jv))
     if JR.truth (<- JR.lt (<- JR.call this "timerSeconds_1" #[l_timer]) l_interval) then
         return (JV.bool false)
     let _ := (<- JR.call this "resetTimer_1" #[l_timer])
@@ -1647,7 +1647,7 @@ def m_repeatEvery_2 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_timerSeconds_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_timer : JV := (JR.arg jargs 0)
-    return (JR.asD (<- JR.mul ((<- JR.sub (<- JR.call (<- JR.getField this "pausedTimers") "getOrDefault_2" #[l_timer, (<- JR.getField this "sceneMillis")]) (<- JR.call (<- JR.getField this "timerStarts") "getOrDefault_2" #[l_timer, (JV.long 0)]))) (JV.double 0.001)))
+    return (JR.asD (<- JR.mul ((<- JR.sub (<- (do let jmap := (<- JR.getField this "pausedTimers"); let ja : Array JV := #[l_timer, (<- JR.getField this "sceneMillis")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)) (<- (do let jmap := (<- JR.getField this "timerStarts"); let ja : Array JV := #[l_timer, (JV.long 0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))) (JV.double 0.001)))
 
 
 def m_recordFrame_1 (this : JV) (jargs : Array JV) : JM JV := do
@@ -1736,7 +1736,7 @@ def m_layerDelta_2 (this : JV) (jargs : Array JV) : JM JV := do
     if JR.truth (JR.not (<- JR.call (<- JR.getField this "layerTimeScale") "containsKey_1" #[l_layer])) then
         return (JR.asJ l_elapsed)
     if JR.truth (JR.not (<- JR.call (<- JR.getField this "layerDeltas") "containsKey_1" #[l_layer])) then
-        let mut l_scaled : JV := (JR.asD (<- JR.add (<- JR.mul (JR.toD l_elapsed) (<- JR.call (<- JR.getField this "layerTimeScale") "get_1" #[l_layer])) (<- JR.call (<- JR.getField this "layerRemainders") "getOrDefault_2" #[l_layer, (JV.double 0.0)])))
+        let mut l_scaled : JV := (JR.asD (<- JR.add (<- JR.mul (JR.toD l_elapsed) (<- JR.call (<- JR.getField this "layerTimeScale") "get_1" #[l_layer])) (<- (do let jmap := (<- JR.getField this "layerRemainders"); let ja : Array JV := #[l_layer, (JV.double 0.0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))))
         let mut l_delta : JV := (JR.asJ (JR.toJ l_scaled))
         let _ := (<- JR.call (<- JR.getField this "layerRemainders") "put_2" #[l_layer, (<- JR.sub l_scaled (JR.toD l_delta))])
         let _ := (<- JR.call (<- JR.getField this "layerDeltas") "put_2" #[l_layer, l_delta])
@@ -1954,7 +1954,7 @@ def m_spriteEffect_6 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_size : JV := (JR.asD (JR.arg jargs 4))
     let mut l_color : JV := (JR.arg jargs 5)
     let mut l_base : JV := (<- JR.call this "worldImage_1" #[l_resource])
-    if JR.truth (JR.not (<- JR.callStatic "Boolean" "parseBoolean_1" #[(<- JR.call (<- JR.call this "effects_1" #[l_layer]) "getOrDefault_2" #[l_name, (JV.str "false")])])) then
+    if JR.truth (JR.not (<- JR.callStatic "Boolean" "parseBoolean_1" #[(<- (do let jmap := (<- JR.call this "effects_1" #[l_layer]); let ja : Array JV := #[l_name, (JV.str "false")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))])) then
         JR.setField l_layer "worldImage" l_base
         return JV.null
     let mut l_key : JV := (<- JR.concat (<- JR.concat (<- JR.concat (<- JR.concat (<- JR.concat (<- JR.concat l_resource (JV.str "/")) l_type) (JV.str "/")) l_size) (JV.str "/")) l_color)
@@ -2352,7 +2352,7 @@ def m_gamepadButton_5 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_lastButtonId_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_player : JV := (JR.asI (JR.arg jargs 0))
-    return (JR.asI (<- JR.call (<- JR.getField this "lastButtonIds") "getOrDefault_2" #[l_player, (JV.int (-1))]))
+    return (JR.asI (<- (do let jmap := (<- JR.getField this "lastButtonIds"); let ja : Array JV := #[l_player, (JV.int (-1))]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
 
 
 def m_gamepadStick_5 (this : JV) (jargs : Array JV) : JM JV := do
@@ -2424,7 +2424,7 @@ def m_disconnectGamepad_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_gamepadType_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_player : JV := (JR.asI (JR.arg jargs 0))
-    return (<- JR.call (<- JR.getField this "controllerNames") "getOrDefault_2" #[l_player, (JV.str "")])
+    return (<- (do let jmap := (<- JR.getField this "controllerNames"); let ja : Array JV := #[l_player, (JV.str "")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))
 
 
 def m_lastGamepadButton_2 (this : JV) (jargs : Array JV) : JM JV := do
@@ -2432,7 +2432,7 @@ def m_lastGamepadButton_2 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_layout : JV := (JR.arg jargs 1)
     if JR.truth (JR.not (<- JR.call (<- JR.getField this "controllerButtons") "containsKey_1" #[l_player])) then
         return (JV.str "")
-    return (<- JR.call (<- JR.call (<- JR.getField this "controllerButtons") "get_1" #[l_player]) "getOrDefault_2" #[l_layout, (JV.str "")])
+    return (<- (do let jmap := (<- JR.call (<- JR.getField this "controllerButtons") "get_1" #[l_player]); let ja : Array JV := #[l_layout, (JV.str "")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))
 
 
 def m_updateTextEntries_1 (this : JV) (jargs : Array JV) : JM JV := do
@@ -2781,7 +2781,7 @@ def m_setLoopIndex_2 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_eventNumber_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_key : JV := (JR.arg jargs 0)
-    return (JR.asI (<- JR.call (<- JR.call (<- JR.getField this "eventNumbers") "getOrDefault_2" #[l_key, (JV.double 0.0)]) "intValue_0" #[]))
+    return (JR.asI (<- JR.call (<- (do let jmap := (<- JR.getField this "eventNumbers"); let ja : Array JV := #[l_key, (JV.double 0.0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)) "intValue_0" #[]))
 
 
 def m_structureNumber_3 (this : JV) (jargs : Array JV) : JM JV := do
@@ -2789,7 +2789,7 @@ def m_structureNumber_3 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_index : JV := (JR.arg jargs 1)
     let mut l_key : JV := (JR.arg jargs 2)
     let mut l_path : JV := (<- JR.concat (<- JR.concat (<- JR.concat (<- JR.concat l_array (JV.str "[")) (<- JR.call this "eventNumber_1" #[l_index])) (JV.str "].")) l_key)
-    return (JR.asI (JR.toI (<- JR.callStatic "Double" "parseDouble_1" #[(<- JR.call (<- JR.getField this "structureStrings") "getOrDefault_2" #[l_path, (JV.str "0")])])))
+    return (JR.asI (JR.toI (<- JR.callStatic "Double" "parseDouble_1" #[(<- (do let jmap := (<- JR.getField this "structureStrings"); let ja : Array JV := #[l_path, (JV.str "0")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))])))
 
 
 def m_readText_3 (this : JV) (jargs : Array JV) : JM JV := do
@@ -2929,12 +2929,12 @@ def m_registerPlacementDepth_3 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_layerDepthOffset_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_layer : JV := (JR.arg jargs 0)
-    return (JR.asI (<- JR.call (<- JR.getField this "depthOffsets") "getOrDefault_2" #[l_layer, (<- JR.cond (<- JR.call l_layer "isEmpty_0" #[]) (do pure (JV.int 200)) (do pure (JV.int 0)))]))
+    return (JR.asI (<- (do let jmap := (<- JR.getField this "depthOffsets"); let ja : Array JV := #[l_layer, (<- JR.cond (<- JR.call l_layer "isEmpty_0" #[]) (do pure (JV.int 200)) (do pure (JV.int 0)))]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
 
 
 def m_creationDepth_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_layer : JV := (JR.arg jargs 0)
-    return (JR.asI (<- JR.call (<- JR.getField this "creationDepths") "getOrDefault_2" #[l_layer, (<- JR.call this "layerDepthOffset_1" #[l_layer])]))
+    return (JR.asI (<- (do let jmap := (<- JR.getField this "creationDepths"); let ja : Array JV := #[l_layer, (<- JR.call this "layerDepthOffset_1" #[l_layer])]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
 
 
 def m_sortByY_1 (this : JV) (jargs : Array JV) : JM JV := do

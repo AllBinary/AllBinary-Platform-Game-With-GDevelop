@@ -118,7 +118,7 @@ func (this *GDUpgradePicker) Clear() {
 
 
 func (this *GDUpgradePicker) Add(id string, title string, description string, icon string, rarity string, badge string, stat string) {
-        this.Cards.Add(NewCard(id, title, description, icon, rarity, badge, stat))
+        this.Cards.Add(NewGDUpgradePicker_Card(id, title, description, icon, rarity, badge, stat))
 }
 
 
@@ -149,8 +149,8 @@ func (this *GDUpgradePicker) Picked(frame int64, id string) bool {
 
 func (this *GDUpgradePicker) Open(state *GDInstructionState) {
         if !this.Opened && this.Pause {
-            this.PreviousScale = float64(state.TimeScale)
-            state.TimeScale = 0
+            this.PreviousScale = state.TimeScale
+            state.TimeScale = 0.0
         }
         this.Opened = true
         this.LastFrame = state.FrameIndex()
@@ -191,13 +191,13 @@ func (this *GDUpgradePicker) Layout(width int, height int) {
 }
 
 
-func (this *GDUpgradePicker) Input(state *GDInstructionState, layer *GDGameLayer) {
+func (this *GDUpgradePicker) Input(state *GDInstructionState, layer IGDGameLayer) {
         var frame int64 = state.FrameIndex(); _ = frame
         if !this.Opened || this.LastFrame == frame || this.Cards.IsEmpty() || !layer.IsVisible() {
             return
         }
         this.LastFrame = frame
-        this.Layout(layer.GdObject.Width, layer.GdObject.Height)
+        this.Layout(layer.GDGameLayer_().GdObject.GDObject_().Width, layer.GDGameLayer_().GdObject.GDObject_().Height)
         var hit int = state.TitleHit(layer, this.Bounds); _ = hit
         var count int = this.Cards.Size(); _ = count
         if this.Escape && state.JustPressed("Escape") {
@@ -280,16 +280,16 @@ func (this *GDUpgradePicker) Paint(graphics IGraphics, x int, y int, width int, 
             graphics.SetFont(regular)
             GDSettingsDialog_Center(graphics, this.Subtitle, x + width / 2, y + height / 7)
             for i := int(0); i < this.Cards.Size(); i++ {
-                var card *Card = this.Cards.Get(i); _ = card
+                var card *GDUpgradePicker_Card = Java_CollectionValue[*GDUpgradePicker_Card](this.Cards.Get(i)); _ = card
                 var offset int = 2 + 4 * i; _ = offset
                 var left int = x + this.Bounds[offset]; _ = left
                 var top int = y + this.Bounds[offset + 1]; _ = top
                 var w int = this.Bounds[offset + 2]; _ = w
                 var h int = this.Bounds[offset + 3]; _ = h
                 var center int = left + w / 2; _ = center
-                GDSettingsDialog_Box(graphics, left, top, w, h, func() any { if i == this.Focused { return 0xffffff }; return card.Color() }())
+                GDSettingsDialog_Box(graphics, left, top, w, h, func() int { if i == this.Focused { return 0xffffff }; return card.Color() }())
                 GDSettingsDialog_Box(graphics, left + 4, top + 4, w - 8, h - 8, func() int { if i == this.Focused { return 0x394575 }; return 0x283253 }())
-                GDSettingsDialog_Text(graphics, fmt.Sprint((i + 1)) + "  " + fmt.Sprint(card.Rarity), left + 14, top + h / 10, card.Color())
+                GDSettingsDialog_Text(graphics, fmt.Sprint((i + 1)) + "  " + card.Rarity, left + 14, top + h / 10, card.Color())
                 GDSettingsDialog_Center(graphics, card.Badge, center, top + h / 4)
                 graphics.SetFont(Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_BOLD, max(11, min(w / 10, h / 13))))
                 GDSettingsDialog_Center(graphics, card.Title, center, top + h * 2 / 5)
@@ -306,7 +306,7 @@ func (this *GDUpgradePicker) Paint(graphics IGraphics, x int, y int, width int, 
         }
 }
 
-type Card struct {
+type GDUpgradePicker_Card struct {
     Id string
     Title string
     Description string
@@ -317,7 +317,7 @@ type Card struct {
 }
 
 
-func (this *Card) initFields() {
+func (this *GDUpgradePicker_Card) initFields() {
         
         
         
@@ -328,8 +328,8 @@ func (this *Card) initFields() {
 }
     
 
-    func NewCard(id string, title string, description string, icon string, rarity string, badge string, stat string) *Card {
-        this := &Card{}
+    func NewGDUpgradePicker_Card(id string, title string, description string, icon string, rarity string, badge string, stat string) *GDUpgradePicker_Card {
+        this := &GDUpgradePicker_Card{}
         this.initFields()
             this.Id = id
             this.Title = title
@@ -342,7 +342,7 @@ func (this *Card) initFields() {
     }
     
 
-    func (this *Card) Color() int {
+    func (this *GDUpgradePicker_Card) Color() int {
             if strings.EqualFold("Legendary", this.Rarity) {
                 return 0xffbd42
             }

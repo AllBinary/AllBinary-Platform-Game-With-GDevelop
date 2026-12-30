@@ -46,6 +46,17 @@ type GDGameResourceInitialization struct {
     ResourceInitialization
 }
 
+// The Java class GDGameResourceInitialization has subclasses so its variables are this interface
+type IGDGameResourceInitialization interface {
+    IResourceInitialization
+    GDGameResourceInitialization_() *GDGameResourceInitialization
+    Init()
+}
+
+func (this *GDGameResourceInitialization) GDGameResourceInitialization_() *GDGameResourceInitialization {
+    return this
+}
+
 
 
 func NewGDGameResourceInitialization() *GDGameResourceInitialization {

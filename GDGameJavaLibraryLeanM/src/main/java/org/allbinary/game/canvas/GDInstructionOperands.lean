@@ -715,7 +715,7 @@ def m_text_1 (this : JV) (jargs : Array JV) : JM JV := do
         return (<- JR.callStatic "GDInstructionOperands" "unquote_1" #[l_expression])
     if JR.truth (<- JR.call l_expression "endsWith_1" #[(JV.str ".ClickedButtonId()")]) then
         let mut l_objectName : JV := (<- JR.callStatic "GDInstructionOperands" "path_1" #[(<- JR.call l_expression "substring_2" #[(JV.int 0), (<- JR.call l_expression "indexOf_1" #[(JV.str ".ClickedButtonId()")])])])
-        return (<- JR.call (<- JR.getField (<- JR.getField this "state") "titleClicks") "getOrDefault_2" #[l_objectName, (JV.str "")])
+        return (<- (do let jmap := (<- JR.getField (<- JR.getField this "state") "titleClicks"); let ja : Array JV := #[l_objectName, (JV.str "")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))
     let mut l_open : JV := (JR.asI (<- JR.call l_expression "indexOf_1" #[(JV.char 40)]))
     if JR.truth (<- JR.cand (<- JR.ge l_open (JV.int 0)) (do pure (<- JR.call l_expression "endsWith_1" #[(JV.str ")")]))) then
         let mut l_function : JV := (<- JR.call l_expression "substring_2" #[(JV.int 0), l_open])
@@ -827,7 +827,7 @@ def m_text_1 (this : JV) (jargs : Array JV) : JM JV := do
                     return (JV.str "\n")
                 if jfall2 || JR.caseOf jsw2 #[(JV.str "GetArgumentAsString")] then
                     jfall2 := true
-                    return (<- JR.callStatic "GDInstructionOperands" "stringValue_1" #[(<- JR.call (<- JR.getField this "arguments") "getOrDefault_2" #[(<- JR.callStatic "GDInstructionOperands" "unquote_1" #[l_arg]), (JV.str "")])])
+                    return (<- JR.callStatic "GDInstructionOperands" "stringValue_1" #[(<- (do let jmap := (<- JR.getField this "arguments"); let ja : Array JV := #[(<- JR.callStatic "GDInstructionOperands" "unquote_1" #[l_arg]), (JV.str "")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))])
                 if jfall2 || JR.caseOf jsw2 #[(JV.str "VariableString")] then
                     jfall2 := true
                     return (<- JR.call this "variableText_2" #[(<- JR.call this "scope_1" #[l_arg]), (<- JR.cond (<- JR.call l_arg "contains_1" #[(JV.str "[")]) (do pure (<- JR.call this "structurePath_1" #[l_arg])) (do pure (<- JR.callStatic "GDInstructionOperands" "path_1" #[l_arg])))])
@@ -1388,7 +1388,7 @@ def m_number_1 (this : JV) (jargs : Array JV) : JM JV := do
                 if jfall4 || JR.caseOf jsw4 #[(JV.str "GetArgumentAsNumber")] then
                     jfall4 := true
                     if true then
-                        let mut l_argument : JV := (<- JR.call (<- JR.call (<- JR.call (<- JR.getField this "arguments") "getOrDefault_2" #[(<- JR.callStatic "GDInstructionOperands" "unquote_1" #[l_arg]), (JV.int 0)]) "toString_0" #[]) "trim_0" #[])
+                        let mut l_argument : JV := (<- JR.call (<- JR.call (<- (do let jmap := (<- JR.getField this "arguments"); let ja : Array JV := #[(<- JR.callStatic "GDInstructionOperands" "unquote_1" #[l_arg]), (JV.int 0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)) "toString_0" #[]) "trim_0" #[])
                         return (JR.asD (<- JR.cond (<- JR.call l_argument "isEmpty_0" #[]) (do pure (JV.double 0.0)) (do pure (<- JR.callStatic "Double" "parseDouble_1" #[l_argument]))))
                     pure ()
                 if jfall4 || JR.caseOf jsw4 #[(JV.str "SceneWindowWidth")] then
@@ -1823,7 +1823,7 @@ def m_number_1 (this : JV) (jargs : Array JV) : JM JV := do
                     return (JR.asD (<- JR.getField (<- JR.getField this "state") "timeScale"))
                 if jfall4 || JR.caseOf jsw4 #[(JV.str "LayerTimeScale")] then
                     jfall4 := true
-                    return (JR.asD (<- JR.call (<- JR.getField (<- JR.getField this "state") "layerTimeScale") "getOrDefault_2" #[(<- JR.call this "text_1" #[l_arg]), (JV.double 1.0)]))
+                    return (JR.asD (<- (do let jmap := (<- JR.getField (<- JR.getField this "state") "layerTimeScale"); let ja : Array JV := #[(<- JR.call this "text_1" #[l_arg]), (JV.double 1.0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
                 if jfall4 || JR.caseOf jsw4 #[(JV.str "Time")] then
                     jfall4 := true
                     return (JR.asD (JR.toD (<- JR.call (<- JR.getField this "util") "Time_1" #[(<- JR.call this "text_1" #[l_arg])])))
@@ -1850,7 +1850,7 @@ def m_number_1 (this : JV) (jargs : Array JV) : JM JV := do
                     pure ()
                 if jfall4 || JR.caseOf jsw4 #[(JV.str "CameraAngle")] then
                     jfall4 := true
-                    return (JR.asD (<- JR.call (<- JR.getField (<- JR.getField this "state") "cameraAngles") "getOrDefault_2" #[(<- JR.call this "cameraLayer_1" #[l_arg]), (JV.double 0.0)]))
+                    return (JR.asD (<- (do let jmap := (<- JR.getField (<- JR.getField this "state") "cameraAngles"); let ja : Array JV := #[(<- JR.call this "cameraLayer_1" #[l_arg]), (JV.double 0.0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
                 if jfall4 || JR.caseOf jsw4 #[(JV.str "CameraBorderLeft")] then
                     jfall4 := true
                     return (JR.asD (JR.toD (<- JR.call (<- JR.getField this "state") "cameraLeft_1" #[(<- JR.call this "cameraLayer_1" #[l_arg])])))
@@ -2123,7 +2123,7 @@ def m_number_1 (this : JV) (jargs : Array JV) : JM JV := do
                         if JR.truth (<- JR.cor (<- JR.call (JV.str "Value") "equals_1" #[l_method]) (do pure (<- JR.call (JV.str "this.gdUtil.Value") "equals_1" #[l_method]))) then
                             return (JR.asD (<- JR.call (<- JR.getField (<- JR.getField this "state") "panelControls") "get_1" #[l_layer]))
                         if JR.truth (<- JR.cor (<- JR.call (JV.str "DraggableSliderControl::this.gdUtil.Value") "equals_1" #[l_method]) (do pure (<- JR.call (JV.str "DraggableSliderControl::Value") "equals_1" #[l_method]))) then
-                            return (JR.asD (<- JR.call (<- JR.getField (<- JR.getField this "state") "sliderValues") "getOrDefault_2" #[l_layer, (JV.double 0.0)]))
+                            return (JR.asD (<- (do let jmap := (<- JR.getField (<- JR.getField this "state") "sliderValues"); let ja : Array JV := #[l_layer, (JV.double 0.0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
                         if JR.truth (<- JR.cand (<- JR.cand ((<- JR.cor (<- JR.call (JV.str "PointX") "equals_1" #[l_method]) (do pure (<- JR.call (JV.str "PointY") "equals_1" #[l_method])))) (do pure (<- JR.call (<- JR.getField this "state") "hasPhysics_0" #[]))) (do pure (<- JR.call (<- JR.call (<- JR.getField this "state") "physics_0" #[]) "hasAnchor_2" #[l_layer, (<- JR.callStatic "GDInstructionOperands" "path_1" #[(<- JR.callStatic "GDInstructionOperands" "unquote_1" #[l_arg])])]))) then
                             return (JR.asD (<- JR.call (<- JR.call (<- JR.getField this "state") "physics_0" #[]) "anchorValue_3" #[l_layer, (<- JR.callStatic "GDInstructionOperands" "path_1" #[(<- JR.callStatic "GDInstructionOperands" "unquote_1" #[l_arg])]), (<- JR.call (JV.str "PointX") "equals_1" #[l_method])]))
                         if JR.truth (<- JR.cor (<- JR.call (JV.str "PointX") "equals_1" #[l_method]) (do pure (<- JR.call (JV.str "PointY") "equals_1" #[l_method]))) then

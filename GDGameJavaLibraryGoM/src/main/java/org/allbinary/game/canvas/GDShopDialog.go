@@ -32,10 +32,10 @@ var _ = unicode.IsDigit
 type GDShopDialog struct {
     Items *ArrayList
     Groups *ArrayList
-    ById *HashMap
-    EquippedField *HashMap
-    Balances *HashMap
-    Icons *HashMap
+    ById *JavaTypedMap[string, *GDShopDialog_Item]
+    EquippedField *JavaTypedMap[string, string]
+    Balances *JavaTypedMap[string, int]
+    Icons *JavaTypedMap[string, []*GDWorldImage]
     Bounds []int
     Title string
     Counter bool
@@ -54,10 +54,10 @@ var GDShopDialog_EMPTY *GDShopDialog = NewGDShopDialog("", false, false, make([]
 func (this *GDShopDialog) initFields() {
     this.Items = NewArrayList()
     this.Groups = NewArrayList()
-    this.ById = NewHashMap()
-    this.EquippedField = NewHashMap()
-    this.Balances = NewHashMap()
-    this.Icons = NewHashMap()
+    this.ById = NewJavaTypedMap[string, *GDShopDialog_Item]()
+    this.EquippedField = NewJavaTypedMap[string, string]()
+    this.Balances = NewJavaTypedMap[string, int]()
+    this.Icons = NewJavaTypedMap[string, []*GDWorldImage]()
     
     
     
@@ -181,7 +181,7 @@ func (this *GDShopDialog) Amount_2(total int) {
 }
 
 
-func (this *GDShopDialog) Reset(layer *GDGameLayer) {
+func (this *GDShopDialog) Reset(layer IGDGameLayer) {
         this.Items.Clear()
         this.Groups.Clear()
         this.ById.Clear()
@@ -234,7 +234,7 @@ func (this *GDShopDialog) Load(saved string) {
 }
 
 
-func (this *GDShopDialog) Open(layer *GDGameLayer, frame int64) {
+func (this *GDShopDialog) Open(layer IGDGameLayer, frame int64) {
         this.Page = 0
         this.Offset = 0
         this.BoughtField = ""
@@ -258,7 +258,7 @@ func (this *GDShopDialog) SpendTokens(item *GDShopDialog_Item) {
             }
             return
         }
-        var funds int = this.Money(item.Currency); _ = funds
+        var funds int = this.Money(item.Currency).(int); _ = funds
         var price int = item.Price(); _ = price
         if funds < price {
             this.FailureField = "NotEnoughMoney"
@@ -310,7 +310,7 @@ func (this *GDShopDialog) VisibleCount() int {
 }
 
 
-func (this *GDShopDialog) Input(state *GDInstructionState, layer *GDGameLayer) {
+func (this *GDShopDialog) Input(state *GDInstructionState, layer IGDGameLayer) {
         if this.Counter || this.Last == state.FrameIndex() {
             return
         }
@@ -368,10 +368,10 @@ func (this *GDShopDialog) PaintRow(g IGraphics, item *GDShopDialog_Item, left in
         var w int = this.Bounds[7]; _ = w
         var h int = this.RowHeight(); _ = h
         GDSettingsDialog_Box(g, left, top, w, h, func() int { if item.Locked { return 0x503b54 }; return 0x283f5e }())
-        var state string = func() string { if item.Locked { return item.LockReason }; return func() string { if item.Maxed() { return (func() string { if Java_Equals(item.Id, this.Equipped(item.Category)) { return "Equipped" }; return func() string { if item.Equip { return "Equip" }; return "Owned" }() }()) }; return fmt.Sprint(item.Price()) + " " + fmt.Sprint(item.Currency) }() }(); _ = state
+        var state string = func() string { if item.Locked { return item.LockReason }; return func() string { if item.Maxed() { return (func() string { if (item.Id == this.Equipped(item.Category)) { return "Equipped" }; return func() string { if item.Equip { return "Equip" }; return "Owned" }() }()) }; return fmt.Sprint(item.Price()) + " " + item.Currency }() }(); _ = state
         if this.Columns() == 1 {
             this.Glyph(g, item.Icon, left + 14, top + (h - 54) / 2, 54)
-            GDSettingsDialog_Text(g, item.Title + (func() string { if item.Max > 1 { return "   " + fmt.Sprint(item.Level) + "/" + fmt.Sprint(item.Max) }; return "" }()), left + 86, top + h / 3, 0xffffff)
+            GDSettingsDialog_Text(g, item.Title + fmt.Sprint((func() string { if item.Max > 1 { return "   " + fmt.Sprint(item.Level) + "/" + fmt.Sprint(item.Max) }; return "" }())), left + 86, top + h / 3, 0xffffff)
             GDSettingsDialog_Text(g, item.Description, left + 86, top + 2 * h / 3, 0x99c4ef)
             GDSettingsDialog_Box(g, left + w - 177, top + 16, 158, h - 32, func() int { if item.Locked { return 0x7e4863 }; return 0x1b7260 }())
             GDSettingsDialog_Center(g, state, left + w - 98, top + h / 2)
@@ -425,7 +425,7 @@ func (this *GDShopDialog) Paint(g IGraphics, x int, y int) {
             g.SetFont(Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_BOLD, 30))
             GDSettingsDialog_Text(g, this.Title, x + this.Bounds[5], y + 64, 0xffffff)
             g.SetFont(Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_BOLD, 22))
-            GDSettingsDialog_Text(g, "Coins " + fmt.Sprint(this.Money("Coins")) + "     Gems " + fmt.Sprint(this.Money("Gems")), x + width / 2, y + 64, 0xfadb77)
+            GDSettingsDialog_Text(g, "Coins " + fmt.Sprint(this.Money("Coins").(int)) + "     Gems " + fmt.Sprint(this.Money("Gems").(int)), x + width / 2, y + 64, 0xfadb77)
             GDSettingsDialog_Box(g, x + this.Bounds[13], y + this.Bounds[14], this.Bounds[15], this.Bounds[16], 0x9b4564)
             GDSettingsDialog_Center(g, "X", x + this.Bounds[13] + this.Bounds[15] / 2, y + this.Bounds[14] + this.Bounds[16] / 2)
             if this.Groups.Size() > 1 {
@@ -500,7 +500,7 @@ func (this *GDShopDialog_Item) initFields() {
     
 
     func (this *GDShopDialog_Item) Price() int {
-            return min(Integer_MAX_VALUE, int64(math.Floor(float64(float64(this.Base) * math.Pow(float64(this.Multiplier), float64(this.Level))) + 0.5)))
+            return int(min(Integer_MAX_VALUE, int64(math.Floor(float64(float64(this.Base) * math.Pow(float64(this.Multiplier), float64(this.Level))) + 0.5))))
     }
     
 

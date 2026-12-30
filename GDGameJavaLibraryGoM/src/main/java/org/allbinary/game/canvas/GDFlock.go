@@ -30,15 +30,15 @@ var _ = unicode.IsDigit
 
 // Integrates one flock per object collection. All steering uses the same pre-step positions. 
 type GDFlock struct {
-    Flock *WeakHashMap[*GDGameLayer, *Bird]
-    Stepped *IdentityHashMap[IBasicArrayList, int64]
+    Flock *JavaTypedMap[IGDGameLayer, *Bird]
+    Stepped *JavaTypedMap[IBasicArrayList, int64]
     Birds []*Bird
 }
 
 
 func (this *GDFlock) initFields() {
-    this.Flock = NewWeakHashMap()
-    this.Stepped = NewIdentityHashMap()
+    this.Flock = NewJavaTypedMap[IGDGameLayer, *Bird]()
+    this.Stepped = NewJavaTypedMap[IBasicArrayList, int64]()
     this.Birds = make([]*Bird, 0)
 }
 
@@ -49,18 +49,18 @@ func NewGDFlock() *GDFlock {
 }
 
 
-func (this *GDFlock) Bird(layer *GDGameLayer) *Bird {
+func (this *GDFlock) Bird(layer IGDGameLayer) *Bird {
         if !this.Flock.ContainsKey(layer) {
             var bird *Bird = NewBird(); _ = bird
-            bird.X = layer.GetXP()
-            bird.Y = layer.GetYP()
+            bird.X = float64(layer.GetXP())
+            bird.Y = float64(layer.GetYP())
             this.Flock.Put(layer, bird)
         }
         return this.Flock.Get(layer)
 }
 
 
-func (this *GDFlock) Set(layer *GDGameLayer, key string, value float64) {
+func (this *GDFlock) Set(layer IGDGameLayer, key string, value float64) {
         var bird *Bird = this.Bird(layer); _ = bird
         bird.Changed |= GDFlock_SettingMask(key)
         GDFlock_Apply(bird, key, value)
@@ -92,12 +92,12 @@ func GDFlock_SettingMask(key string) int {
 }
 
 
-func (this *GDFlock) NeedsConfiguration(layer *GDGameLayer) bool {
+func (this *GDFlock) NeedsConfiguration(layer IGDGameLayer) bool {
         return !this.Bird(layer).Configured
 }
 
 
-func (this *GDFlock) Initial(layer *GDGameLayer, key string, value float64) {
+func (this *GDFlock) Initial(layer IGDGameLayer, key string, value float64) {
         var bird *Bird = this.Bird(layer); _ = bird
         if (bird.Changed & GDFlock_SettingMask(key)) == 0 {
             GDFlock_Apply(bird, key, value)
@@ -135,19 +135,19 @@ func GDFlock_Apply(bird *Bird, key string, value float64) {
 }
 
 
-func (this *GDFlock) Seek_1(layer *GDGameLayer, target *GDGameLayer, weight float64) {
-        this.Seek(layer, target.GdObject.CenterX(), target.GdObject.CenterY(), weight)
+func (this *GDFlock) Seek_1(layer IGDGameLayer, target IGDGameLayer, weight float64) {
+        this.Seek(layer, float64(target.GDGameLayer_().GdObject.CenterX()), float64(target.GDGameLayer_().GdObject.CenterY()), weight)
 }
 
 // Java overloads of GDFlock.seek
 func (this *GDFlock) Seek(args ...any) {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 3 && Java_IsArg[*GDGameLayer](args[0], pass) && Java_IsArg[*GDGameLayer](args[1], pass) && Java_IsArg[float64](args[2], pass) {
-            this.Seek_1(Java_Arg[*GDGameLayer](args[0]), Java_Arg[*GDGameLayer](args[1]), Java_Arg[float64](args[2]))
+        if len(args) == 3 && Java_IsArg[IGDGameLayer](args[0], pass) && Java_IsArg[IGDGameLayer](args[1], pass) && Java_IsArg[float64](args[2], pass) {
+            this.Seek_1(Java_Arg[IGDGameLayer](args[0]), Java_Arg[IGDGameLayer](args[1]), Java_Arg[float64](args[2]))
             return
         }
-        if len(args) == 4 && Java_IsArg[*GDGameLayer](args[0], pass) && Java_IsArg[float64](args[1], pass) && Java_IsArg[float64](args[2], pass) && Java_IsArg[float64](args[3], pass) {
-            this.Seek_2(Java_Arg[*GDGameLayer](args[0]), Java_Arg[float64](args[1]), Java_Arg[float64](args[2]), Java_Arg[float64](args[3]))
+        if len(args) == 4 && Java_IsArg[IGDGameLayer](args[0], pass) && Java_IsArg[float64](args[1], pass) && Java_IsArg[float64](args[2], pass) && Java_IsArg[float64](args[3], pass) {
+            this.Seek_2(Java_Arg[IGDGameLayer](args[0]), Java_Arg[float64](args[1]), Java_Arg[float64](args[2]), Java_Arg[float64](args[3]))
             return
         }
     }
@@ -155,19 +155,19 @@ func (this *GDFlock) Seek(args ...any) {
 }
 
 
-func (this *GDFlock) Seek_2(layer *GDGameLayer, x float64, y float64, weight float64) {
-        this.Bird(layer).Point(x - float64(layer.GdObject.CenterX()), y - float64(layer.GdObject.CenterY()), weight)
+func (this *GDFlock) Seek_2(layer IGDGameLayer, x float64, y float64, weight float64) {
+        this.Bird(layer).Point(x - float64(layer.GDGameLayer_().GdObject.CenterX()), y - float64(layer.GDGameLayer_().GdObject.CenterY()), weight)
 }
 
 
-func (this *GDFlock) Avoid(layer *GDGameLayer, x float64, y float64, radius float64, weight float64) {
+func (this *GDFlock) Avoid(layer IGDGameLayer, x float64, y float64, radius float64, weight float64) {
         var bird *Bird = this.Bird(layer); _ = bird
         var speed float64 = math.Hypot(float64(bird.Vx), float64(bird.Vy)); _ = speed
         if speed == 0.0 || radius <= 0.0 {
             return
         }
-        var dx float64 = x - float64(layer.GdObject.CenterX()); _ = dx
-        var dy float64 = y - float64(layer.GdObject.CenterY()); _ = dy
+        var dx float64 = x - float64(layer.GDGameLayer_().GdObject.CenterX()); _ = dx
+        var dy float64 = y - float64(layer.GDGameLayer_().GdObject.CenterY()); _ = dy
         var distance float64 = (bird.Vy * dx - bird.Vx * dy) / speed; _ = distance
         if distance > 0.0 && distance < radius {
             bird.Point(-dy, dx, weight)
@@ -188,13 +188,13 @@ func (this *GDFlock) Step(layers IBasicArrayList, frame int64, elapsed int64, ro
             this.Birds = make([]*Bird, size)
         }
         for i := int(0); i < size; i++ {
-            var layer *GDGameLayer = func() *GDGameLayer { value := any(layers.Get(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = layer
+            var layer IGDGameLayer = func() IGDGameLayer { value := any(layers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
             var bird *Bird = this.Bird(layer); _ = bird
             if layer.GetXP() != int64(math.Floor(float64(bird.X) + 0.5)) {
-                bird.X = layer.GetXP()
+                bird.X = float64(layer.GetXP())
             }
             if layer.GetYP() != int64(math.Floor(float64(bird.Y) + 0.5)) {
-                bird.Y = layer.GetYP()
+                bird.Y = float64(layer.GetYP())
             }
             bird.Rotate = rotate
             bird.Configured = true
@@ -203,14 +203,14 @@ func (this *GDFlock) Step(layers IBasicArrayList, frame int64, elapsed int64, ro
         for i := int(0); i < size; i++ {
             this.Birds[i].Steer(this.Birds, size)
         }
-        var seconds float64 = float64(max(0, elapsed)) * 0.001; _ = seconds
+        var seconds float64 = max(0, elapsed) * 0.001; _ = seconds
         for i := int(0); i < size; i++ {
-            this.Birds[i].Move(func() *GDGameLayer { value := any(layers.Get(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(), seconds)
+            this.Birds[i].Move(func() IGDGameLayer { value := any(layers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(), seconds)
         }
 }
 
 
-func (this *GDFlock) Remove(layer *GDGameLayer) {
+func (this *GDFlock) Remove(layer IGDGameLayer) {
         this.Flock.Remove(layer)
 }
 
@@ -305,8 +305,8 @@ func NewBird() *Bird {
                     separateY -= dy / distance
                 }
                 if distance < parallel {
-                    alignX += float64(other.Vx)
-                    alignY += float64(other.Vy)
+                    alignX += other.Vx
+                    alignY += other.Vy
                 }
                 if distance < gather {
                     gatherX += dx
@@ -331,7 +331,7 @@ func NewBird() *Bird {
     
 
     // throws Exception
-    func (this *Bird) Move(layer *GDGameLayer, seconds float64) {
+    func (this *Bird) Move(layer IGDGameLayer, seconds float64) {
             var oldX float64 = this.Vx; _ = oldX
             var oldY float64 = this.Vy; _ = oldY
             this.Vx += this.Ax * seconds
@@ -343,12 +343,12 @@ func NewBird() *Bird {
             }
             this.X += (oldX + this.Vx) * seconds * 0.5
             this.Y += (oldY + this.Vy) * seconds * 0.5
-            var anyType *GDObject = layer.GdObject; _ = anyType
+            var anyType IGDObject = layer.GDGameLayer_().GdObject; _ = anyType
             anyType.SetX(int(int64(math.Floor(float64(this.X) + 0.5))))
             anyType.SetY(int(int64(math.Floor(float64(this.Y) + 0.5))))
             if this.Rotate && length > 0.0 {
-                var heading int16 = int16(math.FloorMod(int(int64(math.Floor(float64((float64(math.Atan2(float64(this.Vy), float64(this.Vx))) * 180 / math.Pi)) + 0.5))), 360)); _ = heading
-                if len(layer.WorldImage) > 0 {
+                var heading int16 = int16(Java_FloorMod(int(int64(math.Floor(float64((float64(math.Atan2(float64(this.Vy), float64(this.Vx))) * 180 / math.Pi)) + 0.5))), 360)); _ = heading
+                if len(layer.GDGameLayer_().WorldImage) > 0 {
                     anyType.SetAngle(heading)
                 } else {
                     anyType.SetAngle(heading, layer)

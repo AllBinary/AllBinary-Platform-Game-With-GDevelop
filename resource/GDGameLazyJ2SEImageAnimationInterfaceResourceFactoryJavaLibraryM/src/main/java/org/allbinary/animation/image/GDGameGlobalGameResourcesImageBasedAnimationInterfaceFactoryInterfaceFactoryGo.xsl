@@ -83,28 +83,13 @@ func NewGDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFac
 
 
 // throws Exception
-func (this *GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_1(level int) {
-        this.Init(ImageCacheFactory_GetInstance(), level)
-}
-
-// Java overloads of GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.init
-func (this *GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init(args ...any) {
-    for pass := 0; pass &lt; 2; pass++ {
-        if len(args) == 1 &amp;&amp; Java_IsArg[int](args[0], pass) {
-            this.Init_1(Java_Arg[int](args[0]))
-            return
-        }
-        if len(args) == 2 &amp;&amp; Java_IsArg[IImageCache](args[0], pass) &amp;&amp; Java_IsArg[int](args[1], pass) {
-            this.Init_2(Java_Arg[IImageCache](args[0]), Java_Arg[int](args[1]))
-            return
-        }
-    }
-    panic("No Java overload of GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.init for the arguments")
+func (this *GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init(level int) {
+        this.Init_Java(ImageCacheFactory_GetInstance(), level)
 }
 
 
 // throws Exception
-func (this *GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_2(imageCache IImageCache, level int) {
+func (this *GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_Java(imageCache IImageCache, level int) {
         if this.IsInitialized() {
             return
         }

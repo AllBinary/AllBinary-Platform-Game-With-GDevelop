@@ -83,7 +83,7 @@ def m_paint_4 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_limit_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_layer : JV := (JR.arg jargs 0)
-    return (JR.asD (<- JR.call (<- JR.getField this "speedLimits") "getOrDefault_2" #[l_layer, (JV.double 0.0)]))
+    return (JR.asD (<- (do let jmap := (<- JR.getField this "speedLimits"); let ja : Array JV := #[l_layer, (JV.double 0.0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
 
 
 def m_setSpeedLimit_2 (this : JV) (jargs : Array JV) : JM JV := do
@@ -431,7 +431,7 @@ def m_step_13 (this : JV) (jargs : Array JV) : JM JV := do
         let _ := (<- JR.call this "plan_8" #[l_route, l_layer, (<- JR.callStatic "Math" "max_2" #[(JV.int 1), l_cellWidth]), (<- JR.callStatic "Math" "max_2" #[(JV.int 1), l_cellHeight]), l_diagonal, l_border, l_offsetX, l_offsetY])
         pure ()
     let mut l_seconds : JV := (JR.asD (<- JR.mul (JR.toD l_milliseconds) (JV.double 0.001)))
-    let mut l_limitSpeed : JV := (JR.asD (<- JR.call (<- JR.getField this "speedLimits") "getOrDefault_2" #[l_layer, l_speed]))
+    let mut l_limitSpeed : JV := (JR.asD (<- (do let jmap := (<- JR.getField this "speedLimits"); let ja : Array JV := #[l_layer, l_speed]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
     JR.setField l_route "speed" (<- JR.cond (<- JR.gt l_acceleration (JV.double 0.0)) (do pure (<- JR.callStatic "Math" "min_2" #[l_limitSpeed, (<- JR.add (<- JR.getField l_route "speed") (<- JR.mul l_acceleration l_seconds))])) (do pure l_limitSpeed))
     let mut l_remaining : JV := (JR.asD (<- JR.mul (<- JR.getField l_route "speed") l_seconds))
     repeat

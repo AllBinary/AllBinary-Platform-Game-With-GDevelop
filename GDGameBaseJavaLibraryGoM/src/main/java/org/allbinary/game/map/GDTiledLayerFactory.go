@@ -74,14 +74,14 @@ func NewGDTiledLayerFactory(tileLayer *TileLayer, cellTypeIdToGeographicMapCellT
 
 
 // throws Exception
-func (this *GDTiledLayerFactory) GetInstance(raceTrackInfo *RaceTrackInfo, raceTrackData *RaceTrackData) IAllBinaryTiledLayer {
+func (this *GDTiledLayerFactory) GetInstance(raceTrackInfo *RaceTrackInfo, raceTrackData IRaceTrackData) IAllBinaryTiledLayer {
         this.UseAsMiniAllBinaryTiledLayerLateInit = NewPlacementAllBinaryJ2METiledLayer(SmallIntegerSingletonFactory_GetInstance().GetAt(-1), NewTiledLayer(this.Map.GetWidth(), this.Map.GetHeight(), this.TileSetImage, int((this.Map.GetTileWidth())), int((this.Map.GetTileHeight()))), this.TileLayer.GetMapArray(), this.DebugColor.IntValue())
         return this.UseAsMiniAllBinaryTiledLayerLateInit
 }
 
 
 // throws Exception
-func (this *GDTiledLayerFactory) GetMiniInstance(raceTrackData *RaceTrackData) IAllBinaryTiledLayer {
+func (this *GDTiledLayerFactory) GetMiniInstance(raceTrackData IRaceTrackData) IAllBinaryTiledLayer {
         return this.UseAsMiniAllBinaryTiledLayerLateInit
 }
 

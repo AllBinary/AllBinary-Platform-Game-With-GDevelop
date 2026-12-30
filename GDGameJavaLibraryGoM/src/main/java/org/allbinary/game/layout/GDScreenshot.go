@@ -32,7 +32,18 @@ var _ = unicode.IsDigit
 type GDScreenshot struct {
 }
 
-var GDScreenshot_Backend *GDScreenshot = NewGDScreenshot()
+// The Java class GDScreenshot has subclasses so its variables are this interface
+type IGDScreenshot interface {
+    GDScreenshot_() *GDScreenshot
+    DesktopPath() string
+    Save(filename string)
+}
+
+func (this *GDScreenshot) GDScreenshot_() *GDScreenshot {
+    return this
+}
+
+var GDScreenshot_Backend IGDScreenshot = NewGDScreenshot()
 
 func NewGDScreenshot() *GDScreenshot {
     this := &GDScreenshot{}
@@ -40,12 +51,12 @@ func NewGDScreenshot() *GDScreenshot {
 }
 
 
-func GDScreenshot_Install(service *GDScreenshot) {
+func GDScreenshot_Install(service IGDScreenshot) {
         GDScreenshot_Backend = service
 }
 
 
-func GDScreenshot_GetInstance() *GDScreenshot {
+func GDScreenshot_GetInstance() IGDScreenshot {
         return GDScreenshot_Backend
 }
 

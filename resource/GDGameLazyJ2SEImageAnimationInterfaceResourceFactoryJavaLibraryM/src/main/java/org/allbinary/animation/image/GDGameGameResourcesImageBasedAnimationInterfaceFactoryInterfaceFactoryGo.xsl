@@ -73,7 +73,7 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
     this.StringUtil = StringUtil_GetInstance()
     this.PointFactory = PointFactory_GetInstance()
     this.SpecialAnimationResources = GD0SpecialAnimationResources_GetInstance()
-    this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+    this.Scale = GD0LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = 1.0
     this.AnimationScale = 1
@@ -92,28 +92,13 @@ func NewGD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(
 
 
 // throws Exception
-func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_1(level int) {
-        this.Init(ImageCacheFactory_GetInstance(), level)
-}
-
-// Java overloads of GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.init
-func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init(args ...any) {
-    for pass := 0; pass &lt; 2; pass++ {
-        if len(args) == 1 &amp;&amp; Java_IsArg[int](args[0], pass) {
-            this.Init_1(Java_Arg[int](args[0]))
-            return
-        }
-        if len(args) == 2 &amp;&amp; Java_IsArg[IImageCache](args[0], pass) &amp;&amp; Java_IsArg[int](args[1], pass) {
-            this.Init_2(Java_Arg[IImageCache](args[0]), Java_Arg[int](args[1]))
-            return
-        }
-    }
-    panic("No Java overload of GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.init for the arguments")
+func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init(level int) {
+        this.Init_Java(ImageCacheFactory_GetInstance(), level)
 }
 
 
 // throws Exception
-func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_2(imageCache IImageCache, level int) {
+func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_Java(imageCache IImageCache, level int) {
         if this.IsInitialized() {
             return
         }
@@ -203,15 +188,15 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
             this.LogUtil.PutF("Invader3ImageArray found", this, this.CommonStrings.INIT)
         }
         var Invader3AnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewLazyImageRotationAnimationFactory(1, 2, NewAllBinaryJ2SEImageRotationAnimationFactory(Invader3ImageArray[0], Invader3ImageArray[0].GetWidth(), Invader3ImageArray[0].GetHeight(), this.AngleIncrement, NewIndexedAnimationBehaviorFactory(1, 1000), true))}; _ = Invader3AnimationInterfaceFactoryInterfaceArray
+        var Invader3ProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = Invader3ProceduralAnimationInterfaceFactoryInterfaceArray
+        this.Add(this.SpecialAnimationResources.INVADER3_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(Invader3AnimationInterfaceFactoryInterfaceArray))
+        this.Add(this.SpecialAnimationResources.INVADER3_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(Invader3ProceduralAnimationInterfaceFactoryInterfaceArray))
+        var Invader3LayerInfo *Rectangle = NewRectangle(this.PointFactory.CreateXY(0, 0), Invader3ImageArray[0].GetHeight(), Invader3ImageArray[0].GetHeight()); _ = Invader3LayerInfo
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment1">
-<xsl:text>        var Invader3ProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = Invader3ProceduralAnimationInterfaceFactoryInterfaceArray
-        this.Add(this.SpecialAnimationResources.INVADER3_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(Invader3AnimationInterfaceFactoryInterfaceArray))
-        this.Add(this.SpecialAnimationResources.INVADER3_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(Invader3ProceduralAnimationInterfaceFactoryInterfaceArray))
-        var Invader3LayerInfo *Rectangle = NewRectangle(this.PointFactory.CreateXY(0, 0), Invader3ImageArray[0].GetHeight(), Invader3ImageArray[0].GetHeight()); _ = Invader3LayerInfo
-        this.AddRectangle(this.SpecialAnimationResources.INVADER3_RECTANGLE_NAME, Invader3LayerInfo)
+<xsl:text>        this.AddRectangle(this.SpecialAnimationResources.INVADER3_RECTANGLE_NAME, Invader3LayerInfo)
         var rectangleArrayOfArrays [][]*Rectangle = func() [][]*Rectangle { array := make([][]*Rectangle, 1); for index := range array { array[index] = make([]*Rectangle, 360) }; return array }(); _ = rectangleArrayOfArrays
         var hackScale float32 = this.Scale; _ = hackScale
         var Invader31CollisionMask *Rectangle = NewRectangle(this.PointFactory.CreateXY(int((0.0 * hackScale)), int((0.0 * hackScale))), int((float32((48 - 0)) * hackScale)), int((float32((48 - 0)) * hackScale))); _ = Invader31CollisionMask
@@ -305,16 +290,16 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
         }
         var LeftAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewLazyImageRotationAnimationFactory(1, 6, NewAllBinaryJ2SEImageRotationAnimationFactory(LeftImageArray[0], LeftImageArray[0].GetWidth(), LeftImageArray[0].GetHeight(), this.AngleIncrement, NewIndexedAnimationBehaviorFactory(1, 1000), true))}; _ = LeftAnimationInterfaceFactoryInterfaceArray
         var LeftProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = LeftProceduralAnimationInterfaceFactoryInterfaceArray
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>        this.Add(this.SpecialAnimationResources.LEFT_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(LeftAnimationInterfaceFactoryInterfaceArray))
+        this.Add(this.SpecialAnimationResources.LEFT_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(LeftAnimationInterfaceFactoryInterfaceArray))
         this.Add(this.SpecialAnimationResources.LEFT_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(LeftProceduralAnimationInterfaceFactoryInterfaceArray))
         var LeftLayerInfo *Rectangle = NewRectangle(this.PointFactory.CreateXY(0, 0), 128, 128); _ = LeftLayerInfo
         this.AddRectangle(this.SpecialAnimationResources.LEFT_RECTANGLE_NAME, LeftLayerInfo)
         var rectangleArrayOfArrays [][]*Rectangle = func() [][]*Rectangle { array := make([][]*Rectangle, 1); for index := range array { array[index] = make([]*Rectangle, 360) }; return array }(); _ = rectangleArrayOfArrays
-        var autoScale float32 = 1.0; _ = autoScale
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>        var autoScale float32 = 1.0; _ = autoScale
         var newX float32 = (float32(LeftLayerInfo.GetWidth()) * 1.44 - float32(LeftLayerInfo.GetWidth())) / 2.0; _ = newX
         var newY float32 = (float32(LeftLayerInfo.GetHeight()) * 1.44 - float32(LeftLayerInfo.GetHeight())) / 2.0; _ = newY
         var LeftRotationCollisionMask *Rectangle = NewRectangle(this.PointFactory.CreateXY(int((newX * 3.0 * autoScale)), int((newY * 3.0 * autoScale))), int((float32(LeftLayerInfo.GetWidth() * 3) * autoScale)), int((float32(LeftLayerInfo.GetHeight() * 3) * autoScale))); _ = LeftRotationCollisionMask
@@ -412,15 +397,15 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
             panic(errors.New(fmt.Sprint("UFOImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("UFOImageArray found", this, this.CommonStrings.INIT)
+        }
+        var UFOAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewLazyImageRotationAnimationFactory(1, 11, NewAllBinaryJ2SEImageRotationAnimationFactory(UFOImageArray[0], UFOImageArray[0].GetWidth(), UFOImageArray[0].GetHeight(), this.AngleIncrement, NewIndexedAnimationBehaviorFactory(1, 1000), true))}; _ = UFOAnimationInterfaceFactoryInterfaceArray
+        var UFOProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = UFOProceduralAnimationInterfaceFactoryInterfaceArray
+        this.Add(this.SpecialAnimationResources.UFO_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(UFOAnimationInterfaceFactoryInterfaceArray))
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment3">
-<xsl:text>        }
-        var UFOAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewLazyImageRotationAnimationFactory(1, 11, NewAllBinaryJ2SEImageRotationAnimationFactory(UFOImageArray[0], UFOImageArray[0].GetWidth(), UFOImageArray[0].GetHeight(), this.AngleIncrement, NewIndexedAnimationBehaviorFactory(1, 1000), true))}; _ = UFOAnimationInterfaceFactoryInterfaceArray
-        var UFOProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = UFOProceduralAnimationInterfaceFactoryInterfaceArray
-        this.Add(this.SpecialAnimationResources.UFO_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(UFOAnimationInterfaceFactoryInterfaceArray))
-        this.Add(this.SpecialAnimationResources.UFO_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(UFOProceduralAnimationInterfaceFactoryInterfaceArray))
+<xsl:text>        this.Add(this.SpecialAnimationResources.UFO_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(UFOProceduralAnimationInterfaceFactoryInterfaceArray))
         var UFOLayerInfo *Rectangle = NewRectangle(this.PointFactory.CreateXY(0, 0), UFOImageArray[0].GetHeight(), UFOImageArray[0].GetHeight()); _ = UFOLayerInfo
         this.AddRectangle(this.SpecialAnimationResources.UFO_RECTANGLE_NAME, UFOLayerInfo)
         var rectangleArrayOfArrays [][]*Rectangle = func() [][]*Rectangle { array := make([][]*Rectangle, 1); for index := range array { array[index] = make([]*Rectangle, 360) }; return array }(); _ = rectangleArrayOfArrays
@@ -523,11 +508,7 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) IsFeature() bool {
         var features *Features = Features_GetInstance(); _ = features
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>        if features.IsFeature(GraphicsFeatureFactory_GetInstance().IMAGE_GRAPHICS) &amp;&amp; features.IsFeature(GraphicsFeatureFactory_GetInstance().IMAGE_TO_ARRAY_GRAPHICS) &amp;&amp; !features.IsDefault(OpenGLFeatureFactory_GetInstance().OPENGL) {
+        if features.IsFeature(GraphicsFeatureFactory_GetInstance().IMAGE_GRAPHICS) &amp;&amp; features.IsFeature(GraphicsFeatureFactory_GetInstance().IMAGE_TO_ARRAY_GRAPHICS) &amp;&amp; !features.IsDefault(OpenGLFeatureFactory_GetInstance().OPENGL) {
             return true
         } else {
             return false
@@ -544,7 +525,11 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 type GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1 struct {
     LazyImageRotationAnimationFactory
     Outer *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory
-}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>}
 
 func NewGD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1(outer *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory, base *LazyImageRotationAnimationFactory) *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1 {
     this := &amp;GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1{}
@@ -562,7 +547,7 @@ func NewGD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_
                 scaleProperties1.ScaleY = scaleProperties.ScaleY * 116.0 / 100.0
                 scaleProperties1.ScaleWidth = scaleProperties.ScaleWidth * 116 / 100
                 scaleProperties1.ScaleHeight = scaleProperties.ScaleHeight * 116 / 100
-                this.BaseResourceAnimationInterfaceFactoryInterfaceFactory.SetInitialScale(scaleProperties1)
+                jself.LazyImageRotationAnimationFactory.SetInitialScale(scaleProperties1)
         }
 
 </xsl:text>
@@ -621,7 +606,7 @@ func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
     this.StringUtil = StringUtil_GetInstance()
     this.PointFactory = PointFactory_GetInstance()
     this.SpecialAnimationResources = GD1SpecialAnimationResources_GetInstance()
-    this.Scale = float32(GD1LayoutUtil_GetInstance().Scale)
+    this.Scale = GD1LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0)
     this.AnimationScale = 1
@@ -640,28 +625,13 @@ func NewGD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(
 
 
 // throws Exception
-func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_1(level int) {
-        this.Init(ImageCacheFactory_GetInstance(), level)
-}
-
-// Java overloads of GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.init
-func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init(args ...any) {
-    for pass := 0; pass &lt; 2; pass++ {
-        if len(args) == 1 &amp;&amp; Java_IsArg[int](args[0], pass) {
-            this.Init_1(Java_Arg[int](args[0]))
-            return
-        }
-        if len(args) == 2 &amp;&amp; Java_IsArg[IImageCache](args[0], pass) &amp;&amp; Java_IsArg[int](args[1], pass) {
-            this.Init_2(Java_Arg[IImageCache](args[0]), Java_Arg[int](args[1]))
-            return
-        }
-    }
-    panic("No Java overload of GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.init for the arguments")
+func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init(level int) {
+        this.Init_Java(ImageCacheFactory_GetInstance(), level)
 }
 
 
 // throws Exception
-func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_2(imageCache IImageCache, level int) {
+func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_Java(imageCache IImageCache, level int) {
         if this.IsInitialized() {
             return
         }
@@ -743,15 +713,15 @@ func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
         var Instruction2TextAnimationSize int = (28 * 3 / 2); _ = Instruction2TextAnimationSize
         var Instruction2AnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewCustomTextAnimationFactory("Touch or press any key to start.", Instruction2TextAnimationSize, AnimationBehaviorFactory_GetInstance())}; _ = Instruction2AnimationInterfaceFactoryInterfaceArray
         var Instruction2ProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = Instruction2ProceduralAnimationInterfaceFactoryInterfaceArray
+        this.Add(this.SpecialAnimationResources.INSTRUCTION2_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(Instruction2AnimationInterfaceFactoryInterfaceArray))
+        this.Add(this.SpecialAnimationResources.INSTRUCTION2_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(Instruction2ProceduralAnimationInterfaceFactoryInterfaceArray))
+        var Instruction2LayerInfo *Rectangle = NewRectangle(this.PointFactory.CreateXY(0, 0), Instruction2TextAnimationSize * (12 - 1), Instruction2TextAnimationSize); _ = Instruction2LayerInfo
+        this.AddRectangle(this.SpecialAnimationResources.INSTRUCTION2_RECTANGLE_NAME, Instruction2LayerInfo)
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment6">
-<xsl:text>        this.Add(this.SpecialAnimationResources.INSTRUCTION2_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(Instruction2AnimationInterfaceFactoryInterfaceArray))
-        this.Add(this.SpecialAnimationResources.INSTRUCTION2_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(Instruction2ProceduralAnimationInterfaceFactoryInterfaceArray))
-        var Instruction2LayerInfo *Rectangle = NewRectangle(this.PointFactory.CreateXY(0, 0), Instruction2TextAnimationSize * (12 - 1), Instruction2TextAnimationSize); _ = Instruction2LayerInfo
-        this.AddRectangle(this.SpecialAnimationResources.INSTRUCTION2_RECTANGLE_NAME, Instruction2LayerInfo)
-}
+<xsl:text>}
 
 
 // throws Exception
@@ -813,7 +783,7 @@ func NewGD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_
                 scaleProperties1.ScaleY = scaleProperties.ScaleY * 116.0 / 100.0
                 scaleProperties1.ScaleWidth = scaleProperties.ScaleWidth * 116 / 100
                 scaleProperties1.ScaleHeight = scaleProperties.ScaleHeight * 116 / 100
-                this.BaseResourceAnimationInterfaceFactoryInterfaceFactory.SetInitialScale(scaleProperties1)
+                jself.LazyImageRotationAnimationFactory.SetInitialScale(scaleProperties1)
         }
 
 </xsl:text>

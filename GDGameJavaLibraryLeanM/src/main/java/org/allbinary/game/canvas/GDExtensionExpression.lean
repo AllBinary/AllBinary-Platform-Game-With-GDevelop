@@ -511,7 +511,7 @@ def m_setNoiseFrequency_0 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_readNoiseFrequency_0 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_name : JV := (<- JR.concat (<- JR.concat (<- JR.getField this "extension") (JV.str "/")) (<- JR.call (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments") "get_1" #[(JV.str "Name")]))
-    JR.setField this "result" (<- JR.call (<- JR.getField (<- JR.getInherited this "GDExtensionExpression_Frame" "state") "noiseFrequencies") "getOrDefault_2" #[l_name, (JV.double 0.0)])
+    JR.setField this "result" (<- (do let jmap := (<- JR.getField (<- JR.getInherited this "GDExtensionExpression_Frame" "state") "noiseFrequencies"); let ja : Array JV := #[l_name, (JV.double 0.0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))
     pure JV.null
 
 
@@ -663,7 +663,7 @@ def m_condition_3 (this : JV) (jargs : Array JV) : JM JV := do
     if JR.truth (<- JR.getField this "receiverDeleted") then
         return (JV.bool false)
     if JR.truth (<- JR.call l_type "startsWith_1" #[(JV.str "PlayingCard::PlayingCard::Check")]) then
-        return (<- JR.ne l_inverted (<- JR.callInherited this "GDExtensionExpression_Frame" "checkCard_4" #[(<- JR.call this "target_1" #[(<- JR.aget l_parameters (JV.int 0))]), l_type, (<- JR.callStatic "String" "valueOf_1" #[(<- JR.call (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments") "getOrDefault_2" #[(<- JR.aget l_parameters (JV.int 1)), (<- JR.aget l_parameters (JV.int 1))])]), (<- JR.aget l_parameters (JV.int 2))]))
+        return (<- JR.ne l_inverted (<- JR.callInherited this "GDExtensionExpression_Frame" "checkCard_4" #[(<- JR.call this "target_1" #[(<- JR.aget l_parameters (JV.int 0))]), l_type, (<- JR.callStatic "String" "valueOf_1" #[(<- (do let jmap := (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments"); let ja : Array JV := #[(<- JR.aget l_parameters (JV.int 1)), (<- JR.aget l_parameters (JV.int 1))]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))]), (<- JR.aget l_parameters (JV.int 2))]))
     if JR.truth (<- JR.call (JV.str "GlobalVolume") "equals_1" #[l_type]) then
         return (<- JR.ne l_inverted (<- JR.callStatic "GDInstructionOperands" "compare_3" #[(<- JR.call (<- JR.getField (<- JR.outer this 1) "game") "masterVolume_0" #[]), (<- JR.aget l_parameters (JV.int 1)), (<- JR.call this "number_1" #[(<- JR.aget l_parameters (JV.int 2))])]))
     if JR.truth (<- JR.cor (<- JR.call (JV.str "SpriteToggleSwitch::SpriteToggleSwitch::HasJustBeenChecked") "equals_1" #[l_type]) (do pure (<- JR.call (JV.str "SpriteToggleSwitch::SpriteToggleSwitch::HasJustBeenUnchecked") "equals_1" #[l_type]))) then
@@ -700,7 +700,7 @@ def m_condition_3 (this : JV) (jargs : Array JV) : JM JV := do
                 return (<- JR.ne l_inverted (<- JR.callStatic "GDInstructionOperands" "compare_3" #[(<- JR.call this "number_1" #[(<- JR.aget l_parameters (JV.int 0))]), (<- JR.aget l_parameters (JV.int 1)), (<- JR.call this "number_1" #[(<- JR.aget l_parameters (JV.int 2))])]))
             if jfall2 || JR.caseOf jsw2 #[(JV.str "BehaviorActivated")] then
                 jfall2 := true
-                return (<- JR.ne l_inverted (<- JR.call (<- JR.getInherited this "GDExtensionExpression_Frame" "state") "enabled_2" #[(<- JR.call this "target_1" #[(<- JR.aget l_parameters (JV.int 0))]), (<- JR.callStatic "String" "valueOf_1" #[(<- JR.call (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments") "getOrDefault_2" #[(<- JR.aget l_parameters (JV.int 1)), (<- JR.aget l_parameters (JV.int 1))])])]))
+                return (<- JR.ne l_inverted (<- JR.call (<- JR.getInherited this "GDExtensionExpression_Frame" "state") "enabled_2" #[(<- JR.call this "target_1" #[(<- JR.aget l_parameters (JV.int 0))]), (<- JR.callStatic "String" "valueOf_1" #[(<- (do let jmap := (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments"); let ja : Array JV := #[(<- JR.aget l_parameters (JV.int 1)), (<- JR.aget l_parameters (JV.int 1))]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))])]))
             if jfall2 || JR.caseOf jsw2 #[(JV.str "Speed")] then
                 jfall2 := true
                 pure ()
@@ -749,7 +749,7 @@ def m_condition_3 (this : JV) (jargs : Array JV) : JM JV := do
                 break
             if jfall2 || JR.caseOf jsw2 #[(JV.str "CompareArgumentAsString")] then
                 jfall2 := true
-                l_argument := (<- JR.callStatic "String" "valueOf_1" #[(<- JR.call (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments") "getOrDefault_2" #[(<- JR.call this "text_1" #[(<- JR.aget l_parameters (JV.int 0))]), (JV.str "")])])
+                l_argument := (<- JR.callStatic "String" "valueOf_1" #[(<- (do let jmap := (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments"); let ja : Array JV := #[(<- JR.call this "text_1" #[(<- JR.aget l_parameters (JV.int 0))]), (JV.str "")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))])
                 return (<- JR.ne l_inverted (<- JR.callStatic "GDInstructionOperands" "compare_3" #[(<- JR.call l_argument "compareTo_1" #[(<- JR.call this "text_1" #[(<- JR.aget l_parameters (JV.int 2))])]), (<- JR.aget l_parameters (JV.int 1)), (JV.int 0)]))
             if jfall2 || JR.caseOf jsw2 #[(JV.str "TiledSpriteObject::Opacity")] then
                 jfall2 := true
@@ -987,7 +987,7 @@ def m_property_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_dot : JV := (JR.asI (<- JR.call l_expression "indexOf_1" #[(JV.char 46)]))
     let mut l_marker : JV := (JR.asI (<- JR.call l_expression "indexOf_1" #[(JV.str "::")]))
     let mut l_name : JV := (<- JR.call l_expression "substring_2" #[(<- JR.add l_dot (JV.int 1)), l_marker])
-    let mut l_behavior : JV := (<- JR.callStatic "String" "valueOf_1" #[(<- JR.call (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments") "getOrDefault_2" #[l_name, l_name])])
+    let mut l_behavior : JV := (<- JR.callStatic "String" "valueOf_1" #[(<- (do let jmap := (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments"); let ja : Array JV := #[l_name, l_name]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))])
     let mut l_owner : JV := (<- JR.call this "target_1" #[(<- JR.call l_expression "substring_2" #[(JV.int 0), l_dot])])
     let mut l_member : JV := (<- JR.call l_expression "substring_2" #[(<- JR.add l_marker (JV.int 2)), (<- JR.sub (<- JR.call l_expression "length_0" #[]) (JV.int 2))])
     if JR.truth (<- JR.cor (<- JR.call (JV.str "PlayingCard") "equals_1" #[l_behavior]) (do pure ((<- JR.cand (<- JR.call (JV.str "Behavior") "equals_1" #[l_name]) (do pure (<- JR.call (JV.str "PlayingCard") "equals_1" #[(<- JR.getField this "behaviorType")])))))) then
@@ -1159,7 +1159,7 @@ def m_action_3 (this : JV) (jargs : Array JV) : JM JV := do
         repeat
             if jfall4 || JR.caseOf jsw4 #[(JV.str "PlayingCard::PlayingCard::SetCardId")] then
                 jfall4 := true
-                let _ := (<- JR.callInherited this "GDExtensionExpression_Frame" "setCardId_3" #[(<- JR.call this "target_1" #[(<- JR.aget l_parameters (JV.int 0))]), (<- JR.callStatic "String" "valueOf_1" #[(<- JR.call (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments") "getOrDefault_2" #[(<- JR.aget l_parameters (JV.int 1)), (<- JR.aget l_parameters (JV.int 1))])]), (<- JR.call this "number_1" #[(<- JR.aget l_parameters (JV.int 2))])])
+                let _ := (<- JR.callInherited this "GDExtensionExpression_Frame" "setCardId_3" #[(<- JR.call this "target_1" #[(<- JR.aget l_parameters (JV.int 0))]), (<- JR.callStatic "String" "valueOf_1" #[(<- (do let jmap := (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments"); let ja : Array JV := #[(<- JR.aget l_parameters (JV.int 1)), (<- JR.aget l_parameters (JV.int 1))]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))]), (<- JR.call this "number_1" #[(<- JR.aget l_parameters (JV.int 2))])])
                 return JV.null
             if jfall4 || JR.caseOf jsw4 #[(JV.str "Tween::TweenBehavior::AddObjectWidthTween2")] then
                 jfall4 := true
@@ -1493,12 +1493,12 @@ def m_action_3 (this : JV) (jargs : Array JV) : JM JV := do
     if JR.truth (<- JR.gt l_separator (JV.int 0)) then
         let mut l_member : JV := (<- JR.call l_type "substring_1" #[(<- JR.add l_separator (JV.int 2))])
         if JR.truth (<- JR.cand (<- JR.call l_member "startsWith_1" #[(JV.str "SetProperty")]) (do pure (<- JR.eq (<- JR.alen l_parameters) (JV.int 3)))) then
-            let mut l_behavior : JV := (<- JR.callStatic "String" "valueOf_1" #[(<- JR.call (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments") "getOrDefault_2" #[(<- JR.aget l_parameters (JV.int 1)), (<- JR.aget l_parameters (JV.int 1))])])
+            let mut l_behavior : JV := (<- JR.callStatic "String" "valueOf_1" #[(<- (do let jmap := (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments"); let ja : Array JV := #[(<- JR.aget l_parameters (JV.int 1)), (<- JR.aget l_parameters (JV.int 1))]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))])
             let mut l_path : JV := (<- JR.call this "propertyPath_2" #[l_behavior, (<- JR.call l_member "substring_1" #[(<- JR.call (JV.str "SetProperty") "length_0" #[])])])
             let _ := (<- JR.call (<- JR.getInherited this "GDExtensionExpression_Frame" "variables") "set_3" #[(<- JR.getField (<- JR.call this "target_1" #[(<- JR.aget l_parameters (JV.int 0))]) "gdObject"), l_path, (<- JR.call this "truth_1" #[(<- JR.aget l_parameters (JV.int 2))])])
             return JV.null
         if JR.truth (<- JR.cand (<- JR.call l_member "startsWith_1" #[(JV.str "SetProperty")]) (do pure (<- JR.eq (<- JR.alen l_parameters) (JV.int 4)))) then
-            let mut l_behavior : JV := (<- JR.callStatic "String" "valueOf_1" #[(<- JR.call (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments") "getOrDefault_2" #[(<- JR.aget l_parameters (JV.int 1)), (<- JR.aget l_parameters (JV.int 1))])])
+            let mut l_behavior : JV := (<- JR.callStatic "String" "valueOf_1" #[(<- (do let jmap := (<- JR.getInherited this "GDExtensionExpression_Frame" "arguments"); let ja : Array JV := #[(<- JR.aget l_parameters (JV.int 1)), (<- JR.aget l_parameters (JV.int 1))]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))])
             let mut l_path : JV := (<- JR.call this "propertyPath_2" #[l_behavior, (<- JR.call l_member "substring_1" #[(<- JR.call (JV.str "SetProperty") "length_0" #[])])])
             let mut l_owner : JV := (<- JR.getField (<- JR.call this "target_1" #[(<- JR.aget l_parameters (JV.int 0))]) "gdObject")
             if JR.truth (<- JR.instanceOf (<- JR.call (<- JR.getInherited this "GDExtensionExpression_Frame" "variables") "get_2" #[l_owner, l_path]) "String") then

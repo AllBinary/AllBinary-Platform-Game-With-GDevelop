@@ -64,13 +64,13 @@ func (this *GDRtsSelection) Reset() {
 }
 
 
-func (this *GDRtsSelection) Contains(unit *GDGameLayer, pending bool) bool {
+func (this *GDRtsSelection) Contains(unit IGDGameLayer, pending bool) bool {
         return (func() any { if pending { return this.Preview }; return this.Selected }()).Contains(unit)
 }
 
 
 // throws Exception
-func (this *GDRtsSelection) Update(state *GDInstructionState, units *ArrayList, painter *GDGameLayer, x int, y int, button string, add string, subtract string, color int) {
+func (this *GDRtsSelection) Update(state *GDInstructionState, units *ArrayList, painter IGDGameLayer, x int, y int, button string, add string, subtract string, color int) {
         painter.Control().BeginFrame()
         var pressed bool = state.PointerDown(button); _ = pressed
         if pressed && !this.Dragging {

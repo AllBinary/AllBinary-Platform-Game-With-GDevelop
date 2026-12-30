@@ -71,7 +71,7 @@ func NewGDGamepadTester(state *GDInstructionState, player int, specs [][]string,
 
 
 func (this *GDGamepadTester) Connected() bool {
-        return !this.State.GamepadType(this.Player).IsEmpty()
+        return !(len(this.State.GamepadType(this.Player)) == 0)
 }
 
 
@@ -93,7 +93,7 @@ func (this *GDGamepadTester) Direction() string {
 
 
 func (this *GDGamepadTester) Offset(right bool, vertical bool) int {
-        return int64(math.Floor(float64(GDGamepadTester_TRAVEL * this.State.AxisValue(this.Player, func() string { if right { return "Right" }; return "Left" }(), func() string { if vertical { return "Vertical" }; return "Horizontal" }())) + 0.5))
+        return int(math.Floor(float64(float32(GDGamepadTester_TRAVEL) * this.State.AxisValue(this.Player, func() string { if right { return "Right" }; return "Left" }(), func() string { if vertical { return "Vertical" }; return "Horizontal" }())) + 0.5))
 }
 
 
@@ -102,14 +102,14 @@ func (this *GDGamepadTester) Draw(graphics IGraphics, control *GDGamepadTester_C
             return
         }
         var down bool = this.State.ButtonHeld(this.Player, control.Button); _ = down
-        var x int = int(control.X); _ = x
-        var y int = int(control.Y); _ = y
-        var w int = int(GDGamepadTester_CELL); _ = w
-        var h int = int(GDGamepadTester_CELL); _ = h
+        var x int = control.X; _ = x
+        var y int = control.Y; _ = y
+        var w int = GDGamepadTester_CELL; _ = w
+        var h int = GDGamepadTester_CELL; _ = h
         if ("Cursor" == control.Frame) {
             var right bool = ("RightStick" == control.Name); _ = right
-            w = int(GDGamepadTester_MARKER)
-            h = int(GDGamepadTester_MARKER)
+            w = GDGamepadTester_MARKER
+            h = GDGamepadTester_MARKER
             x += (GDGamepadTester_CELL - w) / 2 + this.Offset(right, false)
             y += (GDGamepadTester_CELL - h) / 2 + this.Offset(right, true)
         } else if ("Bar" == control.Frame) {
@@ -137,14 +137,14 @@ func (this *GDGamepadTester) Draw(graphics IGraphics, control *GDGamepadTester_C
 }
 
 
-func (this *GDGamepadTester) Paint(graphics IGraphics, layer *GDGameLayer, x int, y int) {
-        var alpha int = int(layer.GdObject.Opacity); _ = alpha
+func (this *GDGamepadTester) Paint(graphics IGraphics, layer IGDGameLayer, x int, y int) {
+        var alpha int = int(layer.GDGameLayer_().GdObject.GDObject_().Opacity); _ = alpha
         if alpha <= 0 {
             return
         }
         var availableWidth int = graphics.GetClipWidth(); _ = availableWidth
         var availableHeight int = graphics.GetClipHeight(); _ = availableHeight
-        var scale float64 = float64(func() int { if this.SceneWidth > 0 && this.SceneHeight > 0 && availableWidth > 0 && availableHeight > 0 { return min(1.0, float64(min(float64(availableWidth) / float64(this.SceneWidth), float64(availableHeight) / float64(this.SceneHeight)))) }; return 1 }()); _ = scale
+        var scale float64 = func() float64 { if this.SceneWidth > 0 && this.SceneHeight > 0 && availableWidth > 0 && availableHeight > 0 { return min(1.0, min(float64(availableWidth) / float64(this.SceneWidth), float64(availableHeight) / float64(this.SceneHeight))) }; return 1 }(); _ = scale
         var left int = int(int64(math.Floor(float64(float64(x) * scale) + 0.5))); _ = left
         var top int = int(int64(math.Floor(float64(float64(y) * scale) + 0.5))); _ = top
         var oldColor int = graphics.GetColor(); _ = oldColor

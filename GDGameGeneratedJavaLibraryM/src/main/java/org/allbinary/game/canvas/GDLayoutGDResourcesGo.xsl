@@ -128,22 +128,22 @@ type GD0SpecialAnimationGDResources struct {
     BaseProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface
     BaseLayerInfo *Rectangle
     BaseRectangleArrayOfArrays [][]*Rectangle
-    Invader1GDGameLayerFactory *GDGameLayerFactory
-    Invader2GDGameLayerFactory *GDGameLayerFactory
-    Invader3GDGameLayerFactory *GDGameLayerFactory
-    ShipGDGameLayerFactory *GDGameLayerFactory
-    BackgroundGDGameLayerFactory *GDGameLayerFactory
-    BulletGDGameLayerFactory *GDGameLayerFactory
-    LeftGDGameLayerFactory *GDGameLayerFactory
-    RightGDGameLayerFactory *GDGameLayerFactory
-    FireGDGameLayerFactory *GDGameLayerFactory
-    ScoreTEXTGDGameLayerFactory *GDGameLayerFactory
-    ScoreNUMGDGameLayerFactory *GDGameLayerFactory
-    UFOGDGameLayerFactory *GDGameLayerFactory
-    BombGDGameLayerFactory *GDGameLayerFactory
-    CountGDGameLayerFactory *GDGameLayerFactory
-    BombTextNUMGDGameLayerFactory *GDGameLayerFactory
-    BaseGDGameLayerFactory *GDGameLayerFactory
+    Invader1GDGameLayerFactory IGDGameLayerFactory
+    Invader2GDGameLayerFactory IGDGameLayerFactory
+    Invader3GDGameLayerFactory IGDGameLayerFactory
+    ShipGDGameLayerFactory IGDGameLayerFactory
+    BackgroundGDGameLayerFactory IGDGameLayerFactory
+    BulletGDGameLayerFactory IGDGameLayerFactory
+    LeftGDGameLayerFactory IGDGameLayerFactory
+    RightGDGameLayerFactory IGDGameLayerFactory
+    FireGDGameLayerFactory IGDGameLayerFactory
+    ScoreTEXTGDGameLayerFactory IGDGameLayerFactory
+    ScoreNUMGDGameLayerFactory IGDGameLayerFactory
+    UFOGDGameLayerFactory IGDGameLayerFactory
+    BombGDGameLayerFactory IGDGameLayerFactory
+    CountGDGameLayerFactory IGDGameLayerFactory
+    BombTextNUMGDGameLayerFactory IGDGameLayerFactory
+    BaseGDGameLayerFactory IGDGameLayerFactory
 }
 
 var GD0SpecialAnimationGDResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
@@ -461,7 +461,7 @@ func NewGD0SpecialAnimationGDResources_Anonymous1(outer *GD0SpecialAnimationGDRe
     return this
 }
 
-        func (jself *GD0SpecialAnimationGDResources_Anonymous1) Init(gdObject *GDObject, scaleX float32, scaleY float32) *Rectangle {
+        func (jself *GD0SpecialAnimationGDResources_Anonymous1) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -471,8 +471,8 @@ func NewGD0SpecialAnimationGDResources_Anonymous1(outer *GD0SpecialAnimationGDRe
             ScoreTEXTCustomTextAnimationFactory := jself.jcapture_ScoreTEXTCustomTextAnimationFactory
             _ = ScoreTEXTCustomTextAnimationFactory
                 var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
-                gdObject.Width = int((float32(ScoreTEXTCustomTextAnimationFactory.GetWidth()) / scale))
-                gdObject.Height = (customTextAnimationFactory.GetHeight())
+                gdObject.GDObject_().Width = int((float32(ScoreTEXTCustomTextAnimationFactory.GetWidth()) / scale))
+                gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
                 var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
@@ -496,7 +496,7 @@ func NewGD0SpecialAnimationGDResources_Anonymous2(outer *GD0SpecialAnimationGDRe
     return this
 }
 
-        func (jself *GD0SpecialAnimationGDResources_Anonymous2) Init(gdObject *GDObject, scaleX float32, scaleY float32) *Rectangle {
+        func (jself *GD0SpecialAnimationGDResources_Anonymous2) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -506,8 +506,8 @@ func NewGD0SpecialAnimationGDResources_Anonymous2(outer *GD0SpecialAnimationGDRe
             ScoreNUMCustomTextAnimationFactory := jself.jcapture_ScoreNUMCustomTextAnimationFactory
             _ = ScoreNUMCustomTextAnimationFactory
                 var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
-                gdObject.Width = int((float32(ScoreNUMCustomTextAnimationFactory.GetWidth()) / scale))
-                gdObject.Height = (customTextAnimationFactory.GetHeight())
+                gdObject.GDObject_().Width = int((float32(ScoreNUMCustomTextAnimationFactory.GetWidth()) / scale))
+                gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
                 var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
@@ -531,7 +531,7 @@ func NewGD0SpecialAnimationGDResources_Anonymous3(outer *GD0SpecialAnimationGDRe
     return this
 }
 
-        func (jself *GD0SpecialAnimationGDResources_Anonymous3) Init(gdObject *GDObject, scaleX float32, scaleY float32) *Rectangle {
+        func (jself *GD0SpecialAnimationGDResources_Anonymous3) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -541,8 +541,8 @@ func NewGD0SpecialAnimationGDResources_Anonymous3(outer *GD0SpecialAnimationGDRe
             CountCustomTextAnimationFactory := jself.jcapture_CountCustomTextAnimationFactory
             _ = CountCustomTextAnimationFactory
                 var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
-                gdObject.Width = int((float32(CountCustomTextAnimationFactory.GetWidth()) / scale))
-                gdObject.Height = (customTextAnimationFactory.GetHeight())
+                gdObject.GDObject_().Width = int((float32(CountCustomTextAnimationFactory.GetWidth()) / scale))
+                gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
                 var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
@@ -566,7 +566,7 @@ func NewGD0SpecialAnimationGDResources_Anonymous4(outer *GD0SpecialAnimationGDRe
     return this
 }
 
-        func (jself *GD0SpecialAnimationGDResources_Anonymous4) Init(gdObject *GDObject, scaleX float32, scaleY float32) *Rectangle {
+        func (jself *GD0SpecialAnimationGDResources_Anonymous4) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -576,8 +576,8 @@ func NewGD0SpecialAnimationGDResources_Anonymous4(outer *GD0SpecialAnimationGDRe
             BombTextNUMCustomTextAnimationFactory := jself.jcapture_BombTextNUMCustomTextAnimationFactory
             _ = BombTextNUMCustomTextAnimationFactory
                 var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
-                gdObject.Width = int((float32(BombTextNUMCustomTextAnimationFactory.GetWidth()) / scale))
-                gdObject.Height = (customTextAnimationFactory.GetHeight())
+                gdObject.GDObject_().Width = int((float32(BombTextNUMCustomTextAnimationFactory.GetWidth()) / scale))
+                gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
                 var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
@@ -648,11 +648,11 @@ type GD1SpecialAnimationGDResources struct {
     Instruction1bProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface
     Instruction1bLayerInfo *Rectangle
     Instruction1bRectangleArrayOfArrays [][]*Rectangle
-    BackgroundGDGameLayerFactory *GDGameLayerFactory
-    TitleGDGameLayerFactory *GDGameLayerFactory
-    Instruction1GDGameLayerFactory *GDGameLayerFactory
-    Instruction2GDGameLayerFactory *GDGameLayerFactory
-    Instruction1bGDGameLayerFactory *GDGameLayerFactory
+    BackgroundGDGameLayerFactory IGDGameLayerFactory
+    TitleGDGameLayerFactory IGDGameLayerFactory
+    Instruction1GDGameLayerFactory IGDGameLayerFactory
+    Instruction2GDGameLayerFactory IGDGameLayerFactory
+    Instruction1bGDGameLayerFactory IGDGameLayerFactory
 }
 
 var GD1SpecialAnimationGDResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
@@ -811,7 +811,7 @@ func NewGD1SpecialAnimationGDResources_Anonymous1(outer *GD1SpecialAnimationGDRe
     return this
 }
 
-        func (jself *GD1SpecialAnimationGDResources_Anonymous1) Init(gdObject *GDObject, scaleX float32, scaleY float32) *Rectangle {
+        func (jself *GD1SpecialAnimationGDResources_Anonymous1) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -821,8 +821,8 @@ func NewGD1SpecialAnimationGDResources_Anonymous1(outer *GD1SpecialAnimationGDRe
             TitleCustomTextAnimationFactory := jself.jcapture_TitleCustomTextAnimationFactory
             _ = TitleCustomTextAnimationFactory
                 var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
-                gdObject.Width = int((float32(TitleCustomTextAnimationFactory.GetWidth()) / scale))
-                gdObject.Height = (customTextAnimationFactory.GetHeight())
+                gdObject.GDObject_().Width = int((float32(TitleCustomTextAnimationFactory.GetWidth()) / scale))
+                gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
                 var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
@@ -846,7 +846,7 @@ func NewGD1SpecialAnimationGDResources_Anonymous2(outer *GD1SpecialAnimationGDRe
     return this
 }
 
-        func (jself *GD1SpecialAnimationGDResources_Anonymous2) Init(gdObject *GDObject, scaleX float32, scaleY float32) *Rectangle {
+        func (jself *GD1SpecialAnimationGDResources_Anonymous2) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -856,8 +856,8 @@ func NewGD1SpecialAnimationGDResources_Anonymous2(outer *GD1SpecialAnimationGDRe
             Instruction1CustomTextAnimationFactory := jself.jcapture_Instruction1CustomTextAnimationFactory
             _ = Instruction1CustomTextAnimationFactory
                 var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
-                gdObject.Width = int((float32(Instruction1CustomTextAnimationFactory.GetWidth()) / scale))
-                gdObject.Height = (customTextAnimationFactory.GetHeight())
+                gdObject.GDObject_().Width = int((float32(Instruction1CustomTextAnimationFactory.GetWidth()) / scale))
+                gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
                 var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
@@ -881,7 +881,7 @@ func NewGD1SpecialAnimationGDResources_Anonymous3(outer *GD1SpecialAnimationGDRe
     return this
 }
 
-        func (jself *GD1SpecialAnimationGDResources_Anonymous3) Init(gdObject *GDObject, scaleX float32, scaleY float32) *Rectangle {
+        func (jself *GD1SpecialAnimationGDResources_Anonymous3) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -891,8 +891,8 @@ func NewGD1SpecialAnimationGDResources_Anonymous3(outer *GD1SpecialAnimationGDRe
             Instruction2CustomTextAnimationFactory := jself.jcapture_Instruction2CustomTextAnimationFactory
             _ = Instruction2CustomTextAnimationFactory
                 var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
-                gdObject.Width = int((float32(Instruction2CustomTextAnimationFactory.GetWidth()) / scale))
-                gdObject.Height = (customTextAnimationFactory.GetHeight())
+                gdObject.GDObject_().Width = int((float32(Instruction2CustomTextAnimationFactory.GetWidth()) / scale))
+                gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
                 var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
@@ -916,7 +916,7 @@ func NewGD1SpecialAnimationGDResources_Anonymous4(outer *GD1SpecialAnimationGDRe
     return this
 }
 
-        func (jself *GD1SpecialAnimationGDResources_Anonymous4) Init(gdObject *GDObject, scaleX float32, scaleY float32) *Rectangle {
+        func (jself *GD1SpecialAnimationGDResources_Anonymous4) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -926,8 +926,8 @@ func NewGD1SpecialAnimationGDResources_Anonymous4(outer *GD1SpecialAnimationGDRe
             Instruction1bCustomTextAnimationFactory := jself.jcapture_Instruction1bCustomTextAnimationFactory
             _ = Instruction1bCustomTextAnimationFactory
                 var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
-                gdObject.Width = int((float32(Instruction1bCustomTextAnimationFactory.GetWidth()) / scale))
-                gdObject.Height = (customTextAnimationFactory.GetHeight())
+                gdObject.GDObject_().Width = int((float32(Instruction1bCustomTextAnimationFactory.GetWidth()) / scale))
+                gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
                 var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }

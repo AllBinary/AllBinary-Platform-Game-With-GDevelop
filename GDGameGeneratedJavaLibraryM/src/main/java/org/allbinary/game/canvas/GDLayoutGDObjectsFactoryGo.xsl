@@ -66,22 +66,22 @@ type GD0GDObjectsFactory struct {
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
     Globals *GD0SpecialAnimationGlobals
-    Invader1GDObjectFactory *GDObjectFactory
-    Invader2GDObjectFactory *GDObjectFactory
-    Invader3GDObjectFactory *GDObjectFactory
-    ShipGDObjectFactory *GDObjectFactory
-    BackgroundGDObjectFactory *GDObjectFactory
-    BulletGDObjectFactory *GDObjectFactory
-    LeftGDObjectFactory *GDObjectFactory
-    RightGDObjectFactory *GDObjectFactory
-    FireGDObjectFactory *GDObjectFactory
-    ScoreTEXTGDObjectFactory *GDObjectFactory
-    ScoreNUMGDObjectFactory *GDObjectFactory
-    UFOGDObjectFactory *GDObjectFactory
-    BombGDObjectFactory *GDObjectFactory
-    CountGDObjectFactory *GDObjectFactory
-    BombTextNUMGDObjectFactory *GDObjectFactory
-    BaseGDObjectFactory *GDObjectFactory
+    Invader1GDObjectFactory IGDObjectFactory
+    Invader2GDObjectFactory IGDObjectFactory
+    Invader3GDObjectFactory IGDObjectFactory
+    ShipGDObjectFactory IGDObjectFactory
+    BackgroundGDObjectFactory IGDObjectFactory
+    BulletGDObjectFactory IGDObjectFactory
+    LeftGDObjectFactory IGDObjectFactory
+    RightGDObjectFactory IGDObjectFactory
+    FireGDObjectFactory IGDObjectFactory
+    ScoreTEXTGDObjectFactory IGDObjectFactory
+    ScoreNUMGDObjectFactory IGDObjectFactory
+    UFOGDObjectFactory IGDObjectFactory
+    BombGDObjectFactory IGDObjectFactory
+    CountGDObjectFactory IGDObjectFactory
+    BombTextNUMGDObjectFactory IGDObjectFactory
+    BaseGDObjectFactory IGDObjectFactory
     EnemyGDObjectFactoryList IBasicArrayList
 }
 
@@ -102,7 +102,7 @@ func (this *GD0GDObjectsFactory) initFields() {
     this.Invader2GDObjectFactory = NewInvader2GDObjectClassGDObjectFactory(this)
     this.Invader3GDObjectFactory = NewInvader3GDObjectClassGDObjectFactory(this)
     this.ShipGDObjectFactory = NewShipGDObjectClassGDObjectFactory(this)
-    this.BackgroundGDObjectFactory = NewBackgroundGDObjectClassGDObjectFactory(this)
+    this.BackgroundGDObjectFactory = NewGD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory(this)
     this.BulletGDObjectFactory = NewBulletGDObjectClassGDObjectFactory(this)
     this.LeftGDObjectFactory = NewLeftGDObjectClassGDObjectFactory(this)
     this.RightGDObjectFactory = NewRightGDObjectClassGDObjectFactory(this)
@@ -173,22 +173,33 @@ func (this *GD0GDObjectsFactory) GetEnemyName(name string) string {
 }
 
 //ObjectsGroups - GDObject
-type Enemy struct {
+type GD0GDObjectsFactory_Enemy struct {
     Outer *GD0GDObjectsFactory
     GDObject
     StringUtil *StringUtil
     TsUtil *TsUtil
 }
 
+// The Java class GD0GDObjectsFactory_Enemy has subclasses so its variables are this interface
+type IGD0GDObjectsFactory_Enemy interface {
+    IGDObject
+    GD0GDObjectsFactory_Enemy_() *GD0GDObjectsFactory_Enemy
+    Reset()
+}
 
-func (this *Enemy) initFields() {
+func (this *GD0GDObjectsFactory_Enemy) GD0GDObjectsFactory_Enemy_() *GD0GDObjectsFactory_Enemy {
+    return this
+}
+
+
+func (this *GD0GDObjectsFactory_Enemy) initFields() {
         this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
 }
     
 
-    func NewEnemy(outer *GD0GDObjectsFactory, width int, height int, name string, type_ string) *Enemy {
-        this := &amp;Enemy{}
+    func NewGD0GDObjectsFactory_Enemy(outer *GD0GDObjectsFactory, width int, height int, name string, type_ string) *GD0GDObjectsFactory_Enemy {
+        this := &amp;GD0GDObjectsFactory_Enemy{}
         this.Outer = outer
             this.GDObject = *NewGDObject(width, height, name, type_)
             this.initFields()
@@ -196,14 +207,14 @@ func (this *Enemy) initFields() {
     }
     
 
-    func (this *Enemy) Reset() {
+    func (this *GD0GDObjectsFactory_Enemy) Reset() {
             this.InitialVariables.Reset()
     }
 
 //Generic GDObject
 type Invader1 struct {
     Outer *GD0GDObjectsFactory
-    Enemy
+    GD0GDObjectsFactory_Enemy
     Globals *GD0SpecialAnimationGlobals
     StringUtil *StringUtil
     TsUtil *TsUtil
@@ -222,7 +233,7 @@ func (this *Invader1) initFields() {
     func NewInvader1(outer *GD0GDObjectsFactory, width int, height int, name string) *Invader1 {
         this := &amp;Invader1{}
         this.Outer = outer
-            this.Enemy = *NewEnemy(outer, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            this.GD0GDObjectsFactory_Enemy = *NewGD0GDObjectsFactory_Enemy(outer, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -280,14 +291,14 @@ func NewInvader1GDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *Invade
 }
     
 
-    func (this *Invader1GDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *Invader1GDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewInvader1(this.Outer, width, height, name)
     }
 
 //Generic GDObject
 type Invader2 struct {
     Outer *GD0GDObjectsFactory
-    Enemy
+    GD0GDObjectsFactory_Enemy
     Globals *GD0SpecialAnimationGlobals
     StringUtil *StringUtil
     TsUtil *TsUtil
@@ -306,7 +317,7 @@ func (this *Invader2) initFields() {
     func NewInvader2(outer *GD0GDObjectsFactory, width int, height int, name string) *Invader2 {
         this := &amp;Invader2{}
         this.Outer = outer
-            this.Enemy = *NewEnemy(outer, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            this.GD0GDObjectsFactory_Enemy = *NewGD0GDObjectsFactory_Enemy(outer, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -319,7 +330,11 @@ func (this *Invader2) initFields() {
 
     func (this *Invader2) GetAnimation(animationName string) string {
             var size int = len(this.ANIMATION_NAMES); _ = size
-            for index := int(0); index &lt; size; index++ {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>            for index := int(0); index &lt; size; index++ {
                 if this.ANIMATION_NAMES[index] == animationName {
                     return this.ANIMATION_NAMES[index]
                 }
@@ -334,11 +349,7 @@ func (this *Invader2) initFields() {
     
 
     func (this *Invader2) SetAnimation(animationName string) bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>            var size int = len(this.ANIMATION_NAMES); _ = size
+            var size int = len(this.ANIMATION_NAMES); _ = size
             for index := int(0); index &lt; size; index++ {
                 if this.ANIMATION_NAMES[index] == animationName {
                     if this.Animation != index {
@@ -368,14 +379,14 @@ func NewInvader2GDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *Invade
 }
     
 
-    func (this *Invader2GDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *Invader2GDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewInvader2(this.Outer, width, height, name)
     }
 
 //Generic GDObject
 type Invader3 struct {
     Outer *GD0GDObjectsFactory
-    Enemy
+    GD0GDObjectsFactory_Enemy
     Globals *GD0SpecialAnimationGlobals
     StringUtil *StringUtil
     TsUtil *TsUtil
@@ -394,7 +405,7 @@ func (this *Invader3) initFields() {
     func NewInvader3(outer *GD0GDObjectsFactory, width int, height int, name string) *Invader3 {
         this := &amp;Invader3{}
         this.Outer = outer
-            this.Enemy = *NewEnemy(outer, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            this.GD0GDObjectsFactory_Enemy = *NewGD0GDObjectsFactory_Enemy(outer, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -452,7 +463,7 @@ func NewInvader3GDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *Invade
 }
     
 
-    func (this *Invader3GDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *Invader3GDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewInvader3(this.Outer, width, height, name)
     }
 
@@ -541,12 +552,12 @@ func NewShipGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *ShipGDObje
 }
     
 
-    func (this *ShipGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *ShipGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewShip(this.Outer, width, height, name)
     }
 
 //Generic GDObject
-type Background struct {
+type GD0GDObjectsFactory_Background struct {
     Outer *GD0GDObjectsFactory
     GDObject
     Globals *GD0SpecialAnimationGlobals
@@ -556,7 +567,7 @@ type Background struct {
 }
 
 
-func (this *Background) initFields() {
+func (this *GD0GDObjectsFactory_Background) initFields() {
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
@@ -564,13 +575,13 @@ func (this *Background) initFields() {
 }
     
 
-    func (this *Background) Reset() {
+    func (this *GD0GDObjectsFactory_Background) Reset() {
             this.InitialVariables.Reset()
     }
     
 
-    func NewBackground(outer *GD0GDObjectsFactory, width int, height int, name string) *Background {
-        this := &amp;Background{}
+    func NewGD0GDObjectsFactory_Background(outer *GD0GDObjectsFactory, width int, height int, name string) *GD0GDObjectsFactory_Background {
+        this := &amp;GD0GDObjectsFactory_Background{}
         this.Outer = outer
             this.GDObject = *NewGDObject(width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
@@ -578,12 +589,12 @@ func (this *Background) initFields() {
     }
     
 
-    func (this *Background) GetAnimationFromIndex(index int) string {
+    func (this *GD0GDObjectsFactory_Background) GetAnimationFromIndex(index int) string {
             return this.StringUtil.EMPTY_STRING
     }
     
 
-    func (this *Background) GetAnimation(animationName string) string {
+    func (this *GD0GDObjectsFactory_Background) GetAnimation(animationName string) string {
             var size int = len(this.ANIMATION_NAMES); _ = size
             for index := int(0); index &lt; size; index++ {
                 if this.ANIMATION_NAMES[index] == animationName {
@@ -599,7 +610,7 @@ func (this *Background) initFields() {
     }
     
 
-    func (this *Background) SetAnimation(animationName string) bool {
+    func (this *GD0GDObjectsFactory_Background) SetAnimation(animationName string) bool {
             var size int = len(this.ANIMATION_NAMES); _ = size
             for index := int(0); index &lt; size; index++ {
                 if this.ANIMATION_NAMES[index] == animationName {
@@ -616,22 +627,22 @@ func (this *Background) initFields() {
             return false
     }
 
-type BackgroundGDObjectClassGDObjectFactory struct {
+type GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory struct {
     Outer *GD0GDObjectsFactory
     GDObjectFactory
 }
 
 
-func NewBackgroundGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *BackgroundGDObjectClassGDObjectFactory {
-    this := &amp;BackgroundGDObjectClassGDObjectFactory{}
+func NewGD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory {
+    this := &amp;GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory{}
     this.Outer = outer
     this.GDObjectFactory = *NewGDObjectFactory()
     return this
 }
     
 
-    func (this *BackgroundGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
-            return NewBackground(this.Outer, width, height, name)
+    func (this *GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
+            return NewGD0GDObjectsFactory_Background(this.Outer, width, height, name)
     }
 
 //Generic GDObject
@@ -654,7 +665,11 @@ func (this *GD0GDObjectsFactory_Bullet) initFields() {
     
 
     func (this *GD0GDObjectsFactory_Bullet) Reset() {
-            this.InitialVariables.Reset()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>            this.InitialVariables.Reset()
     }
     
 
@@ -678,11 +693,7 @@ func (this *GD0GDObjectsFactory_Bullet) initFields() {
                 if this.ANIMATION_NAMES[index] == animationName {
                     return this.ANIMATION_NAMES[index]
                 }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>            }
+            }
             for index := int(0); index &lt; size; index++ {
                 if this.TsUtil.CompareTo(this.ANIMATION_NAMES[index], animationName) == 0 {
                     return this.ANIMATION_NAMES[index]
@@ -723,7 +734,7 @@ func NewBulletGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *BulletGD
 }
     
 
-    func (this *BulletGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *BulletGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewGD0GDObjectsFactory_Bullet(this.Outer, width, height, name)
     }
 
@@ -812,7 +823,7 @@ func NewLeftGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *LeftGDObje
 }
     
 
-    func (this *LeftGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *LeftGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewLeft(this.Outer, width, height, name)
     }
 
@@ -901,7 +912,7 @@ func NewRightGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *RightGDOb
 }
     
 
-    func (this *RightGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *RightGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewRight(this.Outer, width, height, name)
     }
 
@@ -990,7 +1001,7 @@ func NewFireGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *FireGDObje
 }
     
 
-    func (this *FireGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *FireGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewFire(this.Outer, width, height, name)
     }
 
@@ -1005,7 +1016,11 @@ type ScoreTEXT struct {
 
 
 func (this *ScoreTEXT) initFields() {
-        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
 }
@@ -1034,15 +1049,11 @@ func NewScoreTEXTGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *Score
     this := &amp;ScoreTEXTGDObjectClassGDObjectFactory{}
     this.Outer = outer
     this.GDObjectFactory = *NewGDObjectFactory()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    return this
+    return this
 }
     
 
-    func (this *ScoreTEXTGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *ScoreTEXTGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewScoreTEXT(this.Outer, width, height, name)
     }
 
@@ -1090,7 +1101,7 @@ func NewScoreNUMGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *ScoreN
 }
     
 
-    func (this *ScoreNUMGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *ScoreNUMGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewScoreNUM(this.Outer, width, height, name)
     }
 
@@ -1179,7 +1190,7 @@ func NewUFOGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *UFOGDObject
 }
     
 
-    func (this *UFOGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *UFOGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewUFO(this.Outer, width, height, name)
     }
 
@@ -1268,7 +1279,7 @@ func NewBombGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *BombGDObje
 }
     
 
-    func (this *BombGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *BombGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewBomb(this.Outer, width, height, name)
     }
 
@@ -1316,7 +1327,7 @@ func NewCountGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *CountGDOb
 }
     
 
-    func (this *CountGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *CountGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewCount(this.Outer, width, height, name)
     }
 
@@ -1364,7 +1375,7 @@ func NewBombTextNUMGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *Bom
 }
     
 
-    func (this *BombTextNUMGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *BombTextNUMGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewBombTextNUM(this.Outer, width, height, name)
     }
 
@@ -1382,7 +1393,11 @@ type Base struct {
 func (this *Base) initFields() {
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.StringUtil = StringUtil_GetInstance()
-        this.TsUtil = TsUtil_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>        this.TsUtil = TsUtil_GetInstance()
         this.ANIMATION_NAMES = []string{}
 }
     
@@ -1411,11 +1426,7 @@ func (this *Base) initFields() {
             for index := int(0); index &lt; size; index++ {
                 if this.ANIMATION_NAMES[index] == animationName {
                     return this.ANIMATION_NAMES[index]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>                }
+                }
             }
             for index := int(0); index &lt; size; index++ {
                 if this.TsUtil.CompareTo(this.ANIMATION_NAMES[index], animationName) == 0 {
@@ -1457,7 +1468,7 @@ func NewBaseGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *BaseGDObje
 }
     
 
-    func (this *BaseGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *BaseGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewBase(this.Outer, width, height, name)
     }
 
@@ -1510,11 +1521,11 @@ type GD1GDObjectsFactory struct {
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
     Globals *GD1SpecialAnimationGlobals
-    BackgroundGDObjectFactory *GDObjectFactory
-    TitleGDObjectFactory *GDObjectFactory
-    Instruction1GDObjectFactory *GDObjectFactory
-    Instruction2GDObjectFactory *GDObjectFactory
-    Instruction1bGDObjectFactory *GDObjectFactory
+    BackgroundGDObjectFactory IGDObjectFactory
+    TitleGDObjectFactory IGDObjectFactory
+    Instruction1GDObjectFactory IGDObjectFactory
+    Instruction2GDObjectFactory IGDObjectFactory
+    Instruction1bGDObjectFactory IGDObjectFactory
 }
 
 var GD1GDObjectsFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
@@ -1530,7 +1541,7 @@ func (this *GD1GDObjectsFactory) initFields() {
     this.GameGlobals = GDGameGlobals_GetInstance()
     this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
     this.Globals = GD1SpecialAnimationGlobals_GetInstance()
-    this.BackgroundGDObjectFactory = NewBackgroundGDObjectClassGDObjectFactory(this)
+    this.BackgroundGDObjectFactory = NewGD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory(this)
     this.TitleGDObjectFactory = NewTitleGDObjectClassGDObjectFactory(this)
     this.Instruction1GDObjectFactory = NewInstruction1GDObjectClassGDObjectFactory(this)
     this.Instruction2GDObjectFactory = NewInstruction2GDObjectClassGDObjectFactory(this)
@@ -1560,7 +1571,7 @@ func NewGD1GDObjectsFactory() *GD1GDObjectsFactory {
 }
 
 //ObjectsGroups - GDObject
-type Enemy struct {
+type GD1GDObjectsFactory_Enemy struct {
     Outer *GD1GDObjectsFactory
     GDObject
     StringUtil *StringUtil
@@ -1568,14 +1579,14 @@ type Enemy struct {
 }
 
 
-func (this *Enemy) initFields() {
+func (this *GD1GDObjectsFactory_Enemy) initFields() {
         this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
 }
     
 
-    func NewEnemy(outer *GD1GDObjectsFactory, width int, height int, name string, type_ string) *Enemy {
-        this := &amp;Enemy{}
+    func NewGD1GDObjectsFactory_Enemy(outer *GD1GDObjectsFactory, width int, height int, name string, type_ string) *GD1GDObjectsFactory_Enemy {
+        this := &amp;GD1GDObjectsFactory_Enemy{}
         this.Outer = outer
             this.GDObject = *NewGDObject(width, height, name, type_)
             this.initFields()
@@ -1583,12 +1594,12 @@ func (this *Enemy) initFields() {
     }
     
 
-    func (this *Enemy) Reset() {
+    func (this *GD1GDObjectsFactory_Enemy) Reset() {
             this.InitialVariables.Reset()
     }
 
 //Generic GDObject
-type Background struct {
+type GD1GDObjectsFactory_Background struct {
     Outer *GD1GDObjectsFactory
     GDObject
     Globals *GD1SpecialAnimationGlobals
@@ -1598,7 +1609,7 @@ type Background struct {
 }
 
 
-func (this *Background) initFields() {
+func (this *GD1GDObjectsFactory_Background) initFields() {
         this.Globals = GD1SpecialAnimationGlobals_GetInstance()
         this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
@@ -1606,13 +1617,13 @@ func (this *Background) initFields() {
 }
     
 
-    func (this *Background) Reset() {
+    func (this *GD1GDObjectsFactory_Background) Reset() {
             this.InitialVariables.Reset()
     }
     
 
-    func NewBackground(outer *GD1GDObjectsFactory, width int, height int, name string) *Background {
-        this := &amp;Background{}
+    func NewGD1GDObjectsFactory_Background(outer *GD1GDObjectsFactory, width int, height int, name string) *GD1GDObjectsFactory_Background {
+        this := &amp;GD1GDObjectsFactory_Background{}
         this.Outer = outer
             this.GDObject = *NewGDObject(width, height, name, GD1SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
@@ -1620,12 +1631,12 @@ func (this *Background) initFields() {
     }
     
 
-    func (this *Background) GetAnimationFromIndex(index int) string {
+    func (this *GD1GDObjectsFactory_Background) GetAnimationFromIndex(index int) string {
             return this.StringUtil.EMPTY_STRING
     }
     
 
-    func (this *Background) GetAnimation(animationName string) string {
+    func (this *GD1GDObjectsFactory_Background) GetAnimation(animationName string) string {
             var size int = len(this.ANIMATION_NAMES); _ = size
             for index := int(0); index &lt; size; index++ {
                 if this.ANIMATION_NAMES[index] == animationName {
@@ -1641,7 +1652,7 @@ func (this *Background) initFields() {
     }
     
 
-    func (this *Background) SetAnimation(animationName string) bool {
+    func (this *GD1GDObjectsFactory_Background) SetAnimation(animationName string) bool {
             var size int = len(this.ANIMATION_NAMES); _ = size
             for index := int(0); index &lt; size; index++ {
                 if this.ANIMATION_NAMES[index] == animationName {
@@ -1658,22 +1669,22 @@ func (this *Background) initFields() {
             return false
     }
 
-type BackgroundGDObjectClassGDObjectFactory struct {
+type GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory struct {
     Outer *GD1GDObjectsFactory
     GDObjectFactory
 }
 
 
-func NewBackgroundGDObjectClassGDObjectFactory(outer *GD1GDObjectsFactory) *BackgroundGDObjectClassGDObjectFactory {
-    this := &amp;BackgroundGDObjectClassGDObjectFactory{}
+func NewGD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory(outer *GD1GDObjectsFactory) *GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory {
+    this := &amp;GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory{}
     this.Outer = outer
     this.GDObjectFactory = *NewGDObjectFactory()
     return this
 }
     
 
-    func (this *BackgroundGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
-            return NewBackground(this.Outer, width, height, name)
+    func (this *GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
+            return NewGD1GDObjectsFactory_Background(this.Outer, width, height, name)
     }
 
 //Generic GDObject
@@ -1720,7 +1731,7 @@ func NewTitleGDObjectClassGDObjectFactory(outer *GD1GDObjectsFactory) *TitleGDOb
 }
     
 
-    func (this *TitleGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *TitleGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewTitle(this.Outer, width, height, name)
     }
 
@@ -1768,7 +1779,7 @@ func NewInstruction1GDObjectClassGDObjectFactory(outer *GD1GDObjectsFactory) *In
 }
     
 
-    func (this *Instruction1GDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *Instruction1GDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewInstruction1(this.Outer, width, height, name)
     }
 
@@ -1816,8 +1827,12 @@ func NewInstruction2GDObjectClassGDObjectFactory(outer *GD1GDObjectsFactory) *In
 }
     
 
-    func (this *Instruction2GDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
-            return NewInstruction2(this.Outer, width, height, name)
+    func (this *Instruction2GDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>            return NewInstruction2(this.Outer, width, height, name)
     }
 
 //Generic GDObject
@@ -1832,11 +1847,7 @@ type Instruction1b struct {
 
 func (this *Instruction1b) initFields() {
         this.Globals = GD1SpecialAnimationGlobals_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>        this.StringUtil = StringUtil_GetInstance()
+        this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
 }
     
@@ -1868,7 +1879,7 @@ func NewInstruction1bGDObjectClassGDObjectFactory(outer *GD1GDObjectsFactory) *I
 }
     
 
-    func (this *Instruction1bGDObjectClassGDObjectFactory) Get(width int, height int, name string) *GDObject {
+    func (this *Instruction1bGDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
             return NewInstruction1b(this.Outer, width, height, name)
     }
 

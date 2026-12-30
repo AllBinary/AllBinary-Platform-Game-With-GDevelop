@@ -89,11 +89,11 @@ func (this *GDObjectSpawner) Active() int {
 
 
 // throws Exception
-func (this *GDObjectSpawner) Spawn(state *GDInstructionState, owner *GDGameLayer, target *GDExtensionObjectList) {
+func (this *GDObjectSpawner) Spawn(state *GDInstructionState, owner IGDGameLayer, target *GDExtensionObjectList) {
         this.Spawned = false
         var now int64 = state.SceneTime(); _ = now
         for i := int(this.Children.Size() - 1); i >= 0; i-- {
-            var child *GDGameLayer = this.Children.Get(i); _ = child
+            var child IGDGameLayer = Java_CollectionValue[IGDGameLayer](this.Children.Get(i)); _ = child
             if child.IsDestroyed() || !target.Instances.Contains(child) {
                 this.Children.Remove(i)
             }
@@ -109,9 +109,9 @@ func (this *GDObjectSpawner) Spawn(state *GDInstructionState, owner *GDGameLayer
         if (!this.Unlimited && this.CapacityField <= 0) || float64(now - this.Last) <= 1000.0 * this.PeriodField {
             return
         }
-        var child *GDGameLayer = target.Create(state, owner.GdObject.BoundingBoxCenterX() + this.OffsetX, owner.GdObject.BoundingBoxCenterY() + this.OffsetY, owner.GdObject.GdLayerName); _ = child
-        child.LinkedGDGameLayerList.Add(owner)
-        owner.LinkedGDGameLayerList.Add(child)
+        var child IGDGameLayer = target.Create(state, owner.GDGameLayer_().GdObject.BoundingBoxCenterX() + this.OffsetX, owner.GDGameLayer_().GdObject.BoundingBoxCenterY() + this.OffsetY, owner.GDGameLayer_().GdObject.GDObject_().GdLayerName); _ = child
+        child.GDGameLayer_().LinkedGDGameLayerList.Add(owner)
+        owner.GDGameLayer_().LinkedGDGameLayerList.Add(child)
         this.Children.Add(child)
         if !this.Unlimited {
             this.CapacityField--

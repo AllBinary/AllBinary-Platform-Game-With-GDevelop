@@ -30,14 +30,14 @@ var _ = unicode.IsDigit
 
 // Local cubic SVG tracks sampled by arc length for the SpeedPathMovement behavior. 
 type GDCurvePath struct {
-    Paths *HashMap
-    Motions *WeakHashMap[*GDGameLayer, *GDCurvePath_Motion]
+    Paths *JavaTypedMap[string, *GDCurvePath_Track]
+    Motions *JavaTypedMap[IGDGameLayer, *GDCurvePath_Motion]
 }
 
 
 func (this *GDCurvePath) initFields() {
-    this.Paths = NewHashMap()
-    this.Motions = NewWeakHashMap()
+    this.Paths = NewJavaTypedMap[string, *GDCurvePath_Track]()
+    this.Motions = NewJavaTypedMap[IGDGameLayer, *GDCurvePath_Motion]()
 }
 
 func NewGDCurvePath() *GDCurvePath {
@@ -48,7 +48,7 @@ func NewGDCurvePath() *GDCurvePath {
 
 
 func (this *GDCurvePath) Create(name string, svg string) {
-        var track *Track = NewTrack(); _ = track
+        var track *GDCurvePath_Track = NewGDCurvePath_Track(); _ = track
         track.Parse(svg)
         this.Paths.Put(name, track)
 }
@@ -58,64 +58,64 @@ func (this *GDCurvePath) Endpoint(name string, horizontal bool) float64 {
         if !this.Paths.ContainsKey(name) {
             return 0.0
         }
-        var track *Track = this.Paths.Get(name); _ = track
+        var track *GDCurvePath_Track = Java_CollectionValue[*GDCurvePath_Track](this.Paths.Get(name)); _ = track
         return func() float64 { if horizontal { return track.X }; return track.Y }()
 }
 
 
 func (this *GDCurvePath) Scale(name string, x float64, y float64) {
-        var result *Track = NewTrack(); _ = result
+        var result *GDCurvePath_Track = NewGDCurvePath_Track(); _ = result
         /* Otherwise - statement - ForEachStmt */
         this.Paths.Put(name, result)
 }
 
 
-func (this *GDCurvePath) Assign(owner *GDGameLayer, name string, repeat bool) {
+func (this *GDCurvePath) Assign(owner IGDGameLayer, name string, repeat bool) {
         this.Motions.Put(owner, NewGDCurvePath_Motion(this.Paths.Get(name), owner, repeat))
 }
 
 
-func (this *GDCurvePath) Position(owner *GDGameLayer, offset float64) {
+func (this *GDCurvePath) Position(owner IGDGameLayer, offset float64) {
         if this.Motions.ContainsKey(owner) {
             this.Motions.Get(owner).Offset = offset
         }
 }
 
 
-func (this *GDCurvePath) Accelerate(owner *GDGameLayer, target float64, amount float64) {
+func (this *GDCurvePath) Accelerate(owner IGDGameLayer, target float64, amount float64) {
         if !this.Motions.ContainsKey(owner) {
             return
         }
-        var motion *GDCurvePath_Motion = this.Motions.Get(owner); _ = motion
+        var motion *GDCurvePath_Motion = Java_CollectionValue[*GDCurvePath_Motion](this.Motions.Get(owner)); _ = motion
         motion.Target = target
         motion.Acceleration = max(amount, -(amount))
 }
 
 
-func (this *GDCurvePath) Speed(owner *GDGameLayer) float64 {
+func (this *GDCurvePath) Speed(owner IGDGameLayer) float64 {
         return func() float64 { if this.Motions.ContainsKey(owner) { return this.Motions.Get(owner).Speed }; return 0 }()
 }
 
 
-func (this *GDCurvePath) Angle(owner *GDGameLayer) float64 {
+func (this *GDCurvePath) Angle(owner IGDGameLayer) float64 {
         return func() float64 { if this.Motions.ContainsKey(owner) { return this.Motions.Get(owner).Angle }; return 0 }()
 }
 
 
 // throws Exception
-func (this *GDCurvePath) Step(layer *GDGameLayer, delta int64) {
+func (this *GDCurvePath) Step(layer IGDGameLayer, delta int64) {
         if !this.Motions.ContainsKey(layer) {
             return
         }
-        var motion *GDCurvePath_Motion = this.Motions.Get(layer); _ = motion
-        var change float64 = motion.Acceleration * delta / 1000.0; _ = change
-        motion.Speed += max(-change, float64(min(change, motion.Target - motion.Speed)))
-        var track *Track = motion.Track; _ = track
-        motion.Offset += motion.Speed * delta / 1000.0
+        var motion *GDCurvePath_Motion = Java_CollectionValue[*GDCurvePath_Motion](this.Motions.Get(layer)); _ = motion
+        var change float64 = motion.Acceleration * float64(delta) / 1000.0; _ = change
+        motion.Speed += max(-change, min(change, motion.Target - motion.Speed))
+        var track *GDCurvePath_Track = motion.Track; _ = track
+        motion.Offset += motion.Speed * float64(delta) / 1000.0
         if motion.Repeat {
-            motion.Offset -= math.Floor(float64(motion.Offset / track.Length)) * float64(track.Length)
+            motion.Offset -= math.Floor(float64(motion.Offset / float64(track.Length))) * float64(track.Length)
         } else {
-            motion.Offset = max(0, min(track.Length, motion.Offset))
+            motion.Offset = max(0, min(float64(track.Length), motion.Offset))
         }
         var high int = track.Points.Size() - 1; _ = high
         var low int = 0; _ = low
@@ -127,19 +127,19 @@ func (this *GDCurvePath) Step(layer *GDGameLayer, delta int64) {
                 high = middle
             }
         }
-        var a []float64 = track.Points.Get(low); _ = a
-        var b []float64 = track.Points.Get(high); _ = b
-        var t float64 = (motion.Offset - a[2]) / max(0.000001, b[2] - a[2]); _ = t
-        motion.Angle = (float64(math.Atan2(float64(b[1] - a[1]), float64(b[0] - a[0]))) * 180 / math.Pi) + float64((func() int { if motion.Speed < 0 { return 180 }; return 0 }()))
-        if motion.Angle < 0 {
-            motion.Angle += 360
+        var a []float64 = Java_CollectionValue[[]float64](track.Points.Get(low)); _ = a
+        var b []float64 = Java_CollectionValue[[]float64](track.Points.Get(high)); _ = b
+        var t float64 = (motion.Offset - a[2]) / float64(max(0.000001, b[2] - a[2])); _ = t
+        motion.Angle = (float64(math.Atan2(float64(b[1] - a[1]), float64(b[0] - a[0]))) * 180 / math.Pi) + float64((func() int { if motion.Speed < 0.0 { return 180 }; return 0 }()))
+        if motion.Angle < 0.0 {
+            motion.Angle += 360.0
         }
-        layer.GdObject.SetX(int(int64(math.Floor(float64(motion.X + a[0] + (b[0] - a[0]) * t) + 0.5))))
-        layer.GdObject.SetY(int(int64(math.Floor(float64(motion.Y + a[1] + (b[1] - a[1]) * t) + 0.5))))
+        layer.GDGameLayer_().GdObject.SetX(int(int64(math.Floor(float64(motion.X + a[0] + (b[0] - a[0]) * t) + 0.5))))
+        layer.GDGameLayer_().GdObject.SetY(int(int64(math.Floor(float64(motion.Y + a[1] + (b[1] - a[1]) * t) + 0.5))))
         layer.UpdatePosition()
 }
 
-type Track struct {
+type GDCurvePath_Track struct {
     Points *ArrayList
     Length float64
     X float64
@@ -149,7 +149,7 @@ type Track struct {
 }
 
 
-func (this *Track) initFields() {
+func (this *GDCurvePath_Track) initFields() {
         this.Points = NewArrayList()
         
         
@@ -158,14 +158,14 @@ func (this *Track) initFields() {
         
 }
 
-func NewTrack() *Track {
-    this := &Track{}
+func NewGDCurvePath_Track() *GDCurvePath_Track {
+    this := &GDCurvePath_Track{}
     this.initFields()
     return this
 }
     
 
-    func (this *Track) Add(x float64, y float64) {
+    func (this *GDCurvePath_Track) Add(x float64, y float64) {
             if !this.Points.IsEmpty() {
                 this.Length = int(float64(this.Length) + math.Hypot(float64(x - this.X), float64(y - this.Y)))
             }
@@ -175,7 +175,7 @@ func NewTrack() *Track {
     }
     
 
-    func (this *Track) Cubic(a float64, b float64, c float64, d float64, e float64, f float64) {
+    func (this *GDCurvePath_Track) Cubic(a float64, b float64, c float64, d float64, e float64, f float64) {
             var startX float64 = this.X; _ = startX
             var startY float64 = this.Y; _ = startY
             for i := int(1); i <= 48; i++ {
@@ -188,7 +188,7 @@ func NewTrack() *Track {
     }
     
 
-    func (this *Track) Parse(svg string) {
+    func (this *GDCurvePath_Track) Parse(svg string) {
             var index int = 0; _ = index
             var mode rune = 'M'; _ = mode
             var values []float64 = make([]float64, 6); _ = values
@@ -221,7 +221,7 @@ func NewTrack() *Track {
                     }
                 }
                 var base float64 = func() float64 { if Character_IsLowerCase(mode) { return (func() float64 { if count % 2 == 0 { return this.X }; return this.Y }()) }; return 0.0 }(); _ = base
-                values[Java_PostIncrement(&count)] = base + Java_ParseDouble(svg[start:index])
+                values[Java_PostIncrement(&count)] = base + float64(Java_ParseDouble(svg[start:index]))
                 switch unicode.ToUpper(mode) {
                     case 'M', 'L':
                         if count == 2 {
@@ -251,7 +251,7 @@ func NewTrack() *Track {
     }
 
 type GDCurvePath_Motion struct {
-    Track *Track
+    Track *GDCurvePath_Track
     X float64
     Y float64
     Repeat bool
@@ -276,7 +276,7 @@ func (this *GDCurvePath_Motion) initFields() {
 }
     
 
-    func NewGDCurvePath_Motion(track *Track, layer *GDGameLayer, repeat bool) *GDCurvePath_Motion {
+    func NewGDCurvePath_Motion(track *GDCurvePath_Track, layer IGDGameLayer, repeat bool) *GDCurvePath_Motion {
         this := &GDCurvePath_Motion{}
         this.initFields()
             this.Track = track

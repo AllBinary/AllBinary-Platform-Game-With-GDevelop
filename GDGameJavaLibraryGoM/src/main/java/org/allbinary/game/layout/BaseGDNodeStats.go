@@ -45,6 +45,18 @@ var _ = unicode.IsDigit
 type BaseGDNodeStats struct {
 }
 
+// The Java class BaseGDNodeStats has subclasses so its variables are this interface
+type IBaseGDNodeStats interface {
+    BaseGDNodeStats_() *BaseGDNodeStats
+    Reset()
+    Push(index int, name int)
+    Log(stringBuilder *StringMaker, anyType any)
+}
+
+func (this *BaseGDNodeStats) BaseGDNodeStats_() *BaseGDNodeStats {
+    return this
+}
+
 
 func NewBaseGDNodeStats() *BaseGDNodeStats {
     this := &BaseGDNodeStats{}

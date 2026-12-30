@@ -192,7 +192,7 @@ func (this *GDPrimitiveDrawing) Draw(circle bool, x int, y int, endX int, endY i
         for this.Strokes.Size() <= this.StrokeIndex {
             this.Strokes.Add(NewStroke())
         }
-        var stroke *Stroke = this.Strokes.Get(this.StrokeIndex); _ = stroke
+        var stroke *Stroke = Java_CollectionValue[*Stroke](this.Strokes.Get(this.StrokeIndex)); _ = stroke
         this.StrokeIndex += 2
         stroke.Circle = circle
         stroke.Rectangle = false
@@ -363,7 +363,7 @@ func NewStroke() *Stroke {
                         var distance int = max(max(minX - col, col - maxX + 1), max(minY - row, row - maxY + 1)); _ = distance
                         this.Pixels[Java_PostIncrement(&index)] = func() int { if distance <= 0 { return inside }; return func() int { if distance <= this.Thickness { return outside }; return 0 }() }()
                     } else {
-                        var s float64 = float64(func() int { if length == 0.0 { return 0 }; return min(1, max(0.0, (float64((col - ax)) * dx + float64((row - ay)) * dy) / length)) }()); _ = s
+                        var s float64 = func() float64 { if length == 0.0 { return 0 }; return min(1, max(0.0, (float64((col - ax)) * dx + float64((row - ay)) * dy) / length)) }(); _ = s
                         var x float64 = float64(col - ax) - s * dx; _ = x
                         var y float64 = float64(row - ay) - s * dy; _ = y
                         var square float64 = x * x + y * y; _ = square
@@ -419,7 +419,7 @@ func NewStroke() *Stroke {
             for row := int(top); row < bottom; row++ {
                 var index int = (row - minY) * width + left - minX; _ = index
                 for col := int(left); col < right; col++ {
-                    var t float64 = float64(func() int { if length == 0.0 { return 0 }; return max(0, min(1.0, (float64((col - ax)) * dx + float64((row - ay)) * dy) / length)) }()); _ = t
+                    var t float64 = func() float64 { if length == 0.0 { return 0 }; return max(0, min(1.0, (float64((col - ax)) * dx + float64((row - ay)) * dy) / length)) }(); _ = t
                     var x float64 = float64(col - ax) - t * dx; _ = x
                     var y float64 = float64(row - ay) - t * dy; _ = y
                     if x * x + y * y <= extent * extent {
@@ -505,7 +505,7 @@ func (this *Band) initFields() {
             this.Lower = lower
             this.Fill = func() int { if painter.Filled && painter.FillOpacity > 0 { return painter.Fill }; return -1 }()
             this.Outline = func() int { if painter.OutlineOpacity > 0 { return painter.Outline }; return -1 }()
-            this.Thickness = int(painter.OutlineSize)
+            this.Thickness = painter.OutlineSize
         return this
     }
     

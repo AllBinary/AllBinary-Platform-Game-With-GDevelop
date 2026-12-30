@@ -106,7 +106,7 @@ func (this *GD0ExternalAction0GDNodes) initFields() {
     this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
     this.Resources = GD0SpecialAnimationGDResources_GetInstance()
     this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-    this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+    this.Scale = GD0LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = 1.0
 }
@@ -212,7 +212,7 @@ func (this *GD0ExternalAction1GDNodes) initFields() {
     this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
     this.Resources = GD0SpecialAnimationGDResources_GetInstance()
     this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-    this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+    this.Scale = GD0LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = 1.0
 }
@@ -318,7 +318,7 @@ func (this *GD1ExternalAction0GDNodes) initFields() {
     this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
     this.Resources = GD1SpecialAnimationGDResources_GetInstance()
     this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-    this.Scale = float32(GD1LayoutUtil_GetInstance().Scale)
+    this.Scale = GD1LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0)
 }
@@ -424,7 +424,7 @@ func (this *GD1ExternalAction1GDNodes) initFields() {
     this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
     this.Resources = GD1SpecialAnimationGDResources_GetInstance()
     this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-    this.Scale = float32(GD1LayoutUtil_GetInstance().Scale)
+    this.Scale = GD1LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0)
 }

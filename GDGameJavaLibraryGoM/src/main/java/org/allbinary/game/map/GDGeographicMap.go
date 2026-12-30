@@ -91,7 +91,7 @@ func (this *GDGeographicMap) CreateAnimationTiles(tileList IBasicArrayList) {
         var size int = tileSetList.Size(); _ = size
         if size > 0 {
             var tileSet *TileSet; _ = tileSet
-            var tile ITile; _ = tile
+            var tile *Tile; _ = tile
             var animation *MapAnimation; _ = animation
             var tileCount int; _ = tileCount
             for index := int(0); index < size; index++ {
@@ -118,12 +118,12 @@ func (this *GDGeographicMap) SetAnimations(tileList IBasicArrayList) {
         var size int = tileList.Size(); _ = size
         var animationTileIndex int; _ = animationTileIndex
         var CREATING_ANIMATION_TILE string = "Creating AnimationTile: "; _ = CREATING_ANIMATION_TILE
-        var tile ITile; _ = tile
+        var tile *Tile; _ = tile
         var animation *MapAnimation; _ = animation
-        var allBinaryJ2METiledLayer *AllBinaryJ2METiledLayer = func() *AllBinaryJ2METiledLayer { value := any(this.GetAllBinaryTiledLayer()); if value == nil { var zero *AllBinaryJ2METiledLayer; return zero }; return value.(*AllBinaryJ2METiledLayer) }(); _ = allBinaryJ2METiledLayer
+        var allBinaryJ2METiledLayer IAllBinaryJ2METiledLayer = func() IAllBinaryJ2METiledLayer { value := any(this.GetAllBinaryTiledLayer()); if value == nil { var zero IAllBinaryJ2METiledLayer; return zero }; return value.(IAllBinaryJ2METiledLayer) }(); _ = allBinaryJ2METiledLayer
         var tiledLayer *TiledLayer = allBinaryJ2METiledLayer.GetTiledLayer(); _ = tiledLayer
         for index := int(0); index < size; index++ {
-            tile = func() ITile { value := any(tileList.Get(index)); if value == nil { var zero ITile; return zero }; return value.(ITile) }()
+            tile = func() *Tile { value := any(tileList.Get(index)); if value == nil { var zero *Tile; return zero }; return value.(*Tile) }()
             animationTileIndex = tiledLayer.CreateAnimatedTile(tile.GetId())
             this.LogUtil.PutF(CREATING_ANIMATION_TILE + fmt.Sprint(animationTileIndex), this, this.CommonStrings.PROCESS)
             animation = tile.GetAnimation()
@@ -144,11 +144,11 @@ func (this *GDGeographicMap) Update() {
         var size int = len(this.AnimationArray); _ = size
         var animation *MapAnimation; _ = animation
         var frame *Frame; _ = frame
-        var tiledLayer *TiledLayer = (func() *AllBinaryJ2METiledLayer { value := any(this.GetAllBinaryTiledLayer()); if value == nil { var zero *AllBinaryJ2METiledLayer; return zero }; return value.(*AllBinaryJ2METiledLayer) }()).GetTiledLayer(); _ = tiledLayer
+        var tiledLayer *TiledLayer = (func() IAllBinaryJ2METiledLayer { value := any(this.GetAllBinaryTiledLayer()); if value == nil { var zero IAllBinaryJ2METiledLayer; return zero }; return value.(IAllBinaryJ2METiledLayer) }()).GetTiledLayer(); _ = tiledLayer
         for index := int(0); index < size; index++ {
             animation = func() *MapAnimation { value := any(this.AnimationArray[index]); if value == nil { var zero *MapAnimation; return zero }; return value.(*MapAnimation) }()
             frame = func() *Frame { value := any(animation.GetFrame().Get(this.CurrentFrameArray[index])); if value == nil { var zero *Frame; return zero }; return value.(*Frame) }()
-            if startTime - this.StartTimeFrameArray[index] > int64(frame.GetDuration()) {
+            if startTime - this.StartTimeFrameArray[index] > frame.GetDuration() {
                 this.StartTimeFrameArray[index] = startTime
                 tiledLayer.SetAnimatedTile(this.AnimationTileIndexArray[index], frame.GetTileid())
                 if this.CurrentFrameArray[index] + 1 < animation.GetFrame().Size() {

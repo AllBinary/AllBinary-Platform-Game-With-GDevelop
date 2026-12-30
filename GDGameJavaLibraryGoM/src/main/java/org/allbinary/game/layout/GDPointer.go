@@ -33,7 +33,21 @@ type GDPointer struct {
     LatestButtonField int
 }
 
-var GDPointer_Instance *GDPointer = NewGDPointer()
+// The Java class GDPointer has subclasses so its variables are this interface
+type IGDPointer interface {
+    GDPointer_() *GDPointer
+    WatchButtons()
+    RecordButton(button int)
+    LatestButton() int
+    SetVisible(show bool)
+    UpdateCursor(show bool)
+}
+
+func (this *GDPointer) GDPointer_() *GDPointer {
+    return this
+}
+
+var GDPointer_Instance IGDPointer = NewGDPointer()
 
 func (this *GDPointer) initFields() {
     this.Visible = true
@@ -61,12 +75,12 @@ func (this *GDPointer) LatestButton() int {
 }
 
 
-func GDPointer_GetInstance() *GDPointer {
+func GDPointer_GetInstance() IGDPointer {
         return GDPointer_Instance
 }
 
 
-func GDPointer_Install(pointer *GDPointer) {
+func GDPointer_Install(pointer IGDPointer) {
         GDPointer_Instance = pointer
 }
 

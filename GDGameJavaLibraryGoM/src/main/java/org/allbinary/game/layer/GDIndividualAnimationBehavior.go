@@ -69,7 +69,7 @@ func GDIndividualAnimationBehavior_HasAnimationEnded(current IIndexedAnimation) 
 }
 
 
-func (this *GDIndividualAnimationBehavior) Animate(gdObject *GDObject, initIndexedAnimationInterfaceArray []IIndexedAnimation, timeDelta int64) {
+func (this *GDIndividualAnimationBehavior) Animate(gdObject IGDObject, initIndexedAnimationInterfaceArray []IIndexedAnimation, timeDelta int64) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -79,19 +79,19 @@ func (this *GDIndividualAnimationBehavior) Animate(gdObject *GDObject, initIndex
             this.LogUtil.Put(commonStrings.EXCEPTION, this, "animate", e)
                 }
             }()
-            if timeDelta <= 0 || gdObject.TimeScale == 0 {
+            if timeDelta <= 0 || gdObject.GDObject_().TimeScale == 0.0 {
                 tryControl1 = 1; return
             }
-            var indexedAnimation IIndexedAnimation = initIndexedAnimationInterfaceArray[gdObject.Animation]; _ = indexedAnimation
+            var indexedAnimation IIndexedAnimation = initIndexedAnimationInterfaceArray[gdObject.GDObject_().Animation]; _ = indexedAnimation
             var expected int = gdObject.AnimationFrameCount(); _ = expected
             if expected > 0 && expected != indexedAnimation.GetSize() {
                 tryControl1 = 1; return
             }
             var timing *IndexedAnimationBehavior = func() *IndexedAnimationBehavior { value := any(indexedAnimation.GetAnimationBehavior()); if value == nil { var zero *IndexedAnimationBehavior; return zero }; return value.(*IndexedAnimationBehavior) }(); _ = timing
-            var forward bool = gdObject.TimeScale > 0; _ = forward
+            var forward bool = gdObject.GDObject_().TimeScale > 0.0; _ = forward
             var looping bool = timing.LoopTotal < 0; _ = looping
             var delay int64 = timing.FrameDelayTime; _ = delay
-            var scaledDelta int64 = int64(math.Floor(float64(timeDelta * int64(max(float64(gdObject.TimeScale), -(float64(gdObject.TimeScale))))) + 0.5)); _ = scaledDelta
+            var scaledDelta int64 = int64(math.Floor(float64(float64(timeDelta) * max(float64(gdObject.GDObject_().TimeScale), -(float64(gdObject.GDObject_().TimeScale)))) + 0.5)); _ = scaledDelta
             var elapsed int64 = min(timing.ElapsedTime, Long_MAX_VALUE - scaledDelta) + scaledDelta; _ = elapsed
             var steps int64 = func() int64 { if delay > 0 { return elapsed / delay }; return 1 }(); _ = steps
             timing.ElapsedTime = func() int64 { if delay > 0 { return elapsed % delay }; return 0 }()
@@ -99,7 +99,7 @@ func (this *GDIndividualAnimationBehavior) Animate(gdObject *GDObject, initIndex
             if looping && size > 0 {
                 steps %= int64(size)
             } else {
-                steps = int64(min(steps, int64(max(1, size))))
+                steps = min(steps, max(1, size))
             }
             for steps > 0 {
                 if !looping && forward && indexedAnimation.IsLastFrame() {

@@ -54,6 +54,53 @@ type GDWaypointBehavior struct {
 
 // Implements WaypointEventListenerInterface
 
+// The Java class GDWaypointBehavior has subclasses so its variables are this interface
+type IGDWaypointBehavior interface {
+    IWaypointBehaviorBase
+    GDWaypointBehavior_() *GDWaypointBehavior
+    InitRange(weaponRange int)
+    OnEvent(eventObject IAllBinaryEventObject)
+    OnWaypointEvent(event *RTSLayerEvent)
+    AddWaypointFromUser(advancedRTSGameLayer PathFindingLayerInterface)
+    AddWaypointFromBuilding(advancedRTSGameLayer PathFindingLayerInterface)
+    IsWaypointListEmptyOrOnlyTargets() bool
+    InsertWaypoint(index int, rtsLayer ICollidableDestroyableDamageableLayer) bool
+    Move()
+    SetRandomGeographicMapCellHistory(pathsList IBasicArrayList)
+    SetGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList IBasicArrayList)
+    CanInsertWaypoint(index int, rtsLayer ICollidableDestroyableDamageableLayer) bool
+    AddBuildingChase(allbinaryLayer IAllBinaryLayer, cellPosition IGeographicMapCellPosition)
+    MoveAwayFromBuilding(buildingLayer PathFindingLayerInterface)
+    NeedToMove() bool
+    GetMovementLogicAsString() string
+    IsMovingFromStopped() bool
+    SetMovingFromStopped(movingFromStopped bool)
+    SetWaypointPathsList(waypointPathsList IBasicArrayList)
+    GetWaypointPathsList() IBasicArrayList
+    IsMoving() bool
+    SetMoving(moving bool)
+    IsTrackingWaypoint() bool
+    GetPossibleTargetList() IBasicArrayList
+    SetLastPathGeographicMapCellPosition(lastPathGeographicMapCellPosition IGeographicMapCellPosition)
+    GetLastPathGeographicMapCellPosition() IGeographicMapCellPosition
+    SetCurrentPathGeographicMapCellPosition(currentPathGeographicMapCellPosition IGeographicMapCellPosition)
+    GetCurrentPathGeographicMapCellPosition() IGeographicMapCellPosition
+    SetSensorAction(sensorAction *SensorAction)
+    GetSensorAction() *SensorAction
+    GetTargetList() IBasicArrayList
+    SetCurrentTargetLayerInterface(currentTargetLayerInterface ICollidableDestroyableDamageableLayer)
+    GetCurrentTargetLayerInterface() ICollidableDestroyableDamageableLayer
+    SetCurrentTargetDistance(currentTargetDistance int)
+    GetCurrentTargetDistance() int
+    GetCompleteTimeDelayHelper() ITimeDelayHelper
+    GetCurrentGeographicMapCellHistory() *GeographicMapCellHistory
+    SetTrackingWaypoint(trackingWaypoint bool)
+}
+
+func (this *GDWaypointBehavior) GDWaypointBehavior_() *GDWaypointBehavior {
+    return this
+}
+
 var GDWaypointBehavior_DEFAULT IBasicArrayList = NewImmutableBasicArrayList("DefaultAndImmutable", 0)
 
 func (this *GDWaypointBehavior) initFields() {
@@ -235,7 +282,7 @@ func (this *GDWaypointBehavior) NeedToMove() bool {
             return true
         }
         if this.RepeatedToLong.IsTimeTNT() {
-            var message string = "Repeating too long: " + fmt.Sprint(this.GetMovementLogicAsString()); _ = message
+            var message string = "Repeating too long: " + this.GetMovementLogicAsString(); _ = message
             ForcedLogUtil_Log(message, this.AssociatedAdvancedRTSGameLayer)
         }
         return false

@@ -64,8 +64,8 @@ func NewGDMutableGrid(args ...any) *GDMutableGrid {
         if len(args) == 0 {
             return NewGDMutableGrid_1()
         }
-        if len(args) == 7 && Java_IsArg[*GDGameLayer](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[int](args[2], pass) && Java_IsArg[int](args[3], pass) && Java_IsArg[int](args[4], pass) && Java_IsArg[string](args[5], pass) && Java_IsArg[string](args[6], pass) {
-            return NewGDMutableGrid_2(Java_Arg[*GDGameLayer](args[0]), Java_Arg[string](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]), Java_Arg[string](args[5]), Java_Arg[string](args[6]))
+        if len(args) == 7 && Java_IsArg[IGDGameLayer](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[int](args[2], pass) && Java_IsArg[int](args[3], pass) && Java_IsArg[int](args[4], pass) && Java_IsArg[string](args[5], pass) && Java_IsArg[string](args[6], pass) {
+            return NewGDMutableGrid_2(Java_Arg[IGDGameLayer](args[0]), Java_Arg[string](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]), Java_Arg[string](args[5]), Java_Arg[string](args[6]))
         }
     }
     panic("No Java overload of new GDMutableGrid for the arguments")
@@ -77,7 +77,7 @@ func NewGDMutableGrid_1() *GDMutableGrid {
 }
 
 
-func NewGDMutableGrid_2(map_ *GDGameLayer, resource string, columns int, rows int, size int, cells string, collision string) *GDMutableGrid {
+func NewGDMutableGrid_2(map_ IGDGameLayer, resource string, columns int, rows int, size int, cells string, collision string) *GDMutableGrid {
     this := &GDMutableGrid{}
     this.initFields()
         this.Columns = columns
@@ -120,8 +120,8 @@ func (this *GDMutableGrid) CopyCell(at int) {
 }
 
 
-func (this *GDMutableGrid) Rebuild(map_ *GDGameLayer) {
-        map_.WorldImage[0].SetFrame(this.Picture)
+func (this *GDMutableGrid) Rebuild(map_ IGDGameLayer) {
+        map_.GDGameLayer_().WorldImage[0].SetFrame(this.Picture)
         var rectangles []int = make([]int, len(this.Ids) * 4); _ = rectangles
         var used int = 0; _ = used
         for i := int(0); i < len(this.Ids); i++ {
@@ -131,29 +131,29 @@ func (this *GDMutableGrid) Rebuild(map_ *GDGameLayer) {
             }
             var x int = i % this.Columns; _ = x
             var y int = i / this.Columns; _ = y
-            var left int = x * map_.GdObject.Width / this.Columns; _ = left
-            var top int = y * map_.GdObject.Height / this.Rows; _ = top
+            var left int = x * map_.GDGameLayer_().GdObject.GDObject_().Width / this.Columns; _ = left
+            var top int = y * map_.GDGameLayer_().GdObject.GDObject_().Height / this.Rows; _ = top
             rectangles[Java_PostIncrement(&used)] = left
             rectangles[Java_PostIncrement(&used)] = top
-            rectangles[Java_PostIncrement(&used)] = (x + 1) * map_.GdObject.Width / this.Columns - left
-            rectangles[Java_PostIncrement(&used)] = (y + 1) * map_.GdObject.Height / this.Rows - top
+            rectangles[Java_PostIncrement(&used)] = (x + 1) * map_.GDGameLayer_().GdObject.GDObject_().Width / this.Columns - left
+            rectangles[Java_PostIncrement(&used)] = (y + 1) * map_.GDGameLayer_().GdObject.GDObject_().Height / this.Rows - top
         }
         this.Bounds = Arrays_CopyOf(rectangles, used)
-        map_.TileSurfaces = Arrays_CopyOf(this.Bounds, len(this.Bounds))
+        map_.GDGameLayer_().TileSurfaces = Arrays_CopyOf(this.Bounds, len(this.Bounds))
         for r := int(0); r < used; r += 4 {
-            map_.TileSurfaces[r + 2] += map_.TileSurfaces[r]
-            map_.TileSurfaces[r + 3] += map_.TileSurfaces[r + 1]
+            map_.GDGameLayer_().TileSurfaces[r + 2] += map_.GDGameLayer_().TileSurfaces[r]
+            map_.GDGameLayer_().TileSurfaces[r + 3] += map_.GDGameLayer_().TileSurfaces[r + 1]
         }
 }
 
 
-func (this *GDMutableGrid) At(map_ *GDGameLayer, cursor *GDGameLayer) int {
-        var x int = cursor.GdObject.CenterX() - map_.GdObject.X(); _ = x
-        var y int = cursor.GdObject.CenterY() - map_.GdObject.Y(); _ = y
-        if x < 0 || y < 0 || x >= map_.GdObject.Width || y >= map_.GdObject.Height {
+func (this *GDMutableGrid) At(map_ IGDGameLayer, cursor IGDGameLayer) int {
+        var x int = cursor.GDGameLayer_().GdObject.CenterX() - map_.GDGameLayer_().GdObject.X(); _ = x
+        var y int = cursor.GDGameLayer_().GdObject.CenterY() - map_.GDGameLayer_().GdObject.Y(); _ = y
+        if x < 0 || y < 0 || x >= map_.GDGameLayer_().GdObject.GDObject_().Width || y >= map_.GDGameLayer_().GdObject.GDObject_().Height {
             return -1
         }
-        return (y * this.Rows / map_.GdObject.Height) * this.Columns + x * this.Columns / map_.GdObject.Width
+        return (y * this.Rows / map_.GDGameLayer_().GdObject.GDObject_().Height) * this.Columns + x * this.Columns / map_.GDGameLayer_().GdObject.GDObject_().Width
 }
 
 
@@ -162,7 +162,7 @@ func (this *GDMutableGrid) Id(cell int) int {
 }
 
 
-func (this *GDMutableGrid) Set(map_ *GDGameLayer, cell int, value int) {
+func (this *GDMutableGrid) Set(map_ IGDGameLayer, cell int, value int) {
         if cell < 0 || cell >= len(this.Ids) || value < -1 || value >= len(this.Solid) || this.Ids[cell] == value {
             return
         }
@@ -173,13 +173,13 @@ func (this *GDMutableGrid) Set(map_ *GDGameLayer, cell int, value int) {
 
 
 // throws Exception
-func (this *GDMutableGrid) Snap(map_ *GDGameLayer, cursor *GDGameLayer, cell int) {
+func (this *GDMutableGrid) Snap(map_ IGDGameLayer, cursor IGDGameLayer, cell int) {
         if cell < 0 {
             return
         }
-        var x int = map_.GdObject.X() + (2 * (cell % this.Columns) + 1) * map_.GdObject.Width / (2 * this.Columns); _ = x
-        var y int = map_.GdObject.Y() + (2 * (cell / this.Columns) + 1) * map_.GdObject.Height / (2 * this.Rows); _ = y
-        cursor.SetPosition(x - cursor.GdObject.Width / 2, y - cursor.GdObject.Height / 2, cursor.GetZP())
+        var x int = map_.GDGameLayer_().GdObject.X() + (2 * (cell % this.Columns) + 1) * map_.GDGameLayer_().GdObject.GDObject_().Width / (2 * this.Columns); _ = x
+        var y int = map_.GDGameLayer_().GdObject.Y() + (2 * (cell / this.Columns) + 1) * map_.GDGameLayer_().GdObject.GDObject_().Height / (2 * this.Rows); _ = y
+        cursor.SetPosition(x - cursor.GDGameLayer_().GdObject.GDObject_().Width / 2, y - cursor.GDGameLayer_().GdObject.GDObject_().Height / 2, cursor.GetZP())
         cursor.UpdateGDObject(0)
 }
 

@@ -160,7 +160,7 @@ func (this *GDAbilityBar) Locked(id string) bool {
 
 
 func (this *GDAbilityBar) Charges(id string) int {
-        return int(this.Slot(id).Charges)
+        return this.Slot(id).Charges
 }
 
 
@@ -180,7 +180,7 @@ func (this *GDAbilityBar) Keys() bool {
 
 
 func (this *GDAbilityBar) Remaining(id string) int64 {
-        return int64(max(0, this.Slot(id).Deadline - this.Time))
+        return max(0, this.Slot(id).Deadline - this.Time)
 }
 
 
@@ -191,7 +191,7 @@ func (this *GDAbilityBar) Begin(now int64) {
 
 
 func (this *GDAbilityBar) Input(index int, held bool, pressed bool) {
-        var slot *GDAbilityBar_Slot = this.Slots.Get(index); _ = slot
+        var slot *GDAbilityBar_Slot = Java_CollectionValue[*GDAbilityBar_Slot](this.Slots.Get(index)); _ = slot
         if pressed || (held && !slot.Held) {
             slot.Trigger(this.Time)
         }
@@ -244,7 +244,7 @@ func (this *GDAbilityBar) Label(graphics IGraphics, value string, kind int, x in
 func (this *GDAbilityBar) Paint(graphics IGraphics, x int, y int) {
         graphics.DrawRGB(this.Pixels, 0, this.Stride, x, y, this.Width, this.Height, true)
         for index := int(0); index < this.Slots.Size(); index++ {
-            var slot *GDAbilityBar_Slot = this.Slots.Get(index); _ = slot
+            var slot *GDAbilityBar_Slot = Java_CollectionValue[*GDAbilityBar_Slot](this.Slots.Get(index)); _ = slot
             var left int = x + this.StartX + index * this.StepX; _ = left
             var top int = y + this.StartY + index * this.StepY; _ = top
             this.Draw(graphics, slot.Icon, left, top, this.Size)
@@ -254,9 +254,9 @@ func (this *GDAbilityBar) Paint(graphics IGraphics, x int, y int) {
             if slot.Locked {
                 this.Draw(graphics, this.Icons.Size(), left, top, this.Size)
             }
-            var remaining int64 = int64(max(0, slot.Deadline - this.Time)); _ = remaining
+            var remaining int64 = max(0, slot.Deadline - this.Time); _ = remaining
             if remaining > 0 && slot.Interval > 0 {
-                this.Draw(graphics, this.Icons.Size() + 2, left, top, min(this.Size, remaining * int64(this.Size) / slot.Interval))
+                this.Draw(graphics, this.Icons.Size() + 2, left, top, int(min(int64(this.Size), remaining * int64(this.Size) / slot.Interval)))
                 this.Label(graphics, fmt.Sprint((remaining + 999) / 1000), 5, left + this.Size / 2 - 14, top + this.Size / 2 - 12)
             }
             if this.UseKeys {

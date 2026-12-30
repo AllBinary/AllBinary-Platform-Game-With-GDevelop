@@ -122,9 +122,9 @@ func (this *GDNativeDirectories) MakeDirectory(path string) bool {
                 }
             }()
             var parent *File; _ = parent
-            if strings.HasPrefix(path, this.DesktopPath() + FileSystem_PathDelimiter()) {
+            if strings.HasPrefix(path, this.DesktopPath() + string(rune(FileSystem_PathDelimiter()))) {
                 parent = this.Desktop
-            } else if strings.HasPrefix(path, this.DocumentsPath() + FileSystem_PathDelimiter()) {
+            } else if strings.HasPrefix(path, this.DocumentsPath() + string(rune(FileSystem_PathDelimiter()))) {
                 parent = this.Documents
             } else {
                 tryControl1, tryResult1 = 1, false; return

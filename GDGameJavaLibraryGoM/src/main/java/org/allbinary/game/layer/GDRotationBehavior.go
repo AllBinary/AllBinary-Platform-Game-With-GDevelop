@@ -62,7 +62,7 @@ func NewGDRotationBehavior() *GDRotationBehavior {
 }
 
 
-func (this *GDRotationBehavior) Init(gdObject *GDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
+func (this *GDRotationBehavior) Init(gdObject IGDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
         var size int = len(animationInterfaceFactoryInterfaceArray); _ = size
         var initIndexedAnimationInterfaceArray []IRotationAnimation = make([]IRotationAnimation, size); _ = initIndexedAnimationInterfaceArray
         for index := int(0); index < size; index++ {
@@ -98,7 +98,7 @@ func (this *GDRotationBehavior) GetRotationAnimationInterfaceArray() []IRotation
 
 
 // throws Exception
-func (this *GDRotationBehavior) Set(gameLayer *GDGameLayer, gdObject *GDObject) {
+func (this *GDRotationBehavior) Set(gameLayer IGDGameLayer, gdObject IGDObject) {
         var size int = len(this.RotationAnimationInterfaceArrayP); _ = size
         for index := int(0); index < size; index++ {
             this.RotationAnimationInterfaceArrayP[index].SetFrame(this.FrameUtil.GetFrameForAngle(int16(Java_Int(0)), 1))
@@ -106,10 +106,10 @@ func (this *GDRotationBehavior) Set(gameLayer *GDGameLayer, gdObject *GDObject) 
 }
 
 
-func (this *GDRotationBehavior) SetRotation(gameLayer *GDGameLayer, angleAdjustment int16) {
-        var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+func (this *GDRotationBehavior) SetRotation(gameLayer IGDGameLayer, angleAdjustment int16) {
+        var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
         var rotationAnimation IRotationAnimation; _ = rotationAnimation
-        rotationAnimation = this.RotationAnimationInterfaceArrayP[gdObject.Animation]
+        rotationAnimation = this.RotationAnimationInterfaceArrayP[gdObject.GDObject_().Animation]
         if int(angleAdjustment) > 0 {
             var value int16 = angleAdjustment; _ = value
             for int(value) > 0 {
@@ -126,8 +126,8 @@ func (this *GDRotationBehavior) SetRotation(gameLayer *GDGameLayer, angleAdjustm
 }
 
 
-func (this *GDRotationBehavior) ToString(gdObject *GDObject, stringBuffer *StringMaker) {
-        var rotationAnimation IRotationAnimation = this.RotationAnimationInterfaceArrayP[gdObject.Animation]; _ = rotationAnimation
+func (this *GDRotationBehavior) ToString(gdObject IGDObject, stringBuffer *StringMaker) {
+        var rotationAnimation IRotationAnimation = this.RotationAnimationInterfaceArrayP[gdObject.GDObject_().Animation]; _ = rotationAnimation
         stringBuffer.Append(GraphicsStrings_GetInstance().ANGLE).Appendint(int(rotationAnimation.GetAngleInfoP().GetAngle()))
 }
 

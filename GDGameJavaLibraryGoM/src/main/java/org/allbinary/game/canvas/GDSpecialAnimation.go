@@ -46,6 +46,17 @@ type GDSpecialAnimation struct {
     SpecialAnimation
 }
 
+// The Java class GDSpecialAnimation has subclasses so its variables are this interface
+type IGDSpecialAnimation interface {
+    ISpecialAnimation
+    GDSpecialAnimation_() *GDSpecialAnimation
+    GetGlobals() IGDSceneGlobals
+}
+
+func (this *GDSpecialAnimation) GDSpecialAnimation_() *GDSpecialAnimation {
+    return this
+}
+
 
 
 func NewGDSpecialAnimation() *GDSpecialAnimation {
@@ -55,7 +66,7 @@ func NewGDSpecialAnimation() *GDSpecialAnimation {
 }
 
 
-func (this *GDSpecialAnimation) GetGlobals() *GDSceneGlobals {
+func (this *GDSpecialAnimation) GetGlobals() IGDSceneGlobals {
         panic(errors.New(fmt.Sprint()))
 }
 

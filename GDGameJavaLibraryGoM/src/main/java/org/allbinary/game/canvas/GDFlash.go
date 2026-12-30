@@ -93,41 +93,41 @@ func (this *GDFlash) Period(args ...any) any {
 
 
 func (this *GDFlash) Period_2(seconds float64) {
-        this.HalfPeriod = float64(max(0.001, seconds))
+        this.HalfPeriod = max(0.001, seconds)
 }
 
 
 // throws Exception
-func (this *GDFlash) Start(layer *GDGameLayer, state *GDInstructionState, seconds float64, tint *BasicColor, target float64, effect string) {
+func (this *GDFlash) Start(layer IGDGameLayer, state *GDInstructionState, seconds float64, tint *BasicColor, target float64, effect string) {
         if this.RunningField && !(this.Effect == effect) {
             this.Stop(layer, state)
         }
         if !this.RunningField {
-            this.Color = layer.GdObject.BasicColor
-            this.Opacity = float32(layer.GdObject.Opacity)
+            this.Color = layer.GDGameLayer_().GdObject.GDObject_().BasicColor
+            this.Opacity = layer.GDGameLayer_().GdObject.GDObject_().Opacity
             this.Original = func() any { if (this.Kind == "FlashEffect") { return strings.EqualFold(state.Effects(layer).GetOrDefault(effect, "false"), "true") }; return layer.IsVisible() }()
             this.RunningField = true
             this.Elapsed = 0
         }
         this.Tint = tint
         this.Effect = effect
-        this.Target = float64(max(0, min(255.0, target)))
-        this.Duration = func() int64 { if seconds > 0.0 { return this.Elapsed + int64(max(1, int64(math.Floor(float64(seconds * 1000.0) + 0.5)))) }; return 0 }()
+        this.Target = max(0, min(255.0, target))
+        this.Duration = func() int64 { if seconds > 0.0 { return this.Elapsed + max(1, int64(math.Floor(float64(seconds * 1000.0) + 0.5))) }; return 0 }()
         this.Step(layer, state, 0)
 }
 
 
 // throws Exception
-func (this *GDFlash) Stop(layer *GDGameLayer, state *GDInstructionState) {
+func (this *GDFlash) Stop(layer IGDGameLayer, state *GDInstructionState) {
         if this.RunningField {
             this.RunningField = false
-            this.Apply(layer, state, false, 0)
+            this.Apply(layer, state, false, 0.0)
         }
 }
 
 
 // throws Exception
-func (this *GDFlash) Step(layer *GDGameLayer, state *GDInstructionState, delta int64) {
+func (this *GDFlash) Step(layer IGDGameLayer, state *GDInstructionState, delta int64) {
         if !this.RunningField {
             return
         }
@@ -136,7 +136,7 @@ func (this *GDFlash) Step(layer *GDGameLayer, state *GDInstructionState, delta i
             this.Stop(layer, state)
             return
         }
-        var phase float64 = float64(this.Elapsed / int64(max(1.0, 1000.0 * this.HalfPeriod)) % 2); _ = phase
+        var phase float64 = this.Elapsed / max(1.0, 1000.0 * this.HalfPeriod) % 2; _ = phase
         var t float64 = func() float64 { if phase <= 1.0 { return phase }; return 2.0 - phase }(); _ = t
         var ease float64 = func() float64 { if t < 0.5 { return 4.0 * t * t * t }; return 1.0 - 4.0 * (1.0 - t) * (1.0 - t) * (1.0 - t) }(); _ = ease
         this.Apply(layer, state, phase < 1.0, ease)
@@ -144,17 +144,17 @@ func (this *GDFlash) Step(layer *GDGameLayer, state *GDInstructionState, delta i
 
 
 // throws Exception
-func (this *GDFlash) Apply(layer *GDGameLayer, state *GDInstructionState, on bool, ease float64) {
+func (this *GDFlash) Apply(layer IGDGameLayer, state *GDInstructionState, on bool, ease float64) {
         switch this.Kind {
             case "Flash":
                 layer.SetVisible(on != this.Original)
                 break
             case "FlashColor":
-                layer.GdObject.BasicColor = func() any { if on { return this.Tint }; return this.Color }()
-                layer.SetBasicColor(layer.GdObject.BasicColor)
+                layer.GDGameLayer_().GdObject.GDObject_().BasicColor = func() *BasicColor { if on { return this.Tint }; return this.Color }()
+                layer.SetBasicColor(layer.GDGameLayer_().GdObject.GDObject_().BasicColor)
                 break
             case "FlashOpacity":
-                layer.GdObject.Opacity = float32((float64(this.Opacity) + (this.Target - float64(this.Opacity)) * ease))
+                layer.GDGameLayer_().GdObject.GDObject_().Opacity = float32((float64(this.Opacity) + (this.Target - float64(this.Opacity)) * ease))
                 layer.UpdateGDObject(0)
                 break
             case "FlashEffect":

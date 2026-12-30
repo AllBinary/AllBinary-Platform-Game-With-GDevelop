@@ -58,7 +58,7 @@ type GDExtensionGDNodes struct {
     ArrayUtil *ArrayUtil
     GdUtil *GDUtil
     GameGlobals *GDGameGlobals
-    GdNodeStatsFactory *BaseGDNodeStats
+    GdNodeStatsFactory IBaseGDNodeStats
 }
 
 var GDExtensionGDNodes_Instance *GDExtensionGDNodes = NewGDExtensionGDNodes()

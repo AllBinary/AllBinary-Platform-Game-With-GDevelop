@@ -99,7 +99,7 @@ func (this *GDTitleMenu) Enable(name string, enabled bool) {
 }
 
 
-func (this *GDTitleMenu) Show(layer *GDGameLayer, visible bool) {
+func (this *GDTitleMenu) Show(layer IGDGameLayer, visible bool) {
         if !this.Initialized {
             this.InitialVisibility = visible
             this.Initialized = true
@@ -114,7 +114,7 @@ func (this *GDTitleMenu) Show(layer *GDGameLayer, visible bool) {
 }
 
 
-func (this *GDTitleMenu) Reset(layer *GDGameLayer) {
+func (this *GDTitleMenu) Reset(layer IGDGameLayer) {
         this.LastFrame = int64(-1)
         for i := int(0); i < len(this.Disabled); i++ {
             this.Disabled[i] = false
@@ -123,7 +123,7 @@ func (this *GDTitleMenu) Reset(layer *GDGameLayer) {
 }
 
 
-func (this *GDTitleMenu) Input(state *GDInstructionState, layer *GDGameLayer) bool {
+func (this *GDTitleMenu) Input(state *GDInstructionState, layer IGDGameLayer) bool {
         if !layer.IsVisible() || len(this.Names) == 0 {
             return false
         }

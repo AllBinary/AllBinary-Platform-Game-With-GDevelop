@@ -90,7 +90,7 @@ func NewGDGlobalsSpecialAnimation() *GDGlobalsSpecialAnimation {
 }
 
 
-func (this *GDGlobalsSpecialAnimation) Process(timeDelta int64) {
+func (this *GDGlobalsSpecialAnimation) Process_Java(timeDelta int64) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {

@@ -49,7 +49,7 @@ def jfields (this : JV) : JM JV := do
     JR.setField this "gamepadTester" (<- JR.getStatic "GDGamepadTester" "NONE")
     JR.setField this "weaponHud" (<- JR.getStatic "GDWeaponHud" "EMPTY")
     JR.setField this "characterSelector" (<- JR.getStatic "GDCharacterSelector" "EMPTY")
-    JR.setField this "questPanel" (<- JR.getField (<- JR.getStatic "GDQuestUI" "Panel") "EMPTY")
+    JR.setField this "questPanel" (<- JR.getStatic "GDQuestUI_Panel" "EMPTY")
     JR.setField this "gameOverDialog" (<- JR.getStatic "GDGameOverDialog" "EMPTY")
     JR.setField this "dialogueBox" (<- JR.getStatic "GDDialogueBox" "EMPTY")
     JR.setField this "transition" (<- JR.getStatic "GDFlashTransition" "NONE")
@@ -1021,7 +1021,7 @@ def m_paintContents_4 (this : JV) (jargs : Array JV) : JM JV := do
             if JR.truth (<- JR.ne (<- JR.getField this "gameOverDialog") (<- JR.getStatic "GDGameOverDialog" "EMPTY")) then
                 let _ := (<- JR.call (<- JR.getField this "gameOverDialog") "paint_5" #[l_graphics, l_x, l_y, (<- JR.getField (<- JR.getField this "gdObject") "width"), (<- JR.getField (<- JR.getField this "gdObject") "height")])
                 return JV.null
-            if JR.truth (<- JR.ne (<- JR.getField this "questPanel") (<- JR.getField (<- JR.getStatic "GDQuestUI" "Panel") "EMPTY")) then
+            if JR.truth (<- JR.ne (<- JR.getField this "questPanel") (<- JR.getStatic "GDQuestUI_Panel" "EMPTY")) then
                 let _ := (<- JR.call (<- JR.getField this "questPanel") "paint_3" #[l_graphics, l_x, l_y])
                 return JV.null
             if JR.truth (<- JR.ne (<- JR.getField this "characterSelector") (<- JR.getStatic "GDCharacterSelector" "EMPTY")) then

@@ -89,7 +89,7 @@ func (this *GDGameLayerManager) SetGeographicMapInterface(geographicMapInterface
         this.GeographicMapInterfaceArray = geographicMapInterfaceArray
         this.GeographicMapCellTypeArrayField = make([]IGeographicMapCellType, len(this.GeographicMapInterfaceArray))
         var geographicMapEventHandler *GeographicMapEventHandler = GeographicMapEventHandler_GetInstance(); _ = geographicMapEventHandler
-        geographicMapEventHandler.FireEvent_Java()
+        geographicMapEventHandler.FireEvent()
         geographicMapEventHandler.RemoveAllListeners()
 }
 

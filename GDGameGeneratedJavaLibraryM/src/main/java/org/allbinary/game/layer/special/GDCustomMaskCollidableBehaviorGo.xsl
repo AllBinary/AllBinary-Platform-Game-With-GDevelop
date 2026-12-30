@@ -91,7 +91,7 @@ func (this *GDCustomMaskCollidableBehavior) IsCollision(ownerLayer ICollidableCo
         var customGameLayer *GDCustomGameLayer = (func() *GDCustomGameLayer { value := any(collisionLayer); if value == nil { var zero *GDCustomGameLayer; return zero }; return value.(*GDCustomGameLayer) }()); _ = customGameLayer
         var collisionMaskCustomGameLayer2 *GDCustomGameLayer = func() *GDCustomGameLayer { value := any(ownerLayer); if value == nil { var zero *GDCustomGameLayer; return zero }; return value.(*GDCustomGameLayer) }(); _ = collisionMaskCustomGameLayer2
         var frame int = collisionMaskCustomGameLayer2.GetIndexedAnimationInterface().GetFrame(); _ = frame
-        var ownerMaskRectangle *Rectangle = collisionMaskCustomGameLayer2.RectangleArrayOfArrays[collisionMaskCustomGameLayer2.GdObject.Animation][frame]; _ = ownerMaskRectangle
+        var ownerMaskRectangle *Rectangle = collisionMaskCustomGameLayer2.RectangleArrayOfArrays[collisionMaskCustomGameLayer2.GdObject.GDObject_().Animation][frame]; _ = ownerMaskRectangle
         var ownerMaskPoint IGPoint = ownerMaskRectangle.GetPoint(); _ = ownerMaskPoint
         var ownerViewPosition IViewPositionBase = ownerLayer.GetViewPosition(); _ = ownerViewPosition
         var ownerViewX int = ownerViewPosition.GetX(); _ = ownerViewX
@@ -101,7 +101,7 @@ func (this *GDCustomMaskCollidableBehavior) IsCollision(ownerLayer ICollidableCo
         var viewY int = viewPosition.GetY(); _ = viewY
         if customGameLayer.HasCollisionMask() {
             var frame2 int = customGameLayer.GetIndexedAnimationInterface().GetFrame(); _ = frame2
-            var maskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.Animation][frame2]; _ = maskRectangle
+            var maskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.GDObject_().Animation][frame2]; _ = maskRectangle
             var maskPoint IGPoint = maskRectangle.GetPoint(); _ = maskPoint
             return this.RectangleCollisionUtil.IsCollision(ownerViewX + ownerMaskPoint.GetX(), ownerViewY + ownerMaskPoint.GetY(), ownerViewX + ownerMaskPoint.GetX() + ownerMaskRectangle.GetWidth(), ownerViewY + ownerMaskPoint.GetY() + ownerMaskRectangle.GetHeight(), viewX + maskPoint.GetX(), viewY + maskPoint.GetY(), viewX + maskPoint.GetX() + maskRectangle.GetWidth(), viewY + maskPoint.GetY() + maskRectangle.GetHeight())
         } else {
@@ -120,7 +120,7 @@ func (this *GDCustomMaskCollidableBehavior) IsCollision2(ownerLayer ICollidableC
             if ownerLayer.GetGroupInterface()[0] != collisionLayer.GetGroupInterface()[0] {
                 var collisionMackCustomGameLayer *GDCustomGameLayer = func() *GDCustomGameLayer { value := any(ownerLayer); if value == nil { var zero *GDCustomGameLayer; return zero }; return value.(*GDCustomGameLayer) }(); _ = collisionMackCustomGameLayer
                 var frame int = collisionMackCustomGameLayer.GetIndexedAnimationInterface().GetFrame(); _ = frame
-                var ownerMaskRectangle *Rectangle = collisionMackCustomGameLayer.RectangleArrayOfArrays[collisionMackCustomGameLayer.GdObject.Animation][frame]; _ = ownerMaskRectangle
+                var ownerMaskRectangle *Rectangle = collisionMackCustomGameLayer.RectangleArrayOfArrays[collisionMackCustomGameLayer.GdObject.GDObject_().Animation][frame]; _ = ownerMaskRectangle
                 var ownerMaskPoint IGPoint = ownerMaskRectangle.GetPoint(); _ = ownerMaskPoint
                 var ownerViewPosition IViewPositionBase = ownerLayer.GetViewPosition(); _ = ownerViewPosition
                 var ownerViewX int = ownerViewPosition.GetX(); _ = ownerViewX
@@ -130,7 +130,7 @@ func (this *GDCustomMaskCollidableBehavior) IsCollision2(ownerLayer ICollidableC
                 var viewY int = viewPosition.GetY(); _ = viewY
                 if customGameLayer.HasCollisionMask() {
                     var frame2 int = customGameLayer.GetIndexedAnimationInterface().GetFrame(); _ = frame2
-                    var maskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.Animation][frame2]; _ = maskRectangle
+                    var maskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.GDObject_().Animation][frame2]; _ = maskRectangle
                     var maskPoint IGPoint = maskRectangle.GetPoint(); _ = maskPoint
                     return this.RectangleCollisionUtil.IsCollision(ownerViewX + ownerMaskPoint.GetX(), ownerViewY + ownerMaskPoint.GetY(), ownerViewX + ownerMaskPoint.GetX() + ownerMaskRectangle.GetWidth(), ownerViewY + ownerMaskPoint.GetY() + ownerMaskRectangle.GetHeight(), viewX + maskPoint.GetX(), viewY + maskPoint.GetY(), viewX + maskPoint.GetX() + maskRectangle.GetWidth(), viewY + maskPoint.GetY() + maskRectangle.GetHeight())
                 } else {
@@ -155,11 +155,11 @@ func (this *GDCustomMaskCollidableBehavior) Collide(ownerLayer ICollidableCompos
             var groupInterfaceArray []*Group = collisionLayer.GetGroupInterface(); _ = groupInterfaceArray
             var size int = len(groupInterfaceArray); _ = size
             var indexOfGroup int; _ = indexOfGroup
-            var node *GDNode; _ = node
+            var node IGDNode; _ = node
             for index := int(0); index &lt; size; index++ {
                 indexOfGroup = this.ConditionWIthGroupActions.GroupWithActionsList.IndexOf(groupInterfaceArray[index])
                 if indexOfGroup &gt;= 0 {
-                    node = (func() *GDNode { value := any(this.ConditionWIthGroupActions.ActionForGroupsList.Get(indexOfGroup)); if value == nil { var zero *GDNode; return zero }; return value.(*GDNode) }())
+                    node = (func() IGDNode { value := any(this.ConditionWIthGroupActions.ActionForGroupsList.Get(indexOfGroup)); if value == nil { var zero IGDNode; return zero }; return value.(IGDNode) }())
                     if true {
                         panic(errors.New(fmt.Sprint()))
                     }
@@ -193,12 +193,12 @@ func (this *GDCustomMaskCollidableBehavior) Paint(ownerLayer ICollidableComposit
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION) + ownerLayer.GetName(), this, this.CommonStrings.CONSTRUCTOR, e)
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION + ownerLayer.GetName(), this, this.CommonStrings.CONSTRUCTOR, e)
                 }
             }()
             var customGameLayer *GDCustomGameLayer = func() *GDCustomGameLayer { value := any(ownerLayer); if value == nil { var zero *GDCustomGameLayer; return zero }; return value.(*GDCustomGameLayer) }(); _ = customGameLayer
             var frame int = customGameLayer.GetIndexedAnimationInterface().GetFrame(); _ = frame
-            var ownerMaskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.Animation][frame]; _ = ownerMaskRectangle
+            var ownerMaskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.GDObject_().Animation][frame]; _ = ownerMaskRectangle
 </xsl:text>
 </xsl:template>
 

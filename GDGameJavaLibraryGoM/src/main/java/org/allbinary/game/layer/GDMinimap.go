@@ -84,10 +84,10 @@ func NewGDMinimap() *GDMinimap {
 }
 
 
-func (this *GDMinimap) Begin(map_ *GDGameLayer, follow bool, round bool, rotate bool, padding float64, range_ float64, speed float64, left float64, top float64, areaWidth float64, areaHeight float64, shiftX int, shiftY int, elapsed int64) {
+func (this *GDMinimap) Begin(map_ IGDGameLayer, follow bool, round bool, rotate bool, padding float64, range_ float64, speed float64, left float64, top float64, areaWidth float64, areaHeight float64, shiftX int, shiftY int, elapsed int64) {
         this.Used = 0
-        this.Width = int(map_.GdObject.Width)
-        this.Height = int(map_.GdObject.Height)
+        this.Width = map_.GDGameLayer_().GdObject.GDObject_().Width
+        this.Height = map_.GDGameLayer_().GdObject.GDObject_().Height
         this.ShiftX = shiftX
         this.ShiftY = shiftY
         this.Follow = follow
@@ -98,8 +98,8 @@ func (this *GDMinimap) Begin(map_ *GDGameLayer, follow bool, round bool, rotate 
         this.FocusX = left + areaWidth / 2.0
         this.FocusY = top + areaHeight / 2.0
         this.Angle = 0.0
-        this.RadiusX = float64(max(1.0, float64(this.Width) / 2.0 - padding))
-        this.RadiusY = float64(max(1.0, float64(this.Height) / 2.0 - padding))
+        this.RadiusX = max(1.0, float64(this.Width) / 2.0 - padding)
+        this.RadiusY = max(1.0, float64(this.Height) / 2.0 - padding)
         this.ScaleX = this.RadiusX / float64(max(1.0, func() float64 { if follow { return range_ }; return areaWidth / 2.0 }()))
         this.ScaleY = this.RadiusY / float64(max(1.0, func() float64 { if follow { return range_ }; return areaHeight / 2.0 }()))
 }
@@ -109,11 +109,11 @@ func (this *GDMinimap) Focus(candidates IBasicArrayList) {
         if !this.Follow || candidates.Size() == 0 {
             return
         }
-        var target *GDGameLayer = func() *GDGameLayer { value := any(candidates.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = target
-        this.FocusX = target.GdObject.CenterX() + this.ShiftX - target.ViewOriginX
-        this.FocusY = target.GdObject.CenterY() + this.ShiftY - target.ViewOriginY
+        var target IGDGameLayer = func() IGDGameLayer { value := any(candidates.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = target
+        this.FocusX = float64(target.GDGameLayer_().GdObject.CenterX() + this.ShiftX - target.GDGameLayer_().ViewOriginX)
+        this.FocusY = float64(target.GDGameLayer_().GdObject.CenterY() + this.ShiftY - target.GDGameLayer_().ViewOriginY)
         if this.Rotate {
-            this.Angle = -target.GdObject.Angle()
+            this.Angle = float64(-target.GDGameLayer_().GdObject.Angle())
         }
 }
 
@@ -124,15 +124,15 @@ func (this *GDMinimap) Mark(layers IBasicArrayList, color string, shape string, 
         var cos float64 = math.Cos(float64((float64(this.Angle) * math.Pi / 180))); _ = cos
         var sin float64 = math.Sin(float64((float64(this.Angle) * math.Pi / 180))); _ = sin
         for i := int(0); i < layers.Size(); i++ {
-            var layer *GDGameLayer = func() *GDGameLayer { value := any(layers.Get(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = layer
+            var layer IGDGameLayer = func() IGDGameLayer { value := any(layers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
             if layer.IsDestroyed() {
                 continue
             }
-            var dx float64 = layer.GdObject.CenterX() + this.ShiftX - layer.ViewOriginX - this.FocusX; _ = dx
-            var dy float64 = layer.GdObject.CenterY() + this.ShiftY - layer.ViewOriginY - this.FocusY; _ = dy
+            var dx float64 = float64(layer.GDGameLayer_().GdObject.CenterX() + this.ShiftX - layer.GDGameLayer_().ViewOriginX) - this.FocusX; _ = dx
+            var dy float64 = float64(layer.GDGameLayer_().GdObject.CenterY() + this.ShiftY - layer.GDGameLayer_().ViewOriginY) - this.FocusY; _ = dy
             var x float64 = (dx * cos - dy * sin) * this.ScaleX; _ = x
             var y float64 = (dy * cos + dx * sin) * this.ScaleY; _ = y
-            var distance float64 = func() float64 { if this.Round { return math.Hypot(float64(x / this.RadiusX), float64(y / this.RadiusY)) }; return float64(max(max(x / this.RadiusX, -(x / this.RadiusX)), max(y / this.RadiusY, -(y / this.RadiusY)))) }(); _ = distance
+            var distance float64 = func() float64 { if this.Round { return math.Hypot(float64(x / this.RadiusX), float64(y / this.RadiusY)) }; return max(max(x / this.RadiusX, -(x / this.RadiusX)), max(y / this.RadiusY, -(y / this.RadiusY))) }(); _ = distance
             if distance > 1.0 {
                 if !edge {
                     continue
@@ -143,13 +143,13 @@ func (this *GDMinimap) Mark(layers IBasicArrayList, color string, shape string, 
             if this.Used == this.Dots.Size() {
                 this.Dots.Add(make([]int, 6))
             }
-            var dot []int = this.Dots.Get(Java_PostIncrement(&this.Used)); _ = dot
+            var dot []int = Java_CollectionValue[[]int](this.Dots.Get(Java_PostIncrement(&this.Used))); _ = dot
             dot[0] = int(int64(math.Floor(float64(x) + 0.5)))
             dot[1] = int(int64(math.Floor(float64(y) + 0.5)))
             dot[2] = rgb
             dot[3] = max(1, int(int64(math.Floor(float64(size / 2.0) + 0.5))))
             dot[4] = func() int { if ("Square" == shape) { return 4 }; return func() int { if ("Triangle" == shape) { return 3 }; return func() int { if ("Star" == shape) { return 10 }; return func() int { if ("Diamond" == shape) { return 8 }; return 0 }() }() }() }()
-            dot[5] = int(this.Angle) + (func() any { if rotateMarker { return layer.GdObject.Angle() }; return 0 }())
+            dot[5] = int(this.Angle) + (func() int { if rotateMarker { return int(layer.GDGameLayer_().GdObject.Angle()) }; return 0 }())
         }
 }
 
@@ -186,7 +186,7 @@ func (this *GDMinimap) Paint(graphics IGraphics, left int, top int) {
             this.Line(cx, cy, cx + int((this.RadiusX * math.Cos(float64((float64(this.Sweep) * math.Pi / 180))))), cy + int((this.RadiusY * math.Sin(float64((float64(this.Sweep) * math.Pi / 180))))), 0x55bb99)
         }
         for i := int(0); i < this.Count; i++ {
-            var dot []int = this.Dots.Get(i); _ = dot
+            var dot []int = Java_CollectionValue[[]int](this.Dots.Get(i)); _ = dot
             var x int = cx + dot[0]; _ = x
             var y int = cy + dot[1]; _ = y
             var r int = dot[3]; _ = r

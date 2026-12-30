@@ -73,7 +73,7 @@ func NewGeographicMapTopViewMaskGameLayerBehavior(maxGravityActionIndex int, aut
 
 
 // throws Exception
-func (this *GeographicMapTopViewMaskGameLayerBehavior) Gravity(velocityProperties *VelocityProperties, geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition) {
+func (this *GeographicMapTopViewMaskGameLayerBehavior) Gravity_Java(velocityProperties *VelocityProperties, geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition) {
         if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
             this.GeographicMapBehavior.GetCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition)
             var hasSolidBlock bool = this.HasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray); _ = hasSolidBlock
@@ -91,7 +91,7 @@ func (this *GeographicMapTopViewMaskGameLayerBehavior) Gravity(velocityPropertie
 func (this *GeographicMapTopViewMaskGameLayerBehavior) Get(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellPositionList IBasicArrayList, layer IAllBinaryLayer, x int, y int) IBasicArrayList {
         var customGameLayer *GDCustomGameLayer = func() *GDCustomGameLayer { value := any(layer); if value == nil { var zero *GDCustomGameLayer; return zero }; return value.(*GDCustomGameLayer) }(); _ = customGameLayer
         var frame int = customGameLayer.GetIndexedAnimationInterface().GetFrame(); _ = frame
-        var maskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.Animation][frame]; _ = maskRectangle
+        var maskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.GDObject_().Animation][frame]; _ = maskRectangle
         var maskPoint IGPoint = maskRectangle.GetPoint(); _ = maskPoint
         var viewPosition IViewPositionBase = customGameLayer.GetViewPosition(); _ = viewPosition
         var viewX int = viewPosition.GetX(); _ = viewX
@@ -108,7 +108,7 @@ func (this *GeographicMapTopViewMaskGameLayerBehavior) Get(geographicMapInterfac
 func (this *GeographicMapTopViewMaskGameLayerBehavior) GetLeftPosition(geographicMapInterfaceArray []IBasicGeographicMap, layer IAllBinaryLayer) IGeographicMapCellPosition {
         var customGameLayer *GDCustomGameLayer = func() *GDCustomGameLayer { value := any(layer); if value == nil { var zero *GDCustomGameLayer; return zero }; return value.(*GDCustomGameLayer) }(); _ = customGameLayer
         var frame int = customGameLayer.GetIndexedAnimationInterface().GetFrame(); _ = frame
-        var maskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.Animation][frame]; _ = maskRectangle
+        var maskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.GDObject_().Animation][frame]; _ = maskRectangle
         var maskPoint IGPoint = maskRectangle.GetPoint(); _ = maskPoint
         var viewPosition IViewPositionBase = customGameLayer.GetViewPosition(); _ = viewPosition
         var viewX int = viewPosition.GetX(); _ = viewX
@@ -123,7 +123,7 @@ func (this *GeographicMapTopViewMaskGameLayerBehavior) GetLeftPosition(geographi
 func (this *GeographicMapTopViewMaskGameLayerBehavior) GetRightPosition(geographicMapInterfaceArray []IBasicGeographicMap, layer IAllBinaryLayer) IGeographicMapCellPosition {
         var customGameLayer *GDCustomGameLayer = func() *GDCustomGameLayer { value := any(layer); if value == nil { var zero *GDCustomGameLayer; return zero }; return value.(*GDCustomGameLayer) }(); _ = customGameLayer
         var frame int = customGameLayer.GetIndexedAnimationInterface().GetFrame(); _ = frame
-        var maskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.Animation][frame]; _ = maskRectangle
+        var maskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.GDObject_().Animation][frame]; _ = maskRectangle
         var maskPoint IGPoint = maskRectangle.GetPoint(); _ = maskPoint
         var viewPosition IViewPositionBase = customGameLayer.GetViewPosition(); _ = viewPosition
         var viewX int = viewPosition.GetX(); _ = viewX

@@ -68,7 +68,7 @@ func NewGDVideoTimeline(frames int, stripSize int, rate float64, loop bool, volu
         this.StripSize = stripSize
         this.Rate = rate
         this.LoopField = loop
-        this.VolumeField = float64(max(0, min(100.0, volume)))
+        this.VolumeField = max(0, min(100.0, volume))
     return this
 }
 
@@ -135,7 +135,7 @@ func (this *GDVideoTimeline) Mute(enabled bool) {
 
 func (this *GDVideoTimeline) Volume_1(value float64) {
         if this.Frames > 0 {
-            this.VolumeField = float64(max(0, min(100.0, value)))
+            this.VolumeField = max(0, min(100.0, value))
         }
 }
 
@@ -171,7 +171,7 @@ func (this *GDVideoTimeline) Time() float64 {
 
 func (this *GDVideoTimeline) Seek(seconds float64) {
         if this.Frames > 0 && !math.IsNaN(float64(seconds)) {
-            this.TimeField = float64(max(0, min(this.Duration(), seconds)))
+            this.TimeField = max(0, min(this.Duration(), seconds))
         }
 }
 

@@ -91,7 +91,7 @@ func NewGDGlobalsGDObjectsFactory() *GDGlobalsGDObjectsFactory {
 }
 
 //ObjectsGroups - GDObject
-type Enemy struct {
+type GDGlobalsGDObjectsFactory_Enemy struct {
     Outer *GDGlobalsGDObjectsFactory
     GDObject
     StringUtil *StringUtil
@@ -99,14 +99,14 @@ type Enemy struct {
 }
 
 
-func (this *Enemy) initFields() {
+func (this *GDGlobalsGDObjectsFactory_Enemy) initFields() {
         this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
 }
     
 
-    func NewEnemy(outer *GDGlobalsGDObjectsFactory, width int, height int, name string, type_ string) *Enemy {
-        this := &amp;Enemy{}
+    func NewGDGlobalsGDObjectsFactory_Enemy(outer *GDGlobalsGDObjectsFactory, width int, height int, name string, type_ string) *GDGlobalsGDObjectsFactory_Enemy {
+        this := &amp;GDGlobalsGDObjectsFactory_Enemy{}
         this.Outer = outer
             this.GDObject = *NewGDObject(width, height, name, type_)
             this.initFields()
@@ -114,7 +114,7 @@ func (this *Enemy) initFields() {
     }
     
 
-    func (this *Enemy) Reset() {
+    func (this *GDGlobalsGDObjectsFactory_Enemy) Reset() {
             this.InitialVariables.Reset()
     }
 

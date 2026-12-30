@@ -62,8 +62,8 @@ func NewPathFindingBehavior() *PathFindingBehavior {
 
 
 func (this *PathFindingBehavior) Process(gameLayerList IBasicArrayList, index int, graphics IGraphics) bool {
-        var gameLayer *GDGameLayer = func() *GDGameLayer { value := any(gameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = gameLayer
-        var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+        var gameLayer IGDGameLayer = func() IGDGameLayer { value := any(gameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gameLayer
+        var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
         if gdObject == nil {
             return false
         }
@@ -72,8 +72,8 @@ func (this *PathFindingBehavior) Process(gameLayerList IBasicArrayList, index in
 
 
 // throws Exception
-func (this *PathFindingBehavior) SetTarget(sourceGameLayer *GDGameLayer, targetGameLayer *GDGameLayer, x int, y int) {
-        targetGameLayer.SetAllBinaryGameLayerManager(sourceGameLayer.AllBinaryGameLayerManagerP)
+func (this *PathFindingBehavior) SetTarget(sourceGameLayer IGDGameLayer, targetGameLayer IGDGameLayer, x int, y int) {
+        targetGameLayer.SetAllBinaryGameLayerManager(sourceGameLayer.GDGameLayer_().AllBinaryGameLayerManagerP)
         var pathFindingLayerInterface PathFindingLayerInterface = (func() PathFindingLayerInterface { value := any(sourceGameLayer); if value == nil { var zero PathFindingLayerInterface; return zero }; return value.(PathFindingLayerInterface) }()); _ = pathFindingLayerInterface
         pathFindingLayerInterface.SetTarget(func() PathFindingLayerInterface { value := any(targetGameLayer); if value == nil { var zero PathFindingLayerInterface; return zero }; return value.(PathFindingLayerInterface) }())
 }

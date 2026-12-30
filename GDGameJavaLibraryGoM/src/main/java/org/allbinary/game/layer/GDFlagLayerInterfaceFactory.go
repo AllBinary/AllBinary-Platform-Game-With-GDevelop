@@ -71,10 +71,10 @@ func (this *GDFlagLayerInterfaceFactory) GetNextInstance(hashtable *ABHashtable[
         var proceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = []BasicAnimationInterfaceFactoryInterface{NullRotationAnimationFactory_GetFactoryInstance()}; _ = proceduralAnimationInterfaceFactoryInterfaceArray
         var layerInfo *Rectangle = RectangleFactory_SINGLETON; _ = layerInfo
         var rectangleArrayOfArrays [][]*Rectangle = RectangleFactory_ARRAY_OF_ARRAYS; _ = rectangleArrayOfArrays
-        var gameLayerFactory *GDGameLayerFactory = NewGDGameLayerFactory(gameLayerList, gameLayerDestroyedList, groupInterface, behaviorList, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, GDRotationBehaviorFactory_GetInstance(), false); _ = gameLayerFactory
-        var gdObject *GDObject = NewGDObject(0, 0, GDFlagLayerInterfaceFactory_NAME, StringUtil_GetInstance().EMPTY_STRING); _ = gdObject
+        var gameLayerFactory IGDGameLayerFactory = NewGDGameLayerFactory(gameLayerList, gameLayerDestroyedList, groupInterface, behaviorList, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, GDRotationBehaviorFactory_GetInstance(), false); _ = gameLayerFactory
+        var gdObject IGDObject = NewGDObject(0, 0, GDFlagLayerInterfaceFactory_NAME, StringUtil_GetInstance().EMPTY_STRING); _ = gdObject
         gdObject.Set(StringUtil_GetInstance().EMPTY_STRING, x, y, z)
-        var layer *GDGameLayer = gameLayerFactory.Create(-1, GDFlagLayerInterfaceFactory_NAME, gdObject, 0.0, 0.0, NewGDConditionWithGroupActions()); _ = layer
+        var layer IGDGameLayer = gameLayerFactory.Create(-1, GDFlagLayerInterfaceFactory_NAME, gdObject, 0.0, 0.0, NewGDConditionWithGroupActions()); _ = layer
         layer.SetAllBinaryGameLayerManager(func() IAllBinaryGameLayerManager { value := any(hashtable.Get(AllBinaryGameLayerManager_ID)); if value == nil { var zero IAllBinaryGameLayerManager; return zero }; return value.(IAllBinaryGameLayerManager) }())
         return layer
 }

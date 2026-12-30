@@ -50,10 +50,20 @@ type GDGameLayerFactory struct {
     ProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface
     LayerInfo *Rectangle
     RectangleArrayOfArrays [][]*Rectangle
-    AnimationBehaviorFactory *GDAnimationBehaviorBaseFactory
+    AnimationBehaviorFactory IGDAnimationBehaviorBaseFactory
     GameLayerList IBasicArrayList
     GameLayerDestroyedList IBasicArrayList
     ResetAnimationBehavior bool
+}
+
+// The Java class GDGameLayerFactory has subclasses so its variables are this interface
+type IGDGameLayerFactory interface {
+    GDGameLayerFactory_() *GDGameLayerFactory
+    Create(layoutIndex int, name string, gdObject IGDObject, scaleX float32, scaleY float32, collidableBehavior *GDConditionWithGroupActions) IGDGameLayer
+}
+
+func (this *GDGameLayerFactory) GDGameLayerFactory_() *GDGameLayerFactory {
+    return this
 }
 
 
@@ -72,7 +82,7 @@ func (this *GDGameLayerFactory) initFields() {
 }
 
 
-func NewGDGameLayerFactory(gameLayerList IBasicArrayList, gameLayerDestroyedList IBasicArrayList, groupInterface []*Group, behaviorList IBasicArrayList, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface, layerInfo *Rectangle, rectangleArrayOfArrays [][]*Rectangle, animationBehaviorFactory *GDAnimationBehaviorBaseFactory, resetAnimationBehavior bool) *GDGameLayerFactory {
+func NewGDGameLayerFactory(gameLayerList IBasicArrayList, gameLayerDestroyedList IBasicArrayList, groupInterface []*Group, behaviorList IBasicArrayList, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface, layerInfo *Rectangle, rectangleArrayOfArrays [][]*Rectangle, animationBehaviorFactory IGDAnimationBehaviorBaseFactory, resetAnimationBehavior bool) *GDGameLayerFactory {
     this := &GDGameLayerFactory{}
     this.initFields()
         this.GroupInterface = groupInterface
@@ -90,14 +100,14 @@ func NewGDGameLayerFactory(gameLayerList IBasicArrayList, gameLayerDestroyedList
 
 
 // throws Exception
-func (this *GDGameLayerFactory) Create(layoutIndex int, name string, gdObject *GDObject, scaleX float32, scaleY float32, collidableBehavior *GDConditionWithGroupActions) *GDGameLayer {
-        if !strings.HasPrefix(name, gdObject.Name) {
+func (this *GDGameLayerFactory) Create(layoutIndex int, name string, gdObject IGDObject, scaleX float32, scaleY float32, collidableBehavior *GDConditionWithGroupActions) IGDGameLayer {
+        if !strings.HasPrefix(name, gdObject.GDObject_().Name) {
             var animationName string = func() string { if len(this.AnimationInterfaceFactoryInterfaceArray) > 0 { return fmt.Sprint(this.AnimationInterfaceFactoryInterfaceArray[0]) }; return "empty" }(); _ = animationName
-            this.LogUtil.Put(fmt.Sprint(NewStringMaker().Append(name).Append(" GDObject name: ").Append(gdObject.Name).Append(" animationInterfaceFactoryInterfaceArray size: ").Appendint(len(this.AnimationInterfaceFactoryInterfaceArray)).Append(" animationInterfaceFactoryInterfaceArray[0]: ").Append(animationName)), this, "create", errors.New(fmt.Sprint()))
+            this.LogUtil.Put(fmt.Sprint(NewStringMaker().Append(name).Append(" GDObject name: ").Append(gdObject.GDObject_().Name).Append(" animationInterfaceFactoryInterfaceArray size: ").Appendint(len(this.AnimationInterfaceFactoryInterfaceArray)).Append(" animationInterfaceFactoryInterfaceArray[0]: ").Append(animationName)), this, "create", errors.New(fmt.Sprint()))
         }
         var rectangle *Rectangle = NewRectangle(PointFactory_GetInstance().ZERO_ZERO, int((float32(this.LayerInfo.GetWidth()) * scaleX)), int((float32(this.LayerInfo.GetHeight()) * scaleY))); _ = rectangle
         gdObject.UpdateScale(scaleX, scaleY)
-        var gameLayer *GDGameLayer = NewGDGameLayer(NullAnimationFactory_GetFactoryInstance().GetInstance(0), this.GameLayerList, this.GameLayerDestroyedList, this.BehaviorList, NewVelocityProperties(9600, 9600), RemoteInfo_REMOTE_INFO, this.GroupInterface, name, this.AnimationInterfaceFactoryInterfaceArray, this.ProceduralAnimationInterfaceFactoryInterfaceArray, rectangle, this.RectangleArrayOfArrays, ViewPosition_GetInstanceD(), gdObject, this.AnimationBehaviorFactory.Create(), this.ResetAnimationBehavior); _ = gameLayer
+        var gameLayer IGDGameLayer = NewGDGameLayer(NullAnimationFactory_GetFactoryInstance().GetInstance(0), this.GameLayerList, this.GameLayerDestroyedList, this.BehaviorList, NewVelocityProperties(9600, 9600), RemoteInfo_REMOTE_INFO, this.GroupInterface, name, this.AnimationInterfaceFactoryInterfaceArray, this.ProceduralAnimationInterfaceFactoryInterfaceArray, rectangle, this.RectangleArrayOfArrays, ViewPosition_GetInstanceD(), gdObject, this.AnimationBehaviorFactory.Create(), this.ResetAnimationBehavior); _ = gameLayer
         return gameLayer
 }
 

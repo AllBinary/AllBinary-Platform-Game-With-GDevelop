@@ -137,7 +137,7 @@ func (this *GDUtil) SetCurrentSceneName(name string) {
 }
 
 
-func (this *GDUtil) CurrentSceneName() string {
+func (this *GDUtil) CurrentSceneNameValue() string {
         return this.CurrentSceneName
 }
 
@@ -174,7 +174,7 @@ func (this *GDUtil) CreateTint(argb int) *BasicColor {
 
 
 func (this *GDUtil) RandomInRange(a int, b int) int {
-        return min(a, b) + this.Random(max(b - a, -(b - a)))
+        return min(a, b) + this.Random(max(b - a, -(b - a))).(int)
 }
 
 
@@ -247,7 +247,7 @@ func (this *GDUtil) CameraBorderBottom(args ...any) int {
 
 
 func (this *GDUtil) CameraZoom(layer string, camera int) float64 {
-        return func() float64 { if GDSceneGlobals_HasCurrent() { return GDSceneGlobals_Current().Instructions.CameraZoom(layer) }; return 1.0 }()
+        return func() float64 { if GDSceneGlobals_HasCurrent() { return GDSceneGlobals_Current().GDSceneGlobals_().Instructions.CameraZoom(layer) }; return 1.0 }()
 }
 
 
@@ -389,8 +389,8 @@ func (this *GDUtil) RandomWithStep_1(min_ float64, max_ float64, step float64) f
             return min_
         }
         var intervals float64 = (max_ - min_) / step; _ = intervals
-        var choices float64 = math.Floor(float64(intervals + float64(math.Ulp(intervals)))) + 1.0; _ = choices
-        return float64(min(max_, min_ + math.Floor(float64(rand.Float64() * choices)) * step))
+        var choices float64 = math.Floor(float64(intervals + float64(Java_Ulp(intervals)))) + 1.0; _ = choices
+        return min(max_, min_ + math.Floor(float64(rand.Float64() * choices)) * step)
 }
 
 // Java overloads of GDUtil.RandomWithStep
@@ -411,10 +411,10 @@ func (this *GDUtil) RandomWithStep_2(min_ int, max_ int, step int) int {
         if max_ <= min_ {
             return min_
         }
-        var stride int64 = int64(max(1, step)); _ = stride
+        var stride int64 = max(1, step); _ = stride
         var choices int64 = (int64(max_) - int64(min_)) / stride + 1; _ = choices
         if choices <= int64(Integer_MAX_VALUE) {
-            return int((min_ + this.Random(int(choices) - 1) * stride))
+            return int((min_ + this.Random(int(choices) - 1).(int) * stride))
         }
         return int((int64(min_) + int64((rand.Float64() * float64(choices))) * stride))
 }
@@ -424,7 +424,7 @@ func (this *GDUtil) RandomFloat(range_ float64) float32 {
         if range_ <= 0.0 {
             return 0.0
         }
-        return this.Random(range_)
+        return this.Random(range_).(float32)
 }
 
 
@@ -778,14 +778,14 @@ func (this *GDUtil) MouseY(args ...any) int {
 
 
 func (this *GDUtil) MouseX_2(layer string, camera int) int {
-        var zoom float64 = func() float64 { if GDSceneGlobals_HasCurrent() { return GDSceneGlobals_Current().Instructions.CameraZoom(layer) }; return 1.0 }(); _ = zoom
+        var zoom float64 = func() float64 { if GDSceneGlobals_HasCurrent() { return GDSceneGlobals_Current().GDSceneGlobals_().Instructions.CameraZoom(layer) }; return 1.0 }(); _ = zoom
         var offset int = this.MouseX() - this.SceneWindowWidth() / 2; _ = offset
         return this.CameraX(layer, camera) + int(int64(math.Floor(float64(float64(offset) / zoom) + 0.5)))
 }
 
 
 func (this *GDUtil) MouseY_2(layer string, camera int) int {
-        var zoom float64 = func() float64 { if GDSceneGlobals_HasCurrent() { return GDSceneGlobals_Current().Instructions.CameraZoom(layer) }; return 1.0 }(); _ = zoom
+        var zoom float64 = func() float64 { if GDSceneGlobals_HasCurrent() { return GDSceneGlobals_Current().GDSceneGlobals_().Instructions.CameraZoom(layer) }; return 1.0 }(); _ = zoom
         var offset int = this.MouseY() - this.SceneWindowHeight() / 2; _ = offset
         return this.CameraY(layer, camera) + int(int64(math.Floor(float64(float64(offset) / zoom) + 0.5)))
 }
@@ -872,12 +872,12 @@ func (this *GDUtil) CameraX(args ...any) int {
 
 
 func (this *GDUtil) CameraX_2(layer string, camera int) int {
-        return (func() any { if GDSceneGlobals_HasCurrent() { return GDSceneGlobals_Current().Instructions.CameraLeft(layer) }; return 0 }()) + this.SceneWindowWidth() / 2
+        return (func() int { if GDSceneGlobals_HasCurrent() { return GDSceneGlobals_Current().GDSceneGlobals_().Instructions.CameraLeft(layer) }; return 0 }()) + this.SceneWindowWidth() / 2
 }
 
 
 func (this *GDUtil) CameraY(layer string, camera int) int {
-        return (func() any { if GDSceneGlobals_HasCurrent() { return GDSceneGlobals_Current().Instructions.CameraTop(layer) }; return 0 }()) + this.SceneWindowHeight() / 2
+        return (func() int { if GDSceneGlobals_HasCurrent() { return GDSceneGlobals_Current().GDSceneGlobals_().Instructions.CameraTop(layer) }; return 0 }()) + this.SceneWindowHeight() / 2
 }
 
 
@@ -1015,7 +1015,7 @@ func (this *GDUtil) YFromAngleAndDistance(degrees float64, distance float64) flo
 
 
 func (this *GDUtil) AngleDifference(first float64, second float64) float64 {
-        return math.IEEEremainder(first - second, 360.0)
+        return math.Remainder(float64(first - second), float64(360.0))
 }
 
 
@@ -1090,12 +1090,12 @@ func (this *GDUtil) Abs(args ...any) any {
 
 
 func (this *GDUtil) Abs_2(value float64) float64 {
-        return float64(max(value, -(value)))
+        return max(value, -(value))
 }
 
 
 func (this *GDUtil) Abs_3(value float32) float32 {
-        return float32(max(value, -(value)))
+        return max(value, -(value))
 }
 
 
@@ -1120,7 +1120,7 @@ func (this *GDUtil) Cos(angle float64) float64 {
 
 
 func (this *GDUtil) Min_1(first float64, second float64) float64 {
-        return float64(min(first, second))
+        return min(first, second)
 }
 
 // Java overloads of GDUtil.min
@@ -1138,7 +1138,7 @@ func (this *GDUtil) Min(args ...any) any {
 
 
 func (this *GDUtil) Max_1(first float64, second float64) float64 {
-        return float64(max(first, second))
+        return max(first, second)
 }
 
 // Java overloads of GDUtil.max
@@ -1224,17 +1224,17 @@ func (this *GDUtil) LastEndedTouchId() int {
 
 
 func (this *GDUtil) StartedTouchCount() int {
-        return GDSceneGlobals_Current().Instructions.StartedTouches()
+        return GDSceneGlobals_Current().GDSceneGlobals_().Instructions.StartedTouches()
 }
 
 
 func (this *GDUtil) StartedTouchId(index int) int {
-        return GDSceneGlobals_Current().Instructions.StartedId(index)
+        return GDSceneGlobals_Current().GDSceneGlobals_().Instructions.StartedId(index)
 }
 
 
 func (this *GDUtil) TouchX_1(touchId int) int {
-        return GDSceneGlobals_Current().Instructions.TouchCoordinate(touchId, true)
+        return GDSceneGlobals_Current().GDSceneGlobals_().Instructions.TouchCoordinate(touchId, true)
 }
 
 // Java overloads of GDUtil.TouchX
@@ -1252,7 +1252,7 @@ func (this *GDUtil) TouchX(args ...any) int {
 
 
 func (this *GDUtil) TouchY_1(touchId int) int {
-        return GDSceneGlobals_Current().Instructions.TouchCoordinate(touchId, false)
+        return GDSceneGlobals_Current().GDSceneGlobals_().Instructions.TouchCoordinate(touchId, false)
 }
 
 // Java overloads of GDUtil.TouchY
@@ -1270,12 +1270,12 @@ func (this *GDUtil) TouchY(args ...any) int {
 
 
 func (this *GDUtil) TouchX_2(touchId int, name string, unknown int) int {
-        return this.TouchX(touchId) + GDSceneGlobals_Current().Instructions.CameraLeft(name)
+        return this.TouchX(touchId) + GDSceneGlobals_Current().GDSceneGlobals_().Instructions.CameraLeft(name)
 }
 
 
 func (this *GDUtil) TouchY_2(touchId int, name string, unknown int) int {
-        return this.TouchY(touchId) + GDSceneGlobals_Current().Instructions.CameraTop(name)
+        return this.TouchY(touchId) + GDSceneGlobals_Current().GDSceneGlobals_().Instructions.CameraTop(name)
 }
 
 
@@ -1329,7 +1329,7 @@ func (this *GDUtil) ToString(args ...any) string {
 
 
 func (this *GDUtil) ToString_2(value int) string {
-        if this.Abs(value) > 499 {
+        if this.Abs(value).(int) > 499 {
             return fmt.Sprint(value)
         } else {
             return this.SmallIntegerSingletonFactory.GetString(value)

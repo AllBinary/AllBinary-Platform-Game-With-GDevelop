@@ -45,7 +45,18 @@ var _ = unicode.IsDigit
 type BaseOffsetBehavior struct {
 }
 
-var BaseOffsetBehavior_Instance *BaseOffsetBehavior = NewBaseOffsetBehavior()
+// The Java class BaseOffsetBehavior has subclasses so its variables are this interface
+type IBaseOffsetBehavior interface {
+    BaseOffsetBehavior_() *BaseOffsetBehavior
+    PointX(value int) int
+    PointY(value int) int
+}
+
+func (this *BaseOffsetBehavior) BaseOffsetBehavior_() *BaseOffsetBehavior {
+    return this
+}
+
+var BaseOffsetBehavior_Instance IBaseOffsetBehavior = NewBaseOffsetBehavior()
 
 func NewBaseOffsetBehavior() *BaseOffsetBehavior {
     this := &BaseOffsetBehavior{}
@@ -53,7 +64,7 @@ func NewBaseOffsetBehavior() *BaseOffsetBehavior {
 }
 
 
-func BaseOffsetBehavior_GetInstance() *BaseOffsetBehavior {
+func BaseOffsetBehavior_GetInstance() IBaseOffsetBehavior {
         return BaseOffsetBehavior_Instance
 }
 

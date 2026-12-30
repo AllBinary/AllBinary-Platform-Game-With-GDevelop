@@ -60,8 +60,8 @@ func ScalableProcessor_GetInstance() *ScalableProcessor {
 }
 
 
-func (this *ScalableProcessor) Process(gameLayer *GDGameLayer, initIndexedAnimationInterface IIndexedAnimation) {
-        var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
-        initIndexedAnimationInterface.SetScale(gdObject.ScaleX, gdObject.ScaleY)
+func (this *ScalableProcessor) Process(gameLayer IGDGameLayer, initIndexedAnimationInterface IIndexedAnimation) {
+        var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
+        initIndexedAnimationInterface.SetScale(gdObject.GDObject_().ScaleX, gdObject.GDObject_().ScaleY)
 }
 

@@ -32,9 +32,21 @@ var _ = unicode.IsDigit
 type GDDirectories struct {
 }
 
+// The Java class GDDirectories has subclasses so its variables are this interface
+type IGDDirectories interface {
+    GDDirectories_() *GDDirectories
+    DesktopPath() string
+    DocumentsPath() string
+    MakeDirectory(path string) bool
+}
+
+func (this *GDDirectories) GDDirectories_() *GDDirectories {
+    return this
+}
+
 var GDDirectories_OK string = "ok"
 var GDDirectories_ERROR string = "error"
-var GDDirectories_Service *GDDirectories = NewGDDirectories()
+var GDDirectories_Service IGDDirectories = NewGDDirectories()
 
 func NewGDDirectories() *GDDirectories {
     this := &GDDirectories{}
@@ -42,12 +54,12 @@ func NewGDDirectories() *GDDirectories {
 }
 
 
-func GDDirectories_Install(service *GDDirectories) {
+func GDDirectories_Install(service IGDDirectories) {
         GDDirectories_Service = service
 }
 
 
-func GDDirectories_GetInstance() *GDDirectories {
+func GDDirectories_GetInstance() IGDDirectories {
         return GDDirectories_Service
 }
 

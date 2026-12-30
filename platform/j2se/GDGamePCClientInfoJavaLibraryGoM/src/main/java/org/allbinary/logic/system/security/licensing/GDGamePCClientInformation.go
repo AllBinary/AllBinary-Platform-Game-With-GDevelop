@@ -52,7 +52,7 @@ var GDGamePCClientInformation_PC_DESC string = "PC"
 
 func NewGDGamePCClientInformation() *GDGamePCClientInformation {
     this := &GDGamePCClientInformation{}
-        this.AbeClientInformation = *NewAbeClientInformation(GDGameSoftwareInfo_GetInstance().GetName() + fmt.Sprint(GDGamePCClientInformation_PC_DESC), GDGameSoftwareInfo_GetInstance().GetVersion(), GDGameSoftwareInfo_GetInstance().GetName() + fmt.Sprint(GDGamePCClientInformation_PC_DESC) + CommonSeps_GetInstance().SPACE + fmt.Sprint(GDGameSoftwareInfo_GetInstance().GetVersion()), GDGameSoftwareInfo_GetInstance().ToShortString())
+        this.AbeClientInformation = *NewAbeClientInformation(GDGameSoftwareInfo_GetInstance().GetName() + GDGamePCClientInformation_PC_DESC, GDGameSoftwareInfo_GetInstance().GetVersion(), GDGameSoftwareInfo_GetInstance().GetName() + GDGamePCClientInformation_PC_DESC + CommonSeps_GetInstance().SPACE + GDGameSoftwareInfo_GetInstance().GetVersion(), GDGameSoftwareInfo_GetInstance().ToShortString())
     return this
 }
 

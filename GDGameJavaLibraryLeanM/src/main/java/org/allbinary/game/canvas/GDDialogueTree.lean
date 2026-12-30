@@ -100,7 +100,7 @@ def m_condition_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_eq : JV := (JR.asI (<- JR.call l_text "indexOf_1" #[(JV.str "==")]))
     let mut l_key : JV := (<- JR.call (<- JR.call ((<- JR.cond (<- JR.lt l_eq (JV.int 0)) (do pure l_text) (do pure (<- JR.call l_text "substring_2" #[(JV.int 0), l_eq])))) "replace_2" #[(JV.str "$"), (JV.str "")]) "trim_0" #[])
     let mut l_expected : JV := (<- JR.cor (<- JR.lt l_eq (JV.int 0)) (do pure (<- JR.call (JV.str "true") "equalsIgnoreCase_1" #[(<- JR.call (<- JR.call l_text "substring_1" #[(<- JR.add l_eq (JV.int 2))]) "trim_0" #[])])))
-    return (<- JR.eq (<- JR.call (<- JR.getField this "flags") "getOrDefault_2" #[l_key, (JV.bool false)]) l_expected)
+    return (<- JR.eq (<- (do let jmap := (<- JR.getField this "flags"); let ja : Array JV := #[l_key, (JV.bool false)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)) l_expected)
 
 
 def m_active_0 (this : JV) (jargs : Array JV) : JM JV := do
@@ -455,7 +455,7 @@ def m_execute_3 (this : JV) (jargs : Array JV) : JM JV := do
                 break
             if jfall1 || JR.caseOf jsw1 #[(JV.str "CompareDialogueStateBooleanVariable")] then
                 jfall1 := true
-                return (<- JR.eq (<- JR.call (<- JR.getField this "flags") "getOrDefault_2" #[(<- JR.call l_instruction "text_1" #[(<- JR.call l_instruction "p_1" #[(JV.int 0)])]), (JV.bool false)]) (<- JR.callStatic "Boolean" "parseBoolean_1" #[(<- JR.call l_instruction "p_1" #[(JV.int 1)])]))
+                return (<- JR.eq (<- (do let jmap := (<- JR.getField this "flags"); let ja : Array JV := #[(<- JR.call l_instruction "text_1" #[(<- JR.call l_instruction "p_1" #[(JV.int 0)])]), (JV.bool false)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)) (<- JR.callStatic "Boolean" "parseBoolean_1" #[(<- JR.call l_instruction "p_1" #[(JV.int 1)])]))
             if jfall1 || JR.caseOf jsw1 #[(JV.str "SaveState")] then
                 jfall1 := true
                 let _ := (<- JR.call (<- JR.getField l_instruction "variables") "set_3" #[(<- JR.call l_instruction "owner_1" #[(<- JR.call l_instruction "p_1" #[(JV.int 0)])]), (<- JR.call l_instruction "p_1" #[(JV.int 0)]), (<- JR.call this "saveState_0" #[])])

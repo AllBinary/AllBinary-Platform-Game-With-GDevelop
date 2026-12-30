@@ -78,7 +78,7 @@ func (this *GDRenderView) Paint(graphics IGraphics, x int, y int, width int, hei
         if x >= clipX + clipW || y >= clipY + clipH || x + width <= clipX || y + height <= clipY {
             return true
         }
-        var projection *GDCameraProjection = GDCameraProjection_GetInstance(); _ = projection
+        var projection IGDCameraProjection = GDCameraProjection_GetInstance(); _ = projection
         var saved int = projection.ClipViewport(graphics, x, y, width, height); _ = saved
         var mapped bool = false; _ = mapped
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
@@ -93,11 +93,11 @@ func (this *GDRenderView) Paint(graphics IGraphics, x int, y int, width int, hei
                 tryControl1, tryResult1 = 1, false; return
             }
             for i := int(this.Layers.GetSize() - 1); i >= 0; i-- {
-                if !(func() bool { _, ok := any(this.Layers.GetLayerAt(i)).(*GDGameLayer); return ok }()) {
+                if !(func() bool { _, ok := any(this.Layers.GetLayerAt(i)).(IGDGameLayer); return ok }()) {
                     continue
                 }
-                var item *GDGameLayer = func() *GDGameLayer { value := any(this.Layers.GetLayerAt(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = item
-                if !item.IsVisible() || item.IsDestroyed() || item.RenderView != GDRenderView_EMPTY || (this.Excluded == item.GdObject.Name) {
+                var item IGDGameLayer = func() IGDGameLayer { value := any(this.Layers.GetLayerAt(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = item
+                if !item.IsVisible() || item.IsDestroyed() || item.GDGameLayer_().RenderView != GDRenderView_EMPTY || (this.Excluded == item.GDGameLayer_().GdObject.GDObject_().Name) {
                     continue
                 }
                 item.PaintView(graphics, this.Left, this.Top, true)

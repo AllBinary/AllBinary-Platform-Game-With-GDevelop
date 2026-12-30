@@ -66,7 +66,7 @@ func GDSingleAnimationBehavior_GetInstance() *GDSingleAnimationBehavior {
 }
 
 
-func (this *GDSingleAnimationBehavior) Animate(gdObject *GDObject, initIndexedAnimationInterfaceArray []IIndexedAnimation, timeDelta int64) {
+func (this *GDSingleAnimationBehavior) Animate(gdObject IGDObject, initIndexedAnimationInterfaceArray []IIndexedAnimation, timeDelta int64) {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -79,7 +79,7 @@ func (this *GDSingleAnimationBehavior) Animate(gdObject *GDObject, initIndexedAn
             this.ElapsedTime += timeDelta
             if this.ElapsedTime > 200 {
                 this.ElapsedTime = this.ElapsedTime - 200
-                initIndexedAnimationInterfaceArray[gdObject.Animation].NextFrame()
+                initIndexedAnimationInterfaceArray[gdObject.GDObject_().Animation].NextFrame()
             }
             return
         }(); tryControl1 == 1 {

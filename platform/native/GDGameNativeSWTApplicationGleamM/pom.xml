@@ -29,7 +29,10 @@
                 </resources></configuration>
             </execution><execution><id>desktop-swt-libraries</id><phase>process-resources</phase><goals><goal>copy-resources</goal></goals>
                 <configuration><outputDirectory>${app}/native</outputDirectory><resources><resource><directory>${mydev}/games/MiniSpaceWars/platform/j2se/MiniSpaceWarsSpriteJ2SEWithSWTApplicationM</directory>
-                <includes><include>swt-*.dll</include></includes></resource></resources></configuration>
+                <includes><include>swt-*.dll</include></includes></resource>
+                <!-- The shared Erlang native loader resolves libffi beside its own DLL. -->
+                <resource><directory>${compiler}/bin</directory><includes><include>libffi-8__.dll</include></includes></resource>
+                </resources></configuration>
             </execution></executions>
         </plugin>
         <plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version><executions>
@@ -39,7 +42,7 @@
                     <argument>-I${java.home}/include</argument><argument>-I${java.home}/include/win32</argument><argument>-I${compiler}/include</argument>
                     <argument>-o</argument><argument>${app}/native/java_native_nif.dll</argument>
                     <argument>${mydev}/workerlang/j2me/J2SEForErlangLibraryErlM/src/main/c/java_native_nif.c</argument>
-                    <argument>${compiler}/lib/libffi.a</argument><argument>-static-libgcc</argument>
+                    <argument>-static</argument>
                 </arguments></configuration>
             </execution>
             <execution><id>build-gleam-sound-binding</id><phase>prepare-package</phase><goals><goal>exec</goal></goals>
@@ -47,7 +50,7 @@
                     <argument>-shared</argument><argument>-O2</argument><argument>-I${erlang.home}/usr/include</argument>
                     <argument>-o</argument><argument>${app}/native/java_sound_nif.dll</argument>
                     <argument>${mydev}/workelixir/j2me/J2SEForElixirLibraryElixirM/src/main/c/java_sound_nif.c</argument>
-                    <argument>-lwinmm</argument><argument>-static-libgcc</argument>
+                    <argument>-lwinmm</argument><argument>-static</argument>
                 </arguments></configuration>
             </execution>
             <execution><id>stage-gleam-desktop</id><phase>prepare-package</phase><goals><goal>exec</goal></goals>
@@ -57,9 +60,10 @@
                 </arguments></configuration>
             </execution>
             <execution><id>compile-gleam-desktop</id><phase>package</phase><goals><goal>exec</goal></goals>
-                <configuration><executable>${erlang.home}/bin/escript</executable>
+                <configuration><environmentVariables><ERL_FLAGS>+S 2:2 +A 2</ERL_FLAGS></environmentVariables>
+                    <executable>${erlang.home}/bin/escript</executable>
                     <environmentVariables><PATH>${erlang.home}/bin;${env.PATH}</PATH></environmentVariables>
-                    <arguments><argument>${launcher}/stage_desktop.escript</argument><argument>compile</argument><argument>${gleam.home}/gleam.exe</argument><argument>${app}/gleam</argument><argument>${project.build.directory}/gleam-build.log</argument></arguments>
+                    <arguments><argument>${launcher}/stage_desktop.escript</argument><argument>compile-bounded</argument><argument>${gleam.home}/gleam.exe</argument><argument>${app}/gleam</argument><argument>${project.build.directory}/gleam-build.log</argument></arguments>
                 </configuration>
             </execution>
             <execution><id>run-swt-application</id><goals><goal>exec</goal></goals><configuration>

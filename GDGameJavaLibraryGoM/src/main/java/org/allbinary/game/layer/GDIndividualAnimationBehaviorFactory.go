@@ -55,12 +55,12 @@ func NewGDIndividualAnimationBehaviorFactory() *GDIndividualAnimationBehaviorFac
 }
 
 
-func GDIndividualAnimationBehaviorFactory_GetInstance() *GDAnimationBehaviorBaseFactory {
+func GDIndividualAnimationBehaviorFactory_GetInstance() IGDAnimationBehaviorBaseFactory {
         return GDIndividualAnimationBehaviorFactory_Instance
 }
 
 
-func (this *GDIndividualAnimationBehaviorFactory) Create() *GDAnimationBehaviorBase {
+func (this *GDIndividualAnimationBehaviorFactory) Create() IGDAnimationBehaviorBase {
         return NewGDIndividualAnimationBehavior()
 }
 

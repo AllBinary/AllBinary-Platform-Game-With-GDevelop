@@ -1,3 +1,4 @@
+worklean/j2me/J2SESwtImageLeanM/src/main/java/java/lang/ImageScale.lean
 AllBinary-Platform-Integrationlean/data/json/j2me-jsonLean/src/org/json/me/JSONArray.lean
 AllBinary-Platform-Integrationlean/data/json/j2me-jsonLean/src/org/json/me/JSONException.lean
 AllBinary-Platform-Integrationlean/data/json/j2me-jsonLean/src/org/json/me/JSONObject.lean
@@ -2170,3 +2171,9 @@ workinglean/j2me/input/TouchButtonJavaLibraryLeanM/src/main/java/org/allbinary/i
 workinglean/j2me/input/TouchButtonJavaLibraryLeanM/src/main/java/org/allbinary/input/motion/button/ReleaseHelper.lean
 workinglean/j2me/input/TouchButtonJavaLibraryLeanM/src/main/java/org/allbinary/input/motion/button/TouchButtonRecognizer.lean
 workinglean/j2me/media/graphics/animation/GameAnimationJavaLibraryLeanM/src/main/java/org/allbinary/game/resource/FeatureResourceInitializationUtil.lean
+AllBinary-Platform-Integrationlean/embedded/j2me/microemulator/3.0.0/microemulator/microemu-midpLean/src/main/java/javax/microedition/lcdui/game/Sprite.lean
+workinglean/j2me/media/graphics/animation/AnimationLibraryLeanM/src/main/java/org/allbinary/animation/Animation.lean
+workinglean/j2me/lib/VectorThreeDimensionalLibraryLeanM/src/main/java/org/allbinary/logic/math/Orientation.lean
+AllBinary-Platform-Integrationlean/embedded/j2me/microemulator/3.0.0/microemulator/microemu-midpLean/src/main/java/org/microemu/device/impl/Shape.lean
+worklean/j2me/J2SECollectionsLeanM/src/main/java/java/util/Deque.lean
+worklean/j2me/J2SECollectionsLeanM/src/main/java/java/util/IdentityHashMap.lean

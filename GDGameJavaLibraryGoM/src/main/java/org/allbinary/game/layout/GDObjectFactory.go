@@ -45,6 +45,16 @@ var _ = unicode.IsDigit
 type GDObjectFactory struct {
 }
 
+// The Java class GDObjectFactory has subclasses so its variables are this interface
+type IGDObjectFactory interface {
+    GDObjectFactory_() *GDObjectFactory
+    Get(width int, height int, name string) IGDObject
+}
+
+func (this *GDObjectFactory) GDObjectFactory_() *GDObjectFactory {
+    return this
+}
+
 
 func NewGDObjectFactory() *GDObjectFactory {
     this := &GDObjectFactory{}
@@ -52,7 +62,7 @@ func NewGDObjectFactory() *GDObjectFactory {
 }
 
 
-func (this *GDObjectFactory) Get(width int, height int, name string) *GDObject {
+func (this *GDObjectFactory) Get(width int, height int, name string) IGDObject {
         panic(errors.New(fmt.Sprint()))
 }
 

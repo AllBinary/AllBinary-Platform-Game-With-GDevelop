@@ -46,6 +46,17 @@ type GDGameStaticInitializer struct {
     CommonGameInitialization
 }
 
+// The Java class GDGameStaticInitializer has subclasses so its variables are this interface
+type IGDGameStaticInitializer interface {
+    ICommonGameInitialization
+    GDGameStaticInitializer_() *GDGameStaticInitializer
+    InitGame()
+}
+
+func (this *GDGameStaticInitializer) GDGameStaticInitializer_() *GDGameStaticInitializer {
+    return this
+}
+
 
 
 func NewGDGameStaticInitializer(resourceInitializationArray []IResourceInitialization, portion int) *GDGameStaticInitializer {

@@ -40,7 +40,7 @@ type GDFlagResources struct {
 var GDFlagResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
 
 
-func GDFlagResources_GetInstance() *FlagGameResources {
+func GDFlagResources_GetInstance() IFlagGameResources {
         if GDFlagResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
             GDFlagResources_Instance = NewGDFlagResources()
         }

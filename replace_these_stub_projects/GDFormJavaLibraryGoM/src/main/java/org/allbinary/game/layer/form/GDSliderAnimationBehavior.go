@@ -57,7 +57,7 @@ func NewGDSliderAnimationBehavior() *GDSliderAnimationBehavior {
 }
 
 
-func (this *GDSliderAnimationBehavior) Init(gdObject *GDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
+func (this *GDSliderAnimationBehavior) Init(gdObject IGDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -70,11 +70,11 @@ func (this *GDSliderAnimationBehavior) SetValue(value int) {
 }
 
 
-func (this *GDSliderAnimationBehavior) Add(gameLayer *GDGameLayer) {
+func (this *GDSliderAnimationBehavior) Add(gameLayer IGDGameLayer) {
 }
 
 
-func (this *GDSliderAnimationBehavior) ItemStateChanged(gameLayerAsItem *GDGameLayer) {
+func (this *GDSliderAnimationBehavior) ItemStateChanged(gameLayerAsItem IGDGameLayer) {
 }
 
 

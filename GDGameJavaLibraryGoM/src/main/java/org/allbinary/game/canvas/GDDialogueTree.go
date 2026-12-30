@@ -30,16 +30,16 @@ var _ = unicode.IsDigit
 
 // Scene-local player for GDevelop's exported Yarn node arrays. Commands are data only. 
 type GDDialogueTree struct {
-    Branches *HashMap
+    Branches *JavaTypedMap[string, string]
     Visited IHashSet
-    Flags *HashMap
+    Flags *JavaTypedMap[string, bool]
     Lines *ArrayList
     Choices *ArrayList
     Destinations *ArrayList
     Enabled *ArrayList
     Offsets *ArrayList
     Directives *ArrayList
-    Commands *HashMap
+    Commands *JavaTypedMap[string, string]
     NextDirective int
     Kind string
     Line string
@@ -53,20 +53,20 @@ type GDDialogueTree struct {
     WaitUntil int64
 }
 
-var GDDialogueTree_RESOURCES *HashMap = NewHashMap()
+var GDDialogueTree_RESOURCES *JavaTypedMap[string, string] = NewJavaTypedMap[string, string]()
 var GDDialogueTree_HEX string = "0123456789abcdef"
 
 func (this *GDDialogueTree) initFields() {
-    this.Branches = NewHashMap()
+    this.Branches = NewJavaTypedMap[string, string]()
     this.Visited = NewHashSet()
-    this.Flags = NewHashMap()
+    this.Flags = NewJavaTypedMap[string, bool]()
     this.Lines = NewArrayList()
     this.Choices = NewArrayList()
     this.Destinations = NewArrayList()
     this.Enabled = NewArrayList()
     this.Offsets = NewArrayList()
     this.Directives = NewArrayList()
-    this.Commands = NewHashMap()
+    this.Commands = NewJavaTypedMap[string, string]()
     
     this.Kind = ""
     this.Line = ""
@@ -117,7 +117,7 @@ func (this *GDDialogueTree) Read(data string) {
         this.Kind = ""
         for i := int(0); i < tree.Length(); i++ {
             var node *JSONObject = tree.GetJSONObject(i); _ = node
-            this.Branches.Put(strings.TrimSpace(node.GetString("title")), node.GetString("body"))
+            this.Branches.Put(node.GetString("title").Trim(), node.GetString("body"))
         }
 }
 
@@ -135,7 +135,7 @@ func (this *GDDialogueTree) Condition(text string) bool {
 
 
 func (this *GDDialogueTree) Active() bool {
-        return this.Enabled.IsEmpty() || this.Enabled.Get(this.Enabled.Size() - 1)
+        return this.Enabled.IsEmpty() || func() bool { value := any(this.Enabled.Get(this.Enabled.Size() - 1)); if value == nil { var zero bool; return zero }; return value.(bool) }()
 }
 
 
@@ -153,7 +153,7 @@ func (this *GDDialogueTree) Start(title string, frame int64) {
         this.WaitUntil = 0
         this.Line = ""
         this.Visible = 0
-        var body string = this.Branches.Get(title); _ = body
+        var body string = Java_CollectionValue[string](this.Branches.Get(title)); _ = body
         for at := int(0); at < len(body);  {
             var end int = Java_StringIndexOf(body, string('\n'), at); _ = end
             var line string = strings.TrimSpace(body[at:func() int { if end < 0 { return len(body) }; return end }()]); _ = line
@@ -173,7 +173,7 @@ func (this *GDDialogueTree) Command(token string, frame int64) {
         if ("if" == name) {
             this.Enabled.Add(this.Active() && this.Condition(arguments))
         } else if ("else" == name) && !this.Enabled.IsEmpty() {
-            var prior bool = this.Enabled.Remove(this.Enabled.Size() - 1); _ = prior
+            var prior bool = Java_CollectionValue[bool](this.Enabled.Remove(this.Enabled.Size() - 1)); _ = prior
             this.Enabled.Add(this.Active() && !prior)
         } else if ("endif" == name) && !this.Enabled.IsEmpty() {
             this.Enabled.Remove(this.Enabled.Size() - 1)
@@ -182,7 +182,7 @@ func (this *GDDialogueTree) Command(token string, frame int64) {
             if ("set" == name) && separator > 0 {
                 this.Flags.Put(strings.TrimSpace(strings.ReplaceAll(arguments[0:separator], string("$"), string(""))), fmt.Sprint(strings.TrimSpace(arguments[separator + 4:])))
             } else if ("wait" == name) {
-                this.WaitUntil = time.Now().UnixMilli() + int64(Java_ParseInt(arguments))
+                this.WaitUntil = time.Now().UnixMilli() + Java_ParseInt(arguments)
             } else {
                 if this.Called != frame {
                     this.Commands.Clear()
@@ -201,7 +201,7 @@ func (this *GDDialogueTree) Next(frame int64) {
         this.Choices.Clear()
         this.Destinations.Clear()
         for this.Cursor < this.Lines.Size() {
-            var value string = this.Lines.Get(Java_PostIncrement(&this.Cursor)); _ = value
+            var value string = func() string { value := any(this.Lines.Get(Java_PostIncrement(&this.Cursor))); if value == nil { var zero string; return zero }; return value.(string) }(); _ = value
             for strings.HasPrefix(value, "<<") && strings.Contains(value, ">>") {
                 var end int = strings.Index(value, string(">>")); _ = end
                 this.Command(strings.TrimSpace(value[2:end]), frame)
@@ -224,7 +224,7 @@ func (this *GDDialogueTree) Next(frame int64) {
                     this.Destinations.Add(strings.TrimSpace(item[bar + 1:]))
                     value = strings.TrimSpace(value[close_ + 2:])
                 }
-                if this.Cursor < this.Lines.Size() && this.Lines.Get(this.Cursor).StartsWith("[[") {
+                if this.Cursor < this.Lines.Size() && strings.HasPrefix(func() string { value := any(this.Lines.Get(this.Cursor)); if value == nil { var zero string; return zero }; return value.(string) }(), "[[") {
                     continue
                 }
                 this.Kind = "options"
@@ -263,7 +263,7 @@ func (this *GDDialogueTree) OptionCount() int {
 
 
 func (this *GDDialogueTree) Option(index int) string {
-        return func() string { if index >= 0 && index < this.Choices.Size() { return this.Choices.Get(index) }; return "" }()
+        return func() string { if index >= 0 && index < this.Choices.Size() { return func() string { value := any(this.Choices.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }() }; return "" }()
 }
 
 
@@ -286,7 +286,7 @@ func (this *GDDialogueTree) Expression(function string, argument string) string 
                     if i > 0 {
                         Java_StringBuilderAppend(text, '\n')
                     }
-                    Java_StringBuilderAppend(Java_StringBuilderAppend(text, func() string { if i == this.Selected { return argument }; return " " }()), this.Choices.Get(i))
+                    Java_StringBuilderAppend(Java_StringBuilderAppend(text, func() string { if i == this.Selected { return argument }; return " " }()), func() string { value := any(this.Choices.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }())
                 }
                 return text.String()
             default:
@@ -310,8 +310,8 @@ func (this *GDDialogueTree) Select(index int, frame int64) {
 
 
 func (this *GDDialogueTree) RunDirectives(frame int64) {
-        for this.NextDirective < this.Offsets.Size() && this.Offsets.Get(this.NextDirective) <= this.Visible {
-            this.Command(this.Directives.Get(Java_PostIncrement(&this.NextDirective)), frame)
+        for this.NextDirective < this.Offsets.Size() && func() int { value := any(this.Offsets.Get(this.NextDirective)); if value == nil { var zero int; return zero }; return value.(int) }() <= this.Visible {
+            this.Command(func() string { value := any(this.Directives.Get(Java_PostIncrement(&this.NextDirective))); if value == nil { var zero string; return zero }; return value.(string) }(), frame)
         }
 }
 
@@ -398,7 +398,7 @@ func (this *GDDialogueTree) Execute(instruction *GDInstruction, type_ string, fr
                 break
             case "ConfirmSelectOption":
                 if !this.Destinations.IsEmpty() {
-                    this.Start(this.Destinations.Get(this.Selected), frame)
+                    this.Start(func() string { value := any(this.Destinations.Get(this.Selected)); if value == nil { var zero string; return zero }; return value.(string) }(), frame)
                 }
                 break
             case "HasSelectedOptionChanged":

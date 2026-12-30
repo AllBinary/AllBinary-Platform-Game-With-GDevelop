@@ -716,7 +716,7 @@ def m_step_8 (this : JV) (jargs : Array JV) : JM JV := do
     JR.setField l_body "grounded" (JV.bool false)
     for jeach2 in (<- JR.elements (<- JR.getField this "surfaces")) do
         let mut l_platforms : JV := jeach2
-        let mut l_fixed : JV := (<- JR.call (<- JR.getField this "bounds") "getOrDefault_2" #[l_platforms, (<- JR.getStatic "GDPlatformMotion" "WHOLE_OBJECT")])
+        let mut l_fixed : JV := (<- (do let jmap := (<- JR.getField this "bounds"); let ja : Array JV := #[l_platforms, (<- JR.getStatic "GDPlatformMotion" "WHOLE_OBJECT")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))
         if true then
             let mut l_i : JV := (JR.asI (JV.int 0))
             let mut jfor7 := true

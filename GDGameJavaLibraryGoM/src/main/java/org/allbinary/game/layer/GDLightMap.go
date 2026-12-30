@@ -88,18 +88,18 @@ func (this *GDLightMap) Begin(width int, height int, red int, green int, blue in
 // throws Exception
 func (this *GDLightMap) AddLight(layers IBasicArrayList, radius int, red int, green int, blue int, texture string) {
         for i := int(0); i < layers.Size(); i++ {
-            var layer *GDGameLayer = func() *GDGameLayer { value := any(layers.Get(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = layer
+            var layer IGDGameLayer = func() IGDGameLayer { value := any(layers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
             if this.Lights.IsEmpty() {
-                layer.LightMap = this
+                layer.GDGameLayer_().LightMap = this
             }
-            this.Lights.Add(NewGDLightMap_Light(layer, radius, red, green, blue, texture))
+            this.Lights.Add(NewLight(layer, radius, red, green, blue, texture))
         }
 }
 
 
 func (this *GDLightMap) AddObstacle(layers IBasicArrayList, width float64, height float64, points []float64) {
         for i := int(0); i < layers.Size(); i++ {
-            this.Obstacles.Add(NewObstacle(func() *GDGameLayer { value := any(layers.Get(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(), width, height, points))
+            this.Obstacles.Add(NewGDLightMap_Obstacle(func() IGDGameLayer { value := any(layers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(), width, height, points))
         }
 }
 
@@ -125,8 +125,8 @@ func (this *GDLightMap) Paint(graphics IGraphics) {
         graphics.DrawRGB(this.Pixels, 0, this.Width, 0, 0, this.Width, this.Height, false)
 }
 
-type GDLightMap_Light struct {
-    Layer *GDGameLayer
+type Light struct {
+    Layer IGDGameLayer
     Textured bool
     Radius int
     Tint []int
@@ -137,7 +137,7 @@ type GDLightMap_Light struct {
 }
 
 
-func (this *GDLightMap_Light) initFields() {
+func (this *Light) initFields() {
         
         
         
@@ -149,8 +149,8 @@ func (this *GDLightMap_Light) initFields() {
 }
     
 
-    func NewGDLightMap_Light(layer *GDGameLayer, radius int, red int, green int, blue int, texture string) *GDLightMap_Light {
-        this := &GDLightMap_Light{}
+    func NewLight(layer IGDGameLayer, radius int, red int, green int, blue int, texture string) *Light {
+        this := &Light{}
         this.initFields()
             this.Layer = layer
             this.Textured = !(len(texture) == 0)
@@ -169,8 +169,8 @@ func (this *GDLightMap_Light) initFields() {
                 image.GetRGB(source, 0, width, 0, 0, width, height)
             }
             for i := int(0); i < GDLightMap_RAYS; i++ {
-                this.Dx[i] = math.Cos(float64(i * GDLightMap_ANGLE))
-                this.Dy[i] = math.Sin(float64(i * GDLightMap_ANGLE))
+                this.Dx[i] = math.Cos(float64(float64(i) * GDLightMap_ANGLE))
+                this.Dy[i] = math.Sin(float64(float64(i) * GDLightMap_ANGLE))
             }
             for y := int(0); y < side; y++ {
                 for x := int(0); x < side; x++ {
@@ -180,7 +180,7 @@ func (this *GDLightMap_Light) initFields() {
                         continue
                     }
                     var angle float64 = math.Atan2(float64(y - radius), float64(x - radius)); _ = angle
-                    this.Ray[index] = int16((int(int64(math.Floor(float64(angle / float64(GDLightMap_ANGLE)) + 0.5))) & (GDLightMap_RAYS - 1)))
+                    this.Ray[index] = int16((int(int64(math.Floor(float64(angle / GDLightMap_ANGLE) + 0.5))) & (GDLightMap_RAYS - 1)))
                     var pixel int = source[(y * height / side) * width + x * width / side]; _ = pixel
                     var strength float64 = (1.0 - distance / float64(radius)) * float64((int(uint32(pixel) >> (24)))) * float64((pixel & 255)) / 65025.0; _ = strength
                     this.Tint[index] = (int((float64(red) * strength)) << 16) | (int((float64(green) * strength)) << 8) | int((float64(blue) * strength))
@@ -190,7 +190,7 @@ func (this *GDLightMap_Light) initFields() {
     }
     
 
-    func (this *GDLightMap_Light) Shadow(points []float64) {
+    func (this *Light) Shadow(points []float64) {
             var x int = this.Layer.GetXP(); _ = x
             var y int = this.Layer.GetYP(); _ = y
             for i := int(0); i < len(points); i += 2 {
@@ -202,7 +202,7 @@ func (this *GDLightMap_Light) initFields() {
                 var cross float64 = ax * ey - ay * ex; _ = cross
                 for rayIndex := int(0); rayIndex < GDLightMap_RAYS; rayIndex++ {
                     var determinant float64 = this.Dx[rayIndex] * ey - this.Dy[rayIndex] * ex; _ = determinant
-                    if float64(max(determinant, -(determinant))) < 0.000001 {
+                    if max(determinant, -(determinant)) < 0.000001 {
                         continue
                     }
                     var distance float64 = cross / determinant; _ = distance
@@ -217,8 +217,8 @@ func (this *GDLightMap_Light) initFields() {
             }
     }
 
-type Obstacle struct {
-    Layer *GDGameLayer
+type GDLightMap_Obstacle struct {
+    Layer IGDGameLayer
     Vertices []float64
     World []float64
     Width float64
@@ -226,7 +226,7 @@ type Obstacle struct {
 }
 
 
-func (this *Obstacle) initFields() {
+func (this *GDLightMap_Obstacle) initFields() {
         
         
         
@@ -235,8 +235,8 @@ func (this *Obstacle) initFields() {
 }
     
 
-    func NewObstacle(layer *GDGameLayer, width float64, height float64, vertices []float64) *Obstacle {
-        this := &Obstacle{}
+    func NewGDLightMap_Obstacle(layer IGDGameLayer, width float64, height float64, vertices []float64) *GDLightMap_Obstacle {
+        this := &GDLightMap_Obstacle{}
         this.initFields()
             this.Layer = layer
             this.Width = width
@@ -247,17 +247,17 @@ func (this *Obstacle) initFields() {
     }
     
 
-    func (this *Obstacle) Update() {
-            var angle float64 = (float64(this.Layer.GdObject.Angle()) * math.Pi / 180); _ = angle
+    func (this *GDLightMap_Obstacle) Update() {
+            var angle float64 = (float64(this.Layer.GDGameLayer_().GdObject.Angle()) * math.Pi / 180); _ = angle
             var cos float64 = math.Cos(float64(angle)); _ = cos
             var sin float64 = math.Sin(float64(angle)); _ = sin
-            var w int = int(this.Layer.GdObject.Width); _ = w
-            var h int = int(this.Layer.GdObject.Height); _ = h
+            var w int = this.Layer.GDGameLayer_().GdObject.GDObject_().Width; _ = w
+            var h int = this.Layer.GDGameLayer_().GdObject.GDObject_().Height; _ = h
             for i := int(0); i < len(this.Vertices); i += 2 {
-                var x float64 = (this.Vertices[i] / float64(this.Width) - 0.5) * w; _ = x
-                var y float64 = (this.Vertices[i + 1] / float64(this.Height) - 0.5) * h; _ = y
-                this.World[i] = this.Layer.GetXP() + float64(w) * 0.5 + cos * x - sin * y
-                this.World[i + 1] = this.Layer.GetYP() + float64(h) * 0.5 + sin * x + cos * y
+                var x float64 = (this.Vertices[i] / this.Width - 0.5) * float64(w); _ = x
+                var y float64 = (this.Vertices[i + 1] / this.Height - 0.5) * float64(h); _ = y
+                this.World[i] = float64(this.Layer.GetXP()) + float64(w) * 0.5 + cos * x - sin * y
+                this.World[i + 1] = float64(this.Layer.GetYP()) + float64(h) * 0.5 + sin * x + cos * y
             }
     }
 

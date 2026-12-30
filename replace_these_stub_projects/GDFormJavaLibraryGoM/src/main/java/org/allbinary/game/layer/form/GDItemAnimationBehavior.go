@@ -36,6 +36,7 @@ type GDItemAnimationBehavior struct {
 
 // The Java class GDItemAnimationBehavior has subclasses so its variables are this interface
 type IGDItemAnimationBehavior interface {
+    IGDAnimationBehaviorBase
     GDItemAnimationBehavior_() *GDItemAnimationBehavior
     Select(gameKey *GameKey, keyCode int) int
     OnMotionGestureEvent(motionGestureEvent *MotionGestureEvent)

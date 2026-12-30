@@ -48,10 +48,10 @@ type GDObject struct {
     InitialVariables *GDInitialVariables
     Name string
     Type string
-    BehaviorArray []*GDBehavior
+    BehaviorArray []IGDBehavior
     IsBehaviorEnabledArray []bool
     HasBehaviorArray []bool
-    OffsetBehavior *BaseOffsetBehavior
+    OffsetBehavior IBaseOffsetBehavior
     XP int
     YP int
     ZOrder int
@@ -96,6 +96,70 @@ type GDObject struct {
     OffsetY float32
 }
 
+// The Java class GDObject has subclasses so its variables are this interface
+type IGDObject interface {
+    GDObject_() *GDObject
+    ConfigureTurret(name string, minimum float64, maximum float64, speedMax float64, acceleration float64, deceleration float64, rotate bool)
+    Turret(name string) *GDTurret
+    ConfigureClip(frames int, strip int, rate float64, loop bool, volume float64)
+    Set(args ...any)
+    UpdateScale(scaleX float32, scaleY float32)
+    UpdateSize(width int, height int)
+    HasEffect(name string) bool
+    UsesMultipleDirections() bool
+    Direction() int
+    AnimationValue() int
+    DirectionOrAngle() int
+    ForceAngleValue() int
+    AnimationFrameCount() int
+    SetAnimationByIndex(index int) bool
+    GetAnimationFromIndex(index int) string
+    GetAnimation(animationName string) string
+    SetAnimation(animationName string) bool
+    WidthValue(graphicsCanBeNull IGraphics) int
+    HeightValue(graphicsCanBeNull IGraphics) int
+    AddX(change float64)
+    SetX(args ...any)
+    AddY(change float64)
+    SetY(args ...any)
+    X() int
+    Y() int
+    AngleToObject(other IGDObject) int
+    AngleToPosition(x int, y int) int
+    BoundingBoxLeft() int
+    BoundingBoxBottom() int
+    BoundingBoxTop() int
+    XFromAngleAndDistance(degrees float64, distance float64) float64
+    YFromAngleAndDistance(degrees float64, distance float64) float64
+    BoundingBoxCenterX() int
+    BoundingBoxCenterY() int
+    BoundingBoxRight() int
+    ScaleXValue() float32
+    ScaleYValue() float32
+    CollisionParts() [][]float64
+    IntersectsCenteredParts(box IGDObject) bool
+    RotateAboutOrigin(originX float64, originY float64)
+    CenterX() int
+    CenterY() int
+    X2() int
+    Y2() int
+    PointX(point IGPoint) int
+    PointY(point IGPoint) int
+    SetAngle(args ...any)
+    Angle(args ...any) int16
+    Variable(args ...any) any
+    VariableChildCount(args ...any) int
+    ObjectName() string
+    Reset()
+    GetBehavior(index int) IGDBehavior
+    ToShortString() string
+    ToString() string
+}
+
+func (this *GDObject) GDObject_() *GDObject {
+    return this
+}
+
 var GDObject_NO_SHARED_FRAME []*GDWorldImage = make([]*GDWorldImage, 0)
 var GDObject_NO_TURRETS []*GDTurret = make([]*GDTurret, 0)
 var GDObject_NO_PARTS [][]float64 = make([][]float64, 0)
@@ -107,7 +171,7 @@ func (this *GDObject) initFields() {
     this.InitialVariables = GDInitialVariables_GetInstance()
     
     
-    this.BehaviorArray = make([]*GDBehavior, GDBehaviorUtil_GetInstance().MAX)
+    this.BehaviorArray = make([]IGDBehavior, GDBehaviorUtil_GetInstance().MAX)
     this.IsBehaviorEnabledArray = make([]bool, 10)
     this.HasBehaviorArray = make([]bool, 10)
     
@@ -252,7 +316,7 @@ func (this *GDObject) Direction() int {
 }
 
 
-func (this *GDObject) Animation() int {
+func (this *GDObject) AnimationValue() int {
         return this.Animation
 }
 
@@ -267,7 +331,7 @@ func (this *GDObject) DirectionOrAngle() int {
 }
 
 
-func (this *GDObject) ForceAngle() int {
+func (this *GDObject) ForceAngleValue() int {
         return this.ForceAngle
 }
 
@@ -297,12 +361,12 @@ func (this *GDObject) SetAnimation(animationName string) bool {
 }
 
 
-func (this *GDObject) Width(graphicsCanBeNull IGraphics) int {
+func (this *GDObject) WidthValue(graphicsCanBeNull IGraphics) int {
         return this.Width
 }
 
 
-func (this *GDObject) Height(graphicsCanBeNull IGraphics) int {
+func (this *GDObject) HeightValue(graphicsCanBeNull IGraphics) int {
         return this.Height
 }
 
@@ -383,7 +447,7 @@ func (this *GDObject) Y() int {
 }
 
 
-func (this *GDObject) AngleToObject(other *GDObject) int {
+func (this *GDObject) AngleToObject(other IGDObject) int {
         return this.AngleToPosition(other.CenterX(), other.CenterY())
 }
 
@@ -433,12 +497,12 @@ func (this *GDObject) BoundingBoxRight() int {
 }
 
 
-func (this *GDObject) ScaleX() float32 {
+func (this *GDObject) ScaleXValue() float32 {
         return this.ScaleX
 }
 
 
-func (this *GDObject) ScaleY() float32 {
+func (this *GDObject) ScaleYValue() float32 {
         return this.ScaleY
 }
 
@@ -448,14 +512,14 @@ func (this *GDObject) CollisionParts() [][]float64 {
 }
 
 
-func (this *GDObject) IntersectsCenteredParts(box *GDObject) bool {
+func (this *GDObject) IntersectsCenteredParts(box IGDObject) bool {
         if this.ScaleX == 0.0 || this.ScaleY == 0.0 {
             return false
         }
-        var cx float64 = (box.X() + box.Width * 0.5 - box.BoxOriginX * max(box.ScaleX, -(box.ScaleX)) - this.X()) / this.ScaleX; _ = cx
-        var cy float64 = (box.Y() + box.Height * 0.5 - box.BoxOriginY * max(box.ScaleY, -(box.ScaleY)) - this.Y()) / this.ScaleY; _ = cy
-        var halfWidth float64 = float64(max(box.Width * 0.5 / this.ScaleX, -(box.Width * 0.5 / this.ScaleX))); _ = halfWidth
-        var halfHeight float64 = float64(max(box.Height * 0.5 / this.ScaleY, -(box.Height * 0.5 / this.ScaleY))); _ = halfHeight
+        var cx float64 = (float64(box.X()) + float64(box.GDObject_().Width) * 0.5 - box.GDObject_().BoxOriginX * float64(max(box.GDObject_().ScaleX, -(box.GDObject_().ScaleX))) - float64(this.X())) / float64(this.ScaleX); _ = cx
+        var cy float64 = (float64(box.Y()) + float64(box.GDObject_().Height) * 0.5 - box.GDObject_().BoxOriginY * float64(max(box.GDObject_().ScaleY, -(box.GDObject_().ScaleY))) - float64(this.Y())) / float64(this.ScaleY); _ = cy
+        var halfWidth float64 = max(float64(box.GDObject_().Width) * 0.5 / float64(this.ScaleX), -(float64(box.GDObject_().Width) * 0.5 / float64(this.ScaleX))); _ = halfWidth
+        var halfHeight float64 = max(float64(box.GDObject_().Height) * 0.5 / float64(this.ScaleY), -(float64(box.GDObject_().Height) * 0.5 / float64(this.ScaleY))); _ = halfHeight
         /* Otherwise - statement - ForEachStmt */
         return false
 }
@@ -536,8 +600,8 @@ func (this *GDObject) SetAngle(args ...any) {
             this.SetAngle_1(Java_Arg[int16](args[0]))
             return
         }
-        if len(args) == 2 && Java_IsArg[int16](args[0], pass) && Java_IsArg[*GDGameLayer](args[1], pass) {
-            this.SetAngle_2(Java_Arg[int16](args[0]), Java_Arg[*GDGameLayer](args[1]))
+        if len(args) == 2 && Java_IsArg[int16](args[0], pass) && Java_IsArg[IGDGameLayer](args[1], pass) {
+            this.SetAngle_2(Java_Arg[int16](args[0]), Java_Arg[IGDGameLayer](args[1]))
             return
         }
     }
@@ -545,7 +609,7 @@ func (this *GDObject) SetAngle(args ...any) {
 }
 
 
-func (this *GDObject) SetAngle_2(angle int16, gameLayer *GDGameLayer) {
+func (this *GDObject) SetAngle_2(angle int16, gameLayer IGDGameLayer) {
         this.UpdateSinceSetAngle = false
         var adjustedAngle int16 = angle; _ = adjustedAngle
         for int(adjustedAngle) > 359 {
@@ -560,15 +624,15 @@ func (this *GDObject) SetAngle_2(angle int16, gameLayer *GDGameLayer) {
 }
 
 
-func (this *GDObject) Angle_1(gameLayer *GDGameLayer) int16 {
+func (this *GDObject) Angle_1(gameLayer IGDGameLayer) int16 {
         return this.AngleP
 }
 
 // Java overloads of GDObject.Angle
 func (this *GDObject) Angle(args ...any) int16 {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*GDGameLayer](args[0], pass) {
-            return this.Angle_1(Java_Arg[*GDGameLayer](args[0]))
+        if len(args) == 1 && Java_IsArg[IGDGameLayer](args[0], pass) {
+            return this.Angle_1(Java_Arg[IGDGameLayer](args[0]))
         }
         if len(args) == 0 {
             return this.Angle_2()
@@ -638,8 +702,8 @@ func (this *GDObject) Reset() {
 }
 
 
-func (this *GDObject) GetBehavior(index int) *GDBehavior {
-        return func() *GDBehavior { value := any(this.BehaviorArray[index]); if value == nil { var zero *GDBehavior; return zero }; return value.(*GDBehavior) }()
+func (this *GDObject) GetBehavior(index int) IGDBehavior {
+        return func() IGDBehavior { value := any(this.BehaviorArray[index]); if value == nil { var zero IGDBehavior; return zero }; return value.(IGDBehavior) }()
 }
 
 

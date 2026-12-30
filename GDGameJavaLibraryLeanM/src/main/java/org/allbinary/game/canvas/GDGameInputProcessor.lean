@@ -87,7 +87,7 @@ def m_processLetters_2 (this : JV) (jargs : Array JV) : JM JV := do
                     pure ()
                 pure ()
             pure ()
-        l_events := (<- JR.call (<- JR.getStatic "GDGameInputProcessor" "LETTER_SCENES") "getOrDefault_2" #[l_globals, (<- JR.getStatic "GDGameInputProcessor" "NO_LETTERS")])
+        l_events := (<- (do let jmap := (<- JR.getStatic "GDGameInputProcessor" "LETTER_SCENES"); let ja : Array JV := #[l_globals, (<- JR.getStatic "GDGameInputProcessor" "NO_LETTERS")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))
         pure ()
     finally
         JR.leaveMonitor jmonitor

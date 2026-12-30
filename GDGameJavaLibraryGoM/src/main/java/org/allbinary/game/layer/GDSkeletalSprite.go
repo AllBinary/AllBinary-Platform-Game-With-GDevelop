@@ -36,7 +36,7 @@ type GDSkeletalSprite struct {
 }
 
 var GDSkeletalSprite_EMPTY *GDSkeletalSprite = NewGDSkeletalSprite()
-var GDSkeletalSprite_FACTORIES *HashMap = NewHashMap()
+var GDSkeletalSprite_FACTORIES *JavaTypedMap[string, *Factory] = NewJavaTypedMap[string, *Factory]()
 
 func (this *GDSkeletalSprite) initFields() {
     
@@ -65,7 +65,7 @@ func (this *GDSkeletalSprite) ScaledMillis(elapsed int64, speed float32) int64 {
         if elapsed <= 0 || speed == 0.0 {
             return 0
         }
-        var scaled float64 = this.FractionalMillis + float64(elapsed * int64(max(float64(speed), -(float64(speed))))); _ = scaled
+        var scaled float64 = this.FractionalMillis + float64(elapsed) * max(float64(speed), -(float64(speed))); _ = scaled
         var whole int64 = int64(scaled); _ = whole
         this.FractionalMillis = scaled - float64(whole)
         return whole
@@ -78,28 +78,28 @@ func GDSkeletalSprite_Register(key string, factory *Factory) {
 
 
 // throws Exception
-func GDSkeletalSprite_Update(layer *GDGameLayer, key string, millis int64) {
-        if layer.Skeleton == GDSkeletalSprite_EMPTY {
-            var factory *Factory = GDSkeletalSprite_FACTORIES.Get(key); _ = factory
+func GDSkeletalSprite_Update(layer IGDGameLayer, key string, millis int64) {
+        if layer.GDGameLayer_().Skeleton == GDSkeletalSprite_EMPTY {
+            var factory *Factory = Java_CollectionValue[*Factory](GDSkeletalSprite_FACTORIES.Get(key)); _ = factory
             if factory == nil {
                 panic(errors.New(fmt.Sprint("Missing skeletal sprite factory " + key)))
             }
-            var width int = int(layer.GdObject.Width); _ = width
-            var height int = int(layer.GdObject.Height); _ = height
+            var width int = layer.GDGameLayer_().GdObject.GDObject_().Width; _ = width
+            var height int = layer.GDGameLayer_().GdObject.GDObject_().Height; _ = height
             if width <= 0 || height <= 0 {
                 return
             }
-            layer.Skeleton = Factory_Create(width, height)
+            layer.GDGameLayer_().Skeleton = factory.Create(width, height)
         }
-        var clip string = layer.GdObject.GetAnimationFromIndex(layer.GdObject.Animation); _ = clip
-        layer.Skeleton.SetMixDuration(layer.GdObject.AnimationMixingDuration)
-        var pixels []int = layer.Skeleton.Advance(clip, func() any { if layer.AnimationPaused { return 0 }; return layer.Skeleton.ScaledMillis(millis, layer.GdObject.TimeScale) }()); _ = pixels
+        var clip string = layer.GDGameLayer_().GdObject.GetAnimationFromIndex(layer.GDGameLayer_().GdObject.GDObject_().Animation); _ = clip
+        layer.GDGameLayer_().Skeleton.SetMixDuration(layer.GDGameLayer_().GdObject.GDObject_().AnimationMixingDuration)
+        var pixels []int = layer.GDGameLayer_().Skeleton.Advance(clip, func() int64 { if layer.GDGameLayer_().AnimationPaused { return 0 }; return layer.GDGameLayer_().Skeleton.ScaledMillis(millis, layer.GDGameLayer_().GdObject.GDObject_().TimeScale) }()); _ = pixels
         if len(pixels) != 0 {
-            if len(layer.WorldImage) == 0 {
-                var first IImage = Image_CreateRGBImage(pixels, layer.GdObject.Width, layer.GdObject.Height, true); _ = first
-                layer.WorldImage = []*GDWorldImage{NewGDWorldImage(first)}
+            if len(layer.GDGameLayer_().WorldImage) == 0 {
+                var first IImage = Image_CreateRGBImage(pixels, layer.GDGameLayer_().GdObject.GDObject_().Width, layer.GDGameLayer_().GdObject.GDObject_().Height, true); _ = first
+                layer.GDGameLayer_().WorldImage = []*GDWorldImage{NewGDWorldImage(first)}
             }
-            layer.WorldImage[0].SetFrame(pixels)
+            layer.GDGameLayer_().WorldImage[0].SetFrame(pixels)
         }
 }
 
@@ -128,22 +128,22 @@ func NewFactory() *Factory {
             return GDSkeletalSprite_EMPTY
     }
 
-type GDSkeletalSprite_Texture struct {
+type Texture struct {
     Width int
     Height int
     Pixels []int
 }
 
 
-func (this *GDSkeletalSprite_Texture) initFields() {
+func (this *Texture) initFields() {
         
         
         
 }
     
 
-    func NewGDSkeletalSprite_Texture(asset string) *GDSkeletalSprite_Texture {
-        this := &GDSkeletalSprite_Texture{}
+    func NewTexture(asset string) *Texture {
+        this := &Texture{}
         this.initFields()
             var source IImage = GDWorldImage_Load(asset); _ = source
             this.Width = source.GetWidth()

@@ -55,12 +55,12 @@ func NewGDSoftJoystickAnimationBehaviorBaseFactory() *GDSoftJoystickAnimationBeh
 }
 
 
-func GDSoftJoystickAnimationBehaviorBaseFactory_GetInstance() *GDAnimationBehaviorBaseFactory {
+func GDSoftJoystickAnimationBehaviorBaseFactory_GetInstance() IGDAnimationBehaviorBaseFactory {
         return GDSoftJoystickAnimationBehaviorBaseFactory_Instance
 }
 
 
-func (this *GDSoftJoystickAnimationBehaviorBaseFactory) Create() *GDAnimationBehaviorBase {
+func (this *GDSoftJoystickAnimationBehaviorBaseFactory) Create() IGDAnimationBehaviorBase {
         return NewGDSoftJoystickAnimationBehavior()
 }
 

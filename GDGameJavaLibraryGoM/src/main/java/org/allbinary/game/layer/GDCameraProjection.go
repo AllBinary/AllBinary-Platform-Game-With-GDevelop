@@ -31,7 +31,34 @@ var _ = unicode.IsDigit
 type GDCameraProjection struct {
 }
 
-var GDCameraProjection_Instance *GDCameraProjection = NewGDCameraProjection()
+// The Java class GDCameraProjection has subclasses so its variables are this interface
+type IGDCameraProjection interface {
+    GDCameraProjection_() *GDCameraProjection
+    PrepareSprite(animation IIndexedAnimation)
+    BeginOpacity(graphics IGraphics, fraction float32) float32
+    EndOpacity(graphics IGraphics, previous float32)
+    TextBackdrop(layer IGDGameLayer, resource string)
+    LabelButtons(buttons IBasicArrayList)
+    BeginLighting(graphics IGraphics) IGraphics
+    FinishLighting(screen IGraphics, scene IGraphics)
+    PublishFrame(scene IGraphics)
+    ReadFrame(graphics IGraphics, pixels []int, width int, height int) bool
+    ClipViewport(graphics IGraphics, x int, y int, width int, height int) int
+    RestoreViewport(graphics IGraphics, saved int, x int, y int, width int, height int)
+    Viewport(graphics IGraphics, x int, y int, scaleX float32, scaleY float32) bool
+    SupportsSliderRotation() bool
+    RotateSlider(graphics IGraphics, zoom float64, angle int, centerX int, centerY int)
+    SupportsWidthScale() bool
+    ScaleWidth(graphics IGraphics, widthScale float32, originX int) IGraphics
+    Reflect(graphics IGraphics, zoom float64, y int, height int)
+    Transform(graphics IGraphics, zoom float64)
+}
+
+func (this *GDCameraProjection) GDCameraProjection_() *GDCameraProjection {
+    return this
+}
+
+var GDCameraProjection_Instance IGDCameraProjection = NewGDCameraProjection()
 
 func NewGDCameraProjection() *GDCameraProjection {
     this := &GDCameraProjection{}
@@ -39,12 +66,12 @@ func NewGDCameraProjection() *GDCameraProjection {
 }
 
 
-func GDCameraProjection_GetInstance() *GDCameraProjection {
+func GDCameraProjection_GetInstance() IGDCameraProjection {
         return GDCameraProjection_Instance
 }
 
 
-func GDCameraProjection_Install(projection *GDCameraProjection) {
+func GDCameraProjection_Install(projection IGDCameraProjection) {
         GDCameraProjection_Instance = projection
 }
 
@@ -63,7 +90,7 @@ func (this *GDCameraProjection) EndOpacity(graphics IGraphics, previous float32)
 
 
 // throws Exception
-func (this *GDCameraProjection) TextBackdrop(layer *GDGameLayer, resource string) {
+func (this *GDCameraProjection) TextBackdrop(layer IGDGameLayer, resource string) {
 }
 
 

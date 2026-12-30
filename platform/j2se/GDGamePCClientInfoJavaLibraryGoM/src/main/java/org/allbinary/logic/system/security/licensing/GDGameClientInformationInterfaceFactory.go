@@ -46,7 +46,7 @@ type GDGameClientInformationInterfaceFactory struct {
     ClientInformationFactory
 }
 
-var GDGameClientInformationInterfaceFactory_Instance *ClientInformationFactory = NewGDGameClientInformationInterfaceFactory()
+var GDGameClientInformationInterfaceFactory_Instance IClientInformationFactory = NewGDGameClientInformationInterfaceFactory()
 
 func NewGDGameClientInformationInterfaceFactory() *GDGameClientInformationInterfaceFactory {
     this := &GDGameClientInformationInterfaceFactory{}
@@ -55,7 +55,7 @@ func NewGDGameClientInformationInterfaceFactory() *GDGameClientInformationInterf
 }
 
 
-func GDGameClientInformationInterfaceFactory_GetFactoryInstance() *ClientInformationFactory {
+func GDGameClientInformationInterfaceFactory_GetFactoryInstance() IClientInformationFactory {
         return GDGameClientInformationInterfaceFactory_Instance
 }
 

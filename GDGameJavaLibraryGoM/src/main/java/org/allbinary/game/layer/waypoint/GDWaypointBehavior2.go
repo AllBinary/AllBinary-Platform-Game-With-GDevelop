@@ -144,7 +144,7 @@ func (this *GDWaypointBehavior2) ProcessTick(allBinaryLayerManager IAllBinaryLay
 // throws Exception
 func (this *GDWaypointBehavior2) OnEnemyMovement(layerInterface PathFindingLayerInterface) {
         var anotherTargetDistance int = this.LayerDistanceUtil.GetDistance(func() ICollidableDestroyableDamageableLayer { value := any(this.AssociatedAdvancedRTSGameLayer); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }(), func() ICollidableDestroyableDamageableLayer { value := any(layerInterface); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }()); _ = anotherTargetDistance
-        if layerInterface == this.CurrentTargetLayerInterfaceP {
+        if any(layerInterface) == any(this.CurrentTargetLayerInterfaceP) {
             this.SetCurrentTargetDistance(anotherTargetDistance)
         } else {
             this.ProcessPossibleTarget(layerInterface, anotherTargetDistance)
@@ -244,7 +244,7 @@ func (this *GDWaypointBehavior2) SetTargetPath() {
                 this.ClearTarget()
                 return
             }
-            if this.CurrentTargetLayerInterfaceP == this.WaypointPathRunnable.GetTargetLayer() {
+            if any(this.CurrentTargetLayerInterfaceP) == any(this.WaypointPathRunnable.GetTargetLayer()) {
                 this.AssociatedAdvancedRTSGameLayer.GetWaypoint2LogHelper().SetTargetPathIgnoreNewPath(this.AssociatedAdvancedRTSGameLayer, this)
                 this.InsertWaypoint(0, this.CurrentTargetLayerInterfaceP)
                 this.SetRandomGeographicMapCellHistory(this.WaypointPathsListP)
@@ -451,7 +451,7 @@ func (this *GDWaypointBehavior2) RemoveWaypoint(waypointLayer PathFindingLayerIn
         this.AssociatedAdvancedRTSGameLayer.GetWaypoint2LogHelper().RemoveWaypoint(this.AssociatedAdvancedRTSGameLayer, this, waypointLayer, reason)
         this.TargetListP.Remove(waypointLayer)
         this.AssociatedAdvancedRTSGameLayer.GetWaypoint2LogHelper().RemoveWaypointList(this.AssociatedAdvancedRTSGameLayer, this, this.TargetListP)
-        if this.CurrentTargetLayerInterfaceP == waypointLayer {
+        if any(this.CurrentTargetLayerInterfaceP) == any(waypointLayer) {
             this.AssociatedAdvancedRTSGameLayer.GetWaypoint2LogHelper().RemoveWaypointClear(this.AssociatedAdvancedRTSGameLayer)
             this.ClearTarget()
         }
@@ -503,7 +503,7 @@ func (this *GDWaypointBehavior2) GetCurrentTargetingStateString() string {
             stringBuffer.Append(CommonSeps_GetInstance().SPACE)
             stringBuffer.Append(GDWaypointBehavior2_TARGET_DISTANCE)
             stringBuffer.Append(CommonSeps_GetInstance().SPACE)
-            stringBuffer.Appendint(int(this.GetCurrentTargetDistance()))
+            stringBuffer.Appendint(this.GetCurrentTargetDistance())
         }
         return fmt.Sprint(stringBuffer)
 }

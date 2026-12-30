@@ -88,7 +88,7 @@ func (this *GDForm) OnEvent(eventObject IAllBinaryEventObject) {
 }
 
 
-func (this *GDForm) Append(gameLayerAsItem *GDGameLayer) int {
+func (this *GDForm) Append(gameLayerAsItem IGDGameLayer) int {
         return -1
 }
 
@@ -101,7 +101,7 @@ func (this *GDForm) DeleteAll() {
 }
 
 
-func (this *GDForm) Get(itemNum int) *GDGameLayer {
+func (this *GDForm) Get(itemNum int) IGDGameLayer {
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -116,11 +116,11 @@ func (this *GDForm) GetWidth() int {
 }
 
 
-func (this *GDForm) Insert(itemNum int, gameLayerAsItem *GDGameLayer) {
+func (this *GDForm) Insert(itemNum int, gameLayerAsItem IGDGameLayer) {
 }
 
 
-func (this *GDForm) Set(itemNum int, gameLayerAsItem *GDGameLayer) {
+func (this *GDForm) Set(itemNum int, gameLayerAsItem IGDGameLayer) {
 }
 
 
@@ -133,14 +133,14 @@ func (this *GDForm) Size() int {
 }
 
 
-func (this *GDForm) FireItemStateListener_1(gameLayerAsItem *GDGameLayer) {
+func (this *GDForm) FireItemStateListener_1(gameLayerAsItem IGDGameLayer) {
 }
 
 // Java overloads of GDForm.fireItemStateListener
 func (this *GDForm) FireItemStateListener(args ...any) {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 1 && Java_IsArg[*GDGameLayer](args[0], pass) {
-            this.FireItemStateListener_1(Java_Arg[*GDGameLayer](args[0]))
+        if len(args) == 1 && Java_IsArg[IGDGameLayer](args[0], pass) {
+            this.FireItemStateListener_1(Java_Arg[IGDGameLayer](args[0]))
             return
         }
         if len(args) == 0 {

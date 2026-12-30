@@ -74,7 +74,7 @@ func GDBehaviorUtil_GetInstance() *GDBehaviorUtil {
 }
 
 
-func (this *GDBehaviorUtil) GetInstance(index int) *GDBehavior {
+func (this *GDBehaviorUtil) GetInstance(index int) IGDBehavior {
         if index == this.PATHFINDING_BEHAVIOR_INDEX {
             return PathFindingBehavior_GetInstance()
         } else if index == this.DRAGGABLE_BEHAVIOR_INDEX {

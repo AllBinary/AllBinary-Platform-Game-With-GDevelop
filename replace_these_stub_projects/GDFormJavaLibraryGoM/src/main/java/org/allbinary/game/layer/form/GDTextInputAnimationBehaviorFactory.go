@@ -60,7 +60,7 @@ func GDTextInputAnimationBehaviorFactory_GetInstance() *GDTextInputAnimationBeha
 }
 
 
-func (this *GDTextInputAnimationBehaviorFactory) Create() *GDAnimationBehaviorBase {
+func (this *GDTextInputAnimationBehaviorFactory) Create() IGDAnimationBehaviorBase {
         return NewGDTextInputAnimationBehavior()
 }
 

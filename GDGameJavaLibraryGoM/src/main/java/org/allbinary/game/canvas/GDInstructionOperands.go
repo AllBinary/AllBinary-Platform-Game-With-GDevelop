@@ -30,15 +30,15 @@ var _ = unicode.IsDigit
 
 // Resolve operands against the selected instance and the generated scene and game globals. 
 type GDInstructionOperands struct {
-    Scene *GDSceneGlobals
-    Game *GDGlobals
+    Scene IGDSceneGlobals
+    Game IGDGlobals
     State *GDInstructionState
     Variables *GDInstructionVariables
     Util *GDUtil
-    Arguments *HashMap
+    Arguments *JavaTypedMap[string, any]
     Selection *ArrayList
     Other *ArrayList
-    Context []*GDGameLayer
+    Context []IGDGameLayer
     Selected int
     NearestNode int
     InstanceFilters []int
@@ -48,6 +48,43 @@ type GDInstructionOperands struct {
     PositionFilters *ArrayList
     PointOffsetX int
     PointOffsetY int
+}
+
+// The Java class GDInstructionOperands has subclasses so its variables are this interface
+type IGDInstructionOperands interface {
+    GDInstructionOperands_() *GDInstructionOperands
+    CardId(layer IGDGameLayer, behavior string) float64
+    SetCardId(layer IGDGameLayer, behavior string, id float64)
+    CheckCard(layer IGDGameLayer, type_ string, behavior string, expression string) bool
+    SourceLayer(candidates *ArrayList) IGDGameLayer
+    AddPositionFilter(target string, horizontal bool, op string, threshold string, inverted bool)
+    PickedCount(target string, candidates *ArrayList) int
+    CountInstances(target string, picked bool) int
+    Collect(name string, list *ArrayList)
+    CopyGridFields(source IGDGameLayer, target IGDGameLayer, fields [][]string) bool
+    CollectScene(name string, list *ArrayList)
+    Owner(path string) any
+    ExpressionProperty(anyType IGDObject, name string) float64
+    RectangleObjects(name string)
+    Scope(expression string) any
+    VariableText(owner any, path string) string
+    RgbMean(arguments string) string
+    HslToRgb(arguments string) string
+    CameraLayer(arguments string) string
+    StructurePath(raw string) string
+    ObjectText(name string, field string) string
+    Choose(argument string) string
+    Digits(value int64, size int) string
+    Text(value string) string
+    NumericVariable(scope any, path string) float64
+    BehaviorValue(layer IGDGameLayer, function string, argument string) float64
+    GroupCenter(group string, horizontal bool) float64
+    BetweenPositions(coordinates string, distance bool) float64
+    Number(value string) float64
+}
+
+func (this *GDInstructionOperands) GDInstructionOperands_() *GDInstructionOperands {
+    return this
 }
 
 var GDInstructionOperands_RANKS_PER_SUIT int = 13
@@ -61,10 +98,10 @@ func (this *GDInstructionOperands) initFields() {
     
     
     this.Util = GDUtil_GetInstance()
-    this.Arguments = NewHashMap()
+    this.Arguments = NewJavaTypedMap[string, any]()
     this.Selection = NewArrayList()
     this.Other = NewArrayList()
-    this.Context = make([]*GDGameLayer, 0)
+    this.Context = make([]IGDGameLayer, 0)
     
     this.NearestNode = -1
     this.InstanceFilters = GDInstructionOperands_NO_FILTERS
@@ -78,23 +115,23 @@ func (this *GDInstructionOperands) initFields() {
 
 
 func GDInstructionOperands_CardColor(id float64) string {
-        return func() string { if id <= 2 * GDInstructionOperands_RANKS_PER_SUIT - 1 { return "Red" }; return "Black" }()
+        return func() string { if id <= float64(2 * GDInstructionOperands_RANKS_PER_SUIT - 1) { return "Red" }; return "Black" }()
 }
 
 
 // throws Exception
-func (this *GDInstructionOperands) CardId(layer *GDGameLayer, behavior string) float64 {
+func (this *GDInstructionOperands) CardId(layer IGDGameLayer, behavior string) float64 {
         var path string = "__behavior." + behavior + ".CardId"; _ = path
-        if !this.Variables.Has(layer.GdObject, path) {
+        if !this.Variables.Has(layer.GDGameLayer_().GdObject, path) {
             return 0.0
         }
-        return this.NumericVariable(layer.GdObject, path)
+        return this.NumericVariable(layer.GDGameLayer_().GdObject, path)
 }
 
 
 // throws Exception
-func (this *GDInstructionOperands) SetCardId(layer *GDGameLayer, behavior string, id float64) {
-        this.Variables.Set(layer.GdObject, "__behavior." + behavior + ".CardId", id)
+func (this *GDInstructionOperands) SetCardId(layer IGDGameLayer, behavior string, id float64) {
+        this.Variables.Set(layer.GDGameLayer_().GdObject, "__behavior." + behavior + ".CardId", id)
 }
 
 
@@ -113,27 +150,27 @@ func GDInstructionOperands_CardNumber(id float64, member string) float64 {
 
 
 // throws Exception
-func (this *GDInstructionOperands) CheckCard(layer *GDGameLayer, type_ string, behavior string, expression string) bool {
+func (this *GDInstructionOperands) CheckCard(layer IGDGameLayer, type_ string, behavior string, expression string) bool {
         var id float64 = this.CardId(layer, behavior); _ = id
         if strings.HasSuffix(type_, "::CheckColor") {
-            return Java_Equals(GDInstructionOperands_CardColor(id), this.Text(expression))
+            return (GDInstructionOperands_CardColor(id) == this.Text(expression))
         }
         return GDInstructionOperands_CardNumber(id, type_[strings.LastIndex(type_, string("::Check")) + 7:]) == this.Number(expression)
 }
 
 
-func (this *GDInstructionOperands) SourceLayer(candidates *ArrayList) *GDGameLayer {
+func (this *GDInstructionOperands) SourceLayer(candidates *ArrayList) IGDGameLayer {
         if this.PointerSource {
             /* Otherwise - statement - ForEachStmt */
         }
         if this.NearestNode >= 0 && this.State.NearestByNode.ContainsKey(this.NearestNode) {
-            var nearest *GDGameLayer = this.State.NearestByNode.Get(this.NearestNode); _ = nearest
+            var nearest IGDGameLayer = Java_CollectionValue[IGDGameLayer](this.State.NearestByNode.Get(this.NearestNode)); _ = nearest
             if candidates.Contains(nearest) {
                 return nearest
             }
         }
-        if this.Selected < this.Selection.Size() && candidates.Contains(this.Selection.Get(this.Selected)) {
-            return this.Selection.Get(this.Selected)
+        if this.Selected < this.Selection.Size() && candidates.Contains(func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()) {
+            return func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
         }
         /* Otherwise - statement - ForEachStmt */
         return candidates.Get(0)
@@ -167,12 +204,12 @@ func (this *GDInstructionOperands) CountInstances(target string, picked bool) in
 }
 
 
-func NewGDInstructionOperands(scene *GDSceneGlobals, game *GDGlobals) *GDInstructionOperands {
+func NewGDInstructionOperands(scene IGDSceneGlobals, game IGDGlobals) *GDInstructionOperands {
     this := &GDInstructionOperands{}
     this.initFields()
         this.Scene = scene
         this.Game = game
-        this.State = scene.Instructions
+        this.State = scene.GDSceneGlobals_().Instructions
         this.Variables = this.State.Variables
     return this
 }
@@ -193,7 +230,7 @@ func (this *GDInstructionOperands) Collect(name string, list *ArrayList) {
 
 
 // throws Exception
-func (this *GDInstructionOperands) CopyGridFields(source *GDGameLayer, target *GDGameLayer, fields [][]string) bool {
+func (this *GDInstructionOperands) CopyGridFields(source IGDGameLayer, target IGDGameLayer, fields [][]string) bool {
         if source == nil || target == nil || source.IsDestroyed() || target.IsDestroyed() {
             return false
         }
@@ -206,7 +243,7 @@ func (this *GDInstructionOperands) CopyGridFields(source *GDGameLayer, target *G
 func (this *GDInstructionOperands) CollectScene(name string, list *ArrayList) {
         list.Clear()
         if this.State.ReleasedGroups.ContainsKey(name) {
-            var picked *GDGameLayer = this.State.ReleasedGroups.Get(name); _ = picked
+            var picked IGDGameLayer = Java_CollectionValue[IGDGameLayer](this.State.ReleasedGroups.Get(name)); _ = picked
             if !picked.IsDestroyed() {
                 list.Add(picked)
             }
@@ -278,15 +315,15 @@ func GDInstructionOperands_Compare(left float64, op string, right float64) bool 
 }
 
 
-func (this *GDInstructionOperands) ExpressionProperty(anyType *GDObject, name string) float64 {
+func (this *GDInstructionOperands) ExpressionProperty(anyType IGDObject, name string) float64 {
         return GDInstructionOperands_Property(anyType, name)
 }
 
 
-func GDInstructionOperands_HalfExtent(anyType *GDObject, horizontal bool) float64 {
-        var width float64 = func() float64 { if horizontal { return anyType.Width }; return anyType.Height }(); _ = width
-        var height float64 = func() float64 { if horizontal { return anyType.Height }; return anyType.Width }(); _ = height
-        var angle int = anyType.Angle() % 180; _ = angle
+func GDInstructionOperands_HalfExtent(anyType IGDObject, horizontal bool) float64 {
+        var width float64 = float64(func() int { if horizontal { return anyType.GDObject_().Width }; return anyType.GDObject_().Height }()); _ = width
+        var height float64 = float64(func() int { if horizontal { return anyType.GDObject_().Height }; return anyType.GDObject_().Width }()); _ = height
+        var angle int = int(anyType.Angle()) % 180; _ = angle
         if angle == 0 {
             return width * 0.5
         }
@@ -294,26 +331,26 @@ func GDInstructionOperands_HalfExtent(anyType *GDObject, horizontal bool) float6
             return height * 0.5
         }
         var radians float64 = (float64(angle) * math.Pi / 180); _ = radians
-        return (float64(max(math.Cos(float64(radians)), -(math.Cos(float64(radians))))) * width + float64(max(math.Sin(float64(radians)), -(math.Sin(float64(radians))))) * height) * 0.5
+        return (max(math.Cos(float64(radians)), -(math.Cos(float64(radians)))) * width + max(math.Sin(float64(radians)), -(math.Sin(float64(radians)))) * height) * 0.5
 }
 
 
-func GDInstructionOperands_EdgeCoordinate(layer *GDGameLayer, side string) float64 {
+func GDInstructionOperands_EdgeCoordinate(layer IGDGameLayer, side string) float64 {
         var horizontal bool = ("BoundingBoxLeft" == side) || ("BoundingBoxRight" == side); _ = horizontal
-        return GDInstructionOperands_Property(layer.GdObject, side) - (func() any { if horizontal { return layer.SpriteOriginX() }; return layer.SpriteOriginY() }())
+        return GDInstructionOperands_Property(layer.GDGameLayer_().GdObject, side) - float64((func() int { if horizontal { return layer.SpriteOriginX() }; return layer.SpriteOriginY() }()))
 }
 
 
-func GDInstructionOperands_MovingCenter(layer *GDGameLayer, horizontal bool) float64 {
+func GDInstructionOperands_MovingCenter(layer IGDGameLayer, horizontal bool) float64 {
         var origin int = func() int { if horizontal { return layer.SpriteOriginX() }; return layer.SpriteOriginY() }(); _ = origin
         if origin == 0 {
-            return GDInstructionOperands_Property(layer.GdObject, func() string { if horizontal { return "BoundingBoxCenterX" }; return "BoundingBoxCenterY" }())
+            return GDInstructionOperands_Property(layer.GDGameLayer_().GdObject, func() string { if horizontal { return "BoundingBoxCenterX" }; return "BoundingBoxCenterY" }())
         }
-        return (func() any { if horizontal { return layer.GdObject.X() + layer.GdObject.Width * 0.5 }; return layer.GdObject.Y() + layer.GdObject.Height * 0.5 }()) - origin
+        return (func() float64 { if horizontal { return float64(layer.GDGameLayer_().GdObject.X()) + float64(layer.GDGameLayer_().GdObject.GDObject_().Width) * 0.5 }; return float64(layer.GDGameLayer_().GdObject.Y()) + float64(layer.GDGameLayer_().GdObject.GDObject_().Height) * 0.5 }()) - float64(origin)
 }
 
 
-func GDInstructionOperands_DistanceToClosestEdge(center *GDGameLayer, moving *GDGameLayer) float64 {
+func GDInstructionOperands_DistanceToClosestEdge(center IGDGameLayer, moving IGDGameLayer) float64 {
         var x float64 = GDInstructionOperands_MovingCenter(moving, true); _ = x
         var y float64 = GDInstructionOperands_MovingCenter(moving, false); _ = y
         var left float64 = GDInstructionOperands_EdgeCoordinate(center, "BoundingBoxLeft"); _ = left
@@ -321,71 +358,71 @@ func GDInstructionOperands_DistanceToClosestEdge(center *GDGameLayer, moving *GD
         var top float64 = GDInstructionOperands_EdgeCoordinate(center, "BoundingBoxTop"); _ = top
         var bottom float64 = GDInstructionOperands_EdgeCoordinate(center, "BoundingBoxBottom"); _ = bottom
         if x >= left && x <= right && y >= top && y <= bottom {
-            return float64(min(min(x - left, right - x), min(y - top, bottom - y)))
+            return min(min(x - left, right - x), min(y - top, bottom - y))
         }
-        return math.Hypot(float64(x - float64(max(left, float64(min(right, x))))), float64(y - float64(max(top, float64(min(bottom, y))))))
+        return math.Hypot(float64(x - float64(max(left, min(right, x)))), float64(y - float64(max(top, min(bottom, y)))))
 }
 
 
 // throws Exception
 func (this *GDInstructionOperands) RectangleObjects(name string) {
-        if func() bool { _, ok := any(this.Arguments.Get(name)).(*GDGameLayer); return ok }() {
+        if func() bool { _, ok := any(this.Arguments.Get(name)).(IGDGameLayer); return ok }() {
             this.Other.Clear()
-            this.Other.Add(func() *GDGameLayer { value := any(this.Arguments.Get(name)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }())
+            this.Other.Add(func() IGDGameLayer { value := any(this.Arguments.Get(name)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
         } else {
             this.Collect(name, this.Other)
         }
 }
 
 
-func GDInstructionOperands_Property(anyType *GDObject, name string) float64 {
+func GDInstructionOperands_Property(anyType IGDObject, name string) float64 {
         switch name {
             case "Opacity":
-                return float64(anyType.Opacity)
+                return float64(anyType.GDObject_().Opacity)
             case "CurrentTime":
-                return anyType.Video.Time()
+                return anyType.GDObject_().Video.Time()
             case "Duration":
-                return anyType.Video.Duration()
+                return anyType.GDObject_().Video.Duration()
             case "Volume":
-                return anyType.Video.Volume()
+                return anyType.GDObject_().Video.Volume().(float64)
             case "PlaybackSpeed":
                 return 1.0
             case "Width":
-                return float64(anyType.Width)
+                return float64(anyType.GDObject_().Width)
             case "Height":
-                return float64(anyType.Height)
+                return float64(anyType.GDObject_().Height)
             case "X":
-                return anyType.X()
+                return float64(anyType.X())
             case "Y":
-                return anyType.Y()
+                return float64(anyType.Y())
             case "BoundingBoxLeft":
-                return anyType.X() + anyType.Width * 0.5 - GDInstructionOperands_HalfExtent(anyType, true)
+                return float64(anyType.X()) + float64(anyType.GDObject_().Width) * 0.5 - GDInstructionOperands_HalfExtent(anyType, true)
             case "BoundingBoxTop":
-                return anyType.Y() + anyType.Height * 0.5 - GDInstructionOperands_HalfExtent(anyType, false)
+                return float64(anyType.Y()) + float64(anyType.GDObject_().Height) * 0.5 - GDInstructionOperands_HalfExtent(anyType, false)
             case "CenterX", "BoundingBoxCenterX":
-                return anyType.X() + anyType.Width * (0.5 - float64(anyType.MaskAnchorX))
+                return float64(anyType.X()) + float64(anyType.GDObject_().Width) * (0.5 - anyType.GDObject_().MaskAnchorX)
             case "CenterY", "BoundingBoxCenterY":
-                return anyType.Y() + anyType.Height * (0.5 - float64(anyType.MaskAnchorY))
+                return float64(anyType.Y()) + float64(anyType.GDObject_().Height) * (0.5 - anyType.GDObject_().MaskAnchorY)
             case "BoundingBoxRight":
-                return anyType.X() + anyType.Width * 0.5 + GDInstructionOperands_HalfExtent(anyType, true)
+                return float64(anyType.X()) + float64(anyType.GDObject_().Width) * 0.5 + GDInstructionOperands_HalfExtent(anyType, true)
             case "BoundingBoxBottom":
-                return anyType.Y() + anyType.Height * 0.5 + GDInstructionOperands_HalfExtent(anyType, false)
+                return float64(anyType.Y()) + float64(anyType.GDObject_().Height) * 0.5 + GDInstructionOperands_HalfExtent(anyType, false)
             case "Animation":
-                return float64(anyType.Animation)
+                return float64(anyType.GDObject_().Animation)
             case "AnimationSpeedScale":
-                return float64(anyType.TimeScale)
+                return float64(anyType.GDObject_().TimeScale)
             case "SpineObject::Animation", "SpineObject::SpineObject::Animation":
-                return float64(anyType.AnimationMixingDuration)
+                return float64(anyType.GDObject_().AnimationMixingDuration)
             case "ZOrder":
-                return anyType.ZOrder - anyType.PlacementDepthBase
+                return float64(anyType.GDObject_().ZOrder - anyType.GDObject_().PlacementDepthBase)
             case "Direction":
-                return anyType.DirectionOrAngle()
+                return float64(anyType.DirectionOrAngle())
             case "ScaleX":
-                return float64(anyType.ScaleX)
+                return float64(anyType.GDObject_().ScaleX)
             case "ScaleY":
-                return float64(anyType.ScaleY)
+                return float64(anyType.GDObject_().ScaleY)
             case "Angle":
-                return anyType.Angle()
+                return float64(anyType.Angle())
             default:
                 panic(errors.New(fmt.Sprint("Object property " + name)))
         }
@@ -521,7 +558,7 @@ func (this *GDInstructionOperands) VariableText(owner any, path string) string {
 func GDInstructionOperands_Channel(hue float64, saturation float64, lightness float64, offset int) int {
         var k float64 = float64(math.Mod(float64((float64(offset) + hue / 30.0)), float64(12))); _ = k
         var amplitude float64 = saturation * float64(min(lightness, 1.0 - lightness)); _ = amplitude
-        var factor float64 = float64(max(-1, min(1, min(k - 3.0, 9.0 - k)))); _ = factor
+        var factor float64 = max(-1, min(1, min(k - 3.0, 9.0 - k))); _ = factor
         return int(int64(math.Floor(float64(255.0 * (lightness - amplitude * factor)) + 0.5)))
 }
 
@@ -557,8 +594,8 @@ func (this *GDInstructionOperands) HslToRgb(arguments string) string {
             panic(errors.New(fmt.Sprint("Expected three HSL components")))
         }
         var hue float64 = float64(math.Mod(float64((float64(math.Mod(float64(this.Number(arguments[0:first])), float64(360))) + 360.0)), float64(360))); _ = hue
-        var saturation float64 = float64(max(0, min(100.0, this.Number(arguments[first + 1:last]))) / 100); _ = saturation
-        var lightness float64 = float64(max(0, min(100.0, this.Number(arguments[last + 1:]))) / 100); _ = lightness
+        var saturation float64 = max(0, min(100.0, this.Number(arguments[first + 1:last]))) / 100; _ = saturation
+        var lightness float64 = max(0, min(100.0, this.Number(arguments[last + 1:]))) / 100; _ = lightness
         return fmt.Sprint(GDInstructionOperands_Channel(hue, saturation, lightness, 0)) + ";" + fmt.Sprint(GDInstructionOperands_Channel(hue, saturation, lightness, 8)) + ";" + fmt.Sprint(GDInstructionOperands_Channel(hue, saturation, lightness, 4))
 }
 
@@ -598,7 +635,7 @@ func (this *GDInstructionOperands) StructurePath(raw string) string {
             start = end + 1
             open = Java_StringIndexOf(path, string('['), start)
         }
-        return Java_StringBuilderAppend(result, path[start:]).String()
+        return fmt.Sprint(Java_StringBuilderAppend(result, path[start:]))
 }
 
 
@@ -608,15 +645,15 @@ func (this *GDInstructionOperands) ObjectText(name string, field string) string 
         if this.Other.IsEmpty() {
             return ""
         }
-        var owner *GDObject = this.SourceLayer(this.Other).GdObject; _ = owner
+        var owner IGDObject = this.SourceLayer(this.Other).GDGameLayer_().GdObject; _ = owner
         return func() string { if this.Variables.Has(owner, field) { return this.VariableText(owner, field) }; return "" }()
 }
 
 
 // throws Exception
 func (this *GDInstructionOperands) Choose(argument string) string {
-        var choices []string = this.Text(argument).Split(",", -1); _ = choices
-        return choices[this.Util.Random(len(choices) - 1)]
+        var choices []string = strings.Split(this.Text(argument), ); _ = choices
+        return choices[this.Util.Random(len(choices) - 1).(int)]
 }
 
 
@@ -636,7 +673,7 @@ func GDInstructionOperands_ParseChoice(raw string) float64 {
             }
         }
         if digits == 0 {
-            return Double_NaN
+            return float64(Double_NaN)
         }
         if index < len(value) && (rune(value[index]) == 'E' || rune(value[index]) == 'e') {
             var exp int = Java_PostIncrement(&index); _ = exp
@@ -695,7 +732,7 @@ func (this *GDInstructionOperands) Text(value string) string {
             if strings.HasSuffix(function, ".PickedChoice") || strings.HasSuffix(function, ".FocusedChoice") || strings.HasSuffix(function, ".Speaker") || strings.HasSuffix(function, ".Portrait") {
                 this.Collect(function[0:strings.Index(function, string('.'))], this.Other)
                 if !this.Other.IsEmpty() {
-                    var box *GDDialogueBox = this.SourceLayer(this.Other).DialogueBox; _ = box
+                    var box *GDDialogueBox = this.SourceLayer(this.Other).GDGameLayer_().DialogueBox; _ = box
                     if box != GDDialogueBox_EMPTY {
                         if strings.HasSuffix(function, ".PickedChoice") {
                             return box.Picked(this.State.FrameIndex())
@@ -715,24 +752,24 @@ func (this *GDInstructionOperands) Text(value string) string {
                 if this.Other.IsEmpty() {
                     return ""
                 }
-                var owner *GDGameLayer = this.SourceLayer(this.Other); _ = owner
-                if owner.CharacterSelector != GDCharacterSelector_EMPTY {
+                var owner IGDGameLayer = this.SourceLayer(this.Other); _ = owner
+                if owner.GDGameLayer_().CharacterSelector != GDCharacterSelector_EMPTY {
                     if strings.HasSuffix(function, ".LockedItemChoice") {
-                        return owner.CharacterSelector.LockedChoice()
+                        return owner.GDGameLayer_().CharacterSelector.LockedChoice()
                     }
                     if strings.HasSuffix(function, ".FocusedItem") {
-                        return owner.CharacterSelector.Focused()
+                        return owner.GDGameLayer_().CharacterSelector.Focused()
                     }
-                    return owner.CharacterSelector.Selected()
+                    return owner.GDGameLayer_().CharacterSelector.Selected()
                 }
-                return this.VariableText(owner.GdObject, "SelectedItemId")
+                return this.VariableText(owner.GDGameLayer_().GdObject, "SelectedItemId")
             }
             if strings.HasSuffix(function, ".ItemIcon") || strings.HasSuffix(function, ".EquippedItem") || strings.HasSuffix(function, ".FailureReason") {
                 this.Collect(function[0:strings.Index(function, string('.'))], this.Other)
                 if this.Other.IsEmpty() {
                     return ""
                 }
-                var shop *GDShopDialog = this.Other.Get(0).Shop; _ = shop
+                var shop *GDShopDialog = func() IGDGameLayer { value := any(this.Other.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().Shop; _ = shop
                 if strings.HasSuffix(function, ".FailureReason") {
                     return shop.Failure()
                 }
@@ -765,11 +802,11 @@ func (this *GDInstructionOperands) Text(value string) string {
                 case "GetArgumentAsString":
                     return GDInstructionOperands_StringValue(this.Arguments.GetOrDefault(GDInstructionOperands_Unquote(arg), ""))
                 case "VariableString":
-                    return this.VariableText(this.Scope(arg), func() any { if strings.Contains(arg, "[") { return this.StructurePath(arg) }; return GDInstructionOperands_Path(arg) }())
+                    return this.VariableText(this.Scope(arg), func() string { if strings.Contains(arg, "[") { return this.StructurePath(arg) }; return GDInstructionOperands_Path(arg) }())
                 case "GlobalVariableString":
                     var globalTextPath string = func() string { if strings.Contains(arg, "][") || strings.Contains(arg, ".") { return this.StructurePath(arg) }; return GDInstructionOperands_Path(arg) }(); _ = globalTextPath
-                    if this.Game.ImplicitStructureStrings.ContainsKey(globalTextPath) {
-                        return this.Game.ImplicitStructureStrings.Get(globalTextPath)
+                    if this.Game.GDGlobals_().ImplicitStructureStrings.ContainsKey(globalTextPath) {
+                        return this.Game.GDGlobals_().ImplicitStructureStrings.Get(globalTextPath)
                     }
                     return this.VariableText(this.Game, globalTextPath)
                 case "Choose::RandomString", "Choose::this.gdUtil.RandomString":
@@ -804,14 +841,14 @@ func (this *GDInstructionOperands) Text(value string) string {
                     return NumberFormat_GetNumberInstance().Format(this.Number(arg))
                 case "TimeFormatter::ClipTime", "TimeFormatter::this.gdUtil.ClipTime":
                     {
-                        var seconds int64 = int64(max(0, int64(math.Floor(float64(this.Number(arg)) + 0.5)))); _ = seconds
-                        var partial string = fmt.Sprint(this.Digits(seconds / 60 % 60, 2)) + ":" + fmt.Sprint(this.Digits(seconds % 60, 2)); _ = partial
-                        return func() string { if seconds < 3600 { return partial }; return fmt.Sprint(this.Digits(seconds / 3600, 2)) + ":" + partial }()
+                        var seconds int64 = max(0, int64(math.Floor(float64(this.Number(arg)) + 0.5))); _ = seconds
+                        var partial string = this.Digits(seconds / 60 % 60, 2) + ":" + this.Digits(seconds % 60, 2); _ = partial
+                        return func() string { if seconds < 3600 { return partial }; return this.Digits(seconds / 3600, 2) + ":" + partial }()
                     }
                 fallthrough
                 case "TimeFormatter::this.gdUtil.SecondsToHHMMSS000":
-                    var millis int64 = math.FloorMod(int64((this.Number(arg) * 1000.0)), 86400000); _ = millis
-                    var clock string = fmt.Sprint(this.Digits(millis / 3600000, 2)) + ":" + fmt.Sprint(this.Digits(millis / 60000 % 60, 2)) + ":" + fmt.Sprint(this.Digits(millis / 1000 % 60, 2)) + "." + fmt.Sprint(this.Digits(millis % 1000, 3)); _ = clock
+                    var millis int64 = Java_FloorMod(int64((this.Number(arg) * 1000.0)), 86400000); _ = millis
+                    var clock string = this.Digits(millis / 3600000, 2) + ":" + this.Digits(millis / 60000 % 60, 2) + ":" + this.Digits(millis / 1000 % 60, 2) + "." + this.Digits(millis % 1000, 3); _ = clock
                     return func() string { if millis < 3600000 { return clock[3:] }; return clock }()
                 case "PlayerAuthentication::this.gdUtil.Username":
                     return ""
@@ -827,8 +864,8 @@ func (this *GDInstructionOperands) Text(value string) string {
                     return this.RgbMean(arg)
                 default:
                     if strings.HasSuffix(function, ".VariableString") && this.Selected < this.Selection.Size() {
-                        var anyType *GDObject = this.Selection.Get(this.Selected).GdObject; _ = anyType
-                        if (function == fmt.Sprint(anyType.Name) + ".VariableString") {
+                        var anyType IGDObject = func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject; _ = anyType
+                        if (function == anyType.GDObject_().Name + ".VariableString") {
                             return this.VariableText(anyType, GDInstructionOperands_Path(arg))
                         }
                     }
@@ -837,16 +874,16 @@ func (this *GDInstructionOperands) Text(value string) string {
                         if this.Other.IsEmpty() {
                             return ""
                         }
-                        var anyType *GDObject = this.SourceLayer(this.Other).GdObject; _ = anyType
-                        return anyType.GetAnimationFromIndex(anyType.Animation)
+                        var anyType IGDObject = this.SourceLayer(this.Other).GDGameLayer_().GdObject; _ = anyType
+                        return anyType.GetAnimationFromIndex(anyType.GDObject_().Animation)
                     }
                     if strings.HasSuffix(function, ".ObjectName") {
                         this.Collect(function[0:len(function) - len(".ObjectName")], this.Other)
-                        return func() string { if this.Other.IsEmpty() { return "" }; return this.Other.Get(0).GdObject.Name }()
+                        return func() string { if this.Other.IsEmpty() { return "" }; return func() IGDGameLayer { value := any(this.Other.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject.GDObject_().Name }()
                     }
                     if strings.HasSuffix(function, ".String") {
                         this.Collect(function[0:len(function) - len(".String")], this.Other)
-                        return func() string { if this.Other.IsEmpty() { return "" }; return this.Other.Get(0).Text() }()
+                        return func() string { if this.Other.IsEmpty() { return "" }; return func() IGDGameLayer { value := any(this.Other.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().Text() }()
                     }
                     if strings.HasSuffix(function, "GDGameLayer.Text") {
                         this.Collect(function[0:len(function) - len("GDGameLayer.Text")], this.Other)
@@ -860,34 +897,34 @@ func (this *GDInstructionOperands) Text(value string) string {
                         if this.Other.IsEmpty() {
                             return ""
                         }
-                        var animated *GDObject = this.SourceLayer(this.Other).GdObject; _ = animated
-                        return animated.GetAnimationFromIndex(animated.Animation)
+                        var animated IGDObject = this.SourceLayer(this.Other).GDGameLayer_().GdObject; _ = animated
+                        return animated.GetAnimationFromIndex(animated.GDObject_().Animation)
                     }
                     if strings.HasSuffix(function, ".AnimationName") {
                         this.Collect(function[0:len(function) - len(".AnimationName")], this.Other)
                         if this.Other.IsEmpty() {
                             return ""
                         }
-                        var anyType *GDObject = this.SourceLayer(this.Other).GdObject; _ = anyType
-                        return anyType.GetAnimationFromIndex(anyType.Animation)
+                        var anyType IGDObject = this.SourceLayer(this.Other).GDGameLayer_().GdObject; _ = anyType
+                        return anyType.GetAnimationFromIndex(anyType.GDObject_().Animation)
                     }
                     if strings.HasSuffix(function, ".ObjectName") {
-                        if !this.State.ClickedObject.IsEmpty() {
+                        if !(len(this.State.ClickedObject) == 0) {
                             return this.State.ClickedObject
                         }
                         this.Collect(function[0:len(function) - 11], this.Other)
-                        return func() string { if this.Other.IsEmpty() { return "" }; return this.Other.Get(0).GdObject.Name }()
+                        return func() string { if this.Other.IsEmpty() { return "" }; return func() IGDGameLayer { value := any(this.Other.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject.GDObject_().Name }()
                     }
                     if strings.HasSuffix(function, ".Layer") {
                         var name string = function[0:len(function) - 6]; _ = name
-                        if func() bool { _, ok := any(this.Arguments.Get(name)).(*GDGameLayer); return ok }() {
-                            return (func() *GDGameLayer { value := any(this.Arguments.Get(name)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()).GdObject.GdLayerName
+                        if func() bool { _, ok := any(this.Arguments.Get(name)).(IGDGameLayer); return ok }() {
+                            return (func() IGDGameLayer { value := any(this.Arguments.Get(name)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()).GDGameLayer_().GdObject.GDObject_().GdLayerName
                         }
-                        if this.Selected < this.Selection.Size() && (name == this.Selection.Get(this.Selected).GdObject.Name) {
-                            return this.Selection.Get(this.Selected).GdObject.GdLayerName
+                        if this.Selected < this.Selection.Size() && (name == func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject.GDObject_().Name) {
+                            return func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject.GDObject_().GdLayerName
                         }
                         this.Collect(name, this.Other)
-                        return func() string { if this.Other.IsEmpty() { return "" }; return this.Other.Get(0).GdObject.GdLayerName }()
+                        return func() string { if this.Other.IsEmpty() { return "" }; return func() IGDGameLayer { value := any(this.Other.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject.GDObject_().GdLayerName }()
                     }
                     return GDInstructionOperands_StringValue(this.Number(expression))
             }
@@ -903,7 +940,7 @@ func (this *GDInstructionOperands) Text(value string) string {
         if separator > 0 && !strings.HasPrefix(expression, "this.") && !strings.HasPrefix(expression, "globals.") && !strings.HasPrefix(expression, "gameGlobals.") {
             this.Collect(expression[0:separator], this.Other)
             if !this.Other.IsEmpty() {
-                var data *GDObject = this.SourceLayer(this.Other).GdObject; _ = data
+                var data IGDObject = this.SourceLayer(this.Other).GDGameLayer_().GdObject; _ = data
                 var property string = expression[separator + 1:]; _ = property
                 var arrayStart int = strings.Index(property, string('[')); _ = arrayStart
                 if arrayStart > 0 && strings.HasSuffix(property, "]") && this.Variables.Has(data, property[0:arrayStart]) {
@@ -967,22 +1004,22 @@ func (this *GDInstructionOperands) NumericVariable(scope any, path string) float
 
 
 // throws Exception
-func (this *GDInstructionOperands) BehaviorValue(layer *GDGameLayer, function string, argument string) float64 {
+func (this *GDInstructionOperands) BehaviorValue(layer IGDGameLayer, function string, argument string) float64 {
         var method string = strings.ReplaceAll(function, string("::this.gdUtil."), string("::")); _ = method
         if strings.Contains(method, ".PlayingCard::") {
             return GDInstructionOperands_CardNumber(this.CardId(layer, "PlayingCard"), method[strings.LastIndex(method, string("::")) + 2:])
         }
         if strings.HasSuffix(method, "::AimingAngle") {
-            return layer.GdObject.Turret(method[strings.Index(method, string('.')) + 1:strings.Index(method, string("::"))]).Angle()
+            return layer.GDGameLayer_().GdObject.Turret(method[strings.Index(method, string('.')) + 1:strings.Index(method, string("::"))]).Angle()
         }
         if strings.HasSuffix(method, ".PathPainter::IntersectionX") || strings.HasSuffix(method, ".PathPainter::IntersectionY") {
             if this.State.FieldPaths.ContainsKey(layer) {
-                var path *GDFieldPath = this.State.FieldPaths.Get(layer); _ = path
+                var path *GDFieldPath = Java_CollectionValue[*GDFieldPath](this.State.FieldPaths.Get(layer)); _ = path
                 return func() float64 { if strings.HasSuffix(method, "IntersectionX") { return path.HitX }; return path.HitY }()
             }
             var field string = "__behavior.PathPainter.MarchingSquare" + method[strings.Index(method, string("::")) + 2:]; _ = field
-            if this.Variables.Has(layer.GdObject, field) {
-                return this.NumericVariable(layer.GdObject, field)
+            if this.Variables.Has(layer.GDGameLayer_().GdObject, field) {
+                return this.NumericVariable(layer.GDGameLayer_().GdObject, field)
             }
         }
         panic(errors.New(fmt.Sprint("Unknown behavior expression " + function)))
@@ -993,8 +1030,8 @@ func (this *GDInstructionOperands) BehaviorValue(layer *GDGameLayer, function st
 func (this *GDInstructionOperands) GroupCenter(group string, horizontal bool) float64 {
         var layers *ArrayList = NewArrayList(); _ = layers
         this.Collect(strings.TrimSpace(group), layers)
-        var min_ float64 = Double_POSITIVE_INFINITY; _ = min_
-        var max_ float64 = Double_NEGATIVE_INFINITY; _ = max_
+        var min_ float64 = float64(Double_POSITIVE_INFINITY); _ = min_
+        var max_ float64 = float64(Double_NEGATIVE_INFINITY); _ = max_
         /* Otherwise - statement - ForEachStmt */
         return func() float64 { if min_ <= max_ { return (min_ + max_) * 0.5 }; return 0.0 }()
 }
@@ -1070,7 +1107,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
             }
             switch function {
                 case "Gamepads::GamepadCount", "Gamepads::this.gdUtil.GamepadCount":
-                    return this.State.GamepadCount()
+                    return float64(this.State.GamepadCount())
                 case "SpriteMultitouchJoystick::StickAngle", "SpriteMultitouchJoystick::this.gdUtil.StickAngle", "SpriteMultitouchJoystick::StickForce", "SpriteMultitouchJoystick::this.gdUtil.StickForce":
                     {
                         var separator int = GDInstructionOperands_Operator(arg, ","); _ = separator
@@ -1083,16 +1120,16 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                 case "Gamepads::StickAngle", "Gamepads::this.gdUtil.StickAngle", "Gamepads::StickForce", "Gamepads::this.gdUtil.StickForce":
                     {
                         var stickComma int = GDInstructionOperands_Operator(arg, ","); _ = stickComma
-                        return this.State.Stick(int(this.Number(arg[0:stickComma])), this.Text(arg[stickComma + 1:]), strings.HasSuffix(function, "StickAngle"))
+                        return this.State.Stick(int(this.Number(arg[0:stickComma])), this.Text(arg[stickComma + 1:]), strings.HasSuffix(function, "StickAngle")).(float64)
                     }
                 fallthrough
                 case "Gamepads::LastButtonID", "Gamepads::this.gdUtil.LastButtonID":
-                    return this.State.LastButtonId(int(this.Number(arg)))
+                    return float64(this.State.LastButtonId(int(this.Number(arg))))
                 case "Gamepads::AxisValue", "Gamepads::this.gdUtil.AxisValue":
                     {
                         var lastComma int = GDInstructionOperands_Operator(arg, ","); _ = lastComma
                         var firstComma int = GDInstructionOperands_Operator(arg[0:lastComma], ","); _ = firstComma
-                        return this.State.AxisValue(int(this.Number(arg[0:firstComma])), this.Text(arg[firstComma + 1:lastComma]), this.Text(arg[lastComma + 1:]))
+                        return float64(this.State.AxisValue(int(this.Number(arg[0:firstComma])), this.Text(arg[firstComma + 1:lastComma]), this.Text(arg[lastComma + 1:])))
                     }
                 fallthrough
                 case "SettingsDialog::NumberValue", "SettingsDialog::this.gdUtil.NumberValue":
@@ -1104,11 +1141,11 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             return float64(-1)
                         }
                         var searched string = this.Text(arg[0:separator]); _ = searched
-                        return float64(strings.Index(searched, string(this.Text(arg[separator + 1:]))))
+                        return strings.Index(searched, string(this.Text(arg[separator + 1:])))
                     }
                 fallthrough
                 case "StrLength":
-                    return float64(this.Text(arg).Length())
+                    return float64(len(this.Text(arg)))
                 case "DistanceBetweenPositions":
                     return this.BetweenPositions(arg, true)
                 case "DeviceSensors::OrientationAlpha", "DeviceSensors::this.gdUtil.OrientationAlpha":
@@ -1128,7 +1165,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                 case "cos":
                     return math.Cos(float64(this.Number(arg)))
                 case "sign":
-                    return math.Signum(this.Number(arg))
+                    return Java_Signum(this.Number(arg))
                 case "sin":
                     return math.Sin(float64(this.Number(arg)))
                 case "atan2":
@@ -1144,17 +1181,17 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         var max_ int = Integer_MIN_VALUE; _ = max_
                         /* Otherwise - statement - ForEachStmt */
                         if max_ < min_ {
-                            return (func() float64 { if horizontal { return this.State.CameraLeft("") + this.Util.SceneWindowWidth() / 2 }; return this.State.CameraTop("") + this.Util.SceneWindowHeight() / 2 }())
+                            return float64((func() int { if horizontal { return this.State.CameraLeft("") + this.Util.SceneWindowWidth() / 2 }; return this.State.CameraTop("") + this.Util.SceneWindowHeight() / 2 }()))
                         }
                         return (float64(max_) + float64(min_)) / 2.0
                     }
                 fallthrough
                 case "DungeonGenerator::RoomID", "DungeonGenerator::this.gdUtil.RoomID", "DungeonGenerator::NeighborCount", "DungeonGenerator::this.gdUtil.NeighborCount":
                     this.Collect(GDInstructionOperands_Path(arg), this.Other)
-                    return func() float64 { if this.Other.IsEmpty() { return 0.0 }; return this.NumericVariable(this.SourceLayer(this.Other).GdObject, func() string { if strings.HasSuffix(function, "RoomID") { return "__DungeonGenerator.RoomID" }; return "__DungeonGenerator.Neighbors" }()) }()
+                    return func() float64 { if this.Other.IsEmpty() { return 0.0 }; return this.NumericVariable(this.SourceLayer(this.Other).GDGameLayer_().GdObject, func() string { if strings.HasSuffix(function, "RoomID") { return "__DungeonGenerator.RoomID" }; return "__DungeonGenerator.Neighbors" }()) }()
                 case "MinesweeperFunctions::NeighborCount", "MinesweeperFunctions::this.gdUtil.NeighborCount":
                     this.Collect(GDInstructionOperands_Path(arg), this.Other)
-                    return func() float64 { if this.Other.IsEmpty() { return 0.0 }; return this.NumericVariable(this.SourceLayer(this.Other).GdObject, GDInstructionOperands_GRID_NEIGHBORS) }()
+                    return func() float64 { if this.Other.IsEmpty() { return 0.0 }; return this.NumericVariable(this.SourceLayer(this.Other).GDGameLayer_().GdObject, GDInstructionOperands_GRID_NEIGHBORS) }()
                 case "Count":
                     return float64(this.CountInstances(GDInstructionOperands_Path(arg), true))
                 case "", "Variable", "VariableNumber":
@@ -1171,22 +1208,22 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                     }
                 fallthrough
                 case "SceneWindowWidth", "CameraWidth":
-                    return this.Util.SceneWindowWidth()
+                    return float64(this.Util.SceneWindowWidth())
                 case "ScreenHeight", "SceneWindowHeight", "CameraHeight":
-                    return this.Util.SceneWindowHeight()
+                    return float64(this.Util.SceneWindowHeight())
                 case "MouseX", "CursorX":
-                    var centerX float64 = this.Util.SceneWindowWidth() / 2.0; _ = centerX
+                    var centerX float64 = float64(this.Util.SceneWindowWidth()) / 2.0; _ = centerX
                     var mouseLayerX string = this.CameraLayer(arg); _ = mouseLayerX
-                    return this.State.ProjectedOrigin(mouseLayerX, true) + centerX + (this.Util.MouseX() - centerX) / this.State.CameraZoom(mouseLayerX)
+                    return float64(this.State.ProjectedOrigin(mouseLayerX, true)) + centerX + (float64(this.Util.MouseX()) - centerX) / this.State.CameraZoom(mouseLayerX)
                 case "MouseY", "CursorY":
-                    var centerY float64 = this.Util.SceneWindowHeight() / 2.0; _ = centerY
+                    var centerY float64 = float64(this.Util.SceneWindowHeight()) / 2.0; _ = centerY
                     var mouseLayerY string = this.CameraLayer(arg); _ = mouseLayerY
-                    return this.State.ProjectedOrigin(mouseLayerY, false) + centerY + (this.Util.MouseY() - centerY) / this.State.CameraZoom(mouseLayerY)
+                    return float64(this.State.ProjectedOrigin(mouseLayerY, false)) + centerY + (float64(this.Util.MouseY()) - centerY) / this.State.CameraZoom(mouseLayerY)
                 case "min", "max":
                     var divider int = GDInstructionOperands_Operator(arg, ","); _ = divider
                     var lhs float64 = this.Number(arg[0:divider]); _ = lhs
                     var rhs float64 = this.Number(arg[divider + 1:]); _ = rhs
-                    return float64(func() int { if ("min" == function) { return min(lhs, rhs) }; return max(lhs, rhs) }())
+                    return func() float64 { if ("min" == function) { return min(lhs, rhs) }; return max(lhs, rhs) }()
                 case "lerp":
                     var weight int = GDInstructionOperands_Operator(arg, ","); _ = weight
                     var boundary int = GDInstructionOperands_Operator(arg[0:weight], ","); _ = boundary
@@ -1195,15 +1232,15 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                 case "clamp":
                     var last int = GDInstructionOperands_Operator(arg, ","); _ = last
                     var first int = GDInstructionOperands_Operator(arg[0:last], ","); _ = first
-                    return float64(max(this.Number(arg[first + 1:last]), float64(min(this.Number(arg[last + 1:]), this.Number(arg[0:first])))))
+                    return max(this.Number(arg[first + 1:last]), min(this.Number(arg[last + 1:]), this.Number(arg[0:first])))
                 case "PinchGesture::CurrentCenterX", "PinchGesture::this.gdUtil.CurrentCenterX":
                     return this.State.PinchCenter(true, this.Text(arg))
                 case "PinchGesture::CurrentCenterY", "PinchGesture::this.gdUtil.CurrentCenterY":
                     return this.State.PinchCenter(false, this.Text(arg))
                 case "StartedTouchOrMouseCount", "StartedTouchCount":
-                    return this.State.StartedTouches()
+                    return float64(this.State.StartedTouches())
                 case "StartedTouchOrMouseId", "StartedTouchId":
-                    return this.State.StartedId(int(this.Number(arg)))
+                    return float64(this.State.StartedId(int(this.Number(arg))))
                 case "TouchX", "TouchY":
                     var idExpression string = arg; _ = idExpression
                     var touchSeparator int = GDInstructionOperands_Operator(idExpression, ","); _ = touchSeparator
@@ -1212,7 +1249,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         touchSeparator = GDInstructionOperands_Operator(idExpression, ",")
                     }
                     var touchId int = int(this.Number(idExpression)); _ = touchId
-                    return this.State.TouchCoordinate(touchId, ("TouchX" == function))
+                    return float64(this.State.TouchCoordinate(touchId, ("TouchX" == function)))
                 case "ToNumber":
                     if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 float64) {
                         defer func() {
@@ -1243,7 +1280,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                     var pixelComma int = GDInstructionOperands_Operator(arg, ","); _ = pixelComma
                     var px int = int(this.Number(arg[0:pixelComma])); _ = px
                     var py int = int(this.Number(arg[pixelComma + 1:])); _ = py
-                    return this.State.Channel(function, px, py)
+                    return float64(this.State.Channel(function, px, py).(int))
                 case "roundTo":
                     var roundSeparator int = GDInstructionOperands_Operator(arg, ","); _ = roundSeparator
                     var precision float64 = math.Pow(float64(10), float64(this.Number(arg[roundSeparator + 1:]))); _ = precision
@@ -1257,7 +1294,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                 case "PlayingCard::Value", "PlayingCard::this.gdUtil.Value", "PlayingCard::SuiteId", "PlayingCard::this.gdUtil.SuiteId":
                     return GDInstructionOperands_CardNumber(this.Number(arg), strings.ReplaceAll(function[strings.LastIndex(function, string("::")) + 2:], string("this.gdUtil."), string("")))
                 case "PlayingCard::Count", "PlayingCard::this.gdUtil.Count":
-                    return GDInstructionOperands_RANKS_PER_SUIT * GDInstructionOperands_SUITS
+                    return float64(GDInstructionOperands_RANKS_PER_SUIT * GDInstructionOperands_SUITS)
                 case "RectangleMovement::DistanceToClosestEdge", "RectangleMovement::this.gdUtil.DistanceToClosestEdge":
                     {
                         var edgeSeparator int = GDInstructionOperands_Operator(arg, ","); _ = edgeSeparator
@@ -1268,7 +1305,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         if this.Other.IsEmpty() {
                             return 0.0
                         }
-                        var center *GDGameLayer = this.SourceLayer(this.Other); _ = center
+                        var center IGDGameLayer = this.SourceLayer(this.Other); _ = center
                         this.RectangleObjects(strings.TrimSpace(arg[edgeSeparator + 1:]))
                         if this.Other.IsEmpty() {
                             return 0.0
@@ -1277,7 +1314,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                     }
                 fallthrough
                 case "PlayingCard::MaxValue", "PlayingCard::this.gdUtil.MaxValue":
-                    return GDInstructionOperands_RANKS_PER_SUIT - 1
+                    return float64(GDInstructionOperands_RANKS_PER_SUIT - 1)
                 case "CurvedMovement::PathEndX", "CurvedMovement::PathEndY", "CurvedMovement::this.gdUtil.PathEndX", "CurvedMovement::this.gdUtil.PathEndY":
                     return this.State.Curves.Endpoint(this.Text(arg), strings.HasSuffix(function, "X"))
                 case "XFromAngleAndDistance", "YFromAngleAndDistance":
@@ -1296,9 +1333,9 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                 case "RandomWithStep":
                     var stepSeparator int = GDInstructionOperands_Operator(arg, ","); _ = stepSeparator
                     var limitSeparator int = GDInstructionOperands_Operator(arg[0:stepSeparator], ","); _ = limitSeparator
-                    return this.Util.RandomWithStep(int(this.Number(arg[0:limitSeparator])), int(this.Number(arg[limitSeparator + 1:stepSeparator])), int(this.Number(arg[stepSeparator + 1:])))
+                    return float64(this.Util.RandomWithStep(int(this.Number(arg[0:limitSeparator])), int(this.Number(arg[limitSeparator + 1:stepSeparator])), int(this.Number(arg[stepSeparator + 1:]))).(int))
                 case "Noise::Seed", "Noise::this.gdUtil.Seed":
-                    return this.State.Noise.Seed()
+                    return float64(this.State.Noise.Seed())
                 case "Noise::Simplex2", "Noise::this.gdUtil.Simplex2":
                     {
                         var noiseSeparator int = GDInstructionOperands_Operator(arg, ","); _ = noiseSeparator
@@ -1329,95 +1366,95 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                     }
                 fallthrough
                 case "RandomFloat":
-                    return this.Util.RandomFloat(this.Number(arg))
+                    return float64(this.Util.RandomFloat(this.Number(arg)))
                 case "RandomFloatInRange":
                     var floatComma int = GDInstructionOperands_Operator(arg, ","); _ = floatComma
-                    return this.Util.RandomFloatInRange(this.Number(arg[0:floatComma]), this.Number(arg[floatComma + 1:]))
+                    return float64(this.Util.RandomFloatInRange(this.Number(arg[0:floatComma]), this.Number(arg[floatComma + 1:])))
                 case "RandomInRange":
                     var comma int = GDInstructionOperands_Operator(arg, ","); _ = comma
-                    return this.Util.RandomInRange(int(this.Number(arg[0:comma])), int(this.Number(arg[comma + 1:])))
+                    return float64(this.Util.RandomInRange(int(this.Number(arg[0:comma])), int(this.Number(arg[comma + 1:]))))
                 case "Random":
-                    return this.Util.Random(int(this.Number(arg)))
+                    return float64(this.Util.Random(int(this.Number(arg))).(int))
                 case "DialogueTree::OptionsCount", "DialogueTree::this.gdUtil.OptionsCount":
-                    return this.State.Dialogue.OptionCount()
+                    return float64(this.State.Dialogue.OptionCount())
                 case "AngleDifference":
                     var angleSeparator int = GDInstructionOperands_Operator(arg, ","); _ = angleSeparator
-                    return math.IEEEremainder(this.Number(arg[0:angleSeparator]) - this.Number(arg[angleSeparator + 1:]), 360.0)
+                    return math.Remainder(float64(this.Number(arg[0:angleSeparator]) - this.Number(arg[angleSeparator + 1:])), float64(360.0))
                 case "exp":
                     return math.Exp(float64(this.Number(arg)))
                 case "abs":
-                    return float64(max(this.Number(arg), -(this.Number(arg))))
+                    return max(this.Number(arg), -(this.Number(arg)))
                 case "MousePointerLock::MovementX", "MousePointerLock::this.gdUtil.MovementX", "MousePointerLock::MovementY", "MousePointerLock::this.gdUtil.MovementY":
                     this.State.RelativePointer.Hover(this.Util.MouseX(), this.Util.MouseY())
                     return func() float64 { if strings.HasSuffix(function, "MovementX") { return this.State.RelativePointer.Dx }; return this.State.RelativePointer.Dy }()
                 case "MousePointerLock::TouchSpeedFactor", "MousePointerLock::this.gdUtil.TouchSpeedFactor":
-                    return float64(this.State.RelativePointer.TouchSpeed)
+                    return this.State.RelativePointer.TouchSpeed
                 case "MousePointerLock::TouchX", "MousePointerLock::this.gdUtil.TouchX", "MousePointerLock::TouchY", "MousePointerLock::this.gdUtil.TouchY":
-                    return this.State.TouchCoordinate(int(this.Number(arg)), strings.HasSuffix(function, "TouchX"))
+                    return float64(this.State.TouchCoordinate(int(this.Number(arg)), strings.HasSuffix(function, "TouchX")))
                 case "WithThreeJS::this.gdUtil.CameraAngle":
                     var axis string = this.Text(arg); _ = axis
                     if ("X" == axis) {
-                        return -math.IEEEremainder(this.State.CameraPitch, 360)
+                        return -math.Remainder(float64(this.State.CameraPitch), float64(360))
                     }
                     if ("Y" == axis) {
-                        return math.IEEEremainder(this.State.CameraYaw, 360)
+                        return math.Remainder(float64(this.State.CameraYaw), float64(360))
                     }
                     panic(errors.New(fmt.Sprint("Camera axis " + axis)))
                 case "TimerElapsedTime":
                     return this.State.TimerSeconds(this.Text(arg))
                 case "Raycaster3D::IntersectionX", "Raycaster3D::this.gdUtil.IntersectionX":
-                    return float64(this.State.IntersectionX)
+                    return this.State.IntersectionX
                 case "Raycaster3D::IntersectionY", "Raycaster3D::this.gdUtil.IntersectionY":
-                    return float64(this.State.IntersectionY)
+                    return this.State.IntersectionY
                 case "ColorConversion::Hue", "ColorConversion::this.gdUtil.Hue":
-                    return NewHsl(GDInstruction_TintColor(this.Text(arg))).Hue * 360
+                    return NewHsl(GDInstruction_TintColor(this.Text(arg))).Hue * 360.0
                 case "ColorConversion::Saturation", "ColorConversion::this.gdUtil.Saturation":
-                    return NewHsl(GDInstruction_TintColor(this.Text(arg))).Saturation * 100
+                    return NewHsl(GDInstruction_TintColor(this.Text(arg))).Saturation * 100.0
                 case "ColorConversion::Lightness", "ColorConversion::this.gdUtil.Lightness":
-                    return NewHsl(GDInstruction_TintColor(this.Text(arg))).Lightness * 100
+                    return NewHsl(GDInstruction_TintColor(this.Text(arg))).Lightness * 100.0
                 case "LinkTools::CostSum", "LinkTools::this.gdUtil.CostSum":
                     this.Collect(strings.TrimSpace(arg), this.Other)
                     if this.Other.IsEmpty() {
                         return 0.0
                     }
-                    return this.NumericVariable(this.SourceLayer(this.Other).GdObject, GDLinkedGrid_DISTANCE)
+                    return this.NumericVariable(this.SourceLayer(this.Other).GDGameLayer_().GdObject, GDLinkedGrid_DISTANCE)
                 case "FPS::FPS", "FPS::PreciseFPS":
                     return this.State.FrameRate()
                 case "TimeDelta":
                     return this.Util.TimeDelta()
                 case "SoundChannelVolume", "MusicChannelVolume":
                     {
-                        var volumeChannel *Channel = (func() any { if ("SoundChannelVolume" == function) { return this.Game.SoundChannels }; return this.Game.MusicChannels }()).Get(int(this.Number(arg))); _ = volumeChannel
-                        return func() float64 { if volumeChannel == nil { return 0 }; return volumeChannel.Volume + volumeChannel.VolumeFraction }()
+                        var volumeChannel *Channel = Java_CollectionValue[*Channel]((func() any { if ("SoundChannelVolume" == function) { return this.Game.GDGlobals_().SoundChannels }; return this.Game.GDGlobals_().MusicChannels }()).Get(int(this.Number(arg)))); _ = volumeChannel
+                        return func() float64 { if volumeChannel == nil { return 0.0 }; return float64(volumeChannel.Volume) + volumeChannel.VolumeFraction }()
                     }
                 fallthrough
                 case "MusicChannelPlayingOffset":
-                    var music *Channel = this.Game.MusicChannels.Get(int(this.Number(arg))); _ = music
-                    return func() float64 { if music == nil { return 0 }; return music.Player.GetMediaTime() / 1000000.0 }()
+                    var music *Channel = Java_CollectionValue[*Channel](this.Game.GDGlobals_().MusicChannels.Get(int(this.Number(arg)))); _ = music
+                    return func() float64 { if music == nil { return 0.0 }; return float64(music.Player.GetMediaTime()) / 1000000.0 }()
                 case "TimeFromStart":
-                    return this.State.SceneTime() * 0.001
+                    return float64(this.State.SceneTime()) * 0.001
                 case "TimeScale":
-                    return float64(this.State.TimeScale)
+                    return this.State.TimeScale
                 case "LayerTimeScale":
                     return this.State.LayerTimeScale.GetOrDefault(this.Text(arg), 1.0)
                 case "Time":
-                    return this.Util.Time(this.Text(arg))
+                    return float64(this.Util.Time(this.Text(arg)))
                 case "CameraZoom":
                     return this.State.CameraZoom(this.CameraLayer(arg))
                 case "CameraX", "CameraCenterX":
-                    return this.State.CameraLeft(this.CameraLayer(arg)) + this.Util.SceneWindowWidth() / 2.0
+                    return float64(this.State.CameraLeft(this.CameraLayer(arg))) + float64(this.Util.SceneWindowWidth()) / 2.0
                 case "CameraY", "CameraCenterY":
-                    return this.State.CameraTop(this.CameraLayer(arg)) + this.Util.SceneWindowHeight() / 2.0
+                    return float64(this.State.CameraTop(this.CameraLayer(arg))) + float64(this.Util.SceneWindowHeight()) / 2.0
                 case "CameraRotation", "VueRotation", "CameraAngle":
                     return this.State.CameraAngles.GetOrDefault(this.CameraLayer(arg), 0.0)
                 case "CameraBorderLeft":
-                    return this.State.CameraLeft(this.CameraLayer(arg))
+                    return float64(this.State.CameraLeft(this.CameraLayer(arg)))
                 case "CameraBorderTop":
-                    return this.State.CameraTop(this.CameraLayer(arg))
+                    return float64(this.State.CameraTop(this.CameraLayer(arg)))
                 case "CameraBorderRight":
-                    return this.State.CameraLeft(this.CameraLayer(arg)) + this.Util.SceneWindowWidth()
+                    return float64(this.State.CameraLeft(this.CameraLayer(arg)) + this.Util.SceneWindowWidth())
                 case "CameraBorderBottom":
-                    return this.State.CameraTop(this.CameraLayer(arg)) + this.Util.SceneWindowHeight()
+                    return float64(this.State.CameraTop(this.CameraLayer(arg)) + this.Util.SceneWindowHeight())
                 case "ArrayTools::IndexOf", "ArrayTools::this.gdUtil.IndexOf":
                     var splitAt int = GDInstructionOperands_Operator(arg, ","); _ = splitAt
                     if splitAt < 0 {
@@ -1452,17 +1489,17 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                 case "PickedInstancesCount":
                     return float64(this.CountInstances(GDInstructionOperands_Path(arg), true))
                 case "VariableChildCount":
-                    return this.Variables.Count(this.Scope(arg), func() any { if strings.Contains(arg, "][") { return this.StructurePath(arg) }; return GDInstructionOperands_Path(arg) }())
+                    return float64(this.Variables.Count(this.Scope(arg), func() string { if strings.Contains(arg, "][") { return this.StructurePath(arg) }; return GDInstructionOperands_Path(arg) }()))
                 case "GlobalVariableChildCount":
-                    return this.Variables.Count(this.Game, GDInstructionOperands_Path(arg))
+                    return float64(this.Variables.Count(this.Game, GDInstructionOperands_Path(arg)))
                 default:
                     var dot int = strings.Index(function, string('.')); _ = dot
                     if dot > 0 {
                         var name string = function[0:dot]; _ = name
                         var method string = function[dot + 1:]; _ = method
-                        var layer *GDGameLayer; _ = layer
-                        if this.Selected < this.Selection.Size() && (name == this.Selection.Get(this.Selected).GdObject.Name) {
-                            layer = Java_Arg[*GDGameLayer](this.Selection.Get(this.Selected))
+                        var layer IGDGameLayer; _ = layer
+                        if this.Selected < this.Selection.Size() && (name == func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject.GDObject_().Name) {
+                            layer = func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                         } else {
                             this.Collect(name, this.Other)
                             if this.Other.IsEmpty() {
@@ -1471,32 +1508,32 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             layer = this.SourceLayer(this.Other)
                         }
                         var behaviorSeparator int = strings.Index(method, string("::")); _ = behaviorSeparator
-                        if layer.DialogueBox != GDDialogueBox_EMPTY {
+                        if layer.GDGameLayer_().DialogueBox != GDDialogueBox_EMPTY {
                             if (method == "LineCount") {
-                                return layer.DialogueBox.LineCount()
+                                return float64(layer.GDGameLayer_().DialogueBox.LineCount())
                             }
                             if (method == "CurrentLineIndex") {
-                                return layer.DialogueBox.LineIndex()
+                                return float64(layer.GDGameLayer_().DialogueBox.LineIndex())
                             }
                         }
-                        if layer.WeaponHud != GDWeaponHud_EMPTY && (method == "ActiveSlot") {
-                            return layer.WeaponHud.Selected()
+                        if layer.GDGameLayer_().WeaponHud != GDWeaponHud_EMPTY && (method == "ActiveSlot") {
+                            return float64(layer.GDGameLayer_().WeaponHud.Selected())
                         }
                         if strings.HasPrefix(method, "FireBullet::") {
                             var stat string = GDInstructionOperands_Term(method[len("FireBullet::"):]); _ = stat
                             if (stat == "ReloadTimeLeft") {
-                                return float64(max(0, this.NumericVariable(layer.GdObject, "__behavior.FireBullet.ReloadDuration") - float64(this.State.ReadObjectTimer(layer, "__FireBullet.ReloadingTimer"))))
+                                return max(0.0, this.NumericVariable(layer.GDGameLayer_().GdObject, "__behavior.FireBullet.ReloadDuration") - this.State.ReadObjectTimer(layer, "__FireBullet.ReloadingTimer"))
                             }
                             if (stat == "ShotsPerReload") || (stat == "ShotsBeforeNextReload") || (stat == "AmmoQuantity") || (stat == "ReloadDuration") {
-                                return this.NumericVariable(layer.GdObject, "__behavior.FireBullet." + stat)
+                                return this.NumericVariable(layer.GDGameLayer_().GdObject, "__behavior.FireBullet." + stat)
                             }
                         }
-                        if layer.UpgradePicker != GDUpgradePicker_EMPTY {
+                        if layer.GDGameLayer_().UpgradePicker != GDUpgradePicker_EMPTY {
                             if (method == "RerollCount") || (method == "this.gdUtil.RerollCount") {
-                                return float64(layer.UpgradePicker.Rerolls)
+                                return float64(layer.GDGameLayer_().UpgradePicker.Rerolls)
                             }
                             if (method == "CardCount") || (method == "this.gdUtil.CardCount") {
-                                return layer.UpgradePicker.Count()
+                                return float64(layer.GDGameLayer_().UpgradePicker.Count())
                             }
                         }
                         if strings.HasPrefix(method, "PlayingCard::") {
@@ -1505,7 +1542,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         if behaviorSeparator > 0 && strings.HasSuffix(method, "Id") && (len(arg) == 0) {
                             var behavior string = method[0:behaviorSeparator + 2]; _ = behavior
                             var property string = GDInstructionOperands_Term(method[behaviorSeparator + 2:]); _ = property
-                            return this.NumericVariable(layer.GdObject, behavior + property)
+                            return this.NumericVariable(layer.GDGameLayer_().GdObject, behavior + property)
                         }
                         if (method == "TweenBehavior::Progress") || (method == "TweenBehavior::this.gdUtil.Progress") {
                             return this.State.Tweens.Progress(layer, this.Text(arg), this.State.SceneTime())
@@ -1513,7 +1550,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         if ("JoystickAngle" == method) || ("JoystickForce" == method) || ("StickAngle" == method) {
                             return this.State.Joystick(layer, !("JoystickForce" == method))
                         }
-                        if ("StickForce" == method) && func() bool { _, ok := any(layer.GdObject).(SoftJoystickInterface); return ok }() {
+                        if ("StickForce" == method) && func() bool { _, ok := any(layer.GDGameLayer_().GdObject).(SoftJoystickInterface); return ok }() {
                             return this.State.Joystick(layer, false)
                         }
                         if (method == "PlatformerObject::MaxSpeed") || (method == "PlatformerObject::this.gdUtil.MaxSpeed") {
@@ -1523,13 +1560,13 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             var setting string = strings.ReplaceAll(method[behaviorSeparator + 2:], string("this.gdUtil."), string("")); _ = setting
                             switch setting {
                                 case "Gravity":
-                                    return this.State.Platforms.Gravity(layer)
+                                    return this.State.Platforms.Gravity(layer).(float64)
                                 case "MaxFallingSpeed":
-                                    return this.State.Platforms.MaxFall(layer)
+                                    return this.State.Platforms.MaxFall(layer).(float64)
                                 case "JumpSustainTime":
-                                    return this.State.Platforms.Sustain(layer)
+                                    return this.State.Platforms.Sustain(layer).(float64)
                                 case "JumpSpeed":
-                                    return this.State.Platforms.JumpSpeed(layer)
+                                    return this.State.Platforms.JumpSpeed(layer).(float64)
                             }
                         }
                         if strings.HasPrefix(method, "PlatformerEvaluator::") {
@@ -1548,7 +1585,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         if strings.HasPrefix(method, "Physics2::") || strings.HasPrefix(method, "Physics2Behavior::") {
                             var property string = strings.ReplaceAll(method[strings.Index(method, string("::")) + 2:], string("this.gdUtil."), string("")); _ = property
                             if (property == "TimeScale") {
-                                return this.State.Physics().TimeScale()
+                                return this.State.Physics().TimeScale().(float64)
                             }
                             if strings.Contains(property, "Joint") && !(property == "JointReactionForce") {
                                 return this.State.Physics().JointValue(property, int(this.Number(arg)))
@@ -1566,17 +1603,17 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                                 if !this.State.Physics().Ready() {
                                     return 0.0
                                 }
-                                return (float64(math.Atan2(float64(this.State.Physics().Velocity(layer, false)), float64(this.State.Physics().Velocity(layer, true)))) * 180 / math.Pi)
+                                return (float64(math.Atan2(float64(this.State.Physics().Velocity(layer, false).(float64)), float64(this.State.Physics().Velocity(layer, true).(float64)))) * 180 / math.Pi)
                             }
                             if (property == "LinearVelocity") || (property == "LinearVelocityLength") {
                                 if !this.State.Physics().Ready() {
                                     return 0.0
                                 }
-                                return math.Hypot(float64(this.State.Physics().Velocity(layer, true)), float64(this.State.Physics().Velocity(layer, false)))
+                                return math.Hypot(float64(this.State.Physics().Velocity(layer, true).(float64)), float64(this.State.Physics().Velocity(layer, false).(float64)))
                             }
                             if (property == "LinearVelocityX") || (property == "LinearVelocityY") {
                                 if this.State.Physics().Ready() {
-                                    return this.State.Physics().Velocity(layer, strings.HasSuffix(property, "X"))
+                                    return this.State.Physics().Velocity(layer, strings.HasSuffix(property, "X")).(float64)
                                 }
                             }
                         }
@@ -1584,7 +1621,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             return this.State.Physics().ReactionForce(int(this.Number(arg)))
                         }
                         if strings.HasPrefix(method, "RectangleMovement::") {
-                            return layer.RectanglePath.Value(strings.ReplaceAll(method[strings.LastIndex(method, string(':')) + 1:], string("this.gdUtil."), string("")))
+                            return layer.GDGameLayer_().RectanglePath.Value(strings.ReplaceAll(method[strings.LastIndex(method, string(':')) + 1:], string("this.gdUtil."), string("")))
                         }
                         if strings.HasPrefix(method, "SpeedPathMovement::") && strings.HasSuffix(method, "MovementAngle") {
                             return this.State.Curves.Angle(layer)
@@ -1596,48 +1633,48 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             return this.State.TopDown.Angle(layer)
                         }
                         if (method == "Territory::Completion") || (method == "Territory::this.gdUtil.Completion") {
-                            return layer.Field.Completion()
+                            return float64(layer.GDGameLayer_().Field.Completion())
                         }
                         if strings.HasPrefix(method, "MarchingSquaresBehavior::") {
                             var fieldMethod string = GDInstructionOperands_Term(method[strings.Index(method, string("::")) + 2:]); _ = fieldMethod
                             if ("CellWidth" == fieldMethod) {
-                                return layer.Field.CellWidth()
+                                return layer.GDGameLayer_().Field.CellWidth()
                             }
                             if ("CellHeight" == fieldMethod) {
-                                return layer.Field.CellHeight()
+                                return layer.GDGameLayer_().Field.CellHeight()
                             }
                             if ("ContourThreshold" == fieldMethod) {
-                                return layer.Field.Threshold()
+                                return layer.GDGameLayer_().Field.Threshold()
                             }
                             if ("DimensionX" == fieldMethod) {
-                                return layer.Field.Columns()
+                                return float64(layer.GDGameLayer_().Field.Columns())
                             }
                             if ("DimensionY" == fieldMethod) {
-                                return layer.Field.Rows()
+                                return float64(layer.GDGameLayer_().Field.Rows())
                             }
                             if ("AreaLeft" == fieldMethod) || ("AreaTop" == fieldMethod) {
                                 return 0.0
                             }
                             if ("AreaRight" == fieldMethod) {
-                                return layer.Field.Width()
+                                return float64(layer.GDGameLayer_().Field.Width())
                             }
                             if ("AreaBottom" == fieldMethod) {
-                                return layer.Field.Height()
+                                return float64(layer.GDGameLayer_().Field.Height())
                             }
                             if ("NormalX" == fieldMethod) || ("NormalY" == fieldMethod) || ("NormalZ" == fieldMethod) {
                                 var normalSeparator int = GDInstructionOperands_Operator(arg, ","); _ = normalSeparator
-                                return layer.Field.Normal(this.Number(arg[0:normalSeparator]), this.Number(arg[normalSeparator + 1:]), rune(fieldMethod[6]) - 'X')
+                                return layer.GDGameLayer_().Field.Normal(this.Number(arg[0:normalSeparator]), this.Number(arg[normalSeparator + 1:]), rune(fieldMethod[6]) - 'X')
                             }
                             if ("FieldValue" == fieldMethod) {
                                 var pointComma int = GDInstructionOperands_Operator(arg, ","); _ = pointComma
-                                return layer.Field.ValueAt(this.Number(arg[0:pointComma]), this.Number(arg[pointComma + 1:]))
+                                return layer.GDGameLayer_().Field.ValueAt(this.Number(arg[0:pointComma]), this.Number(arg[pointComma + 1:]))
                             }
                         }
                         if strings.Contains(method, "::") && !strings.HasPrefix(method, "DraggableSliderControl::") && !strings.HasPrefix(method, "Physics2::this.gdUtil.LinearVelocity") {
                             return this.BehaviorValue(layer, function, arg)
                         }
                         if (method == "Charges") || (method == "this.gdUtil.Charges") {
-                            return layer.Abilities.Charges(this.Text(arg))
+                            return float64(layer.GDGameLayer_().Abilities.Charges(this.Text(arg)))
                         }
                         if (method == "ForceLength") {
                             return this.State.EventForces.Speed(layer)
@@ -1656,63 +1693,63 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             if this.Other.IsEmpty() {
                                 return 0.0
                             }
-                            var center *GDObject = this.SourceLayer(this.Other).GdObject; _ = center
-                            return (float64(math.Atan2(float64(center.CenterY() - layer.GdObject.CenterY()), float64(center.CenterX() - layer.GdObject.CenterX()))) * 180 / math.Pi)
+                            var center IGDObject = this.SourceLayer(this.Other).GDGameLayer_().GdObject; _ = center
+                            return (float64(math.Atan2(float64(center.CenterY() - layer.GDGameLayer_().GdObject.CenterY()), float64(center.CenterX() - layer.GDGameLayer_().GdObject.CenterX()))) * 180 / math.Pi)
                         }
                         if (method == "AngleToPosition") {
                             var angleSeparatorForPoint int = GDInstructionOperands_Operator(arg, ","); _ = angleSeparatorForPoint
-                            return (float64(math.Atan2(float64(this.Number(arg[angleSeparatorForPoint + 1:]) - float64(layer.GdObject.CenterY())), float64(this.Number(arg[0:angleSeparatorForPoint]) - float64(layer.GdObject.CenterX())))) * 180 / math.Pi)
+                            return (float64(math.Atan2(float64(this.Number(arg[angleSeparatorForPoint + 1:]) - float64(layer.GDGameLayer_().GdObject.CenterY())), float64(this.Number(arg[0:angleSeparatorForPoint]) - float64(layer.GDGameLayer_().GdObject.CenterX())))) * 180 / math.Pi)
                         }
                         if (method == "VariableChildCount") {
-                            return this.Variables.Count(layer.GdObject, GDInstructionOperands_Path(arg))
+                            return float64(this.Variables.Count(layer.GDGameLayer_().GdObject, GDInstructionOperands_Path(arg)))
                         }
                         if (method == "Sprite") {
-                            return layer.GetIndexedAnimationInterface().GetFrame()
+                            return float64(layer.GetIndexedAnimationInterface().GetFrame())
                         }
                         if (method == "XOffset") {
-                            return float64(layer.TextureOffsetX)
+                            return layer.GDGameLayer_().TextureOffsetX
                         }
                         if (method == "YOffset") {
-                            return float64(layer.TextureOffsetY)
+                            return layer.GDGameLayer_().TextureOffsetY
                         }
                         if (method == "ClaimedReward") {
-                            return this.NumericVariable(layer.GdObject, "ClaimedAmount")
+                            return this.NumericVariable(layer.GDGameLayer_().GdObject, "ClaimedAmount")
                         }
                         if (method == "ActiveSlot") {
-                            return this.NumericVariable(layer.GdObject, "ActiveSlotNum")
+                            return this.NumericVariable(layer.GDGameLayer_().GdObject, "ActiveSlotNum")
                         }
                         if (method == "Variable") {
-                            return this.NumericVariable(layer.GdObject, arg)
+                            return this.NumericVariable(layer.GDGameLayer_().GdObject, arg)
                         }
                         if ("Physics2::this.gdUtil.LinearVelocityX" == method) {
-                            return layer.IsMovingX()
+                            return float64(layer.IsMovingX())
                         }
                         if ("Physics2::this.gdUtil.LinearVelocityY" == method) {
-                            return layer.IsMovingY()
+                            return float64(layer.IsMovingY())
                         }
                         if ("DistanceToPosition" == method) {
                             var distanceComma int = GDInstructionOperands_Operator(arg, ","); _ = distanceComma
-                            return math.Hypot(float64(this.Number(arg[0:distanceComma]) - float64(layer.GdObject.CenterX())), float64(this.Number(arg[distanceComma + 1:]) - float64(layer.GdObject.CenterY())))
+                            return math.Hypot(float64(this.Number(arg[0:distanceComma]) - float64(layer.GDGameLayer_().GdObject.CenterX())), float64(this.Number(arg[distanceComma + 1:]) - float64(layer.GDGameLayer_().GdObject.CenterY())))
                         }
                         if ("Distance" == method) {
                             this.Collect(arg, this.Other)
                             if this.Other.IsEmpty() {
                                 return 0.0
                             }
-                            var target *GDObject = this.Other.Get(0).GdObject; _ = target
-                            return math.Hypot(float64(target.CenterX() - layer.GdObject.CenterX()), float64(target.CenterY() - layer.GdObject.CenterY()))
+                            var target IGDObject = func() IGDGameLayer { value := any(this.Other.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject; _ = target
+                            return math.Hypot(float64(target.CenterX() - layer.GDGameLayer_().GdObject.CenterX()), float64(target.CenterY() - layer.GDGameLayer_().GdObject.CenterY()))
                         }
                         if ("ChosenLevel" == method) {
-                            return float64(layer.Selector.Chosen)
+                            return float64(layer.GDGameLayer_().Selector.Chosen)
                         }
                         if ("ItemLevel" == method) {
-                            return layer.Shop.Level(this.Text(arg))
+                            return float64(layer.GDGameLayer_().Shop.Level(this.Text(arg)))
                         }
                         if ("Money" == method) {
-                            return layer.Shop.Money(this.Text(arg))
+                            return float64(layer.GDGameLayer_().Shop.Money(this.Text(arg)).(int))
                         }
                         if ("Scale::Value" == method) || ("Scale::this.gdUtil.Value" == method) {
-                            return float64(layer.GdObject.ScaleX)
+                            return float64(layer.GDGameLayer_().GdObject.GDObject_().ScaleX)
                         }
                         if ("Value" == method) || ("this.gdUtil.Value" == method) {
                             return this.State.PanelControls.Get(layer)
@@ -1726,16 +1763,16 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         if ("PointX" == method) || ("PointY" == method) {
                             var horizontal bool = ("PointX" == method); _ = horizontal
                             var point string = GDInstructionOperands_Path(GDInstructionOperands_Unquote(arg)); _ = point
-                            if this.State.HasOffsetOrigin(layer.GdObject, point) && !this.State.Platforms.UsesLayerBounds(layer) {
-                                return this.State.SpriteWorldPoint(layer.GdObject, point, horizontal)
+                            if this.State.HasOffsetOrigin(layer.GDGameLayer_().GdObject, point) && !this.State.Platforms.UsesLayerBounds(layer) {
+                                return float64(this.State.SpriteWorldPoint(layer.GDGameLayer_().GdObject, point, horizontal))
                             }
                             var coordinate int = this.State.PointOffset(layer, point, func() int { if horizontal { return 0 }; return 1 }(), func() int { if horizontal { return this.PointOffsetX }; return this.PointOffsetY }()); _ = coordinate
-                            var scale float32 = func() float32 { if horizontal { return layer.GdObject.ScaleX }; return layer.GdObject.ScaleY }(); _ = scale
-                            var offset int = int64(math.Floor(float64(max(scale, -(scale)) * coordinate) + 0.5)); _ = offset
-                            var dimension int = func() int { if horizontal { return layer.GdObject.Width }; return layer.GdObject.Height }(); _ = dimension
-                            return (func() any { if horizontal { return layer.GetXP() }; return layer.GetYP() }()) + (func() int { if scale < 0.0 { return dimension - offset }; return offset }())
+                            var scale float32 = func() float32 { if horizontal { return layer.GDGameLayer_().GdObject.GDObject_().ScaleX }; return layer.GDGameLayer_().GdObject.GDObject_().ScaleY }(); _ = scale
+                            var offset int = int(math.Floor(float64(max(scale, -(scale)) * float32(coordinate)) + 0.5)); _ = offset
+                            var dimension int = func() int { if horizontal { return layer.GDGameLayer_().GdObject.GDObject_().Width }; return layer.GDGameLayer_().GdObject.GDObject_().Height }(); _ = dimension
+                            return float64((func() int { if horizontal { return layer.GetXP() }; return layer.GetYP() }()) + (func() int { if scale < 0.0 { return dimension - offset }; return offset }()))
                         }
-                        return this.ExpressionProperty(layer.GdObject, method)
+                        return this.ExpressionProperty(layer.GDGameLayer_().GdObject, method)
                     }
             }
             panic(errors.New(fmt.Sprint("Unsupported numeric expression " + expression)))
@@ -1753,15 +1790,15 @@ func (this *GDInstructionOperands) Number(value string) float64 {
             var item int = int(this.Number(expression[arrayStart + 1:arrayEnd])); _ = item
             var key string = arrayName + string(rune('[')) + fmt.Sprint(item) + expression[arrayEnd:]; _ = key
             if this.State.StructureStrings.ContainsKey(key) {
-                var valueText string = this.State.StructureStrings.Get(key); _ = valueText
-                return func() float64 { if (len(valueText) == 0) { return 0.0 }; return Java_ParseDouble(valueText) }()
+                var valueText string = Java_CollectionValue[string](this.State.StructureStrings.Get(key)); _ = valueText
+                return func() float64 { if (len(valueText) == 0) { return 0 }; return Java_ParseDouble(valueText) }()
             }
         }
         var dot int = strings.Index(expression, string('.')); _ = dot
         if dot > 0 && !strings.HasPrefix(expression, "this.") {
             this.Collect(expression[0:dot], this.Other)
             if !this.Other.IsEmpty() {
-                var owner *GDObject = this.SourceLayer(this.Other).GdObject; _ = owner
+                var owner IGDObject = this.SourceLayer(this.Other).GDGameLayer_().GdObject; _ = owner
                 var path string = expression[dot + 1:]; _ = path
                 var bracket int = strings.Index(path, string('[')); _ = bracket
                 if bracket > 0 && strings.HasSuffix(path, "]") {

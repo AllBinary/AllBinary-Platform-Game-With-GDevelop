@@ -94,7 +94,7 @@ func (this *GDViewControl) Meter(width int, height int, maximum float64, value f
         if width < 1 || height < 1 || width > 4096 || height > 4096 || width * height > 4194304 {
             panic(errors.New(fmt.Sprint("Invalid continuous bar dimensions")))
         }
-        this.Slider(width, height, 1, 0x1877d3, 0, maximum, 0, value)
+        this.Slider(width, height, 1, 0x1877d3, 0.0, maximum, 0.0, value)
         this.ReadOnly = true
         this.TopAligned = true
 }
@@ -151,12 +151,12 @@ func (this *GDViewControl) Checked() bool {
 
 
 func (this *GDViewControl) SetValue(next float64) {
-        this.ValueField = float64(min(this.High, float64(max(this.Low, next))))
+        this.ValueField = min(this.High, max(this.Low, next))
 }
 
 
 func (this *GDViewControl) SetMaximum(maximum float64) {
-        this.High = float64(max(this.Low, maximum))
+        this.High = max(this.Low, maximum)
         this.SetValue(this.ValueField)
 }
 
@@ -191,7 +191,7 @@ func (this *GDViewControl) Input(x int, press bool) {
         if this.Spacing > 0.0 {
             var ticks int64 = int64(math.Floor(float64(offset / this.Spacing) + 0.5)); _ = ticks
             var inverse float64 = 1.0 / this.Spacing; _ = inverse
-            this.SetValue(this.Low + (func() float64 { if inverse == math.Rint(inverse) { return float64(ticks) / inverse }; return float64(ticks) * this.Spacing }()))
+            this.SetValue(this.Low + (func() float64 { if inverse == math.RoundToEven(float64(inverse)) { return float64(ticks) / inverse }; return float64(ticks) * this.Spacing }()))
         } else {
             this.SetValue(this.Low + offset)
         }

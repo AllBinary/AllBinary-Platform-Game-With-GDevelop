@@ -43,7 +43,7 @@ def m_start_6 (this : JV) (jargs : Array JV) : JM JV := do
     if JR.truth (JR.not (<- JR.getField this "running")) then
         JR.setField this "color" (<- JR.getField (<- JR.getField l_layer "gdObject") "basicColor")
         JR.setField this "opacity" (JR.asF (<- JR.getField (<- JR.getField l_layer "gdObject") "opacity"))
-        JR.setField this "original" (<- JR.cond (<- JR.call (<- JR.getField this "kind") "equals_1" #[(JV.str "FlashEffect")]) (do pure (<- JR.callStatic "Boolean" "parseBoolean_1" #[(<- JR.call (<- JR.call l_state "effects_1" #[l_layer]) "getOrDefault_2" #[l_effect, (JV.str "false")])])) (do pure (<- JR.call l_layer "isVisible_0" #[])))
+        JR.setField this "original" (<- JR.cond (<- JR.call (<- JR.getField this "kind") "equals_1" #[(JV.str "FlashEffect")]) (do pure (<- JR.callStatic "Boolean" "parseBoolean_1" #[(<- (do let jmap := (<- JR.call l_state "effects_1" #[l_layer]); let ja : Array JV := #[l_effect, (JV.str "false")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))])) (do pure (<- JR.call l_layer "isVisible_0" #[])))
         JR.setField this "running" (JV.bool true)
         JR.setField this "elapsed" (JR.asJ (JV.long 0))
         pure ()

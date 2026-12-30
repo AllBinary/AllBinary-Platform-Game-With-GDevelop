@@ -46,6 +46,21 @@ type GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory struct {
     BaseResourceAnimationInterfaceFactoryInterfaceFactory
 }
 
+// The Java class GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory has subclasses so its variables are this interface
+type IGDGameImageBasedAnimationInterfaceFactoryInterfaceFactory interface {
+    IBaseResourceAnimationInterfaceFactoryInterfaceFactory
+    GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory_() *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory
+    Init(level int)
+    InitImageCache(imageCache IImageCache, level int)
+    IsLoadingLevel(level int) bool
+    IsFeature() bool
+    AddRectangles()
+}
+
+func (this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory_() *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory {
+    return this
+}
+
 var GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory_DEFAULT_IMAGE_ANIMATIONS string = "Image Animations"
 
 

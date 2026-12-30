@@ -55,12 +55,12 @@ func NewGDSingleAnimationBehaviorFactory() *GDSingleAnimationBehaviorFactory {
 }
 
 
-func GDSingleAnimationBehaviorFactory_GetInstance() *GDAnimationBehaviorBaseFactory {
+func GDSingleAnimationBehaviorFactory_GetInstance() IGDAnimationBehaviorBaseFactory {
         return GDSingleAnimationBehaviorFactory_Instance
 }
 
 
-func (this *GDSingleAnimationBehaviorFactory) Create() *GDAnimationBehaviorBase {
+func (this *GDSingleAnimationBehaviorFactory) Create() IGDAnimationBehaviorBase {
         return NewGDSingleAnimationBehavior()
 }
 

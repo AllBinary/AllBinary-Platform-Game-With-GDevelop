@@ -30,14 +30,14 @@ var _ = unicode.IsDigit
 
 // Preserve contacts that begin and end between two GDevelop event passes. 
 type GDPhysicsContacts struct {
-    Previous *IdentityHashMap[*Body, bool]
-    Current *IdentityHashMap[*Body, bool]
+    Previous *JavaTypedMap[*Body, bool]
+    Current *JavaTypedMap[*Body, bool]
 }
 
 
 func (this *GDPhysicsContacts) initFields() {
-    this.Previous = NewIdentityHashMap()
-    this.Current = NewIdentityHashMap()
+    this.Previous = NewJavaTypedMap[*Body, bool]()
+    this.Current = NewJavaTypedMap[*Body, bool]()
 }
 
 func NewGDPhysicsContacts() *GDPhysicsContacts {

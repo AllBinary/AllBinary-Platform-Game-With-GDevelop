@@ -85,7 +85,7 @@ func (this *GDWeaponHud) SetSlot(index int, name string, magazine int, capacity 
         for this.Slots.Size() < index {
             this.Slots.Add(NewGDWeaponHud_Slot())
         }
-        var slot *GDWeaponHud_Slot = this.Slots.Get(index - 1); _ = slot
+        var slot *GDWeaponHud_Slot = Java_CollectionValue[*GDWeaponHud_Slot](this.Slots.Get(index - 1)); _ = slot
         slot.Name = name
         slot.Locked = locked
         GDWeaponHud_Ammo(slot, magazine, capacity, reserve)
@@ -125,9 +125,9 @@ func (this *GDWeaponHud) Selected() int {
 }
 
 
-func (this *GDWeaponHud) Changed(state *GDInstructionState, layer *GDGameLayer) bool {
+func (this *GDWeaponHud) Changed(state *GDInstructionState, layer IGDGameLayer) bool {
         var frame int64 = state.FrameIndex(); _ = frame
-        if this.LastInput != frame && state.LayerVisible(layer.GdObject.GdLayerName) {
+        if this.LastInput != frame && state.LayerVisible(layer.GDGameLayer_().GdObject.GDObject_().GdLayerName) {
             this.LastInput = frame
             var hit int = state.TitleHit(layer, this.Bounds); _ = hit
             if hit >= 0 {
@@ -155,13 +155,13 @@ func (this *GDWeaponHud) Ammo(magazine int, capacity int, reserve int) {
 
 
 func (this *GDWeaponHud) Reload(remaining float64, duration float64) {
-        this.Remaining = float64(max(0.0, remaining))
-        this.Duration = float64(max(0.0, duration))
+        this.Remaining = max(0.0, remaining)
+        this.Duration = max(0.0, duration)
 }
 
 
 func (this *GDWeaponHud) Flash(now int64, empty bool) {
-        this.FlashUntil = now + GDWeaponHud_FLASH_MILLIS
+        this.FlashUntil = now + int64(GDWeaponHud_FLASH_MILLIS)
         this.FlashColor = func() int { if empty { return GDWeaponHud_LOW }; return GDWeaponHud_TEXT }()
 }
 
@@ -170,14 +170,14 @@ func (this *GDWeaponHud) Paint(graphics IGraphics, x int, y int, now int64) {
         if this.SelectedField == 0 {
             return
         }
-        var slot *GDWeaponHud_Slot = this.Slots.Get(this.SelectedField - 1); _ = slot
+        var slot *GDWeaponHud_Slot = Java_CollectionValue[*GDWeaponHud_Slot](this.Slots.Get(this.SelectedField - 1)); _ = slot
         var color int = graphics.GetColor(); _ = color
         var accent int = func() int { if now < this.FlashUntil { return this.FlashColor }; return func() int { if slot.Magazine >= 0 && slot.Magazine * 4 <= slot.Capacity { return GDWeaponHud_LOW }; return GDWeaponHud_ACTIVE }() }(); _ = accent
         GDSettingsDialog_Box(graphics, x, y, this.Width, this.Height, GDWeaponHud_PANEL)
         var label string = func() string { if slot.Magazine < 0 { return "Unlimited" }; return fmt.Sprint(slot.Magazine) + " / " + fmt.Sprint((func() string { if slot.Reserve < 0 { return "Unlimited" }; return slot.Reserve }())) }(); _ = label
         GDSettingsDialog_Text(graphics, slot.Name, x + 8, y + this.Height / 6, GDWeaponHud_TEXT)
         GDSettingsDialog_Text(graphics, label, x + 8, y + this.Height * 2 / 5, accent)
-        var fill float64 = func() float64 { if this.Remaining > 0.0 && this.Duration > 0.0 { return max(0.0, 1.0 - this.Remaining / this.Duration) }; return func() float64 { if slot.Magazine < 0 { return 1 }; return float64(slot.Magazine) / float64(slot.Capacity) }() }(); _ = fill
+        var fill float64 = func() float64 { if this.Remaining > 0.0 && this.Duration > 0.0 { return max(0.0, 1.0 - this.Remaining / this.Duration) }; return func() float64 { if slot.Magazine < 0 { return 1.0 }; return float64(slot.Magazine) / float64(slot.Capacity) }() }(); _ = fill
         graphics.SetColor(0xff000000 | accent)
         graphics.FillRect(x + 8, y + this.Height * 11 / 20, int((float64((this.Width - 16)) * fill)), 4)
         for i := int(0); i < this.Slots.Size(); i++ {
@@ -186,8 +186,8 @@ func (this *GDWeaponHud) Paint(graphics IGraphics, x int, y int, now int64) {
             var top int = y + this.Bounds[at + 1]; _ = top
             var w int = this.Bounds[at + 2]; _ = w
             var h int = this.Bounds[at + 3]; _ = h
-            GDSettingsDialog_Box(graphics, left, top, w, h, func() any { if this.SelectedField == i + 1 { return accent }; return GDWeaponHud_DISABLED }())
-            GDSettingsDialog_Text(graphics, func() string { if this.Slots.Get(i).Locked { return "-" }; return fmt.Sprint(i + 1) }(), left + w / 2 - 4, top + h / 2, func() any { if this.SelectedField == i + 1 { return GDWeaponHud_PANEL }; return GDWeaponHud_TEXT }())
+            GDSettingsDialog_Box(graphics, left, top, w, h, func() int { if this.SelectedField == i + 1 { return accent }; return GDWeaponHud_DISABLED }())
+            GDSettingsDialog_Text(graphics, func() string { if this.Slots.Get(i).Locked { return "-" }; return fmt.Sprint(i + 1) }(), left + w / 2 - 4, top + h / 2, func() int { if this.SelectedField == i + 1 { return GDWeaponHud_PANEL }; return GDWeaponHud_TEXT }())
         }
         graphics.SetColor(color)
 }

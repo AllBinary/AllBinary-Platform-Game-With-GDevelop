@@ -68,8 +68,8 @@ func (this *GDFieldPath) initFields() {
 func NewGDFieldPath(width float64, height float64, minimumLength float64) *GDFieldPath {
     this := &GDFieldPath{}
     this.initFields()
-        this.Width = float64(max(1.0, width))
-        this.Height = float64(max(1.0, height))
+        this.Width = max(1.0, width)
+        this.Height = max(1.0, height)
         this.MinimumLength = minimumLength
     return this
 }
@@ -203,11 +203,11 @@ func (this *GDFieldPath) Deposit(field *GDMarchingField) {
 }
 
 
-func (this *GDFieldPath) Display(layer *GDGameLayer, x float64, y float64) {
-        if !(func() bool { _, ok := any(layer.PrimitiveDrawing).(*GDPrimitiveDrawing); return ok }()) {
+func (this *GDFieldPath) Display(layer IGDGameLayer, x float64, y float64) {
+        if !(func() bool { _, ok := any(layer.GDGameLayer_().PrimitiveDrawing).(*GDPrimitiveDrawing); return ok }()) {
             return
         }
-        var painter *GDPrimitiveDrawing = func() *GDPrimitiveDrawing { value := any(layer.PrimitiveDrawing); if value == nil { var zero *GDPrimitiveDrawing; return zero }; return value.(*GDPrimitiveDrawing) }(); _ = painter
+        var painter *GDPrimitiveDrawing = func() *GDPrimitiveDrawing { value := any(layer.GDGameLayer_().PrimitiveDrawing); if value == nil { var zero *GDPrimitiveDrawing; return zero }; return value.(*GDPrimitiveDrawing) }(); _ = painter
         painter.ClearShapes()
         if !this.Drawing {
             return

@@ -50,7 +50,7 @@ type GDWorldImage struct {
     LastTint int
 }
 
-var GDWorldImage_Loader *GDWorldImage_Source = NewGDWorldImage_Source()
+var GDWorldImage_Loader *Source = NewSource()
 
 func (this *GDWorldImage) initFields() {
     
@@ -88,7 +88,7 @@ func (this *GDWorldImage) SetFrame(pixels []int) {
 }
 
 
-func GDWorldImage_Install(loader *GDWorldImage_Source) {
+func GDWorldImage_Install(loader *Source) {
         GDWorldImage_Loader = loader
 }
 
@@ -268,10 +268,10 @@ func (this *GDWorldImage) Tile(graphics IGraphics, x int, y int, w int, h int, o
         var right int = min(x + w, graphics.GetClipX() + graphics.GetClipWidth()); _ = right
         var bottom int = min(y + h, graphics.GetClipY() + graphics.GetClipHeight()); _ = bottom
         for row := int(top); row < bottom;  {
-            var sy int = math.FloorMod(row - y + offsetY, tileHeight); _ = sy
+            var sy int = Java_FloorMod(row - y + offsetY, tileHeight); _ = sy
             var rows int = min(tileHeight - sy, bottom - row); _ = rows
             for col := int(left); col < right;  {
-                var sx int = math.FloorMod(col - x + offsetX, tileWidth); _ = sx
+                var sx int = Java_FloorMod(col - x + offsetX, tileWidth); _ = sx
                 var columns int = min(tileWidth - sx, right - col); _ = columns
                 if this.SuppliedFrame {
                     graphics.DrawRGB(this.Original, sy * tileWidth + sx, tileWidth, col, row, columns, rows, true)
@@ -333,7 +333,7 @@ func (this *GDWorldImage) Draw_2(graphics IGraphics, x int, y int, angle int, w 
         if w <= 0 || h <= 0 {
             return
         }
-        var heading int = math.FloorMod(angle, 360); _ = heading
+        var heading int = Java_FloorMod(angle, 360); _ = heading
         if this.SuppliedFrame && heading == 0 && w == this.Width && h == this.Height && tint == 0xffffffff {
             graphics.DrawRGB(this.Original, 0, w, x, y, w, h, true)
             return
@@ -382,18 +382,18 @@ func (this *GDWorldImage) Draw_2(graphics IGraphics, x int, y int, angle int, w 
         graphics.DrawRGB(this.Rotated, 0, columns, drawX, drawY, columns, rows, true)
 }
 
-type GDWorldImage_Source struct {
+type Source struct {
 }
 
 
-func NewGDWorldImage_Source() *GDWorldImage_Source {
-    this := &GDWorldImage_Source{}
+func NewSource() *Source {
+    this := &Source{}
     return this
 }
     
 
     // throws Exception
-    func (this *GDWorldImage_Source) Load(resource string) IImage {
+    func (this *Source) Load(resource string) IImage {
             return Image_CreateImage("/" + resource)
     }
 

@@ -90,11 +90,11 @@ func (this *GDWithAllBinaryCollidableBehavior) Collide(ownerLayer ICollidableCom
             var groupInterfaceArray []*Group = collisionLayer.GetGroupInterface(); _ = groupInterfaceArray
             var size int = len(groupInterfaceArray); _ = size
             var indexOfGroup int; _ = indexOfGroup
-            var node *GDNode; _ = node
+            var node IGDNode; _ = node
             for index := int(0); index < size; index++ {
                 indexOfGroup = this.ConditionWIthGroupActions.GroupWithActionsList.IndexOf(groupInterfaceArray[index])
                 if indexOfGroup >= 0 {
-                    node = (func() *GDNode { value := any(this.ConditionWIthGroupActions.ActionForGroupsList.Get(indexOfGroup)); if value == nil { var zero *GDNode; return zero }; return value.(*GDNode) }())
+                    node = (func() IGDNode { value := any(this.ConditionWIthGroupActions.ActionForGroupsList.Get(indexOfGroup)); if value == nil { var zero IGDNode; return zero }; return value.(IGDNode) }())
                     var tempGameLayerUtil *TempGameLayerUtil = TempGameLayerUtil_GetInstance(); _ = tempGameLayerUtil
                     tempGameLayerUtil.Clear()
                     tempGameLayerUtil.GameLayerArray[0] = ownerLayer

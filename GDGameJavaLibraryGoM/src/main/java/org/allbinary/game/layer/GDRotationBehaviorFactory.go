@@ -55,12 +55,12 @@ func NewGDRotationBehaviorFactory() *GDRotationBehaviorFactory {
 }
 
 
-func GDRotationBehaviorFactory_GetInstance() *GDAnimationBehaviorBaseFactory {
+func GDRotationBehaviorFactory_GetInstance() IGDAnimationBehaviorBaseFactory {
         return GDRotationBehaviorFactory_Instance
 }
 
 
-func (this *GDRotationBehaviorFactory) Create() *GDAnimationBehaviorBase {
+func (this *GDRotationBehaviorFactory) Create() IGDAnimationBehaviorBase {
         return NewGDRotationBehavior()
 }
 

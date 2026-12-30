@@ -56,7 +56,7 @@ func NewNullGDGameLayerFactory() *NullGDGameLayerFactory {
 }
 
 
-func (this *NullGDGameLayerFactory) Create(gdObject *GDObject) *GDGameLayer {
+func (this *NullGDGameLayerFactory) Create_Java(gdObject IGDObject) IGDGameLayer {
         panic(errors.New(fmt.Sprint()))
 }
 

@@ -46,6 +46,21 @@ type GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory str
     BaseResourceAnimationInterfaceFactoryInterfaceFactory
 }
 
+// The Java class GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory has subclasses so its variables are this interface
+type IGDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory interface {
+    IBaseResourceAnimationInterfaceFactoryInterfaceFactory
+    GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_() *GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory
+    Init(level int)
+    InitImageCache(imageCache IImageCache, level int)
+    IsFeature() bool
+    IsLoadingLevel(level int) bool
+    AddRectangles()
+}
+
+func (this *GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_() *GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory {
+    return this
+}
+
 var GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_DEFAULT_EARLY_IMAGE_ANIMATIONS string = "Early Image Animations"
 
 

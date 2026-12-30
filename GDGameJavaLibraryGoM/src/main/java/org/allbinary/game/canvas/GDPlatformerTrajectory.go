@@ -44,10 +44,10 @@ func GDPlatformerTrajectory_JumpY(time float64, sustain float64, speed float64, 
         if gravity <= 0.0 {
             return -speed * time
         }
-        var fallTime float64 = float64(min(time, maxFall / gravity)); _ = fallTime
+        var fallTime float64 = min(time, maxFall / gravity); _ = fallTime
         var falling float64 = gravity * fallTime * fallTime / 2.0 + maxFall * (time - fallTime); _ = falling
-        var held float64 = float64(min(time, sustain)); _ = held
-        var decay float64 = float64(min(time - held, speed / gravity)); _ = decay
+        var held float64 = min(time, sustain); _ = held
+        var decay float64 = min(time - held, speed / gravity); _ = decay
         return falling - speed * (held + decay) + gravity * decay * decay / 2.0
 }
 
@@ -56,7 +56,7 @@ func GDPlatformerTrajectory_PeakTime(sustain float64, speed float64, gravity flo
         if gravity <= 0.0 {
             return 0.0
         }
-        if speed <= float64(min(maxFall, gravity * sustain)) {
+        if speed <= min(maxFall, gravity * sustain) {
             return speed / gravity
         }
         var peak float64 = (sustain + speed / gravity) / 2.0; _ = peak
@@ -71,10 +71,10 @@ func GDPlatformerTrajectory_SpeedForHeight(height float64, sustain float64, grav
         if gravity <= 0.0 {
             return 0.0
         }
-        var energy float64 = float64(2 * max(height, -(height))) * gravity; _ = energy
+        var energy float64 = 2.0 * max(height, -(height)) * gravity; _ = energy
         var heldSpeed float64 = math.Sqrt(float64(energy)); _ = heldSpeed
         var change float64 = gravity * sustain; _ = change
-        if heldSpeed <= float64(min(change, maxFall)) {
+        if heldSpeed <= min(change, maxFall) {
             return heldSpeed
         }
         var common float64 = math.Sqrt(float64(2.0 * (change * change + energy))); _ = common
@@ -97,7 +97,7 @@ func GDPlatformerTrajectory_CrossingTime(y float64, descending bool, sustain flo
             return 0.0
         }
         var left float64 = func() float64 { if descending { return peak }; return 0.0 }(); _ = left
-        var right float64 = func() float64 { if descending { return float64(max(sustain + speed / gravity, maxFall / gravity)) }; return peak }(); _ = right
+        var right float64 = func() float64 { if descending { return max(sustain + speed / gravity, maxFall / gravity) }; return peak }(); _ = right
         if descending {
             var terminalY float64 = GDPlatformerTrajectory_JumpY(right, sustain, speed, gravity, maxFall); _ = terminalY
             if y >= terminalY {

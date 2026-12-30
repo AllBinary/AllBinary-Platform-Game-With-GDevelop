@@ -96,7 +96,7 @@ func NewGD0SpecialAnimationTouchImageResources() *GD0SpecialAnimationTouchImageR
         this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         var pointFactory *PointFactory = PointFactory_GetInstance(); _ = pointFactory
         var hashTable *ABHashtable[any, any] = this.ImageCache.GetHashtableP(); _ = hashTable
-        var scale float32 = float32(GD0LayoutUtil_GetInstance().Scale); _ = scale
+        var scale float32 = GD0LayoutUtil_GetInstance().Scale; _ = scale
         var scaleLayout int = 1; _ = scaleLayout
         var scaleTouchButtons float32 = 1.0; _ = scaleTouchButtons
         var size int; _ = size
@@ -195,7 +195,7 @@ func NewGD1SpecialAnimationTouchImageResources() *GD1SpecialAnimationTouchImageR
         this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         var pointFactory *PointFactory = PointFactory_GetInstance(); _ = pointFactory
         var hashTable *ABHashtable[any, any] = this.ImageCache.GetHashtableP(); _ = hashTable
-        var scale float32 = float32(GD1LayoutUtil_GetInstance().Scale); _ = scale
+        var scale float32 = GD1LayoutUtil_GetInstance().Scale; _ = scale
         var scaleLayout int = 1; _ = scaleLayout
         var scaleTouchButtons float32 = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0); _ = scaleTouchButtons
         var size int; _ = size

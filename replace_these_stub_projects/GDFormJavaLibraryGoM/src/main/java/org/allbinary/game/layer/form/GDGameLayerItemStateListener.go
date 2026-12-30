@@ -29,7 +29,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDGameLayerItemStateListener interface {
-    ItemStateChanged(gameLayerAsItem *GDGameLayer)
+    ItemStateChanged(gameLayerAsItem IGDGameLayer)
 }
 
 

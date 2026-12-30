@@ -106,21 +106,21 @@ func (this *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_
             this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.CONSTRUCTOR, e)
                 }
             }()
-            var scale float32 = float32(GD0LayoutUtil_GetInstance().Scale); _ = scale
+            var scale float32 = GD0LayoutUtil_GetInstance().Scale; _ = scale
             var scaleLayout int = 1; _ = scaleLayout
             var scaleTouchButtons float32 = 1.0; _ = scaleTouchButtons
             var baseLayerScale float32 = scale; _ = baseLayerScale
             var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
             var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
             if true {
-                var width int = int(imageResources.BaseRectangle.GetWidth()); _ = width
-                var height int = int(imageResources.BaseRectangle.GetHeight()); _ = height
+                var width int = imageResources.BaseRectangle.GetWidth(); _ = width
+                var height int = imageResources.BaseRectangle.GetHeight(); _ = height
                 var customScale float32 = 1.0; _ = customScale
                 var tempX float32 = </xsl:text><xsl:value-of select="$item/x"/><xsl:text>.0 * baseLayerScale; _ = tempX
                 var tempY float32 = </xsl:text><xsl:value-of select="$item/y"/><xsl:text>.0 * baseLayerScale; _ = tempY
                 var BaseX int = int(tempX); _ = BaseX
                 var BaseY int = int(tempY); _ = BaseY
-                if Java_SameArray(this.Globals.BaseGDGameLayerList.ObjectArray, this.NullUtil.NULL_OBJECT_ARRAY) {
+                if Java_SameArray(this.Globals.BaseGDGameLayerList.BasicArrayList_().ObjectArray, this.NullUtil.NULL_OBJECT_ARRAY) {
                     this.Globals.BaseGDGameLayerList.EnsureCapacity(1)
                 }
                 var Base *Base = func() *Base { value := any(this.GdObjectsFactory.BaseGDObjectFactory.Get(width, height, this.Globals.BASE_OBJECT_NAME)); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
@@ -128,7 +128,7 @@ func (this *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_
                 Base.CustomScale = customScale
                 var index int = this.Globals.BaseGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var BaseGDGameLayer *GDGameLayer = resources.BaseGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BASE_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Base, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = BaseGDGameLayer
+                var BaseGDGameLayer IGDGameLayer = resources.BaseGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BASE_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Base, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = BaseGDGameLayer
                 BaseGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.BaseGDGameLayerList.Add(BaseGDGameLayer)
                 this.Globals.BaseGDInstanceGDGameLayerList.Add(BaseGDGameLayer)

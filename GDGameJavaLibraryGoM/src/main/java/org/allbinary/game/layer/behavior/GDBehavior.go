@@ -45,6 +45,16 @@ var _ = unicode.IsDigit
 type GDBehavior struct {
 }
 
+// The Java class GDBehavior has subclasses so its variables are this interface
+type IGDBehavior interface {
+    GDBehavior_() *GDBehavior
+    Process(gameLayerList IBasicArrayList, index int, graphics IGraphics) bool
+}
+
+func (this *GDBehavior) GDBehavior_() *GDBehavior {
+    return this
+}
+
 
 func NewGDBehavior() *GDBehavior {
     this := &GDBehavior{}

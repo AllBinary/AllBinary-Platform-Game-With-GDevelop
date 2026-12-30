@@ -78,7 +78,7 @@ func (this *GDGameOverDialog) SetScore(score int) {
 }
 
 
-func (this *GDGameOverDialog) RetryClicked(state *GDInstructionState, layer *GDGameLayer) bool {
+func (this *GDGameOverDialog) RetryClicked(state *GDInstructionState, layer IGDGameLayer) bool {
         return this.Ready && layer.IsVisible() && state.TitleHit(layer, this.Bounds) == 0
 }
 

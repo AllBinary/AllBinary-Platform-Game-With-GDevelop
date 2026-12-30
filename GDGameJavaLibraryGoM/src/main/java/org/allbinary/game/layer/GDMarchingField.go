@@ -206,10 +206,10 @@ func (this *GDMarchingField) InitializeTerritory(border float64) {
         }
         this.TerritoryBorder = border
         this.Clear()
-        this.Stroke(0, 0, this.WidthField, 0, border, 1.5, false)
-        this.Stroke(this.WidthField, 0, this.WidthField, this.HeightField, border, 1.5, false)
-        this.Stroke(this.WidthField, this.HeightField, 0, this.HeightField, border, 1.5, false)
-        this.Stroke(0, this.HeightField, 0, 0, border, 1.5, false)
+        this.Stroke(0.0, 0.0, float64(this.WidthField), 0.0, border, 1.5, false)
+        this.Stroke(float64(this.WidthField), 0.0, float64(this.WidthField), float64(this.HeightField), border, 1.5, false)
+        this.Stroke(float64(this.WidthField), float64(this.HeightField), 0.0, float64(this.HeightField), border, 1.5, false)
+        this.Stroke(0.0, float64(this.HeightField), 0.0, 0.0, border, 1.5, false)
         this.Draw()
         this.UpdateHitboxes()
 }
@@ -255,7 +255,7 @@ func (this *GDMarchingField) Flood(originX float64, originY float64, limit float
             this.FloodQueue = make([]int, rows * columns)
         }
         var radius float64 = thickness / this.CellWidthField; _ = radius
-        var fillValue float64 = float64(func() int { if erase { return 0 }; return max(limit, radius * radius * 1024.0 * 1024.0) }()); _ = fillValue
+        var fillValue float64 = func() float64 { if erase { return 0 }; return max(limit, radius * radius * 1024.0 * 1024.0) }(); _ = fillValue
         var count int = this.Visit(int(int64(math.Floor(float64(originX / this.CellWidthField) + 0.5))), int(int64(math.Floor(float64(originY / this.CellHeightField) + 0.5))), limit, fillValue, erase, 0); _ = count
         if count == 0 {
             return
@@ -344,9 +344,9 @@ func GDMarchingField_Combine(old float64, value float64, operation string) float
             case "Multiplication":
                 return old * value
             case "Minimum":
-                return float64(min(old, value))
+                return min(old, value)
             default:
-                return float64(max(old, value))
+                return max(old, value)
         }
     panic("unreachable")
 }
@@ -356,7 +356,7 @@ func (this *GDMarchingField) Hill(centerX float64, centerY float64, height float
         if Java_SameObject(this, GDMarchingField_EMPTY) || radius <= 0.0 {
             return
         }
-        var peak float64 = float64(max(1.0, height)); _ = peak
+        var peak float64 = max(1.0, height); _ = peak
         var scale float64 = math.Log(float64(peak)) * this.CellWidthField * this.CellWidthField / (radius * radius); _ = scale
         var reach float64 = radius * cappingRatio; _ = reach
         var firstX int = max(0, int(math.Floor(float64((centerX - reach) / this.CellWidthField)))); _ = firstX
@@ -367,7 +367,7 @@ func (this *GDMarchingField) Hill(centerX float64, centerY float64, height float
             var dy float64 = float64(y) - centerY / this.CellHeightField; _ = dy
             for x := int(firstX); x <= lastX; x++ {
                 var dx float64 = float64(x) - centerX / this.CellWidthField; _ = dx
-                var distanceSquared float64 = float64(max(1.0 / float64((1024 * 1024)), dx * dx + dy * dy)); _ = distanceSquared
+                var distanceSquared float64 = max(1.0 / float64((1024 * 1024)), dx * dx + dy * dy); _ = distanceSquared
                 var strength float64 = opacity * peak * math.Exp(float64(-distanceSquared * scale)); _ = strength
                 this.SetGridValue(x, y, GDMarchingField_Combine(this.Values[y][x], strength, operation))
             }
@@ -382,8 +382,8 @@ func (this *GDMarchingField) Normal(pointX float64, pointY float64, component in
         if this.Rows() < 3 || this.Columns() < 3 {
             return float64(func() int { if component == 2 { return 1 }; return 0 }())
         }
-        var gridX float64 = float64(max(1, min(float64(this.Columns() - 2), pointX / this.CellWidthField))); _ = gridX
-        var gridY float64 = float64(max(1, min(float64(this.Rows() - 2), pointY / this.CellHeightField))); _ = gridY
+        var gridX float64 = max(1, min(float64(this.Columns() - 2), pointX / this.CellWidthField)); _ = gridX
+        var gridY float64 = max(1, min(float64(this.Rows() - 2), pointY / this.CellHeightField)); _ = gridY
         var column int = int(gridX); _ = column
         var row int = int(gridY); _ = row
         var nx float64 = 0.0; _ = nx
@@ -455,8 +455,8 @@ func NewGDMarchingField(width int, height int, cellWidth int, cellHeight int) *G
     this.initFields()
         this.WidthField = width
         this.HeightField = height
-        this.CellWidthField = float64(max(1, cellWidth))
-        this.CellHeightField = float64(max(1, cellHeight))
+        this.CellWidthField = max(1, cellWidth)
+        this.CellHeightField = max(1, cellHeight)
         this.Values = func() [][]float64 { array := make([][]float64, 1 + int(math.Ceil(float64(float64(height) / this.CellHeightField)))); for index := range array { array[index] = make([]float64, 1 + int(math.Ceil(float64(float64(width) / this.CellWidthField)))) }; return array }()
     return this
 }
@@ -491,15 +491,15 @@ func (this *GDMarchingField) Stroke_2(startX float64, startY float64, endX float
         var length2 float64 = dx * dx + dy * dy; _ = length2
         var r2 float64 = radius * radius; _ = r2
         var reach float64 = func() float64 { if cap_ <= 0.0 { return Double_POSITIVE_INFINITY }; return cap_ * radius }(); _ = reach
-        var firstX int = max(0, int(math.Ceil(float64((float64(min(startX, endX)) - reach) / this.CellWidthField)))); _ = firstX
-        var lastX int = min(len(this.Values[0]) - 1, int(math.Floor(float64((float64(max(startX, endX)) + reach) / this.CellWidthField)))); _ = lastX
-        var firstY int = max(0, int(math.Ceil(float64((float64(min(startY, endY)) - reach) / this.CellHeightField)))); _ = firstY
-        var lastY int = min(len(this.Values) - 1, int(math.Floor(float64((float64(max(startY, endY)) + reach) / this.CellHeightField)))); _ = lastY
+        var firstX int = max(0, int(math.Ceil(float64((min(startX, endX) - reach) / this.CellWidthField)))); _ = firstX
+        var lastX int = min(len(this.Values[0]) - 1, int(math.Floor(float64((max(startX, endX) + reach) / this.CellWidthField)))); _ = lastX
+        var firstY int = max(0, int(math.Ceil(float64((min(startY, endY) - reach) / this.CellHeightField)))); _ = firstY
+        var lastY int = min(len(this.Values) - 1, int(math.Floor(float64((max(startY, endY) + reach) / this.CellHeightField)))); _ = lastY
         for row := int(firstY); row <= lastY; row++ {
             var y float64 = float64(row) * this.CellHeightField - startY; _ = y
             for col := int(firstX); col <= lastX; col++ {
                 var x float64 = float64(col) * this.CellWidthField - startX; _ = x
-                var t float64 = float64(func() int { if length2 == 0.0 { return 0 }; return max(0, min(1.0, (x * dx + y * dy) / length2)) }()); _ = t
+                var t float64 = func() float64 { if length2 == 0.0 { return 0 }; return max(0, min(1.0, (x * dx + y * dy) / length2)) }(); _ = t
                 var a float64 = x - t * dx; _ = a
                 var b float64 = y - t * dy; _ = b
                 var d2 float64 = a * a + b * b; _ = d2
@@ -508,7 +508,7 @@ func (this *GDMarchingField) Stroke_2(startX float64, startY float64, endX float
                 }
                 var old float64 = float64(this.Values[row][col]); _ = old
                 var strength float64 = r2 / float64(max(d2, 0.000001)); _ = strength
-                var value float64 = func() float64 { if erase { return float64(min(old, d2 / r2)) }; return func() float64 { if additive { return old + strength }; return float64(max(old, strength)) }() }(); _ = value
+                var value float64 = func() float64 { if erase { return min(old, d2 / r2) }; return func() float64 { if additive { return old + strength }; return max(old, strength) }() }(); _ = value
                 if old != value {
                     this.Values[row][col] = value
                     this.Dirty = true
@@ -535,7 +535,7 @@ func (this *GDMarchingField) Spans(vertical bool) []int {
             if index >= strips {
                 break
             }
-            var fraction float64 = float64(min(1.0, (float64(math.Mod(float64(offset), float64(stride))) + 0.5) / stride)); _ = fraction
+            var fraction float64 = min(1.0, (float64(math.Mod(float64(offset), float64(stride))) + 0.5) / stride); _ = fraction
             var start int = -1; _ = start
             var previous float64 = 0.0; _ = previous
             var wasInside bool = false; _ = wasInside

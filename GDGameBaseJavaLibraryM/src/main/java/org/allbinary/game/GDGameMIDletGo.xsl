@@ -77,7 +77,7 @@ func (this *GDGameMIDlet) initFields() {
 }
 
 
-func NewGDGameMIDlet(clientInformationFactory *ClientInformationFactory) *GDGameMIDlet {
+func NewGDGameMIDlet(clientInformationFactory IClientInformationFactory) *GDGameMIDlet {
     this := &amp;GDGameMIDlet{}
         this.SpecialDemoGameMidlet = *NewSpecialDemoGameMidlet(clientInformationFactory, LicenseLoadingTypeFactory_GetIntance().OTHER, NewLicensedDemoSetupFactory(), NewLicenseCheckRunnableFactory())
         this.initFields()

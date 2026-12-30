@@ -68,7 +68,7 @@ type GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactor
 func (this *GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) initFields() {
     this.PointFactory = PointFactory_GetInstance()
     this.SpecialAnimationResources = GD0SpecialAnimationResources_GetInstance()
-    this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+    this.Scale = GD0LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = 1.0
     this.AnimationScale = 1
@@ -84,28 +84,13 @@ func NewGD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFac
 
 
 // throws Exception
-func (this *GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_1(level int) {
-        this.Init(ImageCacheFactory_GetInstance(), level)
-}
-
-// Java overloads of GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.init
-func (this *GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init(args ...any) {
-    for pass := 0; pass &lt; 2; pass++ {
-        if len(args) == 1 &amp;&amp; Java_IsArg[int](args[0], pass) {
-            this.Init_1(Java_Arg[int](args[0]))
-            return
-        }
-        if len(args) == 2 &amp;&amp; Java_IsArg[IImageCache](args[0], pass) &amp;&amp; Java_IsArg[int](args[1], pass) {
-            this.Init_2(Java_Arg[IImageCache](args[0]), Java_Arg[int](args[1]))
-            return
-        }
-    }
-    panic("No Java overload of GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.init for the arguments")
+func (this *GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init(level int) {
+        this.Init_Java(ImageCacheFactory_GetInstance(), level)
 }
 
 
 // throws Exception
-func (this *GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_2(imageCache IImageCache, level int) {
+func (this *GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_Java(imageCache IImageCache, level int) {
         if this.IsInitialized() {
             return
         }
@@ -203,7 +188,7 @@ type GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactor
 func (this *GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) initFields() {
     this.PointFactory = PointFactory_GetInstance()
     this.SpecialAnimationResources = GD1SpecialAnimationResources_GetInstance()
-    this.Scale = float32(GD1LayoutUtil_GetInstance().Scale)
+    this.Scale = GD1LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0)
     this.AnimationScale = 1
@@ -219,28 +204,13 @@ func NewGD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFac
 
 
 // throws Exception
-func (this *GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_1(level int) {
-        this.Init(ImageCacheFactory_GetInstance(), level)
-}
-
-// Java overloads of GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.init
-func (this *GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init(args ...any) {
-    for pass := 0; pass &lt; 2; pass++ {
-        if len(args) == 1 &amp;&amp; Java_IsArg[int](args[0], pass) {
-            this.Init_1(Java_Arg[int](args[0]))
-            return
-        }
-        if len(args) == 2 &amp;&amp; Java_IsArg[IImageCache](args[0], pass) &amp;&amp; Java_IsArg[int](args[1], pass) {
-            this.Init_2(Java_Arg[IImageCache](args[0]), Java_Arg[int](args[1]))
-            return
-        }
-    }
-    panic("No Java overload of GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.init for the arguments")
+func (this *GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init(level int) {
+        this.Init_Java(ImageCacheFactory_GetInstance(), level)
 }
 
 
 // throws Exception
-func (this *GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_2(imageCache IImageCache, level int) {
+func (this *GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_Java(imageCache IImageCache, level int) {
         if this.IsInitialized() {
             return
         }

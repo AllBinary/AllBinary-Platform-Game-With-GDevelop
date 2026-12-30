@@ -30,7 +30,7 @@ var _ = unicode.IsDigit
 
 // Single-page bitmap fonts. Layout uses BMFont advance and offset metrics. 
 type GDBitmapText struct {
-    Glyphs *HashMap
+    Glyphs *JavaTypedMap[int, []int]
     LineHeight int
     Wrap int
     AtlasWidth int
@@ -52,7 +52,7 @@ type GDBitmapText struct {
 var GDBitmapText_EMPTY *GDBitmapText = NewGDBitmapText()
 
 func (this *GDBitmapText) initFields() {
-    this.Glyphs = NewHashMap()
+    this.Glyphs = NewJavaTypedMap[int, []int]()
     
     
     
@@ -166,7 +166,7 @@ func (this *GDBitmapText) SetTint(color int) {
 func (this *GDBitmapText) WordWidth(start int) int {
         var length int = 0; _ = length
         for i := int(start); i < len(this.TextField) && !unicode.IsSpace(rune(this.TextField[i])); i++ {
-            var glyph []int = this.Glyphs.Get(int(rune(this.TextField[i]))); _ = glyph
+            var glyph []int = Java_CollectionValue[[]int](this.Glyphs.Get(int(rune(this.TextField[i])))); _ = glyph
             if glyph != nil {
                 length += glyph[6]
             }
@@ -178,7 +178,7 @@ func (this *GDBitmapText) WordWidth(start int) int {
 func (this *GDBitmapText) ColorGlyphs(symbols string, rgb int) {
         this.Outlined = func() string { if (rgb & 0xffffff) == 0xffffff { return symbols }; return "" }()
         for i := int(0); i < len(symbols); i++ {
-            var glyph []int = this.Glyphs.Get(int(rune(symbols[i]))); _ = glyph
+            var glyph []int = Java_CollectionValue[[]int](this.Glyphs.Get(int(rune(symbols[i])))); _ = glyph
             if glyph == nil {
                 continue
             }
@@ -208,7 +208,7 @@ func (this *GDBitmapText) SetText(value string) {
                     y += this.LineHeight
                     continue
                 }
-                var glyph []int = this.Glyphs.Get(int(letter)); _ = glyph
+                var glyph []int = Java_CollectionValue[[]int](this.Glyphs.Get(int(letter))); _ = glyph
                 if glyph == nil {
                     continue
                 }

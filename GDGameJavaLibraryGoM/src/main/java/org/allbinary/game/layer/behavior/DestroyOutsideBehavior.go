@@ -61,7 +61,7 @@ func NewDestroyOutsideBehavior() *DestroyOutsideBehavior {
 
 
 func (this *DestroyOutsideBehavior) Process_1(gameLayerList IBasicArrayList, index int, graphics IGraphics) bool {
-        return this.Process(gameLayerList, index, graphics, 0)
+        return this.Process(gameLayerList, index, graphics, 0.0)
 }
 
 // Java overloads of DestroyOutsideBehavior.process
@@ -87,21 +87,21 @@ func (this *DestroyOutsideBehavior) Process_2(gameLayerList IBasicArrayList, ind
 
 
 func (this *DestroyOutsideBehavior) Process_3(gameLayerList IBasicArrayList, index int, graphics IGraphics, border float64, sceneWidth int, sceneHeight int) bool {
-        var gameLayer *GDGameLayer = func() *GDGameLayer { value := any(gameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = gameLayer
-        var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+        var gameLayer IGDGameLayer = func() IGDGameLayer { value := any(gameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gameLayer
+        var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
         if gdObject == nil {
             return false
         }
-        if gdObject.XP > sceneWidth + gdObject.Width(graphics) + border {
+        if float64(gdObject.GDObject_().XP) > float64(sceneWidth + gdObject.Width(graphics)) + border {
             return true
         }
-        if gdObject.YP > sceneHeight + gdObject.Height(graphics) + border {
+        if float64(gdObject.GDObject_().YP) > float64(sceneHeight + gdObject.Height(graphics)) + border {
             return true
         }
-        if gdObject.YP + gdObject.Height(graphics) < -border {
+        if float64(gdObject.GDObject_().YP + gdObject.Height(graphics)) < -border {
             return true
         }
-        if gdObject.XP + gdObject.Width(graphics) < -border {
+        if float64(gdObject.GDObject_().XP + gdObject.Width(graphics)) < -border {
             return true
         }
         return false

@@ -67,7 +67,7 @@ type GD0SpecialAnimationBuilder struct {
     SmallIntegerSingletonFactory *SmallIntegerSingletonFactory
     GameGlobalsFactory *GameGlobalsFactory
     ObjectStrings *GDObjectStrings
-    GdNodeStatsFactory *BaseGDNodeStats
+    GdNodeStatsFactory IBaseGDNodeStats
     GdUtil *GDUtil
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
@@ -103,7 +103,7 @@ func (this *GD0SpecialAnimationBuilder) CreateSpecialAnimationImageResources() *
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + "GD0SpecialAnimationImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + "GD0SpecialAnimationImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
                 }
             }()
             tryControl1, tryResult1 = 1, GD0SpecialAnimationImageResources_GetInstanceOrCreate(); return
@@ -121,7 +121,7 @@ func (this *GD0SpecialAnimationBuilder) CreateSpecialAnimationTouchImageResource
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + "GD0SpecialAnimationTouchImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + "GD0SpecialAnimationTouchImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
                 }
             }()
             tryControl1, tryResult1 = 1, GD0SpecialAnimationTouchImageResources_GetInstanceOrCreate(); return
@@ -157,7 +157,7 @@ func (this *GD0SpecialAnimationBuilder) CreateGlobalSpecialAnimationImageResourc
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + "GDGlobalSpecialAnimationImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + "GDGlobalSpecialAnimationImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
                 }
             }()
             tryControl1, tryResult1 = 1, GDGlobalSpecialAnimationImageResources_GetInstanceOrCreate(); return
@@ -191,11 +191,11 @@ func NewGD0SpecialAnimationBuilder() *GD0SpecialAnimationBuilder {
     this := &amp;GD0SpecialAnimationBuilder{}
         this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
         this.initFields()
-        var scale float32 = float32(GD0LayoutUtil_GetInstance().Scale); _ = scale
+        var scale float32 = GD0LayoutUtil_GetInstance().Scale; _ = scale
         var scaleLayout int = 1; _ = scaleLayout
         var scaleTouchButtons float32 = 1.0; _ = scaleTouchButtons
         this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Append(":GD0SpecialAnimationBuilder scale: ").Appendfloat(scale)), this, this.CommonStrings.CONSTRUCTOR)
-        this.Globals.EventListenerInterfaceLastPoint = NewMouseBaseMotionGestureEventListener(this)
+        this.Globals.EventListenerInterfaceLastPoint = NewGD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener(this)
         this.Globals.LastPointGDNode = NewGD0SpecialAnimationBuilder_Anonymous1(this, NewGDNode(-14489))
         this.Globals.MouseButtonGDNode_19564 = NewGD0SpecialAnimationBuilder_Anonymous2(this, NewGDNode(-19564))
         var externalEventNodes *GD0SpecialAnimationExternalEventGDNodes; _ = externalEventNodes
@@ -208,7 +208,7 @@ func NewGD0SpecialAnimationBuilder() *GD0SpecialAnimationBuilder {
         var conditionNodes *GD0SpecialAnimationConditionGDNodes; _ = conditionNodes
         var otherEventNodes *GD0SpecialAnimationOtherEventGDNodes; _ = otherEventNodes
         var objectEventNodes *GD0SpecialAnimationObjectEventGDNodes; _ = objectEventNodes
-        var nodeArray []*GDNode = this.GameGlobals.NodeArray; _ = nodeArray
+        var nodeArray []IGDNode = this.GameGlobals.NodeArray; _ = nodeArray
         var size int = len(nodeArray); _ = size
         var globalImageResources *GDGlobalSpecialAnimationImageResources = this.CreateGlobalSpecialAnimationImageResources(); _ = globalImageResources
         var imageResources *GD0SpecialAnimationImageResources = this.CreateSpecialAnimationImageResources(); _ = imageResources
@@ -266,7 +266,7 @@ func (this *GD0SpecialAnimationBuilder) Build() {
                 }
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.PROCESS)
-            var scale float32 = float32(GD0LayoutUtil_GetInstance().Scale); _ = scale
+            var scale float32 = GD0LayoutUtil_GetInstance().Scale; _ = scale
             var scaleLayout int = 1; _ = scaleLayout
             var scaleTouchButtons float32 = 1.0; _ = scaleTouchButtons
             var tempGameLayerUtil *TempGameLayerUtil = TempGameLayerUtil_GetInstance(); _ = tempGameLayerUtil
@@ -287,7 +287,7 @@ func (this *GD0SpecialAnimationBuilder) Build() {
             GameInputProcessorUtil_Init(this.Globals.UnmappedInputProcessorArray)
             this.LogUtil.PutF("DepartScene - completed newCanvas is now false", this, this.CommonStrings.PROCESS)
             this.GameGlobalsFactory.NewCanvas = false
-            this.Globals.EventListenerInterfaceLastPoint.Initialized = true
+            this.Globals.EventListenerInterfaceLastPoint.GDMotionGestureEventListener_().Initialized = true
             return
         }(); tryControl1 == 1 {
             return
@@ -356,7 +356,7 @@ func NewGD0SpecialAnimationBuilder_Anonymous2(outer *GD0SpecialAnimationBuilder,
         }
 
         // throws Exception
-        func (jself *GD0SpecialAnimationBuilder_Anonymous2) ProcessReleased() bool {
+        func (jself *GD0SpecialAnimationBuilder_Anonymous2) ProcessReleased_1() bool {
             this := jself.Outer
             _ = this
             jfield_gdUtil := jself.jfield_gdUtil
@@ -366,7 +366,17 @@ func NewGD0SpecialAnimationBuilder_Anonymous2(outer *GD0SpecialAnimationBuilder,
                 return jfield_gameGlobals.NodeArray[jfield_gameGlobals.NODE_19564].ProcessReleased()
         }
 
-type MouseBaseMotionGestureEventListener struct {
+// Java overloads of GD0SpecialAnimationBuilder.processReleased
+func (this *GD0SpecialAnimationBuilder_Anonymous2) ProcessReleased(args ...any) bool {
+    for pass := 0; pass &lt; 2; pass++ {
+        if len(args) == 0 {
+            return this.ProcessReleased_1()
+        }
+    }
+    return this.GDNode.ProcessReleased(args...)
+}
+
+type GD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener struct {
     Outer *GD0SpecialAnimationBuilder
     GDMotionGestureEventListener
     GameGlobalsFactory *GameGlobalsFactory
@@ -374,13 +384,13 @@ type MouseBaseMotionGestureEventListener struct {
 }
 
 
-func (this *MouseBaseMotionGestureEventListener) initFields() {
+func (this *GD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
 }
 
-func NewMouseBaseMotionGestureEventListener(outer *GD0SpecialAnimationBuilder) *MouseBaseMotionGestureEventListener {
-    this := &amp;MouseBaseMotionGestureEventListener{}
+func NewGD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener(outer *GD0SpecialAnimationBuilder) *GD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener {
+    this := &amp;GD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener{}
     this.Outer = outer
     this.GDMotionGestureEventListener = *NewGDMotionGestureEventListener()
     this.initFields()
@@ -388,7 +398,7 @@ func NewMouseBaseMotionGestureEventListener(outer *GD0SpecialAnimationBuilder) *
 }
     
 
-    func (this *MouseBaseMotionGestureEventListener) OnMotionGestureEvent(motionGestureEvent *MotionGestureEvent) {
+    func (this *GD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener) OnMotionGestureEvent(motionGestureEvent *MotionGestureEvent) {
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
@@ -411,7 +421,7 @@ func NewMouseBaseMotionGestureEventListener(outer *GD0SpecialAnimationBuilder) *
     }
     
 
-    func (this *MouseBaseMotionGestureEventListener) OnScrolledMotionGestureEvent(motionGestureEvent *MotionGestureEvent) {
+    func (this *GD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener) OnScrolledMotionGestureEvent(motionGestureEvent *MotionGestureEvent) {
             this.Globals.ScrollingMotionEventListOfList[this.Globals.InUseScrollingMotionEventListIndex].Add(motionGestureEvent)
     }
 
@@ -464,7 +474,7 @@ type GD1SpecialAnimationBuilder struct {
     SmallIntegerSingletonFactory *SmallIntegerSingletonFactory
     GameGlobalsFactory *GameGlobalsFactory
     ObjectStrings *GDObjectStrings
-    GdNodeStatsFactory *BaseGDNodeStats
+    GdNodeStatsFactory IBaseGDNodeStats
     GdUtil *GDUtil
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
@@ -500,7 +510,7 @@ func (this *GD1SpecialAnimationBuilder) CreateSpecialAnimationImageResources() *
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + "GD1SpecialAnimationImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + "GD1SpecialAnimationImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
                 }
             }()
             tryControl1, tryResult1 = 1, GD1SpecialAnimationImageResources_GetInstanceOrCreate(); return
@@ -518,7 +528,7 @@ func (this *GD1SpecialAnimationBuilder) CreateSpecialAnimationTouchImageResource
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + "GD1SpecialAnimationTouchImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + "GD1SpecialAnimationTouchImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
                 }
             }()
             tryControl1, tryResult1 = 1, GD1SpecialAnimationTouchImageResources_GetInstanceOrCreate(); return
@@ -554,7 +564,7 @@ func (this *GD1SpecialAnimationBuilder) CreateGlobalSpecialAnimationImageResourc
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + "GDGlobalSpecialAnimationImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + "GDGlobalSpecialAnimationImageResources", this, this.CommonStrings.CONSTRUCTOR, e)
                 }
             }()
             tryControl1, tryResult1 = 1, GDGlobalSpecialAnimationImageResources_GetInstanceOrCreate(); return
@@ -588,11 +598,11 @@ func NewGD1SpecialAnimationBuilder() *GD1SpecialAnimationBuilder {
     this := &amp;GD1SpecialAnimationBuilder{}
         this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
         this.initFields()
-        var scale float32 = float32(GD1LayoutUtil_GetInstance().Scale); _ = scale
+        var scale float32 = GD1LayoutUtil_GetInstance().Scale; _ = scale
         var scaleLayout int = 1; _ = scaleLayout
         var scaleTouchButtons float32 = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0); _ = scaleTouchButtons
         this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Append(":GD1SpecialAnimationBuilder scale: ").Appendfloat(scale)), this, this.CommonStrings.CONSTRUCTOR)
-        this.Globals.EventListenerInterfaceLastPoint = NewMouseBaseMotionGestureEventListener(this)
+        this.Globals.EventListenerInterfaceLastPoint = NewGD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener(this)
         this.Globals.LastPointGDNode = NewGD1SpecialAnimationBuilder_Anonymous1(this, NewGDNode(-21310))
         this.Globals.MouseButtonGDNode_22392 = NewGD1SpecialAnimationBuilder_Anonymous2(this, NewGDNode(-22392))
         var externalEventNodes *GD1SpecialAnimationExternalEventGDNodes; _ = externalEventNodes
@@ -605,7 +615,7 @@ func NewGD1SpecialAnimationBuilder() *GD1SpecialAnimationBuilder {
         var conditionNodes *GD1SpecialAnimationConditionGDNodes; _ = conditionNodes
         var otherEventNodes *GD1SpecialAnimationOtherEventGDNodes; _ = otherEventNodes
         var objectEventNodes *GD1SpecialAnimationObjectEventGDNodes; _ = objectEventNodes
-        var nodeArray []*GDNode = this.GameGlobals.NodeArray; _ = nodeArray
+        var nodeArray []IGDNode = this.GameGlobals.NodeArray; _ = nodeArray
         var size int = len(nodeArray); _ = size
         var globalImageResources *GDGlobalSpecialAnimationImageResources = this.CreateGlobalSpecialAnimationImageResources(); _ = globalImageResources
         var imageResources *GD1SpecialAnimationImageResources = this.CreateSpecialAnimationImageResources(); _ = imageResources
@@ -659,7 +669,7 @@ func (this *GD1SpecialAnimationBuilder) Build() {
 <xsl:text>                }
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.PROCESS)
-            var scale float32 = float32(GD1LayoutUtil_GetInstance().Scale); _ = scale
+            var scale float32 = GD1LayoutUtil_GetInstance().Scale; _ = scale
             var scaleLayout int = 1; _ = scaleLayout
             var scaleTouchButtons float32 = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0); _ = scaleTouchButtons
             var tempGameLayerUtil *TempGameLayerUtil = TempGameLayerUtil_GetInstance(); _ = tempGameLayerUtil
@@ -672,7 +682,7 @@ func (this *GD1SpecialAnimationBuilder) Build() {
             GameInputProcessorUtil_Init(this.Globals.UnmappedInputProcessorArray)
             this.LogUtil.PutF("DepartScene - completed newCanvas is now false", this, this.CommonStrings.PROCESS)
             this.GameGlobalsFactory.NewCanvas = false
-            this.Globals.EventListenerInterfaceLastPoint.Initialized = true
+            this.Globals.EventListenerInterfaceLastPoint.GDMotionGestureEventListener_().Initialized = true
             return
         }(); tryControl1 == 1 {
             return
@@ -741,7 +751,7 @@ func NewGD1SpecialAnimationBuilder_Anonymous2(outer *GD1SpecialAnimationBuilder,
         }
 
         // throws Exception
-        func (jself *GD1SpecialAnimationBuilder_Anonymous2) ProcessReleased() bool {
+        func (jself *GD1SpecialAnimationBuilder_Anonymous2) ProcessReleased_1() bool {
             this := jself.Outer
             _ = this
             jfield_gdUtil := jself.jfield_gdUtil
@@ -751,7 +761,17 @@ func NewGD1SpecialAnimationBuilder_Anonymous2(outer *GD1SpecialAnimationBuilder,
                 return jfield_gameGlobals.NodeArray[jfield_gameGlobals.NODE_22392].ProcessReleased()
         }
 
-type MouseBaseMotionGestureEventListener struct {
+// Java overloads of GD1SpecialAnimationBuilder.processReleased
+func (this *GD1SpecialAnimationBuilder_Anonymous2) ProcessReleased(args ...any) bool {
+    for pass := 0; pass &lt; 2; pass++ {
+        if len(args) == 0 {
+            return this.ProcessReleased_1()
+        }
+    }
+    return this.GDNode.ProcessReleased(args...)
+}
+
+type GD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener struct {
     Outer *GD1SpecialAnimationBuilder
     GDMotionGestureEventListener
     GameGlobalsFactory *GameGlobalsFactory
@@ -759,13 +779,13 @@ type MouseBaseMotionGestureEventListener struct {
 }
 
 
-func (this *MouseBaseMotionGestureEventListener) initFields() {
+func (this *GD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.Globals = GD1SpecialAnimationGlobals_GetInstance()
 }
 
-func NewMouseBaseMotionGestureEventListener(outer *GD1SpecialAnimationBuilder) *MouseBaseMotionGestureEventListener {
-    this := &amp;MouseBaseMotionGestureEventListener{}
+func NewGD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener(outer *GD1SpecialAnimationBuilder) *GD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener {
+    this := &amp;GD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener{}
     this.Outer = outer
     this.GDMotionGestureEventListener = *NewGDMotionGestureEventListener()
     this.initFields()
@@ -773,7 +793,7 @@ func NewMouseBaseMotionGestureEventListener(outer *GD1SpecialAnimationBuilder) *
 }
     
 
-    func (this *MouseBaseMotionGestureEventListener) OnMotionGestureEvent(motionGestureEvent *MotionGestureEvent) {
+    func (this *GD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener) OnMotionGestureEvent(motionGestureEvent *MotionGestureEvent) {
             if tryControl1 := func() (tryControl1 int) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
@@ -796,7 +816,7 @@ func NewMouseBaseMotionGestureEventListener(outer *GD1SpecialAnimationBuilder) *
     }
     
 
-    func (this *MouseBaseMotionGestureEventListener) OnScrolledMotionGestureEvent(motionGestureEvent *MotionGestureEvent) {
+    func (this *GD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener) OnScrolledMotionGestureEvent(motionGestureEvent *MotionGestureEvent) {
             this.Globals.ScrollingMotionEventListOfList[this.Globals.InUseScrollingMotionEventListIndex].Add(motionGestureEvent)
     }
 

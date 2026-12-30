@@ -30,13 +30,13 @@ var _ = unicode.IsDigit
 
 // Shared state of the objective, inventory and pause panels in a scene. 
 type GDQuestUI struct {
-    Items *LinkedHashMap[string, *GDQuestUI_Item]
+    Items *JavaTypedMap[string, *GDQuestUI_Item]
     Enabled bool
 }
 
 
 func (this *GDQuestUI) initFields() {
-    this.Items = NewLinkedHashMap()
+    this.Items = NewJavaTypedMap[string, *GDQuestUI_Item]()
     
 }
 
@@ -47,9 +47,9 @@ func NewGDQuestUI() *GDQuestUI {
 }
 
 
-func (this *GDQuestUI) Panel(type_ string, title string, inventory string, w int, h int) *Panel {
+func (this *GDQuestUI) Panel(type_ string, title string, inventory string, w int, h int) *GDQuestUI_Panel {
         this.Enabled = true
-        return NewPanel(this, type_, title, inventory, w, h)
+        return NewGDQuestUI_Panel(this, type_, title, inventory, w, h)
 }
 
 
@@ -87,7 +87,7 @@ func (this *GDQuestUI) Process(data *GDInstruction, instruction string) bool {
             return true
         }
         if ("Inventories::SetIsItemEquipped" == instruction) {
-            var item *GDQuestUI_Item = this.Items.Get(data.Text(data.P(2))); _ = item
+            var item *GDQuestUI_Item = Java_CollectionValue[*GDQuestUI_Item](this.Items.Get(data.Text(data.P(2)))); _ = item
             if item == nil {
                 return false
             }
@@ -152,14 +152,14 @@ func (this *GDQuestUI_Item) initFields() {
         return this
     }
 
-type Panel struct {
+type GDQuestUI_Panel struct {
     Ui *GDQuestUI
     Type string
     Title string
     Inventory string
     Width int
     Height int
-    Tasks *LinkedHashMap[string, *Task]
+    Tasks *JavaTypedMap[string, *Task]
     Opened bool
     Interactive bool
     Closed int64
@@ -174,16 +174,16 @@ type Panel struct {
     Pointing bool
 }
 
-    var Panel_EMPTY *Panel = NewPanel(NewGDQuestUI(), "", "", "", 0, 0)
+    var GDQuestUI_Panel_EMPTY *GDQuestUI_Panel = NewGDQuestUI_Panel(NewGDQuestUI(), "", "", "", 0, 0)
 
-func (this *Panel) initFields() {
+func (this *GDQuestUI_Panel) initFields() {
         
         
         
         
         
         
-        this.Tasks = NewLinkedHashMap()
+        this.Tasks = NewJavaTypedMap[string, *Task]()
         
         this.Interactive = true
         this.Closed = int64(-1)
@@ -199,8 +199,8 @@ func (this *Panel) initFields() {
 }
     
 
-    func NewPanel(ui *GDQuestUI, type_ string, title string, inventory string, width int, height int) *Panel {
-        this := &Panel{}
+    func NewGDQuestUI_Panel(ui *GDQuestUI, type_ string, title string, inventory string, width int, height int) *GDQuestUI_Panel {
+        this := &GDQuestUI_Panel{}
         this.initFields()
             this.Ui = ui
             this.Type = type_
@@ -212,13 +212,13 @@ func (this *Panel) initFields() {
     }
     
 
-    func (this *Panel) Show(state *GDInstructionState, open bool) {
+    func (this *GDQuestUI_Panel) Show(state *GDInstructionState, open bool) {
             if this.Opened == open {
                 return
             }
             if ("PauseDialog" == this.Type) {
                 if open {
-                    this.PreviousScale = float64(state.TimeScale)
+                    this.PreviousScale = state.TimeScale
                 }
                 state.TimeScale = func() float64 { if open { return 0.0 }; return this.PreviousScale }()
             }
@@ -230,7 +230,7 @@ func (this *Panel) initFields() {
     
 
     // throws Exception
-    func (this *Panel) Input(data *GDInstruction, layer *GDGameLayer) {
+    func (this *GDQuestUI_Panel) Input(data *GDInstruction, layer IGDGameLayer) {
             var state *GDInstructionState = data.State; _ = state
             var frame int64 = state.FrameIndex(); _ = frame
             if frame == this.Sampled {
@@ -258,7 +258,7 @@ func (this *Panel) initFields() {
     
 
     // throws Exception
-    func (this *Panel) Process(data *GDInstruction, layer *GDGameLayer, op string) bool {
+    func (this *GDQuestUI_Panel) Process(data *GDInstruction, layer IGDGameLayer, op string) bool {
             var state *GDInstructionState = data.State; _ = state
             this.Input(data, layer)
             switch op {
@@ -283,7 +283,7 @@ func (this *Panel) initFields() {
                     this.Interactive = strings.EqualFold("yes", data.P(1))
                     break
                 case "StartMission":
-                    this.Banner = fmt.Sprint(data.Text(data.P(1))) + "  -  " + fmt.Sprint(data.Text(data.P(2)))
+                    this.Banner = data.Text(data.P(1)) + "  -  " + data.Text(data.P(2))
                     this.Until = time.Now().UnixMilli() + 4000
                     break
                 case "CompleteMission":
@@ -295,7 +295,7 @@ func (this *Panel) initFields() {
                     this.Tasks.Put(data.Text(data.P(1)), NewTask(data.Text(data.P(2)), int(data.N(func() int { if mission { return 4 }; return 3 }())), func() int { if mission { return int(data.N(5)) }; return 0 }()))
                     break
                 case "AddObjectiveProgress", "CompleteObjective", "SetMissionProgress", "AddMissionProgress":
-                    var task *Task = this.Tasks.Get(data.Text(data.P(1))); _ = task
+                    var task *Task = Java_CollectionValue[*Task](this.Tasks.Get(data.Text(data.P(1)))); _ = task
                     if task == nil {
                         return false
                     }
@@ -326,7 +326,7 @@ func (this *Panel) initFields() {
     }
     
 
-    func (this *Panel) Paint(graphics IGraphics, x int, y int) {
+    func (this *GDQuestUI_Panel) Paint(graphics IGraphics, x int, y int) {
             if strings.HasSuffix(this.Type, "Dialog") && !this.Opened {
                 return
             }

@@ -53,7 +53,7 @@ func (this *GDTwodBehavior2) initFields() {
 }
 
 
-func NewGDTwodBehavior2(animationBehavior *GDAnimationBehaviorBase) *GDTwodBehavior2 {
+func NewGDTwodBehavior2(animationBehavior IGDAnimationBehaviorBase) *GDTwodBehavior2 {
     this := &GDTwodBehavior2{}
         this.GDTwodBehavior = *NewGDTwodBehavior(animationBehavior)
         this.initFields()

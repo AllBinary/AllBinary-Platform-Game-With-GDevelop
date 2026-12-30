@@ -48,7 +48,7 @@ type GDNodeStatsFactory struct {
     CallStackGDNodeStats *CallStackGDNodeStats
 }
 
-var GDNodeStatsFactory_Instance *BaseGDNodeStats = NewBaseGDNodeStats()
+var GDNodeStatsFactory_Instance IBaseGDNodeStats = NewBaseGDNodeStats()
 
 func (this *GDNodeStatsFactory) initFields() {
     this.CallCountGDNodeStats = NewCallCountGDNodeStats()
@@ -63,7 +63,7 @@ func NewGDNodeStatsFactory() *GDNodeStatsFactory {
 }
 
 
-func GDNodeStatsFactory_GetInstance() *BaseGDNodeStats {
+func GDNodeStatsFactory_GetInstance() IBaseGDNodeStats {
         return GDNodeStatsFactory_Instance
 }
 

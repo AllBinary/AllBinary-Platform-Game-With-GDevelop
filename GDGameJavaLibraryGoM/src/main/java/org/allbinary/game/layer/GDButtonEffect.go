@@ -158,7 +158,7 @@ func (this *GDButtonEffect) Ease(t float64) float64 {
 
 
 // throws Exception
-func (this *GDButtonEffect) Update(layer *GDGameLayer, next string, requested string, now int64, easing string, millis int64) {
+func (this *GDButtonEffect) Update(layer IGDGameLayer, next string, requested string, now int64, easing string, millis int64) {
         var changed bool = !(next == this.State); _ = changed
         if changed {
             this.Duration = func() int64 { if (len(this.State) == 0) { return 0 }; return millis }()
@@ -167,7 +167,7 @@ func (this *GDButtonEffect) Update(layer *GDGameLayer, next string, requested st
             this.Easing = easing
             this.TargetField = requested
             if strings.HasSuffix(this.Mode, "ButtonAnimationName") {
-                if !(len(requested) == 0) && layer.GdObject.SetAnimation(layer.GdObject.GetAnimation(requested)) {
+                if !(len(requested) == 0) && layer.GDGameLayer_().GdObject.SetAnimation(layer.GDGameLayer_().GdObject.GetAnimation(requested)) {
                     layer.ResetAnimation()
                 }
                 return
@@ -182,19 +182,19 @@ func (this *GDButtonEffect) Update(layer *GDGameLayer, next string, requested st
         } else if this.Duration == 0 {
             return
         }
-        var elapsed int64 = int64(max(0, now - this.Start)); _ = elapsed
+        var elapsed int64 = max(0, now - this.Start); _ = elapsed
         if elapsed >= this.Duration {
             this.Duration = 0
         }
         var progress float64 = func() float64 { if this.Duration == 0 { return 1.0 }; return this.Ease(float64(elapsed) / float64(this.Duration)) }(); _ = progress
         this.ValueField = this.From + (this.To - this.From) * progress
         if strings.HasSuffix(this.Mode, "ButtonAngleTween") {
-            layer.GdObject.SetAngle(int16(int64(math.Floor(float64(this.ValueField) + 0.5))), layer)
+            layer.GDGameLayer_().GdObject.SetAngle(int16(int64(math.Floor(float64(this.ValueField) + 0.5))), layer)
             return
         }
         if strings.HasSuffix(this.Mode, "ButtonScaleTween") {
-            layer.GdObject.ScaleX = float32(this.ValueField)
-            layer.GdObject.ScaleY = float32(this.ValueField)
+            layer.GDGameLayer_().GdObject.GDObject_().ScaleX = float32(this.ValueField)
+            layer.GDGameLayer_().GdObject.GDObject_().ScaleY = float32(this.ValueField)
         }
         if strings.HasSuffix(this.Mode, "ButtonColorTintTween") {
             this.ColorField = 0
@@ -208,13 +208,13 @@ func (this *GDButtonEffect) Update(layer *GDGameLayer, next string, requested st
 }
 
 
-func (this *GDButtonEffect) Rasterize(layer *GDGameLayer) {
+func (this *GDButtonEffect) Rasterize(layer IGDGameLayer) {
         if len(this.Source) == 0 {
             return
         }
         var scale bool = strings.HasSuffix(this.Mode, "ButtonScaleTween"); _ = scale
-        this.DrawWidth = max(1, func() any { if scale { return int(int64(math.Floor(float64(float64(this.Width) * this.ValueField) + 0.5))) }; return layer.GdObject.Width }())
-        this.DrawHeight = max(1, func() any { if scale { return int(int64(math.Floor(float64(float64(this.Height) * this.ValueField) + 0.5))) }; return layer.GdObject.Height }())
+        this.DrawWidth = max(1, func() int { if scale { return int(int64(math.Floor(float64(float64(this.Width) * this.ValueField) + 0.5))) }; return layer.GDGameLayer_().GdObject.GDObject_().Width }())
+        this.DrawHeight = max(1, func() int { if scale { return int(int64(math.Floor(float64(float64(this.Height) * this.ValueField) + 0.5))) }; return layer.GDGameLayer_().GdObject.GDObject_().Height }())
         var count int = this.DrawWidth * this.DrawHeight; _ = count
         if len(this.Output) < count {
             this.Output = make([]int, count)

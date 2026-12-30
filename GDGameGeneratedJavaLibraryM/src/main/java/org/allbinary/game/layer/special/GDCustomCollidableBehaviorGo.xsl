@@ -101,11 +101,11 @@ func (this *GDCustomCollidableBehavior) Collide(ownerLayer ICollidableCompositeL
             var groupInterfaceArray []*Group = collisionLayer.GetGroupInterface(); _ = groupInterfaceArray
             var size int = len(groupInterfaceArray); _ = size
             var indexOfGroup int; _ = indexOfGroup
-            var node *GDNode; _ = node
+            var node IGDNode; _ = node
             for index := int(0); index &lt; size; index++ {
                 indexOfGroup = this.ConditionWIthGroupActions.GroupWithActionsList.IndexOf(groupInterfaceArray[index])
                 if indexOfGroup &gt;= 0 {
-                    node = (func() *GDNode { value := any(this.ConditionWIthGroupActions.ActionForGroupsList.Get(indexOfGroup)); if value == nil { var zero *GDNode; return zero }; return value.(*GDNode) }())
+                    node = (func() IGDNode { value := any(this.ConditionWIthGroupActions.ActionForGroupsList.Get(indexOfGroup)); if value == nil { var zero IGDNode; return zero }; return value.(IGDNode) }())
                     if true {
                         panic(errors.New(fmt.Sprint()))
                     }

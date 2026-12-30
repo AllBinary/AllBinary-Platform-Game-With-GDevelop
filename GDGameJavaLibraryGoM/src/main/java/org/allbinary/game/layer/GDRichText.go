@@ -50,7 +50,7 @@ type GDRichText struct {
 }
 
 var GDRichText_NONE *GDRichText = NewGDRichText()
-var GDRichText_Renderer *GDRichText_Renderer = NewGDRichText_Renderer()
+var GDRichText_Renderer *GDRichText__Renderer = NewGDRichText__Renderer()
 
 func (this *GDRichText) initFields() {
     
@@ -79,7 +79,7 @@ func NewGDRichText() *GDRichText {
 }
 
 
-func GDRichText_Install(renderer *GDRichText_Renderer) {
+func GDRichText_Install(renderer *GDRichText__Renderer) {
         GDRichText_Renderer = renderer
 }
 
@@ -123,21 +123,21 @@ func GDRichText_Rgb(value string) int {
 }
 
 
-func (this *GDRichText) Paint(graphics IGraphics, layer *GDGameLayer, x int, y int) bool {
+func (this *GDRichText) Paint(graphics IGraphics, layer IGDGameLayer, x int, y int) bool {
         return GDRichText_Renderer.Paint(this, graphics, layer, x, y)
 }
 
-type GDRichText_Renderer struct {
+type GDRichText__Renderer struct {
 }
 
 
-func NewGDRichText_Renderer() *GDRichText_Renderer {
-    this := &GDRichText_Renderer{}
+func NewGDRichText__Renderer() *GDRichText__Renderer {
+    this := &GDRichText__Renderer{}
     return this
 }
     
 
-    func (this *GDRichText_Renderer) Paint(style *GDRichText, graphics IGraphics, layer *GDGameLayer, x int, y int) bool {
+    func (this *GDRichText__Renderer) Paint(style *GDRichText, graphics IGraphics, layer IGDGameLayer, x int, y int) bool {
             return false
     }
 

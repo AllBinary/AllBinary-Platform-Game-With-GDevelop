@@ -851,11 +851,11 @@ type GDGameGlobals struct {
     PARAM_NODE_22450 int
     PARAM_NODE_22453 int
     MAX_NODES int
-    NodeArray []*GDNode
+    NodeArray []IGDNode
     ChannelSoundArray []IBasicArrayList
     SPRITE string
     TEXTOBJECT__TEXT string
-    EventListenerInterfaceLastPoint *GDMotionGestureEventListener
+    EventListenerInterfaceLastPoint IGDMotionGestureEventListener
     ScoreLong int64
     DifficultyNominator int
     DefaultDenominator int
@@ -863,7 +863,7 @@ type GDGameGlobals struct {
     Player_hold_num0_key string
     Player_turnright_key string
     Player_turnleft_key string
-    TempGameLayerArray []*GDGameLayer
+    TempGameLayerArray []IGDGameLayer
     CreationIndex []int
     LayerManagerEventListener ILayerManagerEventListener
 }
@@ -1611,7 +1611,7 @@ func (this *GDGameGlobals) initFields() {
     this.PARAM_NODE_22450 = 719
     this.PARAM_NODE_22453 = 720
     this.MAX_NODES = 721
-    this.NodeArray = make([]*GDNode, this.MAX_NODES)
+    this.NodeArray = make([]IGDNode, this.MAX_NODES)
     this.ChannelSoundArray = make([]IBasicArrayList, 16)
     this.SPRITE = "Sprite"
     this.TEXTOBJECT__TEXT = "TextObject::Text"
@@ -1623,7 +1623,7 @@ func (this *GDGameGlobals) initFields() {
     this.Player_hold_num0_key = this.StringUtil.EMPTY_STRING
     this.Player_turnright_key = this.StringUtil.EMPTY_STRING
     this.Player_turnleft_key = this.StringUtil.EMPTY_STRING
-    this.TempGameLayerArray = make([]*GDGameLayer, 51)
+    this.TempGameLayerArray = make([]IGDGameLayer, 51)
     this.CreationIndex = make([]int, 26)
     
 }

@@ -49,6 +49,17 @@ type GDSceneGlobals struct {
     UnmappedInputProcessorArray []IGameInputProcessor
 }
 
+// The Java class GDSceneGlobals has subclasses so its variables are this interface
+type IGDSceneGlobals interface {
+    GDSceneGlobals_() *GDSceneGlobals
+    Deactivate()
+    Activate()
+}
+
+func (this *GDSceneGlobals) GDSceneGlobals_() *GDSceneGlobals {
+    return this
+}
+
 var GDSceneGlobals_ACTIVE *ThreadLocal = NewThreadLocal()
 
 func (this *GDSceneGlobals) initFields() {
@@ -77,8 +88,8 @@ func (this *GDSceneGlobals) Deactivate() {
 }
 
 
-func GDSceneGlobals_Current() *GDSceneGlobals {
-        var globals *GDSceneGlobals = GDSceneGlobals_ACTIVE.Get(); _ = globals
+func GDSceneGlobals_Current() IGDSceneGlobals {
+        var globals IGDSceneGlobals = Java_CollectionValue[IGDSceneGlobals](GDSceneGlobals_ACTIVE.Get()); _ = globals
         if globals == nil {
             panic(errors.New(fmt.Sprint("No active GDevelop scene")))
         }

@@ -90,7 +90,7 @@ func (this *GDCharacterSelector) Find(id string) int {
 
 
 // throws Exception
-func (this *GDCharacterSelector) Add(state *GDInstructionState, card *Card) {
+func (this *GDCharacterSelector) Add(state *GDInstructionState, card *GDCharacterSelector_Card) {
         /* Otherwise - statement - ForEachStmt */
         var index int = this.Find(card.Id); _ = index
         if index < 0 {
@@ -101,7 +101,7 @@ func (this *GDCharacterSelector) Add(state *GDInstructionState, card *Card) {
 }
 
 
-func (this *GDCharacterSelector) Confirm(card *Card, frame int64) {
+func (this *GDCharacterSelector) Confirm(card *GDCharacterSelector_Card, frame int64) {
         if card.Locked {
             this.LockedChoiceField = card.Id
             this.LockedFrame = frame
@@ -112,7 +112,7 @@ func (this *GDCharacterSelector) Confirm(card *Card, frame int64) {
 }
 
 
-func (this *GDCharacterSelector) Input(state *GDInstructionState, layer *GDGameLayer) {
+func (this *GDCharacterSelector) Input(state *GDInstructionState, layer IGDGameLayer) {
         var frame int64 = state.FrameIndex(); _ = frame
         if this.InputFrame == frame || this.Cards.IsEmpty() || !layer.IsVisible() {
             return
@@ -131,7 +131,7 @@ func (this *GDCharacterSelector) Input(state *GDInstructionState, layer *GDGameL
 
 
 // throws Exception
-func (this *GDCharacterSelector) Process(data *GDInstruction, layer *GDGameLayer, operation string) bool {
+func (this *GDCharacterSelector) Process(data *GDInstruction, layer IGDGameLayer, operation string) bool {
         var frame int64 = data.State.FrameIndex(); _ = frame
         if ("WasItemSelected" == operation) || ("WasLockedItemChosen" == operation) {
             this.Input(data.State, layer)
@@ -139,14 +139,14 @@ func (this *GDCharacterSelector) Process(data *GDInstruction, layer *GDGameLayer
         }
         var id string = data.Text(data.P(1)); _ = id
         if ("AddItem" == operation) {
-            this.Add(data.State, NewCard(id, data.Text(data.P(2)), data.Text(data.P(3)), data.Text(data.P(4))))
+            this.Add(data.State, NewGDCharacterSelector_Card(id, data.Text(data.P(2)), data.Text(data.P(3)), data.Text(data.P(4))))
             return true
         }
         var index int = this.Find(id); _ = index
         if index < 0 {
             return false
         }
-        var card *Card = this.Cards.Get(index); _ = card
+        var card *GDCharacterSelector_Card = Java_CollectionValue[*GDCharacterSelector_Card](this.Cards.Get(index)); _ = card
         switch operation {
             case "SetItemStats":
                 for i := int(0); i < len(card.Stats); i++ {
@@ -221,7 +221,7 @@ func (this *GDCharacterSelector) Paint(g IGraphics, x int, y int) {
                 if max(delta, -(delta)) >= this.Cards.Size() {
                     continue
                 }
-                var card *Card = this.Cards.Get(math.FloorMod(this.FocusedField + delta, this.Cards.Size())); _ = card
+                var card *GDCharacterSelector_Card = Java_CollectionValue[*GDCharacterSelector_Card](this.Cards.Get(Java_FloorMod(this.FocusedField + delta, this.Cards.Size()))); _ = card
                 var mid int = center + delta * 258; _ = mid
                 var top int = y + 128 + 28 * max(delta, -(delta)); _ = top
                 var width int = func() int { if delta == 0 { return 268 }; return 190 }(); _ = width
@@ -229,7 +229,7 @@ func (this *GDCharacterSelector) Paint(g IGraphics, x int, y int) {
                 GDSettingsDialog_Box(g, mid - width / 2 - 3, top - 3, width + 6, height + 6, func() int { if delta == 0 { return 0xe9c064 }; return 0x344869 }())
                 GDSettingsDialog_Box(g, mid - width / 2, top, width, height, 0x223957)
                 if len(card.Images) > 0 {
-                    var image *GDWorldImage = card.Images[int(((time.Now().UnixMilli() / 120) % int64(len(card.Images))))]; _ = image
+                    var image *GDWorldImage = card.Images[int(((time.Now().UnixMilli() / 120) % len(card.Images)))]; _ = image
                     var size int = func() int { if delta == 0 { return 128 }; return 92 }(); _ = size
                     var imageWidth int = image.GetSource().GetWidth(); _ = imageWidth
                     var imageHeight int = image.GetSource().GetHeight(); _ = imageHeight
@@ -263,7 +263,7 @@ func (this *GDCharacterSelector) Paint(g IGraphics, x int, y int) {
         }
 }
 
-type Card struct {
+type GDCharacterSelector_Card struct {
     Id string
     Name string
     Description string
@@ -275,7 +275,7 @@ type Card struct {
 }
 
 
-func (this *Card) initFields() {
+func (this *GDCharacterSelector_Card) initFields() {
         
         
         
@@ -287,8 +287,8 @@ func (this *Card) initFields() {
 }
     
 
-    func NewCard(id string, name string, description string, animation string) *Card {
-        this := &Card{}
+    func NewGDCharacterSelector_Card(id string, name string, description string, animation string) *GDCharacterSelector_Card {
+        this := &GDCharacterSelector_Card{}
         this.initFields()
             this.Id = id
             this.Name = name

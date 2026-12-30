@@ -127,11 +127,21 @@
             <copygo dir="${mydev}/workinggo/j2me/games/GameSoundsJavaLibraryGoM/src/main/java" includes="org/allbinary/media/audio/CompositeSound.go"/>
             <copygo dir="${mydev}/workinggo/j2me/input/TouchButtonBaseJavaLibraryGoM/src/main/java" includes="org/allbinary/input/motion/button/BaseTouchInput.go"/>
             <copygo dir="${mydev}/workinggo/j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryGoM/src/main/java" includes="**/*.go"/>
+            <copygo dir="${mydev}/workgo/j2me/GDDesktopSupportGoM/src/main/java" includes="java/lang/JavaRuntimeSceneValues.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/media/graphics/animation/image/AllBinaryJ2SEImageAnimationRotationJavaLibraryGoM/src/main/java" includes="**/*.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/media/sound/MusicJ2MEJavaLibraryGoM/src/main/java" includes="**/*.go"/>
+            <copygo dir="${mydev}/workinggo/physics/FrictionJavaLibraryGoM/src/main/java" includes="**/FrictionData.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/games/TickableJavaLibraryGoM/src/main/java" includes="**/NullTickable.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/media/graphics/geography/GeographicPathFindingLibraryGoM/src/main/java" includes="**/PathFindingInfo.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/media/graphics/geography/map/GeographicMapLibraryGoM/src/main/java" includes="**/GeographicMapCellHistory.go,**/DropCellPositionHistory.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/media/graphics/geography/map/BasicTopViewGeographicMapJavaLibraryGoM/src/main/java" includes="**/*.go"/>
+            <copygo dir="${mydev}/AllBinary-Platform-Integrationgo/graphics/layer/TiledJSONJavaLibraryGoM/src/main/java" includes="**/*.go"/>
             <copygo dir="${mydev}/working_thirdpartygo/physics/jbox2d/jbox2d-libraryGo/src/main/java" includes="**/*.go"/>
             <copygo dir="${mydev}/AllBinary-Platform-Integrationgo/data/json/json-20230227Go/src/main/java" includes="**/*.go"/>
             <copygo dir="${mydev}/workinggo/j2me/media/graphics/ImageCacheLazyJ2MEJavaLibraryGoM/src/main/java" includes="**/*.go"/>
-            <copygo dir="${mydev}/workinggo/j2me/games/strategy/rts/RTSGameJavaLibraryGoM/src/main/java" includes="**/*.go"/>
-            <copygo dir="${mydev}/workinggo/j2me/games/strategy/rts/AdvancedRTSGameJavaLibraryGoM/src/main/java" includes="**/*.go"/>
+            <!-- Only the waypoint, map and flag dependencies belong in the desktop scene package. -->
+            <copygo dir="${mydev}/workinggo/j2me/games/strategy/rts/RTSGameJavaLibraryGoM/src/main/java" includes="**/BuildMenuCompositeInterface.go,**/Capital.go,**/FakeLayerManager.go,**/GeographicMapCellPositionArea.go,**/GeographicMapCellPositionAreaBase.go,**/GeographicMapCellPositionAreaInterface.go,**/LayerInterfaceFactoryImageItem.go,**/LinePathAnimation.go,**/NullPathFindingLayer.go,**/NullRTSFormInputFactory.go,**/PathFindingLayerInterface.go,**/PlayerOwnedRTSLayers.go,**/RTSFormInput.go,**/RTSInterface.go,**/RTSLayer.go,**/RTSLayer2LogHelper.go,**/RTSLayerUtil.go,**/RTSPlayerLayerInterface.go,**/SelectionHudPaintable.go,**/SteeringVisitor.go,**/Waypoint2LogHelper.go,**/WaypointBase.go,**/WaypointBehaviorBase.go,**/WaypointLayerInterface.go,**/WaypointLogHelper.go,**/WaypointPathRunnable.go,**/WaypointPathRunnableBase.go,**/WaypointRunnableLogHelper.go"/>
+            <copygo dir="${mydev}/workinggo/j2me/games/strategy/rts/AdvancedRTSGameJavaLibraryGoM/src/main/java" includes="**/CustomMapGenerator.go,**/FlagGameResources.go,**/PrimaryWaypointHelper.go,**/RTSLayerEvent.go,**/SensorAction.go,**/SensorActionFactory.go,**/UnitWaypointStrings.go,**/Waypoint.go,**/WaypointEventListenerInterface.go"/>
             <copygo dir="${mydev}/workinggo/j2me/games/arcade/platformer/TopViewGameBehaviorJavaLibraryGoM/src/main/java" includes="**/*.go"/>
             <copygo dir="${mydev}/workinggo/j2me/media/graphics/geography/map/RaceTrackGeographicMapLibraryGoM/src/main/java" includes="**/*.go"/>
             <copygo dir="${mydev}/GDGamesP/platform/j2se/GDGameJ2SEWithSWTGoM/src/main/java" includes="**/*.go"/>

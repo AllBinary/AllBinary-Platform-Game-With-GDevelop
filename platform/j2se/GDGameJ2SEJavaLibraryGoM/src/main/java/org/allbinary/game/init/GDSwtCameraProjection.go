@@ -111,7 +111,7 @@ func (this *GDSwtCameraProjection) RotateSlider(graphics IGraphics, zoom float64
             var swt *SwtDisplayGraphics = func() *SwtDisplayGraphics { value := any(graphics); if value == nil { var zero *SwtDisplayGraphics; return zero }; return value.(*SwtDisplayGraphics) }(); _ = swt
             var util *GDUtil = GDUtil_GetInstance(); _ = util
             var scale float32 = float32(zoom); _ = scale
-            matrix.SetElements(scale, 0.0, 0.0, scale, util.SceneWindowWidth() * (1.0 - scale) / 2, util.SceneWindowHeight() * (1.0 - scale) / 2)
+            matrix.SetElements(scale, 0.0, 0.0, scale, float32(util.SceneWindowWidth()) * (1.0 - scale) / 2.0, float32(util.SceneWindowHeight()) * (1.0 - scale) / 2.0)
             matrix.Translate(float32(centerX), float32(centerY))
             matrix.Rotate(float32(angle))
             matrix.Translate(float32(-centerX), float32(-centerY))
@@ -147,7 +147,7 @@ func (this *GDSwtCameraProjection) Reflect(graphics IGraphics, zoom float64, y i
             }()
             var util *GDUtil = GDUtil_GetInstance(); _ = util
             var scale float32 = float32(zoom); _ = scale
-            matrix.SetElements(scale, 0.0, 0.0, -scale, util.SceneWindowWidth() * (1.0 - scale) / 2, util.SceneWindowHeight() * (1.0 - scale) / 2 + float32((2 * y + height)) * scale)
+            matrix.SetElements(scale, 0.0, 0.0, -scale, float32(util.SceneWindowWidth()) * (1.0 - scale) / 2.0, float32(util.SceneWindowHeight()) * (1.0 - scale) / 2.0 + float32((2 * y + height)) * scale)
             (func() *SwtDisplayGraphics { value := any(graphics); if value == nil { var zero *SwtDisplayGraphics; return zero }; return value.(*SwtDisplayGraphics) }()).G.SetTransform(matrix)
             return
         }(); tryControl1 == 1 {
@@ -167,7 +167,7 @@ func (this *GDSwtCameraProjection) Transform(graphics IGraphics, zoom float64) {
             }()
             var util *GDUtil = GDUtil_GetInstance(); _ = util
             var scale float32 = float32(zoom); _ = scale
-            matrix.SetElements(scale, 0.0, 0.0, scale, util.SceneWindowWidth() * (1.0 - scale) / 2, util.SceneWindowHeight() * (1.0 - scale) / 2)
+            matrix.SetElements(scale, 0.0, 0.0, scale, float32(util.SceneWindowWidth()) * (1.0 - scale) / 2.0, float32(util.SceneWindowHeight()) * (1.0 - scale) / 2.0)
             (func() *SwtDisplayGraphics { value := any(graphics); if value == nil { var zero *SwtDisplayGraphics; return zero }; return value.(*SwtDisplayGraphics) }()).G.SetTransform(matrix)
             return
         }(); tryControl1 == 1 {

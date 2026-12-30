@@ -43,8 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDGlobals struct {
-    ExtensionNodes *HashMap
-    ImplicitStructureStrings *HashMap
+    ExtensionNodes *JavaTypedMap[string, IGDNode]
+    ImplicitStructureStrings *JavaTypedMap[string, string]
     SelectedLeaderboardIndex int
     HighScoresTitle string
     HighScoresNameArray []string
@@ -53,25 +53,59 @@ type GDGlobals struct {
     ListenerX float64
     ListenerY float64
     ListenerZ float64
-    PendingSoundPositions *HashMap
+    PendingSoundPositions *JavaTypedMap[int, []float64]
     SongShare int
     SoundShare int
-    SongVolumes *HashMap
-    SoundChannels *HashMap
-    MusicChannels *HashMap
+    SongVolumes *JavaTypedMap[*PlayerComposite, int]
+    SoundChannels *JavaTypedMap[int, *Channel]
+    MusicChannels *JavaTypedMap[int, *Channel]
     LoadedSounds IHashSet
-    ExtensionSounds *HashMap
-    ExtraChannels *HashMap
+    ExtensionSounds *JavaTypedMap[string, ISound]
+    ExtraChannels *JavaTypedMap[int, IBasicArrayList]
     NullUtil *NullUtil
     ArrayUtil *ArrayUtil
     GroupFactory *GroupFactory
     CommonStrings *CommonStrings
 }
 
+// The Java class GDGlobals has subclasses so its variables are this interface
+type IGDGlobals interface {
+    GDGlobals_() *GDGlobals
+    RegisterExtensionNode(name string, node IGDNode)
+    ExtensionNode(name string, registry any) IGDNode
+    PositionSound(index int, x float64, y float64, z float64)
+    MoveListener(x float64, y float64, z float64)
+    MasterVolume() float64
+    SetPlaybackVolume(player *PlayerComposite, requested int)
+    SetSongVolume(player *PlayerComposite, requested int)
+    SongLevel(requested int) int
+    SetVolumeShares(songShare int, soundShare int)
+    SetMasterVolume(value float64)
+    PlayExtensionSound(args ...any)
+    PrepareAudio(sound ISound) *PlayerComposite
+    IncludeLoadedAudio(sounds IBasicArrayList)
+    UnloadAllAudio(channels []IBasicArrayList)
+    UnloadAudio(sound ISound)
+    MusicPaused(index int) bool
+    MusicPlaying(index int) bool
+    SoundPaused(index int) bool
+    SoundStopped(index int) bool
+    ChannelIndex(expression IGDNode, argument string) int
+    ChannelList(channels []IBasicArrayList, index int) IBasicArrayList
+    StopSoundChannel(index int)
+    StopMusicChannel(index int)
+    TrackSound(index int, player *PlayerComposite, volume int)
+    TrackMusic(index int, player *PlayerComposite, volume int)
+}
+
+func (this *GDGlobals) GDGlobals_() *GDGlobals {
+    return this
+}
+
 
 func (this *GDGlobals) initFields() {
-    this.ExtensionNodes = NewHashMap()
-    this.ImplicitStructureStrings = NewHashMap()
+    this.ExtensionNodes = NewJavaTypedMap[string, IGDNode]()
+    this.ImplicitStructureStrings = NewJavaTypedMap[string, string]()
     
     this.HighScoresTitle = ""
     this.HighScoresNameArray = make([]string, 0)
@@ -80,15 +114,15 @@ func (this *GDGlobals) initFields() {
     
     
     
-    this.PendingSoundPositions = NewHashMap()
+    this.PendingSoundPositions = NewJavaTypedMap[int, []float64]()
     this.SongShare = 100
     this.SoundShare = 100
-    this.SongVolumes = NewHashMap()
-    this.SoundChannels = NewHashMap()
-    this.MusicChannels = NewHashMap()
+    this.SongVolumes = NewJavaTypedMap[*PlayerComposite, int]()
+    this.SoundChannels = NewJavaTypedMap[int, *Channel]()
+    this.MusicChannels = NewJavaTypedMap[int, *Channel]()
     this.LoadedSounds = NewHashSet()
-    this.ExtensionSounds = NewHashMap()
-    this.ExtraChannels = NewHashMap()
+    this.ExtensionSounds = NewJavaTypedMap[string, ISound]()
+    this.ExtraChannels = NewJavaTypedMap[int, IBasicArrayList]()
     this.NullUtil = NullUtil_GetInstance()
     this.ArrayUtil = ArrayUtil_GetInstance()
     this.GroupFactory = GroupFactory_GetInstance()
@@ -102,7 +136,7 @@ func NewGDGlobals() *GDGlobals {
 }
 
 
-func (this *GDGlobals) RegisterExtensionNode(name string, node *GDNode) {
+func (this *GDGlobals) RegisterExtensionNode(name string, node IGDNode) {
         if node != nil {
             this.ExtensionNodes.Put(name, node)
         }
@@ -110,16 +144,16 @@ func (this *GDGlobals) RegisterExtensionNode(name string, node *GDNode) {
 
 
 // throws Exception
-func (this *GDGlobals) ExtensionNode(name string, registry any) *GDNode {
+func (this *GDGlobals) ExtensionNode(name string, registry any) IGDNode {
         if this.ExtensionNodes.ContainsKey(name) {
             return this.ExtensionNodes.Get(name)
         }
-        return func() *GDNode { value := any(Java_ClassGetField(reflect.TypeOf(registry), name).Get(registry)); if value == nil { var zero *GDNode; return zero }; return value.(*GDNode) }()
+        return func() IGDNode { value := any(reflect.TypeOf(registry).GetField(name).Get(registry)); if value == nil { var zero IGDNode; return zero }; return value.(IGDNode) }()
 }
 
 
 func (this *GDGlobals) PositionSound(index int, x float64, y float64, z float64) {
-        var sound *Channel = this.SoundChannels.Get(index); _ = sound
+        var sound *Channel = Java_CollectionValue[*Channel](this.SoundChannels.Get(index)); _ = sound
         if sound == nil {
             this.PendingSoundPositions.Put(index, []float64{x, y, z})
             return
@@ -179,7 +213,7 @@ func (this *GDGlobals) SetVolumeShares(songShare int, soundShare int) {
 
 
 func (this *GDGlobals) SetMasterVolume(value float64) {
-        this.MasterVolumeField = float64(max(0, min(100.0, value)))
+        this.MasterVolumeField = max(0, min(100.0, value))
         /* Otherwise - statement - ForEachStmt */
         /* Otherwise - statement - ForEachStmt */
 }
@@ -249,6 +283,13 @@ func (this *GDGlobals) UnloadAllAudio(channels []IBasicArrayList) {
 }
 
 
+func GDGlobals_RemoveChannels(channels *JavaTypedMap[int, *Channel], player Player) {
+        var matching IHashSet = NewHashSet(); _ = matching
+        /* Otherwise - statement - ForEachStmt */
+        /* Otherwise - statement - ForEachStmt */
+}
+
+
 // throws Exception
 func (this *GDGlobals) UnloadAudio(sound ISound) {
         this.LoadedSounds.Remove(sound)
@@ -256,8 +297,8 @@ func (this *GDGlobals) UnloadAudio(sound ISound) {
             return
         }
         var player Player = sound.GetPlayerP(); _ = player
-        this.SoundChannels.Values().RemoveIf(NewGDGlobals_Anonymous1(this, player, NewPredicate[*Channel]()))
-        this.MusicChannels.Values().RemoveIf(NewGDGlobals_Anonymous2(this, player, NewPredicate[*Channel]()))
+        GDGlobals_RemoveChannels(this.SoundChannels, player)
+        GDGlobals_RemoveChannels(this.MusicChannels, player)
         this.SongVolumes.Remove(player)
         player.Stop()
         player.Deallocate()
@@ -267,25 +308,25 @@ func (this *GDGlobals) UnloadAudio(sound ISound) {
 
 
 func (this *GDGlobals) MusicPaused(index int) bool {
-        var music *Channel = this.MusicChannels.Get(index); _ = music
+        var music *Channel = Java_CollectionValue[*Channel](this.MusicChannels.Get(index)); _ = music
         return music != nil && music.Paused
 }
 
 
 func (this *GDGlobals) MusicPlaying(index int) bool {
-        var music *Channel = this.MusicChannels.Get(index); _ = music
+        var music *Channel = Java_CollectionValue[*Channel](this.MusicChannels.Get(index)); _ = music
         return music != nil && !music.Paused && music.Player.GetState() == Player_STARTED
 }
 
 
 func (this *GDGlobals) SoundPaused(index int) bool {
-        var channel *Channel = this.SoundChannels.Get(index); _ = channel
+        var channel *Channel = Java_CollectionValue[*Channel](this.SoundChannels.Get(index)); _ = channel
         return channel != nil && channel.Paused
 }
 
 
 func (this *GDGlobals) SoundStopped(index int) bool {
-        var channel *Channel = this.SoundChannels.Get(index); _ = channel
+        var channel *Channel = Java_CollectionValue[*Channel](this.SoundChannels.Get(index)); _ = channel
         if channel == nil {
             return true
         }
@@ -297,7 +338,7 @@ func (this *GDGlobals) SoundStopped(index int) bool {
 }
 
 
-func (this *GDGlobals) ChannelIndex(expression *GDNode, argument string) int {
+func (this *GDGlobals) ChannelIndex(expression IGDNode, argument string) int {
         var objects []any = []any{"", argument}; _ = objects
         expression.ProcessExtensionParams(objects, make([]int, 2), make([]int64, 2), make([]float32, 2))
         return Java_NumberIntValue((func() any { value := any(expression.GetReturnValue()); if value == nil { var zero any; return zero }; return value.(any) }()))
@@ -320,7 +361,7 @@ func (this *GDGlobals) ChannelList(channels []IBasicArrayList, index int) IBasic
 
 // throws Exception
 func (this *GDGlobals) StopSoundChannel(index int) {
-        var channel *Channel = this.SoundChannels.Remove(index); _ = channel
+        var channel *Channel = Java_CollectionValue[*Channel](this.SoundChannels.Remove(index)); _ = channel
         if channel != nil {
             channel.Player.Stop()
         }
@@ -329,7 +370,7 @@ func (this *GDGlobals) StopSoundChannel(index int) {
 
 // throws Exception
 func (this *GDGlobals) StopMusicChannel(index int) {
-        var channel *Channel = this.MusicChannels.Remove(index); _ = channel
+        var channel *Channel = Java_CollectionValue[*Channel](this.MusicChannels.Remove(index)); _ = channel
         if channel != nil {
             channel.Player.Stop()
         }
@@ -351,14 +392,14 @@ func GDGlobals_Pitch(channel *Channel) float64 {
 func GDGlobals_ApplyPitch(player *PlayerComposite, pitch float64) {
         var control Control = player.GetControl("RateControl"); _ = control
         if func() bool { _, ok := any(control).(RateControl); return ok }() {
-            (func() RateControl { value := any(control); if value == nil { var zero RateControl; return zero }; return value.(RateControl) }()).SetRate(int(int64(math.Floor(float64(max(0.5, float64(min(4.0, pitch))) * 100000) + 0.5))))
+            (func() RateControl { value := any(control); if value == nil { var zero RateControl; return zero }; return value.(RateControl) }()).SetRate(int(int64(math.Floor(float64(max(0.5, min(4.0, pitch)) * 100000) + 0.5))))
         }
 }
 
 
 func (this *GDGlobals) TrackSound(index int, player *PlayerComposite, volume int) {
         this.SoundChannels.Put(index, NewChannel(this, player, volume))
-        var pending []float64 = this.PendingSoundPositions.Remove(index); _ = pending
+        var pending []float64 = Java_CollectionValue[[]float64](this.PendingSoundPositions.Remove(index)); _ = pending
         if pending != nil {
             this.PositionSound(index, pending[0], pending[1], pending[2])
         }
@@ -369,52 +410,6 @@ func (this *GDGlobals) TrackMusic(index int, player *PlayerComposite, volume int
         this.SongVolumes.Put(player, volume)
         this.MusicChannels.Put(index, NewChannel(this, player, volume))
 }
-
-// Java anonymous class body: new Predicate() { ... }
-type GDGlobals_Anonymous1 struct {
-    Predicate
-    Outer *GDGlobals
-    jcapture_player Player
-}
-
-func NewGDGlobals_Anonymous1(outer *GDGlobals, jcapture_player Player, base *Predicate) *GDGlobals_Anonymous1 {
-    this := &GDGlobals_Anonymous1{}
-    this.Predicate = *base
-    this.Outer = outer
-    this.jcapture_player = jcapture_player
-    return this
-}
-
-        func (jself *GDGlobals_Anonymous1) Test(channel *Channel) bool {
-            this := jself.Outer
-            _ = this
-            player := jself.jcapture_player
-            _ = player
-                return channel.Player == player
-        }
-
-// Java anonymous class body: new Predicate() { ... }
-type GDGlobals_Anonymous2 struct {
-    Predicate
-    Outer *GDGlobals
-    jcapture_player Player
-}
-
-func NewGDGlobals_Anonymous2(outer *GDGlobals, jcapture_player Player, base *Predicate) *GDGlobals_Anonymous2 {
-    this := &GDGlobals_Anonymous2{}
-    this.Predicate = *base
-    this.Outer = outer
-    this.jcapture_player = jcapture_player
-    return this
-}
-
-        func (jself *GDGlobals_Anonymous2) Test(channel *Channel) bool {
-            this := jself.Outer
-            _ = this
-            player := jself.jcapture_player
-            _ = player
-                return channel.Player == player
-        }
 
 // Sound and music channels have separate identifiers and persist across scenes.
 type Channel struct {

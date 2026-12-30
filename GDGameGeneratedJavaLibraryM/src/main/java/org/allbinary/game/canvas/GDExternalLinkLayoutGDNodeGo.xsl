@@ -107,13 +107,13 @@ func (this *GD0Game0ExternalLinkLayoutGDNode) Init(imageResources *GD0SpecialAni
                 }
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
-            var scale float32 = float32(GD0LayoutUtil_GetInstance().Scale); _ = scale
+            var scale float32 = GD0LayoutUtil_GetInstance().Scale; _ = scale
             var scaleLayout int = 1; _ = scaleLayout
             var scaleTouchButtons float32 = 1.0; _ = scaleTouchButtons
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_106] != nil {
                 panic(errors.New(fmt.Sprint("106")))
             }
-            var NODE_106 *GDNode = NewGD0Game0ExternalLinkLayoutGDNode_Anonymous1(this, NewGDNode(106)); _ = NODE_106
+            var NODE_106 IGDNode = NewGD0Game0ExternalLinkLayoutGDNode_Anonymous1(this, NewGDNode(106)); _ = NODE_106
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_106] = NODE_106
             this.Globals.LandscapeBasesGDNode = NODE_106
             this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.CONSTRUCTOR)
@@ -470,13 +470,13 @@ func (this *GD0Game1ExternalLinkLayoutGDNode) Init(imageResources *GD0SpecialAni
                 }
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
-            var scale float32 = float32(GD0LayoutUtil_GetInstance().Scale); _ = scale
+            var scale float32 = GD0LayoutUtil_GetInstance().Scale; _ = scale
             var scaleLayout int = 1; _ = scaleLayout
             var scaleTouchButtons float32 = 1.0; _ = scaleTouchButtons
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_7074] != nil {
                 panic(errors.New(fmt.Sprint("7074")))
             }
-            var NODE_7074 *GDNode = NewGD0Game1ExternalLinkLayoutGDNode_Anonymous1(this, NewGDNode(7074)); _ = NODE_7074
+            var NODE_7074 IGDNode = NewGD0Game1ExternalLinkLayoutGDNode_Anonymous1(this, NewGDNode(7074)); _ = NODE_7074
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_7074] = NODE_7074
             this.Globals.PortraitBasesGDNode = NODE_7074
             this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.CONSTRUCTOR)

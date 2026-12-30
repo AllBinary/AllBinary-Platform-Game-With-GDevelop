@@ -37,7 +37,7 @@ type GDPhysicsPool struct {
     Vectors int
 }
 
-// Implements *IWorldPool
+// Implements IWorldPool
 
 
 func (this *GDPhysicsPool) initFields() {
@@ -84,28 +84,15 @@ func (this *GDPhysicsPool) PushRot(count int) {
 }
 
 
-func (this *GDPhysicsPool) PopVec2_1() *Vec2 {
+func (this *GDPhysicsPool) PopVec2() *Vec2 {
         if this.Vectors == this.VectorStack.Size() {
             this.VectorStack.Add(NewVec2())
         }
         return this.VectorStack.Get(Java_PostIncrement(&this.Vectors))
 }
 
-// Java overloads of GDPhysicsPool.popVec2
-func (this *GDPhysicsPool) PopVec2(args ...any) any {
-    for pass := 0; pass < 2; pass++ {
-        if len(args) == 0 {
-            return this.PopVec2_1()
-        }
-        if len(args) == 1 && Java_IsArg[int](args[0], pass) {
-            return this.PopVec2_2(Java_Arg[int](args[0]))
-        }
-    }
-    panic("No Java overload of GDPhysicsPool.popVec2 for the arguments")
-}
 
-
-func (this *GDPhysicsPool) PopVec2_2(count int) []*Vec2 {
+func (this *GDPhysicsPool) PopVec2Array(count int) []*Vec2 {
         var values []*Vec2 = make([]*Vec2, count); _ = values
         for index := int(0); index < count; index++ {
             values[index] = this.PopVec2()
@@ -122,61 +109,48 @@ func (this *GDPhysicsPool) PushVec2(count int) {
 }
 
 
-func (this *GDPhysicsPool) GetPolyContactStack() *IDynamicStack[*Contact] {
+func (this *GDPhysicsPool) GetPolyContactStack() IDynamicStack[IContact] {
         return this.Pool.GetPolyContactStack()
 }
 
 
-func (this *GDPhysicsPool) GetCircleContactStack() *IDynamicStack[*Contact] {
+func (this *GDPhysicsPool) GetCircleContactStack() IDynamicStack[IContact] {
         return this.Pool.GetCircleContactStack()
 }
 
 
-func (this *GDPhysicsPool) GetPolyCircleContactStack() *IDynamicStack[*Contact] {
+func (this *GDPhysicsPool) GetPolyCircleContactStack() IDynamicStack[IContact] {
         return this.Pool.GetPolyCircleContactStack()
 }
 
 
-func (this *GDPhysicsPool) GetEdgeCircleContactStack() *IDynamicStack[*Contact] {
+func (this *GDPhysicsPool) GetEdgeCircleContactStack() IDynamicStack[IContact] {
         return this.Pool.GetEdgeCircleContactStack()
 }
 
 
-func (this *GDPhysicsPool) GetEdgePolyContactStack() *IDynamicStack[*Contact] {
+func (this *GDPhysicsPool) GetEdgePolyContactStack() IDynamicStack[IContact] {
         return this.Pool.GetEdgePolyContactStack()
 }
 
 
-func (this *GDPhysicsPool) GetChainCircleContactStack() *IDynamicStack[*Contact] {
+func (this *GDPhysicsPool) GetChainCircleContactStack() IDynamicStack[IContact] {
         return this.Pool.GetChainCircleContactStack()
 }
 
 
-func (this *GDPhysicsPool) GetChainPolyContactStack() *IDynamicStack[*Contact] {
+func (this *GDPhysicsPool) GetChainPolyContactStack() IDynamicStack[IContact] {
         return this.Pool.GetChainPolyContactStack()
 }
 
 
-func (this *GDPhysicsPool) PopVec3_1() *Vec3 {
+func (this *GDPhysicsPool) PopVec3() *Vec3 {
         return this.Pool.PopVec3()
 }
 
-// Java overloads of GDPhysicsPool.popVec3
-func (this *GDPhysicsPool) PopVec3(args ...any) any {
-    for pass := 0; pass < 2; pass++ {
-        if len(args) == 0 {
-            return this.PopVec3_1()
-        }
-        if len(args) == 1 && Java_IsArg[int](args[0], pass) {
-            return this.PopVec3_2(Java_Arg[int](args[0]))
-        }
-    }
-    panic("No Java overload of GDPhysicsPool.popVec3 for the arguments")
-}
 
-
-func (this *GDPhysicsPool) PopVec3_2(count int) []*Vec3 {
-        return this.Pool.PopVec3(count)
+func (this *GDPhysicsPool) PopVec3Array(count int) []*Vec3 {
+        return this.Pool.PopVec3Array(count)
 }
 
 
@@ -185,26 +159,13 @@ func (this *GDPhysicsPool) PushVec3(count int) {
 }
 
 
-func (this *GDPhysicsPool) PopMat22_1() *Mat22 {
+func (this *GDPhysicsPool) PopMat22() *Mat22 {
         return this.Pool.PopMat22()
 }
 
-// Java overloads of GDPhysicsPool.popMat22
-func (this *GDPhysicsPool) PopMat22(args ...any) any {
-    for pass := 0; pass < 2; pass++ {
-        if len(args) == 0 {
-            return this.PopMat22_1()
-        }
-        if len(args) == 1 && Java_IsArg[int](args[0], pass) {
-            return this.PopMat22_2(Java_Arg[int](args[0]))
-        }
-    }
-    panic("No Java overload of GDPhysicsPool.popMat22 for the arguments")
-}
 
-
-func (this *GDPhysicsPool) PopMat22_2(count int) []*Mat22 {
-        return this.Pool.PopMat22(count)
+func (this *GDPhysicsPool) PopMat22Array(count int) []*Mat22 {
+        return this.Pool.PopMat22Array(count)
 }
 
 
@@ -223,26 +184,13 @@ func (this *GDPhysicsPool) PushMat33(count int) {
 }
 
 
-func (this *GDPhysicsPool) PopAABB_1() *AABB {
+func (this *GDPhysicsPool) PopAABB() *AABB {
         return this.Pool.PopAABB()
 }
 
-// Java overloads of GDPhysicsPool.popAABB
-func (this *GDPhysicsPool) PopAABB(args ...any) any {
-    for pass := 0; pass < 2; pass++ {
-        if len(args) == 0 {
-            return this.PopAABB_1()
-        }
-        if len(args) == 1 && Java_IsArg[int](args[0], pass) {
-            return this.PopAABB_2(Java_Arg[int](args[0]))
-        }
-    }
-    panic("No Java overload of GDPhysicsPool.popAABB for the arguments")
-}
 
-
-func (this *GDPhysicsPool) PopAABB_2(count int) []*AABB {
-        return this.Pool.PopAABB(count)
+func (this *GDPhysicsPool) PopAABBArray(count int) []*AABB {
+        return this.Pool.PopAABBArray(count)
 }
 
 

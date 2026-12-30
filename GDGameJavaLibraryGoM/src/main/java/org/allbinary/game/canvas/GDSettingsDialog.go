@@ -101,7 +101,7 @@ func NewGDSettingsDialog(pause bool, freeze bool, save bool, closeOnEscape bool,
 func (this *GDSettingsDialog) Add(state *GDInstructionState, item *GDSettingsDialog_Item, caption string, category string) {
         /* Otherwise - statement - ForEachStmt */
         var shared *GDSettingsDialog_Item = state.Dialogs.Register(state, this, item); _ = shared
-        this.Rows.Add(NewGDSettingsDialog_Row(shared, caption, category))
+        this.Rows.Add(NewRow(shared, caption, category))
         if !this.Categories.Contains(category) {
             this.Categories.Add(category)
         }
@@ -132,7 +132,7 @@ func (this *GDSettingsDialog) Describe(id string, text string) {
 }
 
 
-func (this *GDSettingsDialog) Reset(layer *GDGameLayer) {
+func (this *GDSettingsDialog) Reset(layer IGDGameLayer) {
         this.Rows.Clear()
         this.Categories.Clear()
         this.LastInput = int64(-1)
@@ -144,10 +144,10 @@ func (this *GDSettingsDialog) Reset(layer *GDGameLayer) {
 }
 
 
-func (this *GDSettingsDialog) Open(state *GDInstructionState, layer *GDGameLayer) {
+func (this *GDSettingsDialog) Open(state *GDInstructionState, layer IGDGameLayer) {
         if !layer.IsVisible() && this.Freeze {
-            this.PreviousScale = float64(state.TimeScale)
-            state.TimeScale = 0
+            this.PreviousScale = state.TimeScale
+            state.TimeScale = 0.0
         }
         if !this.Pause {
             state.Dialogs.Active = this.Storage
@@ -162,7 +162,7 @@ func (this *GDSettingsDialog) Open(state *GDInstructionState, layer *GDGameLayer
 }
 
 
-func (this *GDSettingsDialog) Close(state *GDInstructionState, layer *GDGameLayer) {
+func (this *GDSettingsDialog) Close(state *GDInstructionState, layer IGDGameLayer) {
         if this.Freeze {
             state.TimeScale = this.PreviousScale
         }
@@ -209,14 +209,14 @@ func (this *GDSettingsDialog) Count() int {
             return 0
         }
         var count int = 0; _ = count
-        var category string = this.Categories.Get(this.PageField); _ = category
+        var category string = Java_CollectionValue[string](this.Categories.Get(this.PageField)); _ = category
         /* Otherwise - statement - ForEachStmt */
         return count
 }
 
 
-func (this *GDSettingsDialog) Row(index int) *GDSettingsDialog_Row {
-        var category string = this.Categories.Get(this.PageField); _ = category
+func (this *GDSettingsDialog) Row(index int) *Row {
+        var category string = Java_CollectionValue[string](this.Categories.Get(this.PageField)); _ = category
         var current int = 0; _ = current
         /* Otherwise - statement - ForEachStmt */
         panic(errors.New(fmt.Sprint("Settings row " + fmt.Sprint(index))))
@@ -243,7 +243,7 @@ func GDSettingsDialog_Contains(bounds []int, offset int, x int, y int) bool {
 
 // throws Exception
 func (this *GDSettingsDialog) Adjust(state *GDInstructionState, item *GDSettingsDialog_Item, desired float64) {
-        var previous float64 = float64(item.Value); _ = previous
+        var previous float64 = item.Value; _ = previous
         item.Assign(desired)
         if previous != item.Value {
             this.ChangedField = state.FrameIndex()
@@ -265,7 +265,7 @@ func (this *GDSettingsDialog) Select(state *GDInstructionState, index int) {
 
 
 // throws Exception
-func (this *GDSettingsDialog) Input(state *GDInstructionState, layer *GDGameLayer) {
+func (this *GDSettingsDialog) Input(state *GDInstructionState, layer IGDGameLayer) {
         var frame int64 = state.FrameIndex(); _ = frame
         if this.LastInput == frame {
             return
@@ -334,19 +334,19 @@ func (this *GDSettingsDialog) Input(state *GDInstructionState, layer *GDGameLaye
         }
         var item *GDSettingsDialog_Item = this.Row(this.Selection).Item; _ = item
         if item.Kind == GDSettingsDialog_TOGGLE {
-            this.Adjust(state, item, func() int { if item.Value >= 0.5 { return 0 }; return 1 }())
+            this.Adjust(state, item, float64(func() int { if item.Value >= 0.5 { return 0 }; return 1 }()))
         } else if item.Kind == GDSettingsDialog_CHOICE {
             var step int = func() int { if previous || hit && px < left + width * 3 / 5 { return -1 }; return 1 }(); _ = step
             var size int = len(item.Choices); _ = size
             if size > 0 {
-                this.Adjust(state, item, (int(item.Value) + size + step) % size)
+                this.Adjust(state, item, float64((int(item.Value) + size + step) % size))
             }
         } else if hit {
             var sliderLeft int = left + width / 2; _ = sliderLeft
             var fraction float64 = float64((px - sliderLeft)) / float64(max(1, width / 2 - 100)); _ = fraction
-            this.Adjust(state, item, item.Low + (item.High - item.Low) * max(0, min(1.0, fraction)))
+            this.Adjust(state, item, item.Low + (item.High - item.Low) * float64(max(0, min(1.0, fraction))))
         } else if !confirm {
-            this.Adjust(state, item, item.Value + (func() any { if previous { return -item.Step }; return item.Step }()))
+            this.Adjust(state, item, item.Value + (func() float64 { if previous { return -item.Step }; return item.Step }()))
         }
 }
 
@@ -408,7 +408,7 @@ func (this *GDSettingsDialog) Paint(graphics IGraphics, x int, y int) {
                 }
                 GDSettingsDialog_Box(graphics, x + this.Bounds[15], y + this.Bounds[16], this.Bounds[17], this.Bounds[18], 0x804666)
                 GDSettingsDialog_Center(graphics, this.ResetLabel, x + this.Bounds[15] + this.Bounds[17] / 2, y + this.Bounds[16] + this.Bounds[18] / 2)
-                if this.Count() > 0 && !this.Row(this.Selection).Description.IsEmpty() && width > 700 {
+                if this.Count() > 0 && !(len(this.Row(this.Selection).Description) == 0) && width > 700 {
                     graphics.SetFont(Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_PLAIN, 18))
                     GDSettingsDialog_Text(graphics, this.Row(this.Selection).Description, x + this.Bounds[15] + this.Bounds[17] + 14, y + this.Bounds[16] + this.Bounds[18] / 2, 0xbbcde4)
                     graphics.SetFont(Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_BOLD, 22))
@@ -424,13 +424,13 @@ func (this *GDSettingsDialog) Paint(graphics IGraphics, x int, y int) {
                 if this.Pause {
                     GDSettingsDialog_Center(graphics, this.Buttons[i], left + w / 2, middle)
                 } else {
-                    var row *GDSettingsDialog_Row = this.Row(i); _ = row
+                    var row *Row = this.Row(i); _ = row
                     var item *GDSettingsDialog_Item = row.Item; _ = item
                     GDSettingsDialog_Text(graphics, row.Caption, left + 16, middle, 0xffffff)
                     if item.Kind == GDSettingsDialog_SLIDER {
                         var track int = left + w / 2; _ = track
                         var range_ int = w / 2 - 100; _ = range_
-                        var fill int = int(int64(math.Floor(float64(range_ * (item.Value - item.Low) / max(0.000001, item.High - item.Low)) + 0.5))); _ = fill
+                        var fill int = int(int64(math.Floor(float64(float64(range_) * (item.Value - item.Low) / float64(max(0.000001, item.High - item.Low))) + 0.5))); _ = fill
                         GDSettingsDialog_Box(graphics, track, middle - 4, range_, 8, 0x101c2b)
                         if fill > 0 {
                             GDSettingsDialog_Box(graphics, track, middle - 4, fill, 8, 0x88d9ed)
@@ -442,7 +442,7 @@ func (this *GDSettingsDialog) Paint(graphics IGraphics, x int, y int) {
                         GDSettingsDialog_Box(graphics, left + w - 108, top + 14, 90, h - 28, func() int { if item.Value >= 0.5 { return 0x267958 }; return 0x536079 }())
                         GDSettingsDialog_Center(graphics, item.Label(), left + w - 63, middle)
                     } else {
-                        GDSettingsDialog_Center(graphics, "<  " + fmt.Sprint(item.Label()) + "  >", left + 3 * w / 4, middle)
+                        GDSettingsDialog_Center(graphics, "<  " + item.Label() + "  >", left + 3 * w / 4, middle)
                     }
                 }
             }
@@ -452,41 +452,41 @@ func (this *GDSettingsDialog) Paint(graphics IGraphics, x int, y int) {
         }
 }
 
-type GDSettingsDialog_Values struct {
-    Settings *HashMap
+type Values struct {
+    Settings *JavaTypedMap[string, *GDSettingsDialog_Item]
     Active string
     Client AbeClientInformationInterface
 }
 
 
-func (this *GDSettingsDialog_Values) initFields() {
-        this.Settings = NewHashMap()
+func (this *Values) initFields() {
+        this.Settings = NewJavaTypedMap[string, *GDSettingsDialog_Item]()
         this.Active = ""
         
 }
 
-func NewGDSettingsDialog_Values() *GDSettingsDialog_Values {
-    this := &GDSettingsDialog_Values{}
+func NewValues() *Values {
+    this := &Values{}
     this.initFields()
     return this
 }
     
 
-    func (this *GDSettingsDialog_Values) Bind(client AbeClientInformationInterface) {
+    func (this *Values) Bind(client AbeClientInformationInterface) {
             this.Client = client
     }
     
 
-    func (this *GDSettingsDialog_Values) Clear() {
+    func (this *Values) Clear() {
             this.Settings.Clear()
             this.Active = ""
     }
     
 
     // throws Exception
-    func (this *GDSettingsDialog_Values) Register(state *GDInstructionState, dialog *GDSettingsDialog, item *GDSettingsDialog_Item) *GDSettingsDialog_Item {
+    func (this *Values) Register(state *GDInstructionState, dialog *GDSettingsDialog, item *GDSettingsDialog_Item) *GDSettingsDialog_Item {
             this.Active = dialog.Storage
-            var key string = this.Active + "/" + fmt.Sprint(item.Id); _ = key
+            var key string = this.Active + "/" + item.Id; _ = key
             if this.Settings.ContainsKey(key) {
                 return this.Settings.Get(key)
             }
@@ -504,7 +504,7 @@ func NewGDSettingsDialog_Values() *GDSettingsDialog_Values {
     
 
     // throws Exception
-    func (this *GDSettingsDialog_Values) Write(state *GDInstructionState, dialog *GDSettingsDialog, item *GDSettingsDialog_Item) {
+    func (this *Values) Write(state *GDInstructionState, dialog *GDSettingsDialog, item *GDSettingsDialog_Item) {
             this.Active = dialog.Storage
             if dialog.Save && !(len(this.Active) == 0) {
                 state.StoreValue(this.Active, state.Load(this.Active, this.Client, false), item.Id, item.Value, this.Client)
@@ -512,13 +512,13 @@ func NewGDSettingsDialog_Values() *GDSettingsDialog_Values {
     }
     
 
-    func (this *GDSettingsDialog_Values) Number(id string) float64 {
+    func (this *Values) Number(id string) float64 {
             var key string = this.Active + "/" + id; _ = key
             return func() float64 { if this.Settings.ContainsKey(key) { return this.Settings.Get(key).Value }; return 0 }()
     }
     
 
-    func (this *GDSettingsDialog_Values) Label(id string) string {
+    func (this *Values) Label(id string) string {
             var key string = this.Active + "/" + id; _ = key
             return func() string { if this.Settings.ContainsKey(key) { return this.Settings.Get(key).Label() }; return "" }()
     }
@@ -555,7 +555,7 @@ func (this *GDSettingsDialog_Item) initFields() {
             this.Kind = kind
             this.Id = id
             this.Low = low
-            this.High = float64(max(low, high))
+            this.High = max(low, high)
             this.Step = func() float64 { if step > 0.0 { return step }; return 1.0 }()
             this.Initial = initial
             this.Choices = choices
@@ -567,7 +567,7 @@ func (this *GDSettingsDialog_Item) initFields() {
 
     func (this *GDSettingsDialog_Item) Assign(requested float64) {
             var snapped float64 = this.Low + int64(math.Floor(float64((requested - this.Low) / this.Step) + 0.5)) * this.Step; _ = snapped
-            this.Value = float64(max(this.Low, float64(min(this.High, int64(math.Floor(float64(snapped * 1000000.0) + 0.5)) / 1000000.0))))
+            this.Value = max(this.Low, min(this.High, int64(math.Floor(float64(snapped * 1000000.0) + 0.5)) / 1000000.0))
     }
     
 
@@ -581,7 +581,7 @@ func (this *GDSettingsDialog_Item) initFields() {
             return fmt.Sprint((func() string { if this.Value == float64(int64(this.Value)) { return fmt.Sprint(int64(this.Value)) }; return fmt.Sprint(this.Value) }())) + this.Suffix
     }
 
-type GDSettingsDialog_Row struct {
+type Row struct {
     Item *GDSettingsDialog_Item
     Caption string
     Category string
@@ -589,7 +589,7 @@ type GDSettingsDialog_Row struct {
 }
 
 
-func (this *GDSettingsDialog_Row) initFields() {
+func (this *Row) initFields() {
         
         
         
@@ -597,8 +597,8 @@ func (this *GDSettingsDialog_Row) initFields() {
 }
     
 
-    func NewGDSettingsDialog_Row(item *GDSettingsDialog_Item, caption string, category string) *GDSettingsDialog_Row {
-        this := &GDSettingsDialog_Row{}
+    func NewRow(item *GDSettingsDialog_Item, caption string, category string) *Row {
+        this := &Row{}
         this.initFields()
             this.Item = item
             this.Caption = caption

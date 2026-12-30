@@ -89,15 +89,15 @@ func (this *GDTurret) Limit(value float64) float64 {
             return GDTurret_Degrees(value)
         }
         if this.Minimum < this.Maximum {
-            return float64(max(this.Minimum, float64(min(this.Maximum, value))))
+            return max(this.Minimum, min(this.Maximum, value))
         }
         return value
 }
 
 
-func (this *GDTurret) Target(anyType *GDObject, x float64, y float64) float64 {
+func (this *GDTurret) Target(anyType IGDObject, x float64, y float64) float64 {
         var direction float64 = (float64(math.Atan2(float64(y - float64(anyType.Y())), float64(x - float64(anyType.X())))) * 180 / math.Pi); _ = direction
-        return this.Origin + float64(GDTurret_Degrees(direction - this.Origin))
+        return this.Origin + GDTurret_Degrees(direction - this.Origin)
 }
 
 
@@ -121,7 +121,7 @@ func (this *GDTurret) MoveCounterClockwise() {
 }
 
 
-func (this *GDTurret) MoveToward(anyType *GDObject, x float64, y float64, margin float64) {
+func (this *GDTurret) MoveToward(anyType IGDObject, x float64, y float64, margin float64) {
         var target float64 = this.Target(anyType, x, y); _ = target
         if this.Minimum < this.Maximum {
             if this.AngleField > target + margin {
@@ -141,30 +141,30 @@ func (this *GDTurret) MoveToward(anyType *GDObject, x float64, y float64, margin
 }
 
 
-func (this *GDTurret) AimToward(layer *GDGameLayer, x float64, y float64) {
-        this.Aim(layer, this.Target(layer.GdObject, x, y))
+func (this *GDTurret) AimToward(layer IGDGameLayer, x float64, y float64) {
+        this.Aim(layer, this.Target(layer.GDGameLayer_().GdObject, x, y))
 }
 
 
-func (this *GDTurret) Aim(layer *GDGameLayer, value float64) {
+func (this *GDTurret) Aim(layer IGDGameLayer, value float64) {
         this.AngleField = this.Limit(value)
         if this.Rotate {
-            layer.GdObject.SetAngle(int16(this.AngleField), layer)
+            layer.GDGameLayer_().GdObject.SetAngle(int16(this.AngleField), layer)
         }
 }
 
 
-func (this *GDTurret) Step(layer *GDGameLayer, elapsedMillis int64) {
+func (this *GDTurret) Step(layer IGDGameLayer, elapsedMillis int64) {
         var seconds float64 = float64(elapsedMillis) / 1000.0; _ = seconds
         if this.Clockwise == this.CounterClockwise {
             if this.Speed > 0.0 {
-                this.Speed = float64(max(0.0, this.Speed - this.Deceleration * seconds))
+                this.Speed = max(0.0, this.Speed - this.Deceleration * seconds)
             } else if this.Speed < 0.0 {
-                this.Speed = float64(min(0.0, this.Speed + this.Deceleration * seconds))
+                this.Speed = min(0.0, this.Speed + this.Deceleration * seconds)
             }
         } else {
             this.Speed += (func() float64 { if this.Clockwise { return this.Acceleration }; return -this.Acceleration }()) * seconds
-            this.Speed = float64(max(-this.SpeedMax, float64(min(this.SpeedMax, this.Speed))))
+            this.Speed = max(-this.SpeedMax, min(this.SpeedMax, this.Speed))
         }
         this.Aim(layer, this.AngleField + this.Speed * seconds)
         this.Moved = this.Speed != 0.0

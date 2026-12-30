@@ -167,8 +167,8 @@ func (this *GDDialogueBox) Clear() {
 func (this *GDDialogueBox) SetPause(state *GDInstructionState, pause bool) {
         if this.OpenField && this.Pause != pause {
             if pause {
-                this.PriorScale = float64(state.TimeScale)
-                state.TimeScale = 0
+                this.PriorScale = state.TimeScale
+                state.TimeScale = 0.0
             } else {
                 state.TimeScale = this.PriorScale
             }
@@ -193,8 +193,8 @@ func (this *GDDialogueBox) SetSpeed(speed float64) {
 
 func (this *GDDialogueBox) Open(state *GDInstructionState) {
         if !this.OpenField && this.Pause {
-            this.PriorScale = float64(state.TimeScale)
-            state.TimeScale = 0
+            this.PriorScale = state.TimeScale
+            state.TimeScale = 0.0
         }
         this.OpenField = true
         this.OpenedFrame = state.FrameIndex()
@@ -247,13 +247,13 @@ func (this *GDDialogueBox) LoadLine() {
 
 func (this *GDDialogueBox) Skip() {
         if this.Current < this.Lines.Size() {
-            this.Revealed = float64(this.Lines.Get(this.Current).Body.Length())
+            this.Revealed = float64(len(func() *GDDialogueBox_Line { value := any(this.Lines.Get(this.Current)); if value == nil { var zero *GDDialogueBox_Line; return zero }; return value.(*GDDialogueBox_Line) }().Body))
         }
 }
 
 
 func (this *GDDialogueBox) Typing() bool {
-        return this.OpenField && this.Current < this.Lines.Size() && this.Revealed < float64(this.Lines.Get(this.Current).Body.Length())
+        return this.OpenField && this.Current < this.Lines.Size() && this.Revealed < float64(len(func() *GDDialogueBox_Line { value := any(this.Lines.Get(this.Current)); if value == nil { var zero *GDDialogueBox_Line; return zero }; return value.(*GDDialogueBox_Line) }().Body))
 }
 
 
@@ -293,17 +293,17 @@ func (this *GDDialogueBox) Picked(frame int64) string {
 
 
 func (this *GDDialogueBox) FocusedChoice() string {
-        return func() string { if this.Waiting() { return this.Ids.Get(this.Focused) }; return "" }()
+        return func() string { if this.Waiting() { return func() string { value := any(this.Ids.Get(this.Focused)); if value == nil { var zero string; return zero }; return value.(string) }() }; return "" }()
 }
 
 
 func (this *GDDialogueBox) Speaker() string {
-        return func() string { if this.Lines.IsEmpty() { return "" }; return this.Lines.Get(this.Current).Speaker }()
+        return func() string { if this.Lines.IsEmpty() { return "" }; return func() *GDDialogueBox_Line { value := any(this.Lines.Get(this.Current)); if value == nil { var zero *GDDialogueBox_Line; return zero }; return value.(*GDDialogueBox_Line) }().Speaker }()
 }
 
 
 func (this *GDDialogueBox) Portrait() string {
-        return func() string { if this.Lines.IsEmpty() { return "" }; return this.Lines.Get(this.Current).PortraitField }()
+        return func() string { if this.Lines.IsEmpty() { return "" }; return func() *GDDialogueBox_Line { value := any(this.Lines.Get(this.Current)); if value == nil { var zero *GDDialogueBox_Line; return zero }; return value.(*GDDialogueBox_Line) }().PortraitField }()
 }
 
 
@@ -324,7 +324,7 @@ func (this *GDDialogueBox) Advance(state *GDInstructionState) {
         if this.Typing() {
             this.Skip()
         } else if this.Waiting() {
-            this.PickedField = this.Ids.Get(this.Focused)
+            this.PickedField = func() string { value := any(this.Ids.Get(this.Focused)); if value == nil { var zero string; return zero }; return value.(string) }()
             this.PickedFrame = state.FrameIndex()
             this.Clear()
             this.PendingClose = this.CloseAtEnd
@@ -342,7 +342,7 @@ func (this *GDDialogueBox) Advance(state *GDInstructionState) {
 }
 
 
-func (this *GDDialogueBox) Input(state *GDInstructionState, layer *GDGameLayer) {
+func (this *GDDialogueBox) Input(state *GDInstructionState, layer IGDGameLayer) {
         var frame int64 = state.FrameIndex(); _ = frame
         if !this.OpenField || this.InputFrame == frame {
             return
@@ -354,12 +354,12 @@ func (this *GDDialogueBox) Input(state *GDInstructionState, layer *GDGameLayer) 
         }
         if this.Typing() {
             var before int = int(this.Revealed); _ = before
-            this.Revealed = float64(min(this.Lines.Get(this.Current).Body.Length(), this.Revealed + this.Speed * float64(state.DialogueDelta)))
+            this.Revealed = min(float64(len(func() *GDDialogueBox_Line { value := any(this.Lines.Get(this.Current)); if value == nil { var zero *GDDialogueBox_Line; return zero }; return value.(*GDDialogueBox_Line) }().Body)), this.Revealed + this.Speed * state.DialogueDelta)
             if int(this.Revealed) > before {
                 this.TypedFrame = frame
             }
         }
-        if !this.Controls || !layer.IsVisible() || !state.LayerVisible(layer.GdObject.GdLayerName) || frame - this.OpenedFrame < 2 {
+        if !this.Controls || !layer.IsVisible() || !state.LayerVisible(layer.GDGameLayer_().GdObject.GDObject_().GdLayerName) || frame - this.OpenedFrame < 2 {
             return
         }
         if this.Escape && state.JustPressed("Escape") {
@@ -381,7 +381,7 @@ func (this *GDDialogueBox) Input(state *GDInstructionState, layer *GDGameLayer) 
             } else if state.JustPressed("Down") || state.JustPressed("s") {
                 this.Focused = (this.Focused + 1) % this.Ids.Size()
             }
-        } else if func() any { if this.Anywhere { return state.HasDialogueClick() }; return state.Clicked(layer) }() {
+        } else if func() bool { if this.Anywhere { return state.HasDialogueClick() }; return state.Clicked(layer) }() {
             this.Advance(state)
             return
         }
@@ -456,7 +456,7 @@ func (this *GDDialogueBox) Paint(graphics IGraphics, x int, y int, width int, he
         if !this.OpenField || this.Lines.IsEmpty() || width <= 0 || height <= 0 {
             return
         }
-        var line *GDDialogueBox_Line = this.Lines.Get(this.Current); _ = line
+        var line *GDDialogueBox_Line = func() *GDDialogueBox_Line { value := any(this.Lines.Get(this.Current)); if value == nil { var zero *GDDialogueBox_Line; return zero }; return value.(*GDDialogueBox_Line) }(); _ = line
         var previous IFont = graphics.GetFont(); _ = previous
         var color int = graphics.GetColor(); _ = color
         var sx float64 = float64(width) / float64(this.Style[GDDialogueBox_WIDTH]); _ = sx
@@ -477,7 +477,7 @@ func (this *GDDialogueBox) Paint(graphics IGraphics, x int, y int, width int, he
                 this.LayoutBodyText(line.Body, normal, textWidth)
                 var widths []int = make([]int, this.Labels.Size()); _ = widths
                 for i := int(0); i < len(widths); i++ {
-                    widths[i] = int(math.Ceil(float64(float64(bold.StringWidth(this.Labels.Get(i))) / sx)))
+                    widths[i] = int(math.Ceil(float64(float64(bold.StringWidth(func() string { value := any(this.Labels.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }())) / sx)))
                 }
                 this.ChoiceBounds(int((float64(y) / sy)), widths)
                 this.LayoutDirty = false
@@ -485,7 +485,7 @@ func (this *GDDialogueBox) Paint(graphics IGraphics, x int, y int, width int, he
             GDSettingsDialog_Box(graphics, x, y + height / 8, width, height * 7 / 8, accent)
             GDSettingsDialog_Box(graphics, x + 4, y + height / 8 + 4, width - 8, height * 7 / 8 - 8, 0x162338)
             graphics.SetFont(bold)
-            if !line.Speaker.IsEmpty() {
+            if !(len(line.Speaker) == 0) {
                 var plate int = min(width * 4 / 5, max(width / 4, bold.StringWidth(line.Speaker) + 40)); _ = plate
                 GDSettingsDialog_Box(graphics, x + width / 16, y, plate, height / 4, accent)
                 GDSettingsDialog_Center(graphics, line.Speaker, x + width / 16 + plate / 2, y + height / 8)
@@ -498,12 +498,12 @@ func (this *GDDialogueBox) Paint(graphics IGraphics, x int, y int, width int, he
             }
             graphics.SetFont(normal)
             for i := int(0); i < this.Starts.Size(); i++ {
-                var start int = this.Starts.Get(i); _ = start
-                var end int = min(this.Ends.Get(i), int(this.Revealed)); _ = end
+                var start int = func() int { value := any(this.Starts.Get(i)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = start
+                var end int = min(func() int { value := any(this.Ends.Get(i)); if value == nil { var zero int; return zero }; return value.(int) }(), int(this.Revealed)); _ = end
                 if end <= start {
                     continue
                 }
-                GDSettingsDialog_Text(graphics, line.Body.Substring(start, end), x + int((float64(left) * sx)), top + i * normal.GetHeight() + normal.GetHeight() / 2, 0xffffff)
+                GDSettingsDialog_Text(graphics, line.Body[start:end], x + int((float64(left) * sx)), top + i * normal.GetHeight() + normal.GetHeight() / 2, 0xffffff)
             }
             if this.Waiting() {
                 graphics.SetFont(bold)
@@ -514,7 +514,7 @@ func (this *GDDialogueBox) Paint(graphics IGraphics, x int, y int, width int, he
                     var w int = int((float64(float64(this.Bounds[start + 2])) * sx)); _ = w
                     var h int = int((float64(float64(this.Bounds[start + 3])) * sy)); _ = h
                     GDSettingsDialog_Box(graphics, bx, by, w, h, func() int { if i == this.Focused { return 0x8c5b26 }; return accent }())
-                    GDSettingsDialog_Center(graphics, this.Labels.Get(i), bx + w / 2, by + h / 2)
+                    GDSettingsDialog_Center(graphics, func() string { value := any(this.Labels.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }(), bx + w / 2, by + h / 2)
                 }
             } else if !this.Typing() {
                 GDSettingsDialog_Text(graphics, ">", x + width - 46, y + height - 34, 0xffdc84)

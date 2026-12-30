@@ -43,7 +43,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDNodeUtil struct {
-    NULL_GDNODE *GDNode
+    NULL_GDNODE IGDNode
     GdNodesList IBasicArrayList
 }
 

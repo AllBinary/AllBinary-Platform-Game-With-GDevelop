@@ -30,7 +30,7 @@ var _ = unicode.IsDigit
 
 // Per-emitter history in update frames, independent of render frequency. 
 type GDShadowClones struct {
-    Owner *GDGameLayer
+    Owner IGDGameLayer
     Clones *ArrayList
     History *ArrayList
     Head int
@@ -45,7 +45,7 @@ func (this *GDShadowClones) initFields() {
 }
 
 
-func NewGDShadowClones(owner *GDGameLayer) *GDShadowClones {
+func NewGDShadowClones(owner IGDGameLayer) *GDShadowClones {
     this := &GDShadowClones{}
     this.initFields()
         this.Owner = owner
@@ -56,9 +56,9 @@ func NewGDShadowClones(owner *GDGameLayer) *GDShadowClones {
 // throws Exception
 func (this *GDShadowClones) Trim(count int) {
         for this.Clones.Size() > count {
-            var clone *GDGameLayer = this.Clones.Remove(this.Clones.Size() - 1); _ = clone
-            this.Owner.LinkedGDGameLayerList.Remove(clone)
-            clone.LinkedGDGameLayerList.Remove(this.Owner)
+            var clone IGDGameLayer = Java_CollectionValue[IGDGameLayer](this.Clones.Remove(this.Clones.Size() - 1)); _ = clone
+            this.Owner.GDGameLayer_().LinkedGDGameLayerList.Remove(clone)
+            clone.GDGameLayer_().LinkedGDGameLayerList.Remove(this.Owner)
             if !clone.IsDestroyed() {
                 clone.SetDestroyed(true)
             }
@@ -77,17 +77,17 @@ func (this *GDShadowClones) Expired() bool {
 
 
 func GDShadowClones_Scale(value float32, end float64, ratio float64, copyScale bool, copyFlip bool) float32 {
-        var magnitude float64 = func() float64 { if end != 1.0 { return float64(max(value, -(value))) * (1.0 - ratio) + end * ratio }; return float64(func() int { if copyScale { return max(value, -(value)) }; return 1 }()) }(); _ = magnitude
+        var magnitude float64 = func() float64 { if end != 1.0 { return float64(max(value, -(value))) * (1.0 - ratio) + end * ratio }; return float64(func() float32 { if copyScale { return max(value, -(value)) }; return 1.0 }()) }(); _ = magnitude
         return float32((func() float64 { if copyFlip && value < 0.0 { return -magnitude }; return magnitude }()))
 }
 
 
 // throws Exception
 func (this *GDShadowClones) Animate(state *GDInstructionState, factory *GDExtensionObjectList, count int, gap int, start float64, end float64, targetScale float64, scaleX bool, scaleY bool, angle bool, animation bool, frame bool, horizontal bool, vertical bool) {
-        if count < 0 || gap < 0 || int64(count) * int64(max(gap, 1)) >= int64(Integer_MAX_VALUE) {
+        if count < 0 || gap < 0 || int64(count) * max(gap, 1) >= Integer_MAX_VALUE {
             panic(errors.New(fmt.Sprint("Invalid shadow history size")))
         }
-        var source *GDObject = this.Owner.GdObject; _ = source
+        var source IGDObject = this.Owner.GDGameLayer_().GdObject; _ = source
         var size int = count * gap + 1; _ = size
         if this.History.Size() != size {
             this.History.Clear()
@@ -100,30 +100,30 @@ func (this *GDShadowClones) Animate(state *GDInstructionState, factory *GDExtens
         }
         this.History.Get(this.Head).Read(this.Owner)
         this.Trim(count)
-        var lastOpacity float64 = float64(max(end, (start - end) / float64((count + 1)))); _ = lastOpacity
-        var lastScale float64 = float64(max(targetScale, 1.0 / float64((count + 1)))); _ = lastScale
+        var lastOpacity float64 = max(end, (start - end) / float64((count + 1))); _ = lastOpacity
+        var lastScale float64 = max(targetScale, 1.0 / float64((count + 1))); _ = lastScale
         for i := int(0); i < count; i++ {
-            var pose *Pose = this.History.Get((this.Head + size - (i + 1) * gap) % size); _ = pose
+            var pose *Pose = Java_CollectionValue[*Pose](this.History.Get((this.Head + size - (i + 1) * gap) % size)); _ = pose
             if this.Clones.Size() == i || this.Clones.Get(i).IsDestroyed() {
-                var next *GDGameLayer = factory.Create(state, pose.X, pose.Y, source.GdLayerName); _ = next
+                var next IGDGameLayer = factory.Create(state, pose.X, pose.Y, source.GDObject_().GdLayerName); _ = next
                 if this.Clones.Size() == i {
                     this.Clones.Add(next)
                 } else {
-                    this.Owner.LinkedGDGameLayerList.Remove(this.Clones.Set(i, next))
+                    this.Owner.GDGameLayer_().LinkedGDGameLayerList.Remove(this.Clones.Set(i, next))
                 }
-                this.Owner.LinkedGDGameLayerList.Add(next)
-                next.LinkedGDGameLayerList.Add(this.Owner)
-                next.GdObject.ZOrder = source.ZOrder - 1
-                next.MoveDXYZ(0, 0, next.GdObject.ZOrder - next.GetZP())
+                this.Owner.GDGameLayer_().LinkedGDGameLayerList.Add(next)
+                next.GDGameLayer_().LinkedGDGameLayerList.Add(this.Owner)
+                next.GDGameLayer_().GdObject.GDObject_().ZOrder = source.GDObject_().ZOrder - 1
+                next.MoveDXYZ(0, 0, next.GDGameLayer_().GdObject.GDObject_().ZOrder - next.GetZP())
                 state.UpdateDepth(next)
             }
-            var clone *GDGameLayer = this.Clones.Get(i); _ = clone
-            var anyType *GDObject = clone.GdObject; _ = anyType
+            var clone IGDGameLayer = Java_CollectionValue[IGDGameLayer](this.Clones.Get(i)); _ = clone
+            var anyType IGDObject = clone.GDGameLayer_().GdObject; _ = anyType
             var ratio float64 = (float64(i) + 1.0) / float64(count); _ = ratio
-            clone.SetPosition(pose.X, pose.Y, anyType.ZOrder)
-            anyType.Opacity = float32((source.Opacity * (start * (1.0 - ratio) + lastOpacity * ratio)))
-            anyType.ScaleX = GDShadowClones_Scale(pose.ScaleX, lastScale, ratio, scaleX, horizontal)
-            anyType.ScaleY = GDShadowClones_Scale(pose.ScaleY, lastScale, ratio, scaleY, vertical)
+            clone.SetPosition(pose.X, pose.Y, anyType.GDObject_().ZOrder)
+            anyType.GDObject_().Opacity = float32((float64(source.GDObject_().Opacity) * (start * (1.0 - ratio) + lastOpacity * ratio)))
+            anyType.GDObject_().ScaleX = GDShadowClones_Scale(pose.ScaleX, lastScale, ratio, scaleX, horizontal)
+            anyType.GDObject_().ScaleY = GDShadowClones_Scale(pose.ScaleY, lastScale, ratio, scaleY, vertical)
             if angle {
                 anyType.SetAngle(pose.Angle, clone)
             }
@@ -167,14 +167,14 @@ func NewPose() *Pose {
 }
     
 
-    func (this *Pose) Read(owner *GDGameLayer) {
-            var anyType *GDObject = owner.GdObject; _ = anyType
+    func (this *Pose) Read(owner IGDGameLayer) {
+            var anyType IGDObject = owner.GDGameLayer_().GdObject; _ = anyType
             this.X = anyType.X()
             this.Y = anyType.Y()
-            this.Angle = int16(anyType.Angle())
-            this.ScaleX = float32(anyType.ScaleX)
-            this.ScaleY = float32(anyType.ScaleY)
-            this.Animation = int(anyType.Animation)
+            this.Angle = anyType.Angle()
+            this.ScaleX = anyType.GDObject_().ScaleX
+            this.ScaleY = anyType.GDObject_().ScaleY
+            this.Animation = anyType.GDObject_().Animation
             this.Frame = owner.GetIndexedAnimationInterface().GetFrame()
     }
 

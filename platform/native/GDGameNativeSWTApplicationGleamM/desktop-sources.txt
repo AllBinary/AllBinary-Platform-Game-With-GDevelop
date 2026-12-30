@@ -161,7 +161,7 @@ workinggleam/j2me/lib/TrigJ2MELibraryGleamM/src/main/java
 workinggleam/j2me/media/graphics/animation/AnimationLibraryGleamM/src/main/java
 workinggleam/j2me/media/graphics/layer/AllBinaryLayerJavaLibraryGleamM/src/main/java
 workinggleam/j2me/games/GameJ2MELibraryGleamM/src/main/java
-workinggleam/j2me/ProgressJ2MEJavaLibraryGleamM/src/main/java
+workinggleam/j2me/ProgressLazyJ2MEJavaLibraryGleamM/src/main/java
 workinggleam/j2me/logging/LoggingJ2MEAllGleamM/src/main/java
 workinggleam/allbinary_src/hardware/PersonalComputerSystemJavaLibraryGleamM/src/main/java
 workinggleam/allbinary_src/logging/LogConfigTypeGameClientJavaLibraryGleamM/src/main/java

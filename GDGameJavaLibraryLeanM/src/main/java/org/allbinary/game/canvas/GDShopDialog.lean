@@ -35,7 +35,7 @@ def m_icon_2 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_money_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_currency : JV := (JR.arg jargs 0)
-    return (JR.asI (<- JR.call (<- JR.getField this "balances") "getOrDefault_2" #[l_currency, (JV.int 0)]))
+    return (JR.asI (<- (do let jmap := (<- JR.getField this "balances"); let ja : Array JV := #[l_currency, (JV.int 0)]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv)))
 
 
 def m_amount_0 (this : JV) (jargs : Array JV) : JM JV := do
@@ -58,7 +58,7 @@ def m_image_1 (this : JV) (jargs : Array JV) : JM JV := do
 
 def m_equipped_1 (this : JV) (jargs : Array JV) : JM JV := do
     let mut l_group : JV := (JR.arg jargs 0)
-    return (<- JR.call (<- JR.getField this "equipped") "getOrDefault_2" #[l_group, (JV.str "")])
+    return (<- (do let jmap := (<- JR.getField this "equipped"); let ja : Array JV := #[l_group, (JV.str "")]; if !(#["HashMap", "WeakHashMap", "Hashtable", "LinkedHashMap"].contains (<- JR.classNameOf jmap)) then JR.call jmap "getOrDefault_2" ja else do let jk := #[JR.arg ja 0]; let jv <- JR.call jmap "get_1" jk; if JR.truth (<- JR.eq jv JV.null) then (if JR.truth (<- JR.call jmap "containsKey_1" jk) then pure jv else pure (JR.arg ja 1)) else pure jv))
 
 
 def m_failure_0 (this : JV) (jargs : Array JV) : JM JV := do

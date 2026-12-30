@@ -204,7 +204,7 @@ func (this *GD0Action0GDNodes) initFields() {
     this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
     this.Resources = GD0SpecialAnimationGDResources_GetInstance()
     this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-    this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+    this.Scale = GD0LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = 1.0
     this.NODE_</xsl:text><xsl:value-of select="$node17130"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode(this)
@@ -340,7 +340,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17130"/><xsl:text> = "B: Action nodeId=N82666 - </xsl:text><xsl:value-of select="$node17130"/><xsl:text> type=ResetTimer parameters=,InvaderTimer,"
 }
     
@@ -376,14 +376,14 @@ func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -395,13 +395,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -457,7 +457,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17144"/><xsl:text> = "B: Action nodeId=N82680 - </xsl:text><xsl:value-of select="$node17144"/><xsl:text> type=ResetTimer parameters=,UFOTimer,"
 }
     
@@ -493,7 +493,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
 </xsl:text>
 </xsl:template>
 
@@ -504,7 +504,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17144"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17144"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -516,13 +516,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -578,7 +578,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17194"/><xsl:text> = "B: Action nodeId=N82730 - </xsl:text><xsl:value-of select="$node17194"/><xsl:text> type=ModVarScene parameters=invader1Count,=,1,"
 }
     
@@ -600,7 +600,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.Invader1Count = 1
@@ -620,14 +620,14 @@ func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17194"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.Invader1Count = 1
@@ -639,13 +639,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -701,7 +701,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17212"/><xsl:text> = "B: Action nodeId=N82748 - </xsl:text><xsl:value-of select="$node17212"/><xsl:text> type=ModVarScene parameters=invader2Count,=,1,"
 }
     
@@ -727,7 +727,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.Invader2Count = 1
@@ -747,14 +747,14 @@ func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17212"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.Invader2Count = 1
@@ -766,13 +766,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -828,7 +828,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17230"/><xsl:text> = "B: Action nodeId=N82766 - </xsl:text><xsl:value-of select="$node17230"/><xsl:text> type=ModVarScene parameters=invader3Count,=,1,"
 }
     
@@ -850,7 +850,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.Invader3Count = 1
@@ -870,14 +870,14 @@ func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17230"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.Invader3Count = 1
@@ -889,13 +889,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -955,7 +955,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) in
 
 <xsl:template name="fragment4">
 <xsl:text>        this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17284"/><xsl:text> = "B: Action nodeId=N82820 - </xsl:text><xsl:value-of select="$node17284"/><xsl:text> type=ModVarScene parameters=enemyCount,=,24,"
 }
     
@@ -977,7 +977,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.EnemyCount = 24
@@ -997,14 +997,14 @@ func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17284"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.EnemyCount = 24
@@ -1016,13 +1016,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -1078,7 +1078,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17302"/><xsl:text> = "B: Action nodeId=N82838 - </xsl:text><xsl:value-of select="$node17302"/><xsl:text> type=ModVarScene parameters=bombCount,=,0,"
 }
     
@@ -1100,7 +1100,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BombCount = 0
@@ -1120,14 +1120,14 @@ func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17302"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BombCount = 0
@@ -1139,13 +1139,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -1205,7 +1205,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17320"/><xsl:text> = "B: Action nodeId=N82856 - </xsl:text><xsl:value-of select="$node17320"/><xsl:text> type=ModVarScene parameters=BOMB_MAX,=,4,"
 }
     
@@ -1227,7 +1227,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BOMB_MAX = 4
@@ -1247,14 +1247,14 @@ func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17320"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BOMB_MAX = 4
@@ -1266,13 +1266,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -1328,7 +1328,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17421"/><xsl:text> = "B: Action nodeId=N82957 - </xsl:text><xsl:value-of select="$node17421"/><xsl:text> type=SetX parameters=Left,=,0,"
 }
     
@@ -1349,18 +1349,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17421"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17421"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var LeftGDGameLayerList IBasicArrayList = this.Globals.LeftGDGameLayerList; _ = LeftGDGameLayerList
                 var size2 int = LeftGDGameLayerList.Size(); _ = size2
-                var LeftGDGameLayer *GDGameLayer; _ = LeftGDGameLayer
-                var Left *Left; _ = Left
+                var LeftGDGameLayer IGDGameLayer; _ = LeftGDGameLayer
+                var gdLocal_Left *Left; _ = gdLocal_Left
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    LeftGDGameLayer = func() *GDGameLayer { value := any(LeftGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Left = func() *Left { value := any(LeftGDGameLayer.GdObject); if value == nil { var zero *Left; return zero }; return value.(*Left) }()
-                    Left.SetX(0)
+                    LeftGDGameLayer = func() IGDGameLayer { value := any(LeftGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Left = func() *Left { value := any(LeftGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Left; return zero }; return value.(*Left) }()
+                    gdLocal_Left.SetX(0)
                     LeftGDGameLayer.UpdatePosition()
                 }
                 return
@@ -1379,38 +1379,38 @@ func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17421"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17421"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var LeftGDGameLayer *GDGameLayer = gameLayerArray[10]; _ = LeftGDGameLayer
-                var Left *Left = func() *Left { value := any(LeftGDGameLayer.GdObject); if value == nil { var zero *Left; return zero }; return value.(*Left) }(); _ = Left
-                Left.SetX(0)
+                var LeftGDGameLayer IGDGameLayer = gameLayerArray[10]; _ = LeftGDGameLayer
+                var gdLocal_Left *Left = func() *Left { value := any(LeftGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Left; return zero }; return value.(*Left) }(); _ = gdLocal_Left
+                gdLocal_Left.SetX(0)
                 LeftGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
-                return tryResult1
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment6">
-<xsl:text>            }
+<xsl:text>                return tryResult1
+            }
             return true
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -1466,7 +1466,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17484"/><xsl:text> = "B: Action nodeId=N83020 - </xsl:text><xsl:value-of select="$node17484"/><xsl:text> type=SetY parameters=Right,=,this.gdUtil.SceneWindowHeight() - Right.Height(null),"
 }
     
@@ -1487,18 +1487,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17484"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17484"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var RightGDGameLayerList IBasicArrayList = this.Globals.RightGDGameLayerList; _ = RightGDGameLayerList
                 var size2 int = RightGDGameLayerList.Size(); _ = size2
-                var RightGDGameLayer *GDGameLayer; _ = RightGDGameLayer
-                var Right *Right; _ = Right
+                var RightGDGameLayer IGDGameLayer; _ = RightGDGameLayer
+                var gdLocal_Right *Right; _ = gdLocal_Right
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    RightGDGameLayer = func() *GDGameLayer { value := any(RightGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Right = func() *Right { value := any(RightGDGameLayer.GdObject); if value == nil { var zero *Right; return zero }; return value.(*Right) }()
-                    Right.SetY(this.GdUtil.SceneWindowHeight() - Right.Height(nil))
+                    RightGDGameLayer = func() IGDGameLayer { value := any(RightGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Right = func() *Right { value := any(RightGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Right; return zero }; return value.(*Right) }()
+                    gdLocal_Right.SetY(this.GdUtil.SceneWindowHeight() - gdLocal_Right.HeightValue(nil))
                     RightGDGameLayer.UpdatePosition()
                 }
                 return
@@ -1517,18 +1517,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17484"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17484"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var RightGDGameLayer *GDGameLayer = gameLayerArray[11]; _ = RightGDGameLayer
-                var Right *Right = func() *Right { value := any(RightGDGameLayer.GdObject); if value == nil { var zero *Right; return zero }; return value.(*Right) }(); _ = Right
-                Right.SetY(this.GdUtil.SceneWindowHeight() - Right.Height(nil))
+                var RightGDGameLayer IGDGameLayer = gameLayerArray[11]; _ = RightGDGameLayer
+                var gdLocal_Right *Right = func() *Right { value := any(RightGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Right; return zero }; return value.(*Right) }(); _ = gdLocal_Right
+                gdLocal_Right.SetY(this.GdUtil.SceneWindowHeight() - gdLocal_Right.HeightValue(nil))
                 RightGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -1538,13 +1538,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetY(y)
     }
 
@@ -1600,17 +1600,17 @@ func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17511"/><xsl:text> = "B: Action nodeId=N83047 - </xsl:text><xsl:value-of select="$node17511"/><xsl:text> type=SetX parameters=Fire,=,this.gdUtil.SceneWindowWidth() - Fire.Width(null),"
-}
-    
-
-    func NewGD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode {
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment7">
-<xsl:text>        this := &amp;GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode{}
+<xsl:text>}
+    
+
+    func NewGD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode {
+        this := &amp;GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode{}
         this.Outer = outer
             this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17511"/><xsl:text>)
             this.initFields()
@@ -1625,18 +1625,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17511"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17511"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var FireGDGameLayerList IBasicArrayList = this.Globals.FireGDGameLayerList; _ = FireGDGameLayerList
                 var size2 int = FireGDGameLayerList.Size(); _ = size2
-                var FireGDGameLayer *GDGameLayer; _ = FireGDGameLayer
-                var Fire *Fire; _ = Fire
+                var FireGDGameLayer IGDGameLayer; _ = FireGDGameLayer
+                var gdLocal_Fire *Fire; _ = gdLocal_Fire
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    FireGDGameLayer = func() *GDGameLayer { value := any(FireGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Fire = func() *Fire { value := any(FireGDGameLayer.GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }()
-                    Fire.SetX(this.GdUtil.SceneWindowWidth() - Fire.Width(nil))
+                    FireGDGameLayer = func() IGDGameLayer { value := any(FireGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Fire = func() *Fire { value := any(FireGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }()
+                    gdLocal_Fire.SetX(this.GdUtil.SceneWindowWidth() - gdLocal_Fire.WidthValue(nil))
                     FireGDGameLayer.UpdatePosition()
                 }
                 return
@@ -1655,18 +1655,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17511"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17511"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var FireGDGameLayer *GDGameLayer = gameLayerArray[12]; _ = FireGDGameLayer
-                var Fire *Fire = func() *Fire { value := any(FireGDGameLayer.GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }(); _ = Fire
-                Fire.SetX(this.GdUtil.SceneWindowWidth() - Fire.Width(nil))
+                var FireGDGameLayer IGDGameLayer = gameLayerArray[12]; _ = FireGDGameLayer
+                var gdLocal_Fire *Fire = func() *Fire { value := any(FireGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }(); _ = gdLocal_Fire
+                gdLocal_Fire.SetX(this.GdUtil.SceneWindowWidth() - gdLocal_Fire.WidthValue(nil))
                 FireGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -1676,13 +1676,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -1738,7 +1738,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17574"/><xsl:text> = "B: Action nodeId=N83110 - </xsl:text><xsl:value-of select="$node17574"/><xsl:text> type=SetY parameters=Ship,=,this.gdUtil.SceneWindowHeight() - Ship.Height(null) - (this.gdUtil.SceneWindowHeight() / 10),"
 }
     
@@ -1759,18 +1759,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17574"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17574"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
                 var size2 int = ShipGDGameLayerList.Size(); _ = size2
-                var ShipGDGameLayer *GDGameLayer; _ = ShipGDGameLayer
-                var Ship *Ship; _ = Ship
+                var ShipGDGameLayer IGDGameLayer; _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship; _ = gdLocal_Ship
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    ShipGDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }()
-                    Ship.SetY(this.GdUtil.SceneWindowHeight() - Ship.Height(nil) - (this.GdUtil.SceneWindowHeight() / 10))
+                    ShipGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }()
+                    gdLocal_Ship.SetY(this.GdUtil.SceneWindowHeight() - gdLocal_Ship.HeightValue(nil) - (this.GdUtil.SceneWindowHeight() / 10))
                     ShipGDGameLayer.UpdatePosition()
                 }
                 return
@@ -1789,19 +1789,23 @@ func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17574"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17574"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var ShipGDGameLayer *GDGameLayer = gameLayerArray[7]; _ = ShipGDGameLayer
-                var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
-                Ship.SetY(this.GdUtil.SceneWindowHeight() - Ship.Height(nil) - (this.GdUtil.SceneWindowHeight() / 10))
-                ShipGDGameLayer.UpdatePosition()
+                var ShipGDGameLayer IGDGameLayer = gameLayerArray[7]; _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
+                gdLocal_Ship.SetY(this.GdUtil.SceneWindowHeight() - gdLocal_Ship.HeightValue(nil) - (this.GdUtil.SceneWindowHeight() / 10))
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>                ShipGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -1810,17 +1814,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetY(y)
     }
 
@@ -1876,7 +1876,7 @@ func (this *GD17634GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_17634 = "B: Action nodeId=N83170 - 17634 type=BuiltinExternalLayouts::CreateObjectsFromExternalLayout parameters=,LandscapeBases,0,0,1,"
 }
     
@@ -1905,14 +1905,14 @@ func (this *GD17634GDNode) initFields() {
                 }
                 index++
             }
-            var layoutGDNode *GDNode = func() *GDNode { value := any(gdLayoutGDNodes.LayoutGDNodeList.Get(index)); if value == nil { var zero *GDNode; return zero }; return value.(*GDNode) }(); _ = layoutGDNode
+            var layoutGDNode IGDNode = func() IGDNode { value := any(gdLayoutGDNodes.LayoutGDNodeList.Get(index)); if value == nil { var zero IGDNode; return zero }; return value.(IGDNode) }(); _ = layoutGDNode
             layoutGDNode.Process()
             return true
     }
     
 
     // throws Exception
-    func (this *GD17634GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD17634GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             return this.Process()
     }
@@ -1969,7 +1969,7 @@ func (this *GD17864GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_17864 = "B: Action nodeId=N83400 - 17864 type=ResizableCapability::ResizableBehavior::SetSize parameters=Background,Resizable,this.gdUtil.SceneWindowWidth() + 30,this.gdUtil.SceneWindowHeight() + 30,"
 }
     
@@ -1991,17 +1991,17 @@ func (this *GD17864GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17864, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17864, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var BackgroundGDGameLayerList IBasicArrayList = this.Globals.BackgroundGDGameLayerList; _ = BackgroundGDGameLayerList
                 var size int = BackgroundGDGameLayerList.Size(); _ = size
-                var BackgroundGDGameLayer *GDGameLayer; _ = BackgroundGDGameLayer
-                var Background *Background; _ = Background
+                var BackgroundGDGameLayer IGDGameLayer; _ = BackgroundGDGameLayer
+                var gdLocal_Background *GD0GDObjectsFactory_Background; _ = gdLocal_Background
                 for index := int(0); index &lt; size; index++ {
-                    BackgroundGDGameLayer = func() *GDGameLayer { value := any(BackgroundGDGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Background = func() *Background { value := any(BackgroundGDGameLayer.GdObject); if value == nil { var zero *Background; return zero }; return value.(*Background) }()
-                    Background.UpdateSize(this.GdUtil.SceneWindowWidth() + 30, int(this.GdUtil.SceneWindowHeight()) + 30)
+                    BackgroundGDGameLayer = func() IGDGameLayer { value := any(BackgroundGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Background = func() *GD0GDObjectsFactory_Background { value := any(BackgroundGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Background; return zero }; return value.(*GD0GDObjectsFactory_Background) }()
+                    gdLocal_Background.UpdateSize(this.GdUtil.SceneWindowWidth() + 30, this.GdUtil.SceneWindowHeight() + 30)
                     BackgroundGDGameLayer.UpdateSize()
                     BackgroundGDGameLayer.SetScalable()
                     BackgroundGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
@@ -2022,18 +2022,18 @@ func (this *GD17864GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17864, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17864, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var BackgroundGDGameLayerList IBasicArrayList = this.Globals.BackgroundGDGameLayerList; _ = BackgroundGDGameLayerList
-                var BackgroundGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(BackgroundGDGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = BackgroundGDGameLayer
-                var Background *Background = func() *Background { value := any(BackgroundGDGameLayer.GdObject); if value == nil { var zero *Background; return zero }; return value.(*Background) }(); _ = Background
-                Background.UpdateSize(this.GdUtil.SceneWindowWidth() + 30, int(this.GdUtil.SceneWindowHeight()) + 30)
+                var BackgroundGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(BackgroundGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BackgroundGDGameLayer
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment9">
-<xsl:text>                BackgroundGDGameLayer.UpdateSize()
+<xsl:text>                var gdLocal_Background *GD0GDObjectsFactory_Background = func() *GD0GDObjectsFactory_Background { value := any(BackgroundGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Background; return zero }; return value.(*GD0GDObjectsFactory_Background) }(); _ = gdLocal_Background
+                gdLocal_Background.UpdateSize(this.GdUtil.SceneWindowWidth() + 30, this.GdUtil.SceneWindowHeight() + 30)
+                BackgroundGDGameLayer.UpdateSize()
                 BackgroundGDGameLayer.SetScalable()
                 BackgroundGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 return
@@ -2052,19 +2052,19 @@ func (this *GD17864GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD17864GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD17864GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17864, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17864, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BackgroundGDGameLayer *GDGameLayer = gameLayerArray[8]; _ = BackgroundGDGameLayer
-                var Background *Background = func() *Background { value := any(BackgroundGDGameLayer.GdObject); if value == nil { var zero *Background; return zero }; return value.(*Background) }(); _ = Background
-                Background.UpdateSize(this.GdUtil.SceneWindowWidth() + 30, int(this.GdUtil.SceneWindowHeight()) + 30)
+                var BackgroundGDGameLayer IGDGameLayer = gameLayerArray[8]; _ = BackgroundGDGameLayer
+                var gdLocal_Background *GD0GDObjectsFactory_Background = func() *GD0GDObjectsFactory_Background { value := any(BackgroundGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Background; return zero }; return value.(*GD0GDObjectsFactory_Background) }(); _ = gdLocal_Background
+                gdLocal_Background.UpdateSize(this.GdUtil.SceneWindowWidth() + 30, this.GdUtil.SceneWindowHeight() + 30)
                 BackgroundGDGameLayer.UpdateSize()
                 BackgroundGDGameLayer.SetScalable()
                 BackgroundGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
@@ -2076,13 +2076,13 @@ func (this *GD17864GDNode) initFields() {
     }
     
 
-    func (this *GD17864GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD17864GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD17864GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD17864GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -2138,7 +2138,7 @@ func (this *GD17933GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_17933 = "B: Action nodeId=N83469 - 17933 type=SetX parameters=Base,+,75,"
 }
     
@@ -2159,18 +2159,18 @@ func (this *GD17933GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17933, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17933, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var BaseGDGameLayerList IBasicArrayList = this.Globals.BaseGDGameLayerList; _ = BaseGDGameLayerList
                 var size2 int = BaseGDGameLayerList.Size(); _ = size2
-                var BaseGDGameLayer *GDGameLayer; _ = BaseGDGameLayer
-                var Base *Base; _ = Base
+                var BaseGDGameLayer IGDGameLayer; _ = BaseGDGameLayer
+                var gdLocal_Base *Base; _ = gdLocal_Base
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    BaseGDGameLayer = func() *GDGameLayer { value := any(BaseGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }()
-                    Base.SetX(Base.XP + 75)
+                    BaseGDGameLayer = func() IGDGameLayer { value := any(BaseGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }()
+                    gdLocal_Base.SetX(gdLocal_Base.XP + 75)
                     BaseGDGameLayer.UpdatePosition()
                 }
                 return
@@ -2189,18 +2189,18 @@ func (this *GD17933GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD17933GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD17933GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17933, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17933, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[19]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
-                Base.SetX(Base.XP + 75)
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[19]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
+                gdLocal_Base.SetX(gdLocal_Base.XP + 75)
                 BaseGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -2210,13 +2210,13 @@ func (this *GD17933GDNode) initFields() {
     }
     
 
-    func (this *GD17933GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD17933GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD17933GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD17933GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -2261,7 +2261,11 @@ func (this *GD18132GDNode) initFields() {
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
-        this.GdStrings = GDStrings_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>        this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
         this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
@@ -2269,15 +2273,11 @@ func (this *GD18132GDNode) initFields() {
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18132 = "B: Action nodeId=N83668 - 18132 type=ModVarGlobalTxt parameters=player_hold_num0_key,=,w,"
         this.__W = "w"
 }
@@ -2308,13 +2308,13 @@ func (this *GD18132GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18132GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18132GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18132, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18132, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.GameGlobals.Player_hold_num0_key = "w"
@@ -2326,13 +2326,13 @@ func (this *GD18132GDNode) initFields() {
     }
     
 
-    func (this *GD18132GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18132GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18132GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18132GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -2389,7 +2389,7 @@ func (this *GD18150GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18150 = "B: Action nodeId=N83686 - 18150 type=ModVarGlobalTxt parameters=player_turnright_key,=,d,"
         this.__D = "d"
 }
@@ -2420,13 +2420,13 @@ func (this *GD18150GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18150GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18150GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18150, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18150, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.GameGlobals.Player_turnright_key = "d"
@@ -2438,13 +2438,13 @@ func (this *GD18150GDNode) initFields() {
     }
     
 
-    func (this *GD18150GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18150GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18150GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18150GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -2500,7 +2500,7 @@ func (this *GD18264GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18264 = "B: Action nodeId=N83800 - 18264 type=SetNumberVariable parameters=controlsTimeoutTime,=,gameTickTimeDelayHelper.startTime,"
 }
     
@@ -2517,9 +2517,13 @@ func (this *GD18264GDNode) initFields() {
     // throws Exception
     func (this *GD18264GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             this.GameGlobals.ControlsTimeoutTime = this.GameTickTimeDelayHelper.StartTime
-            return true
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>            return true
     }
     
 
@@ -2531,17 +2535,13 @@ func (this *GD18264GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18264GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18264GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>                        e := Java_ToError(recovered)
+                        e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18264, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18264, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.GameGlobals.ControlsTimeoutTime = this.GameTickTimeDelayHelper.StartTime
@@ -2553,13 +2553,13 @@ func (this *GD18264GDNode) initFields() {
     }
     
 
-    func (this *GD18264GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18264GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18264GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18264GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -2615,7 +2615,7 @@ func (this *GD18282GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18282 = "B: Action nodeId=N83818 - 18282 type=SetX parameters=Fire,=,this.gdUtil.SceneWindowWidth() - Fire.Width(null),"
 }
     
@@ -2636,18 +2636,18 @@ func (this *GD18282GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18282, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18282, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var FireGDGameLayerList IBasicArrayList = this.Globals.FireGDGameLayerList; _ = FireGDGameLayerList
                 var size2 int = FireGDGameLayerList.Size(); _ = size2
-                var FireGDGameLayer *GDGameLayer; _ = FireGDGameLayer
-                var Fire *Fire; _ = Fire
+                var FireGDGameLayer IGDGameLayer; _ = FireGDGameLayer
+                var gdLocal_Fire *Fire; _ = gdLocal_Fire
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    FireGDGameLayer = func() *GDGameLayer { value := any(FireGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Fire = func() *Fire { value := any(FireGDGameLayer.GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }()
-                    Fire.SetX(this.GdUtil.SceneWindowWidth() - Fire.Width(nil))
+                    FireGDGameLayer = func() IGDGameLayer { value := any(FireGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Fire = func() *Fire { value := any(FireGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }()
+                    gdLocal_Fire.SetX(this.GdUtil.SceneWindowWidth() - gdLocal_Fire.WidthValue(nil))
                     FireGDGameLayer.UpdatePosition()
                 }
                 return
@@ -2666,22 +2666,22 @@ func (this *GD18282GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18282GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18282GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18282, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18282, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var FireGDGameLayerList IBasicArrayList = this.Globals.FireGDGameLayerList; _ = FireGDGameLayerList
                 if FireGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var FireGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(FireGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = FireGDGameLayer
-                var Fire *Fire = func() *Fire { value := any(FireGDGameLayer.GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }(); _ = Fire
-                Fire.SetX(this.GdUtil.SceneWindowWidth() - Fire.Width(nil))
+                var FireGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(FireGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = FireGDGameLayer
+                var gdLocal_Fire *Fire = func() *Fire { value := any(FireGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }(); _ = gdLocal_Fire
+                gdLocal_Fire.SetX(this.GdUtil.SceneWindowWidth() - gdLocal_Fire.WidthValue(nil))
                 FireGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -2691,13 +2691,13 @@ func (this *GD18282GDNode) initFields() {
     }
     
 
-    func (this *GD18282GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18282GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18282GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18282GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -2753,7 +2753,11 @@ func (this *GD18324GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18324 = "B: Action nodeId=N83860 - 18324 type=HideLayer parameters=,Overlay,"
 }
     
@@ -2776,24 +2780,20 @@ func (this *GD18324GDNode) initFields() {
 
     // throws Exception
     func (this *GD18324GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
             return this.Process()
     }
     
 
     // throws Exception
-    func (this *GD18324GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18324GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18324, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18324, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -2805,13 +2805,13 @@ func (this *GD18324GDNode) initFields() {
     }
     
 
-    func (this *GD18324GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18324GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18324GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18324GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -2867,7 +2867,7 @@ func (this *GD18350GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18350 = "B: Action nodeId=N83886 - 18350 type=Hide parameters=Right,"
 }
     
@@ -2886,9 +2886,9 @@ func (this *GD18350GDNode) initFields() {
             this.GDNode.ProcessStats()
             var gdGameLayerList IBasicArrayList = this.Globals.RightGDGameLayerList; _ = gdGameLayerList
             var size2 int = gdGameLayerList.Size(); _ = size2
-            var gdGameLayer *GDGameLayer; _ = gdGameLayer
+            var gdGameLayer IGDGameLayer; _ = gdGameLayer
             for index2 := int(0); index2 &lt; size2; index2++ {
-                gdGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                gdGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 gdGameLayer.SetVisible(false)
             }
             return true
@@ -2899,7 +2899,7 @@ func (this *GD18350GDNode) initFields() {
     func (this *GD18350GDNode) ProcessIndex(index3 int) bool {
             this.GDNode.ProcessIndexStats(index3)
             var gdGameLayerList IBasicArrayList = this.Globals.RightGDGameLayerList; _ = gdGameLayerList
-            var gdGameLayer *GDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index3)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = gdGameLayer
+            var gdGameLayer IGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index3)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gdGameLayer
             gdGameLayer.SetVisible(false)
             return true
     }
@@ -2913,22 +2913,22 @@ func (this *GD18350GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18350GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18350GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18350, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18350, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var RightGDGameLayerList IBasicArrayList = this.Globals.RightGDGameLayerList; _ = RightGDGameLayerList
                 if RightGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var RightGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(RightGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = RightGDGameLayer
-                var Right *Right = func() *Right { value := any(RightGDGameLayer.GdObject); if value == nil { var zero *Right; return zero }; return value.(*Right) }(); _ = Right
+                var RightGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(RightGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = RightGDGameLayer
+                var gdLocal_Right *Right = func() *Right { value := any(RightGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Right; return zero }; return value.(*Right) }(); _ = gdLocal_Right
                 RightGDGameLayer.SetVisible(false)
                 return
             }(); tryControl1 == 1 {
@@ -2938,13 +2938,13 @@ func (this *GD18350GDNode) initFields() {
     }
     
 
-    func (this *GD18350GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18350GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18350GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18350GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -3000,8 +3000,12 @@ func (this *GD18362GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
-        this.ACTION_AS_STRING_18362 = "B: Action nodeId=N83898 - 18362 type=Hide parameters=Fire,"
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>        this.ACTION_AS_STRING_18362 = "B: Action nodeId=N83898 - 18362 type=Hide parameters=Fire,"
 }
     
 
@@ -3019,13 +3023,9 @@ func (this *GD18362GDNode) initFields() {
             this.GDNode.ProcessStats()
             var gdGameLayerList IBasicArrayList = this.Globals.FireGDGameLayerList; _ = gdGameLayerList
             var size2 int = gdGameLayerList.Size(); _ = size2
-            var gdGameLayer *GDGameLayer; _ = gdGameLayer
+            var gdGameLayer IGDGameLayer; _ = gdGameLayer
             for index2 := int(0); index2 &lt; size2; index2++ {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>                gdGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                gdGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 gdGameLayer.SetVisible(false)
             }
             return true
@@ -3036,7 +3036,7 @@ func (this *GD18362GDNode) initFields() {
     func (this *GD18362GDNode) ProcessIndex(index3 int) bool {
             this.GDNode.ProcessIndexStats(index3)
             var gdGameLayerList IBasicArrayList = this.Globals.FireGDGameLayerList; _ = gdGameLayerList
-            var gdGameLayer *GDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index3)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = gdGameLayer
+            var gdGameLayer IGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index3)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gdGameLayer
             gdGameLayer.SetVisible(false)
             return true
     }
@@ -3050,22 +3050,22 @@ func (this *GD18362GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18362GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18362GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18362, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18362, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var FireGDGameLayerList IBasicArrayList = this.Globals.FireGDGameLayerList; _ = FireGDGameLayerList
                 if FireGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var FireGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(FireGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = FireGDGameLayer
-                var Fire *Fire = func() *Fire { value := any(FireGDGameLayer.GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }(); _ = Fire
+                var FireGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(FireGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = FireGDGameLayer
+                var gdLocal_Fire *Fire = func() *Fire { value := any(FireGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }(); _ = gdLocal_Fire
                 FireGDGameLayer.SetVisible(false)
                 return
             }(); tryControl1 == 1 {
@@ -3075,13 +3075,13 @@ func (this *GD18362GDNode) initFields() {
     }
     
 
-    func (this *GD18362GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18362GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18362GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18362GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -3137,7 +3137,7 @@ func (this *GD18402GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18402 = "B: Action nodeId=N83938 - 18402 type=MettreX parameters=Invader1,+,20 * this.gdUtil.Variable(this.globals.enemyDirection),"
 }
     
@@ -3158,18 +3158,18 @@ func (this *GD18402GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18402, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18402, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var Invader1GDGameLayerList IBasicArrayList = this.Globals.Invader1GDGameLayerList; _ = Invader1GDGameLayerList
                 var size2 int = Invader1GDGameLayerList.Size(); _ = size2
-                var Invader1GDGameLayer *GDGameLayer; _ = Invader1GDGameLayer
-                var Invader1 *Invader1; _ = Invader1
+                var Invader1GDGameLayer IGDGameLayer; _ = Invader1GDGameLayer
+                var gdLocal_Invader1 *Invader1; _ = gdLocal_Invader1
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    Invader1GDGameLayer = func() *GDGameLayer { value := any(Invader1GDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }()
-                    Invader1.SetX(Invader1.XP + 20 * this.GdUtil.Variable(this.Globals.EnemyDirection))
+                    Invader1GDGameLayer = func() IGDGameLayer { value := any(Invader1GDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }()
+                    gdLocal_Invader1.SetX(gdLocal_Invader1.XP + 20 * this.GdUtil.Variable(this.Globals.EnemyDirection).(int))
                     Invader1GDGameLayer.UpdatePosition()
                 }
                 return
@@ -3188,18 +3188,18 @@ func (this *GD18402GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18402GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18402GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18402, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18402, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-                var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
-                Invader1.SetX(Invader1.XP + 20 * this.GdUtil.Variable(this.Globals.EnemyDirection))
+                var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+                var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
+                gdLocal_Invader1.SetX(gdLocal_Invader1.XP + 20 * this.GdUtil.Variable(this.Globals.EnemyDirection).(int))
                 Invader1GDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -3209,13 +3209,13 @@ func (this *GD18402GDNode) initFields() {
     }
     
 
-    func (this *GD18402GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18402GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18402GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18402GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -3235,7 +3235,11 @@ type GD18420GDNode struct {
     GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
     AbeClientInformation AbeClientInformationInterface
-    GdUtil *GDUtil
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>    GdUtil *GDUtil
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
     GlobalResources *GDGlobalsGDResources
@@ -3257,11 +3261,7 @@ func (this *GD18420GDNode) initFields() {
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment14">
-<xsl:text>        this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
+        this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
@@ -3275,7 +3275,7 @@ func (this *GD18420GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18420 = "B: Action nodeId=N83956 - 18420 type=MettreY parameters=Invader1,=,24 + (20 * this.gdUtil.Variable(this.globals.enemyRow)),"
 }
     
@@ -3296,18 +3296,18 @@ func (this *GD18420GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18420, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18420, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var Invader1GDGameLayerList IBasicArrayList = this.Globals.Invader1GDGameLayerList; _ = Invader1GDGameLayerList
                 var size2 int = Invader1GDGameLayerList.Size(); _ = size2
-                var Invader1GDGameLayer *GDGameLayer; _ = Invader1GDGameLayer
-                var Invader1 *Invader1; _ = Invader1
+                var Invader1GDGameLayer IGDGameLayer; _ = Invader1GDGameLayer
+                var gdLocal_Invader1 *Invader1; _ = gdLocal_Invader1
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    Invader1GDGameLayer = func() *GDGameLayer { value := any(Invader1GDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }()
-                    Invader1.SetY(24 + (20 * this.GdUtil.Variable(this.Globals.EnemyRow)))
+                    Invader1GDGameLayer = func() IGDGameLayer { value := any(Invader1GDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }()
+                    gdLocal_Invader1.SetY(24 + (20 * this.GdUtil.Variable(this.Globals.EnemyRow).(int)))
                     Invader1GDGameLayer.UpdatePosition()
                 }
                 return
@@ -3326,18 +3326,18 @@ func (this *GD18420GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18420GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18420GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18420, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18420, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-                var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
-                Invader1.SetY(24 + (20 * this.GdUtil.Variable(this.Globals.EnemyRow)))
+                var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+                var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
+                gdLocal_Invader1.SetY(24 + (20 * this.GdUtil.Variable(this.Globals.EnemyRow).(int)))
                 Invader1GDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -3347,13 +3347,13 @@ func (this *GD18420GDNode) initFields() {
     }
     
 
-    func (this *GD18420GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18420GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18420GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18420GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetY(y)
     }
 
@@ -3409,7 +3409,7 @@ func (this *GD18574GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18574 = "B: Action nodeId=N84110 - 18574 type=MettreY parameters=Invader2,=,88 + (20 * this.gdUtil.Variable(this.globals.enemyRow)),"
 }
     
@@ -3430,18 +3430,18 @@ func (this *GD18574GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18574, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18574, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var Invader2GDGameLayerList IBasicArrayList = this.Globals.Invader2GDGameLayerList; _ = Invader2GDGameLayerList
                 var size2 int = Invader2GDGameLayerList.Size(); _ = size2
-                var Invader2GDGameLayer *GDGameLayer; _ = Invader2GDGameLayer
-                var Invader2 *Invader2; _ = Invader2
+                var Invader2GDGameLayer IGDGameLayer; _ = Invader2GDGameLayer
+                var gdLocal_Invader2 *Invader2; _ = gdLocal_Invader2
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    Invader2GDGameLayer = func() *GDGameLayer { value := any(Invader2GDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }()
-                    Invader2.SetY(88 + (20 * this.GdUtil.Variable(this.Globals.EnemyRow)))
+                    Invader2GDGameLayer = func() IGDGameLayer { value := any(Invader2GDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }()
+                    gdLocal_Invader2.SetY(88 + (20 * this.GdUtil.Variable(this.Globals.EnemyRow).(int)))
                     Invader2GDGameLayer.UpdatePosition()
                 }
                 return
@@ -3454,28 +3454,28 @@ func (this *GD18574GDNode) initFields() {
 
     // throws Exception
     func (this *GD18574GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
-            this.GDNode.ProcessMotionStats(motionGestureEvent)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>            this.GDNode.ProcessMotionStats(motionGestureEvent)
             return this.Process()
     }
     
 
     // throws Exception
-    func (this *GD18574GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18574GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18574, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18574, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader2GDGameLayer *GDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-                var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>                Invader2.SetY(88 + (20 * this.GdUtil.Variable(this.Globals.EnemyRow)))
+                var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
+                var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
+                gdLocal_Invader2.SetY(88 + (20 * this.GdUtil.Variable(this.Globals.EnemyRow).(int)))
                 Invader2GDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -3485,13 +3485,13 @@ func (this *GD18574GDNode) initFields() {
     }
     
 
-    func (this *GD18574GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18574GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18574GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18574GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetY(y)
     }
 
@@ -3547,7 +3547,7 @@ func (this *GD18592GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18592 = "B: Action nodeId=N84128 - 18592 type=ModVarScene parameters=randomValue,=,this.gdUtil.Random(30),"
 }
     
@@ -3569,10 +3569,10 @@ func (this *GD18592GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18592, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18592, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                this.Globals.RandomValue = this.GdUtil.Random(30)
+                this.Globals.RandomValue = this.GdUtil.Random(30).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -3589,19 +3589,19 @@ func (this *GD18592GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18592GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18592GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18592, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18592, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader2GDGameLayer *GDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-                var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
-                this.Globals.RandomValue = this.GdUtil.Random(30)
+                var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
+                var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
+                this.Globals.RandomValue = this.GdUtil.Random(30).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -3610,13 +3610,13 @@ func (this *GD18592GDNode) initFields() {
     }
     
 
-    func (this *GD18592GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18592GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18592GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18592GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -3673,7 +3673,7 @@ func (this *GD18660GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18660 = "B: Action nodeId=N84196 - 18660 type=Create parameters=,Bomb,Invader2.X() + (Invader2.Width(null) / 2),Invader2.Y(),,"
         this.CreatedGameLayer = CollidableDestroyableDamageableLayer_GetNullInstance()
 }
@@ -3691,13 +3691,17 @@ func (this *GD18660GDNode) initFields() {
     // throws Exception
     func (this *GD18660GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
-            var Invader2GDGameLayer *GDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-            var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
-            var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
-            var Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get((int((this.ImageResources.BombHeight(0)))), (int((this.ImageResources.BombHeight(0)))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-            Bomb.Set(this.StringUtil.EMPTY_STRING, Invader2.X() + (Invader2.Width(nil) / 2), Invader2.Y(), 6)
-            this.ProcessCreateWithGDObject(Bomb)
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
+            var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>            var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
+            var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+            gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader2.X() + (gdLocal_Invader2.WidthValue(nil) / 2), gdLocal_Invader2.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bomb)
             this.ProcessEnd()
             return true
     }
@@ -3706,26 +3710,22 @@ func (this *GD18660GDNode) initFields() {
     // throws Exception
     func (this *GD18660GDNode) ProcessCreate() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
-            var Invader2GDGameLayer *GDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-            var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>            var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
-            var Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get((int((this.ImageResources.BombHeight(0)))), (int((this.ImageResources.BombHeight(0)))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-            Bomb.Set(this.StringUtil.EMPTY_STRING, Invader2.X() + (Invader2.Width(nil) / 2), Invader2.Y(), 6)
-            this.ProcessCreateWithGDObject(Bomb)
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
+            var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
+            var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
+            var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+            gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader2.X() + (gdLocal_Invader2.WidthValue(nil) / 2), gdLocal_Invader2.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bomb)
             return true
     }
     
 
     // throws Exception
-    func (this *GD18660GDNode) ProcessCreateWithGDObject(gdObject *GDObject) bool {
+    func (this *GD18660GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-            var BombGDGameLayer *GDGameLayer; _ = BombGDGameLayer
+            var BombGDGameLayer IGDGameLayer; _ = BombGDGameLayer
             if this.Globals.BombCacheGDGameLayerList.Size() &lt; 1 {
                 if int(this.GameGlobals.CreationIndex[16]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[16] = 0
@@ -3733,7 +3733,7 @@ func (this *GD18660GDNode) initFields() {
                 BombGDGameLayer = this.Resources.BombGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BOMB_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[16]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
                 this.GameGlobals.CreationIndex[16] = this.GameGlobals.CreationIndex[16] + 1
             } else {
-                BombGDGameLayer = func() *GDGameLayer { value := any(this.Globals.BombCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BombGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BombCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 BombGDGameLayer.SetGDObject(gdObject)
             }
             var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
@@ -3754,34 +3754,34 @@ func (this *GD18660GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18660GDNode) ProcessCreateGD(gameLayerArray []*GDGameLayer) bool {
-            var Invader2GDGameLayer *GDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-            var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
+    func (this *GD18660GDNode) ProcessCreateGD(gameLayerArray []IGDGameLayer) bool {
+            var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
+            var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
             var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
-            var Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get((int((this.ImageResources.BombHeight(0)))), (int((this.ImageResources.BombHeight(0)))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-            Bomb.Set(this.StringUtil.EMPTY_STRING, Invader2.X() + (Invader2.Width(nil) / 2), Invader2.Y(), 6)
-            this.ProcessCreateWithGDObject(Bomb)
+            var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+            gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader2.X() + (gdLocal_Invader2.WidthValue(nil) / 2), gdLocal_Invader2.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bomb)
             return false
     }
     
 
     // throws Exception
-    func (this *GD18660GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18660GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18660, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18660, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader2GDGameLayer *GDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-                var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
+                var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
+                var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
                 var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
-                var Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get((int((this.ImageResources.BombHeight(0)))), (int((this.ImageResources.BombHeight(0)))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-                Bomb.Set(this.StringUtil.EMPTY_STRING, Invader2.X() + (Invader2.Width(nil) / 2), Invader2.Y(), 6)
-                this.ProcessCreateWithGDObject(Bomb)
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+                gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader2.X() + (gdLocal_Invader2.WidthValue(nil) / 2), gdLocal_Invader2.Y(), 6)
+                this.ProcessCreateWithGDObject(gdLocal_Bomb)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -3790,13 +3790,13 @@ func (this *GD18660GDNode) initFields() {
     }
     
 
-    func (this *GD18660GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18660GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18660GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18660GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -3805,7 +3805,7 @@ func (this *GD18660GDNode) initFields() {
     func (this *GD18660GDNode) ProcessEnd() {
             this.GDNode.ProcessEndStats()
             if this.CreatedGameLayer != CollidableDestroyableDamageableLayer_GetNullInstance() {
-                var BombGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = BombGDGameLayer
+                var BombGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BombGDGameLayer
                 BombGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
                 var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
@@ -3866,7 +3866,7 @@ func (this *GD18682GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18682 = "B: Action nodeId=N84218 - 18682 type=ModVarScene parameters=bombCount,+,1,"
 }
     
@@ -3875,7 +3875,11 @@ func (this *GD18682GDNode) initFields() {
         this := &amp;GD18682GDNode{}
         this.Outer = outer
             this.GDNode = *NewGDNode(18682)
-            this.initFields()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>            this.initFields()
         return this
     }
     
@@ -3888,7 +3892,7 @@ func (this *GD18682GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18682, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18682, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BombCount += 1
@@ -3908,22 +3912,18 @@ func (this *GD18682GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18682GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18682GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>                        _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18682, this, this.CommonStrings.PROCESS, e)
+                        _ = e
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18682, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader2GDGameLayer *GDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-                var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
+                var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
+                var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
                 this.Globals.BombCount += 1
                 return
             }(); tryControl1 == 1 {
@@ -3933,13 +3933,13 @@ func (this *GD18682GDNode) initFields() {
     }
     
 
-    func (this *GD18682GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18682GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18682GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18682GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -3995,7 +3995,7 @@ func (this *GD18734GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18734 = "B: Action nodeId=N84270 - 18734 type=MettreY parameters=Invader3,=,152 + (20 * this.gdUtil.Variable(this.globals.enemyRow)),"
 }
     
@@ -4016,18 +4016,18 @@ func (this *GD18734GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18734, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18734, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var Invader3GDGameLayerList IBasicArrayList = this.Globals.Invader3GDGameLayerList; _ = Invader3GDGameLayerList
                 var size2 int = Invader3GDGameLayerList.Size(); _ = size2
-                var Invader3GDGameLayer *GDGameLayer; _ = Invader3GDGameLayer
-                var Invader3 *Invader3; _ = Invader3
+                var Invader3GDGameLayer IGDGameLayer; _ = Invader3GDGameLayer
+                var gdLocal_Invader3 *Invader3; _ = gdLocal_Invader3
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    Invader3GDGameLayer = func() *GDGameLayer { value := any(Invader3GDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }()
-                    Invader3.SetY(152 + (20 * this.GdUtil.Variable(this.Globals.EnemyRow)))
+                    Invader3GDGameLayer = func() IGDGameLayer { value := any(Invader3GDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }()
+                    gdLocal_Invader3.SetY(152 + (20 * this.GdUtil.Variable(this.Globals.EnemyRow).(int)))
                     Invader3GDGameLayer.UpdatePosition()
                 }
                 return
@@ -4046,18 +4046,18 @@ func (this *GD18734GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18734GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18734GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18734, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18734, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader3GDGameLayer *GDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
-                var Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
-                Invader3.SetY(152 + (20 * this.GdUtil.Variable(this.Globals.EnemyRow)))
+                var Invader3GDGameLayer IGDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
+                var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
+                gdLocal_Invader3.SetY(152 + (20 * this.GdUtil.Variable(this.Globals.EnemyRow).(int)))
                 Invader3GDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -4067,13 +4067,13 @@ func (this *GD18734GDNode) initFields() {
     }
     
 
-    func (this *GD18734GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18734GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18734GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18734GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetY(y)
     }
 
@@ -4119,7 +4119,11 @@ func (this *GD18752GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -4129,7 +4133,7 @@ func (this *GD18752GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18752 = "B: Action nodeId=N84288 - 18752 type=ModVarScene parameters=randomValue,=,this.gdUtil.Random(30),"
 }
     
@@ -4149,16 +4153,12 @@ func (this *GD18752GDNode) initFields() {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment18">
-<xsl:text>                        e := Java_ToError(recovered)
+                        e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18752, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18752, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                this.Globals.RandomValue = this.GdUtil.Random(30)
+                this.Globals.RandomValue = this.GdUtil.Random(30).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -4175,19 +4175,19 @@ func (this *GD18752GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18752GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18752GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18752, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18752, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader3GDGameLayer *GDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
-                var Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
-                this.Globals.RandomValue = this.GdUtil.Random(30)
+                var Invader3GDGameLayer IGDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
+                var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
+                this.Globals.RandomValue = this.GdUtil.Random(30).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -4196,13 +4196,13 @@ func (this *GD18752GDNode) initFields() {
     }
     
 
-    func (this *GD18752GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18752GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18752GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18752GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -4259,7 +4259,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18820"/><xsl:text> = "B: Action nodeId=N84356 - </xsl:text><xsl:value-of select="$node18820"/><xsl:text> type=Create parameters=,Bomb,Invader3.X() + (Invader3.Width(null) / 2),Invader3.Y(),,"
         this.CreatedGameLayer = CollidableDestroyableDamageableLayer_GetNullInstance()
 }
@@ -4277,13 +4277,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) in
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
-            var Invader3GDGameLayer *GDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
-            var Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var Invader3GDGameLayer IGDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
+            var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
             var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
-            var Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get((int((this.ImageResources.BombHeight(0)))), (int((this.ImageResources.BombHeight(0)))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-            Bomb.Set(this.StringUtil.EMPTY_STRING, Invader3.X() + (Invader3.Width(nil) / 2), Invader3.Y(), 6)
-            this.ProcessCreateWithGDObject(Bomb)
+            var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+            gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader3.X() + (gdLocal_Invader3.WidthValue(nil) / 2), gdLocal_Invader3.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bomb)
             this.ProcessEnd()
             return true
     }
@@ -4292,30 +4292,34 @@ func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) in
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessCreate() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
-            var Invader3GDGameLayer *GDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
-            var Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var Invader3GDGameLayer IGDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
+            var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
             var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
-            var Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get((int((this.ImageResources.BombHeight(0)))), (int((this.ImageResources.BombHeight(0)))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-            Bomb.Set(this.StringUtil.EMPTY_STRING, Invader3.X() + (Invader3.Width(nil) / 2), Invader3.Y(), 6)
-            this.ProcessCreateWithGDObject(Bomb)
+            var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+            gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader3.X() + (gdLocal_Invader3.WidthValue(nil) / 2), gdLocal_Invader3.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bomb)
             return true
     }
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessCreateWithGDObject(gdObject *GDObject) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-            var BombGDGameLayer *GDGameLayer; _ = BombGDGameLayer
+            var BombGDGameLayer IGDGameLayer; _ = BombGDGameLayer
             if this.Globals.BombCacheGDGameLayerList.Size() &lt; 1 {
                 if int(this.GameGlobals.CreationIndex[16]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[16] = 0
                 }
                 BombGDGameLayer = this.Resources.BombGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BOMB_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[16]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
                 this.GameGlobals.CreationIndex[16] = this.GameGlobals.CreationIndex[16] + 1
-            } else {
-                BombGDGameLayer = func() *GDGameLayer { value := any(this.Globals.BombCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>            } else {
+                BombGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BombCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 BombGDGameLayer.SetGDObject(gdObject)
             }
             var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
@@ -4336,38 +4340,34 @@ func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessCreateGD(gameLayerArray []*GDGameLayer) bool {
-            var Invader3GDGameLayer *GDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
-            var Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
+    func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessCreateGD(gameLayerArray []IGDGameLayer) bool {
+            var Invader3GDGameLayer IGDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
+            var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
             var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment19">
-<xsl:text>            var Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get((int((this.ImageResources.BombHeight(0)))), (int((this.ImageResources.BombHeight(0)))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-            Bomb.Set(this.StringUtil.EMPTY_STRING, Invader3.X() + (Invader3.Width(nil) / 2), Invader3.Y(), 6)
-            this.ProcessCreateWithGDObject(Bomb)
+            var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+            gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader3.X() + (gdLocal_Invader3.WidthValue(nil) / 2), gdLocal_Invader3.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bomb)
             return false
     }
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18820"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18820"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader3GDGameLayer *GDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
-                var Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
+                var Invader3GDGameLayer IGDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
+                var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
                 var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
-                var Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get((int((this.ImageResources.BombHeight(0)))), (int((this.ImageResources.BombHeight(0)))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-                Bomb.Set(this.StringUtil.EMPTY_STRING, Invader3.X() + (Invader3.Width(nil) / 2), Invader3.Y(), 6)
-                this.ProcessCreateWithGDObject(Bomb)
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+                gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader3.X() + (gdLocal_Invader3.WidthValue(nil) / 2), gdLocal_Invader3.Y(), 6)
+                this.ProcessCreateWithGDObject(gdLocal_Bomb)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -4376,13 +4376,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -4391,7 +4391,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) in
     func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessEnd() {
             this.GDNode.ProcessEndStats()
             if this.CreatedGameLayer != CollidableDestroyableDamageableLayer_GetNullInstance() {
-                var BombGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = BombGDGameLayer
+                var BombGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BombGDGameLayer
                 BombGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
                 var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
@@ -4452,7 +4452,7 @@ func (this *GD18842GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18842 = "B: Action nodeId=N84378 - 18842 type=ModVarScene parameters=bombCount,+,1,"
 }
     
@@ -4474,7 +4474,7 @@ func (this *GD18842GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18842, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18842, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BombCount += 1
@@ -4494,18 +4494,18 @@ func (this *GD18842GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18842GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18842GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18842, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18842, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader3GDGameLayer *GDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
-                var Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
+                var Invader3GDGameLayer IGDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
+                var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
                 this.Globals.BombCount += 1
                 return
             }(); tryControl1 == 1 {
@@ -4515,15 +4515,19 @@ func (this *GD18842GDNode) initFields() {
     }
     
 
-    func (this *GD18842GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18842GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18842GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18842GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
-    }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>    }
 
 //Action - GDNode - for Condition totalRecursions=2 eventPosition=1 conditionEventPosition=3 
 type GD18860GDNode struct {
@@ -4568,11 +4572,7 @@ func (this *GD18860GDNode) initFields() {
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
         this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment20">
-<xsl:text>        this.GdUtil = GDUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -4581,7 +4581,7 @@ func (this *GD18860GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18860 = "B: Action nodeId=N84396 - 18860 type=PlaySoundOnChannel parameters=,bomb_laserretro_003.ogg,3,30,100,,"
 }
     
@@ -4640,14 +4640,14 @@ func (this *GD18860GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18860GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18860GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18860, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18860, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -4659,13 +4659,13 @@ func (this *GD18860GDNode) initFields() {
     }
     
 
-    func (this *GD18860GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18860GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18860GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18860GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -4721,7 +4721,7 @@ func (this *GD18993GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18993 = "B: Action nodeId=N84529 - 18993 type=ModVarScene parameters=enemyDirection,=,1,"
 }
     
@@ -4743,7 +4743,7 @@ func (this *GD18993GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18993, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18993, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.EnemyDirection = 1
@@ -4763,19 +4763,23 @@ func (this *GD18993GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18993GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18993GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18993, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18993, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var EnemyGDGameLayer *GDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
-                var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
-                this.Globals.EnemyDirection = 1
+                var EnemyGDGameLayer IGDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
+                var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>                this.Globals.EnemyDirection = 1
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -4784,13 +4788,13 @@ func (this *GD18993GDNode) initFields() {
     }
     
 
-    func (this *GD18993GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18993GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18993GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18993GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -4831,11 +4835,7 @@ func (this *GD19011GDNode) initFields() {
         this.TsUtil = TsUtil_GetInstance()
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment21">
-<xsl:text>        this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
+        this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
@@ -4850,7 +4850,7 @@ func (this *GD19011GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19011 = "B: Action nodeId=N84547 - 19011 type=ModVarScene parameters=enemyRow,+,1,"
 }
     
@@ -4872,7 +4872,7 @@ func (this *GD19011GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19011, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19011, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.EnemyRow += 1
@@ -4892,18 +4892,18 @@ func (this *GD19011GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19011GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19011GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19011, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19011, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var EnemyGDGameLayer *GDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
-                var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
+                var EnemyGDGameLayer IGDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
+                var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
                 this.Globals.EnemyRow += 1
                 return
             }(); tryControl1 == 1 {
@@ -4913,13 +4913,13 @@ func (this *GD19011GDNode) initFields() {
     }
     
 
-    func (this *GD19011GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19011GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19011GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19011GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -4975,7 +4975,7 @@ func (this *GD19052GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19052 = "B: Action nodeId=N84588 - 19052 type=ModVarScene parameters=delayNominator,-,100,"
 }
     
@@ -4997,7 +4997,7 @@ func (this *GD19052GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19052, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19052, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.DelayNominator -= 100
@@ -5017,19 +5017,23 @@ func (this *GD19052GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19052GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19052GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19052, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19052, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var EnemyGDGameLayer *GDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
-                var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
-                this.Globals.DelayNominator -= 100
+                var EnemyGDGameLayer IGDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
+                var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>                this.Globals.DelayNominator -= 100
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -5038,13 +5042,13 @@ func (this *GD19052GDNode) initFields() {
     }
     
 
-    func (this *GD19052GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19052GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19052GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19052GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -5085,11 +5089,7 @@ func (this *GD19113GDNode) initFields() {
         this.TsUtil = TsUtil_GetInstance()
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment22">
-<xsl:text>        this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
+        this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
@@ -5104,7 +5104,7 @@ func (this *GD19113GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19113 = "B: Action nodeId=N84649 - 19113 type=ModVarScene parameters=enemyRow,+,1,"
 }
     
@@ -5126,7 +5126,7 @@ func (this *GD19113GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19113, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19113, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.EnemyRow += 1
@@ -5146,18 +5146,18 @@ func (this *GD19113GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19113GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19113GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19113, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19113, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var EnemyGDGameLayer *GDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
-                var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
+                var EnemyGDGameLayer IGDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
+                var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
                 this.Globals.EnemyRow += 1
                 return
             }(); tryControl1 == 1 {
@@ -5167,13 +5167,13 @@ func (this *GD19113GDNode) initFields() {
     }
     
 
-    func (this *GD19113GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19113GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19113GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19113GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -5229,7 +5229,7 @@ func (this *GD19190GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19190 = "B: Action nodeId=N84726 - 19190 type=Delete parameters=Base,,"
 }
     
@@ -5247,9 +5247,9 @@ func (this *GD19190GDNode) initFields() {
     func (this *GD19190GDNode) Process() bool {
             var gdGameLayerRemoveList IBasicArrayList = this.Globals.BaseRemoveList; _ = gdGameLayerRemoveList
             var size int = gdGameLayerRemoveList.Size(); _ = size
-            var BaseGDGameLayer *GDGameLayer; _ = BaseGDGameLayer
+            var BaseGDGameLayer IGDGameLayer; _ = BaseGDGameLayer
             for index := int(0); index &lt; size; index++ {
-                BaseGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BaseGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[19] = BaseGDGameLayer
                 this.ProcessGD2(this.GameGlobals.TempGameLayerArray)
             }
@@ -5266,20 +5266,24 @@ func (this *GD19190GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19190GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19190GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19190, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19190, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var EnemyGDGameLayer *GDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
-                var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
+                var EnemyGDGameLayer IGDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
+                var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
                 BaseGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -5290,19 +5294,19 @@ func (this *GD19190GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19190GDNode) ProcessGD2(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19190GDNode) ProcessGD2(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19190, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19190, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var EnemyGDGameLayer *GDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
-                var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
+                var EnemyGDGameLayer IGDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
+                var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
                 BaseGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -5312,17 +5316,13 @@ func (this *GD19190GDNode) initFields() {
     }
     
 
-    func (this *GD19190GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19190GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment23">
-<xsl:text>    }
+    }
     
 
-    func (this *GD19190GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19190GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -5378,7 +5378,7 @@ func (this *GD19592GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19592 = "B: Action nodeId=N85128 - 19592 type=Show parameters=Left,,"
 }
     
@@ -5397,9 +5397,9 @@ func (this *GD19592GDNode) initFields() {
             this.GDNode.ProcessStats()
             var gdGameLayerList IBasicArrayList = this.Globals.LeftGDGameLayerList; _ = gdGameLayerList
             var size2 int = gdGameLayerList.Size(); _ = size2
-            var gdGameLayer *GDGameLayer; _ = gdGameLayer
+            var gdGameLayer IGDGameLayer; _ = gdGameLayer
             for index2 := int(0); index2 &lt; size2; index2++ {
-                gdGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                gdGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 gdGameLayer.SetVisible(true)
             }
             return true
@@ -5410,7 +5410,7 @@ func (this *GD19592GDNode) initFields() {
     func (this *GD19592GDNode) ProcessIndex(index3 int) bool {
             this.GDNode.ProcessIndexStats(index3)
             var gdGameLayerList IBasicArrayList = this.Globals.LeftGDGameLayerList; _ = gdGameLayerList
-            var gdGameLayer *GDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index3)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = gdGameLayer
+            var gdGameLayer IGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index3)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gdGameLayer
             gdGameLayer.SetVisible(true)
             return true
     }
@@ -5424,22 +5424,22 @@ func (this *GD19592GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19592GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19592GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19592, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19592, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var LeftGDGameLayerList IBasicArrayList = this.Globals.LeftGDGameLayerList; _ = LeftGDGameLayerList
                 if LeftGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var LeftGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(LeftGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = LeftGDGameLayer
-                var Left *Left = func() *Left { value := any(LeftGDGameLayer.GdObject); if value == nil { var zero *Left; return zero }; return value.(*Left) }(); _ = Left
+                var LeftGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(LeftGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = LeftGDGameLayer
+                var gdLocal_Left *Left = func() *Left { value := any(LeftGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Left; return zero }; return value.(*Left) }(); _ = gdLocal_Left
                 LeftGDGameLayer.SetVisible(true)
                 return
             }(); tryControl1 == 1 {
@@ -5449,13 +5449,13 @@ func (this *GD19592GDNode) initFields() {
     }
     
 
-    func (this *GD19592GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19592GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19592GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19592GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -5508,10 +5508,14 @@ func (this *GD19620GDNode) initFields() {
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
-        this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>        this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19620 = "B: Action nodeId=N85156 - 19620 type=Show parameters=Fire,,"
 }
     
@@ -5530,9 +5534,9 @@ func (this *GD19620GDNode) initFields() {
             this.GDNode.ProcessStats()
             var gdGameLayerList IBasicArrayList = this.Globals.FireGDGameLayerList; _ = gdGameLayerList
             var size2 int = gdGameLayerList.Size(); _ = size2
-            var gdGameLayer *GDGameLayer; _ = gdGameLayer
+            var gdGameLayer IGDGameLayer; _ = gdGameLayer
             for index2 := int(0); index2 &lt; size2; index2++ {
-                gdGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                gdGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 gdGameLayer.SetVisible(true)
             }
             return true
@@ -5543,7 +5547,7 @@ func (this *GD19620GDNode) initFields() {
     func (this *GD19620GDNode) ProcessIndex(index3 int) bool {
             this.GDNode.ProcessIndexStats(index3)
             var gdGameLayerList IBasicArrayList = this.Globals.FireGDGameLayerList; _ = gdGameLayerList
-            var gdGameLayer *GDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index3)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = gdGameLayer
+            var gdGameLayer IGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index3)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gdGameLayer
             gdGameLayer.SetVisible(true)
             return true
     }
@@ -5557,26 +5561,22 @@ func (this *GD19620GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19620GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment24">
-<xsl:text>            this.GDNode.ProcessGDStats(gameLayerArray)
+    func (this *GD19620GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19620, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19620, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var FireGDGameLayerList IBasicArrayList = this.Globals.FireGDGameLayerList; _ = FireGDGameLayerList
                 if FireGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var FireGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(FireGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = FireGDGameLayer
-                var Fire *Fire = func() *Fire { value := any(FireGDGameLayer.GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }(); _ = Fire
+                var FireGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(FireGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = FireGDGameLayer
+                var gdLocal_Fire *Fire = func() *Fire { value := any(FireGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }(); _ = gdLocal_Fire
                 FireGDGameLayer.SetVisible(true)
                 return
             }(); tryControl1 == 1 {
@@ -5586,13 +5586,13 @@ func (this *GD19620GDNode) initFields() {
     }
     
 
-    func (this *GD19620GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19620GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19620GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19620GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -5648,7 +5648,7 @@ func (this *GD19634GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19634 = "B: Action nodeId=N85170 - 19634 type=SetNumberVariable parameters=controlsTimeoutTime,=,gameTickTimeDelayHelper.startTime,"
 }
     
@@ -5665,7 +5665,7 @@ func (this *GD19634GDNode) initFields() {
     // throws Exception
     func (this *GD19634GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             this.GameGlobals.ControlsTimeoutTime = this.GameTickTimeDelayHelper.StartTime
             return true
     }
@@ -5679,13 +5679,13 @@ func (this *GD19634GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19634GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19634GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19634, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19634, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.GameGlobals.ControlsTimeoutTime = this.GameTickTimeDelayHelper.StartTime
@@ -5697,13 +5697,13 @@ func (this *GD19634GDNode) initFields() {
     }
     
 
-    func (this *GD19634GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19634GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19634GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19634GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -5754,13 +5754,17 @@ func (this *GD19833GDNode) initFields() {
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
-        this.GlobalResources = GDGlobalsGDResources_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment25">
+<xsl:text>        this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19833 = "B: Action nodeId=N85369 - 19833 type=Create parameters=,Bullet,Ship.X() + (Ship.Width(null) / 2) - 4,Ship.Y(),,"
         this.CreatedGameLayer = CollidableDestroyableDamageableLayer_GetNullInstance()
 }
@@ -5778,21 +5782,17 @@ func (this *GD19833GDNode) initFields() {
     // throws Exception
     func (this *GD19833GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
             if ShipGDGameLayerList.Size() == 0 {
                 return false
             }
-            var ShipGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = ShipGDGameLayer
-            var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
+            var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
+            var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
             var BulletGDGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = BulletGDGameLayerList
-            var Bullet *Bullet = func() *Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get((int((this.ImageResources.BulletHeight(0)))), (int((this.ImageResources.BulletHeight(0)))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment25">
-<xsl:text>            Bullet.Set(this.StringUtil.EMPTY_STRING, Ship.X() + (Ship.Width(nil) / 2) - 4, Ship.Y(), 6)
-            this.ProcessCreateWithGDObject(Bullet)
+            var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get(((this.ImageResources.BulletHeight(0))), ((this.ImageResources.BulletHeight(0))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+            gdLocal_Bullet.Set(this.StringUtil.EMPTY_STRING, gdLocal_Ship.X() + (gdLocal_Ship.WidthValue(nil) / 2) - 4, gdLocal_Ship.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bullet)
             this.ProcessEnd()
             return true
     }
@@ -5801,26 +5801,26 @@ func (this *GD19833GDNode) initFields() {
     // throws Exception
     func (this *GD19833GDNode) ProcessCreate() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
             if ShipGDGameLayerList.Size() == 0 {
                 return false
             }
-            var ShipGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = ShipGDGameLayer
-            var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
+            var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
+            var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
             var BulletGDGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = BulletGDGameLayerList
-            var Bullet *Bullet = func() *Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get((int((this.ImageResources.BulletHeight(0)))), (int((this.ImageResources.BulletHeight(0)))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-            Bullet.Set(this.StringUtil.EMPTY_STRING, Ship.X() + (Ship.Width(nil) / 2) - 4, Ship.Y(), 6)
-            this.ProcessCreateWithGDObject(Bullet)
+            var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get(((this.ImageResources.BulletHeight(0))), ((this.ImageResources.BulletHeight(0))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+            gdLocal_Bullet.Set(this.StringUtil.EMPTY_STRING, gdLocal_Ship.X() + (gdLocal_Ship.WidthValue(nil) / 2) - 4, gdLocal_Ship.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bullet)
             return true
     }
     
 
     // throws Exception
-    func (this *GD19833GDNode) ProcessCreateWithGDObject(gdObject *GDObject) bool {
+    func (this *GD19833GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-            var BulletGDGameLayer *GDGameLayer; _ = BulletGDGameLayer
+            var BulletGDGameLayer IGDGameLayer; _ = BulletGDGameLayer
             if this.Globals.BulletCacheGDGameLayerList.Size() &lt; 1 {
                 if int(this.GameGlobals.CreationIndex[9]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[9] = 0
@@ -5828,7 +5828,7 @@ func (this *GD19833GDNode) initFields() {
                 BulletGDGameLayer = this.Resources.BulletGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BULLET_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[9]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
                 this.GameGlobals.CreationIndex[9] = this.GameGlobals.CreationIndex[9] + 1
             } else {
-                BulletGDGameLayer = func() *GDGameLayer { value := any(this.Globals.BulletCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BulletGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BulletCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 BulletGDGameLayer.SetGDObject(gdObject)
             }
             var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
@@ -5849,42 +5849,42 @@ func (this *GD19833GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19833GDNode) ProcessCreateGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19833GDNode) ProcessCreateGD(gameLayerArray []IGDGameLayer) bool {
             var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
             if ShipGDGameLayerList.Size() == 0 {
                 return false
             }
-            var ShipGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = ShipGDGameLayer
-            var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
+            var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
+            var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
             var BulletGDGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = BulletGDGameLayerList
-            var Bullet *Bullet = func() *Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get((int((this.ImageResources.BulletHeight(0)))), (int((this.ImageResources.BulletHeight(0)))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-            Bullet.Set(this.StringUtil.EMPTY_STRING, Ship.X() + (Ship.Width(nil) / 2) - 4, Ship.Y(), 6)
-            this.ProcessCreateWithGDObject(Bullet)
+            var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get(((this.ImageResources.BulletHeight(0))), ((this.ImageResources.BulletHeight(0))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+            gdLocal_Bullet.Set(this.StringUtil.EMPTY_STRING, gdLocal_Ship.X() + (gdLocal_Ship.WidthValue(nil) / 2) - 4, gdLocal_Ship.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bullet)
             return false
     }
     
 
     // throws Exception
-    func (this *GD19833GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19833GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19833, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19833, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
                 if ShipGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var ShipGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = ShipGDGameLayer
-                var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
+                var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
                 var BulletGDGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = BulletGDGameLayerList
-                var Bullet *Bullet = func() *Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get((int((this.ImageResources.BulletHeight(0)))), (int((this.ImageResources.BulletHeight(0)))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                Bullet.Set(this.StringUtil.EMPTY_STRING, Ship.X() + (Ship.Width(nil) / 2) - 4, Ship.Y(), 6)
-                this.ProcessCreateWithGDObject(Bullet)
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get(((this.ImageResources.BulletHeight(0))), ((this.ImageResources.BulletHeight(0))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                gdLocal_Bullet.Set(this.StringUtil.EMPTY_STRING, gdLocal_Ship.X() + (gdLocal_Ship.WidthValue(nil) / 2) - 4, gdLocal_Ship.Y(), 6)
+                this.ProcessCreateWithGDObject(gdLocal_Bullet)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -5893,13 +5893,13 @@ func (this *GD19833GDNode) initFields() {
     }
     
 
-    func (this *GD19833GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19833GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19833GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19833GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -5908,11 +5908,15 @@ func (this *GD19833GDNode) initFields() {
     func (this *GD19833GDNode) ProcessEnd() {
             this.GDNode.ProcessEndStats()
             if this.CreatedGameLayer != CollidableDestroyableDamageableLayer_GetNullInstance() {
-                var BulletGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = BulletGDGameLayer
+                var BulletGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BulletGDGameLayer
                 BulletGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
                 var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
-                allBinaryGameLayerManager.Insert(BulletGDGameLayer)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment26">
+<xsl:text>                allBinaryGameLayerManager.Insert(BulletGDGameLayer)
             } else {
             }
     }
@@ -5969,12 +5973,8 @@ func (this *GD20010GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment26">
-<xsl:text>        this.ACTION_AS_STRING_20010 = "B: Action nodeId=N85546 - 20010 type=MettreX parameters=Ship,+,180 * this.gdUtil.TimeDelta(),"
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
+        this.ACTION_AS_STRING_20010 = "B: Action nodeId=N85546 - 20010 type=MettreX parameters=Ship,+,180 * this.gdUtil.TimeDelta(),"
 }
     
 
@@ -5994,18 +5994,18 @@ func (this *GD20010GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20010, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20010, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
                 var size2 int = ShipGDGameLayerList.Size(); _ = size2
-                var ShipGDGameLayer *GDGameLayer; _ = ShipGDGameLayer
-                var Ship *Ship; _ = Ship
+                var ShipGDGameLayer IGDGameLayer; _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship; _ = gdLocal_Ship
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    ShipGDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }()
-                    Ship.SetX(Ship.XP + 180 * this.GdUtil.TimeDelta())
+                    ShipGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }()
+                    gdLocal_Ship.SetX(float64(gdLocal_Ship.XP) + 180.0 * this.GdUtil.TimeDelta())
                     ShipGDGameLayer.UpdatePosition()
                 }
                 return
@@ -6024,22 +6024,22 @@ func (this *GD20010GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20010GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20010GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20010, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20010, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
                 if ShipGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var ShipGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = ShipGDGameLayer
-                var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
-                Ship.SetX(Ship.XP + 180 * this.GdUtil.TimeDelta())
+                var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
+                gdLocal_Ship.SetX(float64(gdLocal_Ship.XP) + 180.0 * this.GdUtil.TimeDelta())
                 ShipGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -6049,13 +6049,13 @@ func (this *GD20010GDNode) initFields() {
     }
     
 
-    func (this *GD20010GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20010GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20010GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20010GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -6112,7 +6112,7 @@ func (this *GD20072GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20072 = "B: Action nodeId=N85608 - 20072 type=Create parameters=,Bullet,Ship.X() + (Ship.Width(null) / 2) - 4,Ship.Y(),,"
         this.CreatedGameLayer = CollidableDestroyableDamageableLayer_GetNullInstance()
 }
@@ -6130,17 +6130,21 @@ func (this *GD20072GDNode) initFields() {
     // throws Exception
     func (this *GD20072GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
             if ShipGDGameLayerList.Size() == 0 {
                 return false
             }
-            var ShipGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = ShipGDGameLayer
-            var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
-            var BulletGDGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = BulletGDGameLayerList
-            var Bullet *Bullet = func() *Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get((int((this.ImageResources.BulletHeight(0)))), (int((this.ImageResources.BulletHeight(0)))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-            Bullet.Set(this.StringUtil.EMPTY_STRING, Ship.X() + (Ship.Width(nil) / 2) - 4, Ship.Y(), 6)
-            this.ProcessCreateWithGDObject(Bullet)
+            var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
+            var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment27">
+<xsl:text>            var BulletGDGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = BulletGDGameLayerList
+            var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get(((this.ImageResources.BulletHeight(0))), ((this.ImageResources.BulletHeight(0))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+            gdLocal_Bullet.Set(this.StringUtil.EMPTY_STRING, gdLocal_Ship.X() + (gdLocal_Ship.WidthValue(nil) / 2) - 4, gdLocal_Ship.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bullet)
             this.ProcessEnd()
             return true
     }
@@ -6149,38 +6153,34 @@ func (this *GD20072GDNode) initFields() {
     // throws Exception
     func (this *GD20072GDNode) ProcessCreate() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
             if ShipGDGameLayerList.Size() == 0 {
                 return false
             }
-            var ShipGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = ShipGDGameLayer
-            var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
+            var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
+            var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
             var BulletGDGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = BulletGDGameLayerList
-            var Bullet *Bullet = func() *Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get((int((this.ImageResources.BulletHeight(0)))), (int((this.ImageResources.BulletHeight(0)))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-            Bullet.Set(this.StringUtil.EMPTY_STRING, Ship.X() + (Ship.Width(nil) / 2) - 4, Ship.Y(), 6)
-            this.ProcessCreateWithGDObject(Bullet)
+            var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get(((this.ImageResources.BulletHeight(0))), ((this.ImageResources.BulletHeight(0))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+            gdLocal_Bullet.Set(this.StringUtil.EMPTY_STRING, gdLocal_Ship.X() + (gdLocal_Ship.WidthValue(nil) / 2) - 4, gdLocal_Ship.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bullet)
             return true
     }
     
 
     // throws Exception
-    func (this *GD20072GDNode) ProcessCreateWithGDObject(gdObject *GDObject) bool {
+    func (this *GD20072GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-            var BulletGDGameLayer *GDGameLayer; _ = BulletGDGameLayer
+            var BulletGDGameLayer IGDGameLayer; _ = BulletGDGameLayer
             if this.Globals.BulletCacheGDGameLayerList.Size() &lt; 1 {
                 if int(this.GameGlobals.CreationIndex[9]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[9] = 0
                 }
                 BulletGDGameLayer = this.Resources.BulletGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BULLET_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[9]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment27">
-<xsl:text>                this.GameGlobals.CreationIndex[9] = this.GameGlobals.CreationIndex[9] + 1
+                this.GameGlobals.CreationIndex[9] = this.GameGlobals.CreationIndex[9] + 1
             } else {
-                BulletGDGameLayer = func() *GDGameLayer { value := any(this.Globals.BulletCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BulletGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BulletCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 BulletGDGameLayer.SetGDObject(gdObject)
             }
             var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
@@ -6201,42 +6201,42 @@ func (this *GD20072GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20072GDNode) ProcessCreateGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20072GDNode) ProcessCreateGD(gameLayerArray []IGDGameLayer) bool {
             var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
             if ShipGDGameLayerList.Size() == 0 {
                 return false
             }
-            var ShipGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = ShipGDGameLayer
-            var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
+            var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
+            var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
             var BulletGDGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = BulletGDGameLayerList
-            var Bullet *Bullet = func() *Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get((int((this.ImageResources.BulletHeight(0)))), (int((this.ImageResources.BulletHeight(0)))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-            Bullet.Set(this.StringUtil.EMPTY_STRING, Ship.X() + (Ship.Width(nil) / 2) - 4, Ship.Y(), 6)
-            this.ProcessCreateWithGDObject(Bullet)
+            var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get(((this.ImageResources.BulletHeight(0))), ((this.ImageResources.BulletHeight(0))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+            gdLocal_Bullet.Set(this.StringUtil.EMPTY_STRING, gdLocal_Ship.X() + (gdLocal_Ship.WidthValue(nil) / 2) - 4, gdLocal_Ship.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bullet)
             return false
     }
     
 
     // throws Exception
-    func (this *GD20072GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20072GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20072, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20072, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
                 if ShipGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var ShipGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = ShipGDGameLayer
-                var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
+                var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
                 var BulletGDGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = BulletGDGameLayerList
-                var Bullet *Bullet = func() *Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get((int((this.ImageResources.BulletHeight(0)))), (int((this.ImageResources.BulletHeight(0)))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                Bullet.Set(this.StringUtil.EMPTY_STRING, Ship.X() + (Ship.Width(nil) / 2) - 4, Ship.Y(), 6)
-                this.ProcessCreateWithGDObject(Bullet)
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get(((this.ImageResources.BulletHeight(0))), ((this.ImageResources.BulletHeight(0))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                gdLocal_Bullet.Set(this.StringUtil.EMPTY_STRING, gdLocal_Ship.X() + (gdLocal_Ship.WidthValue(nil) / 2) - 4, gdLocal_Ship.Y(), 6)
+                this.ProcessCreateWithGDObject(gdLocal_Bullet)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -6245,13 +6245,13 @@ func (this *GD20072GDNode) initFields() {
     }
     
 
-    func (this *GD20072GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20072GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20072GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20072GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -6260,7 +6260,7 @@ func (this *GD20072GDNode) initFields() {
     func (this *GD20072GDNode) ProcessEnd() {
             this.GDNode.ProcessEndStats()
             if this.CreatedGameLayer != CollidableDestroyableDamageableLayer_GetNullInstance() {
-                var BulletGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = BulletGDGameLayer
+                var BulletGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BulletGDGameLayer
                 BulletGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
                 var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
@@ -6308,7 +6308,11 @@ func (this *GD20094GDNode) initFields() {
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
-        this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment28">
+<xsl:text>        this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
         this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
@@ -6321,7 +6325,7 @@ func (this *GD20094GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20094 = "B: Action nodeId=N85630 - 20094 type=PlaySoundOnChannel parameters=,laserretro_004.ogg,1,30,100,,"
 }
     
@@ -6380,18 +6384,14 @@ func (this *GD20094GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20094GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20094GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment28">
-<xsl:text>                        e := Java_ToError(recovered)
+                        e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20094, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20094, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -6403,13 +6403,13 @@ func (this *GD20094GDNode) initFields() {
     }
     
 
-    func (this *GD20094GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20094GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20094GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20094GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -6465,7 +6465,7 @@ func (this *GD20182GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20182 = "B: Action nodeId=N85718 - 20182 type=Delete parameters=Enemy,,"
 }
     
@@ -6485,9 +6485,9 @@ func (this *GD20182GDNode) initFields() {
             for index3 := int(0); index3 &lt; size3; index3++ {
                 var gdGameLayerRemoveList IBasicArrayList = (func() IBasicArrayList { value := any(this.Globals.EnemyGDGameLayerRemoveListOfList.Get(index3)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()); _ = gdGameLayerRemoveList
                 var size int = gdGameLayerRemoveList.Size(); _ = size
-                var EnemyGDGameLayer *GDGameLayer; _ = EnemyGDGameLayer
+                var EnemyGDGameLayer IGDGameLayer; _ = EnemyGDGameLayer
                 for index := int(0); index &lt; size; index++ {
-                    EnemyGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                    EnemyGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                     this.GameGlobals.TempGameLayerArray[0] = EnemyGDGameLayer
                     this.ProcessGD2(this.GameGlobals.TempGameLayerArray)
                 }
@@ -6505,20 +6505,20 @@ func (this *GD20182GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20182GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20182GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20182, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20182, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var EnemyGDGameLayer *GDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
-                var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var EnemyGDGameLayer IGDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
+                var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
                 EnemyGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -6529,19 +6529,23 @@ func (this *GD20182GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20182GDNode) ProcessGD2(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20182GDNode) ProcessGD2(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20182, this, this.CommonStrings.PROCESS, e)
-                    }
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20182, this, this.CommonStrings.PROCESS, e)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment29">
+<xsl:text>                    }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var EnemyGDGameLayer *GDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
-                var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var EnemyGDGameLayer IGDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
+                var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
                 EnemyGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -6551,13 +6555,13 @@ func (this *GD20182GDNode) initFields() {
     }
     
 
-    func (this *GD20182GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20182GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20182GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20182GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -6612,12 +6616,8 @@ func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) in
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment29">
-<xsl:text>        this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Resources = GD0SpecialAnimationGDResources_GetInstance()
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20214"/><xsl:text> = "B: Action nodeId=N85750 - </xsl:text><xsl:value-of select="$node20214"/><xsl:text> type=ModVarGlobal parameters=scoreLong,+,10000 * this.gdUtil.Variable(this.globals.delayNominator) / this.gdUtil.GlobalVariable(this.gameGlobals.defaultDenominator),"
 }
     
@@ -6634,12 +6634,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) in
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
-            var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-            var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-            var EnemyGDGameLayer *GDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
-            var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
-            this.GameGlobals.ScoreLong += 10000 * this.GdUtil.Variable(this.Globals.DelayNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator)
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+            var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+            var EnemyGDGameLayer IGDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
+            var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
+            this.GameGlobals.ScoreLong += int64(10000 * this.GdUtil.Variable(this.Globals.DelayNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int))
             return true
     }
     
@@ -6652,20 +6652,20 @@ func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20214"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20214"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var EnemyGDGameLayer *GDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
-                var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
-                this.GameGlobals.ScoreLong += 10000 * this.GdUtil.Variable(this.Globals.DelayNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator)
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var EnemyGDGameLayer IGDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
+                var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
+                this.GameGlobals.ScoreLong += int64(10000 * this.GdUtil.Variable(this.Globals.DelayNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int))
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -6674,13 +6674,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -6731,12 +6731,16 @@ func (this *GD20232GDNode) initFields() {
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
-        this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment30">
+<xsl:text>        this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20232 = "B: Action nodeId=N85768 - 20232 type=PlaySoundOnChannel parameters=,retro_explosion_short_08.ogg,2,30,100,,"
 }
     
@@ -6795,14 +6799,14 @@ func (this *GD20232GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20232GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20232GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20232, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20232, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -6814,13 +6818,13 @@ func (this *GD20232GDNode) initFields() {
     }
     
 
-    func (this *GD20232GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20232GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20232GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20232GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -6842,11 +6846,7 @@ type GD20282GDNode struct {
     AbeClientInformation AbeClientInformationInterface
     GdUtil *GDUtil
     GameGlobals *GDGameGlobals
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment30">
-<xsl:text>    GdExtensionGDNodes *GDExtensionGDNodes
+    GdExtensionGDNodes *GDExtensionGDNodes
     GlobalResources *GDGlobalsGDResources
     GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
     Globals *GD0SpecialAnimationGlobals
@@ -6880,7 +6880,7 @@ func (this *GD20282GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20282 = "B: Action nodeId=N85818 - 20282 type=Delete parameters=Bullet,,"
 }
     
@@ -6898,9 +6898,9 @@ func (this *GD20282GDNode) initFields() {
     func (this *GD20282GDNode) Process() bool {
             var gdGameLayerRemoveList IBasicArrayList = this.Globals.BulletRemoveList; _ = gdGameLayerRemoveList
             var size int = gdGameLayerRemoveList.Size(); _ = size
-            var BulletGDGameLayer *GDGameLayer; _ = BulletGDGameLayer
+            var BulletGDGameLayer IGDGameLayer; _ = BulletGDGameLayer
             for index := int(0); index &lt; size; index++ {
-                BulletGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BulletGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[9] = BulletGDGameLayer
                 this.ProcessGD2(this.GameGlobals.TempGameLayerArray)
             }
@@ -6917,20 +6917,20 @@ func (this *GD20282GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20282GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20282GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20282, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20282, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[41]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[41]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
                 BulletGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -6941,19 +6941,19 @@ func (this *GD20282GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20282GDNode) ProcessGD2(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20282GDNode) ProcessGD2(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20282, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20282, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[41]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[41]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
                 BulletGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -6963,13 +6963,17 @@ func (this *GD20282GDNode) initFields() {
     }
     
 
-    func (this *GD20282GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
-            this.ProcessGDObject(gdObject, x, y)
+    func (this *GD20282GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment31">
+<xsl:text>            this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20282GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20282GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -7025,7 +7029,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20310"/><xsl:text> = "B: Action nodeId=N85846 - </xsl:text><xsl:value-of select="$node20310"/><xsl:text> type=ModVarScene parameters=bombCount,-,1,"
 }
     
@@ -7047,7 +7051,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BombCount -= 1
@@ -7061,30 +7065,26 @@ func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) in
 
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment31">
-<xsl:text>            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
             return this.Process()
     }
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[41]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[41]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
                 this.Globals.BombCount -= 1
                 return
             }(); tryControl1 == 1 {
@@ -7094,13 +7094,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -7156,7 +7156,7 @@ func (this *GD20392GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20392 = "B: Action nodeId=N85928 - 20392 type=Delete parameters=Base,,"
 }
     
@@ -7174,9 +7174,9 @@ func (this *GD20392GDNode) initFields() {
     func (this *GD20392GDNode) Process() bool {
             var gdGameLayerRemoveList IBasicArrayList = this.Globals.BaseRemoveList; _ = gdGameLayerRemoveList
             var size int = gdGameLayerRemoveList.Size(); _ = size
-            var BaseGDGameLayer *GDGameLayer; _ = BaseGDGameLayer
+            var BaseGDGameLayer IGDGameLayer; _ = BaseGDGameLayer
             for index := int(0); index &lt; size; index++ {
-                BaseGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BaseGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[19] = BaseGDGameLayer
                 this.ProcessGD2(this.GameGlobals.TempGameLayerArray)
             }
@@ -7193,20 +7193,24 @@ func (this *GD20392GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20392GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment32">
+<xsl:text>    func (this *GD20392GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20392, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20392, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
                 BaseGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -7217,19 +7221,19 @@ func (this *GD20392GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20392GDNode) ProcessGD2(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20392GDNode) ProcessGD2(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20392, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20392, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
                 BaseGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -7239,13 +7243,13 @@ func (this *GD20392GDNode) initFields() {
     }
     
 
-    func (this *GD20392GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20392GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20392GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20392GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -7292,11 +7296,7 @@ func (this *GD20580GDNode) initFields() {
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
         this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment32">
-<xsl:text>        this.GdUtil = GDUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -7305,7 +7305,7 @@ func (this *GD20580GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20580 = "B: Action nodeId=N86116 - 20580 type=ModVarScene parameters=bombCount,-,1,"
 }
     
@@ -7327,7 +7327,7 @@ func (this *GD20580GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20580, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20580, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BombCount -= 1
@@ -7347,18 +7347,18 @@ func (this *GD20580GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20580GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20580GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20580, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20580, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
                 this.Globals.BombCount -= 1
                 return
             }(); tryControl1 == 1 {
@@ -7368,13 +7368,13 @@ func (this *GD20580GDNode) initFields() {
     }
     
 
-    func (this *GD20580GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20580GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20580GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20580GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -7425,12 +7425,16 @@ func (this *GD20641GDNode) initFields() {
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
-        this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment33">
+<xsl:text>        this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20641 = "B: Action nodeId=N86177 - 20641 type=Delete parameters=Base,,"
 }
     
@@ -7448,9 +7452,9 @@ func (this *GD20641GDNode) initFields() {
     func (this *GD20641GDNode) Process() bool {
             var gdGameLayerRemoveList IBasicArrayList = this.Globals.BaseRemoveList; _ = gdGameLayerRemoveList
             var size int = gdGameLayerRemoveList.Size(); _ = size
-            var BaseGDGameLayer *GDGameLayer; _ = BaseGDGameLayer
+            var BaseGDGameLayer IGDGameLayer; _ = BaseGDGameLayer
             for index := int(0); index &lt; size; index++ {
-                BaseGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BaseGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[19] = BaseGDGameLayer
                 this.ProcessGD2(this.GameGlobals.TempGameLayerArray)
             }
@@ -7467,20 +7471,20 @@ func (this *GD20641GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20641GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20641GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20641, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20641, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
                 BaseGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -7491,19 +7495,19 @@ func (this *GD20641GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20641GDNode) ProcessGD2(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20641GDNode) ProcessGD2(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20641, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20641, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
                 BaseGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -7513,13 +7517,13 @@ func (this *GD20641GDNode) initFields() {
     }
     
 
-    func (this *GD20641GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20641GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20641GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20641GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -7536,11 +7540,7 @@ type GD20673GDNode struct {
     SmallBasicColorCacheFactory *SmallBasicColorCacheFactory
     GameTickTimeDelayHelper *GameTickTimeDelayHelper
     GameGlobalsFactory *GameGlobalsFactory
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment33">
-<xsl:text>    GdStrings *GDStrings
+    GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
     AbeClientInformation AbeClientInformationInterface
     GdUtil *GDUtil
@@ -7579,7 +7579,7 @@ func (this *GD20673GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20673 = "B: Action nodeId=N86209 - 20673 type=PlaySoundOnChannel parameters=,retro_explosion_short_10.ogg,2,30,100,,"
 }
     
@@ -7638,14 +7638,14 @@ func (this *GD20673GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20673GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20673GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20673, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20673, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -7657,15 +7657,19 @@ func (this *GD20673GDNode) initFields() {
     }
     
 
-    func (this *GD20673GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20673GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20673GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20673GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
-    }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment34">
+<xsl:text>    }
 
 //Action - GDNode - for Condition totalRecursions=0 eventPosition=30 conditionEventPosition= 
 type GD20810GDNode struct {
@@ -7719,7 +7723,7 @@ func (this *GD20810GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20810 = "B: Action nodeId=N86346 - 20810 type=MettreX parameters=UFO,+,90 * this.gdUtil.TimeDelta() * this.gdUtil.GlobalVariable(this.gameGlobals.defaultDenominator) / this.gdUtil.GlobalVariable(this.gameGlobals.difficultyNominator),"
 }
     
@@ -7740,18 +7744,18 @@ func (this *GD20810GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20810, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20810, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var UFOGDGameLayerList IBasicArrayList = this.Globals.UFOGDGameLayerList; _ = UFOGDGameLayerList
                 var size2 int = UFOGDGameLayerList.Size(); _ = size2
-                var UFOGDGameLayer *GDGameLayer; _ = UFOGDGameLayer
-                var UFO *UFO; _ = UFO
+                var UFOGDGameLayer IGDGameLayer; _ = UFOGDGameLayer
+                var gdLocal_UFO *UFO; _ = gdLocal_UFO
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    UFOGDGameLayer = func() *GDGameLayer { value := any(UFOGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    UFO = func() *UFO { value := any(UFOGDGameLayer.GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }()
-                    UFO.SetX(UFO.XP + 90 * this.GdUtil.TimeDelta() * this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator))
+                    UFOGDGameLayer = func() IGDGameLayer { value := any(UFOGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_UFO = func() *UFO { value := any(UFOGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }()
+                    gdLocal_UFO.SetX(float64(gdLocal_UFO.XP) + 90.0 * this.GdUtil.TimeDelta() * float64(this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)) / float64(this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int)))
                     UFOGDGameLayer.UpdatePosition()
                 }
                 return
@@ -7770,22 +7774,18 @@ func (this *GD20810GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20810GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20810GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment34">
-<xsl:text>                defer func() {
+                defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20810, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20810, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var UFOGDGameLayer *GDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
-                var UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = UFO
-                UFO.SetX(UFO.XP + 90 * this.GdUtil.TimeDelta() * this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator))
+                var UFOGDGameLayer IGDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
+                var gdLocal_UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = gdLocal_UFO
+                gdLocal_UFO.SetX(float64(gdLocal_UFO.XP) + 90.0 * this.GdUtil.TimeDelta() * float64(this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)) / float64(this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int)))
                 UFOGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -7795,13 +7795,13 @@ func (this *GD20810GDNode) initFields() {
     }
     
 
-    func (this *GD20810GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20810GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20810GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20810GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -7857,7 +7857,7 @@ func (this *GD20901GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20901 = "B: Action nodeId=N86437 - 20901 type=Delete parameters=Bullet,,"
 }
     
@@ -7875,9 +7875,9 @@ func (this *GD20901GDNode) initFields() {
     func (this *GD20901GDNode) Process() bool {
             var gdGameLayerRemoveList IBasicArrayList = this.Globals.BulletRemoveList; _ = gdGameLayerRemoveList
             var size int = gdGameLayerRemoveList.Size(); _ = size
-            var BulletGDGameLayer *GDGameLayer; _ = BulletGDGameLayer
+            var BulletGDGameLayer IGDGameLayer; _ = BulletGDGameLayer
             for index := int(0); index &lt; size; index++ {
-                BulletGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BulletGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[9] = BulletGDGameLayer
                 this.ProcessGD2(this.GameGlobals.TempGameLayerArray)
             }
@@ -7889,25 +7889,29 @@ func (this *GD20901GDNode) initFields() {
     // throws Exception
     func (this *GD20901GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
             this.GDNode.ProcessMotionStats(motionGestureEvent)
-            return this.Process()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment35">
+<xsl:text>            return this.Process()
     }
     
 
     // throws Exception
-    func (this *GD20901GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20901GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20901, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20901, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var UFOGDGameLayer *GDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
-                var UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = UFO
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
+                var UFOGDGameLayer IGDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
+                var gdLocal_UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = gdLocal_UFO
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
                 BulletGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -7918,19 +7922,19 @@ func (this *GD20901GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20901GDNode) ProcessGD2(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20901GDNode) ProcessGD2(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20901, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20901, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var UFOGDGameLayer *GDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
-                var UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = UFO
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
+                var UFOGDGameLayer IGDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
+                var gdLocal_UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = gdLocal_UFO
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
                 BulletGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -7940,13 +7944,13 @@ func (this *GD20901GDNode) initFields() {
     }
     
 
-    func (this *GD20901GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20901GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20901GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20901GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -7999,14 +8003,10 @@ func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) in
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment35">
-<xsl:text>        this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
+        this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node21053"/><xsl:text> = "B: Action nodeId=N86589 - </xsl:text><xsl:value-of select="$node21053"/><xsl:text> type=SetNumberVariable parameters=difficultyNominator,-,50,"
 }
     
@@ -8023,7 +8023,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) in
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             this.GameGlobals.DifficultyNominator -= 50
             return true
     }
@@ -8037,13 +8037,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node21053"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node21053"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.GameGlobals.DifficultyNominator -= 50
@@ -8055,13 +8055,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -8111,13 +8111,17 @@ func (this *GD21100GDNode) initFields() {
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
-        this.GlobalResources = GDGlobalsGDResources_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment36">
+<xsl:text>        this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_21100 = "B: Action nodeId=N86636 - 21100 type=TextObject::String parameters=ScoreNUM,=,this.gdUtil.LargeNumberToString(this.gdUtil.floor(this.gdUtil.GlobalVariable(this.gameGlobals.scoreLong) / 1000)),"
 }
     
@@ -8135,10 +8139,10 @@ func (this *GD21100GDNode) initFields() {
     func (this *GD21100GDNode) Process() bool {
             this.GDNode.ProcessStats()
             var size int = this.Globals.ScoreNUMGDGameLayerList.Size(); _ = size
-            var gameLayer *GDGameLayer; _ = gameLayer
+            var gameLayer IGDGameLayer; _ = gameLayer
             for index := int(0); index &lt; size; index++ {
-                gameLayer = func() *GDGameLayer { value := any(this.Globals.ScoreNUMGDGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                gameLayer.SetText(this.GdUtil.LargeNumberToString(this.GdUtil.Floor(this.GdUtil.GlobalVariable(this.GameGlobals.ScoreLong) / 1000)))
+                gameLayer = func() IGDGameLayer { value := any(this.Globals.ScoreNUMGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                gameLayer.SetText(this.GdUtil.LargeNumberToString(this.GdUtil.Floor(this.GdUtil.GlobalVariable(this.GameGlobals.ScoreLong).(int64) / 1000).(float32)))
             }
             return true
     }
@@ -8152,26 +8156,26 @@ func (this *GD21100GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD21100GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD21100GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             var ScoreNUMGDGameLayerList IBasicArrayList = this.Globals.ScoreNUMGDGameLayerList; _ = ScoreNUMGDGameLayerList
             if ScoreNUMGDGameLayerList.Size() == 0 {
                 return false
             }
-            var ScoreNUMGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(ScoreNUMGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = ScoreNUMGDGameLayer
-            var ScoreNUM *ScoreNUM = func() *ScoreNUM { value := any(ScoreNUMGDGameLayer.GdObject); if value == nil { var zero *ScoreNUM; return zero }; return value.(*ScoreNUM) }(); _ = ScoreNUM
-            ScoreNUMGDGameLayer.SetText(this.GdUtil.LargeNumberToString(this.GdUtil.Floor(this.GdUtil.GlobalVariable(this.GameGlobals.ScoreLong) / 1000)))
+            var ScoreNUMGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ScoreNUMGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ScoreNUMGDGameLayer
+            var gdLocal_ScoreNUM *ScoreNUM = func() *ScoreNUM { value := any(ScoreNUMGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *ScoreNUM; return zero }; return value.(*ScoreNUM) }(); _ = gdLocal_ScoreNUM
+            ScoreNUMGDGameLayer.SetText(this.GdUtil.LargeNumberToString(this.GdUtil.Floor(this.GdUtil.GlobalVariable(this.GameGlobals.ScoreLong).(int64) / 1000).(float32)))
             return true
     }
     
 
-    func (this *GD21100GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD21100GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD21100GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD21100GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -8226,12 +8230,8 @@ func (this *GD21224GDNode) initFields() {
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment36">
-<xsl:text>        this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Resources = GD0SpecialAnimationGDResources_GetInstance()
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_21224 = "B: Action nodeId=N86760 - 21224 type=Scene parameters=,Title,,"
 }
     
@@ -8253,14 +8253,14 @@ func (this *GD21224GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_21224, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_21224, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var inputOnNewScene bool = this.GameGlobalsFactory.NewDisplaybleTime &gt; this.GameTickTimeDelayHelper.StartTime - 250; _ = inputOnNewScene
                 if this.GameGlobalsFactory.NewCanvas {
-                    this.LogUtil.PutF(fmt.Sprint(this.GdStrings.CANVAS_NEW) + this.ACTION_AS_STRING_21224, this, this.CommonStrings.PROCESS)
+                    this.LogUtil.PutF(this.GdStrings.CANVAS_NEW + this.ACTION_AS_STRING_21224, this, this.CommonStrings.PROCESS)
                 } else if inputOnNewScene {
-                    this.LogUtil.PutF(fmt.Sprint(this.GdStrings.SCENE_NEW) + this.ACTION_AS_STRING_21224, this, this.CommonStrings.PROCESS)
+                    this.LogUtil.PutF(this.GdStrings.SCENE_NEW + this.ACTION_AS_STRING_21224, this, this.CommonStrings.PROCESS)
                 } else {
                     this.LogUtil.PutF(this.ACTION_AS_STRING_21224, this, this.CommonStrings.PROCESS)
                     PathFindingThreadPool_GetInstance().Clear()
@@ -8284,14 +8284,14 @@ func (this *GD21224GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD21224GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD21224GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_21224, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_21224, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -8303,13 +8303,13 @@ func (this *GD21224GDNode) initFields() {
     }
     
 
-    func (this *GD21224GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD21224GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD21224GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD21224GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -8349,7 +8349,11 @@ func (this *GD21272GDNode) initFields() {
         this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
         this.BasicColorUtil = BasicColorUtil_GetInstance()
-        this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment37">
+<xsl:text>        this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
@@ -8365,7 +8369,7 @@ func (this *GD21272GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_21272 = "B: Action nodeId=N86808 - 21272 type=TextObject::String parameters=Count,=,this.gdUtil.VariableString(this.globals.enemyCount),"
 }
     
@@ -8383,10 +8387,10 @@ func (this *GD21272GDNode) initFields() {
     func (this *GD21272GDNode) Process() bool {
             this.GDNode.ProcessStats()
             var size int = this.Globals.CountGDGameLayerList.Size(); _ = size
-            var gameLayer *GDGameLayer; _ = gameLayer
+            var gameLayer IGDGameLayer; _ = gameLayer
             for index := int(0); index &lt; size; index++ {
-                gameLayer = func() *GDGameLayer { value := any(this.Globals.CountGDGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                gameLayer.SetText(this.GdUtil.VariableString(this.Globals.EnemyCount))
+                gameLayer = func() IGDGameLayer { value := any(this.Globals.CountGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                gameLayer.SetText(this.GdUtil.VariableString(this.Globals.EnemyCount).(int))
             }
             return true
     }
@@ -8400,26 +8404,26 @@ func (this *GD21272GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD21272GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD21272GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             var CountGDGameLayerList IBasicArrayList = this.Globals.CountGDGameLayerList; _ = CountGDGameLayerList
             if CountGDGameLayerList.Size() == 0 {
                 return false
             }
-            var CountGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(CountGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = CountGDGameLayer
-            var Count *Count = func() *Count { value := any(CountGDGameLayer.GdObject); if value == nil { var zero *Count; return zero }; return value.(*Count) }(); _ = Count
-            CountGDGameLayer.SetText(this.GdUtil.VariableString(this.Globals.EnemyCount))
+            var CountGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(CountGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = CountGDGameLayer
+            var gdLocal_Count *Count = func() *Count { value := any(CountGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Count; return zero }; return value.(*Count) }(); _ = gdLocal_Count
+            CountGDGameLayer.SetText(this.GdUtil.VariableString(this.Globals.EnemyCount).(int))
             return true
     }
     
 
-    func (this *GD21272GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD21272GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD21272GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD21272GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -8466,11 +8470,7 @@ func (this *GD21290GDNode) initFields() {
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
         this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment37">
-<xsl:text>        this.GdUtil = GDUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -8479,7 +8479,7 @@ func (this *GD21290GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_21290 = "B: Action nodeId=N86826 - 21290 type=TextObject::String parameters=BombTextNUM,=,this.gdUtil.VariableString(this.globals.bombCount),"
 }
     
@@ -8497,10 +8497,10 @@ func (this *GD21290GDNode) initFields() {
     func (this *GD21290GDNode) Process() bool {
             this.GDNode.ProcessStats()
             var size int = this.Globals.BombTextNUMGDGameLayerList.Size(); _ = size
-            var gameLayer *GDGameLayer; _ = gameLayer
+            var gameLayer IGDGameLayer; _ = gameLayer
             for index := int(0); index &lt; size; index++ {
-                gameLayer = func() *GDGameLayer { value := any(this.Globals.BombTextNUMGDGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                gameLayer.SetText(this.GdUtil.VariableString(this.Globals.BombCount))
+                gameLayer = func() IGDGameLayer { value := any(this.Globals.BombTextNUMGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                gameLayer.SetText(this.GdUtil.VariableString(this.Globals.BombCount).(int))
             }
             return true
     }
@@ -8514,26 +8514,26 @@ func (this *GD21290GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD21290GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD21290GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             var BombTextNUMGDGameLayerList IBasicArrayList = this.Globals.BombTextNUMGDGameLayerList; _ = BombTextNUMGDGameLayerList
             if BombTextNUMGDGameLayerList.Size() == 0 {
                 return false
             }
-            var BombTextNUMGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(BombTextNUMGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = BombTextNUMGDGameLayer
-            var BombTextNUM *BombTextNUM = func() *BombTextNUM { value := any(BombTextNUMGDGameLayer.GdObject); if value == nil { var zero *BombTextNUM; return zero }; return value.(*BombTextNUM) }(); _ = BombTextNUM
-            BombTextNUMGDGameLayer.SetText(this.GdUtil.VariableString(this.Globals.BombCount))
+            var BombTextNUMGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(BombTextNUMGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BombTextNUMGDGameLayer
+            var gdLocal_BombTextNUM *BombTextNUM = func() *BombTextNUM { value := any(BombTextNUMGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *BombTextNUM; return zero }; return value.(*BombTextNUM) }(); _ = gdLocal_BombTextNUM
+            BombTextNUMGDGameLayer.SetText(this.GdUtil.VariableString(this.Globals.BombCount).(int))
             return true
     }
     
 
-    func (this *GD21290GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD21290GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD21290GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD21290GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -8700,7 +8700,7 @@ func (this *GD0Action1GDNodes) initFields() {
     this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
     this.Resources = GD0SpecialAnimationGDResources_GetInstance()
     this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-    this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+    this.Scale = GD0LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = 1.0
     this.NODE_</xsl:text><xsl:value-of select="$node17158"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode(this)
@@ -8843,7 +8843,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17158"/><xsl:text> = "B: Action nodeId=N82694 - </xsl:text><xsl:value-of select="$node17158"/><xsl:text> type=ModVarScene parameters=enemyDirection,=,1,"
 }
     
@@ -8865,7 +8865,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.EnemyDirection = 1
@@ -8885,14 +8885,14 @@ func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.EnemyDirection = 1
@@ -8904,13 +8904,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -8966,7 +8966,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17176"/><xsl:text> = "B: Action nodeId=N82712 - </xsl:text><xsl:value-of select="$node17176"/><xsl:text> type=ModVarScene parameters=enemyRow,=,1,"
 }
     
@@ -8988,16 +8988,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.EnemyRow = 1
+                return
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment40">
-<xsl:text>                return
-            }(); tryControl1 == 1 {
+<xsl:text>            }(); tryControl1 == 1 {
                 return tryResult1
             }
             return true
@@ -9012,14 +9012,14 @@ func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.EnemyRow = 1
@@ -9031,13 +9031,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -9093,7 +9093,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17248"/><xsl:text> = "B: Action nodeId=N82784 - </xsl:text><xsl:value-of select="$node17248"/><xsl:text> type=ModVarScene parameters=UFOTime,=,0,"
 }
     
@@ -9115,7 +9115,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.UFOTime = 0
@@ -9135,14 +9135,14 @@ func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17248"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.UFOTime = 0
@@ -9154,13 +9154,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -9216,7 +9216,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17266"/><xsl:text> = "B: Action nodeId=N82802 - </xsl:text><xsl:value-of select="$node17266"/><xsl:text> type=ModVarScene parameters=delayNominator,=,600,"
 }
     
@@ -9242,7 +9242,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.DelayNominator = 600
@@ -9262,14 +9262,14 @@ func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17266"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.DelayNominator = 600
@@ -9281,13 +9281,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -9343,7 +9343,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17338"/><xsl:text> = "B: Action nodeId=N82874 - </xsl:text><xsl:value-of select="$node17338"/><xsl:text> type=ModVarScene parameters=bombFrequency,=,2,"
 }
     
@@ -9365,7 +9365,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BombFrequency = 2
@@ -9385,14 +9385,14 @@ func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17338"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BombFrequency = 2
@@ -9404,13 +9404,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -9470,7 +9470,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17439"/><xsl:text> = "B: Action nodeId=N82975 - </xsl:text><xsl:value-of select="$node17439"/><xsl:text> type=SetY parameters=Left,=,this.gdUtil.SceneWindowHeight() - Left.Height(null),"
 }
     
@@ -9491,18 +9491,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17439"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17439"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var LeftGDGameLayerList IBasicArrayList = this.Globals.LeftGDGameLayerList; _ = LeftGDGameLayerList
                 var size2 int = LeftGDGameLayerList.Size(); _ = size2
-                var LeftGDGameLayer *GDGameLayer; _ = LeftGDGameLayer
-                var Left *Left; _ = Left
+                var LeftGDGameLayer IGDGameLayer; _ = LeftGDGameLayer
+                var gdLocal_Left *Left; _ = gdLocal_Left
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    LeftGDGameLayer = func() *GDGameLayer { value := any(LeftGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Left = func() *Left { value := any(LeftGDGameLayer.GdObject); if value == nil { var zero *Left; return zero }; return value.(*Left) }()
-                    Left.SetY(this.GdUtil.SceneWindowHeight() - Left.Height(nil))
+                    LeftGDGameLayer = func() IGDGameLayer { value := any(LeftGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Left = func() *Left { value := any(LeftGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Left; return zero }; return value.(*Left) }()
+                    gdLocal_Left.SetY(this.GdUtil.SceneWindowHeight() - gdLocal_Left.HeightValue(nil))
                     LeftGDGameLayer.UpdatePosition()
                 }
                 return
@@ -9521,18 +9521,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17439"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17439"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var LeftGDGameLayer *GDGameLayer = gameLayerArray[10]; _ = LeftGDGameLayer
-                var Left *Left = func() *Left { value := any(LeftGDGameLayer.GdObject); if value == nil { var zero *Left; return zero }; return value.(*Left) }(); _ = Left
-                Left.SetY(this.GdUtil.SceneWindowHeight() - Left.Height(nil))
+                var LeftGDGameLayer IGDGameLayer = gameLayerArray[10]; _ = LeftGDGameLayer
+                var gdLocal_Left *Left = func() *Left { value := any(LeftGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Left; return zero }; return value.(*Left) }(); _ = gdLocal_Left
+                gdLocal_Left.SetY(this.GdUtil.SceneWindowHeight() - gdLocal_Left.HeightValue(nil))
                 LeftGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -9542,13 +9542,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetY(y)
     }
 
@@ -9604,7 +9604,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17466"/><xsl:text> = "B: Action nodeId=N83002 - </xsl:text><xsl:value-of select="$node17466"/><xsl:text> type=SetX parameters=Right,=,Right.Width(null),"
 }
     
@@ -9625,18 +9625,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17466"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17466"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var RightGDGameLayerList IBasicArrayList = this.Globals.RightGDGameLayerList; _ = RightGDGameLayerList
                 var size2 int = RightGDGameLayerList.Size(); _ = size2
-                var RightGDGameLayer *GDGameLayer; _ = RightGDGameLayer
-                var Right *Right; _ = Right
+                var RightGDGameLayer IGDGameLayer; _ = RightGDGameLayer
+                var gdLocal_Right *Right; _ = gdLocal_Right
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    RightGDGameLayer = func() *GDGameLayer { value := any(RightGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Right = func() *Right { value := any(RightGDGameLayer.GdObject); if value == nil { var zero *Right; return zero }; return value.(*Right) }()
-                    Right.SetX(Right.Width(nil))
+                    RightGDGameLayer = func() IGDGameLayer { value := any(RightGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Right = func() *Right { value := any(RightGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Right; return zero }; return value.(*Right) }()
+                    gdLocal_Right.SetX(gdLocal_Right.WidthValue(nil))
                     RightGDGameLayer.UpdatePosition()
                 }
                 return
@@ -9655,22 +9655,22 @@ func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
-                defer func() {
-                    if recovered := recover(); recovered != nil {
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment43">
-<xsl:text>                        e := Java_ToError(recovered)
+<xsl:text>                defer func() {
+                    if recovered := recover(); recovered != nil {
+                        e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17466"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17466"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var RightGDGameLayer *GDGameLayer = gameLayerArray[11]; _ = RightGDGameLayer
-                var Right *Right = func() *Right { value := any(RightGDGameLayer.GdObject); if value == nil { var zero *Right; return zero }; return value.(*Right) }(); _ = Right
-                Right.SetX(Right.Width(nil))
+                var RightGDGameLayer IGDGameLayer = gameLayerArray[11]; _ = RightGDGameLayer
+                var gdLocal_Right *Right = func() *Right { value := any(RightGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Right; return zero }; return value.(*Right) }(); _ = gdLocal_Right
+                gdLocal_Right.SetX(gdLocal_Right.WidthValue(nil))
                 RightGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -9680,13 +9680,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -9742,7 +9742,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17529"/><xsl:text> = "B: Action nodeId=N83065 - </xsl:text><xsl:value-of select="$node17529"/><xsl:text> type=SetY parameters=Fire,=,this.gdUtil.SceneWindowHeight() - Fire.Height(null),"
 }
     
@@ -9763,18 +9763,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17529"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17529"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var FireGDGameLayerList IBasicArrayList = this.Globals.FireGDGameLayerList; _ = FireGDGameLayerList
                 var size2 int = FireGDGameLayerList.Size(); _ = size2
-                var FireGDGameLayer *GDGameLayer; _ = FireGDGameLayer
-                var Fire *Fire; _ = Fire
+                var FireGDGameLayer IGDGameLayer; _ = FireGDGameLayer
+                var gdLocal_Fire *Fire; _ = gdLocal_Fire
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    FireGDGameLayer = func() *GDGameLayer { value := any(FireGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Fire = func() *Fire { value := any(FireGDGameLayer.GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }()
-                    Fire.SetY(this.GdUtil.SceneWindowHeight() - Fire.Height(nil))
+                    FireGDGameLayer = func() IGDGameLayer { value := any(FireGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Fire = func() *Fire { value := any(FireGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }()
+                    gdLocal_Fire.SetY(this.GdUtil.SceneWindowHeight() - gdLocal_Fire.HeightValue(nil))
                     FireGDGameLayer.UpdatePosition()
                 }
                 return
@@ -9793,18 +9793,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17529"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17529"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var FireGDGameLayer *GDGameLayer = gameLayerArray[12]; _ = FireGDGameLayer
-                var Fire *Fire = func() *Fire { value := any(FireGDGameLayer.GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }(); _ = Fire
-                Fire.SetY(this.GdUtil.SceneWindowHeight() - Fire.Height(nil))
+                var FireGDGameLayer IGDGameLayer = gameLayerArray[12]; _ = FireGDGameLayer
+                var gdLocal_Fire *Fire = func() *Fire { value := any(FireGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Fire; return zero }; return value.(*Fire) }(); _ = gdLocal_Fire
+                gdLocal_Fire.SetY(this.GdUtil.SceneWindowHeight() - gdLocal_Fire.HeightValue(nil))
                 FireGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -9814,13 +9814,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetY(y)
     }
 
@@ -9868,19 +9868,19 @@ func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) in
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
         this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
-        this.GameGlobals = GDGameGlobals_GetInstance()
-        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
-        this.GlobalResources = GDGlobalsGDResources_GetInstance()
-        this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment44">
-<xsl:text>        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+<xsl:text>        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.GlobalResources = GDGlobalsGDResources_GetInstance()
+        this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17556"/><xsl:text> = "B: Action nodeId=N83092 - </xsl:text><xsl:value-of select="$node17556"/><xsl:text> type=SetX parameters=Ship,=,(this.gdUtil.SceneWindowWidth() / 2) - (Ship.Width(null) / 2),"
 }
     
@@ -9901,18 +9901,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17556"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17556"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
                 var size2 int = ShipGDGameLayerList.Size(); _ = size2
-                var ShipGDGameLayer *GDGameLayer; _ = ShipGDGameLayer
-                var Ship *Ship; _ = Ship
+                var ShipGDGameLayer IGDGameLayer; _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship; _ = gdLocal_Ship
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    ShipGDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }()
-                    Ship.SetX((this.GdUtil.SceneWindowWidth() / 2) - (Ship.Width(nil) / 2))
+                    ShipGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }()
+                    gdLocal_Ship.SetX((this.GdUtil.SceneWindowWidth() / 2) - (gdLocal_Ship.WidthValue(nil) / 2))
                     ShipGDGameLayer.UpdatePosition()
                 }
                 return
@@ -9931,18 +9931,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17556"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17556"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var ShipGDGameLayer *GDGameLayer = gameLayerArray[7]; _ = ShipGDGameLayer
-                var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
-                Ship.SetX((this.GdUtil.SceneWindowWidth() / 2) - (Ship.Width(nil) / 2))
+                var ShipGDGameLayer IGDGameLayer = gameLayerArray[7]; _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
+                gdLocal_Ship.SetX((this.GdUtil.SceneWindowWidth() / 2) - (gdLocal_Ship.WidthValue(nil) / 2))
                 ShipGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -9952,13 +9952,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -10014,7 +10014,7 @@ func (this *GD17699GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_17699 = "B: Action nodeId=N83235 - 17699 type=BuiltinExternalLayouts::CreateObjectsFromExternalLayout parameters=,PortraitBases,0,0,1,"
 }
     
@@ -10043,14 +10043,14 @@ func (this *GD17699GDNode) initFields() {
                 }
                 index++
             }
-            var layoutGDNode *GDNode = func() *GDNode { value := any(gdLayoutGDNodes.LayoutGDNodeList.Get(index)); if value == nil { var zero *GDNode; return zero }; return value.(*GDNode) }(); _ = layoutGDNode
+            var layoutGDNode IGDNode = func() IGDNode { value := any(gdLayoutGDNodes.LayoutGDNodeList.Get(index)); if value == nil { var zero IGDNode; return zero }; return value.(IGDNode) }(); _ = layoutGDNode
             layoutGDNode.Process()
             return true
     }
     
 
     // throws Exception
-    func (this *GD17699GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD17699GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             return this.Process()
     }
@@ -10093,16 +10093,16 @@ func (this *GD17727GDNode) initFields() {
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
-        this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
-        this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
-        this.GdStrings = GDStrings_GetInstance()
-        this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment45">
-<xsl:text>        this.GdUtil = GDUtil_GetInstance()
+<xsl:text>        this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
+        this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
+        this.GdStrings = GDStrings_GetInstance()
+        this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -10111,7 +10111,7 @@ func (this *GD17727GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_17727 = "B: Action nodeId=N83263 - 17727 type=ResizableCapability::ResizableBehavior::SetSize parameters=Background,Resizable,this.gdUtil.SceneWindowWidth() + 30,this.gdUtil.SceneWindowHeight() + 30,"
 }
     
@@ -10133,17 +10133,17 @@ func (this *GD17727GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17727, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17727, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var BackgroundGDGameLayerList IBasicArrayList = this.Globals.BackgroundGDGameLayerList; _ = BackgroundGDGameLayerList
                 var size int = BackgroundGDGameLayerList.Size(); _ = size
-                var BackgroundGDGameLayer *GDGameLayer; _ = BackgroundGDGameLayer
-                var Background *Background; _ = Background
+                var BackgroundGDGameLayer IGDGameLayer; _ = BackgroundGDGameLayer
+                var gdLocal_Background *GD0GDObjectsFactory_Background; _ = gdLocal_Background
                 for index := int(0); index &lt; size; index++ {
-                    BackgroundGDGameLayer = func() *GDGameLayer { value := any(BackgroundGDGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Background = func() *Background { value := any(BackgroundGDGameLayer.GdObject); if value == nil { var zero *Background; return zero }; return value.(*Background) }()
-                    Background.UpdateSize(this.GdUtil.SceneWindowWidth() + 30, int(this.GdUtil.SceneWindowHeight()) + 30)
+                    BackgroundGDGameLayer = func() IGDGameLayer { value := any(BackgroundGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Background = func() *GD0GDObjectsFactory_Background { value := any(BackgroundGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Background; return zero }; return value.(*GD0GDObjectsFactory_Background) }()
+                    gdLocal_Background.UpdateSize(this.GdUtil.SceneWindowWidth() + 30, this.GdUtil.SceneWindowHeight() + 30)
                     BackgroundGDGameLayer.UpdateSize()
                     BackgroundGDGameLayer.SetScalable()
                     BackgroundGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
@@ -10164,13 +10164,13 @@ func (this *GD17727GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17727, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17727, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var BackgroundGDGameLayerList IBasicArrayList = this.Globals.BackgroundGDGameLayerList; _ = BackgroundGDGameLayerList
-                var BackgroundGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(BackgroundGDGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = BackgroundGDGameLayer
-                var Background *Background = func() *Background { value := any(BackgroundGDGameLayer.GdObject); if value == nil { var zero *Background; return zero }; return value.(*Background) }(); _ = Background
-                Background.UpdateSize(this.GdUtil.SceneWindowWidth() + 30, int(this.GdUtil.SceneWindowHeight()) + 30)
+                var BackgroundGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(BackgroundGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BackgroundGDGameLayer
+                var gdLocal_Background *GD0GDObjectsFactory_Background = func() *GD0GDObjectsFactory_Background { value := any(BackgroundGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Background; return zero }; return value.(*GD0GDObjectsFactory_Background) }(); _ = gdLocal_Background
+                gdLocal_Background.UpdateSize(this.GdUtil.SceneWindowWidth() + 30, this.GdUtil.SceneWindowHeight() + 30)
                 BackgroundGDGameLayer.UpdateSize()
                 BackgroundGDGameLayer.SetScalable()
                 BackgroundGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
@@ -10190,19 +10190,19 @@ func (this *GD17727GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD17727GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD17727GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17727, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17727, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BackgroundGDGameLayer *GDGameLayer = gameLayerArray[8]; _ = BackgroundGDGameLayer
-                var Background *Background = func() *Background { value := any(BackgroundGDGameLayer.GdObject); if value == nil { var zero *Background; return zero }; return value.(*Background) }(); _ = Background
-                Background.UpdateSize(this.GdUtil.SceneWindowWidth() + 30, int(this.GdUtil.SceneWindowHeight()) + 30)
+                var BackgroundGDGameLayer IGDGameLayer = gameLayerArray[8]; _ = BackgroundGDGameLayer
+                var gdLocal_Background *GD0GDObjectsFactory_Background = func() *GD0GDObjectsFactory_Background { value := any(BackgroundGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Background; return zero }; return value.(*GD0GDObjectsFactory_Background) }(); _ = gdLocal_Background
+                gdLocal_Background.UpdateSize(this.GdUtil.SceneWindowWidth() + 30, this.GdUtil.SceneWindowHeight() + 30)
                 BackgroundGDGameLayer.UpdateSize()
                 BackgroundGDGameLayer.SetScalable()
                 BackgroundGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
@@ -10214,13 +10214,13 @@ func (this *GD17727GDNode) initFields() {
     }
     
 
-    func (this *GD17727GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD17727GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD17727GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD17727GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -10276,7 +10276,7 @@ func (this *GD17748GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_17748 = "B: Action nodeId=N83284 - 17748 type=ScalableCapability::ScalableBehavior::SetValue parameters=Background,Scale,=,58 / 100,"
 }
     
@@ -10298,22 +10298,22 @@ func (this *GD17748GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17748, this, this.CommonStrings.PROCESS, e)
-                    }
-                }()
-                var size int = this.Globals.BackgroundGDGameLayerList.Size(); _ = size
-                var BackgroundGDGameLayer *GDGameLayer; _ = BackgroundGDGameLayer
-                var Background *GDObject; _ = Background
-                for index := int(0); index &lt; size; index++ {
-                    BackgroundGDGameLayer = func() *GDGameLayer { value := any(this.Globals.BackgroundGDGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Background = BackgroundGDGameLayer.GdObject
-                    Background.ScaleY = float32((58 / 100))
-                    Background.ScaleX = Background.ScaleY
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17748, this, this.CommonStrings.PROCESS, e)
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment46">
-<xsl:text>                    BackgroundGDGameLayer.SetScalable()
+<xsl:text>                    }
+                }()
+                var size int = this.Globals.BackgroundGDGameLayerList.Size(); _ = size
+                var BackgroundGDGameLayer IGDGameLayer; _ = BackgroundGDGameLayer
+                var Background IGDObject; _ = Background
+                for index := int(0); index &lt; size; index++ {
+                    BackgroundGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BackgroundGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    Background = BackgroundGDGameLayer.GDGameLayer_().GdObject
+                    Background.GDObject_().ScaleY = float32((58 / 100))
+                    Background.GDObject_().ScaleX = Background.GDObject_().ScaleY
+                    BackgroundGDGameLayer.SetScalable()
                     BackgroundGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 }
                 return
@@ -10332,13 +10332,13 @@ func (this *GD17748GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17748, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17748, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BackgroundGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(this.Globals.BackgroundGDGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = BackgroundGDGameLayer
-                var Background *Background = func() *Background { value := any(BackgroundGDGameLayer.GdObject); if value == nil { var zero *Background; return zero }; return value.(*Background) }(); _ = Background
-                Background.ScaleY = float32((58 / 100))
-                Background.ScaleX = Background.ScaleY
+                var BackgroundGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BackgroundGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BackgroundGDGameLayer
+                var gdLocal_Background *GD0GDObjectsFactory_Background = func() *GD0GDObjectsFactory_Background { value := any(BackgroundGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Background; return zero }; return value.(*GD0GDObjectsFactory_Background) }(); _ = gdLocal_Background
+                gdLocal_Background.ScaleY = float32((58 / 100))
+                gdLocal_Background.ScaleX = gdLocal_Background.ScaleY
                 BackgroundGDGameLayer.SetScalable()
                 BackgroundGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 return
@@ -10357,20 +10357,20 @@ func (this *GD17748GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD17748GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD17748GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17748, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17748, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BackgroundGDGameLayer *GDGameLayer = gameLayerArray[8]; _ = BackgroundGDGameLayer
-                var Background *Background = func() *Background { value := any(BackgroundGDGameLayer.GdObject); if value == nil { var zero *Background; return zero }; return value.(*Background) }(); _ = Background
-                Background.ScaleY = float32((58 / 100))
-                Background.ScaleX = Background.ScaleY
+                var BackgroundGDGameLayer IGDGameLayer = gameLayerArray[8]; _ = BackgroundGDGameLayer
+                var gdLocal_Background *GD0GDObjectsFactory_Background = func() *GD0GDObjectsFactory_Background { value := any(BackgroundGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Background; return zero }; return value.(*GD0GDObjectsFactory_Background) }(); _ = gdLocal_Background
+                gdLocal_Background.ScaleY = float32((58 / 100))
+                gdLocal_Background.ScaleX = gdLocal_Background.ScaleY
                 BackgroundGDGameLayer.SetScalable()
                 BackgroundGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 return
@@ -10381,13 +10381,13 @@ func (this *GD17748GDNode) initFields() {
     }
     
 
-    func (this *GD17748GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD17748GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD17748GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD17748GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -10443,7 +10443,7 @@ func (this *GD17778GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_17778 = "B: Action nodeId=N83314 - 17778 type=SetY parameters=Base,=,(Base.Y() - 362 - 156 - 444) + this.gdUtil.SceneWindowHeight(),"
 }
     
@@ -10464,18 +10464,18 @@ func (this *GD17778GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17778, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17778, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var BaseGDGameLayerList IBasicArrayList = this.Globals.BaseGDGameLayerList; _ = BaseGDGameLayerList
                 var size2 int = BaseGDGameLayerList.Size(); _ = size2
-                var BaseGDGameLayer *GDGameLayer; _ = BaseGDGameLayer
-                var Base *Base; _ = Base
+                var BaseGDGameLayer IGDGameLayer; _ = BaseGDGameLayer
+                var gdLocal_Base *Base; _ = gdLocal_Base
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    BaseGDGameLayer = func() *GDGameLayer { value := any(BaseGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }()
-                    Base.SetY((Base.Y() - 362 - 156 - 444) + this.GdUtil.SceneWindowHeight())
+                    BaseGDGameLayer = func() IGDGameLayer { value := any(BaseGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }()
+                    gdLocal_Base.SetY((gdLocal_Base.Y() - 362 - 156 - 444) + this.GdUtil.SceneWindowHeight())
                     BaseGDGameLayer.UpdatePosition()
                 }
                 return
@@ -10494,34 +10494,38 @@ func (this *GD17778GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD17778GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD17778GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17778, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17778, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[19]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
-                Base.SetY((Base.Y() - 362 - 156 - 444) + this.GdUtil.SceneWindowHeight())
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[19]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
+                gdLocal_Base.SetY((gdLocal_Base.Y() - 362 - 156 - 444) + this.GdUtil.SceneWindowHeight())
                 BaseGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
             return true
-    }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment47">
+<xsl:text>    }
     
 
-    func (this *GD17778GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD17778GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD17778GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD17778GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetY(y)
     }
 
@@ -10544,11 +10548,7 @@ type GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode struct {
     GdUtil *GDUtil
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment47">
-<xsl:text>    GlobalResources *GDGlobalsGDResources
+    GlobalResources *GDGlobalsGDResources
     GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
     Globals *GD0SpecialAnimationGlobals
     GdObjectsFactory *GD0GDObjectsFactory
@@ -10581,7 +10581,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17836"/><xsl:text> = "B: Action nodeId=N83372 - </xsl:text><xsl:value-of select="$node17836"/><xsl:text> type=BuiltinExternalLayouts::CreateObjectsFromExternalLayout parameters=,LandscapeBases,0,0,1,"
 }
     
@@ -10610,14 +10610,14 @@ func (this *GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode) in
                 }
                 index++
             }
-            var layoutGDNode *GDNode = func() *GDNode { value := any(gdLayoutGDNodes.LayoutGDNodeList.Get(index)); if value == nil { var zero *GDNode; return zero }; return value.(*GDNode) }(); _ = layoutGDNode
+            var layoutGDNode IGDNode = func() IGDNode { value := any(gdLayoutGDNodes.LayoutGDNodeList.Get(index)); if value == nil { var zero IGDNode; return zero }; return value.(IGDNode) }(); _ = layoutGDNode
             layoutGDNode.Process()
             return true
     }
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             return this.Process()
     }
@@ -10674,7 +10674,7 @@ func (this *GD17885GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_17885 = "B: Action nodeId=N83421 - 17885 type=ScalableCapability::ScalableBehavior::SetValue parameters=Background,Scale,=,116 / 100,"
 }
     
@@ -10696,17 +10696,17 @@ func (this *GD17885GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17885, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17885, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var size int = this.Globals.BackgroundGDGameLayerList.Size(); _ = size
-                var BackgroundGDGameLayer *GDGameLayer; _ = BackgroundGDGameLayer
-                var Background *GDObject; _ = Background
+                var BackgroundGDGameLayer IGDGameLayer; _ = BackgroundGDGameLayer
+                var Background IGDObject; _ = Background
                 for index := int(0); index &lt; size; index++ {
-                    BackgroundGDGameLayer = func() *GDGameLayer { value := any(this.Globals.BackgroundGDGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Background = BackgroundGDGameLayer.GdObject
-                    Background.ScaleY = float32((116 / 100))
-                    Background.ScaleX = Background.ScaleY
+                    BackgroundGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BackgroundGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    Background = BackgroundGDGameLayer.GDGameLayer_().GdObject
+                    Background.GDObject_().ScaleY = float32((116 / 100))
+                    Background.GDObject_().ScaleX = Background.GDObject_().ScaleY
                     BackgroundGDGameLayer.SetScalable()
                     BackgroundGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 }
@@ -10726,13 +10726,17 @@ func (this *GD17885GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17885, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17885, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BackgroundGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(this.Globals.BackgroundGDGameLayerList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = BackgroundGDGameLayer
-                var Background *Background = func() *Background { value := any(BackgroundGDGameLayer.GdObject); if value == nil { var zero *Background; return zero }; return value.(*Background) }(); _ = Background
-                Background.ScaleY = float32((116 / 100))
-                Background.ScaleX = Background.ScaleY
+                var BackgroundGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BackgroundGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BackgroundGDGameLayer
+                var gdLocal_Background *GD0GDObjectsFactory_Background = func() *GD0GDObjectsFactory_Background { value := any(BackgroundGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Background; return zero }; return value.(*GD0GDObjectsFactory_Background) }(); _ = gdLocal_Background
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment48">
+<xsl:text>                gdLocal_Background.ScaleY = float32((116 / 100))
+                gdLocal_Background.ScaleX = gdLocal_Background.ScaleY
                 BackgroundGDGameLayer.SetScalable()
                 BackgroundGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 return
@@ -10751,24 +10755,20 @@ func (this *GD17885GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD17885GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD17885GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment48">
-<xsl:text>                        _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17885, this, this.CommonStrings.PROCESS, e)
+                        _ = e
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17885, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BackgroundGDGameLayer *GDGameLayer = gameLayerArray[8]; _ = BackgroundGDGameLayer
-                var Background *Background = func() *Background { value := any(BackgroundGDGameLayer.GdObject); if value == nil { var zero *Background; return zero }; return value.(*Background) }(); _ = Background
-                Background.ScaleY = float32((116 / 100))
-                Background.ScaleX = Background.ScaleY
+                var BackgroundGDGameLayer IGDGameLayer = gameLayerArray[8]; _ = BackgroundGDGameLayer
+                var gdLocal_Background *GD0GDObjectsFactory_Background = func() *GD0GDObjectsFactory_Background { value := any(BackgroundGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Background; return zero }; return value.(*GD0GDObjectsFactory_Background) }(); _ = gdLocal_Background
+                gdLocal_Background.ScaleY = float32((116 / 100))
+                gdLocal_Background.ScaleX = gdLocal_Background.ScaleY
                 BackgroundGDGameLayer.SetScalable()
                 BackgroundGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 return
@@ -10779,13 +10779,13 @@ func (this *GD17885GDNode) initFields() {
     }
     
 
-    func (this *GD17885GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD17885GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD17885GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD17885GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -10841,7 +10841,7 @@ func (this *GD17915GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_17915 = "B: Action nodeId=N83451 - 17915 type=SetY parameters=Base,=,(Base.Y() - 362 - 156 - 30) + this.gdUtil.SceneWindowHeight(),"
 }
     
@@ -10862,18 +10862,18 @@ func (this *GD17915GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17915, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17915, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var BaseGDGameLayerList IBasicArrayList = this.Globals.BaseGDGameLayerList; _ = BaseGDGameLayerList
                 var size2 int = BaseGDGameLayerList.Size(); _ = size2
-                var BaseGDGameLayer *GDGameLayer; _ = BaseGDGameLayer
-                var Base *Base; _ = Base
+                var BaseGDGameLayer IGDGameLayer; _ = BaseGDGameLayer
+                var gdLocal_Base *Base; _ = gdLocal_Base
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    BaseGDGameLayer = func() *GDGameLayer { value := any(BaseGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }()
-                    Base.SetY((Base.Y() - 362 - 156 - 30) + this.GdUtil.SceneWindowHeight())
+                    BaseGDGameLayer = func() IGDGameLayer { value := any(BaseGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }()
+                    gdLocal_Base.SetY((gdLocal_Base.Y() - 362 - 156 - 30) + this.GdUtil.SceneWindowHeight())
                     BaseGDGameLayer.UpdatePosition()
                 }
                 return
@@ -10892,18 +10892,18 @@ func (this *GD17915GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD17915GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD17915GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_17915, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17915, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[19]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
-                Base.SetY((Base.Y() - 362 - 156 - 30) + this.GdUtil.SceneWindowHeight())
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[19]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
+                gdLocal_Base.SetY((gdLocal_Base.Y() - 362 - 156 - 30) + this.GdUtil.SceneWindowHeight())
                 BaseGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -10913,13 +10913,13 @@ func (this *GD17915GDNode) initFields() {
     }
     
 
-    func (this *GD17915GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD17915GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD17915GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD17915GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetY(y)
     }
 
@@ -10965,7 +10965,11 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
-        this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment49">
+<xsl:text>        this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
         this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
@@ -10976,14 +10980,10 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18005"/><xsl:text> = "B: Action nodeId=N83541 - </xsl:text><xsl:value-of select="$node18005"/><xsl:text> type=Create parameters=,Invader1,this.gdUtil.Variable(this.globals.invader1Count) * 64,24,,"
         this.CreatedGameLayer = CollidableDestroyableDamageableLayer_GetNullInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment49">
-<xsl:text>}
+}
     
 
     func NewGD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode {
@@ -10998,11 +10998,11 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             var Invader1GDGameLayerList IBasicArrayList = this.Globals.Invader1GDGameLayerList; _ = Invader1GDGameLayerList
-            var Invader1 *Invader1 = func() *Invader1 { value := any(this.GdObjectsFactory.Invader1GDObjectFactory.Get((int((this.ImageResources.Invader1Height(0)))), (int((this.ImageResources.Invader1Height(0)))), this.Globals.INVADER1_OBJECT_NAME)); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
-            Invader1.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader1Count) * 64, 24, 6)
-            this.ProcessCreateWithGDObject(Invader1)
+            var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(this.GdObjectsFactory.Invader1GDObjectFactory.Get(((this.ImageResources.Invader1Height(0))), ((this.ImageResources.Invader1Height(0))), this.Globals.INVADER1_OBJECT_NAME)); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
+            gdLocal_Invader1.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader1Count).(int) * 64, 24, 6)
+            this.ProcessCreateWithGDObject(gdLocal_Invader1)
             this.ProcessEnd()
             return true
     }
@@ -11011,20 +11011,20 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessCreate() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             var Invader1GDGameLayerList IBasicArrayList = this.Globals.Invader1GDGameLayerList; _ = Invader1GDGameLayerList
-            var Invader1 *Invader1 = func() *Invader1 { value := any(this.GdObjectsFactory.Invader1GDObjectFactory.Get((int((this.ImageResources.Invader1Height(0)))), (int((this.ImageResources.Invader1Height(0)))), this.Globals.INVADER1_OBJECT_NAME)); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
-            Invader1.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader1Count) * 64, 24, 6)
-            this.ProcessCreateWithGDObject(Invader1)
+            var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(this.GdObjectsFactory.Invader1GDObjectFactory.Get(((this.ImageResources.Invader1Height(0))), ((this.ImageResources.Invader1Height(0))), this.Globals.INVADER1_OBJECT_NAME)); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
+            gdLocal_Invader1.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader1Count).(int) * 64, 24, 6)
+            this.ProcessCreateWithGDObject(gdLocal_Invader1)
             return true
     }
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessCreateWithGDObject(gdObject *GDObject) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-            var Invader1GDGameLayer *GDGameLayer; _ = Invader1GDGameLayer
+            var Invader1GDGameLayer IGDGameLayer; _ = Invader1GDGameLayer
             if this.Globals.Invader1CacheGDGameLayerList.Size() &lt; 1 {
                 if int(this.GameGlobals.CreationIndex[4]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[4] = 0
@@ -11032,7 +11032,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
                 Invader1GDGameLayer = this.Resources.Invader1GDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.INVADER1_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[4]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
                 this.GameGlobals.CreationIndex[4] = this.GameGlobals.CreationIndex[4] + 1
             } else {
-                Invader1GDGameLayer = func() *GDGameLayer { value := any(this.Globals.Invader1CacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                Invader1GDGameLayer = func() IGDGameLayer { value := any(this.Globals.Invader1CacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 Invader1GDGameLayer.SetGDObject(gdObject)
             }
             var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
@@ -11053,30 +11053,30 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessCreateGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessCreateGD(gameLayerArray []IGDGameLayer) bool {
             var Invader1GDGameLayerList IBasicArrayList = this.Globals.Invader1GDGameLayerList; _ = Invader1GDGameLayerList
-            var Invader1 *Invader1 = func() *Invader1 { value := any(this.GdObjectsFactory.Invader1GDObjectFactory.Get((int((this.ImageResources.Invader1Height(0)))), (int((this.ImageResources.Invader1Height(0)))), this.Globals.INVADER1_OBJECT_NAME)); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
-            Invader1.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader1Count) * 64, 24, 6)
-            this.ProcessCreateWithGDObject(Invader1)
+            var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(this.GdObjectsFactory.Invader1GDObjectFactory.Get(((this.ImageResources.Invader1Height(0))), ((this.ImageResources.Invader1Height(0))), this.Globals.INVADER1_OBJECT_NAME)); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
+            gdLocal_Invader1.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader1Count).(int) * 64, 24, 6)
+            this.ProcessCreateWithGDObject(gdLocal_Invader1)
             return false
     }
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var Invader1GDGameLayerList IBasicArrayList = this.Globals.Invader1GDGameLayerList; _ = Invader1GDGameLayerList
-                var Invader1 *Invader1 = func() *Invader1 { value := any(this.GdObjectsFactory.Invader1GDObjectFactory.Get((int((this.ImageResources.Invader1Height(0)))), (int((this.ImageResources.Invader1Height(0)))), this.Globals.INVADER1_OBJECT_NAME)); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
-                Invader1.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader1Count) * 64, 24, 6)
-                this.ProcessCreateWithGDObject(Invader1)
+                var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(this.GdObjectsFactory.Invader1GDObjectFactory.Get(((this.ImageResources.Invader1Height(0))), ((this.ImageResources.Invader1Height(0))), this.Globals.INVADER1_OBJECT_NAME)); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
+                gdLocal_Invader1.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader1Count).(int) * 64, 24, 6)
+                this.ProcessCreateWithGDObject(gdLocal_Invader1)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -11085,13 +11085,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -11100,7 +11100,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
     func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessEnd() {
             this.GDNode.ProcessEndStats()
             if this.CreatedGameLayer != CollidableDestroyableDamageableLayer_GetNullInstance() {
-                var Invader1GDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = Invader1GDGameLayer
+                var Invader1GDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = Invader1GDGameLayer
                 Invader1GDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
                 var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
@@ -11143,7 +11143,11 @@ func (this *GD18027GDNode) initFields() {
         this.NullUtil = NullUtil_GetInstance()
         this.ArrayUtil = ArrayUtil_GetInstance()
         this.StringUtil = StringUtil_GetInstance()
-        this.TsUtil = TsUtil_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment50">
+<xsl:text>        this.TsUtil = TsUtil_GetInstance()
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
@@ -11161,12 +11165,8 @@ func (this *GD18027GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment50">
-<xsl:text>        this.ACTION_AS_STRING_18027 = "B: Action nodeId=N83563 - 18027 type=ModVarScene parameters=invader1Count,+,1,"
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
+        this.ACTION_AS_STRING_18027 = "B: Action nodeId=N83563 - 18027 type=ModVarScene parameters=invader1Count,+,1,"
 }
     
 
@@ -11187,7 +11187,7 @@ func (this *GD18027GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18027, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18027, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.Invader1Count += 1
@@ -11207,14 +11207,14 @@ func (this *GD18027GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18027GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18027GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18027, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18027, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.Invader1Count += 1
@@ -11226,13 +11226,13 @@ func (this *GD18027GDNode) initFields() {
     }
     
 
-    func (this *GD18027GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18027GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18027GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18027GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -11289,7 +11289,7 @@ func (this *GD18045GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18045 = "B: Action nodeId=N83581 - 18045 type=Create parameters=,Invader2,this.gdUtil.Variable(this.globals.invader2Count) * 64,88,,"
         this.CreatedGameLayer = CollidableDestroyableDamageableLayer_GetNullInstance()
 }
@@ -11307,13 +11307,13 @@ func (this *GD18045GDNode) initFields() {
     // throws Exception
     func (this *GD18045GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
-            var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-            var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+            var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
             var Invader2GDGameLayerList IBasicArrayList = this.Globals.Invader2GDGameLayerList; _ = Invader2GDGameLayerList
-            var Invader2 *Invader2 = func() *Invader2 { value := any(this.GdObjectsFactory.Invader2GDObjectFactory.Get((int((this.ImageResources.Invader2Height(0)))), (int((this.ImageResources.Invader2Height(0)))), this.Globals.INVADER2_OBJECT_NAME)); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
-            Invader2.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader2Count) * 64, 88, 6)
-            this.ProcessCreateWithGDObject(Invader2)
+            var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(this.GdObjectsFactory.Invader2GDObjectFactory.Get(((this.ImageResources.Invader2Height(0))), ((this.ImageResources.Invader2Height(0))), this.Globals.INVADER2_OBJECT_NAME)); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
+            gdLocal_Invader2.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader2Count).(int) * 64, 88, 6)
+            this.ProcessCreateWithGDObject(gdLocal_Invader2)
             this.ProcessEnd()
             return true
     }
@@ -11322,22 +11322,22 @@ func (this *GD18045GDNode) initFields() {
     // throws Exception
     func (this *GD18045GDNode) ProcessCreate() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
-            var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-            var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+            var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
             var Invader2GDGameLayerList IBasicArrayList = this.Globals.Invader2GDGameLayerList; _ = Invader2GDGameLayerList
-            var Invader2 *Invader2 = func() *Invader2 { value := any(this.GdObjectsFactory.Invader2GDObjectFactory.Get((int((this.ImageResources.Invader2Height(0)))), (int((this.ImageResources.Invader2Height(0)))), this.Globals.INVADER2_OBJECT_NAME)); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
-            Invader2.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader2Count) * 64, 88, 6)
-            this.ProcessCreateWithGDObject(Invader2)
+            var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(this.GdObjectsFactory.Invader2GDObjectFactory.Get(((this.ImageResources.Invader2Height(0))), ((this.ImageResources.Invader2Height(0))), this.Globals.INVADER2_OBJECT_NAME)); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
+            gdLocal_Invader2.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader2Count).(int) * 64, 88, 6)
+            this.ProcessCreateWithGDObject(gdLocal_Invader2)
             return true
     }
     
 
     // throws Exception
-    func (this *GD18045GDNode) ProcessCreateWithGDObject(gdObject *GDObject) bool {
+    func (this *GD18045GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-            var Invader2GDGameLayer *GDGameLayer; _ = Invader2GDGameLayer
+            var Invader2GDGameLayer IGDGameLayer; _ = Invader2GDGameLayer
             if this.Globals.Invader2CacheGDGameLayerList.Size() &lt; 1 {
                 if int(this.GameGlobals.CreationIndex[5]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[5] = 0
@@ -11345,9 +11345,13 @@ func (this *GD18045GDNode) initFields() {
                 Invader2GDGameLayer = this.Resources.Invader2GDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.INVADER2_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[5]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
                 this.GameGlobals.CreationIndex[5] = this.GameGlobals.CreationIndex[5] + 1
             } else {
-                Invader2GDGameLayer = func() *GDGameLayer { value := any(this.Globals.Invader2CacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                Invader2GDGameLayer = func() IGDGameLayer { value := any(this.Globals.Invader2CacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 Invader2GDGameLayer.SetGDObject(gdObject)
-            }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment51">
+<xsl:text>            }
             var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
             var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
             this.GameGlobals.TempGameLayerArray[5] = Invader2GDGameLayer
@@ -11366,38 +11370,34 @@ func (this *GD18045GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18045GDNode) ProcessCreateGD(gameLayerArray []*GDGameLayer) bool {
-            var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-            var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
+    func (this *GD18045GDNode) ProcessCreateGD(gameLayerArray []IGDGameLayer) bool {
+            var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+            var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
             var Invader2GDGameLayerList IBasicArrayList = this.Globals.Invader2GDGameLayerList; _ = Invader2GDGameLayerList
-            var Invader2 *Invader2 = func() *Invader2 { value := any(this.GdObjectsFactory.Invader2GDObjectFactory.Get((int((this.ImageResources.Invader2Height(0)))), (int((this.ImageResources.Invader2Height(0)))), this.Globals.INVADER2_OBJECT_NAME)); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment51">
-<xsl:text>            Invader2.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader2Count) * 64, 88, 6)
-            this.ProcessCreateWithGDObject(Invader2)
+            var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(this.GdObjectsFactory.Invader2GDObjectFactory.Get(((this.ImageResources.Invader2Height(0))), ((this.ImageResources.Invader2Height(0))), this.Globals.INVADER2_OBJECT_NAME)); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
+            gdLocal_Invader2.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader2Count).(int) * 64, 88, 6)
+            this.ProcessCreateWithGDObject(gdLocal_Invader2)
             return false
     }
     
 
     // throws Exception
-    func (this *GD18045GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18045GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18045, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18045, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-                var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
+                var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+                var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
                 var Invader2GDGameLayerList IBasicArrayList = this.Globals.Invader2GDGameLayerList; _ = Invader2GDGameLayerList
-                var Invader2 *Invader2 = func() *Invader2 { value := any(this.GdObjectsFactory.Invader2GDObjectFactory.Get((int((this.ImageResources.Invader2Height(0)))), (int((this.ImageResources.Invader2Height(0)))), this.Globals.INVADER2_OBJECT_NAME)); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
-                Invader2.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader2Count) * 64, 88, 6)
-                this.ProcessCreateWithGDObject(Invader2)
+                var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(this.GdObjectsFactory.Invader2GDObjectFactory.Get(((this.ImageResources.Invader2Height(0))), ((this.ImageResources.Invader2Height(0))), this.Globals.INVADER2_OBJECT_NAME)); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
+                gdLocal_Invader2.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader2Count).(int) * 64, 88, 6)
+                this.ProcessCreateWithGDObject(gdLocal_Invader2)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -11406,13 +11406,13 @@ func (this *GD18045GDNode) initFields() {
     }
     
 
-    func (this *GD18045GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18045GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18045GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18045GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -11421,7 +11421,7 @@ func (this *GD18045GDNode) initFields() {
     func (this *GD18045GDNode) ProcessEnd() {
             this.GDNode.ProcessEndStats()
             if this.CreatedGameLayer != CollidableDestroyableDamageableLayer_GetNullInstance() {
-                var Invader2GDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = Invader2GDGameLayer
+                var Invader2GDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = Invader2GDGameLayer
                 Invader2GDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
                 var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
@@ -11482,7 +11482,7 @@ func (this *GD18067GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18067 = "B: Action nodeId=N83603 - 18067 type=ModVarScene parameters=invader2Count,+,1,"
 }
     
@@ -11504,7 +11504,7 @@ func (this *GD18067GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18067, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18067, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.Invader2Count += 1
@@ -11524,14 +11524,14 @@ func (this *GD18067GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18067GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18067GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18067, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18067, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.Invader2Count += 1
@@ -11543,13 +11543,13 @@ func (this *GD18067GDNode) initFields() {
     }
     
 
-    func (this *GD18067GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18067GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18067GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18067GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -11574,7 +11574,11 @@ type GD18085GDNode struct {
     GdExtensionGDNodes *GDExtensionGDNodes
     GlobalResources *GDGlobalsGDResources
     GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
-    Globals *GD0SpecialAnimationGlobals
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment52">
+<xsl:text>    Globals *GD0SpecialAnimationGlobals
     GdObjectsFactory *GD0GDObjectsFactory
     ImageResources *GD0SpecialAnimationImageResources
     Resources *GD0SpecialAnimationGDResources
@@ -11605,12 +11609,8 @@ func (this *GD18085GDNode) initFields() {
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment52">
-<xsl:text>        this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Resources = GD0SpecialAnimationGDResources_GetInstance()
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18085 = "B: Action nodeId=N83621 - 18085 type=Create parameters=,Invader3,this.gdUtil.Variable(this.globals.invader3Count) * 64,152,,"
         this.CreatedGameLayer = CollidableDestroyableDamageableLayer_GetNullInstance()
 }
@@ -11628,15 +11628,15 @@ func (this *GD18085GDNode) initFields() {
     // throws Exception
     func (this *GD18085GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
-            var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-            var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
-            var Invader2GDGameLayer *GDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-            var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+            var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
+            var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
+            var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
             var Invader3GDGameLayerList IBasicArrayList = this.Globals.Invader3GDGameLayerList; _ = Invader3GDGameLayerList
-            var Invader3 *Invader3 = func() *Invader3 { value := any(this.GdObjectsFactory.Invader3GDObjectFactory.Get((int((this.ImageResources.Invader3Height(0)))), (int((this.ImageResources.Invader3Height(0)))), this.Globals.INVADER3_OBJECT_NAME)); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
-            Invader3.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader3Count) * 64, 152, 6)
-            this.ProcessCreateWithGDObject(Invader3)
+            var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(this.GdObjectsFactory.Invader3GDObjectFactory.Get(((this.ImageResources.Invader3Height(0))), ((this.ImageResources.Invader3Height(0))), this.Globals.INVADER3_OBJECT_NAME)); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
+            gdLocal_Invader3.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader3Count).(int) * 64, 152, 6)
+            this.ProcessCreateWithGDObject(gdLocal_Invader3)
             this.ProcessEnd()
             return true
     }
@@ -11645,24 +11645,24 @@ func (this *GD18085GDNode) initFields() {
     // throws Exception
     func (this *GD18085GDNode) ProcessCreate() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
-            var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-            var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
-            var Invader2GDGameLayer *GDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-            var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+            var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
+            var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
+            var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
             var Invader3GDGameLayerList IBasicArrayList = this.Globals.Invader3GDGameLayerList; _ = Invader3GDGameLayerList
-            var Invader3 *Invader3 = func() *Invader3 { value := any(this.GdObjectsFactory.Invader3GDObjectFactory.Get((int((this.ImageResources.Invader3Height(0)))), (int((this.ImageResources.Invader3Height(0)))), this.Globals.INVADER3_OBJECT_NAME)); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
-            Invader3.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader3Count) * 64, 152, 6)
-            this.ProcessCreateWithGDObject(Invader3)
+            var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(this.GdObjectsFactory.Invader3GDObjectFactory.Get(((this.ImageResources.Invader3Height(0))), ((this.ImageResources.Invader3Height(0))), this.Globals.INVADER3_OBJECT_NAME)); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
+            gdLocal_Invader3.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader3Count).(int) * 64, 152, 6)
+            this.ProcessCreateWithGDObject(gdLocal_Invader3)
             return true
     }
     
 
     // throws Exception
-    func (this *GD18085GDNode) ProcessCreateWithGDObject(gdObject *GDObject) bool {
+    func (this *GD18085GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-            var Invader3GDGameLayer *GDGameLayer; _ = Invader3GDGameLayer
+            var Invader3GDGameLayer IGDGameLayer; _ = Invader3GDGameLayer
             if this.Globals.Invader3CacheGDGameLayerList.Size() &lt; 1 {
                 if int(this.GameGlobals.CreationIndex[6]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[6] = 0
@@ -11670,7 +11670,7 @@ func (this *GD18085GDNode) initFields() {
                 Invader3GDGameLayer = this.Resources.Invader3GDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.INVADER3_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[6]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
                 this.GameGlobals.CreationIndex[6] = this.GameGlobals.CreationIndex[6] + 1
             } else {
-                Invader3GDGameLayer = func() *GDGameLayer { value := any(this.Globals.Invader3CacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                Invader3GDGameLayer = func() IGDGameLayer { value := any(this.Globals.Invader3CacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 Invader3GDGameLayer.SetGDObject(gdObject)
             }
             var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
@@ -11691,38 +11691,42 @@ func (this *GD18085GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18085GDNode) ProcessCreateGD(gameLayerArray []*GDGameLayer) bool {
-            var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-            var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
-            var Invader2GDGameLayer *GDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-            var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
+    func (this *GD18085GDNode) ProcessCreateGD(gameLayerArray []IGDGameLayer) bool {
+            var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+            var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
+            var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
+            var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
             var Invader3GDGameLayerList IBasicArrayList = this.Globals.Invader3GDGameLayerList; _ = Invader3GDGameLayerList
-            var Invader3 *Invader3 = func() *Invader3 { value := any(this.GdObjectsFactory.Invader3GDObjectFactory.Get((int((this.ImageResources.Invader3Height(0)))), (int((this.ImageResources.Invader3Height(0)))), this.Globals.INVADER3_OBJECT_NAME)); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
-            Invader3.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader3Count) * 64, 152, 6)
-            this.ProcessCreateWithGDObject(Invader3)
+            var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(this.GdObjectsFactory.Invader3GDObjectFactory.Get(((this.ImageResources.Invader3Height(0))), ((this.ImageResources.Invader3Height(0))), this.Globals.INVADER3_OBJECT_NAME)); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
+            gdLocal_Invader3.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader3Count).(int) * 64, 152, 6)
+            this.ProcessCreateWithGDObject(gdLocal_Invader3)
             return false
     }
     
 
     // throws Exception
-    func (this *GD18085GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18085GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18085, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18085, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-                var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
-                var Invader2GDGameLayer *GDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-                var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
+                var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+                var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
+                var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
+                var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
                 var Invader3GDGameLayerList IBasicArrayList = this.Globals.Invader3GDGameLayerList; _ = Invader3GDGameLayerList
-                var Invader3 *Invader3 = func() *Invader3 { value := any(this.GdObjectsFactory.Invader3GDObjectFactory.Get((int((this.ImageResources.Invader3Height(0)))), (int((this.ImageResources.Invader3Height(0)))), this.Globals.INVADER3_OBJECT_NAME)); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
-                Invader3.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader3Count) * 64, 152, 6)
-                this.ProcessCreateWithGDObject(Invader3)
+                var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(this.GdObjectsFactory.Invader3GDObjectFactory.Get(((this.ImageResources.Invader3Height(0))), ((this.ImageResources.Invader3Height(0))), this.Globals.INVADER3_OBJECT_NAME)); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
+                gdLocal_Invader3.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader3Count).(int) * 64, 152, 6)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment53">
+<xsl:text>                this.ProcessCreateWithGDObject(gdLocal_Invader3)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -11731,13 +11735,13 @@ func (this *GD18085GDNode) initFields() {
     }
     
 
-    func (this *GD18085GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18085GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18085GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18085GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -11746,7 +11750,7 @@ func (this *GD18085GDNode) initFields() {
     func (this *GD18085GDNode) ProcessEnd() {
             this.GDNode.ProcessEndStats()
             if this.CreatedGameLayer != CollidableDestroyableDamageableLayer_GetNullInstance() {
-                var Invader3GDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = Invader3GDGameLayer
+                var Invader3GDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = Invader3GDGameLayer
                 Invader3GDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
                 var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
@@ -11772,11 +11776,7 @@ type GD18107GDNode struct {
     GdBehaviorUtil *GDBehaviorUtil
     AbeClientInformation AbeClientInformationInterface
     GdUtil *GDUtil
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment53">
-<xsl:text>    GameGlobals *GDGameGlobals
+    GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
     GlobalResources *GDGlobalsGDResources
     GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
@@ -11811,7 +11811,7 @@ func (this *GD18107GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18107 = "B: Action nodeId=N83643 - 18107 type=ModVarScene parameters=invader3Count,+,1,"
 }
     
@@ -11833,7 +11833,7 @@ func (this *GD18107GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18107, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18107, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.Invader3Count += 1
@@ -11853,14 +11853,14 @@ func (this *GD18107GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18107GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18107GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18107, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18107, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.Invader3Count += 1
@@ -11872,13 +11872,13 @@ func (this *GD18107GDNode) initFields() {
     }
     
 
-    func (this *GD18107GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18107GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18107GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18107GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -11935,7 +11935,7 @@ func (this *GD18168GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18168 = "B: Action nodeId=N83704 - 18168 type=ModVarGlobalTxt parameters=player_turnleft_key,=,a,"
         this.__A = "a"
 }
@@ -11966,13 +11966,13 @@ func (this *GD18168GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18168GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18168GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18168, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18168, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.GameGlobals.Player_turnleft_key = "a"
@@ -11984,13 +11984,17 @@ func (this *GD18168GDNode) initFields() {
     }
     
 
-    func (this *GD18168GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18168GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment54">
+<xsl:text>            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18168GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18168GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -12036,11 +12040,7 @@ func (this *GD18338GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment54">
-<xsl:text>        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -12050,7 +12050,7 @@ func (this *GD18338GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18338 = "B: Action nodeId=N83874 - 18338 type=Hide parameters=Left,"
 }
     
@@ -12069,9 +12069,9 @@ func (this *GD18338GDNode) initFields() {
             this.GDNode.ProcessStats()
             var gdGameLayerList IBasicArrayList = this.Globals.LeftGDGameLayerList; _ = gdGameLayerList
             var size2 int = gdGameLayerList.Size(); _ = size2
-            var gdGameLayer *GDGameLayer; _ = gdGameLayer
+            var gdGameLayer IGDGameLayer; _ = gdGameLayer
             for index2 := int(0); index2 &lt; size2; index2++ {
-                gdGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                gdGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 gdGameLayer.SetVisible(false)
             }
             return true
@@ -12082,7 +12082,7 @@ func (this *GD18338GDNode) initFields() {
     func (this *GD18338GDNode) ProcessIndex(index3 int) bool {
             this.GDNode.ProcessIndexStats(index3)
             var gdGameLayerList IBasicArrayList = this.Globals.LeftGDGameLayerList; _ = gdGameLayerList
-            var gdGameLayer *GDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index3)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = gdGameLayer
+            var gdGameLayer IGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index3)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gdGameLayer
             gdGameLayer.SetVisible(false)
             return true
     }
@@ -12096,22 +12096,22 @@ func (this *GD18338GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18338GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18338GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18338, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18338, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var LeftGDGameLayerList IBasicArrayList = this.Globals.LeftGDGameLayerList; _ = LeftGDGameLayerList
                 if LeftGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var LeftGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(LeftGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = LeftGDGameLayer
-                var Left *Left = func() *Left { value := any(LeftGDGameLayer.GdObject); if value == nil { var zero *Left; return zero }; return value.(*Left) }(); _ = Left
+                var LeftGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(LeftGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = LeftGDGameLayer
+                var gdLocal_Left *Left = func() *Left { value := any(LeftGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Left; return zero }; return value.(*Left) }(); _ = gdLocal_Left
                 LeftGDGameLayer.SetVisible(false)
                 return
             }(); tryControl1 == 1 {
@@ -12121,13 +12121,13 @@ func (this *GD18338GDNode) initFields() {
     }
     
 
-    func (this *GD18338GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18338GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18338GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18338GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -12183,7 +12183,7 @@ func (this *GD18438GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18438 = "B: Action nodeId=N83974 - 18438 type=ModVarScene parameters=randomValue,=,this.gdUtil.Random(30),"
 }
     
@@ -12205,10 +12205,10 @@ func (this *GD18438GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18438, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18438, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                this.Globals.RandomValue = this.GdUtil.Random(30)
+                this.Globals.RandomValue = this.GdUtil.Random(30).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -12225,19 +12225,23 @@ func (this *GD18438GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18438GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18438GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
-                        e := Java_ToError(recovered)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment55">
+<xsl:text>                        e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18438, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18438, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-                var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
-                this.Globals.RandomValue = this.GdUtil.Random(30)
+                var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+                var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
+                this.Globals.RandomValue = this.GdUtil.Random(30).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -12246,13 +12250,13 @@ func (this *GD18438GDNode) initFields() {
     }
     
 
-    func (this *GD18438GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18438GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18438GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18438GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -12279,11 +12283,7 @@ type GD18506GDNode struct {
     GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
     Globals *GD0SpecialAnimationGlobals
     GdObjectsFactory *GD0GDObjectsFactory
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment55">
-<xsl:text>    ImageResources *GD0SpecialAnimationImageResources
+    ImageResources *GD0SpecialAnimationImageResources
     Resources *GD0SpecialAnimationGDResources
     Scale float32
     ACTION_AS_STRING_18506 string
@@ -12313,7 +12313,7 @@ func (this *GD18506GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18506 = "B: Action nodeId=N84042 - 18506 type=Create parameters=,Bomb,Invader1.X() + (Invader1.Width(null) / 2),Invader1.Y(),,"
         this.CreatedGameLayer = CollidableDestroyableDamageableLayer_GetNullInstance()
 }
@@ -12331,13 +12331,13 @@ func (this *GD18506GDNode) initFields() {
     // throws Exception
     func (this *GD18506GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
-            var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-            var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+            var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
             var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
-            var Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get((int((this.ImageResources.BombHeight(0)))), (int((this.ImageResources.BombHeight(0)))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-            Bomb.Set(this.StringUtil.EMPTY_STRING, Invader1.X() + (Invader1.Width(nil) / 2), Invader1.Y(), 6)
-            this.ProcessCreateWithGDObject(Bomb)
+            var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+            gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader1.X() + (gdLocal_Invader1.WidthValue(nil) / 2), gdLocal_Invader1.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bomb)
             this.ProcessEnd()
             return true
     }
@@ -12346,22 +12346,22 @@ func (this *GD18506GDNode) initFields() {
     // throws Exception
     func (this *GD18506GDNode) ProcessCreate() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
-            var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-            var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+            var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
             var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
-            var Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get((int((this.ImageResources.BombHeight(0)))), (int((this.ImageResources.BombHeight(0)))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-            Bomb.Set(this.StringUtil.EMPTY_STRING, Invader1.X() + (Invader1.Width(nil) / 2), Invader1.Y(), 6)
-            this.ProcessCreateWithGDObject(Bomb)
+            var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+            gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader1.X() + (gdLocal_Invader1.WidthValue(nil) / 2), gdLocal_Invader1.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bomb)
             return true
     }
     
 
     // throws Exception
-    func (this *GD18506GDNode) ProcessCreateWithGDObject(gdObject *GDObject) bool {
+    func (this *GD18506GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-            var BombGDGameLayer *GDGameLayer; _ = BombGDGameLayer
+            var BombGDGameLayer IGDGameLayer; _ = BombGDGameLayer
             if this.Globals.BombCacheGDGameLayerList.Size() &lt; 1 {
                 if int(this.GameGlobals.CreationIndex[16]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[16] = 0
@@ -12369,7 +12369,7 @@ func (this *GD18506GDNode) initFields() {
                 BombGDGameLayer = this.Resources.BombGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BOMB_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[16]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
                 this.GameGlobals.CreationIndex[16] = this.GameGlobals.CreationIndex[16] + 1
             } else {
-                BombGDGameLayer = func() *GDGameLayer { value := any(this.Globals.BombCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BombGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BombCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 BombGDGameLayer.SetGDObject(gdObject)
             }
             var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
@@ -12390,34 +12390,38 @@ func (this *GD18506GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18506GDNode) ProcessCreateGD(gameLayerArray []*GDGameLayer) bool {
-            var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-            var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
+    func (this *GD18506GDNode) ProcessCreateGD(gameLayerArray []IGDGameLayer) bool {
+            var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+            var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
             var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
-            var Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get((int((this.ImageResources.BombHeight(0)))), (int((this.ImageResources.BombHeight(0)))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-            Bomb.Set(this.StringUtil.EMPTY_STRING, Invader1.X() + (Invader1.Width(nil) / 2), Invader1.Y(), 6)
-            this.ProcessCreateWithGDObject(Bomb)
+            var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+            gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader1.X() + (gdLocal_Invader1.WidthValue(nil) / 2), gdLocal_Invader1.Y(), 6)
+            this.ProcessCreateWithGDObject(gdLocal_Bomb)
             return false
     }
     
 
     // throws Exception
-    func (this *GD18506GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18506GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18506, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18506, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-                var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
+                var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+                var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
                 var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
-                var Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get((int((this.ImageResources.BombHeight(0)))), (int((this.ImageResources.BombHeight(0)))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-                Bomb.Set(this.StringUtil.EMPTY_STRING, Invader1.X() + (Invader1.Width(nil) / 2), Invader1.Y(), 6)
-                this.ProcessCreateWithGDObject(Bomb)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment56">
+<xsl:text>                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+                gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader1.X() + (gdLocal_Invader1.WidthValue(nil) / 2), gdLocal_Invader1.Y(), 6)
+                this.ProcessCreateWithGDObject(gdLocal_Bomb)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -12426,13 +12430,13 @@ func (this *GD18506GDNode) initFields() {
     }
     
 
-    func (this *GD18506GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18506GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18506GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18506GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -12441,7 +12445,7 @@ func (this *GD18506GDNode) initFields() {
     func (this *GD18506GDNode) ProcessEnd() {
             this.GDNode.ProcessEndStats()
             if this.CreatedGameLayer != CollidableDestroyableDamageableLayer_GetNullInstance() {
-                var BombGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = BombGDGameLayer
+                var BombGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BombGDGameLayer
                 BombGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
                 var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
@@ -12462,11 +12466,7 @@ type GD18528GDNode struct {
     VirtualKeyboardEventHandler *VirtualKeyboardEventHandler
     SmallBasicColorCacheFactory *SmallBasicColorCacheFactory
     GameTickTimeDelayHelper *GameTickTimeDelayHelper
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment56">
-<xsl:text>    GameGlobalsFactory *GameGlobalsFactory
+    GameGlobalsFactory *GameGlobalsFactory
     GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
     AbeClientInformation AbeClientInformationInterface
@@ -12506,7 +12506,7 @@ func (this *GD18528GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18528 = "B: Action nodeId=N84064 - 18528 type=ModVarScene parameters=bombCount,+,1,"
 }
     
@@ -12528,7 +12528,7 @@ func (this *GD18528GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18528, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18528, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BombCount += 1
@@ -12548,18 +12548,18 @@ func (this *GD18528GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18528GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18528GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18528, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18528, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader1GDGameLayer *GDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-                var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
+                var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
+                var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
                 this.Globals.BombCount += 1
                 return
             }(); tryControl1 == 1 {
@@ -12569,13 +12569,13 @@ func (this *GD18528GDNode) initFields() {
     }
     
 
-    func (this *GD18528GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18528GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18528GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18528GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -12631,7 +12631,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) in
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18556"/><xsl:text> = "B: Action nodeId=N84092 - </xsl:text><xsl:value-of select="$node18556"/><xsl:text> type=MettreX parameters=Invader2,+,20 * this.gdUtil.Variable(this.globals.enemyDirection),"
 }
     
@@ -12646,24 +12646,28 @@ func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) Process() bool {
-            var result bool = true; _ = result
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment57">
+<xsl:text>            var result bool = true; _ = result
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18556"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18556"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var Invader2GDGameLayerList IBasicArrayList = this.Globals.Invader2GDGameLayerList; _ = Invader2GDGameLayerList
                 var size2 int = Invader2GDGameLayerList.Size(); _ = size2
-                var Invader2GDGameLayer *GDGameLayer; _ = Invader2GDGameLayer
-                var Invader2 *Invader2; _ = Invader2
+                var Invader2GDGameLayer IGDGameLayer; _ = Invader2GDGameLayer
+                var gdLocal_Invader2 *Invader2; _ = gdLocal_Invader2
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    Invader2GDGameLayer = func() *GDGameLayer { value := any(Invader2GDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }()
-                    Invader2.SetX(Invader2.XP + 20 * this.GdUtil.Variable(this.Globals.EnemyDirection))
+                    Invader2GDGameLayer = func() IGDGameLayer { value := any(Invader2GDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }()
+                    gdLocal_Invader2.SetX(gdLocal_Invader2.XP + 20 * this.GdUtil.Variable(this.Globals.EnemyDirection).(int))
                     Invader2GDGameLayer.UpdatePosition()
                 }
                 return
@@ -12682,22 +12686,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment57">
-<xsl:text>                defer func() {
+                defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18556"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node18556"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader2GDGameLayer *GDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-                var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
-                Invader2.SetX(Invader2.XP + 20 * this.GdUtil.Variable(this.Globals.EnemyDirection))
+                var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
+                var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
+                gdLocal_Invader2.SetX(gdLocal_Invader2.XP + 20 * this.GdUtil.Variable(this.Globals.EnemyDirection).(int))
                 Invader2GDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -12707,13 +12707,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -12769,7 +12769,7 @@ func (this *GD18716GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18716 = "B: Action nodeId=N84252 - 18716 type=MettreX parameters=Invader3,+,20 * this.gdUtil.Variable(this.globals.enemyDirection),"
 }
     
@@ -12790,18 +12790,18 @@ func (this *GD18716GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18716, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18716, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var Invader3GDGameLayerList IBasicArrayList = this.Globals.Invader3GDGameLayerList; _ = Invader3GDGameLayerList
                 var size2 int = Invader3GDGameLayerList.Size(); _ = size2
-                var Invader3GDGameLayer *GDGameLayer; _ = Invader3GDGameLayer
-                var Invader3 *Invader3; _ = Invader3
+                var Invader3GDGameLayer IGDGameLayer; _ = Invader3GDGameLayer
+                var gdLocal_Invader3 *Invader3; _ = gdLocal_Invader3
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    Invader3GDGameLayer = func() *GDGameLayer { value := any(Invader3GDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }()
-                    Invader3.SetX(Invader3.XP + 20 * this.GdUtil.Variable(this.Globals.EnemyDirection))
+                    Invader3GDGameLayer = func() IGDGameLayer { value := any(Invader3GDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }()
+                    gdLocal_Invader3.SetX(gdLocal_Invader3.XP + 20 * this.GdUtil.Variable(this.Globals.EnemyDirection).(int))
                     Invader3GDGameLayer.UpdatePosition()
                 }
                 return
@@ -12820,18 +12820,18 @@ func (this *GD18716GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18716GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18716GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18716, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18716, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var Invader3GDGameLayer *GDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
-                var Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
-                Invader3.SetX(Invader3.XP + 20 * this.GdUtil.Variable(this.Globals.EnemyDirection))
+                var Invader3GDGameLayer IGDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
+                var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
+                gdLocal_Invader3.SetX(gdLocal_Invader3.XP + 20 * this.GdUtil.Variable(this.Globals.EnemyDirection).(int))
                 Invader3GDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -12841,13 +12841,13 @@ func (this *GD18716GDNode) initFields() {
     }
     
 
-    func (this *GD18716GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18716GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18716GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18716GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -12862,7 +12862,11 @@ type GD18895GDNode struct {
     BasicColorUtil *BasicColorUtil
     VirtualKeyboardEventHandler *VirtualKeyboardEventHandler
     SmallBasicColorCacheFactory *SmallBasicColorCacheFactory
-    GameTickTimeDelayHelper *GameTickTimeDelayHelper
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment58">
+<xsl:text>    GameTickTimeDelayHelper *GameTickTimeDelayHelper
     GameGlobalsFactory *GameGlobalsFactory
     GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
@@ -12903,7 +12907,7 @@ func (this *GD18895GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18895 = "B: Action nodeId=N84431 - 18895 type=ResetTimer parameters=,InvaderTimer,"
 }
     
@@ -12911,11 +12915,7 @@ func (this *GD18895GDNode) initFields() {
     func NewGD18895GDNode(outer *GD0Action1GDNodes) *GD18895GDNode {
         this := &amp;GD18895GDNode{}
         this.Outer = outer
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment58">
-<xsl:text>            this.GDNode = *NewGDNode(18895)
+            this.GDNode = *NewGDNode(18895)
             this.initFields()
         return this
     }
@@ -12943,14 +12943,14 @@ func (this *GD18895GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18895GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18895GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18895, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18895, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -12962,13 +12962,13 @@ func (this *GD18895GDNode) initFields() {
     }
     
 
-    func (this *GD18895GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18895GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18895GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18895GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13024,7 +13024,7 @@ func (this *GD18909GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18909 = "B: Action nodeId=N84445 - 18909 type=PlaySoundOnChannel parameters=,lowrandom.ogg,0,30,100,,"
 }
     
@@ -13083,14 +13083,14 @@ func (this *GD18909GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD18909GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD18909GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_18909, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18909, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -13102,13 +13102,13 @@ func (this *GD18909GDNode) initFields() {
     }
     
 
-    func (this *GD18909GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD18909GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD18909GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD18909GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13124,7 +13124,11 @@ type GD19095GDNode struct {
     VirtualKeyboardEventHandler *VirtualKeyboardEventHandler
     SmallBasicColorCacheFactory *SmallBasicColorCacheFactory
     GameTickTimeDelayHelper *GameTickTimeDelayHelper
-    GameGlobalsFactory *GameGlobalsFactory
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment59">
+<xsl:text>    GameGlobalsFactory *GameGlobalsFactory
     GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
     AbeClientInformation AbeClientInformationInterface
@@ -13164,7 +13168,7 @@ func (this *GD19095GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19095 = "B: Action nodeId=N84631 - 19095 type=ModVarScene parameters=enemyDirection,=,-1,"
 }
     
@@ -13173,11 +13177,7 @@ func (this *GD19095GDNode) initFields() {
         this := &amp;GD19095GDNode{}
         this.Outer = outer
             this.GDNode = *NewGDNode(19095)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment59">
-<xsl:text>            this.initFields()
+            this.initFields()
         return this
     }
     
@@ -13190,7 +13190,7 @@ func (this *GD19095GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19095, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19095, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.EnemyDirection = -1
@@ -13210,18 +13210,18 @@ func (this *GD19095GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19095GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19095GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19095, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19095, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var EnemyGDGameLayer *GDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
-                var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
+                var EnemyGDGameLayer IGDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
+                var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
                 this.Globals.EnemyDirection = -1
                 return
             }(); tryControl1 == 1 {
@@ -13231,13 +13231,13 @@ func (this *GD19095GDNode) initFields() {
     }
     
 
-    func (this *GD19095GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19095GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19095GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19095GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13293,7 +13293,7 @@ func (this *GD19259GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19259 = "B: Action nodeId=N84795 - 19259 type=ModVarScene parameters=delayNominator,=,125 * this.gdUtil.GlobalVariable(this.gameGlobals.difficultyNominator) / this.gdUtil.GlobalVariable(this.gameGlobals.defaultDenominator),"
 }
     
@@ -13315,10 +13315,10 @@ func (this *GD19259GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19259, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19259, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                this.Globals.DelayNominator = 125 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator)
+                this.Globals.DelayNominator = 125 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -13335,17 +13335,17 @@ func (this *GD19259GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19259GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19259GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19259, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19259, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                this.Globals.DelayNominator = 125 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator)
+                this.Globals.DelayNominator = 125 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -13354,13 +13354,13 @@ func (this *GD19259GDNode) initFields() {
     }
     
 
-    func (this *GD19259GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19259GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19259GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19259GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13371,7 +13371,11 @@ type GD19277GDNode struct {
     NullUtil *NullUtil
     ArrayUtil *ArrayUtil
     StringUtil *StringUtil
-    TsUtil *TsUtil
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment60">
+<xsl:text>    TsUtil *TsUtil
     BasicColorUtil *BasicColorUtil
     VirtualKeyboardEventHandler *VirtualKeyboardEventHandler
     SmallBasicColorCacheFactory *SmallBasicColorCacheFactory
@@ -13416,17 +13420,13 @@ func (this *GD19277GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19277 = "B: Action nodeId=N84813 - 19277 type=ModVarScene parameters=BOMB_MAX,=,9,"
 }
     
 
     func NewGD19277GDNode(outer *GD0Action1GDNodes) *GD19277GDNode {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment60">
-<xsl:text>        this := &amp;GD19277GDNode{}
+        this := &amp;GD19277GDNode{}
         this.Outer = outer
             this.GDNode = *NewGDNode(19277)
             this.initFields()
@@ -13442,7 +13442,7 @@ func (this *GD19277GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19277, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19277, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BOMB_MAX = 9
@@ -13462,14 +13462,14 @@ func (this *GD19277GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19277GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19277GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19277, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19277, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BOMB_MAX = 9
@@ -13481,13 +13481,13 @@ func (this *GD19277GDNode) initFields() {
     }
     
 
-    func (this *GD19277GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19277GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19277GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19277GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13543,7 +13543,7 @@ func (this *GD19319GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19319 = "B: Action nodeId=N84855 - 19319 type=ModVarScene parameters=delayNominator,=,200 * this.gdUtil.GlobalVariable(this.gameGlobals.difficultyNominator) / this.gdUtil.GlobalVariable(this.gameGlobals.defaultDenominator),"
 }
     
@@ -13565,10 +13565,10 @@ func (this *GD19319GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19319, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19319, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                this.Globals.DelayNominator = 200 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator)
+                this.Globals.DelayNominator = 200 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -13585,17 +13585,17 @@ func (this *GD19319GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19319GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19319GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19319, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19319, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                this.Globals.DelayNominator = 200 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator)
+                this.Globals.DelayNominator = 200 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -13604,13 +13604,13 @@ func (this *GD19319GDNode) initFields() {
     }
     
 
-    func (this *GD19319GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19319GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19319GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19319GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13625,7 +13625,11 @@ type GD19337GDNode struct {
     BasicColorUtil *BasicColorUtil
     VirtualKeyboardEventHandler *VirtualKeyboardEventHandler
     SmallBasicColorCacheFactory *SmallBasicColorCacheFactory
-    GameTickTimeDelayHelper *GameTickTimeDelayHelper
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment61">
+<xsl:text>    GameTickTimeDelayHelper *GameTickTimeDelayHelper
     GameGlobalsFactory *GameGlobalsFactory
     GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
@@ -13666,7 +13670,7 @@ func (this *GD19337GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19337 = "B: Action nodeId=N84873 - 19337 type=ModVarScene parameters=BOMB_MAX,=,8,"
 }
     
@@ -13676,11 +13680,7 @@ func (this *GD19337GDNode) initFields() {
         this.Outer = outer
             this.GDNode = *NewGDNode(19337)
             this.initFields()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment61">
-<xsl:text>        return this
+        return this
     }
     
 
@@ -13692,7 +13692,7 @@ func (this *GD19337GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19337, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19337, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BOMB_MAX = 8
@@ -13712,14 +13712,14 @@ func (this *GD19337GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19337GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19337GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19337, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19337, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BOMB_MAX = 8
@@ -13731,13 +13731,13 @@ func (this *GD19337GDNode) initFields() {
     }
     
 
-    func (this *GD19337GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19337GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19337GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19337GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13793,7 +13793,7 @@ func (this *GD19379GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19379 = "B: Action nodeId=N84915 - 19379 type=ModVarScene parameters=delayNominator,=,300 * this.gdUtil.GlobalVariable(this.gameGlobals.difficultyNominator) / this.gdUtil.GlobalVariable(this.gameGlobals.defaultDenominator),"
 }
     
@@ -13815,10 +13815,10 @@ func (this *GD19379GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19379, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19379, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                this.Globals.DelayNominator = 300 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator)
+                this.Globals.DelayNominator = 300 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -13835,17 +13835,17 @@ func (this *GD19379GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19379GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19379GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19379, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19379, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                this.Globals.DelayNominator = 300 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator)
+                this.Globals.DelayNominator = 300 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -13854,13 +13854,13 @@ func (this *GD19379GDNode) initFields() {
     }
     
 
-    func (this *GD19379GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19379GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19379GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19379GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13879,7 +13879,11 @@ type GD19397GDNode struct {
     GameGlobalsFactory *GameGlobalsFactory
     GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
-    AbeClientInformation AbeClientInformationInterface
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment62">
+<xsl:text>    AbeClientInformation AbeClientInformationInterface
     GdUtil *GDUtil
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
@@ -13916,7 +13920,7 @@ func (this *GD19397GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19397 = "B: Action nodeId=N84933 - 19397 type=ModVarScene parameters=BOMB_MAX,=,7,"
 }
     
@@ -13933,16 +13937,12 @@ func (this *GD19397GDNode) initFields() {
     // throws Exception
     func (this *GD19397GDNode) Process() bool {
             this.GDNode.ProcessStats()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment62">
-<xsl:text>            if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
+            if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19397, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19397, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BOMB_MAX = 7
@@ -13962,14 +13962,14 @@ func (this *GD19397GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19397GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19397GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19397, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19397, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BOMB_MAX = 7
@@ -13981,13 +13981,13 @@ func (this *GD19397GDNode) initFields() {
     }
     
 
-    func (this *GD19397GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19397GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19397GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19397GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14043,7 +14043,7 @@ func (this *GD19439GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19439 = "B: Action nodeId=N84975 - 19439 type=ModVarScene parameters=delayNominator,=,400 * this.gdUtil.GlobalVariable(this.gameGlobals.difficultyNominator) / this.gdUtil.GlobalVariable(this.gameGlobals.defaultDenominator),"
 }
     
@@ -14065,10 +14065,10 @@ func (this *GD19439GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19439, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19439, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                this.Globals.DelayNominator = 400 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator)
+                this.Globals.DelayNominator = 400 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -14085,17 +14085,17 @@ func (this *GD19439GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19439GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19439GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19439, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19439, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                this.Globals.DelayNominator = 400 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator)
+                this.Globals.DelayNominator = 400 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -14104,13 +14104,13 @@ func (this *GD19439GDNode) initFields() {
     }
     
 
-    func (this *GD19439GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19439GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19439GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19439GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14134,7 +14134,11 @@ type GD19457GDNode struct {
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
     GlobalResources *GDGlobalsGDResources
-    GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment63">
+<xsl:text>    GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
     Globals *GD0SpecialAnimationGlobals
     GdObjectsFactory *GD0GDObjectsFactory
     ImageResources *GD0SpecialAnimationImageResources
@@ -14166,7 +14170,7 @@ func (this *GD19457GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19457 = "B: Action nodeId=N84993 - 19457 type=ModVarScene parameters=BOMB_MAX,=,6,"
 }
     
@@ -14186,13 +14190,9 @@ func (this *GD19457GDNode) initFields() {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment63">
-<xsl:text>                        e := Java_ToError(recovered)
+                        e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19457, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19457, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BOMB_MAX = 6
@@ -14212,14 +14212,14 @@ func (this *GD19457GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19457GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19457GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19457, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19457, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BOMB_MAX = 6
@@ -14231,13 +14231,13 @@ func (this *GD19457GDNode) initFields() {
     }
     
 
-    func (this *GD19457GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19457GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19457GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19457GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14293,7 +14293,7 @@ func (this *GD19499GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19499 = "B: Action nodeId=N85035 - 19499 type=ModVarScene parameters=delayNominator,=,500 * this.gdUtil.GlobalVariable(this.gameGlobals.difficultyNominator) / this.gdUtil.GlobalVariable(this.gameGlobals.defaultDenominator),"
 }
     
@@ -14315,10 +14315,10 @@ func (this *GD19499GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19499, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19499, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                this.Globals.DelayNominator = 500 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator)
+                this.Globals.DelayNominator = 500 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -14335,17 +14335,17 @@ func (this *GD19499GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19499GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19499GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19499, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19499, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                this.Globals.DelayNominator = 500 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator)
+                this.Globals.DelayNominator = 500 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -14354,13 +14354,13 @@ func (this *GD19499GDNode) initFields() {
     }
     
 
-    func (this *GD19499GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19499GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19499GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19499GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14388,7 +14388,11 @@ type GD19517GDNode struct {
     Globals *GD0SpecialAnimationGlobals
     GdObjectsFactory *GD0GDObjectsFactory
     ImageResources *GD0SpecialAnimationImageResources
-    Resources *GD0SpecialAnimationGDResources
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment64">
+<xsl:text>    Resources *GD0SpecialAnimationGDResources
     Scale float32
     ACTION_AS_STRING_19517 string
 }
@@ -14416,7 +14420,7 @@ func (this *GD19517GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19517 = "B: Action nodeId=N85053 - 19517 type=ModVarScene parameters=BOMB_MAX,=,6,"
 }
     
@@ -14438,12 +14442,8 @@ func (this *GD19517GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19517, this, this.CommonStrings.PROCESS, e)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment64">
-<xsl:text>                    }
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19517, this, this.CommonStrings.PROCESS, e)
+                    }
                 }()
                 this.Globals.BOMB_MAX = 6
                 return
@@ -14462,14 +14462,14 @@ func (this *GD19517GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19517GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19517GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19517, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19517, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BOMB_MAX = 6
@@ -14481,13 +14481,13 @@ func (this *GD19517GDNode) initFields() {
     }
     
 
-    func (this *GD19517GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19517GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19517GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19517GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14543,7 +14543,7 @@ func (this *GD19578GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19578 = "B: Action nodeId=N85114 - 19578 type=ShowLayer parameters=,Overlay,"
 }
     
@@ -14572,14 +14572,14 @@ func (this *GD19578GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19578GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19578GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19578, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19578, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -14591,13 +14591,13 @@ func (this *GD19578GDNode) initFields() {
     }
     
 
-    func (this *GD19578GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19578GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19578GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19578GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14646,14 +14646,18 @@ func (this *GD19606GDNode) initFields() {
         this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
-        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment65">
+<xsl:text>        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19606 = "B: Action nodeId=N85142 - 19606 type=Show parameters=Right,,"
 }
     
@@ -14672,9 +14676,9 @@ func (this *GD19606GDNode) initFields() {
             this.GDNode.ProcessStats()
             var gdGameLayerList IBasicArrayList = this.Globals.RightGDGameLayerList; _ = gdGameLayerList
             var size2 int = gdGameLayerList.Size(); _ = size2
-            var gdGameLayer *GDGameLayer; _ = gdGameLayer
+            var gdGameLayer IGDGameLayer; _ = gdGameLayer
             for index2 := int(0); index2 &lt; size2; index2++ {
-                gdGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                gdGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 gdGameLayer.SetVisible(true)
             }
             return true
@@ -14685,7 +14689,7 @@ func (this *GD19606GDNode) initFields() {
     func (this *GD19606GDNode) ProcessIndex(index3 int) bool {
             this.GDNode.ProcessIndexStats(index3)
             var gdGameLayerList IBasicArrayList = this.Globals.RightGDGameLayerList; _ = gdGameLayerList
-            var gdGameLayer *GDGameLayer = func() *GDGameLayer { value := any(gdGameLayerList.Get(index3)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = gdGameLayer
+            var gdGameLayer IGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index3)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gdGameLayer
             gdGameLayer.SetVisible(true)
             return true
     }
@@ -14699,26 +14703,22 @@ func (this *GD19606GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19606GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19606GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment65">
-<xsl:text>                defer func() {
+                defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19606, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19606, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var RightGDGameLayerList IBasicArrayList = this.Globals.RightGDGameLayerList; _ = RightGDGameLayerList
                 if RightGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var RightGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(RightGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = RightGDGameLayer
-                var Right *Right = func() *Right { value := any(RightGDGameLayer.GdObject); if value == nil { var zero *Right; return zero }; return value.(*Right) }(); _ = Right
+                var RightGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(RightGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = RightGDGameLayer
+                var gdLocal_Right *Right = func() *Right { value := any(RightGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Right; return zero }; return value.(*Right) }(); _ = gdLocal_Right
                 RightGDGameLayer.SetVisible(true)
                 return
             }(); tryControl1 == 1 {
@@ -14728,13 +14728,13 @@ func (this *GD19606GDNode) initFields() {
     }
     
 
-    func (this *GD19606GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19606GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19606GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19606GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14790,7 +14790,7 @@ func (this *GD19699GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19699 = "B: Action nodeId=N85235 - 19699 type=MettreX parameters=Ship,-,180 * this.gdUtil.TimeDelta(),"
 }
     
@@ -14811,18 +14811,18 @@ func (this *GD19699GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19699, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19699, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
                 var size2 int = ShipGDGameLayerList.Size(); _ = size2
-                var ShipGDGameLayer *GDGameLayer; _ = ShipGDGameLayer
-                var Ship *Ship; _ = Ship
+                var ShipGDGameLayer IGDGameLayer; _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship; _ = gdLocal_Ship
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    ShipGDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }()
-                    Ship.SetX(Ship.XP - 180 * this.GdUtil.TimeDelta())
+                    ShipGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }()
+                    gdLocal_Ship.SetX(float64(gdLocal_Ship.XP) - 180.0 * this.GdUtil.TimeDelta())
                     ShipGDGameLayer.UpdatePosition()
                 }
                 return
@@ -14841,22 +14841,22 @@ func (this *GD19699GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19699GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19699GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19699, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19699, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
                 if ShipGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var ShipGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = ShipGDGameLayer
-                var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
-                Ship.SetX(Ship.XP - 180 * this.GdUtil.TimeDelta())
+                var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
+                gdLocal_Ship.SetX(float64(gdLocal_Ship.XP) - 180.0 * this.GdUtil.TimeDelta())
                 ShipGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -14866,13 +14866,17 @@ func (this *GD19699GDNode) initFields() {
     }
     
 
-    func (this *GD19699GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19699GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
-    }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment66">
+<xsl:text>    }
     
 
-    func (this *GD19699GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19699GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -14926,13 +14930,9 @@ func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) in
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment66">
-<xsl:text>        this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
+        this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node19766"/><xsl:text> = "B: Action nodeId=N85302 - </xsl:text><xsl:value-of select="$node19766"/><xsl:text> type=MettreX parameters=Ship,+,180 * this.gdUtil.TimeDelta(),"
 }
     
@@ -14953,18 +14953,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) in
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
                 var size2 int = ShipGDGameLayerList.Size(); _ = size2
-                var ShipGDGameLayer *GDGameLayer; _ = ShipGDGameLayer
-                var Ship *Ship; _ = Ship
+                var ShipGDGameLayer IGDGameLayer; _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship; _ = gdLocal_Ship
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    ShipGDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }()
-                    Ship.SetX(Ship.XP + 180 * this.GdUtil.TimeDelta())
+                    ShipGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }()
+                    gdLocal_Ship.SetX(float64(gdLocal_Ship.XP) + 180.0 * this.GdUtil.TimeDelta())
                     ShipGDGameLayer.UpdatePosition()
                 }
                 return
@@ -14983,22 +14983,22 @@ func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) in
     
 
     // throws Exception
-    func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node19766"/><xsl:text>, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
                 if ShipGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var ShipGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = ShipGDGameLayer
-                var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
-                Ship.SetX(Ship.XP + 180 * this.GdUtil.TimeDelta())
+                var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
+                gdLocal_Ship.SetX(float64(gdLocal_Ship.XP) + 180.0 * this.GdUtil.TimeDelta())
                 ShipGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -15008,13 +15008,13 @@ func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) in
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -15070,7 +15070,7 @@ func (this *GD19855GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19855 = "B: Action nodeId=N85391 - 19855 type=PlaySoundOnChannel parameters=,laserretro_004.ogg,1,30,100,,"
 }
     
@@ -15087,7 +15087,11 @@ func (this *GD19855GDNode) initFields() {
     // throws Exception
     func (this *GD19855GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment67">
+<xsl:text>            if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
@@ -15129,14 +15133,14 @@ func (this *GD19855GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19855GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19855GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19855, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19855, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -15148,18 +15152,14 @@ func (this *GD19855GDNode) initFields() {
     }
     
 
-    func (this *GD19855GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19855GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19855GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment67">
-<xsl:text>            panic(errors.New(fmt.Sprint()))
+    func (this *GD19855GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+            panic(errors.New(fmt.Sprint()))
     }
 
 //Action - GDNode - for Condition totalRecursions=1 eventPosition=1 conditionEventPosition=17 
@@ -15214,7 +15214,7 @@ func (this *GD19948GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19948 = "B: Action nodeId=N85484 - 19948 type=MettreX parameters=Ship,-,180 * this.gdUtil.TimeDelta(),"
 }
     
@@ -15235,18 +15235,18 @@ func (this *GD19948GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19948, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19948, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
                 var size2 int = ShipGDGameLayerList.Size(); _ = size2
-                var ShipGDGameLayer *GDGameLayer; _ = ShipGDGameLayer
-                var Ship *Ship; _ = Ship
+                var ShipGDGameLayer IGDGameLayer; _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship; _ = gdLocal_Ship
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    ShipGDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }()
-                    Ship.SetX(Ship.XP - 180 * this.GdUtil.TimeDelta())
+                    ShipGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }()
+                    gdLocal_Ship.SetX(float64(gdLocal_Ship.XP) - 180.0 * this.GdUtil.TimeDelta())
                     ShipGDGameLayer.UpdatePosition()
                 }
                 return
@@ -15265,22 +15265,22 @@ func (this *GD19948GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD19948GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD19948GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_19948, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19948, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
                 if ShipGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var ShipGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = ShipGDGameLayer
-                var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
-                Ship.SetX(Ship.XP - 180 * this.GdUtil.TimeDelta())
+                var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
+                var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
+                gdLocal_Ship.SetX(float64(gdLocal_Ship.XP) - 180.0 * this.GdUtil.TimeDelta())
                 ShipGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -15290,13 +15290,13 @@ func (this *GD19948GDNode) initFields() {
     }
     
 
-    func (this *GD19948GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD19948GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD19948GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD19948GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -15333,7 +15333,11 @@ type GD20168GDNode struct {
 func (this *GD20168GDNode) initFields() {
         this.NullUtil = NullUtil_GetInstance()
         this.ArrayUtil = ArrayUtil_GetInstance()
-        this.StringUtil = StringUtil_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment68">
+<xsl:text>        this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
@@ -15352,7 +15356,7 @@ func (this *GD20168GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20168 = "B: Action nodeId=N85704 - 20168 type=Delete parameters=Bullet,,"
 }
     
@@ -15370,9 +15374,9 @@ func (this *GD20168GDNode) initFields() {
     func (this *GD20168GDNode) Process() bool {
             var gdGameLayerRemoveList IBasicArrayList = this.Globals.BulletRemoveList; _ = gdGameLayerRemoveList
             var size int = gdGameLayerRemoveList.Size(); _ = size
-            var BulletGDGameLayer *GDGameLayer; _ = BulletGDGameLayer
+            var BulletGDGameLayer IGDGameLayer; _ = BulletGDGameLayer
             for index := int(0); index &lt; size; index++ {
-                BulletGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BulletGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[9] = BulletGDGameLayer
                 this.ProcessGD2(this.GameGlobals.TempGameLayerArray)
             }
@@ -15389,24 +15393,20 @@ func (this *GD20168GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20168GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment68">
-<xsl:text>            this.GDNode.ProcessGDStats(gameLayerArray)
+    func (this *GD20168GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
+            this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20168, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20168, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var EnemyGDGameLayer *GDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
-                var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var EnemyGDGameLayer IGDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
+                var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
                 BulletGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -15417,19 +15417,19 @@ func (this *GD20168GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20168GDNode) ProcessGD2(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20168GDNode) ProcessGD2(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20168, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20168, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var EnemyGDGameLayer *GDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
-                var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var EnemyGDGameLayer IGDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
+                var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
                 BulletGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -15439,13 +15439,13 @@ func (this *GD20168GDNode) initFields() {
     }
     
 
-    func (this *GD20168GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20168GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20168GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20168GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -15501,7 +15501,7 @@ func (this *GD20196GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20196 = "B: Action nodeId=N85732 - 20196 type=ModVarScene parameters=enemyCount,-,1,"
 }
     
@@ -15523,7 +15523,7 @@ func (this *GD20196GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20196, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20196, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.EnemyCount -= 1
@@ -15543,20 +15543,24 @@ func (this *GD20196GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20196GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20196GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20196, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20196, this, this.CommonStrings.PROCESS, e)
                     }
-                }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var EnemyGDGameLayer *GDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
-                var Enemy *Enemy = func() *Enemy { value := any(EnemyGDGameLayer.GdObject); if value == nil { var zero *Enemy; return zero }; return value.(*Enemy) }(); _ = Enemy
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment69">
+<xsl:text>                }()
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var EnemyGDGameLayer IGDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
+                var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
                 this.Globals.EnemyCount -= 1
                 return
             }(); tryControl1 == 1 {
@@ -15566,13 +15570,13 @@ func (this *GD20196GDNode) initFields() {
     }
     
 
-    func (this *GD20196GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20196GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20196GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20196GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -15624,15 +15628,11 @@ func (this *GD20296GDNode) initFields() {
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment69">
-<xsl:text>        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20296 = "B: Action nodeId=N85832 - 20296 type=Delete parameters=Bomb,,"
 }
     
@@ -15650,9 +15650,9 @@ func (this *GD20296GDNode) initFields() {
     func (this *GD20296GDNode) Process() bool {
             var gdGameLayerRemoveList IBasicArrayList = this.Globals.BombRemoveList; _ = gdGameLayerRemoveList
             var size int = gdGameLayerRemoveList.Size(); _ = size
-            var BombGDGameLayer *GDGameLayer; _ = BombGDGameLayer
+            var BombGDGameLayer IGDGameLayer; _ = BombGDGameLayer
             for index := int(0); index &lt; size; index++ {
-                BombGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BombGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[16] = BombGDGameLayer
                 this.ProcessGD2(this.GameGlobals.TempGameLayerArray)
             }
@@ -15669,20 +15669,20 @@ func (this *GD20296GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20296GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20296GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20296, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20296, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[41]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[41]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
                 BombGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -15693,19 +15693,19 @@ func (this *GD20296GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20296GDNode) ProcessGD2(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20296GDNode) ProcessGD2(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20296, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20296, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[41]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[41]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
                 BombGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -15715,13 +15715,13 @@ func (this *GD20296GDNode) initFields() {
     }
     
 
-    func (this *GD20296GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20296GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20296GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20296GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -15773,11 +15773,15 @@ func (this *GD20328GDNode) initFields() {
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
-        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment70">
+<xsl:text>        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20328 = "B: Action nodeId=N85864 - 20328 type=PlaySoundOnChannel parameters=,retro_explosion_short_07.ogg,2,30,100,,"
 }
     
@@ -15836,14 +15840,14 @@ func (this *GD20328GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20328GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20328GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20328, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20328, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -15855,23 +15859,19 @@ func (this *GD20328GDNode) initFields() {
     }
     
 
-    func (this *GD20328GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20328GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20328GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20328GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
 //Action - GDNode - for Condition totalRecursions=0 eventPosition=23 conditionEventPosition= 
 type GD20378GDNode struct {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment70">
-<xsl:text>    Outer *GD0Action1GDNodes
+    Outer *GD0Action1GDNodes
     GDNode
     NullUtil *NullUtil
     ArrayUtil *ArrayUtil
@@ -15921,7 +15921,7 @@ func (this *GD20378GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20378 = "B: Action nodeId=N85914 - 20378 type=Delete parameters=Bullet,,"
 }
     
@@ -15939,9 +15939,9 @@ func (this *GD20378GDNode) initFields() {
     func (this *GD20378GDNode) Process() bool {
             var gdGameLayerRemoveList IBasicArrayList = this.Globals.BulletRemoveList; _ = gdGameLayerRemoveList
             var size int = gdGameLayerRemoveList.Size(); _ = size
-            var BulletGDGameLayer *GDGameLayer; _ = BulletGDGameLayer
+            var BulletGDGameLayer IGDGameLayer; _ = BulletGDGameLayer
             for index := int(0); index &lt; size; index++ {
-                BulletGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BulletGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[9] = BulletGDGameLayer
                 this.ProcessGD2(this.GameGlobals.TempGameLayerArray)
             }
@@ -15958,20 +15958,20 @@ func (this *GD20378GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20378GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20378GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20378, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20378, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
                 BulletGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -15982,19 +15982,19 @@ func (this *GD20378GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20378GDNode) ProcessGD2(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20378GDNode) ProcessGD2(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20378, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20378, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
                 BulletGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -16004,13 +16004,17 @@ func (this *GD20378GDNode) initFields() {
     }
     
 
-    func (this *GD20378GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20378GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
-    }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment71">
+<xsl:text>    }
     
 
-    func (this *GD20378GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20378GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -16066,7 +16070,7 @@ func (this *GD20406GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20406 = "B: Action nodeId=N85942 - 20406 type=PlaySoundOnChannel parameters=,retro_explosion_short_10.ogg,2,30,100,,"
 }
     
@@ -16095,11 +16099,7 @@ func (this *GD20406GDNode) initFields() {
                 var player *PlayerComposite = func() *PlayerComposite { value := any(sound.GetPlayerP()); if value == nil { var zero *PlayerComposite; return zero }; return value.(*PlayerComposite) }(); _ = player
                 var leftVolume int = 100; _ = leftVolume
                 var rightVolume int = 100; _ = rightVolume
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment71">
-<xsl:text>                var volume int = 100; _ = volume
+                var volume int = 100; _ = volume
                 leftVolume = volume
                 rightVolume = volume
                 player.SetVolume(leftVolume, rightVolume)
@@ -16129,14 +16129,14 @@ func (this *GD20406GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20406GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20406GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20406, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20406, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -16148,13 +16148,13 @@ func (this *GD20406GDNode) initFields() {
     }
     
 
-    func (this *GD20406GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20406GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20406GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20406GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -16210,7 +16210,7 @@ func (this *GD20437GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20437 = "B: Action nodeId=N85973 - 20437 type=MettreY parameters=Bullet,-,(340 * this.gdUtil.TimeDelta()) * this.gdUtil.GlobalVariable(this.gameGlobals.difficultyNominator) / this.gdUtil.GlobalVariable(this.gameGlobals.defaultDenominator),"
 }
     
@@ -16231,19 +16231,23 @@ func (this *GD20437GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20437, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20437, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var BulletGDGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = BulletGDGameLayerList
                 var size2 int = BulletGDGameLayerList.Size(); _ = size2
-                var BulletGDGameLayer *GDGameLayer; _ = BulletGDGameLayer
-                var Bullet *Bullet; _ = Bullet
+                var BulletGDGameLayer IGDGameLayer; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet; _ = gdLocal_Bullet
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    BulletGDGameLayer = func() *GDGameLayer { value := any(BulletGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }()
-                    Bullet.SetY(Bullet.YP - (340 * this.GdUtil.TimeDelta()) * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator))
-                    BulletGDGameLayer.UpdatePosition()
+                    BulletGDGameLayer = func() IGDGameLayer { value := any(BulletGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }()
+                    gdLocal_Bullet.SetY(float64(gdLocal_Bullet.YP) - (340.0 * this.GdUtil.TimeDelta()) * float64(this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int)) / float64(this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)))
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment72">
+<xsl:text>                    BulletGDGameLayer.UpdatePosition()
                 }
                 return
             }(); tryControl1 == 1 {
@@ -16261,18 +16265,18 @@ func (this *GD20437GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20437GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20437GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20437, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20437, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
-                Bullet.SetY(Bullet.YP - (340 * this.GdUtil.TimeDelta()) * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator))
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                gdLocal_Bullet.SetY(float64(gdLocal_Bullet.YP) - (340.0 * this.GdUtil.TimeDelta()) * float64(this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int)) / float64(this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)))
                 BulletGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -16282,13 +16286,13 @@ func (this *GD20437GDNode) initFields() {
     }
     
 
-    func (this *GD20437GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20437GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20437GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20437GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetY(y)
     }
 
@@ -16335,11 +16339,7 @@ func (this *GD20478GDNode) initFields() {
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
         this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment72">
-<xsl:text>        this.GdUtil = GDUtil_GetInstance()
+        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -16348,7 +16348,7 @@ func (this *GD20478GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20478 = "B: Action nodeId=N86014 - 20478 type=Delete parameters=Bullet,,"
 }
     
@@ -16366,9 +16366,9 @@ func (this *GD20478GDNode) initFields() {
     func (this *GD20478GDNode) Process() bool {
             var gdGameLayerRemoveList IBasicArrayList = this.Globals.BulletRemoveList; _ = gdGameLayerRemoveList
             var size int = gdGameLayerRemoveList.Size(); _ = size
-            var BulletGDGameLayer *GDGameLayer; _ = BulletGDGameLayer
+            var BulletGDGameLayer IGDGameLayer; _ = BulletGDGameLayer
             for index := int(0); index &lt; size; index++ {
-                BulletGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BulletGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[9] = BulletGDGameLayer
                 this.ProcessGD2(this.GameGlobals.TempGameLayerArray)
             }
@@ -16385,18 +16385,18 @@ func (this *GD20478GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20478GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20478GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20478, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20478, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
                 BulletGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -16407,17 +16407,17 @@ func (this *GD20478GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20478GDNode) ProcessGD2(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20478GDNode) ProcessGD2(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20478, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20478, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
                 BulletGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -16427,13 +16427,13 @@ func (this *GD20478GDNode) initFields() {
     }
     
 
-    func (this *GD20478GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20478GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20478GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20478GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -16480,7 +16480,11 @@ func (this *GD20525GDNode) initFields() {
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
         this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-        this.GdUtil = GDUtil_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment73">
+<xsl:text>        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -16489,7 +16493,7 @@ func (this *GD20525GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20525 = "B: Action nodeId=N86061 - 20525 type=MettreY parameters=Bomb,+,180 * this.gdUtil.TimeDelta(),"
 }
     
@@ -16510,18 +16514,18 @@ func (this *GD20525GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20525, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20525, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
                 var size2 int = BombGDGameLayerList.Size(); _ = size2
-                var BombGDGameLayer *GDGameLayer; _ = BombGDGameLayer
-                var Bomb *Bomb; _ = Bomb
+                var BombGDGameLayer IGDGameLayer; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb; _ = gdLocal_Bomb
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    BombGDGameLayer = func() *GDGameLayer { value := any(BombGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }()
-                    Bomb.SetY(Bomb.YP + 180 * this.GdUtil.TimeDelta())
+                    BombGDGameLayer = func() IGDGameLayer { value := any(BombGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }()
+                    gdLocal_Bomb.SetY(float64(gdLocal_Bomb.YP) + 180.0 * this.GdUtil.TimeDelta())
                     BombGDGameLayer.UpdatePosition()
                 }
                 return
@@ -16540,18 +16544,18 @@ func (this *GD20525GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20525GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20525GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20525, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20525, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-                Bomb.SetY(Bomb.YP + 180 * this.GdUtil.TimeDelta())
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+                gdLocal_Bomb.SetY(float64(gdLocal_Bomb.YP) + 180.0 * this.GdUtil.TimeDelta())
                 BombGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -16561,22 +16565,18 @@ func (this *GD20525GDNode) initFields() {
     }
     
 
-    func (this *GD20525GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20525GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20525GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20525GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetY(y)
     }
 
 //Action - GDNode - for Condition totalRecursions=1 eventPosition=1 conditionEventPosition=26 
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment73">
-<xsl:text>type GD20566GDNode struct {
+type GD20566GDNode struct {
     Outer *GD0Action1GDNodes
     GDNode
     NullUtil *NullUtil
@@ -16627,7 +16627,7 @@ func (this *GD20566GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20566 = "B: Action nodeId=N86102 - 20566 type=Delete parameters=Bomb,,"
 }
     
@@ -16645,9 +16645,9 @@ func (this *GD20566GDNode) initFields() {
     func (this *GD20566GDNode) Process() bool {
             var gdGameLayerRemoveList IBasicArrayList = this.Globals.BombRemoveList; _ = gdGameLayerRemoveList
             var size int = gdGameLayerRemoveList.Size(); _ = size
-            var BombGDGameLayer *GDGameLayer; _ = BombGDGameLayer
+            var BombGDGameLayer IGDGameLayer; _ = BombGDGameLayer
             for index := int(0); index &lt; size; index++ {
-                BombGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BombGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[16] = BombGDGameLayer
                 this.ProcessGD2(this.GameGlobals.TempGameLayerArray)
             }
@@ -16664,18 +16664,18 @@ func (this *GD20566GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20566GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20566GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20566, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20566, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
                 BombGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -16686,17 +16686,17 @@ func (this *GD20566GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20566GDNode) ProcessGD2(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20566GDNode) ProcessGD2(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20566, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20566, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
                 BombGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -16706,14 +16706,18 @@ func (this *GD20566GDNode) initFields() {
     }
     
 
-    func (this *GD20566GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20566GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20566GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
-            panic(errors.New(fmt.Sprint()))
+    func (this *GD20566GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment74">
+<xsl:text>            panic(errors.New(fmt.Sprint()))
     }
 
 //Action - GDNode - for Condition totalRecursions=0 eventPosition=27 conditionEventPosition= 
@@ -16768,7 +16772,7 @@ func (this *GD20627GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20627 = "B: Action nodeId=N86163 - 20627 type=Delete parameters=Bomb,,"
 }
     
@@ -16786,9 +16790,9 @@ func (this *GD20627GDNode) initFields() {
     func (this *GD20627GDNode) Process() bool {
             var gdGameLayerRemoveList IBasicArrayList = this.Globals.BombRemoveList; _ = gdGameLayerRemoveList
             var size int = gdGameLayerRemoveList.Size(); _ = size
-            var BombGDGameLayer *GDGameLayer; _ = BombGDGameLayer
+            var BombGDGameLayer IGDGameLayer; _ = BombGDGameLayer
             for index := int(0); index &lt; size; index++ {
-                BombGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                BombGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[16] = BombGDGameLayer
                 this.ProcessGD2(this.GameGlobals.TempGameLayerArray)
             }
@@ -16805,24 +16809,20 @@ func (this *GD20627GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20627GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20627GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20627, this, this.CommonStrings.PROCESS, e)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment74">
-<xsl:text>                    }
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20627, this, this.CommonStrings.PROCESS, e)
+                    }
                 }()
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
                 BombGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -16833,19 +16833,19 @@ func (this *GD20627GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20627GDNode) ProcessGD2(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20627GDNode) ProcessGD2(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20627, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20627, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
                 BombGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -16855,13 +16855,13 @@ func (this *GD20627GDNode) initFields() {
     }
     
 
-    func (this *GD20627GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20627GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20627GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20627GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -16917,7 +16917,7 @@ func (this *GD20655GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20655 = "B: Action nodeId=N86191 - 20655 type=ModVarScene parameters=bombCount,-,1,"
 }
     
@@ -16939,7 +16939,7 @@ func (this *GD20655GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20655, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20655, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.BombCount -= 1
@@ -16949,7 +16949,11 @@ func (this *GD20655GDNode) initFields() {
             }
             return true
     }
-    
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment75">
+<xsl:text>    
 
     // throws Exception
     func (this *GD20655GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
@@ -16959,20 +16963,20 @@ func (this *GD20655GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20655GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20655GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20655, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20655, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var BombGDGameLayer *GDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
-                var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
-                var BaseGDGameLayer *GDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
-                var Base *Base = func() *Base { value := any(BaseGDGameLayer.GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = Base
+                var BombGDGameLayer IGDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
+                var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
                 this.Globals.BombCount -= 1
                 return
             }(); tryControl1 == 1 {
@@ -16982,13 +16986,13 @@ func (this *GD20655GDNode) initFields() {
     }
     
 
-    func (this *GD20655GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20655GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20655GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20655GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -17045,14 +17049,10 @@ func (this *GD20767GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20767 = "B: Action nodeId=N86303 - 20767 type=Create parameters=,UFO,0,30,,"
         this.CreatedGameLayer = CollidableDestroyableDamageableLayer_GetNullInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment75">
-<xsl:text>}
+}
     
 
     func NewGD20767GDNode(outer *GD0Action1GDNodes) *GD20767GDNode {
@@ -17067,11 +17067,11 @@ func (this *GD20767GDNode) initFields() {
     // throws Exception
     func (this *GD20767GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             var UFOGDGameLayerList IBasicArrayList = this.Globals.UFOGDGameLayerList; _ = UFOGDGameLayerList
-            var UFO *UFO = func() *UFO { value := any(this.GdObjectsFactory.UFOGDObjectFactory.Get((int((this.ImageResources.UFOHeight(0)))), (int((this.ImageResources.UFOHeight(0)))), this.Globals.UFO_OBJECT_NAME)); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = UFO
-            UFO.Set(this.StringUtil.EMPTY_STRING, 0, 30, 6)
-            this.ProcessCreateWithGDObject(UFO)
+            var gdLocal_UFO *UFO = func() *UFO { value := any(this.GdObjectsFactory.UFOGDObjectFactory.Get(((this.ImageResources.UFOHeight(0))), ((this.ImageResources.UFOHeight(0))), this.Globals.UFO_OBJECT_NAME)); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = gdLocal_UFO
+            gdLocal_UFO.Set(this.StringUtil.EMPTY_STRING, 0, 30, 6)
+            this.ProcessCreateWithGDObject(gdLocal_UFO)
             this.ProcessEnd()
             return true
     }
@@ -17080,20 +17080,20 @@ func (this *GD20767GDNode) initFields() {
     // throws Exception
     func (this *GD20767GDNode) ProcessCreate() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             var UFOGDGameLayerList IBasicArrayList = this.Globals.UFOGDGameLayerList; _ = UFOGDGameLayerList
-            var UFO *UFO = func() *UFO { value := any(this.GdObjectsFactory.UFOGDObjectFactory.Get((int((this.ImageResources.UFOHeight(0)))), (int((this.ImageResources.UFOHeight(0)))), this.Globals.UFO_OBJECT_NAME)); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = UFO
-            UFO.Set(this.StringUtil.EMPTY_STRING, 0, 30, 6)
-            this.ProcessCreateWithGDObject(UFO)
+            var gdLocal_UFO *UFO = func() *UFO { value := any(this.GdObjectsFactory.UFOGDObjectFactory.Get(((this.ImageResources.UFOHeight(0))), ((this.ImageResources.UFOHeight(0))), this.Globals.UFO_OBJECT_NAME)); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = gdLocal_UFO
+            gdLocal_UFO.Set(this.StringUtil.EMPTY_STRING, 0, 30, 6)
+            this.ProcessCreateWithGDObject(gdLocal_UFO)
             return true
     }
     
 
     // throws Exception
-    func (this *GD20767GDNode) ProcessCreateWithGDObject(gdObject *GDObject) bool {
+    func (this *GD20767GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-            var UFOGDGameLayer *GDGameLayer; _ = UFOGDGameLayer
+            var UFOGDGameLayer IGDGameLayer; _ = UFOGDGameLayer
             if this.Globals.UFOCacheGDGameLayerList.Size() &lt; 1 {
                 if int(this.GameGlobals.CreationIndex[15]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[15] = 0
@@ -17101,7 +17101,7 @@ func (this *GD20767GDNode) initFields() {
                 UFOGDGameLayer = this.Resources.UFOGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.UFO_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[15]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
                 this.GameGlobals.CreationIndex[15] = this.GameGlobals.CreationIndex[15] + 1
             } else {
-                UFOGDGameLayer = func() *GDGameLayer { value := any(this.Globals.UFOCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                UFOGDGameLayer = func() IGDGameLayer { value := any(this.Globals.UFOCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 UFOGDGameLayer.SetGDObject(gdObject)
             }
             var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
@@ -17122,30 +17122,30 @@ func (this *GD20767GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20767GDNode) ProcessCreateGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20767GDNode) ProcessCreateGD(gameLayerArray []IGDGameLayer) bool {
             var UFOGDGameLayerList IBasicArrayList = this.Globals.UFOGDGameLayerList; _ = UFOGDGameLayerList
-            var UFO *UFO = func() *UFO { value := any(this.GdObjectsFactory.UFOGDObjectFactory.Get((int((this.ImageResources.UFOHeight(0)))), (int((this.ImageResources.UFOHeight(0)))), this.Globals.UFO_OBJECT_NAME)); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = UFO
-            UFO.Set(this.StringUtil.EMPTY_STRING, 0, 30, 6)
-            this.ProcessCreateWithGDObject(UFO)
+            var gdLocal_UFO *UFO = func() *UFO { value := any(this.GdObjectsFactory.UFOGDObjectFactory.Get(((this.ImageResources.UFOHeight(0))), ((this.ImageResources.UFOHeight(0))), this.Globals.UFO_OBJECT_NAME)); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = gdLocal_UFO
+            gdLocal_UFO.Set(this.StringUtil.EMPTY_STRING, 0, 30, 6)
+            this.ProcessCreateWithGDObject(gdLocal_UFO)
             return false
     }
     
 
     // throws Exception
-    func (this *GD20767GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20767GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20767, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20767, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var UFOGDGameLayerList IBasicArrayList = this.Globals.UFOGDGameLayerList; _ = UFOGDGameLayerList
-                var UFO *UFO = func() *UFO { value := any(this.GdObjectsFactory.UFOGDObjectFactory.Get((int((this.ImageResources.UFOHeight(0)))), (int((this.ImageResources.UFOHeight(0)))), this.Globals.UFO_OBJECT_NAME)); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = UFO
-                UFO.Set(this.StringUtil.EMPTY_STRING, 0, 30, 6)
-                this.ProcessCreateWithGDObject(UFO)
+                var gdLocal_UFO *UFO = func() *UFO { value := any(this.GdObjectsFactory.UFOGDObjectFactory.Get(((this.ImageResources.UFOHeight(0))), ((this.ImageResources.UFOHeight(0))), this.Globals.UFO_OBJECT_NAME)); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = gdLocal_UFO
+                gdLocal_UFO.Set(this.StringUtil.EMPTY_STRING, 0, 30, 6)
+                this.ProcessCreateWithGDObject(gdLocal_UFO)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -17154,13 +17154,17 @@ func (this *GD20767GDNode) initFields() {
     }
     
 
-    func (this *GD20767GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
-            this.ProcessGDObject(gdObject, x, y)
+    func (this *GD20767GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment76">
+<xsl:text>            this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20767GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20767GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -17169,7 +17173,7 @@ func (this *GD20767GDNode) initFields() {
     func (this *GD20767GDNode) ProcessEnd() {
             this.GDNode.ProcessEndStats()
             if this.CreatedGameLayer != CollidableDestroyableDamageableLayer_GetNullInstance() {
-                var UFOGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = UFOGDGameLayer
+                var UFOGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(this.CreatedGameLayer); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = UFOGDGameLayer
                 UFOGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
                 var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
@@ -17230,7 +17234,7 @@ func (this *GD20789GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20789 = "B: Action nodeId=N86325 - 20789 type=ResetTimer parameters=,UFOTimer,"
 }
     
@@ -17266,18 +17270,14 @@ func (this *GD20789GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20789GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20789GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment76">
-<xsl:text>                    if recovered := recover(); recovered != nil {
+                    if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20789, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20789, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -17289,13 +17289,13 @@ func (this *GD20789GDNode) initFields() {
     }
     
 
-    func (this *GD20789GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20789GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20789GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20789GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -17351,7 +17351,7 @@ func (this *GD20847GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20847 = "B: Action nodeId=N86383 - 20847 type=PlaySoundOnChannel parameters=,twotone2.ogg,5,5,100,,"
 }
     
@@ -17410,14 +17410,18 @@ func (this *GD20847GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20847GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20847GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
-                defer func() {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment77">
+<xsl:text>                defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20847, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20847, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -17429,13 +17433,13 @@ func (this *GD20847GDNode) initFields() {
     }
     
 
-    func (this *GD20847GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20847GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20847GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20847GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -17491,7 +17495,7 @@ func (this *GD20915GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20915 = "B: Action nodeId=N86451 - 20915 type=Delete parameters=UFO,,"
 }
     
@@ -17509,9 +17513,9 @@ func (this *GD20915GDNode) initFields() {
     func (this *GD20915GDNode) Process() bool {
             var gdGameLayerRemoveList IBasicArrayList = this.Globals.UFORemoveList; _ = gdGameLayerRemoveList
             var size int = gdGameLayerRemoveList.Size(); _ = size
-            var UFOGDGameLayer *GDGameLayer; _ = UFOGDGameLayer
+            var UFOGDGameLayer IGDGameLayer; _ = UFOGDGameLayer
             for index := int(0); index &lt; size; index++ {
-                UFOGDGameLayer = func() *GDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+                UFOGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerRemoveList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[15] = UFOGDGameLayer
                 this.ProcessGD2(this.GameGlobals.TempGameLayerArray)
             }
@@ -17523,29 +17527,25 @@ func (this *GD20915GDNode) initFields() {
     // throws Exception
     func (this *GD20915GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
             this.GDNode.ProcessMotionStats(motionGestureEvent)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment77">
-<xsl:text>            return this.Process()
+            return this.Process()
     }
     
 
     // throws Exception
-    func (this *GD20915GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20915GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20915, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20915, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var UFOGDGameLayer *GDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
-                var UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = UFO
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
+                var UFOGDGameLayer IGDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
+                var gdLocal_UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = gdLocal_UFO
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
                 UFOGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -17556,19 +17556,19 @@ func (this *GD20915GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20915GDNode) ProcessGD2(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20915GDNode) ProcessGD2(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20915, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20915, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var UFOGDGameLayer *GDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
-                var UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = UFO
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
+                var UFOGDGameLayer IGDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
+                var gdLocal_UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = gdLocal_UFO
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
                 UFOGDGameLayer.SetDestroyed(true)
                 return
             }(); tryControl1 == 1 {
@@ -17578,13 +17578,13 @@ func (this *GD20915GDNode) initFields() {
     }
     
 
-    func (this *GD20915GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20915GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20915GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20915GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -17640,9 +17640,13 @@ func (this *GD20929GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20929 = "B: Action nodeId=N86465 - 20929 type=ModVarGlobal parameters=scoreLong,+,200000,"
-}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment78">
+<xsl:text>}
     
 
     func NewGD20929GDNode(outer *GD0Action1GDNodes) *GD20929GDNode {
@@ -17657,11 +17661,11 @@ func (this *GD20929GDNode) initFields() {
     // throws Exception
     func (this *GD20929GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
-            var UFOGDGameLayer *GDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
-            var UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = UFO
-            var BulletGDGameLayer *GDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
-            var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var UFOGDGameLayer IGDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
+            var gdLocal_UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = gdLocal_UFO
+            var BulletGDGameLayer IGDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
+            var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
             this.GameGlobals.ScoreLong += 200000
             return true
     }
@@ -17675,19 +17679,19 @@ func (this *GD20929GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20929GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20929GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20929, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20929, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var UFOGDGameLayer *GDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
-                var UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = UFO
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
+                var UFOGDGameLayer IGDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
+                var gdLocal_UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = gdLocal_UFO
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
                 this.GameGlobals.ScoreLong += 200000
                 return
             }(); tryControl1 == 1 {
@@ -17697,13 +17701,13 @@ func (this *GD20929GDNode) initFields() {
     }
     
 
-    func (this *GD20929GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20929GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20929GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20929GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -17753,17 +17757,13 @@ func (this *GD20947GDNode) initFields() {
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment78">
-<xsl:text>        this.GlobalResources = GDGlobalsGDResources_GetInstance()
+        this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20947 = "B: Action nodeId=N86483 - 20947 type=ModVarScene parameters=UFOTime,=,0,"
 }
     
@@ -17785,7 +17785,7 @@ func (this *GD20947GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20947, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20947, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.Globals.UFOTime = 0
@@ -17805,20 +17805,20 @@ func (this *GD20947GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20947GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20947GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20947, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20947, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var UFOGDGameLayer *GDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
-                var UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = UFO
-                var BulletGDGameLayer *GDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
-                var Bullet *Bullet = func() *Bullet { value := any(BulletGDGameLayer.GdObject); if value == nil { var zero *Bullet; return zero }; return value.(*Bullet) }(); _ = Bullet
+                var UFOGDGameLayer IGDGameLayer = gameLayerArray[15]; _ = UFOGDGameLayer
+                var gdLocal_UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = gdLocal_UFO
+                var BulletGDGameLayer IGDGameLayer = gameLayerArray[34]; _ = BulletGDGameLayer
+                var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
                 this.Globals.UFOTime = 0
                 return
             }(); tryControl1 == 1 {
@@ -17828,13 +17828,13 @@ func (this *GD20947GDNode) initFields() {
     }
     
 
-    func (this *GD20947GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20947GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20947GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20947GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -17881,7 +17881,11 @@ func (this *GD20965GDNode) initFields() {
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
         this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-        this.GdUtil = GDUtil_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment79">
+<xsl:text>        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -17890,7 +17894,7 @@ func (this *GD20965GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20965 = "B: Action nodeId=N86501 - 20965 type=PlaySoundOnChannel parameters=,retro_explosion_short_08.ogg,2,30,100,,"
 }
     
@@ -17949,14 +17953,14 @@ func (this *GD20965GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20965GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD20965GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_20965, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20965, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -17968,13 +17972,13 @@ func (this *GD20965GDNode) initFields() {
     }
     
 
-    func (this *GD20965GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD20965GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD20965GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD20965GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -18014,11 +18018,7 @@ func (this *GD21037GDNode) initFields() {
         this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
         this.BasicColorUtil = BasicColorUtil_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment79">
-<xsl:text>        this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
+        this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
@@ -18034,7 +18034,7 @@ func (this *GD21037GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD0LayoutUtil_GetInstance().Scale)
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_21037 = "B: Action nodeId=N86573 - 21037 type=Scene parameters=,Phase1,,"
 }
     
@@ -18056,14 +18056,14 @@ func (this *GD21037GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_21037, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_21037, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var inputOnNewScene bool = this.GameGlobalsFactory.NewDisplaybleTime &gt; this.GameTickTimeDelayHelper.StartTime - 250; _ = inputOnNewScene
                 if this.GameGlobalsFactory.NewCanvas {
-                    this.LogUtil.PutF(fmt.Sprint(this.GdStrings.CANVAS_NEW) + this.ACTION_AS_STRING_21037, this, this.CommonStrings.PROCESS)
+                    this.LogUtil.PutF(this.GdStrings.CANVAS_NEW + this.ACTION_AS_STRING_21037, this, this.CommonStrings.PROCESS)
                 } else if inputOnNewScene {
-                    this.LogUtil.PutF(fmt.Sprint(this.GdStrings.SCENE_NEW) + this.ACTION_AS_STRING_21037, this, this.CommonStrings.PROCESS)
+                    this.LogUtil.PutF(this.GdStrings.SCENE_NEW + this.ACTION_AS_STRING_21037, this, this.CommonStrings.PROCESS)
                 } else {
                     this.LogUtil.PutF(this.ACTION_AS_STRING_21037, this, this.CommonStrings.PROCESS)
                     PathFindingThreadPool_GetInstance().Clear()
@@ -18087,14 +18087,14 @@ func (this *GD21037GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD21037GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD21037GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_21037, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_21037, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -18106,13 +18106,13 @@ func (this *GD21037GDNode) initFields() {
     }
     
 
-    func (this *GD21037GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD21037GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD21037GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD21037GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -18215,7 +18215,7 @@ func (this *GD1Action0GDNodes) initFields() {
     this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
     this.Resources = GD1SpecialAnimationGDResources_GetInstance()
     this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-    this.Scale = float32(GD1LayoutUtil_GetInstance().Scale)
+    this.Scale = GD1LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0)
     this.NODE_22284 = NewGD22284GDNode(this)
@@ -18290,7 +18290,7 @@ func (this *GD22284GDNode) initFields() {
         this.GdObjectsFactory = GD1GDObjectsFactory_GetInstance()
         this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
         this.Resources = GD1SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD1LayoutUtil_GetInstance().Scale)
+        this.Scale = GD1LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_22284 = "B: Action nodeId=N87820 - 22284 type=SetX parameters=Title,=,(this.gdUtil.SceneWindowWidth() / 2) - (Title.Width(null) / 2),"
 }
     
@@ -18311,18 +18311,18 @@ func (this *GD22284GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_22284, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22284, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var TitleGDGameLayerList IBasicArrayList = this.Globals.TitleGDGameLayerList; _ = TitleGDGameLayerList
                 var size2 int = TitleGDGameLayerList.Size(); _ = size2
-                var TitleGDGameLayer *GDGameLayer; _ = TitleGDGameLayer
-                var Title *Title; _ = Title
+                var TitleGDGameLayer IGDGameLayer; _ = TitleGDGameLayer
+                var gdLocal_Title *Title; _ = gdLocal_Title
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    TitleGDGameLayer = func() *GDGameLayer { value := any(TitleGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Title = func() *Title { value := any(TitleGDGameLayer.GdObject); if value == nil { var zero *Title; return zero }; return value.(*Title) }()
-                    Title.SetX((this.GdUtil.SceneWindowWidth() / 2) - (Title.Width(nil) / 2))
+                    TitleGDGameLayer = func() IGDGameLayer { value := any(TitleGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Title = func() *Title { value := any(TitleGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Title; return zero }; return value.(*Title) }()
+                    gdLocal_Title.SetX((this.GdUtil.SceneWindowWidth() / 2) - (gdLocal_Title.WidthValue(nil) / 2))
                     TitleGDGameLayer.UpdatePosition()
                 }
                 return
@@ -18341,42 +18341,42 @@ func (this *GD22284GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD22284GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD22284GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_22284, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22284, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var TitleGDGameLayerList IBasicArrayList = this.Globals.TitleGDGameLayerList; _ = TitleGDGameLayerList
                 if TitleGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var TitleGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(TitleGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = TitleGDGameLayer
-                var Title *Title = func() *Title { value := any(TitleGDGameLayer.GdObject); if value == nil { var zero *Title; return zero }; return value.(*Title) }(); _ = Title
-                Title.SetX((this.GdUtil.SceneWindowWidth() / 2) - (Title.Width(nil) / 2))
+                var TitleGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(TitleGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = TitleGDGameLayer
+                var gdLocal_Title *Title = func() *Title { value := any(TitleGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Title; return zero }; return value.(*Title) }(); _ = gdLocal_Title
+                gdLocal_Title.SetX((this.GdUtil.SceneWindowWidth() / 2) - (gdLocal_Title.WidthValue(nil) / 2))
                 TitleGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
             return true
-    }
-    
-
-    func (this *GD22284GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment81">
-<xsl:text>            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+<xsl:text>    }
+    
+
+    func (this *GD22284GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD22284GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD22284GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -18432,7 +18432,7 @@ func (this *GD22302GDNode) initFields() {
         this.GdObjectsFactory = GD1GDObjectsFactory_GetInstance()
         this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
         this.Resources = GD1SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD1LayoutUtil_GetInstance().Scale)
+        this.Scale = GD1LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_22302 = "B: Action nodeId=N87838 - 22302 type=SetX parameters=Instruction1,=,(this.gdUtil.SceneWindowWidth() / 2) - (Instruction1.Width(null) / 2),"
 }
     
@@ -18453,18 +18453,18 @@ func (this *GD22302GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_22302, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22302, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var Instruction1GDGameLayerList IBasicArrayList = this.Globals.Instruction1GDGameLayerList; _ = Instruction1GDGameLayerList
                 var size2 int = Instruction1GDGameLayerList.Size(); _ = size2
-                var Instruction1GDGameLayer *GDGameLayer; _ = Instruction1GDGameLayer
-                var Instruction1 *Instruction1; _ = Instruction1
+                var Instruction1GDGameLayer IGDGameLayer; _ = Instruction1GDGameLayer
+                var gdLocal_Instruction1 *Instruction1; _ = gdLocal_Instruction1
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    Instruction1GDGameLayer = func() *GDGameLayer { value := any(Instruction1GDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Instruction1 = func() *Instruction1 { value := any(Instruction1GDGameLayer.GdObject); if value == nil { var zero *Instruction1; return zero }; return value.(*Instruction1) }()
-                    Instruction1.SetX((this.GdUtil.SceneWindowWidth() / 2) - (Instruction1.Width(nil) / 2))
+                    Instruction1GDGameLayer = func() IGDGameLayer { value := any(Instruction1GDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Instruction1 = func() *Instruction1 { value := any(Instruction1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Instruction1; return zero }; return value.(*Instruction1) }()
+                    gdLocal_Instruction1.SetX((this.GdUtil.SceneWindowWidth() / 2) - (gdLocal_Instruction1.WidthValue(nil) / 2))
                     Instruction1GDGameLayer.UpdatePosition()
                 }
                 return
@@ -18483,22 +18483,22 @@ func (this *GD22302GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD22302GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD22302GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_22302, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22302, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var Instruction1GDGameLayerList IBasicArrayList = this.Globals.Instruction1GDGameLayerList; _ = Instruction1GDGameLayerList
                 if Instruction1GDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var Instruction1GDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(Instruction1GDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = Instruction1GDGameLayer
-                var Instruction1 *Instruction1 = func() *Instruction1 { value := any(Instruction1GDGameLayer.GdObject); if value == nil { var zero *Instruction1; return zero }; return value.(*Instruction1) }(); _ = Instruction1
-                Instruction1.SetX((this.GdUtil.SceneWindowWidth() / 2) - (Instruction1.Width(nil) / 2))
+                var Instruction1GDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(Instruction1GDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = Instruction1GDGameLayer
+                var gdLocal_Instruction1 *Instruction1 = func() *Instruction1 { value := any(Instruction1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Instruction1; return zero }; return value.(*Instruction1) }(); _ = gdLocal_Instruction1
+                gdLocal_Instruction1.SetX((this.GdUtil.SceneWindowWidth() / 2) - (gdLocal_Instruction1.WidthValue(nil) / 2))
                 Instruction1GDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -18508,13 +18508,13 @@ func (this *GD22302GDNode) initFields() {
     }
     
 
-    func (this *GD22302GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD22302GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD22302GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD22302GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -18570,7 +18570,7 @@ func (this *GD22320GDNode) initFields() {
         this.GdObjectsFactory = GD1GDObjectsFactory_GetInstance()
         this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
         this.Resources = GD1SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD1LayoutUtil_GetInstance().Scale)
+        this.Scale = GD1LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_22320 = "B: Action nodeId=N87856 - 22320 type=SetX parameters=Instruction1b,=,(this.gdUtil.SceneWindowWidth() / 2) - (Instruction1b.Width(null) / 2),"
 }
     
@@ -18589,24 +18589,24 @@ func (this *GD22320GDNode) initFields() {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
-                        e := Java_ToError(recovered)
-                        _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_22320, this, this.CommonStrings.PROCESS, e)
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment82">
-<xsl:text>                    }
+<xsl:text>                        e := Java_ToError(recovered)
+                        _ = e
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22320, this, this.CommonStrings.PROCESS, e)
+                    }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var Instruction1bGDGameLayerList IBasicArrayList = this.Globals.Instruction1bGDGameLayerList; _ = Instruction1bGDGameLayerList
                 var size2 int = Instruction1bGDGameLayerList.Size(); _ = size2
-                var Instruction1bGDGameLayer *GDGameLayer; _ = Instruction1bGDGameLayer
-                var Instruction1b *Instruction1b; _ = Instruction1b
+                var Instruction1bGDGameLayer IGDGameLayer; _ = Instruction1bGDGameLayer
+                var gdLocal_Instruction1b *Instruction1b; _ = gdLocal_Instruction1b
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    Instruction1bGDGameLayer = func() *GDGameLayer { value := any(Instruction1bGDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Instruction1b = func() *Instruction1b { value := any(Instruction1bGDGameLayer.GdObject); if value == nil { var zero *Instruction1b; return zero }; return value.(*Instruction1b) }()
-                    Instruction1b.SetX((this.GdUtil.SceneWindowWidth() / 2) - (Instruction1b.Width(nil) / 2))
+                    Instruction1bGDGameLayer = func() IGDGameLayer { value := any(Instruction1bGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Instruction1b = func() *Instruction1b { value := any(Instruction1bGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Instruction1b; return zero }; return value.(*Instruction1b) }()
+                    gdLocal_Instruction1b.SetX((this.GdUtil.SceneWindowWidth() / 2) - (gdLocal_Instruction1b.WidthValue(nil) / 2))
                     Instruction1bGDGameLayer.UpdatePosition()
                 }
                 return
@@ -18625,22 +18625,22 @@ func (this *GD22320GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD22320GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD22320GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_22320, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22320, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var Instruction1bGDGameLayerList IBasicArrayList = this.Globals.Instruction1bGDGameLayerList; _ = Instruction1bGDGameLayerList
                 if Instruction1bGDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var Instruction1bGDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(Instruction1bGDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = Instruction1bGDGameLayer
-                var Instruction1b *Instruction1b = func() *Instruction1b { value := any(Instruction1bGDGameLayer.GdObject); if value == nil { var zero *Instruction1b; return zero }; return value.(*Instruction1b) }(); _ = Instruction1b
-                Instruction1b.SetX((this.GdUtil.SceneWindowWidth() / 2) - (Instruction1b.Width(nil) / 2))
+                var Instruction1bGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(Instruction1bGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = Instruction1bGDGameLayer
+                var gdLocal_Instruction1b *Instruction1b = func() *Instruction1b { value := any(Instruction1bGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Instruction1b; return zero }; return value.(*Instruction1b) }(); _ = gdLocal_Instruction1b
+                gdLocal_Instruction1b.SetX((this.GdUtil.SceneWindowWidth() / 2) - (gdLocal_Instruction1b.WidthValue(nil) / 2))
                 Instruction1bGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -18650,13 +18650,13 @@ func (this *GD22320GDNode) initFields() {
     }
     
 
-    func (this *GD22320GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD22320GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD22320GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD22320GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -18712,7 +18712,7 @@ func (this *GD22440GDNode) initFields() {
         this.GdObjectsFactory = GD1GDObjectsFactory_GetInstance()
         this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
         this.Resources = GD1SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD1LayoutUtil_GetInstance().Scale)
+        this.Scale = GD1LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_22440 = "B: Action nodeId=N87976 - 22440 type=Scene parameters=,Phase1,yes,"
 }
     
@@ -18734,14 +18734,14 @@ func (this *GD22440GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_22440, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22440, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var inputOnNewScene bool = this.GameGlobalsFactory.NewDisplaybleTime &gt; this.GameTickTimeDelayHelper.StartTime - 250; _ = inputOnNewScene
                 if this.GameGlobalsFactory.NewCanvas {
-                    this.LogUtil.PutF(fmt.Sprint(this.GdStrings.CANVAS_NEW) + this.ACTION_AS_STRING_22440, this, this.CommonStrings.PROCESS)
+                    this.LogUtil.PutF(this.GdStrings.CANVAS_NEW + this.ACTION_AS_STRING_22440, this, this.CommonStrings.PROCESS)
                 } else if inputOnNewScene {
-                    this.LogUtil.PutF(fmt.Sprint(this.GdStrings.SCENE_NEW) + this.ACTION_AS_STRING_22440, this, this.CommonStrings.PROCESS)
+                    this.LogUtil.PutF(this.GdStrings.SCENE_NEW + this.ACTION_AS_STRING_22440, this, this.CommonStrings.PROCESS)
                 } else {
                     this.LogUtil.PutF(this.ACTION_AS_STRING_22440, this, this.CommonStrings.PROCESS)
                     PathFindingThreadPool_GetInstance().Clear()
@@ -18765,14 +18765,14 @@ func (this *GD22440GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD22440GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD22440GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_22440, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22440, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -18784,13 +18784,13 @@ func (this *GD22440GDNode) initFields() {
     }
     
 
-    func (this *GD22440GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD22440GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD22440GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD22440GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -18892,7 +18892,7 @@ func (this *GD1Action1GDNodes) initFields() {
     this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
     this.Resources = GD1SpecialAnimationGDResources_GetInstance()
     this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-    this.Scale = float32(GD1LayoutUtil_GetInstance().Scale)
+    this.Scale = GD1LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0)
     this.NODE_22266 = NewGD22266GDNode(this)
@@ -18966,7 +18966,7 @@ func (this *GD22266GDNode) initFields() {
         this.GdObjectsFactory = GD1GDObjectsFactory_GetInstance()
         this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
         this.Resources = GD1SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD1LayoutUtil_GetInstance().Scale)
+        this.Scale = GD1LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_22266 = "B: Action nodeId=N87802 - 22266 type=ModVarGlobal parameters=scoreLong,=,0,"
 }
     
@@ -18983,7 +18983,7 @@ func (this *GD22266GDNode) initFields() {
     // throws Exception
     func (this *GD22266GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+            var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             this.GameGlobals.ScoreLong = 0
             return true
     }
@@ -18997,13 +18997,13 @@ func (this *GD22266GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD22266GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD22266GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_22266, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22266, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 this.GameGlobals.ScoreLong = 0
@@ -19015,13 +19015,13 @@ func (this *GD22266GDNode) initFields() {
     }
     
 
-    func (this *GD22266GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD22266GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD22266GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD22266GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -19081,7 +19081,7 @@ func (this *GD22338GDNode) initFields() {
         this.GdObjectsFactory = GD1GDObjectsFactory_GetInstance()
         this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
         this.Resources = GD1SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD1LayoutUtil_GetInstance().Scale)
+        this.Scale = GD1LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_22338 = "B: Action nodeId=N87874 - 22338 type=SetX parameters=Instruction2,=,(this.gdUtil.SceneWindowWidth() / 2) - (Instruction2.Width(null) / 2),"
 }
     
@@ -19102,18 +19102,18 @@ func (this *GD22338GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_22338, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22338, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
-                var gameLayerArray []*GDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
+                var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
                 var Instruction2GDGameLayerList IBasicArrayList = this.Globals.Instruction2GDGameLayerList; _ = Instruction2GDGameLayerList
                 var size2 int = Instruction2GDGameLayerList.Size(); _ = size2
-                var Instruction2GDGameLayer *GDGameLayer; _ = Instruction2GDGameLayer
-                var Instruction2 *Instruction2; _ = Instruction2
+                var Instruction2GDGameLayer IGDGameLayer; _ = Instruction2GDGameLayer
+                var gdLocal_Instruction2 *Instruction2; _ = gdLocal_Instruction2
                 for index2 := int(0); index2 &lt; size2; index2++ {
-                    Instruction2GDGameLayer = func() *GDGameLayer { value := any(Instruction2GDGameLayerList.Get(index2)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
-                    Instruction2 = func() *Instruction2 { value := any(Instruction2GDGameLayer.GdObject); if value == nil { var zero *Instruction2; return zero }; return value.(*Instruction2) }()
-                    Instruction2.SetX((this.GdUtil.SceneWindowWidth() / 2) - (Instruction2.Width(nil) / 2))
+                    Instruction2GDGameLayer = func() IGDGameLayer { value := any(Instruction2GDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                    gdLocal_Instruction2 = func() *Instruction2 { value := any(Instruction2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Instruction2; return zero }; return value.(*Instruction2) }()
+                    gdLocal_Instruction2.SetX((this.GdUtil.SceneWindowWidth() / 2) - (gdLocal_Instruction2.WidthValue(nil) / 2))
                     Instruction2GDGameLayer.UpdatePosition()
                 }
                 return
@@ -19132,22 +19132,22 @@ func (this *GD22338GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD22338GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD22338GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_22338, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22338, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var Instruction2GDGameLayerList IBasicArrayList = this.Globals.Instruction2GDGameLayerList; _ = Instruction2GDGameLayerList
                 if Instruction2GDGameLayerList.Size() == 0 {
                     tryControl1, tryResult1 = 1, false; return
                 }
-                var Instruction2GDGameLayer *GDGameLayer = func() *GDGameLayer { value := any(Instruction2GDGameLayerList.Get(0)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = Instruction2GDGameLayer
-                var Instruction2 *Instruction2 = func() *Instruction2 { value := any(Instruction2GDGameLayer.GdObject); if value == nil { var zero *Instruction2; return zero }; return value.(*Instruction2) }(); _ = Instruction2
-                Instruction2.SetX((this.GdUtil.SceneWindowWidth() / 2) - (Instruction2.Width(nil) / 2))
+                var Instruction2GDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(Instruction2GDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = Instruction2GDGameLayer
+                var gdLocal_Instruction2 *Instruction2 = func() *Instruction2 { value := any(Instruction2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Instruction2; return zero }; return value.(*Instruction2) }(); _ = gdLocal_Instruction2
+                gdLocal_Instruction2.SetX((this.GdUtil.SceneWindowWidth() / 2) - (gdLocal_Instruction2.WidthValue(nil) / 2))
                 Instruction2GDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
@@ -19157,13 +19157,13 @@ func (this *GD22338GDNode) initFields() {
     }
     
 
-    func (this *GD22338GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD22338GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD22338GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD22338GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             gdObject.SetX(x)
     }
 
@@ -19219,7 +19219,7 @@ func (this *GD22406GDNode) initFields() {
         this.GdObjectsFactory = GD1GDObjectsFactory_GetInstance()
         this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
         this.Resources = GD1SpecialAnimationGDResources_GetInstance()
-        this.Scale = float32(GD1LayoutUtil_GetInstance().Scale)
+        this.Scale = GD1LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_22406 = "B: Action nodeId=N87942 - 22406 type=Scene parameters=,Phase1,yes,"
 }
     
@@ -19241,14 +19241,14 @@ func (this *GD22406GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_22406, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22406, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var inputOnNewScene bool = this.GameGlobalsFactory.NewDisplaybleTime &gt; this.GameTickTimeDelayHelper.StartTime - 250; _ = inputOnNewScene
                 if this.GameGlobalsFactory.NewCanvas {
-                    this.LogUtil.PutF(fmt.Sprint(this.GdStrings.CANVAS_NEW) + this.ACTION_AS_STRING_22406, this, this.CommonStrings.PROCESS)
+                    this.LogUtil.PutF(this.GdStrings.CANVAS_NEW + this.ACTION_AS_STRING_22406, this, this.CommonStrings.PROCESS)
                 } else if inputOnNewScene {
-                    this.LogUtil.PutF(fmt.Sprint(this.GdStrings.SCENE_NEW) + this.ACTION_AS_STRING_22406, this, this.CommonStrings.PROCESS)
+                    this.LogUtil.PutF(this.GdStrings.SCENE_NEW + this.ACTION_AS_STRING_22406, this, this.CommonStrings.PROCESS)
                 } else {
                     this.LogUtil.PutF(this.ACTION_AS_STRING_22406, this, this.CommonStrings.PROCESS)
                     PathFindingThreadPool_GetInstance().Clear()
@@ -19272,14 +19272,14 @@ func (this *GD22406GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD22406GDNode) ProcessGD(gameLayerArray []*GDGameLayer) bool {
+    func (this *GD22406GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(fmt.Sprint(this.CommonStrings.EXCEPTION_LABEL) + this.ACTION_AS_STRING_22406, this, this.CommonStrings.PROCESS, e)
+                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22406, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
@@ -19295,13 +19295,13 @@ func (this *GD22406GDNode) initFields() {
     }
     
 
-    func (this *GD22406GDNode) ProcessGDGameLayer(gameLayer *GDGameLayer, x int, y int) {
-            var gdObject *GDObject = gameLayer.GdObject; _ = gdObject
+    func (this *GD22406GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
-    func (this *GD22406GDNode) ProcessGDObject(gdObject *GDObject, x int, y int) {
+    func (this *GD22406GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
             panic(errors.New(fmt.Sprint()))
     }
 

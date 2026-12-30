@@ -464,3 +464,21 @@ non_gwt_javascript.js
 !/**/src/main/java/**/*AssemblyScript.xsl
 !/platform/html/GDGame2AssemblyScriptPlayNWarM/src/main/assembly/providers.txt
 !/platform/html/GDGame2AssemblyScriptPlayNWarM/src/main/assembly/stage-exclude.txt
+
+# Shared Elixir and Haxe providers, stylesheet inputs and native build manifests.
+!/GDGameBaseJavaLibraryElixirM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.ex
+!/GDGameBaseJavaLibraryElixirM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.ex
+!/GDGameJavaLibraryElixirM/src/main/java/org/allbinary/game/canvas/GDExtensionSound.ex
+!/GDGameJavaLibraryElixirM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.ex
+!/platform/j2*/GDGameJ2*JavaLibraryElixirM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.ex
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryElixirM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.ex
+!/**/src/main/java/**/*Ex.xsl
+!/platform/native/GDGameNativeSWTApplicationElixirM/desktop-sources.txt
+!/GDGameBaseJavaLibraryHxM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.hx
+!/GDGameBaseJavaLibraryHxM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.hx
+!/GDGameJavaLibraryHxM/src/main/java/org/allbinary/game/canvas/GDExtensionSound.hx
+!/GDGameJavaLibraryHxM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.hx
+!/platform/j2*/GDGameJ2*JavaLibraryHxM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.hx
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryHxM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.hx
+!/**/src/main/java/**/*Hx.xsl
+!/platform/native/GDGameNativeSWTApplicationHxM/desktop-sources.txt

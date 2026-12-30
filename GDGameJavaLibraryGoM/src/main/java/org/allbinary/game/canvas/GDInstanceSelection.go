@@ -30,12 +30,12 @@ var _ = unicode.IsDigit
 
 // Picks are scoped by the generated condition/action IDs, including parent event picks. 
 type GDInstanceSelection struct {
-    Members *IdentityHashMap[*GDGameLayer, bool]
+    Members *JavaTypedMap[IGDGameLayer, bool]
 }
 
 
 func (this *GDInstanceSelection) initFields() {
-    this.Members = NewIdentityHashMap()
+    this.Members = NewJavaTypedMap[IGDGameLayer, bool]()
 }
 
 func NewGDInstanceSelection() *GDInstanceSelection {
@@ -50,17 +50,17 @@ func (this *GDInstanceSelection) Reset() {
 }
 
 
-func (this *GDInstanceSelection) Include(layer *GDGameLayer) {
+func (this *GDInstanceSelection) Include(layer IGDGameLayer) {
         this.Members.Put(layer, true)
 }
 
 
-func (this *GDInstanceSelection) Includes(layer *GDGameLayer) bool {
+func (this *GDInstanceSelection) Includes(layer IGDGameLayer) bool {
         return Java_Equals(true, this.Members.Get(layer))
 }
 
 
-func (this *GDInstanceSelection) Consider(layer *GDGameLayer) {
+func (this *GDInstanceSelection) Consider(layer IGDGameLayer) {
         if !this.Members.ContainsKey(layer) {
             this.Members.Put(layer, false)
         }
@@ -69,7 +69,7 @@ func (this *GDInstanceSelection) Consider(layer *GDGameLayer) {
 
 func (this *GDInstanceSelection) Restrict(layers *ArrayList) {
         for i := int(layers.Size() - 1); i >= 0; i-- {
-            var layer *GDGameLayer = layers.Get(i); _ = layer
+            var layer IGDGameLayer = Java_CollectionValue[IGDGameLayer](layers.Get(i)); _ = layer
             if Java_Equals(false, this.Members.Get(layer)) {
                 layers.Remove(i)
             }

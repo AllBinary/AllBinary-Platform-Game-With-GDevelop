@@ -46,7 +46,25 @@ type GDAnimationBehaviorBase struct {
     LogUtil *LogUtil
 }
 
-var GDAnimationBehaviorBase_Instance *GDAnimationBehaviorBase = NewGDAnimationBehaviorBase()
+// The Java class GDAnimationBehaviorBase has subclasses so its variables are this interface
+type IGDAnimationBehaviorBase interface {
+    GDAnimationBehaviorBase_() *GDAnimationBehaviorBase
+    Init(gdObject IGDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation
+    SetAnimationArray(rotationAnimationInterfaceArray []IIndexedAnimation)
+    HasFocus() bool
+    SetFocus(focused bool)
+    Add(gameLayer IGDGameLayer)
+    Set(gameLayer IGDGameLayer, gdObject IGDObject)
+    SetRotation(gameLayer IGDGameLayer, angleAdjustment int16)
+    Animate(gdObject IGDObject, initIndexedAnimationInterfaceArray []IIndexedAnimation, timeDelta int64)
+    ToString(gdObject IGDObject, stringBuffer *StringMaker)
+}
+
+func (this *GDAnimationBehaviorBase) GDAnimationBehaviorBase_() *GDAnimationBehaviorBase {
+    return this
+}
+
+var GDAnimationBehaviorBase_Instance IGDAnimationBehaviorBase = NewGDAnimationBehaviorBase()
 
 func (this *GDAnimationBehaviorBase) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -59,12 +77,12 @@ func NewGDAnimationBehaviorBase() *GDAnimationBehaviorBase {
 }
 
 
-func GDAnimationBehaviorBase_GetInstance() *GDAnimationBehaviorBase {
+func GDAnimationBehaviorBase_GetInstance() IGDAnimationBehaviorBase {
         return GDAnimationBehaviorBase_Instance
 }
 
 
-func (this *GDAnimationBehaviorBase) Init(gdObject *GDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
+func (this *GDAnimationBehaviorBase) Init(gdObject IGDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
         var size int = len(animationInterfaceFactoryInterfaceArray); _ = size
         var initIndexedAnimationInterfaceArray []IIndexedAnimation = make([]IIndexedAnimation, size); _ = initIndexedAnimationInterfaceArray
         for index := int(0); index < size; index++ {
@@ -101,23 +119,23 @@ func (this *GDAnimationBehaviorBase) SetFocus(focused bool) {
 }
 
 
-func (this *GDAnimationBehaviorBase) Add(gameLayer *GDGameLayer) {
+func (this *GDAnimationBehaviorBase) Add(gameLayer IGDGameLayer) {
 }
 
 
 // throws Exception
-func (this *GDAnimationBehaviorBase) Set(gameLayer *GDGameLayer, gdObject *GDObject) {
+func (this *GDAnimationBehaviorBase) Set(gameLayer IGDGameLayer, gdObject IGDObject) {
 }
 
 
-func (this *GDAnimationBehaviorBase) SetRotation(gameLayer *GDGameLayer, angleAdjustment int16) {
+func (this *GDAnimationBehaviorBase) SetRotation(gameLayer IGDGameLayer, angleAdjustment int16) {
 }
 
 
-func (this *GDAnimationBehaviorBase) Animate(gdObject *GDObject, initIndexedAnimationInterfaceArray []IIndexedAnimation, timeDelta int64) {
+func (this *GDAnimationBehaviorBase) Animate(gdObject IGDObject, initIndexedAnimationInterfaceArray []IIndexedAnimation, timeDelta int64) {
 }
 
 
-func (this *GDAnimationBehaviorBase) ToString(gdObject *GDObject, stringBuffer *StringMaker) {
+func (this *GDAnimationBehaviorBase) ToString(gdObject IGDObject, stringBuffer *StringMaker) {
 }
 

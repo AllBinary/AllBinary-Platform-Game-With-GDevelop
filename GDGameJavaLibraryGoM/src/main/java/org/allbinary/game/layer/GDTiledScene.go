@@ -30,7 +30,7 @@ var _ = unicode.IsDigit
 
 // Projects the imported Tiled layers and per-cell animation sequences. 
 type GDTiledScene struct {
-    Maps *HashMap
+    Maps *JavaTypedMap[string, *GDTiledScene_MapData]
     Atlas []int
     Frame []int
     Stride int
@@ -52,7 +52,7 @@ type GDTiledScene struct {
 var GDTiledScene_EMPTY *GDTiledScene = NewGDTiledScene()
 
 func (this *GDTiledScene) initFields() {
-    this.Maps = NewHashMap()
+    this.Maps = NewJavaTypedMap[string, *GDTiledScene_MapData]()
     this.Atlas = make([]int, 0)
     this.Frame = make([]int, 0)
     
@@ -124,7 +124,7 @@ func (this *GDTiledScene) Add(file string, texture string, w int, h int, tileSiz
 
 
 func (this *GDTiledScene) Update(image *GDWorldImage, milliseconds int64) {
-        var map_ *GDTiledScene_MapData = this.Maps.Get(this.File); _ = map_
+        var map_ *GDTiledScene_MapData = Java_CollectionValue[*GDTiledScene_MapData](this.Maps.Get(this.File)); _ = map_
         if map_ == nil {
             panic(errors.New(fmt.Sprint("Unknown Tiled map " + this.File)))
         }
@@ -143,14 +143,14 @@ func (this *GDTiledScene) Update(image *GDWorldImage, milliseconds int64) {
             if func() bool { if ("index" == this.Mode) { return i != this.Index }; return ("visible" == this.Mode) && layer[0] == 0 }() {
                 continue
             }
-            var size int = int(map_.TileSize); _ = size
+            var size int = map_.TileSize; _ = size
             var offset int = 1; _ = offset
             for offset < len(layer) {
                 var x int = layer[Java_PostIncrement(&offset)]; _ = x
                 var y int = layer[Java_PostIncrement(&offset)]; _ = y
                 var flags int = layer[Java_PostIncrement(&offset)]; _ = flags
                 var count int = layer[Java_PostIncrement(&offset)]; _ = count
-                var sample int = offset + math.FloorMod(this.Tick, count) * 2; _ = sample
+                var sample int = offset + Java_FloorMod(this.Tick, count) * 2; _ = sample
                 var u int = layer[sample]; _ = u
                 var v int = layer[sample + 1]; _ = v
                 offset += count * 2

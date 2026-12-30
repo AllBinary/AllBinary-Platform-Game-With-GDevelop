@@ -65,7 +65,7 @@ func (this *GDCustomGameLayerFactory) initFields() {
 }
 
 
-func NewGDCustomGameLayerFactory(primitiveDrawingAnimationFactory AnimationInterfaceFactoryInterface, gameLayerList IBasicArrayList, gameLayerDestroyedList IBasicArrayList, groupInterface []*Group, behaviorList IBasicArrayList, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface, layerInfo *Rectangle, rectangleArrayOfArrays [][]*Rectangle, animationBehaviorFactory *GDAnimationBehaviorBaseFactory) *GDCustomGameLayerFactory {
+func NewGDCustomGameLayerFactory(primitiveDrawingAnimationFactory AnimationInterfaceFactoryInterface, gameLayerList IBasicArrayList, gameLayerDestroyedList IBasicArrayList, groupInterface []*Group, behaviorList IBasicArrayList, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface, layerInfo *Rectangle, rectangleArrayOfArrays [][]*Rectangle, animationBehaviorFactory IGDAnimationBehaviorBaseFactory) *GDCustomGameLayerFactory {
     this := &amp;GDCustomGameLayerFactory{}
         this.GDGameLayerFactory = *NewGDGameLayerFactory(gameLayerList, gameLayerDestroyedList, groupInterface, behaviorList, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, animationBehaviorFactory, true)
         this.initFields()
@@ -77,13 +77,13 @@ func NewGDCustomGameLayerFactory(primitiveDrawingAnimationFactory AnimationInter
 
 
 // throws Exception
-func (this *GDCustomGameLayerFactory) Create(layoutIndex int, name string, gdObject *GDObject, scaleX float32, scaleY float32, collidableBehavior *GDConditionWithGroupActions) *GDGameLayer {
-        if !strings.HasPrefix(name, gdObject.Name) {
+func (this *GDCustomGameLayerFactory) Create(layoutIndex int, name string, gdObject IGDObject, scaleX float32, scaleY float32, collidableBehavior *GDConditionWithGroupActions) IGDGameLayer {
+        if !strings.HasPrefix(name, gdObject.GDObject_().Name) {
             var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
-            this.LogUtil.Put(fmt.Sprint(NewStringMaker().Append(name).Append(" 0GDObject name: ").Append(gdObject.Name).Append(" animationInterfaceFactoryInterfaceArray size: ").Appendint(len(this.AnimationInterfaceFactoryInterfaceArray)).Append(" animationInterfaceFactoryInterfaceArray[0]: ").Append(stringUtil.ToString(this.AnimationInterfaceFactoryInterfaceArray[0]))), this, "create", errors.New(fmt.Sprint()))
+            this.LogUtil.Put(fmt.Sprint(NewStringMaker().Append(name).Append(" 0GDObject name: ").Append(gdObject.GDObject_().Name).Append(" animationInterfaceFactoryInterfaceArray size: ").Appendint(len(this.AnimationInterfaceFactoryInterfaceArray)).Append(" animationInterfaceFactoryInterfaceArray[0]: ").Append(stringUtil.ToString(this.AnimationInterfaceFactoryInterfaceArray[0]))), this, "create", errors.New(fmt.Sprint()))
         }
-        var gdObjectWidth int = gdObject.Width(nil); _ = gdObjectWidth
-        var gdObjectHeight int = gdObject.Height(nil); _ = gdObjectHeight
+        var gdObjectWidth int = gdObject.WidthValue(nil); _ = gdObjectWidth
+        var gdObjectHeight int = gdObject.HeightValue(nil); _ = gdObjectHeight
         if gdObjectWidth != 0 &amp;&amp; gdObjectHeight != 0 &amp;&amp; (this.Width != gdObjectWidth || this.Height != gdObjectHeight) {
             this.LayerInfo.SetWidth(gdObjectWidth)
             this.LayerInfo.SetHeight(gdObjectHeight)
@@ -102,9 +102,9 @@ func (this *GDCustomGameLayerFactory) Create(layoutIndex int, name string, gdObj
 }
 
 
-func (this *GDCustomGameLayerFactory) Init(gdObject *GDObject, scaleX float32, scaleY float32) *Rectangle {
+func (this *GDCustomGameLayerFactory) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
         gdObject.UpdateScale(scaleX, scaleY)
-        var rectangle *Rectangle = NewRectangle(PointFactory_GetInstance().ZERO_ZERO, int((this.LayerInfo.GetWidth() * scaleX)), int((this.LayerInfo.GetHeight() * scaleY))); _ = rectangle
+        var rectangle *Rectangle = NewRectangle(PointFactory_GetInstance().ZERO_ZERO, int((float32(this.LayerInfo.GetWidth()) * scaleX)), int((float32(this.LayerInfo.GetHeight()) * scaleY))); _ = rectangle
         return rectangle
 }
 

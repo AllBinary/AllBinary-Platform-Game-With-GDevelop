@@ -74,7 +74,7 @@ type GDGamePhase1Canvas struct {
     WAIT int
     Portion int
     GdResources *GDResources
-    GdNodeStatsFactory *BaseGDNodeStats
+    GdNodeStatsFactory IBaseGDNodeStats
     StringBuilder *StringMaker
     SpecialAnimation ISpecialAnimation
     TileLayerPaintable PaintableInterface
@@ -269,7 +269,7 @@ func (this *GDGamePhase1Canvas) ThreadInit() {
                 progressCanvas.AddNormalPortion(this.Portion, "Initializing Game")
             }
             this.AddPlayerGameInput(this.GdGameInputProcessor.GetPlayerGameInput())
-            this.BuildGame(false)
+            this.BuildGame_Java(false)
             FullScreenUtil_GetInstance().InitOnRun(this, this.GetCustomCommandListener())
             return
         }(); tryControl1 == 1 {
@@ -279,7 +279,7 @@ func (this *GDGamePhase1Canvas) ThreadInit() {
 
 
 // throws Exception
-func (this *GDGamePhase1Canvas) BuildGame(isProgress bool) {
+func (this *GDGamePhase1Canvas) BuildGame_Java(isProgress bool) {
         this.SpecialAnimation = GD0SpecialAnimation_GetInstance(this, this.GameLayerManager)
         this.SetPlayingGameState()
         this.LoadResources(this.GameLayerManager.GetGameInfo().GetCurrentLevel())
@@ -329,7 +329,7 @@ func (this *GDGamePhase1Canvas) SetGameState(gameState *GameState) {
 }
 
 
-func (this *GDGamePhase1Canvas) Draw(graphics IGraphics) {
+func (this *GDGamePhase1Canvas) Draw_Java(graphics IGraphics) {
         this.Clear(graphics)
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.GameLayerManager.GetForegroundBasicColor())
         this.TileLayerPaintable.Paint(graphics)
@@ -419,7 +419,7 @@ func (this *GDGamePhase1Canvas) SetRunning(running bool) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, RunnableCanvas_SET_RUNNING, e)
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.SET_RUNNING, e)
                 }
             }()
             var features *Features = Features_GetInstance(); _ = features
@@ -548,7 +548,7 @@ type GDGameTitleCanvas struct {
     WAIT int
     Portion int
     GdResources *GDResources
-    GdNodeStatsFactory *BaseGDNodeStats
+    GdNodeStatsFactory IBaseGDNodeStats
     StringBuilder *StringMaker
     SpecialAnimation ISpecialAnimation
     TileLayerPaintable PaintableInterface
@@ -745,7 +745,7 @@ func (this *GDGameTitleCanvas) ThreadInit() {
                 progressCanvas.AddNormalPortion(this.Portion, "Initializing Game")
             }
             this.AddPlayerGameInput(this.GdGameInputProcessor.GetPlayerGameInput())
-            this.BuildGame(false)
+            this.BuildGame_Java(false)
             return
         }(); tryControl1 == 1 {
             return
@@ -754,7 +754,7 @@ func (this *GDGameTitleCanvas) ThreadInit() {
 
 
 // throws Exception
-func (this *GDGameTitleCanvas) BuildGame(isProgress bool) {
+func (this *GDGameTitleCanvas) BuildGame_Java(isProgress bool) {
         this.SpecialAnimation = GD1SpecialAnimation_GetInstance(this, this.GameLayerManager)
         this.SetPlayingGameState()
         this.LoadResources(this.GameLayerManager.GetGameInfo().GetCurrentLevel())
@@ -769,12 +769,12 @@ func (this *GDGameTitleCanvas) BuildGame(isProgress bool) {
         SecondaryPlayerQueueFactory_GetInstance().Clear()
         if !this.IsRunning() {
             return
-        }
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment3">
-<xsl:text>        progressCanvas.AddNormalPortion(this.Portion, "Building Game Level")
+<xsl:text>        }
+        progressCanvas.AddNormalPortion(this.Portion, "Building Game Level")
         var layerManager IAllBinaryGameLayerManager = this.GetLayerManager(); _ = layerManager
         NewGDGameTitleLevelBuilder(layerManager).Build()
         progressCanvas.AddNormalPortion(this.Portion, "Set Background")
@@ -804,7 +804,7 @@ func (this *GDGameTitleCanvas) SetGameState(gameState *GameState) {
 }
 
 
-func (this *GDGameTitleCanvas) Draw(graphics IGraphics) {
+func (this *GDGameTitleCanvas) Draw_Java(graphics IGraphics) {
         this.Clear(graphics)
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.GameLayerManager.GetForegroundBasicColor())
         this.TileLayerPaintable.Paint(graphics)
@@ -890,7 +890,7 @@ func (this *GDGameTitleCanvas) SetRunning(running bool) {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
-            this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, RunnableCanvas_SET_RUNNING, e)
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.SET_RUNNING, e)
                 }
             }()
             var features *Features = Features_GetInstance(); _ = features

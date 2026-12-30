@@ -48,7 +48,19 @@ type GDMotionGestureEventListener struct {
 
 // Implements BaseMotionGestureEventListener
 
-var GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER *GDMotionGestureEventListener = NewGDMotionGestureEventListener()
+// The Java class GDMotionGestureEventListener has subclasses so its variables are this interface
+type IGDMotionGestureEventListener interface {
+    GDMotionGestureEventListener_() *GDMotionGestureEventListener
+    OnEvent(eventObject IAllBinaryEventObject)
+    OnMotionGestureEvent(motionGestureEvent *MotionGestureEvent)
+    OnScrolledMotionGestureEvent(motionGestureEvent *MotionGestureEvent)
+}
+
+func (this *GDMotionGestureEventListener) GDMotionGestureEventListener_() *GDMotionGestureEventListener {
+    return this
+}
+
+var GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER IGDMotionGestureEventListener = NewGDMotionGestureEventListener()
 
 func (this *GDMotionGestureEventListener) initFields() {
     this.Initialized = false

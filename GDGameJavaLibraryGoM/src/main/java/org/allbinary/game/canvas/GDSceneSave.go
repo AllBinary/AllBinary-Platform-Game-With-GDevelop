@@ -30,7 +30,7 @@ var _ = unicode.IsDigit
 
 // Local save slots for primitive scene variables and sprite placements. 
 type GDSceneSave struct {
-    Settings *HashMap
+    Settings *JavaTypedMap[string, *Profiles]
     SaveFrame int64
     LoadFrame int64
     LastSave int64
@@ -42,7 +42,7 @@ type GDSceneSave struct {
 var GDSceneSave_DEFAULT string = "default"
 
 func (this *GDSceneSave) initFields() {
-    this.Settings = NewHashMap()
+    this.Settings = NewJavaTypedMap[string, *Profiles]()
     this.SaveFrame = int64(-1)
     this.LoadFrame = int64(-1)
     this.LastSave = int64(-1)
@@ -87,7 +87,7 @@ func (this *GDSceneSave) Allowed(variable string, profile string) bool {
         if this.Settings.ContainsKey(variable) {
             return this.Settings.Get(variable).Allows(profile)
         }
-        return (len(profile) == 0) || Java_Equals(GDSceneSave_DEFAULT, profile)
+        return (len(profile) == 0) || (GDSceneSave_DEFAULT == profile)
 }
 
 
@@ -101,18 +101,18 @@ func (this *GDSceneSave) Variables(vars *GDInstructionVariables, scope any, name
 func GDSceneSave_Capture(factory *GDExtensionObjectList) *JSONArray {
         var records *JSONArray = NewJSONArray(); _ = records
         for i := int(0); i < factory.Instances.Size(); i++ {
-            var layer *GDGameLayer = func() *GDGameLayer { value := any(factory.Instances.Get(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = layer
+            var layer IGDGameLayer = func() IGDGameLayer { value := any(factory.Instances.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
             if layer.IsDestroyed() {
                 continue
             }
-            var anyType *GDObject = layer.GdObject; _ = anyType
+            var anyType IGDObject = layer.GDGameLayer_().GdObject; _ = anyType
             var row *JSONObject = NewJSONObject(); _ = row
             row.Put("x", anyType.X())
             row.Put("y", anyType.Y())
             row.Put("angle", int(anyType.Angle()))
-            row.Put("animation", anyType.Animation)
-            row.Put("z", anyType.ZOrder)
-            row.Put("layer", anyType.GdLayerName)
+            row.Put("animation", anyType.GDObject_().Animation)
+            row.Put("z", anyType.GDObject_().ZOrder)
+            row.Put("layer", anyType.GDObject_().GdLayerName)
             row.Put("visible", layer.IsVisible())
             records.Put(row)
         }
@@ -123,18 +123,18 @@ func GDSceneSave_Capture(factory *GDExtensionObjectList) *JSONArray {
 // throws Exception
 func GDSceneSave_Restore(state *GDInstructionState, factory *GDExtensionObjectList, records *JSONArray) {
         for i := int(factory.Instances.Size() - 1); i >= records.Length(); i-- {
-            (func() *GDGameLayer { value := any(factory.Instances.Get(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()).SetDestroyed(true)
+            (func() IGDGameLayer { value := any(factory.Instances.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()).SetDestroyed(true)
         }
         for i := int(0); i < records.Length(); i++ {
             var row *JSONObject = records.GetJSONObject(i); _ = row
             var x int = row.GetInt("x"); _ = x
             var y int = row.GetInt("y"); _ = y
             var layerName string = row.GetString("layer"); _ = layerName
-            var layer *GDGameLayer = func() *GDGameLayer { if i < factory.Instances.Size() { return func() *GDGameLayer { value := any(factory.Instances.Get(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }() }; return factory.Create(state, x, y, layerName) }(); _ = layer
-            var anyType *GDObject = layer.GdObject; _ = anyType
-            anyType.GdLayerName = layerName
-            anyType.ZOrder = row.GetInt("z")
-            layer.SetPosition(x, y, anyType.ZOrder)
+            var layer IGDGameLayer = func() IGDGameLayer { if i < factory.Instances.Size() { return func() IGDGameLayer { value := any(factory.Instances.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }() }; return factory.Create(state, x, y, layerName) }(); _ = layer
+            var anyType IGDObject = layer.GDGameLayer_().GdObject; _ = anyType
+            anyType.GDObject_().GdLayerName = layerName
+            anyType.GDObject_().ZOrder = row.GetInt("z")
+            layer.SetPosition(x, y, anyType.GDObject_().ZOrder)
             layer.UpdateGDObject(0)
             if anyType.SetAnimationByIndex(row.GetInt("animation")) {
                 layer.ResetAnimation()
@@ -148,7 +148,7 @@ func GDSceneSave_Restore(state *GDInstructionState, factory *GDExtensionObjectLi
 }
 
 
-func (this *GDSceneSave) Run(state *GDInstructionState, scene *GDSceneGlobals, globals *GDGlobals, definition *Definition, slot string, profile string, save bool, client AbeClientInformationInterface) bool {
+func (this *GDSceneSave) Run(state *GDInstructionState, scene IGDSceneGlobals, globals IGDGlobals, definition *Definition, slot string, profile string, save bool, client AbeClientInformationInterface) bool {
         var name string = "GDState_" + strings.ReplaceAll(strings.ReplaceAll(slot, string('/'), string('_')), string('\\'), string('_')); _ = name
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
             defer func() {
@@ -222,16 +222,16 @@ func (this *Profiles) initFields() {
     }
 
 type Definition struct {
-    Profiles *HashMap
-    Types *HashMap
+    Profiles *JavaTypedMap[string, *Profiles]
+    Types *JavaTypedMap[string, *GDExtensionObjectList]
     Globals *ArrayList
     Locals *ArrayList
 }
 
 
 func (this *Definition) initFields() {
-        this.Profiles = NewHashMap()
-        this.Types = NewHashMap()
+        this.Profiles = NewJavaTypedMap[string, *Profiles]()
+        this.Types = NewJavaTypedMap[string, *GDExtensionObjectList]()
         this.Globals = NewArrayList()
         this.Locals = NewArrayList()
 }

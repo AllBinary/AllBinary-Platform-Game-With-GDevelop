@@ -81,16 +81,16 @@ func (this *GDNoise2D) Contribution(i int, j int, x float64, y float64) float64 
 
 
 func (this *GDNoise2D) Value(x float64, y float64) float64 {
-        var skew float64 = (x + y) * float64(GDNoise2D_SKEW); _ = skew
+        var skew float64 = (x + y) * GDNoise2D_SKEW; _ = skew
         var i int = int(math.Floor(float64(x + skew))); _ = i
         var j int = int(math.Floor(float64(y + skew))); _ = j
-        var unskew float64 = (i + j) * GDNoise2D_UNSKEW; _ = unskew
+        var unskew float64 = float64((i + j)) * GDNoise2D_UNSKEW; _ = unskew
         var a float64 = x - float64(i) + unskew; _ = a
         var b float64 = y - float64(j) + unskew; _ = b
         var stepX int = func() int { if a > b { return 1 }; return 0 }(); _ = stepX
         var stepY int = 1 - stepX; _ = stepY
-        var far float64 = 2 * GDNoise2D_UNSKEW - 1; _ = far
-        var total float64 = this.Contribution(i, j, a, b) + this.Contribution(i + stepX, j + stepY, a - float64(stepX) + float64(GDNoise2D_UNSKEW), b - float64(stepY) + float64(GDNoise2D_UNSKEW)) + this.Contribution(i + 1, j + 1, a + far, b + far); _ = total
-        return float64(max(-1.0, float64(min(1.0, 70.0 * total))))
+        var far float64 = 2.0 * GDNoise2D_UNSKEW - 1.0; _ = far
+        var total float64 = this.Contribution(i, j, a, b) + this.Contribution(i + stepX, j + stepY, a - float64(stepX) + GDNoise2D_UNSKEW, b - float64(stepY) + GDNoise2D_UNSKEW) + this.Contribution(i + 1, j + 1, a + far, b + far); _ = total
+        return max(-1.0, min(1.0, 70.0 * total))
 }
 

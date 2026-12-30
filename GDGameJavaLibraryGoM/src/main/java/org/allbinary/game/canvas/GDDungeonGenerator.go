@@ -122,8 +122,8 @@ func (this *GDDungeonGenerator) Rooms(count int, minW int, maxW int, minH int, m
 
 
 func (this *GDDungeonGenerator) Join(from int, to int, thickness int) {
-        var a []int = this.RoomsField.Get(from); _ = a
-        var b []int = this.RoomsField.Get(to); _ = b
+        var a []int = Java_CollectionValue[[]int](this.RoomsField.Get(from)); _ = a
+        var b []int = Java_CollectionValue[[]int](this.RoomsField.Get(to)); _ = b
         var x int = a[0] + a[2] / 2; _ = x
         var y int = a[1] + a[3] / 2; _ = y
         var targetX int = b[0] + b[2] / 2; _ = targetX
@@ -140,7 +140,7 @@ func (this *GDDungeonGenerator) Join(from int, to int, thickness int) {
                 for col := int(max(1, x - size / 2)); col < min(this.Width - 1, x + (size + 1) / 2); col++ {
                     var cell int = row * this.Width + col; _ = cell
                     if this.Tiles[cell] == 0 {
-                        this.Tiles[cell] = int(GDDungeonGenerator_CORRIDOR)
+                        this.Tiles[cell] = GDDungeonGenerator_CORRIDOR
                     }
                 }
             }
@@ -185,7 +185,7 @@ func (this *GDDungeonGenerator) Cave(fraction float64, brush int, border int) {
                     if this.Tiles[cell] != 0 {
                         continue
                     }
-                    this.Tiles[cell] = int(GDDungeonGenerator_FLOOR)
+                    this.Tiles[cell] = GDDungeonGenerator_FLOOR
                     carved++
                     /* Otherwise - statement - ForEachStmt */
                 }
@@ -233,7 +233,7 @@ func GDDungeonGenerator_Enabled(value string) bool {
 
 
 // throws Exception
-func GDDungeonGenerator_Generate(call *GDInstruction, cave bool, objects *HashMap, images *HashMap) bool {
+func GDDungeonGenerator_Generate(call *GDInstruction, cave bool, objects *JavaTypedMap[string, *GDExtensionObjectList], images *JavaTypedMap[string, string]) bool {
         var tile int = int(call.N(1)); _ = tile
         var width int = int(call.N(2)); _ = width
         var height int = int(call.N(3)); _ = height
@@ -264,12 +264,12 @@ func GDDungeonGenerator_Generate(call *GDInstruction, cave bool, objects *HashMa
             }
         }
         for i := int(0); i < map_.RoomsField.Size(); i++ {
-            var bounds []int = map_.RoomsField.Get(i); _ = bounds
-            var room *GDGameLayer = GDDungeonGenerator_Place(state, objects.Get(floor), images.Get(floor), layer, tile * bounds[0], tile * bounds[1], tile * bounds[2], tile * bounds[3]); _ = room
-            state.Variables.Set(room.GdObject, "__DungeonGenerator.RoomID", i + 1)
-            state.Variables.Set(room.GdObject, "__DungeonGenerator.RoomWidth", bounds[2])
-            state.Variables.Set(room.GdObject, "__DungeonGenerator.RoomHeight", bounds[3])
-            state.Variables.Set(room.GdObject, "__DungeonGenerator.Visited", true)
+            var bounds []int = Java_CollectionValue[[]int](map_.RoomsField.Get(i)); _ = bounds
+            var room IGDGameLayer = GDDungeonGenerator_Place(state, objects.Get(floor), images.Get(floor), layer, tile * bounds[0], tile * bounds[1], tile * bounds[2], tile * bounds[3]); _ = room
+            state.Variables.Set(room.GDGameLayer_().GdObject, "__DungeonGenerator.RoomID", i + 1)
+            state.Variables.Set(room.GDGameLayer_().GdObject, "__DungeonGenerator.RoomWidth", bounds[2])
+            state.Variables.Set(room.GDGameLayer_().GdObject, "__DungeonGenerator.RoomHeight", bounds[3])
+            state.Variables.Set(room.GDGameLayer_().GdObject, "__DungeonGenerator.Visited", true)
         }
         for cell := int(0); cell < len(map_.Tiles); cell++ {
             var kind int = int(map_.Tiles[cell]); _ = kind
@@ -288,11 +288,11 @@ func GDDungeonGenerator_Generate(call *GDInstruction, cave bool, objects *HashMa
             } else {
                 continue
             }
-            var item *GDGameLayer = GDDungeonGenerator_Place(state, objects.Get(name), images.Get(name), layer, tile * (cell % width), tile * (cell / width), tile, tile); _ = item
+            var item IGDGameLayer = GDDungeonGenerator_Place(state, objects.Get(name), images.Get(name), layer, tile * (cell % width), tile * (cell / width), tile, tile); _ = item
             if kind == GDDungeonGenerator_CORRIDOR {
-                state.Variables.Set(item.GdObject, "__DungeonGenerator.IsRoomEntrance", func() int { if map_.Entrance(cell) { return 1 }; return 0 }())
+                state.Variables.Set(item.GDGameLayer_().GdObject, "__DungeonGenerator.IsRoomEntrance", func() int { if map_.Entrance(cell) { return 1 }; return 0 }())
             } else if kind == GDDungeonGenerator_FLOOR && GDDungeonGenerator_Enabled(call.P(13)) {
-                state.Variables.Set(item.GdObject, "__DungeonGenerator.Neighbors", map_.Neighbors(cell))
+                state.Variables.Set(item.GDGameLayer_().GdObject, "__DungeonGenerator.Neighbors", map_.Neighbors(cell))
             }
         }
         return true
@@ -300,12 +300,12 @@ func GDDungeonGenerator_Generate(call *GDInstruction, cave bool, objects *HashMa
 
 
 // throws Exception
-func GDDungeonGenerator_Place(state *GDInstructionState, factory *GDExtensionObjectList, image string, layer string, x int, y int, width int, height int) *GDGameLayer {
-        var item *GDGameLayer = factory.CreateSized(state, x, y, layer, width, height, func() any { if (len(image) == 0) { return GDObject_NO_SHARED_FRAME }; return state.WorldImage(image) }()); _ = item
+func GDDungeonGenerator_Place(state *GDInstructionState, factory *GDExtensionObjectList, image string, layer string, x int, y int, width int, height int) IGDGameLayer {
+        var item IGDGameLayer = factory.CreateSized(state, x, y, layer, width, height, func() any { if (len(image) == 0) { return GDObject_NO_SHARED_FRAME }; return state.WorldImage(image) }()); _ = item
         item.SetTextGeometry(width, height)
-        item.ViewZoom = state.CameraZoom(layer)
-        item.ViewOriginX = state.CameraLeft(layer)
-        item.ViewOriginY = state.CameraTop(layer)
+        item.GDGameLayer_().ViewZoom = state.CameraZoom(layer)
+        item.GDGameLayer_().ViewOriginX = state.CameraLeft(layer)
+        item.GDGameLayer_().ViewOriginY = state.CameraTop(layer)
         return item
 }
 

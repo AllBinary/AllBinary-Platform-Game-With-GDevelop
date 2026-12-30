@@ -59,7 +59,7 @@ func NewGDFlashTransition(clock *GDInstructionState, color int, seconds float64,
     this.initFields()
         this.Clock = clock
         this.Start = clock.SceneTime()
-        this.Duration = int64(max(0, int64(math.Floor(float64(seconds * 1000.0) + 0.5))))
+        this.Duration = max(0, int64(math.Floor(float64(seconds * 1000.0) + 0.5)))
         this.Color = color & 0xffffff
         this.Opacity = func() int { if opacity <= 0 { return 255 }; return min(255, opacity) }()
         this.Type = func() string { if (len(type_) == 0) { return "Flash" }; return type_ }()
@@ -74,13 +74,13 @@ func (this *GDFlashTransition) Ended() bool {
 
 
 func (this *GDFlashTransition) Progress() float64 {
-        var elapsed int64 = int64(max(0, this.Clock.SceneTime() - this.Start)); _ = elapsed
-        var t float64 = float64(func() int { if this.Duration == 0 { return 1 }; return min(1.0, float64(elapsed) / float64(this.Duration)) }()); _ = t
+        var elapsed int64 = max(0, this.Clock.SceneTime() - this.Start); _ = elapsed
+        var t float64 = func() float64 { if this.Duration == 0 { return 1 }; return min(1.0, float64(elapsed) / float64(this.Duration)) }(); _ = t
         if (this.Direction == "Backward") {
             return 1.0 - t
         }
         if (this.Direction == "Both") {
-            return float64(min(2.0 * t, 2.0 * (1.0 - t)))
+            return min(2.0 * t, 2.0 * (1.0 - t))
         }
         return t
 }

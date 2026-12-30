@@ -57,7 +57,7 @@ func NewGDTextInputAnimationBehavior() *GDTextInputAnimationBehavior {
 }
 
 
-func (this *GDTextInputAnimationBehavior) Init(gdObject *GDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
+func (this *GDTextInputAnimationBehavior) Init(gdObject IGDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -66,11 +66,11 @@ func (this *GDTextInputAnimationBehavior) SetAnimationArray(animationArray []IIn
 }
 
 
-func (this *GDTextInputAnimationBehavior) Add(gameLayer *GDGameLayer) {
+func (this *GDTextInputAnimationBehavior) Add(gameLayer IGDGameLayer) {
 }
 
 
-func (this *GDTextInputAnimationBehavior) ItemStateChanged(gameLayerAsItem *GDGameLayer) {
+func (this *GDTextInputAnimationBehavior) ItemStateChanged(gameLayerAsItem IGDGameLayer) {
 }
 
 

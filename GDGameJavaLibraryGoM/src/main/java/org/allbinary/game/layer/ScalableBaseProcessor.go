@@ -45,7 +45,17 @@ var _ = unicode.IsDigit
 type ScalableBaseProcessor struct {
 }
 
-var ScalableBaseProcessor_Instance *ScalableBaseProcessor = NewScalableBaseProcessor()
+// The Java class ScalableBaseProcessor has subclasses so its variables are this interface
+type IScalableBaseProcessor interface {
+    ScalableBaseProcessor_() *ScalableBaseProcessor
+    Process(gameLayer IGDGameLayer, initIndexedAnimationInterface IIndexedAnimation)
+}
+
+func (this *ScalableBaseProcessor) ScalableBaseProcessor_() *ScalableBaseProcessor {
+    return this
+}
+
+var ScalableBaseProcessor_Instance IScalableBaseProcessor = NewScalableBaseProcessor()
 
 func NewScalableBaseProcessor() *ScalableBaseProcessor {
     this := &ScalableBaseProcessor{}
@@ -53,11 +63,11 @@ func NewScalableBaseProcessor() *ScalableBaseProcessor {
 }
 
 
-func ScalableBaseProcessor_GetInstance() *ScalableBaseProcessor {
+func ScalableBaseProcessor_GetInstance() IScalableBaseProcessor {
         return ScalableBaseProcessor_Instance
 }
 
 
-func (this *ScalableBaseProcessor) Process(gameLayer *GDGameLayer, initIndexedAnimationInterface IIndexedAnimation) {
+func (this *ScalableBaseProcessor) Process(gameLayer IGDGameLayer, initIndexedAnimationInterface IIndexedAnimation) {
 }
 

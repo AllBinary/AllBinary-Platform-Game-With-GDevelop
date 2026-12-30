@@ -73,7 +73,7 @@ func (this *GDCustomGameLayer) initFields() {
 }
 
 
-func NewGDCustomGameLayer(layoutIndex int, primitiveDrawing IAnimation, gameLayerList IBasicArrayList, gameLayerDestroyedList IBasicArrayList, behaviorList IBasicArrayList, remoteInfo *RemoteInfo, groupInterface []*Group, gdName string, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface, layerInfo *Rectangle, rectangleArrayOfArrays [][]*Rectangle, gdObject *GDObject, animationBehavior *GDAnimationBehaviorBase, resetAnimationBehavior bool) *GDCustomGameLayer {
+func NewGDCustomGameLayer(layoutIndex int, primitiveDrawing IAnimation, gameLayerList IBasicArrayList, gameLayerDestroyedList IBasicArrayList, behaviorList IBasicArrayList, remoteInfo *RemoteInfo, groupInterface []*Group, gdName string, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface, layerInfo *Rectangle, rectangleArrayOfArrays [][]*Rectangle, gdObject IGDObject, animationBehavior IGDAnimationBehaviorBase, resetAnimationBehavior bool) *GDCustomGameLayer {
     this := &amp;GDCustomGameLayer{}
         this.GDGameLayer = *NewGDGameLayer(primitiveDrawing, gameLayerList, gameLayerDestroyedList, behaviorList, NewVelocityProperties(9600, 9600), remoteInfo, groupInterface, gdName, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, ViewPosition_GetInstanceD(), gdObject, animationBehavior, resetAnimationBehavior)
         this.initFields()
@@ -97,10 +97,10 @@ func NewGDCustomGameLayer(layoutIndex int, primitiveDrawing IAnimation, gameLaye
 
 func (this *GDCustomGameLayer) OnMeasure() {
         var textInterface TextInterface = (func() TextInterface { value := any(this.InitIndexedAnimationInterfaceArrayP[0]); if value == nil { var zero TextInterface; return zero }; return value.(TextInterface) }()); _ = textInterface
-        this.GdObject.Width = int((float32(textInterface.GetWidth()) / this.Scale))
-        this.GdObject.Height = textInterface.GetFontHeight()
-        this.SetWidth(this.GdObject.Width)
-        this.SetHeight(this.GdObject.Height)
+        this.GdObject.GDObject_().Width = int((float32(textInterface.GetWidth()) / this.Scale))
+        this.GdObject.GDObject_().Height = textInterface.GetFontHeight()
+        this.SetWidth(this.GdObject.GDObject_().Width)
+        this.SetHeight(this.GdObject.GDObject_().Height)
 }
 
 

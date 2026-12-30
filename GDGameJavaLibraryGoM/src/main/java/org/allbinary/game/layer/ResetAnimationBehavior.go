@@ -45,7 +45,17 @@ var _ = unicode.IsDigit
 type ResetAnimationBehavior struct {
 }
 
-var ResetAnimationBehavior_Instance *ResetAnimationBehavior = NewResetAnimationBehavior()
+// The Java class ResetAnimationBehavior has subclasses so its variables are this interface
+type IResetAnimationBehavior interface {
+    ResetAnimationBehavior_() *ResetAnimationBehavior
+    ResetAnimation(indexedAnimationInterfaceArray []IIndexedAnimation, animationIndex int)
+}
+
+func (this *ResetAnimationBehavior) ResetAnimationBehavior_() *ResetAnimationBehavior {
+    return this
+}
+
+var ResetAnimationBehavior_Instance IResetAnimationBehavior = NewResetAnimationBehavior()
 
 func NewResetAnimationBehavior() *ResetAnimationBehavior {
     this := &ResetAnimationBehavior{}
@@ -53,7 +63,7 @@ func NewResetAnimationBehavior() *ResetAnimationBehavior {
 }
 
 
-func ResetAnimationBehavior_GetInstance() *ResetAnimationBehavior {
+func ResetAnimationBehavior_GetInstance() IResetAnimationBehavior {
         return ResetAnimationBehavior_Instance
 }
 

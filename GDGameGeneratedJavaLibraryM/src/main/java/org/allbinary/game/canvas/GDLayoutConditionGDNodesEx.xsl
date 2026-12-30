@@ -1899,7 +1899,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_19 do
         JR.scall(GDNode, :jm_processStats, [this])
         JR.lset(f, :result, false)
         l_EnemySize2 = JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_size, [])
-        (jloop_n86252 = fn jloop_n86252, l_EnemyIndex2 -&gt;
+        (jloop_n86198 = fn jloop_n86198, l_EnemyIndex2 -&gt;
           if (l_EnemyIndex2 &lt; l_EnemySize2) do
             l_gdGameLayerList2 = (JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_get, [l_EnemyIndex2]))
             l_gdGameLayerList = JR.get(JR.get(this, :globals), :BaseGDGameLayerList)
@@ -1908,6 +1908,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_19 do
 
 <xsl:template name="fragment7">
 <xsl:text>            JR.lset(f, :index2, 0)
+            unless JR.LayerBounds.disjoint(l_gdGameLayerList2, l_gdGameLayerList) do
             JR.jwhile(fn -&gt; (JR.lget(f, :index2) &lt; JR.call(l_gdGameLayerList2, :jm_size, [])) end, fn -&gt;
                 l_initialSize2 = JR.call(l_gdGameLayerList2, :jm_size, [])
                 l_gameLayer2 = JR.call(l_gdGameLayerList2, :jm_get, [JR.lget(f, :index2)])
@@ -1936,10 +1937,11 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_19 do
                 end
                 JR.lpostinc(f, :index2, 1, :int32)
             end)
-            jloop_n86252.(jloop_n86252, JR.int32(l_EnemyIndex2 + 1))
+            end
+            jloop_n86198.(jloop_n86198, JR.int32(l_EnemyIndex2 + 1))
           end
         end
-        jloop_n86252.(jloop_n86252, 0))
+        jloop_n86198.(jloop_n86198, 0))
         JR.scall(GDNode, :jm_processStatsE, [this])
         throw({:jreturn, JR.lget(f, :result)})
     end)
@@ -1954,7 +1956,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_19 do
         JR.scall(GDNode, :jm_processStats, [this])
         JR.lset(f, :result, false)
         l_EnemySize2 = JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_size, [])
-        (jloop_n87558 = fn jloop_n87558, l_EnemyIndex2 -&gt;
+        (jloop_n87504 = fn jloop_n87504, l_EnemyIndex2 -&gt;
           if (l_EnemyIndex2 &lt; l_EnemySize2) do
             l_gdGameLayerList2 = (JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_get, [l_EnemyIndex2]))
             l_gdGameLayerList = JR.get(JR.get(this, :globals), :BaseGDGameLayerList)
@@ -1979,10 +1981,10 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_19 do
                 end
                 JR.lpostinc(f, :index, 1, :int32)
             end)
-            jloop_n87558.(jloop_n87558, JR.int32(l_EnemyIndex2 + 1))
+            jloop_n87504.(jloop_n87504, JR.int32(l_EnemyIndex2 + 1))
           end
         end
-        jloop_n87558.(jloop_n87558, 0))
+        jloop_n87504.(jloop_n87504, 0))
         JR.scall(GDNode, :jm_processStatsE, [this])
         throw({:jreturn, JR.lget(f, :result)})
     end)
@@ -2015,7 +2017,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_19 do
             l_BaseGDGameLayer25 = JR.call(l_BaseGDGameLayerList, :jm_get, [0])
             l_Base25 = JR.get(l_BaseGDGameLayer25, :gdObject)
             l_sizeG = JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_size, [])
-            (jloop_n89084 = fn jloop_n89084, l_indexG -&gt;
+            (jloop_n89032 = fn jloop_n89032, l_indexG -&gt;
               if (l_indexG &lt; l_sizeG) do
                 l_EnemyGDGameLayerList = JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_get, [l_indexG])
                 if (JR.call(l_EnemyGDGameLayerList, :jm_size, []) == 0) do
@@ -2032,10 +2034,10 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_19 do
                     JR.aset(p_gameLayerArray, 44, l_BaseGDGameLayer25)
                     JR.lset(f, :result, true)
                 end
-                jloop_n89084.(jloop_n89084, JR.int32(l_indexG + 1))
+                jloop_n89032.(jloop_n89032, JR.int32(l_indexG + 1))
               end
             end
-            jloop_n89084.(jloop_n89084, 0))
+            jloop_n89032.(jloop_n89032, 0))
         catch
             jkind, jreason -&gt;
                 jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
@@ -2159,14 +2161,14 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_2 do
   def jm_processGD(this, p_gameLayerArray) do
     JR.method(fn -&gt;
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.scall(GDNode, :jm_processGDStats, [this, p_gameLayerArray])
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment8">
-<xsl:text>        try do
+<xsl:text>      f = JR.frame()
+      _ = f
+        JR.scall(GDNode, :jm_processGDStats, [this, p_gameLayerArray])
+        try do
             if (JR.get(JR.get(this, :globals), :invader1Count) &lt; 9) do
                 throw({:jreturn, true})
             end
@@ -2535,17 +2537,17 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_22 do
             throw({:jreturn, true})
         end
         JR.scall(GDNode, :jm_processStatsE, [this])
-        throw({:jreturn, false})
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>        throw({:jreturn, false})
     end)
   end
 
 
   def jm_processMotion(this, p_motionGestureEvent, p_lastMotionGestureInput) do
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>    JR.method(fn -&gt;
+    JR.method(fn -&gt;
       _ = this
       _ = nil
         JR.scall(GDNode, :jm_processMotionStats, [this, p_motionGestureEvent])
@@ -2918,12 +2920,12 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_25 do
         JR.rput(this, :touchMotionGestureFactory, TouchMotionGestureFactory.jm_getInstance())
         JR.rput(this, :gdUtil, GDUtil.jm_getInstance())
         JR.rput(this, :gameGlobals, GDGameGlobals.jm_getInstance())
-        JR.rput(this, :globals, GD0SpecialAnimationGlobals.jm_getInstance())
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment10">
-<xsl:text>        JR.rput(this, :CONDITION_AS_STRING_19564, "Condition nodeId=N85100 - 19564 type=SourisBouton parameters=,Left,")
+<xsl:text>        JR.rput(this, :globals, GD0SpecialAnimationGlobals.jm_getInstance())
+        JR.rput(this, :CONDITION_AS_STRING_19564, "Condition nodeId=N85100 - 19564 type=SourisBouton parameters=,Left,")
         JR.put(this, :released, true)
     end)
   end
@@ -3156,15 +3158,15 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_26 do
             JR.rput(this, :currentRunnable, NullRunnable.jm_getInstance())
             JR.call(JR.aget(JR.get(JR.get(this, :gameGlobals), :nodeArray), JR.get(JR.get(this, :gameGlobals), :NODE_19676)), :jm_processReleased, [])
         else
-            nil
-        end
-        throw({:jreturn, true})
-    end)
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment11">
-<xsl:text>  end
+<xsl:text>            nil
+        end
+        throw({:jreturn, true})
+    end)
+  end
 
 
   def jm_processGD(this, p_gameLayerArray) do
@@ -3522,15 +3524,15 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_28 do
 
   def jm_processMotion(this, p_motionGestureEvent, p_lastMotionGestureInput) do
     JR.method(fn -&gt;
-      _ = this
-      f = JR.frame()
-      _ = f
-        JR.scall(GDNode, :jm_processMotionStats, [this, p_motionGestureEvent])
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment12">
-<xsl:text>        l_size = JR.call(JR.get(JR.get(this, :globals), :RightGDGameLayerList), :jm_size, [])
+<xsl:text>      _ = this
+      f = JR.frame()
+      _ = f
+        JR.scall(GDNode, :jm_processMotionStats, [this, p_motionGestureEvent])
+        l_size = JR.call(JR.get(JR.get(this, :globals), :RightGDGameLayerList), :jm_size, [])
         JR.lset(f, :gameLayer, nil)
         (jloop_n86391 = fn jloop_n86391, l_index -&gt;
           if (l_index &lt; l_size) do
@@ -3852,14 +3854,14 @@ end
 
 #objectsGroupsAsString=,Enemy,
 # Generated Code Do Not Modify
-# package org.allbinary.game.canvas.GD0SpecialAnimationConditionGDNodes
-
-defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_3 do
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment13">
-<xsl:text>  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+<xsl:text># package org.allbinary.game.canvas.GD0SpecialAnimationConditionGDNodes
+
+defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_3 do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
   def jrc(), do: 1
   def jsuper(), do: GDNode
@@ -4208,13 +4210,13 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_30_Anon_init_1 do
         GD0SpecialAnimationConditionGDNodes_Anon_init_30_Anon_init_1.jinitfields(this)
         JR.rput(this, :globals, GD0SpecialAnimationGlobals.jm_getInstance())
         JR.rput(this, :logUtil, LogUtil.jm_getInstance())
-        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.rput(this, :gdNodeStatsFactory, GDNodeStatsFactory.jm_getInstance())
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment14">
-<xsl:text>        JR.rput(this, :gdUtil, GDUtil.jm_getInstance())
+<xsl:text>        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :gdNodeStatsFactory, GDNodeStatsFactory.jm_getInstance())
+        JR.rput(this, :gdUtil, GDUtil.jm_getInstance())
         JR.rput(this, :gameGlobals, GDGameGlobals.jm_getInstance())
     end)
   end
@@ -4570,13 +4572,13 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_32_Anon_process_1 do
       _ = f
         GDRGameInputProcessor.jinit(this)
         GD0SpecialAnimationConditionGDNodes_Anon_init_32_Anon_process_1.jinitfields(this)
-        JR.rput(this, :gdUtil, GDUtil.jm_getInstance())
-        JR.rput(this, :gameGlobals, GDGameGlobals.jm_getInstance())
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment15">
-<xsl:text>        JR.rput(this, :globals, GD0SpecialAnimationGlobals.jm_getInstance())
+<xsl:text>        JR.rput(this, :gdUtil, GDUtil.jm_getInstance())
+        JR.rput(this, :gameGlobals, GDGameGlobals.jm_getInstance())
+        JR.rput(this, :globals, GD0SpecialAnimationGlobals.jm_getInstance())
         JR.put(this, :hasPressed, false)
     end)
   end
@@ -4941,12 +4943,12 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_34 do
                     JR.exception_is(jexception, "Exception", J.Exception) -&gt;
                         JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)) &lt;&gt; JR.str(JR.get(this, :CONDITION_AS_STRING_19973)), this, JR.get(JR.get(this, :commonStrings), :PROCESS), JR.lget(f, :e)])
-                    true -&gt; throw({:jexception, jexception})
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment16">
-<xsl:text>                end
+<xsl:text>                    true -&gt; throw({:jexception, jexception})
+                end
         end
         throw({:jreturn, true})
     end)
@@ -5346,14 +5348,14 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_36 do
 
   def jm_process(this) do
     JR.method(fn -&gt;
-      _ = this
-      _ = nil
-        JR.scall(GDNode, :jm_processStats, [this])
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment17">
-<xsl:text>        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :CONDITION_AS_STRING_20035), this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
+<xsl:text>      _ = this
+      _ = nil
+        JR.scall(GDNode, :jm_processStats, [this])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :CONDITION_AS_STRING_20035), this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
         JR.aset(JR.get(JR.get(this, :globals), :inputProcessorArray), MidpCanvas.jstatic_KEY_NUM0(), GD0SpecialAnimationConditionGDNodes_Anon_init_36_Anon_process_1.jnew())
         l_size = JR.get(InputFactory.jm_getInstance(), :MAX)
         (jloop_n86198 = fn jloop_n86198, l_index -&gt;
@@ -5727,14 +5729,14 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_37 do
 
   def jm_processGDObject(this, p_gdObject, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn -&gt;
-      _ = this
-      _ = nil
-        throw({:jexception, JR.exception("RuntimeException", "")})
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment18">
-<xsl:text>    end)
+<xsl:text>      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
   end
 
   def jm_processGDObject(this, a1, a2, a3), do: JR.scall(GDNode, :jm_processGDObject, [this, a1, a2, a3])
@@ -5806,10 +5808,11 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_38 do
         JR.lset(f, :result, false)
         l_gdGameLayerList2 = JR.get(JR.get(this, :globals), :BulletGDGameLayerList)
         l_EnemySize3 = JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_size, [])
-        (jloop_n86309 = fn jloop_n86309, l_EnemyIndex3 -&gt;
+        (jloop_n86283 = fn jloop_n86283, l_EnemyIndex3 -&gt;
           if (l_EnemyIndex3 &lt; l_EnemySize3) do
             l_gdGameLayerList = (JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_get, [l_EnemyIndex3]))
             JR.lset(f, :index2, 0)
+            unless JR.LayerBounds.disjoint(l_gdGameLayerList2, l_gdGameLayerList) do
             JR.jwhile(fn -&gt; (JR.lget(f, :index2) &lt; JR.call(l_gdGameLayerList2, :jm_size, [])) end, fn -&gt;
                 l_initialSize2 = JR.call(l_gdGameLayerList2, :jm_size, [])
                 l_gameLayer2 = JR.call(l_gdGameLayerList2, :jm_get, [JR.lget(f, :index2)])
@@ -5838,10 +5841,11 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_38 do
                 end
                 JR.lpostinc(f, :index2, 1, :int32)
             end)
-            jloop_n86309.(jloop_n86309, JR.int32(l_EnemyIndex3 + 1))
+            end
+            jloop_n86283.(jloop_n86283, JR.int32(l_EnemyIndex3 + 1))
           end
         end
-        jloop_n86309.(jloop_n86309, 0))
+        jloop_n86283.(jloop_n86283, 0))
         JR.scall(GDNode, :jm_processStatsE, [this])
         throw({:jreturn, JR.lget(f, :result)})
     end)
@@ -5857,7 +5861,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_38 do
         JR.lset(f, :result, false)
         l_gdGameLayerList2 = JR.get(JR.get(this, :globals), :BulletGDGameLayerList)
         l_EnemySize3 = JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_size, [])
-        (jloop_n87615 = fn jloop_n87615, l_EnemyIndex3 -&gt;
+        (jloop_n87589 = fn jloop_n87589, l_EnemyIndex3 -&gt;
           if (l_EnemyIndex3 &lt; l_EnemySize3) do
             l_gdGameLayerList = (JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_get, [l_EnemyIndex3]))
             l_gameLayer2 = JR.call(l_gdGameLayerList2, :jm_get, [p_index3])
@@ -5881,10 +5885,10 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_38 do
                 end
                 JR.lpostinc(f, :index, 1, :int32)
             end)
-            jloop_n87615.(jloop_n87615, JR.int32(l_EnemyIndex3 + 1))
+            jloop_n87589.(jloop_n87589, JR.int32(l_EnemyIndex3 + 1))
           end
         end
-        jloop_n87615.(jloop_n87615, 0))
+        jloop_n87589.(jloop_n87589, 0))
         JR.scall(GDNode, :jm_processStatsE, [this])
         throw({:jreturn, JR.lget(f, :result)})
     end)
@@ -5917,7 +5921,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_38 do
             l_BulletGDGameLayer = JR.call(l_BulletGDGameLayerList, :jm_get, [0])
             l_Bullet = JR.get(l_BulletGDGameLayer, :gdObject)
             l_sizeG25 = JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_size, [])
-            (jloop_n89084 = fn jloop_n89084, l_indexG25 -&gt;
+            (jloop_n89060 = fn jloop_n89060, l_indexG25 -&gt;
               if (l_indexG25 &lt; l_sizeG25) do
                 l_EnemyGDGameLayerList25 = JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_get, [l_indexG25])
                 if (JR.call(l_EnemyGDGameLayerList25, :jm_size, []) == 0) do
@@ -5934,10 +5938,10 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_38 do
                     JR.aset(p_gameLayerArray, 25, l_EnemyGDGameLayer25)
                     JR.lset(f, :result, true)
                 end
-                jloop_n89084.(jloop_n89084, JR.int32(l_indexG25 + 1))
+                jloop_n89060.(jloop_n89060, JR.int32(l_indexG25 + 1))
               end
             end
-            jloop_n89084.(jloop_n89084, 0))
+            jloop_n89060.(jloop_n89060, 0))
         catch
             jkind, jreason -&gt;
                 jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
@@ -5974,18 +5978,18 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_38 do
   end
 
   def jm_processGDObject(this, a1, a2, a3), do: JR.scall(GDNode, :jm_processGDObject, [this, a1, a2, a3])
-end
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>end
 
 
 
 #objectsGroupsAsString=,Enemy,
 # Generated Code Do Not Modify
 # package org.allbinary.game.canvas.GD0SpecialAnimationConditionGDNodes
-</xsl:text>
-</xsl:template>
 
-<xsl:template name="fragment19">
-<xsl:text>
 defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_39 do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
@@ -6047,6 +6051,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_39 do
         l_gdGameLayerList2 = JR.get(JR.get(this, :globals), :BulletGDGameLayerList)
         l_gdGameLayerList = JR.get(JR.get(this, :globals), :BombGDGameLayerList)
         JR.lset(f, :index2, 0)
+        unless JR.LayerBounds.disjoint(l_gdGameLayerList2, l_gdGameLayerList) do
         JR.jwhile(fn -&gt; (JR.lget(f, :index2) &lt; JR.call(l_gdGameLayerList2, :jm_size, [])) end, fn -&gt;
             l_initialSize2 = JR.call(l_gdGameLayerList2, :jm_size, [])
             l_gameLayer2 = JR.call(l_gdGameLayerList2, :jm_get, [JR.lget(f, :index2)])
@@ -6075,6 +6080,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_39 do
             end
             JR.lpostinc(f, :index2, 1, :int32)
         end)
+        end
         JR.scall(GDNode, :jm_processStatsE, [this])
         throw({:jreturn, JR.lget(f, :result)})
     end)
@@ -6254,7 +6260,11 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_4 do
         JR.rput(this, :gdExtensionGDNodes, GDExtensionGDNodes.jm_getInstance())
         JR.rput(this, :globals, GD0SpecialAnimationGlobals.jm_getInstance())
         JR.rput(this, :CONDITION_AS_STRING_18246, "Condition nodeId=N83782 - 18246 type=NumberVariable parameters=controlsTimeoutTime,=,-1,")
-    end)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>    end)
   end
 
 
@@ -6265,11 +6275,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_4 do
       _ = f
         JR.scall(GDNode, :jm_processStats, [this])
         JR.lset(f, :result, false)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment20">
-<xsl:text>        if (JR.get(JR.get(this, :gameGlobals), :controlsTimeoutTime) == -1) do
+        if (JR.get(JR.get(this, :gameGlobals), :controlsTimeoutTime) == -1) do
             JR.lset(f, :result, true)
         else
             nil
@@ -6415,6 +6421,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_40 do
         l_gdGameLayerList2 = JR.get(JR.get(this, :globals), :BulletGDGameLayerList)
         l_gdGameLayerList = JR.get(JR.get(this, :globals), :BaseGDGameLayerList)
         JR.lset(f, :index2, 0)
+        unless JR.LayerBounds.disjoint(l_gdGameLayerList2, l_gdGameLayerList) do
         JR.jwhile(fn -&gt; (JR.lget(f, :index2) &lt; JR.call(l_gdGameLayerList2, :jm_size, [])) end, fn -&gt;
             l_initialSize2 = JR.call(l_gdGameLayerList2, :jm_size, [])
             l_gameLayer2 = JR.call(l_gdGameLayerList2, :jm_get, [JR.lget(f, :index2)])
@@ -6443,6 +6450,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_40 do
             end
             JR.lpostinc(f, :index2, 1, :int32)
         end)
+        end
         JR.scall(GDNode, :jm_processStatsE, [this])
         throw({:jreturn, JR.lget(f, :result)})
     end)
@@ -6531,13 +6539,13 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_40 do
                 cond do
                     JR.exception_is(jexception, "Exception", J.Exception) -&gt;
                         JR.lset(f, :e, jexception)
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)) &lt;&gt; JR.str(JR.get(this, :CONDITION_AS_STRING_20359)), this, JR.get(JR.get(this, :commonStrings), :PROCESS), JR.lget(f, :e)])
-                    true -&gt; throw({:jexception, jexception})
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment21">
-<xsl:text>                end
+<xsl:text>            JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)) &lt;&gt; JR.str(JR.get(this, :CONDITION_AS_STRING_20359)), this, JR.get(JR.get(this, :commonStrings), :PROCESS), JR.lget(f, :e)])
+                    true -&gt; throw({:jexception, jexception})
+                end
         end
         throw({:jreturn, JR.lget(f, :result)})
     end)
@@ -6896,17 +6904,18 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_43 do
         l_gdGameLayerList2 = JR.get(JR.get(this, :globals), :BombGDGameLayerList)
         l_gdGameLayerList = JR.get(JR.get(this, :globals), :BaseGDGameLayerList)
         JR.lset(f, :index2, 0)
+        unless JR.LayerBounds.disjoint(l_gdGameLayerList2, l_gdGameLayerList) do
         JR.jwhile(fn -&gt; (JR.lget(f, :index2) &lt; JR.call(l_gdGameLayerList2, :jm_size, [])) end, fn -&gt;
-            l_initialSize2 = JR.call(l_gdGameLayerList2, :jm_size, [])
-            l_gameLayer2 = JR.call(l_gdGameLayerList2, :jm_get, [JR.lget(f, :index2)])
-            JR.lset(f, :index, 0)
-            JR.jwhile(fn -&gt; (JR.lget(f, :index) &lt; JR.call(l_gdGameLayerList, :jm_size, [])) end, fn -&gt;
-                l_initialSize = JR.call(l_gdGameLayerList, :jm_size, [])
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment22">
-<xsl:text>                l_gameLayer = JR.call(l_gdGameLayerList, :jm_get, [JR.lget(f, :index)])
+<xsl:text>            l_initialSize2 = JR.call(l_gdGameLayerList2, :jm_size, [])
+            l_gameLayer2 = JR.call(l_gdGameLayerList2, :jm_get, [JR.lget(f, :index2)])
+            JR.lset(f, :index, 0)
+            JR.jwhile(fn -&gt; (JR.lget(f, :index) &lt; JR.call(l_gdGameLayerList, :jm_size, [])) end, fn -&gt;
+                l_initialSize = JR.call(l_gdGameLayerList, :jm_size, [])
+                l_gameLayer = JR.call(l_gdGameLayerList, :jm_get, [JR.lget(f, :index)])
                 if JR.call(JR.call(l_gameLayer2, :jm_getCollidableInferface, []), :jm_isCollision, [l_gameLayer2, l_gameLayer]) do
                     if JR.call(l_gameLayer2, :jm_isDestroyed, []) do
                         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :CONDITION_AS_STRING_20608)) &lt;&gt; " Collision not allowed is already destroyed", this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
@@ -6928,6 +6937,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_43 do
             end
             JR.lpostinc(f, :index2, 1, :int32)
         end)
+        end
         JR.scall(GDNode, :jm_processStatsE, [this])
         throw({:jreturn, JR.lget(f, :result)})
     end)
@@ -7163,7 +7173,11 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_44 do
 
 
   def jm_processGDGameLayer(this, p_gameLayer, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
-    JR.method(fn -&gt;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>    JR.method(fn -&gt;
       _ = this
       _ = nil
         l_gdObject = JR.get(p_gameLayer, :gdObject)
@@ -7175,11 +7189,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_44 do
 
 
   def jm_processGDObject(this, p_gdObject, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment23">
-<xsl:text>    JR.method(fn -&gt;
+    JR.method(fn -&gt;
       _ = this
       _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
@@ -7512,6 +7522,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_47 do
         l_gdGameLayerList2 = JR.get(JR.get(this, :globals), :UFOGDGameLayerList)
         l_gdGameLayerList = JR.get(JR.get(this, :globals), :BulletGDGameLayerList)
         JR.lset(f, :index2, 0)
+        unless JR.LayerBounds.disjoint(l_gdGameLayerList2, l_gdGameLayerList) do
         JR.jwhile(fn -&gt; (JR.lget(f, :index2) &lt; JR.call(l_gdGameLayerList2, :jm_size, [])) end, fn -&gt;
             l_initialSize2 = JR.call(l_gdGameLayerList2, :jm_size, [])
             l_gameLayer2 = JR.call(l_gdGameLayerList2, :jm_get, [JR.lget(f, :index2)])
@@ -7526,17 +7537,17 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_47 do
                     end
                     JR.aset(JR.get(JR.get(this, :gameGlobals), :tempGameLayerArray), 0, l_gameLayer2)
                     JR.aset(JR.get(JR.get(this, :gameGlobals), :tempGameLayerArray), 1, l_gameLayer)
-                    JR.aset(JR.get(JR.get(this, :gameGlobals), :tempGameLayerArray), 15, l_gameLayer2)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>                    JR.aset(JR.get(JR.get(this, :gameGlobals), :tempGameLayerArray), 15, l_gameLayer2)
                     JR.aset(JR.get(JR.get(this, :gameGlobals), :tempGameLayerArray), 34, l_gameLayer)
                     JR.lset(f, :result, true)
                 end
                 if (l_initialSize &gt; JR.call(l_gdGameLayerList, :jm_size, [])) do
                     JR.lpostinc(f, :index, -1, :int32)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment24">
-<xsl:text>                end
+                end
                 JR.lpostinc(f, :index, 1, :int32)
             end)
             if (l_initialSize2 &gt; JR.call(l_gdGameLayerList2, :jm_size, [])) do
@@ -7544,6 +7555,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_47 do
             end
             JR.lpostinc(f, :index2, 1, :int32)
         end)
+        end
         JR.scall(GDNode, :jm_processStatsE, [this])
         throw({:jreturn, JR.lget(f, :result)})
     end)
@@ -7830,7 +7842,11 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_49 do
     JR.put(this, :CONDITION_AS_STRING_21177, nil)
     nil
   end
+</xsl:text>
+</xsl:template>
 
+<xsl:template name="fragment25">
+<xsl:text>
   def jinitfields(this) do
     f = JR.frame()
     _ = f
@@ -7856,11 +7872,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_49 do
         GDNode.jinit(this, p_jarg0)
         GD0SpecialAnimationConditionGDNodes_Anon_init_49.jinitfields(this)
         JR.rput(this, :gdUtil, GDUtil.jm_getInstance())
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment25">
-<xsl:text>        JR.rput(this, :gameGlobals, GDGameGlobals.jm_getInstance())
+        JR.rput(this, :gameGlobals, GDGameGlobals.jm_getInstance())
         JR.rput(this, :globals, GD0SpecialAnimationGlobals.jm_getInstance())
         JR.rput(this, :CONDITION_AS_STRING_21177, "Condition nodeId=N86713 - 21177 type=BuiltinCommonInstructions::Or parameters=")
     end)
@@ -8189,19 +8201,20 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_50 do
     JR.method(fn -&gt;
       _ = this
       f = JR.frame()
-      _ = f
-        JR.scall(GDNode, :jm_processStats, [this])
-        JR.lset(f, :result, false)
-        l_gdGameLayerList2 = JR.get(JR.get(this, :globals), :ShipGDGameLayerList)
-        l_EnemySize3 = JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_size, [])
-        (jloop_n86309 = fn jloop_n86309, l_EnemyIndex3 -&gt;
-          if (l_EnemyIndex3 &lt; l_EnemySize3) do
-            l_gdGameLayerList = (JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_get, [l_EnemyIndex3]))
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment26">
-<xsl:text>            JR.lset(f, :index2, 0)
+<xsl:text>      _ = f
+        JR.scall(GDNode, :jm_processStats, [this])
+        JR.lset(f, :result, false)
+        l_gdGameLayerList2 = JR.get(JR.get(this, :globals), :ShipGDGameLayerList)
+        l_EnemySize3 = JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_size, [])
+        (jloop_n86282 = fn jloop_n86282, l_EnemyIndex3 -&gt;
+          if (l_EnemyIndex3 &lt; l_EnemySize3) do
+            l_gdGameLayerList = (JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_get, [l_EnemyIndex3]))
+            JR.lset(f, :index2, 0)
+            unless JR.LayerBounds.disjoint(l_gdGameLayerList2, l_gdGameLayerList) do
             JR.jwhile(fn -&gt; (JR.lget(f, :index2) &lt; JR.call(l_gdGameLayerList2, :jm_size, [])) end, fn -&gt;
                 l_initialSize2 = JR.call(l_gdGameLayerList2, :jm_size, [])
                 l_gameLayer2 = JR.call(l_gdGameLayerList2, :jm_get, [JR.lget(f, :index2)])
@@ -8230,10 +8243,11 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_50 do
                 end
                 JR.lpostinc(f, :index2, 1, :int32)
             end)
-            jloop_n86309.(jloop_n86309, JR.int32(l_EnemyIndex3 + 1))
+            end
+            jloop_n86282.(jloop_n86282, JR.int32(l_EnemyIndex3 + 1))
           end
         end
-        jloop_n86309.(jloop_n86309, 0))
+        jloop_n86282.(jloop_n86282, 0))
         JR.scall(GDNode, :jm_processStatsE, [this])
         throw({:jreturn, JR.lget(f, :result)})
     end)
@@ -8249,7 +8263,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_50 do
         JR.lset(f, :result, false)
         l_gdGameLayerList2 = JR.get(JR.get(this, :globals), :ShipGDGameLayerList)
         l_EnemySize3 = JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_size, [])
-        (jloop_n87615 = fn jloop_n87615, l_EnemyIndex3 -&gt;
+        (jloop_n87588 = fn jloop_n87588, l_EnemyIndex3 -&gt;
           if (l_EnemyIndex3 &lt; l_EnemySize3) do
             l_gdGameLayerList = (JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_get, [l_EnemyIndex3]))
             l_gameLayer2 = JR.call(l_gdGameLayerList2, :jm_get, [p_index3])
@@ -8273,10 +8287,10 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_50 do
                 end
                 JR.lpostinc(f, :index, 1, :int32)
             end)
-            jloop_n87615.(jloop_n87615, JR.int32(l_EnemyIndex3 + 1))
+            jloop_n87588.(jloop_n87588, JR.int32(l_EnemyIndex3 + 1))
           end
         end
-        jloop_n87615.(jloop_n87615, 0))
+        jloop_n87588.(jloop_n87588, 0))
         JR.scall(GDNode, :jm_processStatsE, [this])
         throw({:jreturn, JR.lget(f, :result)})
     end)
@@ -8309,7 +8323,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_50 do
             l_ShipGDGameLayer = JR.call(l_ShipGDGameLayerList, :jm_get, [0])
             l_Ship = JR.get(l_ShipGDGameLayer, :gdObject)
             l_sizeG25 = JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_size, [])
-            (jloop_n89084 = fn jloop_n89084, l_indexG25 -&gt;
+            (jloop_n89057 = fn jloop_n89057, l_indexG25 -&gt;
               if (l_indexG25 &lt; l_sizeG25) do
                 l_EnemyGDGameLayerList25 = JR.call(JR.get(JR.get(this, :globals), :EnemyGDGameLayerListOfList), :jm_get, [l_indexG25])
                 if (JR.call(l_EnemyGDGameLayerList25, :jm_size, []) == 0) do
@@ -8326,10 +8340,10 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_50 do
                     JR.aset(p_gameLayerArray, 25, l_EnemyGDGameLayer25)
                     JR.lset(f, :result, true)
                 end
-                jloop_n89084.(jloop_n89084, JR.int32(l_indexG25 + 1))
+                jloop_n89057.(jloop_n89057, JR.int32(l_indexG25 + 1))
               end
             end
-            jloop_n89084.(jloop_n89084, 0))
+            jloop_n89057.(jloop_n89057, 0))
         catch
             jkind, jreason -&gt;
                 jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
@@ -8433,8 +8447,13 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_51 do
         JR.scall(GDNode, :jm_processStats, [this])
         JR.lset(f, :result, false)
         l_gdGameLayerList2 = JR.get(JR.get(this, :globals), :ShipGDGameLayerList)
-        l_gdGameLayerList = JR.get(JR.get(this, :globals), :BombGDGameLayerList)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment27">
+<xsl:text>        l_gdGameLayerList = JR.get(JR.get(this, :globals), :BombGDGameLayerList)
         JR.lset(f, :index2, 0)
+        unless JR.LayerBounds.disjoint(l_gdGameLayerList2, l_gdGameLayerList) do
         JR.jwhile(fn -&gt; (JR.lget(f, :index2) &lt; JR.call(l_gdGameLayerList2, :jm_size, [])) end, fn -&gt;
             l_initialSize2 = JR.call(l_gdGameLayerList2, :jm_size, [])
             l_gameLayer2 = JR.call(l_gdGameLayerList2, :jm_get, [JR.lget(f, :index2)])
@@ -8442,11 +8461,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_51 do
             JR.jwhile(fn -&gt; (JR.lget(f, :index) &lt; JR.call(l_gdGameLayerList, :jm_size, [])) end, fn -&gt;
                 l_initialSize = JR.call(l_gdGameLayerList, :jm_size, [])
                 l_gameLayer = JR.call(l_gdGameLayerList, :jm_get, [JR.lget(f, :index)])
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment27">
-<xsl:text>                if JR.call(JR.call(l_gameLayer2, :jm_getCollidableInferface, []), :jm_isCollision, [l_gameLayer2, l_gameLayer]) do
+                if JR.call(JR.call(l_gameLayer2, :jm_getCollidableInferface, []), :jm_isCollision, [l_gameLayer2, l_gameLayer]) do
                     if JR.call(l_gameLayer2, :jm_isDestroyed, []) do
                         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :CONDITION_AS_STRING_21198)) &lt;&gt; " Collision not allowed is already destroyed", this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
                         throw({:jreturn, JR.lget(f, :result)})
@@ -8467,6 +8482,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_51 do
             end
             JR.lpostinc(f, :index2, 1, :int32)
         end)
+        end
         JR.scall(GDNode, :jm_processStatsE, [this])
         throw({:jreturn, JR.lget(f, :result)})
     end)
@@ -8688,7 +8704,11 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_6 do
             throw({:jreturn, JR.call(this, :jm_process, [])})
         catch
             jkind, jreason -&gt;
-                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment28">
+<xsl:text>                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
                 cond do
                     JR.exception_is(jexception, "Exception", J.Exception) -&gt;
                         JR.lset(f, :e, jexception)
@@ -8706,11 +8726,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_6 do
       _ = this
       _ = nil
         l_gdObject = JR.get(p_gameLayer, :gdObject)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment28">
-<xsl:text>        JR.call(this, :jm_processGDObject, [l_gdObject, p_x, p_y])
+        JR.call(this, :jm_processGDObject, [l_gdObject, p_x, p_y])
     end)
   end
 
@@ -9005,7 +9021,11 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_8 do
                     JR.exception_is(jexception, "Exception", J.Exception) -&gt;
                         JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)) &lt;&gt; JR.str(JR.get(this, :CONDITION_AS_STRING_18463)), this, JR.get(JR.get(this, :commonStrings), :PROCESS), JR.lget(f, :e)])
-                    true -&gt; throw({:jexception, jexception})
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment29">
+<xsl:text>                    true -&gt; throw({:jexception, jexception})
                 end
         end
         throw({:jreturn, false})
@@ -9031,11 +9051,7 @@ defmodule GD0SpecialAnimationConditionGDNodes_Anon_init_8 do
       _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment29">
-<xsl:text>  end
+  end
 
   def jm_processGDObject(this, a1, a2, a3), do: JR.scall(GDNode, :jm_processGDObject, [this, a1, a2, a3])
 end

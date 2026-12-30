@@ -45,7 +45,16 @@ var _ = unicode.IsDigit
 type TempMovementBehavior struct {
 }
 
-var TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR *TempMovementBehavior = NewTempMovementBehavior()
+// The Java class TempMovementBehavior has subclasses so its variables are this interface
+type ITempMovementBehavior interface {
+    TempMovementBehavior_() *TempMovementBehavior
+}
+
+func (this *TempMovementBehavior) TempMovementBehavior_() *TempMovementBehavior {
+    return this
+}
+
+var TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR ITempMovementBehavior = NewTempMovementBehavior()
 
 func NewTempMovementBehavior() *TempMovementBehavior {
     this := &TempMovementBehavior{}

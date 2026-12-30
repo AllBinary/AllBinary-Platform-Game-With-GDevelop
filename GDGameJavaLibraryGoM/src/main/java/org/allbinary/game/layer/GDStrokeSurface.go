@@ -111,17 +111,17 @@ func (this *GDStrokeSurface) Stroke(x1 float64, y1 float64, x2 float64, y2 float
         if diameter <= 0.0 || Java_SameObject(this, GDStrokeSurface_EMPTY) {
             return
         }
-        var radius float64 = float64(max(0.5, diameter / 2.0)); _ = radius
-        var minX int = max(0, int(math.Floor(float64(float64(min(x1, x2)) - radius)))); _ = minX
-        var minY int = max(0, int(math.Floor(float64(float64(min(y1, y2)) - radius)))); _ = minY
-        var maxX int = min(this.Stride - 1, int(math.Ceil(float64(float64(max(x1, x2)) + radius)))); _ = maxX
-        var maxY int = min(this.Rows - 1, int(math.Ceil(float64(float64(max(y1, y2)) + radius)))); _ = maxY
+        var radius float64 = max(0.5, diameter / 2.0); _ = radius
+        var minX int = max(0, int(math.Floor(float64(min(x1, x2) - radius)))); _ = minX
+        var minY int = max(0, int(math.Floor(float64(min(y1, y2) - radius)))); _ = minY
+        var maxX int = min(this.Stride - 1, int(math.Ceil(float64(max(x1, x2) + radius)))); _ = maxX
+        var maxY int = min(this.Rows - 1, int(math.Ceil(float64(max(y1, y2) + radius)))); _ = maxY
         var dx float64 = x2 - x1; _ = dx
         var dy float64 = y2 - y1; _ = dy
         var squared float64 = dx * dx + dy * dy; _ = squared
         for y := int(minY); y <= maxY; y++ {
             for x := int(minX); x <= maxX; x++ {
-                var t float64 = float64(func() int { if squared == 0.0 { return 0 }; return max(0, min(1.0, ((float64(x) - x1) * dx + (float64(y) - y1) * dy) / squared)) }()); _ = t
+                var t float64 = func() float64 { if squared == 0.0 { return 0 }; return max(0, min(1.0, ((float64(x) - x1) * dx + (float64(y) - y1) * dy) / squared)) }(); _ = t
                 var rx float64 = float64(x) - x1 - t * dx; _ = rx
                 var ry float64 = float64(y) - y1 - t * dy; _ = ry
                 if rx * rx + ry * ry <= radius * radius {

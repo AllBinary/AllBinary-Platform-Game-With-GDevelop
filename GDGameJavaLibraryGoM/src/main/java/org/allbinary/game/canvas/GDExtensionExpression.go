@@ -31,7 +31,7 @@ var _ = unicode.IsDigit
 // Event-based extension wrapper with a fresh parameter and object scope on every invocation. 
 type GDExtensionExpression struct {
     GDNode
-    Game *GDGlobals
+    Game IGDGlobals
     Registry any
     Names []string
     Result any
@@ -46,7 +46,7 @@ func (this *GDExtensionExpression) initFields() {
 }
 
 
-func NewGDExtensionExpression(id int, game *GDGlobals, registry any, names []string) *GDExtensionExpression {
+func NewGDExtensionExpression(id int, game IGDGlobals, registry any, names []string) *GDExtensionExpression {
     this := &GDExtensionExpression{}
         this.GDNode = *NewGDNode(id)
         this.initFields()
@@ -93,7 +93,7 @@ func (this *GDExtensionExpression) ProcessExtensionParams(objects []any, ints []
 
 
 // throws Exception
-func (this *GDExtensionExpression) ApplyTo(caller *GDInstruction, layer *GDGameLayer, defaults [][]string) {
+func (this *GDExtensionExpression) ApplyTo(caller *GDInstruction, layer IGDGameLayer, defaults [][]string) {
         var args []any = make([]any, len(this.Names)); _ = args
         args[0] = defaults
         args[1] = layer
@@ -111,13 +111,13 @@ func (this *GDExtensionExpression) ApplyTo(caller *GDInstruction, layer *GDGameL
 
 
 // throws Exception
-func (this *GDExtensionExpression) ProcessBehavior(scene *GDSceneGlobals, params []string, types []string, index int, picks []*GDGameLayer, factories ...*GDExtensionObjectList) bool {
+func (this *GDExtensionExpression) ProcessBehavior(scene IGDSceneGlobals, params []string, types []string, index int, picks []IGDGameLayer, factories ...*GDExtensionObjectList) bool {
         var frame *GDExtensionExpression_Frame = NewGDExtensionExpression_Frame(scene, this.Game, this.Registry); _ = frame
         var layers *ArrayList = NewArrayList(); _ = layers
         frame.Context = picks
         frame.Collect(params[0], layers)
         for i := int(0); i < layers.Size(); i++ {
-            var layer *GDGameLayer = layers.Get(i); _ = layer
+            var layer IGDGameLayer = Java_CollectionValue[IGDGameLayer](layers.Get(i)); _ = layer
             if index >= 0 && (int32(i) != int32(index)) {
                 continue
             }
@@ -147,13 +147,13 @@ func (this *GDExtensionExpression) ProcessBehavior(scene *GDSceneGlobals, params
 }
 
 
-func GDExtensionExpression_Contains(picks []*GDGameLayer, layer *GDGameLayer) bool {
+func GDExtensionExpression_Contains(picks []IGDGameLayer, layer IGDGameLayer) bool {
         /* Otherwise - statement - ForEachStmt */
         return false
 }
 
 
-func GDExtensionExpression_HasSelection(picks []*GDGameLayer, layers *ArrayList) bool {
+func GDExtensionExpression_HasSelection(picks []IGDGameLayer, layers *ArrayList) bool {
         /* Otherwise - statement - ForEachStmt */
         return false
 }
@@ -161,24 +161,24 @@ func GDExtensionExpression_HasSelection(picks []*GDGameLayer, layers *ArrayList)
 
 // throws Exception
 func (this *GDExtensionExpression) InitializeBehavior(layers IBasicArrayList, behavior string, defaults [][]string) {
-        var variables *GDInstructionVariables = GDSceneGlobals_Current().Instructions.Variables; _ = variables
+        var variables *GDInstructionVariables = GDSceneGlobals_Current().GDSceneGlobals_().Instructions.Variables; _ = variables
         var initialized string = "__behavior." + behavior + ".__initialized"; _ = initialized
         for i := int(0); i < layers.Size(); i++ {
-            var layer *GDGameLayer = func() *GDGameLayer { value := any(layers.Get(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = layer
-            if variables.Has(layer.GdObject, initialized) {
+            var layer IGDGameLayer = func() IGDGameLayer { value := any(layers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
+            if variables.Has(layer.GDGameLayer_().GdObject, initialized) {
                 continue
             }
             var parameters []any = []any{defaults, layer, behavior}; _ = parameters
             this.ProcessExtensionParams(parameters, make([]int, 3), make([]int64, 3), make([]float32, 3))
-            variables.Set(layer.GdObject, initialized, true)
+            variables.Set(layer.GDGameLayer_().GdObject, initialized, true)
         }
 }
 
 
 func (this *GDExtensionExpression) StepBehavior(layers IBasicArrayList, behavior string, defaults [][]string) {
         for i := int(0); i < layers.Size(); i++ {
-            var layer *GDGameLayer = func() *GDGameLayer { value := any(layers.Get(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = layer
-            if !GDSceneGlobals_Current().Instructions.Enabled(layer, behavior) {
+            var layer IGDGameLayer = func() IGDGameLayer { value := any(layers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
+            if !GDSceneGlobals_Current().GDSceneGlobals_().Instructions.Enabled(layer, behavior) {
                 continue
             }
             var parameters []any = []any{defaults, layer, behavior}; _ = parameters
@@ -209,8 +209,8 @@ func (this *GDExtensionExpression) GetReturnValue() any {
 
 type GDExtensionExpression_Frame struct {
     GDInstructionOperands
-    Groups *HashMap
-    Factories *HashMap
+    Groups *JavaTypedMap[string, *ArrayList]
+    Factories *JavaTypedMap[string, *GDExtensionObjectList]
     IterationCount int
     Result float64
     Returned any
@@ -228,8 +228,8 @@ type GDExtensionExpression_Frame struct {
 
 
 func (this *GDExtensionExpression_Frame) initFields() {
-        this.Groups = NewHashMap()
-        this.Factories = NewHashMap()
+        this.Groups = NewJavaTypedMap[string, *ArrayList]()
+        this.Factories = NewJavaTypedMap[string, *GDExtensionObjectList]()
         
         
         this.Returned = 0
@@ -287,7 +287,7 @@ func (this *GDExtensionExpression_Frame) initFields() {
     }
     
 
-    func NewGDExtensionExpression_Frame(scene *GDSceneGlobals, game *GDGlobals, registry any) *GDExtensionExpression_Frame {
+    func NewGDExtensionExpression_Frame(scene IGDSceneGlobals, game IGDGlobals, registry any) *GDExtensionExpression_Frame {
         this := &GDExtensionExpression_Frame{}
             this.GDInstructionOperands = *NewGDInstructionOperands(scene, game)
             this.initFields()
@@ -307,12 +307,12 @@ func (this *GDExtensionExpression_Frame) initFields() {
             if func() bool { _, ok := any(value).(IBasicArrayList); return ok }() {
                 var group IBasicArrayList = func() IBasicArrayList { value := any(value); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = group
                 for i := int(0); i < group.Size(); i++ {
-                    layers.Add(func() *GDGameLayer { value := any(group.Get(i)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }())
+                    layers.Add(func() IGDGameLayer { value := any(group.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
                 }
-            } else if func() bool { _, ok := any(value).([]*GDGameLayer); return ok }() {
+            } else if func() bool { _, ok := any(value).([]IGDGameLayer); return ok }() {
                 /* Otherwise - statement - ForEachStmt */
-            } else if func() bool { _, ok := any(value).(*GDGameLayer); return ok }() {
-                layers.Add(func() *GDGameLayer { value := any(value); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }())
+            } else if func() bool { _, ok := any(value).(IGDGameLayer); return ok }() {
+                layers.Add(func() IGDGameLayer { value := any(value); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
             } else {
                 this.Arguments.Put(name, value)
                 return
@@ -337,7 +337,7 @@ func (this *GDExtensionExpression_Frame) initFields() {
     }
     
 
-    func (this *GDExtensionExpression_Frame) Select(name string, layer *GDGameLayer) {
+    func (this *GDExtensionExpression_Frame) Select(name string, layer IGDGameLayer) {
             this.Arguments.Put(name, layer)
     }
     
@@ -346,8 +346,8 @@ func (this *GDExtensionExpression_Frame) initFields() {
     func (this *GDExtensionExpression_Frame) Collect(name string, list *ArrayList) {
             if this.Groups.ContainsKey(name) {
                 list.Clear()
-                if func() bool { _, ok := any(this.Arguments.Get(name)).(*GDGameLayer); return ok }() {
-                    list.Add(func() *GDGameLayer { value := any(this.Arguments.Get(name)); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }())
+                if func() bool { _, ok := any(this.Arguments.Get(name)).(IGDGameLayer); return ok }() {
+                    list.Add(func() IGDGameLayer { value := any(this.Arguments.Get(name)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
                 }
             } else {
                 this.GDInstructionOperands.Collect(name, list)
@@ -394,11 +394,11 @@ func (this *GDExtensionExpression_Frame) initFields() {
 
     // throws Exception
     func (this *GDExtensionExpression_Frame) AnimateClones() {
-            var source *GDGameLayer = this.Target("Object"); _ = source
+            var source IGDGameLayer = this.Target("Object"); _ = source
             if source.IsDestroyed() {
                 return
             }
-            var shadows *GDShadowClones = this.State.Shadows.Get(source); _ = shadows
+            var shadows *GDShadowClones = Java_CollectionValue[*GDShadowClones](this.State.Shadows.Get(source)); _ = shadows
             if shadows == nil {
                 shadows = NewGDShadowClones(source)
                 this.State.Shadows.Put(source, shadows)
@@ -482,12 +482,12 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
 
     // throws Exception
     func (this *GDExtensionExpression_Frame) FirstStep(event string) bool {
-            var layer *GDGameLayer = this.Target("Object"); _ = layer
+            var layer IGDGameLayer = this.Target("Object"); _ = layer
             var key string = this.PropertyPath(fmt.Sprint(this.Arguments.Get("Behavior")), "firstStep" + event); _ = key
-            if this.Variables.Has(layer.GdObject, key) {
+            if this.Variables.Has(layer.GDGameLayer_().GdObject, key) {
                 return false
             }
-            this.Variables.Set(layer.GdObject, key, true)
+            this.Variables.Set(layer.GDGameLayer_().GdObject, key, true)
             return true
     }
     
@@ -500,8 +500,8 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
 
     // throws Exception
     func (this *GDExtensionExpression_Frame) Dispatch(type_ string, parameters []string) any {
-            var function *GDNode = this.Game.ExtensionNode(strings.ReplaceAll(type_, string("::"), string("__")) + "GDNode", this.Registry); _ = function
-            var callerSlot bool = func() bool { _, ok := any(function).(*GDExtensionExpression); return ok }() && strings.Index(type_, string("::")) == strings.LastIndex(type_, string("::")) && len(parameters) > len((func() *GDExtensionExpression { value := any(function); if value == nil { var zero *GDExtensionExpression; return zero }; return value.(*GDExtensionExpression) }()).Names) && func() bool { _, ok := any(this.Arguments.Get(parameters[0])).(*GDGameLayer); return ok }(); _ = callerSlot
+            var function IGDNode = this.Game.ExtensionNode(strings.ReplaceAll(type_, string("::"), string("__")) + "GDNode", this.Registry); _ = function
+            var callerSlot bool = func() bool { _, ok := any(function).(*GDExtensionExpression); return ok }() && strings.Index(type_, string("::")) == strings.LastIndex(type_, string("::")) && len(parameters) > len((func() *GDExtensionExpression { value := any(function); if value == nil { var zero *GDExtensionExpression; return zero }; return value.(*GDExtensionExpression) }()).Names) && func() bool { _, ok := any(this.Arguments.Get(parameters[0])).(IGDGameLayer); return ok }(); _ = callerSlot
             var start int = func() int { if len(parameters) > 0 && ((len(parameters[0]) == 0) || callerSlot) { return 1 }; return 0 }(); _ = start
             var args []any = make([]any, len(parameters) + 1); _ = args
             for i := int(start); i < len(parameters); i++ {
@@ -531,7 +531,7 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                     copy(args[1:1 + target - 1], args[3:3 + target - 1])
                     var value float64 = operand; _ = value
                     if !("=" == operator) {
-                        var getter *GDNode = this.Game.ExtensionNode(getterName, this.Registry); _ = getter
+                        var getter IGDNode = this.Game.ExtensionNode(getterName, this.Registry); _ = getter
                         getter.ProcessExtensionParams(args, make([]int, len(args)), make([]int64, len(args)), make([]float32, len(args)))
                         var previous float64 = Java_NumberDoubleValue((func() any { value := any(getter.GetReturnValue()); if value == nil { var zero any; return zero }; return value.(any) }())); _ = previous
                         switch operator {
@@ -574,7 +574,7 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                 return inverted != this.State.JustSwitched(this.Target(parameters[0]), strings.HasSuffix(type_, "BeenChecked"))
             }
             if ("SpriteToggleSwitch::SpriteToggleSwitch::IsHovered" == type_) {
-                var button *GDGameLayer = this.Target(parameters[0]); _ = button
+                var button IGDGameLayer = this.Target(parameters[0]); _ = button
                 return inverted != (button.IsVisible() && this.State.Hovered(button, this.Util.MouseX(), this.Util.MouseY()))
             }
             if ("ObjectTimer" == type_) {
@@ -597,13 +597,13 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                 case "IsCursorOnObject":
                     return inverted != this.State.Hovered(this.Target(parameters[0]), this.Util.MouseX(), this.Util.MouseY())
                 case "CompareObjectText", "TextObject::String":
-                    return inverted != GDInstructionOperands_Compare(this.Target(parameters[0]).Text().CompareTo(this.Text(parameters[2])), parameters[1], 0)
+                    return inverted != GDInstructionOperands_Compare(strings.Compare(this.Target(parameters[0]).Text(), this.Text(parameters[2])), parameters[1], 0)
                 case "VarObjet":
-                    var layer *GDGameLayer = this.Target(parameters[0]); _ = layer
+                    var layer IGDGameLayer = this.Target(parameters[0]); _ = layer
                     var path string = this.IndexedPath(parameters[1]); _ = path
-                    var current any = func() any { if this.Variables.Has(layer.GdObject, path) { return this.Variables.Get(layer.GdObject, path) }; return 0 }(); _ = current
+                    var current any = func() any { if this.Variables.Has(layer.GDGameLayer_().GdObject, path) { return this.Variables.Get(layer.GDGameLayer_().GdObject, path) }; return 0 }(); _ = current
                     var numericText string = strings.TrimSpace(fmt.Sprint(current)); _ = numericText
-                    var number float64 = func() float64 { if (len(numericText) == 0) { return 0.0 }; return Java_ParseDouble(numericText) }(); _ = number
+                    var number float64 = func() float64 { if (len(numericText) == 0) { return 0 }; return Java_ParseDouble(numericText) }(); _ = number
                     return inverted != GDInstructionOperands_Compare(number, parameters[2], this.Number(parameters[3]))
                 case "VariableChildExists2":
                     if this.Arguments.ContainsKey(parameters[0]) {
@@ -631,7 +631,7 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                     var argument string = fmt.Sprint(this.Arguments.GetOrDefault(this.Text(parameters[0]), "")); _ = argument
                     return inverted != GDInstructionOperands_Compare(strings.Compare(argument, this.Text(parameters[2])), parameters[1], 0)
                 case "TiledSpriteObject::Opacity":
-                    return inverted != GDInstructionOperands_Compare(this.Target(parameters[0]).GdObject.Opacity, parameters[1], this.Number(parameters[2]))
+                    return inverted != GDInstructionOperands_Compare(this.Target(parameters[0]).GDGameLayer_().GdObject.GDObject_().Opacity, parameters[1], this.Number(parameters[2]))
                 case "SceneVariableAsBoolean":
                     return inverted != (Java_Equals(true, this.Variables.Get(this.Scene, parameters[0])) == this.Truth(parameters[1]))
                 case "DepartScene":
@@ -643,25 +643,25 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                 case "CollisionNP":
                     return inverted != this.Collides(parameters[0], parameters[1])
                 case "FlippableCapability::FlippableBehavior::FlippedY", "FlippedY":
-                    return inverted != (this.Target(parameters[0]).GdObject.ScaleY < 0)
+                    return inverted != (this.Target(parameters[0]).GDGameLayer_().GdObject.GDObject_().ScaleY < 0.0)
                 case "FlippableCapability::FlippableBehavior::FlippedX", "FlippedX":
-                    return inverted != (this.Target(parameters[0]).GdObject.ScaleX < 0)
+                    return inverted != (this.Target(parameters[0]).GDGameLayer_().GdObject.GDObject_().ScaleX < 0.0)
                 case "Distance":
                     var dx float64 = this.Number(parameters[0] + ".CenterX()") - this.Number(parameters[1] + ".CenterX()"); _ = dx
                     var dy float64 = this.Number(parameters[0] + ".CenterY()") - this.Number(parameters[1] + ".CenterY()"); _ = dy
                     return inverted != (math.Hypot(float64(dx), float64(dy)) <= this.Number(parameters[2]))
                 case "ObjectVariableAsBoolean":
-                    var flag any = this.Variables.Get(this.Target(parameters[0]).GdObject, parameters[1]); _ = flag
+                    var flag any = this.Variables.Get(this.Target(parameters[0]).GDGameLayer_().GdObject, parameters[1]); _ = flag
                     return inverted != (Java_Equals(true, flag) == this.Truth(parameters[2]))
                 case "PosX", "PosY":
                     var position float64 = this.Number(parameters[0] + "." + type_[3:] + "()"); _ = position
                     return inverted != GDInstructionOperands_Compare(position, parameters[1], this.Number(parameters[2]))
                 case "BoundingBoxCenterX", "BoundingBoxLeft", "BoundingBoxRight", "BoundingBoxCenterY", "BoundingBoxTop", "BoundingBoxBottom":
-                    return inverted != GDInstructionOperands_Compare(GDInstructionOperands_Property(this.Target(parameters[0]).GdObject, type_), parameters[1], this.Number(parameters[2]))
+                    return inverted != GDInstructionOperands_Compare(GDInstructionOperands_Property(this.Target(parameters[0]).GDGameLayer_().GdObject, type_), parameters[1], this.Number(parameters[2]))
                 case "PickedInstancesCount":
                     return inverted != GDInstructionOperands_Compare(this.Layers(parameters[0]).Size(), parameters[1], this.Number(parameters[2]))
                 case "PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle":
-                    return inverted != this.Scene.Instructions.Platforms.Moving(this.Target(parameters[0]))
+                    return inverted != this.Scene.GDSceneGlobals_().Instructions.Platforms.Moving(this.Target(parameters[0]))
                 case "PlatformBehavior::CanJump":
                     return inverted != this.State.Platforms.CanJump(this.Target(parameters[0]))
                 case "PlatformBehavior::IsJumping":
@@ -672,15 +672,15 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                     break
             }
             if (type_ == "LayerVisible") {
-                var layer *GDGameLayer = this.Target("Object"); _ = layer
-                return inverted != (layer.IsVisible() && Java_Equals(layer.GdObject.GdLayerName, this.Text(parameters[1])))
+                var layer IGDGameLayer = this.Target("Object"); _ = layer
+                return inverted != (layer.IsVisible() && (layer.GDGameLayer_().GdObject.GDObject_().GdLayerName == this.Text(parameters[1])))
             }
             if (type_ == "Visible") {
                 return inverted != this.Target(parameters[0]).IsVisible()
             }
             if (type_ == "SourisX") || (type_ == "SourisY") {
                 var layer string = this.Text(parameters[3]); _ = layer
-                var coordinate float64 = func() float64 { if (type_ == "SourisX") { return this.Util.MouseX() + this.State.CameraLeft(layer) }; return this.Util.MouseY() + this.State.CameraTop(layer) }(); _ = coordinate
+                var coordinate float64 = float64(func() int { if (type_ == "SourisX") { return this.Util.MouseX() + this.State.CameraLeft(layer) }; return this.Util.MouseY() + this.State.CameraTop(layer) }()); _ = coordinate
                 return inverted != GDInstructionOperands_Compare(coordinate, parameters[1], this.Number(parameters[2]))
             }
             if (type_ == "SourisBouton") {
@@ -692,7 +692,7 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
             var property int = strings.LastIndex(type_, string("::Property")); _ = property
             if property > 0 {
                 var name string = this.PropertyPath(fmt.Sprint(this.Arguments.Get(parameters[1])), type_[property + 10:]); _ = name
-                var value any = this.Variables.Get(this.Target(parameters[0]).GdObject, name); _ = value
+                var value any = this.Variables.Get(this.Target(parameters[0]).GDGameLayer_().GdObject, name); _ = value
                 if len(parameters) == 2 {
                     return inverted != Java_Equals(true, value)
                 }
@@ -713,8 +713,8 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                 return inverted != GDInstructionOperands_Compare(Java_NumberDoubleValue((func() any { value := any(left); if value == nil { var zero any; return zero }; return value.(any) }())), parameters[1], this.Number(parameters[2]))
             }
             if ("Angle" == type_) {
-                var layer *GDGameLayer = func() *GDGameLayer { value := any(this.Arguments.Get(parameters[0])); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }(); _ = layer
-                return inverted != GDInstructionOperands_Compare(layer.GdObject.Angle(), parameters[1], this.Number(parameters[2]))
+                var layer IGDGameLayer = func() IGDGameLayer { value := any(this.Arguments.Get(parameters[0])); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
+                return inverted != GDInstructionOperands_Compare(layer.GDGameLayer_().GdObject.Angle(), parameters[1], this.Number(parameters[2]))
             }
             var instruction *GDInstruction = NewGDInstruction(this.Scene, this.Game, make([]IBasicArrayList, 0), type_, inverted, parameters); _ = instruction
             instruction.Arguments.PutAll(this.Arguments)
@@ -727,8 +727,8 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
     }
     
 
-    func (this *GDExtensionExpression_Frame) Overlap(a *GDGameLayer, b *GDGameLayer) bool {
-            return a != b && a.GdObject.X() < b.GdObject.X2() && a.GdObject.X2() > b.GdObject.X() && a.GdObject.Y() < b.GdObject.Y2() && a.GdObject.Y2() > b.GdObject.Y()
+    func (this *GDExtensionExpression_Frame) Overlap(a IGDGameLayer, b IGDGameLayer) bool {
+            return a != b && a.GDGameLayer_().GdObject.X() < b.GDGameLayer_().GdObject.X2() && a.GDGameLayer_().GdObject.X2() > b.GDGameLayer_().GdObject.X() && a.GDGameLayer_().GdObject.Y() < b.GDGameLayer_().GdObject.Y2() && a.GDGameLayer_().GdObject.Y2() > b.GDGameLayer_().GdObject.Y()
     }
     
 
@@ -736,34 +736,34 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
             if !this.Arguments.ContainsKey(first) {
                 return false
             }
-            var a *GDGameLayer = this.Target(first); _ = a
+            var a IGDGameLayer = this.Target(first); _ = a
             /* Otherwise - statement - ForEachStmt */
             return false
     }
     
 
-    func (this *GDExtensionExpression_Frame) Separate(a *GDGameLayer, b *GDGameLayer) {
+    func (this *GDExtensionExpression_Frame) Separate(a IGDGameLayer, b IGDGameLayer) {
             if !this.Overlap(a, b) {
                 return
             }
-            var left int = b.GdObject.X() - a.GdObject.X2(); _ = left
-            var right int = b.GdObject.X2() - a.GdObject.X(); _ = right
-            var top int = b.GdObject.Y() - a.GdObject.Y2(); _ = top
-            var bottom int = b.GdObject.Y2() - a.GdObject.Y(); _ = bottom
+            var left int = b.GDGameLayer_().GdObject.X() - a.GDGameLayer_().GdObject.X2(); _ = left
+            var right int = b.GDGameLayer_().GdObject.X2() - a.GDGameLayer_().GdObject.X(); _ = right
+            var top int = b.GDGameLayer_().GdObject.Y() - a.GDGameLayer_().GdObject.Y2(); _ = top
+            var bottom int = b.GDGameLayer_().GdObject.Y2() - a.GDGameLayer_().GdObject.Y(); _ = bottom
             var dx int = func() int { if max(left, -(left)) < max(right, -(right)) { return left }; return right }(); _ = dx
             var dy int = func() int { if max(top, -(top)) < max(bottom, -(bottom)) { return top }; return bottom }(); _ = dy
             var horizontal bool = max(dx, -(dx)) < max(dy, -(dy)); _ = horizontal
-            a.SetPosition(a.GdObject.X() + (func() int { if horizontal { return dx }; return 0 }()), a.GdObject.Y() + (func() int { if horizontal { return 0 }; return dy }()), a.GetZP())
+            a.SetPosition(a.GDGameLayer_().GdObject.X() + (func() int { if horizontal { return dx }; return 0 }()), a.GDGameLayer_().GdObject.Y() + (func() int { if horizontal { return 0 }; return dy }()), a.GetZP())
             a.UpdateGDObject(0)
     }
     
 
-    func (this *GDExtensionExpression_Frame) Target(name string) *GDGameLayer {
+    func (this *GDExtensionExpression_Frame) Target(name string) IGDGameLayer {
             var value any = this.Arguments.Get(name); _ = value
-            if !(func() bool { _, ok := any(value).(*GDGameLayer); return ok }()) {
+            if !(func() bool { _, ok := any(value).(IGDGameLayer); return ok }()) {
                 panic(errors.New(fmt.Sprint("Missing object " + name)))
             }
-            return func() *GDGameLayer { value := any(value); if value == nil { var zero *GDGameLayer; return zero }; return value.(*GDGameLayer) }()
+            return func() IGDGameLayer { value := any(value); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
     }
     
 
@@ -775,17 +775,17 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
     // throws Exception
     func (this *GDExtensionExpression_Frame) DefaultValue(key string, type_ string, value string) {
             var path string = this.PropertyPath(fmt.Sprint(this.Arguments.Get("Behavior")), key); _ = path
-            var owner *GDGameLayer = this.Target("Object"); _ = owner
-            if !this.Variables.Has(owner.GdObject, path) {
+            var owner IGDGameLayer = this.Target("Object"); _ = owner
+            if !this.Variables.Has(owner.GDGameLayer_().GdObject, path) {
                 var initial any; _ = initial
                 if (type_ == "Number") {
-                    initial = func() float64 { if (len(value) == 0) { return 0.0 }; return Java_ParseDouble(strings.ReplaceAll(value, string(','), string('.'))) }()
+                    initial = func() any { if (len(value) == 0) { return 0.0 }; return Java_ParseDouble(strings.ReplaceAll(value, string(','), string('.'))) }()
                 } else if (type_ == "Boolean") {
                     initial = fmt.Sprint(value)
                 } else {
                     initial = value
                 }
-                this.Variables.Set(owner.GdObject, path, initial)
+                this.Variables.Set(owner.GDGameLayer_().GdObject, path, initial)
             }
     }
     
@@ -797,13 +797,13 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
 
     // throws Exception
     func (this *GDExtensionExpression_Frame) HasBehaviorField(key string) bool {
-            return this.Arguments.ContainsKey("Behavior") && func() bool { _, ok := any(this.Arguments.Get("Object")).(*GDGameLayer); return ok }() && this.Variables.Has(this.Target("Object").GdObject, this.FieldPath(key))
+            return this.Arguments.ContainsKey("Behavior") && func() bool { _, ok := any(this.Arguments.Get("Object")).(IGDGameLayer); return ok }() && this.Variables.Has(this.Target("Object").GDGameLayer_().GdObject, this.FieldPath(key))
     }
     
 
     // throws Exception
     func (this *GDExtensionExpression_Frame) BehaviorField(key string) any {
-            return this.Variables.Get(this.Target("Object").GdObject, this.FieldPath(key))
+            return this.Variables.Get(this.Target("Object").GDGameLayer_().GdObject, this.FieldPath(key))
     }
     
 
@@ -818,7 +818,7 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
             }
             var dot int = strings.Index(expression, string('.')); _ = dot
             var separator int = strings.Index(expression, string("::")); _ = separator
-            if dot > 0 && separator > dot && strings.HasSuffix(expression, "()") && strings.Index(expression, string('(')) == len(expression) - 2 && func() bool { _, ok := any(this.Arguments.Get(expression[0:dot])).(*GDGameLayer); return ok }() && strings.Index(expression, string(' ')) < 0 && strings.Index(expression, string('+')) < 0 {
+            if dot > 0 && separator > dot && strings.HasSuffix(expression, "()") && strings.Index(expression, string('(')) == len(expression) - 2 && func() bool { _, ok := any(this.Arguments.Get(expression[0:dot])).(IGDGameLayer); return ok }() && strings.Index(expression, string(' ')) < 0 && strings.Index(expression, string('+')) < 0 {
                 return fmt.Sprint(this.Property(strings.ReplaceAll(expression, string("::this.gdUtil."), string("::"))))
             }
             return this.GDInstructionOperands.Text(value)
@@ -831,7 +831,7 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
             var marker int = strings.Index(expression, string("::")); _ = marker
             var name string = expression[dot + 1:marker]; _ = name
             var behavior string = fmt.Sprint(this.Arguments.GetOrDefault(name, name)); _ = behavior
-            var owner *GDGameLayer = this.Target(expression[0:dot]); _ = owner
+            var owner IGDGameLayer = this.Target(expression[0:dot]); _ = owner
             var member string = expression[marker + 2:len(expression) - 2]; _ = member
             if ("PlayingCard" == behavior) || (("Behavior" == name) && ("PlayingCard" == this.BehaviorType)) {
                 if ("Value" == member) || ("SuiteId" == member) || ("Id" == member) {
@@ -842,10 +842,10 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                 return this.State.Platforms.MaximumSpeed(owner)
             }
             if strings.HasPrefix(member, "Property") {
-                return this.Variables.Get(owner.GdObject, this.PropertyPath(behavior, member[8:]))
+                return this.Variables.Get(owner.GDGameLayer_().GdObject, this.PropertyPath(behavior, member[8:]))
             }
             var type_ string = func() string { if ("Behavior" == name) && !(len(this.BehaviorType) == 0) { return this.BehaviorType }; return behavior }(); _ = type_
-            var node *GDNode = this.Game.ExtensionNode(this.Extension + "__" + type_ + "__" + member + "GDNode", this.Registry); _ = node
+            var node IGDNode = this.Game.ExtensionNode(this.Extension + "__" + type_ + "__" + member + "GDNode", this.Registry); _ = node
             node.ProcessExtensionParams([]any{this, owner, behavior}, make([]int, 3), make([]int64, 3), make([]float32, 3))
             return node.GetReturnValue()
     }
@@ -869,15 +869,15 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
             if strings.HasPrefix(expression, "RandomFloatInRange(") && strings.HasSuffix(expression, ")") {
                 var args string = expression[19:len(expression) - 1]; _ = args
                 var split int = GDInstructionOperands_Operator(args, ","); _ = split
-                return this.Util.RandomFloatInRange(this.Number(args[0:split]), this.Number(args[split + 1:]))
+                return float64(this.Util.RandomFloatInRange(this.Number(args[0:split]), this.Number(args[split + 1:])))
             }
             if strings.HasPrefix(expression, "max(") && strings.HasSuffix(expression, ")") {
                 var args string = expression[4:len(expression) - 1]; _ = args
                 var split int = GDInstructionOperands_Operator(args, ","); _ = split
-                return float64(max(this.Number(args[0:split]), this.Number(args[split + 1:])))
+                return max(this.Number(args[0:split]), this.Number(args[split + 1:]))
             }
             var dot int = strings.Index(expression, string('.')); _ = dot
-            if dot > 0 && strings.Index(expression, string("::")) > dot && func() bool { _, ok := any(this.Arguments.Get(expression[0:dot])).(*GDGameLayer); return ok }() && strings.HasSuffix(expression, "()") && strings.Index(expression, string('(')) == len(expression) - 2 && strings.Index(expression, string('*')) < 0 && strings.Index(expression, string('/')) < 0 && strings.Index(expression, string('+')) < 0 && strings.Index(expression, string('-')) < 0 {
+            if dot > 0 && strings.Index(expression, string("::")) > dot && func() bool { _, ok := any(this.Arguments.Get(expression[0:dot])).(IGDGameLayer); return ok }() && strings.HasSuffix(expression, "()") && strings.Index(expression, string('(')) == len(expression) - 2 && strings.Index(expression, string('*')) < 0 && strings.Index(expression, string('/')) < 0 && strings.Index(expression, string('+')) < 0 && strings.Index(expression, string('-')) < 0 {
                 return Java_NumberDoubleValue((func() any { value := any(this.Property(expression)); if value == nil { var zero any; return zero }; return value.(any) }()))
             }
             return this.GDInstructionOperands.Number(expression)
@@ -894,7 +894,7 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
 
     // throws Exception
     func (this *GDExtensionExpression_Frame) Draw(kind string, args []string) {
-            var drawing *GDPrimitiveDrawing = func() *GDPrimitiveDrawing { value := any(this.Target(args[0]).PrimitiveDrawing); if value == nil { var zero *GDPrimitiveDrawing; return zero }; return value.(*GDPrimitiveDrawing) }(); _ = drawing
+            var drawing *GDPrimitiveDrawing = func() *GDPrimitiveDrawing { value := any(this.Target(args[0]).GDGameLayer_().PrimitiveDrawing); if value == nil { var zero *GDPrimitiveDrawing; return zero }; return value.(*GDPrimitiveDrawing) }(); _ = drawing
             switch kind {
                 case "FillOpacity":
                     this.Opacity = int(this.Number(args[2]))
@@ -979,9 +979,9 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                     this.Target(parameters[0]).TextStyle().Size = max(1, int(this.Number(parameters[2])))
                     return
                 case "TextObject::String":
-                    var label *GDGameLayer = this.Target(parameters[0]); _ = label
+                    var label IGDGameLayer = this.Target(parameters[0]); _ = label
                     var content string = this.Text(parameters[2]); _ = content
-                    label.SetText(func() string { if ("+" == parameters[1]) { return fmt.Sprint(label.Text()) + content }; return content }())
+                    label.SetText(func() string { if ("+" == parameters[1]) { return label.Text() + content }; return content }())
                     return
                 case "TiledSpriteObject::Opacity", "SetX", "SetY":
                     var eventAction string = func() string { if (type_ == "SetX") { return "MettreX" }; return func() string { if (type_ == "SetY") { return "MettreY" }; return func() string { if (type_ == "TiledSpriteObject::Opacity") { return "Opacity" }; return type_ }() }() }(); _ = eventAction
@@ -994,20 +994,20 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                     action.Execute()
                     return
                 case "RotateTowardAngle":
-                    var turning *GDGameLayer = this.Target(parameters[0]); _ = turning
-                    var difference float64 = math.IEEEremainder(this.Number(parameters[1]) - float64(turning.GdObject.Angle()), 360.0); _ = difference
-                    var speedLimit float64 = float64(max(this.Number(parameters[2]), -(this.Number(parameters[2])))); _ = speedLimit
-                    var maxTurn float64 = func() float64 { if speedLimit == 0.0 { return 180 }; return speedLimit * float64(this.Util.TimeDelta()) }(); _ = maxTurn
-                    this.State.EventForces.Rotate(turning, max(-maxTurn, float64(min(maxTurn, difference))))
+                    var turning IGDGameLayer = this.Target(parameters[0]); _ = turning
+                    var difference float64 = math.Remainder(float64(this.Number(parameters[1]) - float64(turning.GDGameLayer_().GdObject.Angle())), float64(360.0)); _ = difference
+                    var speedLimit float64 = max(this.Number(parameters[2]), -(this.Number(parameters[2]))); _ = speedLimit
+                    var maxTurn float64 = func() float64 { if speedLimit == 0.0 { return 180.0 }; return speedLimit * this.Util.TimeDelta() }(); _ = maxTurn
+                    this.State.EventForces.Rotate(turning, max(-maxTurn, min(maxTurn, difference)))
                     return
                 case "SetAngle":
-                    var rotated *GDGameLayer = this.Target(parameters[0]); _ = rotated
-                    rotated.GdObject.SetAngle(int16(int64(math.Floor(float64(this.Number(parameters[2])) + 0.5))), rotated)
+                    var rotated IGDGameLayer = this.Target(parameters[0]); _ = rotated
+                    rotated.GDGameLayer_().GdObject.SetAngle(int16(int64(math.Floor(float64(this.Number(parameters[2])) + 0.5))), rotated)
                     return
                 case "AddForceTowardPosition", "RotateTowardPosition":
-                    var aimed *GDGameLayer = this.Target(parameters[0]); _ = aimed
-                    var dx float64 = this.Number(parameters[1]) - float64(aimed.GdObject.CenterX()); _ = dx
-                    var dy float64 = this.Number(parameters[2]) - float64(aimed.GdObject.CenterY()); _ = dy
+                    var aimed IGDGameLayer = this.Target(parameters[0]); _ = aimed
+                    var dx float64 = this.Number(parameters[1]) - float64(aimed.GDGameLayer_().GdObject.CenterX()); _ = dx
+                    var dy float64 = this.Number(parameters[2]) - float64(aimed.GDGameLayer_().GdObject.CenterY()); _ = dy
                     if dx == 0.0 && dy == 0.0 {
                         return
                     }
@@ -1015,11 +1015,11 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                     if ("AddForceTowardPosition" == type_) {
                         this.State.EventForces.Add(aimed, direction, this.Number(parameters[3]))
                     } else {
-                        var current float64 = aimed.GdObject.Angle(); _ = current
-                        var speed float64 = float64(max(this.Number(parameters[3]), -(this.Number(parameters[3])))); _ = speed
-                        var limit float64 = func() float64 { if speed == 0.0 { return 180 }; return speed * float64(this.Util.TimeDelta()) }(); _ = limit
-                        var turn float64 = math.IEEEremainder(direction - current, 360); _ = turn
-                        aimed.GdObject.SetAngle(int16(int64(math.Floor(float64(current + float64(max(-limit, float64(min(limit, turn))))) + 0.5))), aimed)
+                        var current float64 = float64(aimed.GDGameLayer_().GdObject.Angle()); _ = current
+                        var speed float64 = max(this.Number(parameters[3]), -(this.Number(parameters[3]))); _ = speed
+                        var limit float64 = func() float64 { if speed == 0.0 { return 180.0 }; return speed * this.Util.TimeDelta() }(); _ = limit
+                        var turn float64 = math.Remainder(float64(direction - current), float64(360)); _ = turn
+                        aimed.GDGameLayer_().GdObject.SetAngle(int16(int64(math.Floor(float64(current + float64(max(-limit, min(limit, turn)))) + 0.5))), aimed)
                     }
                     return
                 case "AddForceAL":
@@ -1030,14 +1030,14 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                     return
                 case "SetNumberVariable":
                     if this.HasBehaviorField(parameters[0]) {
-                        this.Assign(this.Target("Object").GdObject, this.FieldPath(parameters[0]), parameters[1], parameters[2])
+                        this.Assign(this.Target("Object").GDGameLayer_().GdObject, this.FieldPath(parameters[0]), parameters[1], parameters[2])
                         return
                     }
                     this.Assign(parameters[0], parameters[1], parameters[2])
                     return
                 case "SetBooleanVariable":
                     if this.HasBehaviorField(parameters[0]) {
-                        this.Variables.Set(this.Target("Object").GdObject, this.FieldPath(parameters[0]), this.Truth(parameters[1]))
+                        this.Variables.Set(this.Target("Object").GDGameLayer_().GdObject, this.FieldPath(parameters[0]), this.Truth(parameters[1]))
                         return
                     }
                     break
@@ -1048,7 +1048,7 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                     }
                     if this.HasBehaviorField(parameters[0]) {
                         var prefix string = func() string { if ("+" == parameters[1]) { return fmt.Sprint(this.BehaviorField(parameters[0])) }; return "" }(); _ = prefix
-                        this.Variables.Set(this.Target("Object").GdObject, this.FieldPath(parameters[0]), prefix + fmt.Sprint(this.Text(parameters[2])))
+                        this.Variables.Set(this.Target("Object").GDGameLayer_().GdObject, this.FieldPath(parameters[0]), prefix + this.Text(parameters[2]))
                         return
                     }
                     break
@@ -1076,7 +1076,7 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                     {
                         var path string = this.IndexedPath(parameters[0]); _ = path
                         var before string = func() string { if ("+" == parameters[1]) && this.Variables.Has(this.Game, path) { return fmt.Sprint(this.Variables.Get(this.Game, path)) }; return "" }(); _ = before
-                        this.Variables.Set(this.Game, path, before + fmt.Sprint(this.Text(parameters[2])))
+                        this.Variables.Set(this.Game, path, before + this.Text(parameters[2]))
                         return
                     }
                 fallthrough
@@ -1110,17 +1110,17 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                     if !this.Factories.ContainsKey(name) {
                         panic(errors.New(fmt.Sprint("No creation binding for " + name)))
                     }
-                    var created *GDGameLayer = this.Factories.Get(name).Create(this.State, int(this.Number(parameters[2])), int(this.Number(parameters[3])), this.Text(parameters[4])); _ = created
+                    var created IGDGameLayer = this.Factories.Get(name).Create(this.State, int(this.Number(parameters[2])), int(this.Number(parameters[3])), this.Text(parameters[4])); _ = created
                     this.Layers(name).Add(created)
                     this.Select(name, created)
                     return
                 case "ChangeWidth", "ChangeHeight":
-                    var target *GDGameLayer = this.Target(parameters[0]); _ = target
+                    var target IGDGameLayer = this.Target(parameters[0]); _ = target
                     var size int = int(this.Number(parameters[2])); _ = size
                     if !("=" == parameters[1]) {
                         panic(errors.New(fmt.Sprint(type_ + " " + parameters[1])))
                     }
-                    target.GdObject.UpdateSize(func() any { if (type_ == "ChangeWidth") { return size }; return target.GdObject.Width }(), func() any { if (type_ == "ChangeHeight") { return size }; return target.GdObject.Height }())
+                    target.GDGameLayer_().GdObject.UpdateSize(func() int { if (type_ == "ChangeWidth") { return size }; return target.GDGameLayer_().GdObject.GDObject_().Width }(), func() int { if (type_ == "ChangeHeight") { return size }; return target.GDGameLayer_().GdObject.GDObject_().Height }())
                     target.UpdateSize()
                     return
                 case "Delete":
@@ -1147,19 +1147,19 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                     this.State.Platforms.JumpThrough(this.Target(parameters[0]), ("Jumpthru" == this.Text(parameters[2])))
                     return
                 case "SetBooleanObjectVariable", "SetObjectVariableAsBoolean":
-                    this.Variables.Set(this.Target(parameters[0]).GdObject, parameters[1], this.Truth(parameters[2]))
+                    this.Variables.Set(this.Target(parameters[0]).GDGameLayer_().GdObject, parameters[1], this.Truth(parameters[2]))
                     return
                 case "SeparateFromObjects":
                     /* Otherwise - statement - ForEachStmt */
                     return
                 case "SetStringObjectVariable":
-                    var ownerLayer *GDGameLayer = this.Target(parameters[0]); _ = ownerLayer
+                    var ownerLayer IGDGameLayer = this.Target(parameters[0]); _ = ownerLayer
                     var fieldName string = this.IndexedPath(parameters[1]); _ = fieldName
-                    var prefix string = func() string { if ("+" == parameters[2]) && this.Variables.Has(ownerLayer.GdObject, fieldName) { return fmt.Sprint(this.Variables.Get(ownerLayer.GdObject, fieldName)) }; return "" }(); _ = prefix
-                    this.Variables.Set(ownerLayer.GdObject, fieldName, prefix + fmt.Sprint(this.Text(parameters[3])))
+                    var prefix string = func() string { if ("+" == parameters[2]) && this.Variables.Has(ownerLayer.GDGameLayer_().GdObject, fieldName) { return fmt.Sprint(this.Variables.Get(ownerLayer.GDGameLayer_().GdObject, fieldName)) }; return "" }(); _ = prefix
+                    this.Variables.Set(ownerLayer.GDGameLayer_().GdObject, fieldName, prefix + this.Text(parameters[3]))
                     return
                 case "SetNumberObjectVariable", "ModVarObjet":
-                    this.Assign(this.Target(parameters[0]).GdObject, parameters[1], parameters[2], parameters[3])
+                    this.Assign(this.Target(parameters[0]).GDGameLayer_().GdObject, parameters[1], parameters[2], parameters[3])
                     return
                 default:
                     break
@@ -1178,13 +1178,13 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                 if strings.HasPrefix(member, "SetProperty") && len(parameters) == 3 {
                     var behavior string = fmt.Sprint(this.Arguments.GetOrDefault(parameters[1], parameters[1])); _ = behavior
                     var path string = this.PropertyPath(behavior, member[len("SetProperty"):]); _ = path
-                    this.Variables.Set(this.Target(parameters[0]).GdObject, path, this.Truth(parameters[2]))
+                    this.Variables.Set(this.Target(parameters[0]).GDGameLayer_().GdObject, path, this.Truth(parameters[2]))
                     return
                 }
                 if strings.HasPrefix(member, "SetProperty") && len(parameters) == 4 {
                     var behavior string = fmt.Sprint(this.Arguments.GetOrDefault(parameters[1], parameters[1])); _ = behavior
                     var path string = this.PropertyPath(behavior, member[len("SetProperty"):]); _ = path
-                    var owner any = this.Target(parameters[0]).GdObject; _ = owner
+                    var owner any = this.Target(parameters[0]).GDGameLayer_().GdObject; _ = owner
                     if func() bool { _, ok := any(this.Variables.Get(owner, path)).(string); return ok }() {
                         this.Variables.Set(owner, path, this.Text(parameters[3]))
                     } else {
@@ -1193,7 +1193,7 @@ func (this *GDExtensionExpression_Frame) Assign(args ...any) {
                     return
                 }
                 if len(parameters) >= 4 && (parameters[2] == "=") {
-                    var node *GDNode = this.Game.ExtensionNode(strings.ReplaceAll(type_, string("::"), string("__")) + "GDNode", this.Registry); _ = node
+                    var node IGDNode = this.Game.ExtensionNode(strings.ReplaceAll(type_, string("::"), string("__")) + "GDNode", this.Registry); _ = node
                     var objects []any = []any{this, this.Target(parameters[0]), parameters[1], fmt.Sprint(this.Number(parameters[3]))}; _ = objects
                     node.ProcessExtensionParams(objects, make([]int, 4), make([]int64, 4), make([]float32, 4))
                     return

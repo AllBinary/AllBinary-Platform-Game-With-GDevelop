@@ -41,7 +41,7 @@ type GDChatBubble struct {
     Height int
     Style *GDRichText
     NameStyle *GDRichText
-    NameLayers []*GDGameLayer
+    NameLayers []IGDGameLayer
     Pixels []int
     Heading []int
 }
@@ -60,7 +60,7 @@ func (this *GDChatBubble) initFields() {
     
     this.Style = NewGDRichText()
     this.NameStyle = NewGDRichText()
-    this.NameLayers = make([]*GDGameLayer, 0)
+    this.NameLayers = make([]IGDGameLayer, 0)
     this.Pixels = make([]int, 0)
     this.Heading = make([]int, 0)
 }
@@ -70,7 +70,7 @@ func NewGDChatBubble(background string, tag string) *GDChatBubble {
     this := &GDChatBubble{}
     this.initFields()
         this.Background = GDRichText_Rgb(background)
-        this.Tag = func() string { if (len(tag) == 0) { return this.Background }; return GDRichText_Rgb(tag) }()
+        this.Tag = func() int { if (len(tag) == 0) { return this.Background }; return GDRichText_Rgb(tag) }()
     return this
 }
 
@@ -86,18 +86,18 @@ func (this *GDChatBubble) Update(x int, y int, message string, title string) {
 }
 
 
-func (this *GDChatBubble) NameLayer(layer *GDGameLayer) {
+func (this *GDChatBubble) NameLayer(layer IGDGameLayer) {
         if len(this.NameLayers) == 0 || this.NameLayers[0] != layer {
-            this.NameLayers = []*GDGameLayer{layer}
+            this.NameLayers = []IGDGameLayer{layer}
         }
 }
 
 
-func (this *GDChatBubble) Paint(graphics IGraphics, layer *GDGameLayer) {
+func (this *GDChatBubble) Paint(graphics IGraphics, layer IGDGameLayer) {
         this.Style.Size = func() int { if len(this.Lines) > 4 { return 16 }; return 20 }()
         this.Style.Color = 0
-        var w int = max(100, layer.GdObject.Width + 48); _ = w
-        var h int = max(60, layer.GdObject.Height + 36); _ = h
+        var w int = max(100, layer.GDGameLayer_().GdObject.GDObject_().Width + 48); _ = w
+        var h int = max(60, layer.GDGameLayer_().GdObject.GDObject_().Height + 36); _ = h
         var px int = this.X - 32; _ = px
         var py int = this.Y - 24 - h; _ = py
         if w != this.Width || h != this.Height {

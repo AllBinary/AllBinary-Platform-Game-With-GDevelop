@@ -43,7 +43,7 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TempMovementBehaviorFactory struct {
-    MovementBehavior *TempMovementBehavior
+    MovementBehavior ITempMovementBehavior
 }
 
 var TempMovementBehaviorFactory_Instance *TempMovementBehaviorFactory = NewTempMovementBehaviorFactory()

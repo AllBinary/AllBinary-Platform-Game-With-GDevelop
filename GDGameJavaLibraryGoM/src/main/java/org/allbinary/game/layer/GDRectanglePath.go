@@ -68,8 +68,8 @@ func NewGDRectanglePath(args ...any) *GDRectanglePath {
         if len(args) == 0 {
             return NewGDRectanglePath_1()
         }
-        if len(args) == 8 && Java_IsArg[*GDGameLayer](args[0], pass) && Java_IsArg[float64](args[1], pass) && Java_IsArg[float64](args[2], pass) && Java_IsArg[float64](args[3], pass) && Java_IsArg[float64](args[4], pass) && Java_IsArg[bool](args[5], pass) && Java_IsArg[string](args[6], pass) && Java_IsArg[string](args[7], pass) {
-            return NewGDRectanglePath_2(Java_Arg[*GDGameLayer](args[0]), Java_Arg[float64](args[1]), Java_Arg[float64](args[2]), Java_Arg[float64](args[3]), Java_Arg[float64](args[4]), Java_Arg[bool](args[5]), Java_Arg[string](args[6]), Java_Arg[string](args[7]))
+        if len(args) == 8 && Java_IsArg[IGDGameLayer](args[0], pass) && Java_IsArg[float64](args[1], pass) && Java_IsArg[float64](args[2], pass) && Java_IsArg[float64](args[3], pass) && Java_IsArg[float64](args[4], pass) && Java_IsArg[bool](args[5], pass) && Java_IsArg[string](args[6], pass) && Java_IsArg[string](args[7], pass) {
+            return NewGDRectanglePath_2(Java_Arg[IGDGameLayer](args[0]), Java_Arg[float64](args[1]), Java_Arg[float64](args[2]), Java_Arg[float64](args[3]), Java_Arg[float64](args[4]), Java_Arg[bool](args[5]), Java_Arg[string](args[6]), Java_Arg[string](args[7]))
         }
     }
     panic("No Java overload of new GDRectanglePath for the arguments")
@@ -81,7 +81,7 @@ func NewGDRectanglePath_1() *GDRectanglePath {
 }
 
 
-func NewGDRectanglePath_2(layer *GDGameLayer, width float64, height float64, horizontal float64, vertical float64, clockwise bool, corner string, easing string) *GDRectanglePath {
+func NewGDRectanglePath_2(layer IGDGameLayer, width float64, height float64, horizontal float64, vertical float64, clockwise bool, corner string, easing string) *GDRectanglePath {
     this := &GDRectanglePath{}
     this.initFields()
         this.PreviousX = layer.GetXP()
@@ -90,8 +90,8 @@ func NewGDRectanglePath_2(layer *GDGameLayer, width float64, height float64, hor
         this.Top = float64(this.PreviousY) - (func() float64 { if strings.HasPrefix(corner, "Bottom") { return height }; return 0.0 }())
         this.Right = this.Left + width
         this.Bottom = this.Top + height
-        this.Horizontal = float64(max(0.001, horizontal))
-        this.Vertical = float64(max(0.001, vertical))
+        this.Horizontal = max(0.001, horizontal)
+        this.Vertical = max(0.001, vertical)
         this.Clockwise = clockwise
         this.Easing = easing
         this.Corner(corner)
@@ -225,10 +225,10 @@ func (this *GDRectanglePath) Set(property string, value float64) {
                 this.Bottom = value
                 break
             case "SetHorizontalEdgeDuration":
-                this.Horizontal = float64(max(0.001, value))
+                this.Horizontal = max(0.001, value)
                 break
             case "SetVerticalEdgeDuration":
-                this.Vertical = float64(max(0.001, value))
+                this.Vertical = max(0.001, value)
                 break
             default:
                 panic(errors.New(fmt.Sprint(property)))
@@ -253,7 +253,7 @@ func (this *GDRectanglePath) Ease(t float64) float64 {
 
 
 // throws Exception
-func (this *GDRectanglePath) Step(layer *GDGameLayer, millis int64) {
+func (this *GDRectanglePath) Step(layer IGDGameLayer, millis int64) {
         if Java_SameObject(this, GDRectanglePath_EMPTY) {
             return
         }
@@ -289,8 +289,8 @@ func (this *GDRectanglePath) Step(layer *GDGameLayer, millis int64) {
         }
         this.PreviousX = int(int64(math.Floor(float64(x) + 0.5)))
         this.PreviousY = int(int64(math.Floor(float64(y) + 0.5)))
-        layer.GdObject.SetX(this.PreviousX)
-        layer.GdObject.SetY(this.PreviousY)
+        layer.GDGameLayer_().GdObject.SetX(this.PreviousX)
+        layer.GDGameLayer_().GdObject.SetY(this.PreviousY)
         layer.UpdatePosition()
         this.Progress += float64(int64((func() int { if this.Clockwise { return 1 }; return -1 }())) * millis) / (1000.0 * this.Duration())
         this.Progress -= math.Floor(float64(this.Progress))

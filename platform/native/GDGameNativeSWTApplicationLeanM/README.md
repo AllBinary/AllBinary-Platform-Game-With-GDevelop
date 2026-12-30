@@ -22,3 +22,13 @@ mvn.cmd -o "-Ddesktop.build=$output" -Psilent-test "-Dsilent.wavs=$silentWavs" e
 The optional `lean.objectCache` directory can be shared by builds that
 use the same toolchain. The module name includes a source digest. A
 runtime fingerprint invalidates stale object entries.
+
+The shared projects `worklean/j2me/J2SECollectionsLeanM` and
+`worklean/j2me/J2SESwtImageLeanM` provide queues, identity maps and
+opaque SWT image scaling. Keep `ImageScale.lean` ahead of `ImageData.lean`
+in the desktop source list so its runtime handler registers first.
+Unsupported pixel layouts use SWT's converted implementation.
+
+The first round renders at 1280 × 720 and accepts movement and firing.
+The transition back to the title exhausted the 5,300 MiB test process
+limit after a score of 22. Restart and performance parity remain open.

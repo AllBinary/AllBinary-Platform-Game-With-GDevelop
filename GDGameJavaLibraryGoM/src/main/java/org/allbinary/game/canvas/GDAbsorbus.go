@@ -41,7 +41,7 @@ func NewGDAbsorbus() *GDAbsorbus {
 }
 
 
-func GDAbsorbus_Selected(candidates *ArrayList, picked []*GDGameLayer, slot int, newest bool) *GDGameLayer {
+func GDAbsorbus_Selected(candidates *ArrayList, picked []IGDGameLayer, slot int, newest bool) IGDGameLayer {
         if slot >= 0 && slot < len(picked) && candidates.Contains(picked[slot]) {
             return picked[slot]
         }
@@ -51,7 +51,7 @@ func GDAbsorbus_Selected(candidates *ArrayList, picked []*GDGameLayer, slot int,
 
 
 // throws Exception
-func GDAbsorbus_Execute(data *GDInstruction, action string, picked []*GDGameLayer, sourceSlot int, targetSlot int) bool {
+func GDAbsorbus_Execute(data *GDInstruction, action string, picked []IGDGameLayer, sourceSlot int, targetSlot int) bool {
         var place bool = (action == "Absorbus::PlaceImage"); _ = place
         var remove bool = (action == "Absorbus::RemoveWithImage"); _ = remove
         var sources *ArrayList = NewArrayList(); _ = sources
@@ -61,7 +61,7 @@ func GDAbsorbus_Execute(data *GDInstruction, action string, picked []*GDGameLaye
         if sources.IsEmpty() || targets.IsEmpty() {
             return false
         }
-        var first *GDGameLayer = GDAbsorbus_Selected(sources, picked, sourceSlot, place); _ = first
+        var first IGDGameLayer = GDAbsorbus_Selected(sources, picked, sourceSlot, place); _ = first
         if first.IsDestroyed() {
             return false
         }
@@ -73,34 +73,34 @@ func GDAbsorbus_Execute(data *GDInstruction, action string, picked []*GDGameLaye
             }
             return attached
         }
-        var second *GDGameLayer = GDAbsorbus_Selected(targets, picked, targetSlot, place); _ = second
+        var second IGDGameLayer = GDAbsorbus_Selected(targets, picked, targetSlot, place); _ = second
         if second == first || second.IsDestroyed() {
             return false
         }
         if place {
-            var scale float32 = first.GdObject.Width / GDAbsorbus_REFERENCE_DIAMETER; _ = scale
-            second.GdObject.ScaleX = scale
-            second.GdObject.ScaleY = scale
+            var scale float32 = float32(first.GDGameLayer_().GdObject.GDObject_().Width) / GDAbsorbus_REFERENCE_DIAMETER; _ = scale
+            second.GDGameLayer_().GdObject.GDObject_().ScaleX = scale
+            second.GDGameLayer_().GdObject.GDObject_().ScaleY = scale
             second.SetScalable()
-            GDAbsorbus_Center(second, first.GdObject.CenterX(), first.GdObject.CenterY())
+            GDAbsorbus_Center(second, first.GDGameLayer_().GdObject.CenterX(), first.GDGameLayer_().GdObject.CenterY())
             return true
         }
         var physics *GDPhysicsWorld = data.State.Physics(); _ = physics
         if !physics.Ready() {
             return false
         }
-        var dx float64 = second.GdObject.CenterX() - first.GdObject.CenterX(); _ = dx
-        var dy float64 = second.GdObject.CenterY() - first.GdObject.CenterY(); _ = dy
-        var vx float64 = physics.Velocity(first, true); _ = vx
-        var vy float64 = physics.Velocity(first, false); _ = vy
-        var otherX float64 = physics.Velocity(second, true); _ = otherX
-        var otherY float64 = physics.Velocity(second, false); _ = otherY
+        var dx float64 = float64(second.GDGameLayer_().GdObject.CenterX() - first.GDGameLayer_().GdObject.CenterX()); _ = dx
+        var dy float64 = float64(second.GDGameLayer_().GdObject.CenterY() - first.GDGameLayer_().GdObject.CenterY()); _ = dy
+        var vx float64 = physics.Velocity(first, true).(float64); _ = vx
+        var vy float64 = physics.Velocity(first, false).(float64); _ = vy
+        var otherX float64 = physics.Velocity(second, true).(float64); _ = otherX
+        var otherY float64 = physics.Velocity(second, false).(float64); _ = otherY
         if (action == "Absorbus::AreGoingNearer") {
             return dx * (vx - otherX) + dy * (vy - otherY) > 0.0
         }
-        var diameter float64 = float64(first.GdObject.Width); _ = diameter
-        var other float64 = float64(second.GdObject.Width); _ = other
-        var reduced float64 = float64(max(0.0, 2.0 * math.Hypot(float64(dx), float64(dy)) - diameter)); _ = reduced
+        var diameter float64 = float64(first.GDGameLayer_().GdObject.GDObject_().Width); _ = diameter
+        var other float64 = float64(second.GDGameLayer_().GdObject.GDObject_().Width); _ = other
+        var reduced float64 = max(0.0, 2.0 * math.Hypot(float64(dx), float64(dy)) - diameter); _ = reduced
         if reduced >= other || diameter <= 0.0 {
             return false
         }
@@ -115,19 +115,19 @@ func GDAbsorbus_Execute(data *GDInstruction, action string, picked []*GDGameLaye
 
 
 // throws Exception
-func GDAbsorbus_Center(layer *GDGameLayer, x int, y int) {
-        layer.SetPosition(layer.GetXP() + x - layer.GdObject.CenterX(), layer.GetYP() + y - layer.GdObject.CenterY(), layer.GetZP())
+func GDAbsorbus_Center(layer IGDGameLayer, x int, y int) {
+        layer.SetPosition(layer.GetXP() + x - layer.GDGameLayer_().GdObject.CenterX(), layer.GetYP() + y - layer.GDGameLayer_().GdObject.CenterY(), layer.GetZP())
         layer.UpdateGDObject(0)
 }
 
 
 // throws Exception
-func GDAbsorbus_Resize(physics *GDPhysicsWorld, layer *GDGameLayer, size int) {
-        var anyType *GDObject = layer.GdObject; _ = anyType
+func GDAbsorbus_Resize(physics *GDPhysicsWorld, layer IGDGameLayer, size int) {
+        var anyType IGDObject = layer.GDGameLayer_().GdObject; _ = anyType
         var x int = anyType.CenterX(); _ = x
         var y int = anyType.CenterY(); _ = y
-        anyType.ScaleX *= float32(size) / float32(max(1, anyType.Width))
-        anyType.ScaleY *= float32(size) / float32(max(1, anyType.Height))
+        anyType.GDObject_().ScaleX *= float32(size) / float32(max(1, anyType.GDObject_().Width))
+        anyType.GDObject_().ScaleY *= float32(size) / float32(max(1, anyType.GDObject_().Height))
         anyType.UpdateSize(size, size)
         layer.UpdateSize()
         layer.SetScalable()

@@ -60,7 +60,7 @@ func GDSliderAnimationBehaviorFactory_GetInstance() *GDSliderAnimationBehaviorFa
 }
 
 
-func (this *GDSliderAnimationBehaviorFactory) Create() *GDAnimationBehaviorBase {
+func (this *GDSliderAnimationBehaviorFactory) Create() IGDAnimationBehaviorBase {
         return NewGDSliderAnimationBehavior()
 }
 

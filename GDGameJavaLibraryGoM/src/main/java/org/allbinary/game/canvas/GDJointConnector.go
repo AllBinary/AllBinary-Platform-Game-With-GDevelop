@@ -82,13 +82,13 @@ func (this *GDJointConnector) Configure(distance float64, frequency float64, dam
 }
 
 
-func GDJointConnector_Contains(area *GDObject, point *GDObject) bool {
+func GDJointConnector_Contains(area IGDObject, point IGDObject) bool {
         var angle float64 = (float64(area.Angle()) * math.Pi / 180); _ = angle
         var cos float64 = math.Cos(float64(angle)); _ = cos
         var sin float64 = math.Sin(float64(angle)); _ = sin
-        var dx float64 = point.CenterX() - area.CenterX(); _ = dx
-        var dy float64 = point.CenterY() - area.CenterY(); _ = dy
-        return max(dx * cos + dy * sin, -(dx * cos + dy * sin)) <= area.Width * 0.5 && max(dy * cos - dx * sin, -(dy * cos - dx * sin)) <= area.Height * 0.5
+        var dx float64 = float64(point.CenterX() - area.CenterX()); _ = dx
+        var dy float64 = float64(point.CenterY() - area.CenterY()); _ = dy
+        return max(dx * cos + dy * sin, -(dx * cos + dy * sin)) <= float64(area.GDObject_().Width) * 0.5 && max(dy * cos - dx * sin, -(dy * cos - dx * sin)) <= float64(area.GDObject_().Height) * 0.5
 }
 
 
@@ -98,14 +98,14 @@ func GDJointConnector_Number(value float64) string {
 
 
 // throws Exception
-func (this *GDJointConnector) Create(data *GDInstruction, operation string, marker *GDGameLayer, first *GDGameLayer, second *GDGameLayer, commonAnchor bool) int {
-        var a *GDObject = func() *GDObject { if commonAnchor { return marker.GdObject }; return first.GdObject }(); _ = a
-        var b *GDObject = func() *GDObject { if commonAnchor { return marker.GdObject }; return second.GdObject }(); _ = b
+func (this *GDJointConnector) Create(data *GDInstruction, operation string, marker IGDGameLayer, first IGDGameLayer, second IGDGameLayer, commonAnchor bool) int {
+        var a IGDObject = func() IGDObject { if commonAnchor { return marker.GDGameLayer_().GdObject }; return first.GDGameLayer_().GdObject }(); _ = a
+        var b IGDObject = func() IGDObject { if commonAnchor { return marker.GDGameLayer_().GdObject }; return second.GDGameLayer_().GdObject }(); _ = b
         var x1 string = fmt.Sprint(a.CenterX()); _ = x1
         var y1 string = fmt.Sprint(a.CenterY()); _ = y1
         var x2 string = fmt.Sprint(b.CenterX()); _ = x2
         var y2 string = fmt.Sprint(b.CenterY()); _ = y2
-        var angle string = fmt.Sprint(second.GdObject.Angle() - first.GdObject.Angle()); _ = angle
+        var angle string = fmt.Sprint(int(second.GDGameLayer_().GdObject.Angle()) - int(first.GDGameLayer_().GdObject.Angle())); _ = angle
         var args []string; _ = args
         var type_ string; _ = type_
         switch operation {
@@ -134,12 +134,12 @@ func (this *GDJointConnector) Create(data *GDInstruction, operation string, mark
 
 
 // throws Exception
-func (this *GDJointConnector) Connect(data *GDInstruction, operation string, marker *GDGameLayer, bodies *ArrayList) {
+func (this *GDJointConnector) Connect(data *GDInstruction, operation string, marker IGDGameLayer, bodies *ArrayList) {
         if this.Joint != 0 || marker.IsDestroyed() {
             return
         }
         var common bool = (operation == "CreateWeldJoints") || (operation == "CreateRevoluteJoints"); _ = common
-        var first *GDGameLayer = marker; _ = first
+        var first IGDGameLayer = marker; _ = first
         /* Otherwise - statement - ForEachStmt */
 }
 
@@ -191,7 +191,7 @@ func (this *GDJointConnector) Update(data *GDInstruction, operation string) bool
 
 
 // throws Exception
-func GDJointConnector_Execute(data *GDInstruction, type_ string, picked []*GDGameLayer, index int) bool {
+func GDJointConnector_Execute(data *GDInstruction, type_ string, picked []IGDGameLayer, index int) bool {
         var operation string = type_[strings.LastIndex(type_, string("::")) + 2:]; _ = operation
         if strings.HasPrefix(operation, "Create") {
             var bodies *ArrayList = NewArrayList(); _ = bodies

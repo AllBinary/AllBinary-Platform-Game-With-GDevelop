@@ -64,13 +64,13 @@ func NewGDSoftJoystickAnimationBehavior() *GDSoftJoystickAnimationBehavior {
 }
 
 
-func (this *GDSoftJoystickAnimationBehavior) Init(gdObject *GDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
+func (this *GDSoftJoystickAnimationBehavior) Init(gdObject IGDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
         var indexedAnimationArray []IIndexedAnimation = this.GDAnimationBehaviorBase.Init(gdObject, animationInterfaceFactoryInterfaceArray); _ = indexedAnimationArray
         var simultaneousCompoundIndexedAnimation *SimultaneousCompoundIndexedAnimation = func() *SimultaneousCompoundIndexedAnimation { value := any(indexedAnimationArray[0]); if value == nil { var zero *SimultaneousCompoundIndexedAnimation; return zero }; return value.(*SimultaneousCompoundIndexedAnimation) }(); _ = simultaneousCompoundIndexedAnimation
         var animation IAnimation = simultaneousCompoundIndexedAnimation.GetAnimationInterfaceArray()[1]; _ = animation
         if GDConfig_GetInstance().IsFingerControls() {
-            animation.SetDx(gdObject.Width >> 2)
-            animation.SetDy(gdObject.Height >> 2)
+            animation.SetDx(gdObject.GDObject_().Width >> 2)
+            animation.SetDy(gdObject.GDObject_().Height >> 2)
         }
         this.InitialX = animation.GetDx()
         this.InitialY = animation.GetDy()
@@ -79,7 +79,7 @@ func (this *GDSoftJoystickAnimationBehavior) Init(gdObject *GDObject, animationI
 
 
 // throws Exception
-func (this *GDSoftJoystickAnimationBehavior) Set(gameLayer *GDGameLayer, gdObject *GDObject) {
+func (this *GDSoftJoystickAnimationBehavior) Set(gameLayer IGDGameLayer, gdObject IGDObject) {
         var simultaneousCompoundIndexedAnimation *SimultaneousCompoundIndexedAnimation = func() *SimultaneousCompoundIndexedAnimation { value := any(gameLayer.GetIndexedAnimationInterfaceArray()[0]); if value == nil { var zero *SimultaneousCompoundIndexedAnimation; return zero }; return value.(*SimultaneousCompoundIndexedAnimation) }(); _ = simultaneousCompoundIndexedAnimation
         var animation IAnimation = simultaneousCompoundIndexedAnimation.GetAnimationInterfaceArray()[1]; _ = animation
         var softJoystickInterface SoftJoystickInterface = func() SoftJoystickInterface { value := any(gdObject); if value == nil { var zero SoftJoystickInterface; return zero }; return value.(SoftJoystickInterface) }(); _ = softJoystickInterface
